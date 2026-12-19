@@ -9,6 +9,8 @@ import threading
 import zipfile
 from . import __version__
 from .lab import lab
+from .repair_web import Tickets, repair_ui
+from .portable import portable
 from flask import Flask, abort, flash, redirect, render_template, request, send_file, session, url_for
 from .schema import TABLES, empty_dataset, normalize, slot, active_slots, day_period
 from .validation import validate
@@ -25,6 +27,14 @@ def project_archive():
     with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED) as archive:
         for pattern in ("wfla/*.py", "wfla/templates/**/*.html", "wfla/static/*.css", "wfla/static/*.js",
                         "wfla/static/timetable-demo.html",
+                        "wfla/repair264.json", "repair/*.py", "repair/README.md",
+                        *(f"repair/example/{n}.csv" for n in ("calendar","rooms","events","availability")),
+                        "benchmarks/*.py", "benchmarks/oracle-results.json", "benchmarks/school-pairs.json",
+                        "benchmarks/second-day.json", "benchmarks/second-day.md", "benchmarks/reader.html",
+                        "benchmarks/notice.json", "benchmarks/notice.md",
+                        "wfla/static/repair-evidence.html", "benchmarks/udine/stability.json",
+                        "benchmarks/udine/*.py", "benchmarks/udine/*.md", "benchmarks/udine/results.json",
+                        "benchmarks/udine/checksums.json", "docs/images/repair.png",
                         "tests/test_*.py", "tests/corridor*.mjs", "docs/*.md", "docs/images/workbench.png",
                         "docs/images/log.png", "docs/WFLA-pilot-forms.pdf", "scenario/*.py", "scenario/example.json", "bridge/*.py",
                         "allocations/*.py", "scenario/README.md", "allocations/README.md", "bridge/README.md",
@@ -33,7 +43,7 @@ def project_archive():
             for file in ROOT.glob(pattern):
                 if file.is_file() and not file.is_symlink():
                     archive.write(file,"WFLA-Course-Scheduling-System/"+file.relative_to(ROOT).as_posix())
-        for name in ("WFLA_Corridor_Log.html","README.md","LICENSE",".gitignore","requirements.txt","requirements-dev.txt","pytest.ini","run.py","start.bat","start.ps1"):
+        for name in ("WFLA_Corridor_Log.html","README.md","LICENSE",".gitignore","requirements.txt","requirements-dev.txt","pytest.ini","run.py","start.bat","try-repair.bat","start.ps1"):
             if (ROOT/name).exists():archive.write(ROOT/name,"WFLA-Course-Scheduling-System/"+name)
     return output.getvalue()
 
@@ -42,6 +52,9 @@ def create_app(database=None,testing=False):
     app=Flask(__name__)
     app.json.ensure_ascii=False
     app.register_blueprint(lab)
+    app.register_blueprint(repair_ui)
+    app.register_blueprint(portable)
+    app.extensions["repair_tickets"] = Tickets()
     app.config.update(SECRET_KEY=secrets.token_hex(32),MAX_CONTENT_LENGTH=10*1024*1024,TESTING=testing,
                       SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SAMESITE="Strict",TRUSTED_HOSTS=["localhost","127.0.0.1"])
     store=Store(database or ROOT/"instance"/"wfla.sqlite3")
@@ -362,7 +375,7 @@ def create_app(database=None,testing=False):
         if run["state"] not in ("OPTIMAL","FEASIBLE"):abort(400)
         data=store.get(run["dataset_id"]);result=run["result"]
         from .audit import audit
-        if audit(data,result):abort(400,description="独立审计失败，不能导出有效课表")
+        if audit(data,result,result.get("locks")):abort(400,description="独立审计失败，不能导出有效课表")
         if fmt=="xlsx":return download(schedule_xlsx(data,result),f"WFLA-schedule-{run_id}.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
         if fmt=="csv":return download(csv_bytes(timetable_rows(data,result)),f"WFLA-schedule-{run_id}.csv","text/csv; charset=utf-8")
         if fmt=="json":return download(json.dumps(result,ensure_ascii=False,indent=2).encode(),f"WFLA-result-{run_id}.json","application/json")
@@ -378,15 +391,17 @@ def create_app(database=None,testing=False):
             day,period=int(request.form["day"]),int(request.form["period"])
             if not 1<=day<=data["config"]["days"] or not 1<=period<=data["config"]["periods_per_day"]:raise ValueError()
             lesson["start"]=slot(data,day,period)
+            if lesson["start"] < result.get("repair_earliest", 0):
+                abort(400,description="所选节次已封存，不能调回更早的时段。")
             lesson["room"]=request.form["room"]
         except (ValueError,KeyError,StopIteration):abort(400)
         from .audit import audit
-        issues=audit(data,result)
+        issues=audit(data,result,result.get("locks"))
         if issues:
             flash("调整未保存，原方案保留："+"；".join(issues[:8]),"error")
             return redirect(url_for("run_page",run_id=run_id))
         # The parent solver's objective and proof cannot describe a manual edit.
-        for key in ("quality", "seconds", "general_status", "spread_probe"):
+        for key in ("quality", "seconds", "general_status", "spread_probe", "repair"):
             result.pop(key, None)
         result.update(status="FEASIBLE",method="manual",scope=f"基于方案 #{run_id} 的手动调整，仅核查硬约束",
                       message=f"手动调整后独立审计通过。原方案 #{run_id} 保留，原评分与最优性不沿用。",
@@ -398,7 +413,7 @@ def create_app(database=None,testing=False):
     def project_zip():return download(project_archive(),f"WFLA-Course-Scheduling-System-v{__version__}.zip","application/zip")
 
     @app.get("/health")
-    def health():return {"status":"ok","version":__version__,"service":"wfla-scheduler","demo":app.config.get("DEMO_DB",False)}
+    def health():return {"status":"ok","version":__version__,"service":"wfla-scheduler","demo":app.config.get("DEMO_DB",False),"repair_demo":app.config.get("REPAIR_DEMO",False)}
 
     @app.errorhandler(400)
     @app.errorhandler(404)

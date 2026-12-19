@@ -2,15 +2,40 @@
 
 [![验证](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/workflows/verify.yml/badge.svg)](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/workflows/verify.yml)
 
-**v0.3.0** · 用现有课表核对第四节去向，按铃声对齐走廊记录，在离线副本中比较送餐顺序和教室互换。另有六科排课、社团、考试、志愿岗位和运动场预约工具。全套示例均为合成数据，尚未完成现场试点。
+**v0.4.0 · 临时调课**　已经通知师生的课表遇到教室停用、教师缺席，哪些课必须改？在本机比较只改受影响课次和允许联动两种方案，检查连堂、人员、容量和冻结安排，复核通过后另存副本。支持 WFLA 走班表和其他学校的四张 CSV。另有六科排课、午餐走廊、社团、考试、志愿岗位及场地预约工具。
 
 [下载完整程序](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/archive/refs/heads/main.zip) · [264 人离线课表](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/main/wfla/static/timetable-demo.html) · [单文件观察簿](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/main/WFLA_Corridor_Log.html) · [五页可打印表单](docs/WFLA-pilot-forms.pdf) · [试用指南](docs/operations.md)
 
-无需安装即可查看一份已生成的可行课表。下载后双击 `wfla/static/timetable-demo.html`，可切换学生、教师、教室和教学班，打印当前周表。这是一次固定的合成快照，重新求解可能产生不同的可行安排。
+## 先看一次临时调课
+
+**无需安装**　下载后双击 [924 组对照实验离线页](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/main/wfla/static/repair-evidence.html)，拖动改动上限、切换停用类型、逐例查看变动。也可以在解压目录打开 `wfla/static/repair-evidence.html`。
+
+**一键演练**　Windows 解压后双击 `try-repair.bat`，使用独立的 264 人合成演示库。选择 `MAT-11-HL__1::1` 并点击「教师缺席」。若其他课程都不能动，数学课无处可排。允许联动后，数学和语文在同一教室互换周一第五、六节。这个例子假设两节都还没开始。临时通知请先设置最早可调整节次。
+
+**其他学校**　打开「从四张 CSV 调课」，可下载日历、教室、课次和可用时间模板。也可以执行 `python -m repair`。见[通用输入与命令行](repair/README.md)与[教务试用说明](docs/repair-operations.md)。
+
+![在合成演示中模拟教师缺席，对比单课调整与两个课次互换](docs/images/repair.png)
+
+## 同日修复实验
+
+| 课表来源 | 模拟停用 | 只改受影响课次 | 允许联动 | 新增可行 | 同日无解 |
+|---|---:|---:|---:|---:|---:|
+| [264 人合成中学](benchmarks/school-pairs.json) | 780 | 382 | 643 | 261 | 137 |
+| [Udine 六份大学基准](benchmarks/udine/README.md) | 144 | 92 | 138 | 46 | 6 |
+
+这是事先得知停用、当天仍可整体调整的计算实验。教师和学生分班不变，没有取消课程或自动代课。中学新增的 261 个方案中，196 个只要改两节课。公开大学基准中 138 份联动方案有 135 份使原赛制罚分上升，7 份尚未证明最优。所有停用均为模拟，现场采纳率和节省时间未知。
+
+**通知时间会改变结论。** 同一批中学案例改成开课时才接报，联动可行数降至 547，少掉的 96 例全部是教师缺席。此时只改受影响课次可解决 378 例。复测不计真实的消息传递和步行时间。
+
+[研究设计与证据](docs/repair-research.md) · [通知时间复测](benchmarks/notice.md) · [跨日对调](benchmarks/second-day.md) · [公开基准软约束分析](benchmarks/udine/stability.md) · [独立穷举核对](benchmarks/oracle-results.json)
+
+## 排课与校园试点
+
+下载后双击 `wfla/static/timetable-demo.html`，可切换学生、教师、教室和教学班，打印当前周表。这是一次固定的合成快照，重新求解可能产生不同的可行安排。
 
 ![工作台中的七分钟铃声对齐示例和试点工具](docs/images/workbench.png)
 
-## 先看三个结果
+### 三项合成复算
 
 | 合成复算 | 可检查的结果 | 解释 |
 | --- | --- | --- |
@@ -137,7 +162,7 @@ node --test tests/corridor.test.mjs
 
 `schema`/`storage`：表契约与SQLite版本快照；`validation`/`school_validation`：规则与周总量；`intake`/`io`：简化录入、模板与导出；`solver`：旧六区块兼容；`flex_solver`：新模式；`audit`：独立重算；`web`/`templates`：中文页面。
 
-尚未交付：完整最小松弛诊断、锁课重排、六项完整软评分、A/B双周、自动TOK跨行政班重组、学校真实数据验收、全规模任意输入分钟级保证。当前TOK按用户确认的行政班分别上课。
+临时修复支持冻结课次，原始全校生成器的锁课能力仍受排课模式限制。完整最小松弛诊断、六项完整软评分、A/B 双周、自动 TOK 跨行政班重组、真实校内数据验收和任意输入的分钟级保证仍未实现。当前 TOK 按行政班分别上课。
 
 [原设计文档](docs/设计文档.md)保留作为历史方案；[v0.2规则变更](docs/v0.2规则变更.md)优先于其中“严格六区块”的旧默认要求。
 

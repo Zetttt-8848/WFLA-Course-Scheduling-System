@@ -1,0 +1,151 @@
+/* Keep timetable inputs and change details local to the repair workspace. */
+.repair [hidden] { display:none!important }
+.repair form,.repair form>button,.repair .panel { margin:0 }
+.repair :is(input,select) { min-width:0; width:100%; font-size:14px; height:42px }
+.repair :is(label,button,summary) { font-size:14px }
+.repair button { min-height:40px }
+.repair .link { min-height:32px }
+.repair summary { color:var(--teal); font-weight:600 }
+.repair :is(strong,p,small,li,button) { overflow-wrap:anywhere }
+.repair .rp-source { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px }
+.rp-source button { min-width:64px }
+.rp-empty h2 { font-size:30px; margin:16px 0 }
+.rp-empty ol { list-style:none; margin:0; padding:0 }
+.rp-empty li { display:flex; gap:16px; padding:14px 0; align-items:flex-start }
+.rp-empty li+li { border-top:1px solid #ffffff26 }
+.rp-empty li span { font:600 15px/1.4 Consolas,monospace; color:var(--mint); padding-top:2px }
+.rp-empty p { font-size:14px; margin:2px 0 }
+.rp-quick {
+  background:var(--night); border-radius:14px; padding:21px 24px; display:grid; align-items:center;
+  grid-template-columns:auto minmax(0,1fr) auto; gap:26px; color:white; margin-bottom:18px
+}
+.rp-quick h2 { display:flex; gap:8px; align-items:center; font-size:18px }
+.rp-quick h2 .icon { color:var(--mint) }
+.rp-quick p,.rp-quick small { color:#c9e2e3; font-size:13px; margin:6px 0 0; display:block }
+.rp-quick .actions { gap:10px }
+.rp-quick button { padding:10px 16px; height:42px }
+#repair-teacher-example { background:transparent; color:white; border-color:#8db7bd }
+#repair-teacher-example:hover { background:#214d5e }
+.rp-quick select { color:white; color-scheme:dark; border-color:#56828a; background:#1a4554 }
+.rp-quick select option { color:white; background:var(--night) }
+#rp-layout { display:grid; grid-template-columns:minmax(292px,31%) minmax(0,1fr); gap:18px; align-items:start }
+#rp-layout>* { min-width:0 }
+#rp-layout .panel { padding:22px 24px }
+#rp-layout p { font-size:14px }
+#rp-layout .rp-caption,.rp-editor p,.rp-editor small { font-size:13px!important; margin:9px 0 0; display:block }
+.rp-fields { display:grid; grid-template-columns:2fr 3fr; gap:10px; margin:10px 0 }
+.rp-time { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:13px }
+.rp-editor label { display:block; color:#40595f; font-weight:500; font-size:13px }
+.rp-editor select { display:block; margin-top:4px; padding:7px 8px }
+#outage-add,#repair-preview { width:100% }
+#outage-add { border:1px dashed #79aba0; background:#f2faf7 }
+.rp-list { padding:0; list-style:none; margin:10px 0 0; max-height:208px; overflow:auto }
+.rp-list:empty { display:none }
+.rp-list li { display:flex; align-items:center; justify-content:space-between; background:#f3f6f4; padding:7px 10px; gap:12px; border-radius:7px; font-weight:600; font-size:13px }
+.rp-list li+li { margin-top:5px }
+.rp-list .link { flex:none; font-size:13px }
+.rp-list small { margin:0 }
+.rp-scope,#lock-panel { border-top:1px solid var(--line); margin-top:16px; padding-top:16px }
+.rp-scope label { color:var(--ink); font-size:15px; font-weight:650 }
+.rp-scope select { margin-top:8px }
+#lock-count { display:inline-block; background:#e4f3ee; min-width:23px; padding:0 5px; margin-left:4px; text-align:center; border-radius:6px }
+.rp-lock { display:grid; align-items:end; gap:8px; grid-template-columns:minmax(0,1fr) auto; margin-top:8px }
+.rp-lock button { height:42px }
+#repair-form { margin-top:18px }
+#repair-preview { min-height:46px; font-size:15px }
+.rp-caution { border-radius:7px; background:#fff3e7; color:#82401b; padding:10px 12px }
+.rp-inspect a { display:inline-flex; gap:6px; align-items:center; font-size:14px }
+.rp-legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12px; color:var(--muted); margin:17px 0 9px }
+.rp-legend span { display:flex; align-items:center; gap:6px }
+.rp-legend span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:3px; background:#329a86 }
+.rp-legend span:nth-child(2)::before { background:#ffb05f }
+.rp-legend span:nth-child(3)::before { border:2px solid var(--night); background:white; width:8px; height:8px }
+#slot-map { display:grid; grid-template-columns:38px repeat(var(--periods),minmax(29px,1fr)); gap:5px; padding:4px; overflow-x:auto }
+#slot-map>span { font-size:13px; align-self:center; color:var(--muted); text-align:center }
+#slot-map button { min-height:34px; padding:3px; border:0; border-radius:5px; background:#eff3f1; color:var(--muted) }
+#slot-map button.rp-load-1 { background:#d9f0e7; color:#185c58 }
+#slot-map button.rp-load-2 { background:#ace1d3; color:#143f3d }
+#slot-map button.rp-load-3 { background:#5dbca7; color:#0d3635 }
+#slot-map button.rp-load-4 { background:#16786f; color:white }
+#slot-map button.rp-blocked { background:#ffb05f; color:#4d2609 }
+#slot-map button[aria-pressed="true"] { box-shadow:0 0 0 1px white,0 0 0 3px var(--night) }
+#slot-map button:focus-visible { outline-offset:-4px; outline:2px solid var(--night) }
+.rp-list-head,.rp-output { border-top:1px solid var(--line); margin-top:20px; padding-top:16px }
+.repair h3 { font-size:16px }
+#slot-detail,#change-list { max-height:300px; overflow:auto; margin-top:9px; scrollbar-gutter:stable }
+.rp-slot-row { display:flex; align-items:center; gap:12px; border-top:1px solid #e6edea; padding:6px; font-size:14px }
+.rp-slot-row strong { width:15%; max-width:80px }
+.rp-slot-row>div { flex:1; min-width:0; display:flex; align-items:center; flex-wrap:wrap; gap:3px 12px }
+.rp-slot-row .link { font-size:13px; padding:4px 0; text-align:left; min-height:26px }
+.rp-slot-row .link:hover { text-decoration:underline; text-underline-offset:3px }
+.rp-slot-row>button.link { flex:none; min-height:32px; padding:4px 9px; background:#eff6f3; border-radius:6px }
+.rp-hit,.rp-moved { display:inline-block; font-weight:600; white-space:nowrap; font-size:12px; color:#92461c; background:#ffebd8; border-radius:5px; padding:2px 7px }
+.rp-moved { color:#135a53; background:#def2eb }
+#repair-status p { margin:0 0 16px }
+.rp-pending { background:#e2f1ea; border:1px solid #c1dfd5; border-radius:10px; color:var(--teal); padding:16px 20px; display:flex; align-items:center; gap:12px }
+.rp-pending::before { content:""; display:inline-block; width:14px; height:14px; flex:none; border:2px solid #87c4b3; border-top-color:var(--teal); border-radius:50%; animation:rp-spin .8s linear infinite }
+@keyframes rp-spin { to { transform:rotate(360deg) } }
+@media(prefers-reduced-motion:reduce){ .rp-pending::before { animation:none } }
+#repair-result { margin-bottom:18px; scroll-margin-top:16px; outline:none }
+#audit-state.rp-failed { background:#fff1df; color:#80431d }
+#comparisons { display:grid; gap:6px; margin-top:16px }
+.rp-method { display:grid; grid-template-columns:minmax(130px,1.5fr) repeat(4,minmax(0,1fr)); gap:8px; border-radius:9px; align-items:center; padding:13px 16px; background:#f1f4f3; font-size:14px }
+.rp-method span,.rp-method small { display:block; color:var(--muted); font-size:12px }
+.rp-method strong { font-size:21px; line-height:1.35 }
+.rp-preferred { background:#e1f4eb; color:#095b54 }
+.rp-preferred small,.rp-preferred span { color:#31675e }
+#blockers details { margin-top:12px }
+#blockers li { color:#88401b; font-size:14px; margin-top:5px }
+#blockers ul { padding-left:21px; max-height:220px; overflow:auto }
+#change-list { max-height:354px }
+.rp-change { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 22px minmax(0,1fr); gap:12px; align-items:center; border-top:1px solid var(--line); padding:12px 0; font-size:14px }
+.rp-change-label,.rp-position { display:grid; justify-items:start; gap:2px; min-width:0 }
+.rp-change strong { max-width:100%; overflow-wrap:anywhere }
+.rp-change small { font-size:12px }
+.rp-new { color:var(--teal); font-weight:700 }
+.rp-arrow { color:var(--teal); font-size:20px }
+#repair-actions { margin-top:16px; gap:10px }
+.rp-bottom { margin:16px 0; font-size:14px }
+@media(max-width:1050px) {
+  .rp-quick { grid-template-columns:minmax(0,1fr) auto; gap:12px 18px }
+  .rp-quick>div:first-child { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px }
+  .rp-quick p { margin:0 }
+  #rp-layout .panel { padding:18px }
+  .rp-method { padding:13px; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .rp-method>div:first-child { grid-column:1/-1; display:flex; align-items:center; gap:10px }
+  .rp-slot-row>div { display:grid; justify-items:start; gap:0 }
+}
+@media(max-width:800px) {
+  #rp-layout { grid-template-columns:minmax(0,1fr); gap:14px }
+  .rp-fields:not(.rp-time) { grid-template-columns:1fr 2fr }
+  #slot-detail,#change-list { max-height:390px }
+  .rp-change { grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr); gap:8px }
+  .rp-change-label { grid-column:1/-1; display:flex; align-items:center; gap:4px 10px; flex-wrap:wrap }
+}
+@media(max-width:660px) {
+  .rp-source { width:100%; gap:6px!important }
+  .rp-quick { grid-template-columns:minmax(0,1fr); padding:18px 16px; margin-bottom:14px }
+  .rp-quick .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .rp-quick button { font-size:14px; padding:9px 6px; gap:5px }
+  .rp-quick h2 { font-size:17px }
+  .rp-quick small,.rp-quick p { font-size:12px }
+  #rp-layout .panel { padding:16px }
+  #slot-map { grid-template-columns:28px repeat(var(--periods),minmax(22px,1fr)); gap:4px }
+  #slot-map>span { font-size:11px }
+  #slot-map button { font-size:12px; min-height:31px; padding:2px }
+  .rp-legend { gap:7px 12px }
+  .rp-slot-row { gap:8px; padding:5px 0 }
+  .rp-slot-row>button.link { padding:4px 6px }
+  .rp-slot-row>div { display:flex }
+  .rp-change,.rp-slot-row { font-size:13px }
+  #repair-actions form,#repair-actions button { width:100% }
+  .rp-method { gap:5px }
+  .rp-method strong { font-size:18px }
+}
+@media print {
+  .rp-quick,.rp-source,.rp-editor,.rp-bottom,.rp-inspect,#repair-actions { display:none!important }
+  #rp-layout { display:block }
+  #repair-result { break-inside:auto }
+  #change-list { max-height:none; overflow:visible }
+  .rp-change { break-inside:avoid }
+}

@@ -26,6 +26,14 @@ class Store:
         with self.connect() as db:
             return db.execute("INSERT INTO datasets(title,body) VALUES (?,?)",(data["config"]["title"],json.dumps(data,ensure_ascii=False))).lastrowid
 
+    def save_snapshot(self, data, result):
+        """Publish a local input/result pair in one SQLite transaction."""
+        with self.connect() as db:
+            version = db.execute("INSERT INTO datasets(title,body) VALUES (?,?)",
+                                 (data["config"]["title"], json.dumps(data, ensure_ascii=False))).lastrowid
+            return db.execute("INSERT INTO runs(dataset_id,state,result) VALUES (?,?,?)",
+                              (version, result["status"], json.dumps(result, ensure_ascii=False))).lastrowid
+
     def get(self,identifier):
         with self.connect() as db:
             row=db.execute("SELECT * FROM datasets WHERE id=?",(identifier,)).fetchone()

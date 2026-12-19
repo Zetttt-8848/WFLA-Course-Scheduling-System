@@ -1,0 +1,82 @@
+{% extends 'lab/base.html' %}
+{% block content %}
+<link rel="stylesheet" href="/static/portable.css">
+<div class="title spread">
+  <div><h1>通用调课</h1><p>已有课表临时遇到停课或换房需求，可用四张 CSV 在本机试排，保留原表。</p></div>
+  <a href="/lab/repair">使用本机排课方案 {{ icon('arrow') }}</a>
+</div>
+{% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+{% if report %}
+<section class="panel portable" id="portable-result">
+  <div class="spread">
+    <div><h2>两种调整方式</h2><p>{{ '合成演示' if demo else '本次输入' }} · {{ count }} 个课次 · {{ bans }} 项新增停用</p></div>
+    {% if csv_blob %}
+    <div class="actions">
+      <a id="portable-csv" class="ghost" href="data:text/csv;charset=utf-8;base64,{{ csv_blob }}" download="changes.csv">{{ icon('download') }} 变动 CSV</a>
+      <a id="portable-json" class="ghost" href="data:application/json;base64,{{ json_blob }}" download="report.json">{{ icon('download') }} 报告 JSON</a>
+    </div>
+    {% endif %}
+  </div>
+  {% for label,candidate in [('只改受影响课次',report.direct),('允许联动调整',report)] %}
+  <div class="pc-method {{ 'pc-verified' if candidate.metrics }}">
+    <div><strong>{{ label }}</strong><small>{{ statuses[candidate.status] }} · {{ candidate.status }}</small></div>
+    {% for field,name in [('retimed','调时课次'),('changed','变动课次'),('student_periods','学生课时'),('distance','位移节数')] %}
+    <div><small>{{ name }}</small><b>{{ candidate.metrics[field] if candidate.metrics else '—' }}</b></div>
+    {% endfor %}
+  </div>
+  {% if candidate.conflicts %}<details class="pc-issues" {% if not csv_blob %}open{% endif %}><summary>{{ label }} · {{ candidate.conflicts|length }} 条提示</summary>
+  {% for issue in candidate.conflicts %}<p>{{ issue }}</p>{% endfor %}</details>{% endif %}
+  {% endfor %}
+  <p>以上四项依次最小化。学生课时按变动课次的人数乘节数累加，位移按起始节次的绝对差累加。</p>
+  {% if csv_blob %}
+  <p class="notice">联动方案已通过声明范围内的独立复核。{% if demo %}R-C 只有 12 座。先让 10 人班改用 R-C，就能腾出 R-B 给 20 人班。{% endif %}</p>
+  {% if report.changes %}
+  <div class="scroll" tabindex="0"><table aria-label="课次变动">
+    <thead><tr><th>课次</th><th>影响</th><th>原时间</th><th>原教室</th><th>新时间</th><th>新教室</th></tr></thead>
+    <tbody>{% for c in report.changes %}
+      <tr><td>{{ c.id }}</td><td>{{ '直接影响' if c.direct else '配合调整' }}</td>
+      <td>第 {{ c.old_start//periods+1 }} 天 · {{ c.old_start%periods+1 }} 节</td><td>{{ c.old_room }}</td>
+      <td>第 {{ c.start//periods+1 }} 天 · {{ c.start%periods+1 }} 节</td><td>{{ c.room }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<p>新停用条件不影响原课表，无需移动课次。</p>{% endif %}
+  {% else %}<p class="warn">没有可下载的联动候选。请核对可用教室、起点和锁定条件。未确定时不能判定无解。</p>{% endif %}
+</section>
+{% endif %}
+<section class="pc-example">
+  <div><h2>两班三室换房演练</h2><p>20 人班的教室停用，唯一的空教室只有 12 座。允许另一节课配合调整会怎样？</p></div>
+  <form action="/lab/portable" method="post" id="portable-demo">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="demo">
+    <button type="submit" class="primary">运行合成演示 {{ icon('arrow') }}</button>
+  </form>
+</section>
+<section class="panel portable">
+  <div class="spread">
+    <h2>用自己的四张表试排</h2>
+    <a id="portable-zip" class="ghost" href="/lab/portable/template.zip">{{ icon('download') }} 下载样表 ZIP</a>
+  </div>
+  <p>解压样表，保留表头和列序，另存为 UTF-8 CSV。只使用代号，每个文件分别选择一次。</p>
+  <form id="portable-inputs" method="post" action="/lab/portable" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="action" value="upload">
+    <div class="grid">
+      {% for key,title in tables.items() %}
+      <label>{{ title }} <small>{{ key }}.csv</small><input type="file" name="{{ key }}" accept=".csv,text/csv" required></label>
+      {% endfor %}
+    </div>
+    <details>
+      <summary>填写规则与适用范围</summary>
+      <ul>
+        <li>天和节从 1 开始。日历的 breaks 填禁止连堂跨越的节次，例如 2;4 表示第二、四节后有休息。</li>
+        <li>每间教室核实容量。每个课次使用唯一代号，duration 填连续节数，size 填人数，locked 填 1 为锁定，0 为可调。</li>
+        <li>resources 用英文分号分隔不能重叠的教师、学生组或设备编码。部分共用学生的班也要列出共同的匿名资源。</li>
+        <li>starts 填获准起点，如 D1P1;D2P3，rooms 填已核实的教室代号。两列分别留空表示保留原起点或原房间。填写时要包含原值，起点与教室可自由组合。</li>
+        <li>旧禁排标 blocked，新增停用标 outage。教室使用 room:R-A 这样的编码，其他资源与课次表一致。每个时段一行。</li>
+      </ul>
+    </details>
+    <button type="submit">比较调课方案 {{ icon('arrow') }}</button>
+  </form>
+</section>
+<p class="note">本机临时处理，不写入排课数据库。仅核查已声明的冲突和容量，请教务确认后再采用。下载内容仅限授权人员保管，不要公开师生代号或缺席原因。</p>
+{% endblock %}

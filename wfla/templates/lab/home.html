@@ -1,5 +1,10 @@
 {% extends 'lab/base.html' %}
 {% block content %}
+<div class="section-name"><h2>临时调课</h2><a href="/static/repair-evidence.html">查看 924 组停用实验 {{ icon('arrow') }}</a></div>
+<div class="apps" style="margin-bottom:32px">
+<a class="app" href="/lab/repair">{{ icon('swap') }}<div><h3>从已有方案调课</h3><p>模拟教室停用或教师缺席，核对变动后另存。内含 264 人演示。</p></div>{{ icon('arrow') }}</a>
+<a class="app" href="/lab/portable">{{ icon('sheet') }}<div><h3>从四张 CSV 调课</h3><p>适用其他学校的固定班级和走班表。可下载模板并试排。</p></div>{{ icon('arrow') }}</a>
+</div>
 <section class="hero">
 <div class="lead">
 <div class="eyebrow">P4 &nbsp; / &nbsp; 午餐走廊试点</div>

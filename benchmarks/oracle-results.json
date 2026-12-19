@@ -1,0 +1,32 @@
+{
+  "cases": 600,
+  "comparisons": 1200,
+  "metrics": [
+    "retimed",
+    "changed",
+    "student_periods",
+    "distance"
+  ],
+  "mismatches": 0,
+  "ortools": "9.15.6755",
+  "padded_cases": {
+    "double": 5,
+    "infeasible": 5,
+    "large_weights": 5,
+    "rematch": 5,
+    "room_chain": 5,
+    "time_swap": 5
+  },
+  "random_cases": 570,
+  "results": {
+    "direct": {
+      "INFEASIBLE": 391,
+      "OPTIMAL": 209
+    },
+    "linked": {
+      "INFEASIBLE": 338,
+      "OPTIMAL": 262
+    }
+  },
+  "seed": 8848
+}

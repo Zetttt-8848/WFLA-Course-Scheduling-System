@@ -1,0 +1,23 @@
+.pc-example,.pc-method {display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pc-example {background:var(--night);color:white;border-radius:14px;padding:24px 26px}
+.pc-example p {margin:6px 0 0;color:#d2e6e8;font-size:14px}
+.pc-example form,.pc-example button {margin:0;flex:none}
+.pc-method {display:grid;grid-template-columns:1.8fr repeat(4,1fr);gap:12px;padding:16px 20px;background:#f0f4f3;border-radius:9px;margin:10px 0}
+.pc-method small {display:block;overflow-wrap:anywhere}
+.pc-method b {display:block;font-size:23px;overflow-wrap:anywhere}
+.pc-verified {background:#e6f5ef;color:var(--teal)}
+.pc-issues {font-size:14px;color:#91431e}
+.portable p,.portable li {font-size:14px}
+.portable summary {font-size:14px;color:var(--teal)}
+.portable input[type=file] {min-width:0;background:#f8faf9;padding:10px}
+.portable input[type=file]::file-selector-button {border:0;background:#e2efea;padding:7px 10px;margin-right:10px;color:var(--teal);border-radius:5px;cursor:pointer}
+.portable .grid label {min-width:0}
+.portable label small {margin-left:6px;font-weight:400}
+@media(max-width:780px){
+  .pc-example {display:grid;gap:12px;padding:18px}
+  .pc-example h2 {font-size:19px}
+  .pc-method {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px}
+  .pc-method>div:first-child {grid-column:1/-1}
+  .pc-method small {font-size:12px}
+  .pc-method b {font-size:19px}
+}

@@ -1,0 +1,169 @@
+{% extends 'lab/base.html' %}
+{% macro demo_button() %}
+<form action="/lab/repair/demo" method="post" id="repair-demo">
+  <input type="hidden" name="csrf" value="{{ csrf_token }}">
+  <button class="{{ 'ghost' if run and catalog else 'primary' }}" type="submit">载入 264 人合成演示 {{ icon('arrow') }}</button>
+</form>
+{% endmacro %}
+{% block content %}
+<link rel="stylesheet" href="/static/repair.css">
+<script src="/static/repair.js" defer></script>
+<div class="repair" id="repair-workbench">
+  <div class="title spread">
+    <div>
+      <h1>临时调课</h1>
+      <p>在课表副本里模拟教室停用或教师缺席，尽量少改动原安排。 <a href="/lab/portable">使用 CSV 课表</a></p>
+    </div>
+    {% if runs %}
+    <form method="get" action="/lab/repair" class="rp-source">
+      <label for="repair-run">基准课表</label>
+      <select name="run" id="repair-run" required>
+        {% for r in runs %}
+        <option value="{{ r.id }}" {% if run and run.id==r.id %}selected{% endif %}>#{{ r.id }} · v{{ r.dataset_id }} · {{ r.created[:10] }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="ghost">读取</button>
+    </form>
+    {% endif %}
+  </div>
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+  {% if not run or not catalog %}
+  <section class="hero rp-empty">
+    <div class="lead">
+      <div class="eyebrow">排课系统 &nbsp; / &nbsp; 临时调整</div>
+      <h2>先选一份可行课表</h2>
+      <p>可以直接用两个年级的合成课表试排，或回到排课系统生成自己的课表。原方案会保留。</p>
+      <div class="actions">{{ demo_button() }}<a class="text-link" href="/">前往排课系统</a></div>
+    </div>
+    <ol>
+      <li><span>01</span><div><b>标记停用时段</b><p>选择一节课模拟突发情况，或加入多项停用安排。</p></div></li>
+      <li><span>02</span><div><b>比较两种调整方式</b><p>先看只移动直接受影响的课次是否可行，再看允许其他课次配合的结果。</p></div></li>
+      <li><span>03</span><div><b>核对差异，另存副本</b><p>只保存通过独立审计的候选课表，供教务复核。</p></div></li>
+    </ol>
+  </section>
+  {% else %}
+  <script id="repair-catalog" type="application/json">{{ catalog|tojson }}</script>
+  <noscript><p class="warn">请启用 JavaScript，以便预览调课并查看变动。</p></noscript>
+  <section class="rp-quick" aria-labelledby="rp-quick-heading">
+    <div>
+      <h2 id="rp-quick-heading">{{ icon('pulse') }} 选一节课演练</h2>
+      <p>一键替换停用清单并试排，保留范围和锁定。</p>
+    </div>
+    <div class="rp-lesson">
+      <select id="repair-lesson" aria-label="演练课次"></select>
+      <small id="lesson-info"></small>
+    </div>
+    <div class="actions">
+      <button id="repair-room-example" class="primary" type="button">教室停用 {{ icon('arrow') }}</button>
+      <button id="repair-teacher-example" type="button">教师缺席 {{ icon('arrow') }}</button>
+    </div>
+  </section>
+  <div id="rp-layout">
+    <section class="panel rp-editor" aria-labelledby="rp-editor-heading">
+      <div class="spread">
+        <h2 id="rp-editor-heading">停用清单</h2>
+        <button class="link" id="clear-outages" type="button" disabled>清空</button>
+      </div>
+      <form id="outage-form" autocomplete="off">
+        <div class="rp-fields">
+          <label>资源类型
+            <select id="outage-kind">
+              <option value="room">教室</option>
+              <option value="teacher">教师</option>
+            </select>
+          </label>
+          <label>资源代号<select id="outage-resource" required></select></label>
+        </div>
+        <div class="rp-fields rp-time">
+          <label>星期<select id="outage-day"></select></label>
+          <label>起始节<select id="outage-from"></select></label>
+          <label>结束节<select id="outage-to"></select></label>
+        </div>
+        <button class="ghost" type="submit" id="outage-add">＋ 加入清单</button>
+      </form>
+      <ul class="rp-list" id="outages"></ul>
+      <p id="outage-hint">可同时添加多个时段，起止节都计入。</p>
+      <div class="rp-scope">
+        <label for="repair-scope">允许调整的范围</label>
+        <select id="repair-scope">
+          <option value="room">仅换教室 · 时间不变</option>
+          <option value="day" selected>当天调整 · 可改节次与教室</option>
+          <option value="week">全周调整 · 可换上课日</option>
+        </select>
+        <p>教师和学生分班不变，双节课整体移动。</p>
+        <label for="repair-earliest">最早可调整节次</label>
+        <select id="repair-earliest"></select>
+        <p>临时通知时请选择尚未开始的第一节课。更早的课和已开始的连堂将整段锁定。</p>
+      </div>
+      <details id="lock-panel">
+        <summary>锁定课次 <span id="lock-count">0</span></summary>
+        <p>锁定课次的时间和教室都不能改变。副本会继承锁定与时间限制。要从头试排，请选择原课表。</p>
+        <div class="rp-lock">
+          <select aria-label="要锁定的课次" id="lock-lesson"></select>
+          <button id="lock-add" type="button" class="ghost">锁定</button>
+        </div>
+        <ul class="rp-list" id="locks"></ul>
+      </details>
+      <p class="rp-caution" id="lock-warning" hidden></p>
+      <form id="repair-form" method="post" action="/lab/repair/{{ run.id }}/preview">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <button type="submit" id="repair-preview" disabled>比较调课方案 {{ icon('arrow') }}</button>
+      </form>
+      <small id="preview-guide">先加入停用时段，或用上方课次演练。</small>
+    </section>
+    <div class="rp-main">
+      <div id="repair-status" role="status" aria-live="polite"></div>
+      <section id="repair-result" class="panel" hidden tabindex="-1">
+        <div class="spread">
+          <h2 id="repair-result-title">调课结果</h2>
+          <span class="tag" id="audit-state"></span>
+        </div>
+        <p id="repair-summary"></p>
+          <button type="button" id="allow-week" class="ghost" hidden>允许跨日，重新比较</button>
+        <div id="comparisons"></div>
+        <p class="rp-caption">按表中顺序依次优化。学生课时按变动课次的人数乘节数累加，同一学生可能重复计入。位移按一周内起始节次的绝对差求和。</p>
+        <div id="blockers"></div>
+        <div class="rp-output" id="repair-output" hidden>
+          <div class="spread">
+            <h3 id="changes-heading">课次变动</h3>
+            <small id="change-count"></small>
+          </div>
+          <div id="change-list" role="region" aria-labelledby="changes-heading"></div>
+          <div class="actions" id="repair-actions">
+            {% for action,label in [('save','另存为新方案'),('download','下载变动 CSV')] %}
+            <form method="post" action="/lab/repair/{{ run.id }}/{{ action }}">
+              <input type="hidden" name="csrf" value="{{ csrf_token }}">
+              <input type="hidden" name="ticket" disabled>
+              <button type="submit" id="repair-{{ action }}" class="{{ 'ghost' if action=='download' else '' }}" disabled>{{ icon('download' if action=='download' else 'sheet') }} {{ label }}</button>
+            </form>
+            {% endfor %}
+          </div>
+          <p class="rp-caption">原方案 #{{ run.id }} 保留。保存后请交教务确认，系统不会通知师生。</p>
+        </div>
+      </section>
+      <section class="panel rp-inspect" aria-labelledby="rp-week">
+        <div class="spread">
+          <h2 id="rp-week">原课表 · 学科课次</h2>
+          <a href="/run/{{ run.id }}">方案 #{{ run.id }} {{ icon('arrow') }}</a>
+        </div>
+        <p id="impact-summary"></p>
+        <div class="rp-legend">
+          <span>同时上课</span><span>含停用时段</span><span>当前查看</span>
+        </div>
+        <div id="slot-map"></div>
+        <p class="rp-caption">点击一格查看课次。数字为原表同时上课的学科班数，连堂在各节均显示。公共课、自修和固定活动由后台另行核查。</p>
+        <div class="spread rp-list-head">
+          <h3 id="slot-heading"></h3>
+          <small>点击课次可在上方演练</small>
+        </div>
+        <div id="slot-detail" role="region" aria-labelledby="slot-heading"></div>
+      </section>
+    </div>
+  </div>
+  <div class="spread rp-bottom">
+    <a href="/">返回排课系统</a>{{ demo_button() }}
+  </div>
+  {% endif %}
+  <p class="note">按固定周课表试排。请核实资源可用时间与教室条件。真实课表和变动明细仅供校内授权人员使用，勿公开师生代号或缺席原因。</p>
+</div>
+{% endblock %}

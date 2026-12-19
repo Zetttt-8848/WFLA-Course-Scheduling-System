@@ -1,0 +1,7918 @@
+{
+  "protocol": "udine-v1",
+  "protocol_sha256": "b30bd31a83a67e0bba59093045f70906d5adc10a768f45a43a6f5638170a1244",
+  "python": "3.13.5",
+  "ortools": "9.15.6755",
+  "seconds_per_method": 5,
+  "inputs": {
+    "comp01": {
+      "issues": [],
+      "capacity_shortfall_events": 4,
+      "terms": {
+        "capacity": 4,
+        "days": 0,
+        "compactness": 0,
+        "stability": 9
+      },
+      "score": 13,
+      "lectures": 160,
+      "eligible": false
+    },
+    "comp02": {
+      "issues": [],
+      "capacity_shortfall_events": 0,
+      "terms": {
+        "capacity": 0,
+        "days": 15,
+        "compactness": 26,
+        "stability": 2
+      },
+      "score": 43,
+      "lectures": 283,
+      "eligible": true
+    },
+    "comp03": {
+      "issues": [],
+      "capacity_shortfall_events": 0,
+      "terms": {
+        "capacity": 0,
+        "days": 10,
+        "compactness": 66,
+        "stability": 0
+      },
+      "score": 76,
+      "lectures": 251,
+      "eligible": true
+    },
+    "comp04": {
+      "issues": [],
+      "capacity_shortfall_events": 0,
+      "terms": {
+        "capacity": 0,
+        "days": 5,
+        "compactness": 30,
+        "stability": 3
+      },
+      "score": 38,
+      "lectures": 286,
+      "eligible": true
+    },
+    "comp05": {
+      "issues": [],
+      "capacity_shortfall_events": 0,
+      "terms": {
+        "capacity": 0,
+        "days": 220,
+        "compactness": 90,
+        "stability": 4
+      },
+      "score": 314,
+      "lectures": 152,
+      "eligible": true
+    },
+    "comp06": {
+      "issues": [],
+      "capacity_shortfall_events": 0,
+      "terms": {
+        "capacity": 0,
+        "days": 0,
+        "compactness": 32,
+        "stability": 9
+      },
+      "score": 41,
+      "lectures": 361,
+      "eligible": true
+    },
+    "comp07": {
+      "issues": [],
+      "capacity_shortfall_events": 0,
+      "terms": {
+        "capacity": 0,
+        "days": 0,
+        "compactness": 6,
+        "stability": 13
+      },
+      "score": 19,
+      "lectures": 434,
+      "eligible": true
+    }
+  },
+  "records": [
+    {
+      "case": "comp02-01-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 11,
+      "target_size": 86,
+      "direct_options": 2,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 86,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 11,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 86,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 11,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-01-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 11,
+      "target_size": 86,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      }
+    },
+    {
+      "case": "comp02-02-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 35,
+      "target_size": 302,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 2,
+          "student_periods": 304,
+          "distance": 0
+        },
+        "score": 45,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 35,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 7
+          },
+          {
+            "index": 44,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-02-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 35,
+      "target_size": 302,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 5,
+          "changed": 6,
+          "student_periods": 1267,
+          "distance": 8
+        },
+        "score": 91,
+        "delta": 48,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 46,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 4,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          },
+          {
+            "index": 10,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 7
+          },
+          {
+            "index": 29,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 7
+          },
+          {
+            "index": 30,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 15
+          },
+          {
+            "index": 31,
+            "shift": 1,
+            "room_changed": true,
+            "room_index": 8
+          },
+          {
+            "index": 35,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-03-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 58,
+      "target_size": 50,
+      "direct_options": 9,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 58,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 58,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-03-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 58,
+      "target_size": 50,
+      "direct_options": 7,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 3
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 58,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 13
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 3
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 58,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 13
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-04-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 82,
+      "target_size": 124,
+      "direct_options": 2,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 124,
+          "distance": 2
+        },
+        "score": 52,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 82,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 124,
+          "distance": 2
+        },
+        "score": 52,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 82,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 12
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-04-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 82,
+      "target_size": 124,
+      "direct_options": 2,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 124,
+          "distance": 2
+        },
+        "score": 52,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 82,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 124,
+          "distance": 2
+        },
+        "score": 52,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 82,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-05-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 106,
+      "target_size": 214,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 214,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 106,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 13
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 214,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 106,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 13
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-05-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 106,
+      "target_size": 214,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 237,
+          "distance": 6
+        },
+        "score": 66,
+        "delta": 23,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 22,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 60,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 8
+          },
+          {
+            "index": 106,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-06-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 129,
+      "target_size": 50,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 46,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 129,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 46,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 129,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-06-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 129,
+      "target_size": 50,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 46,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 129,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 46,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 129,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-07-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 153,
+      "target_size": 69,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 69,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 153,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 69,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 153,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-07-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 153,
+      "target_size": 69,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 110,
+          "distance": 4
+        },
+        "score": 51,
+        "delta": 8,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 153,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 6
+          },
+          {
+            "index": 171,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-08-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 176,
+      "target_size": 23,
+      "direct_options": 22,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 23,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 176,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 23,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 176,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-08-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 176,
+      "target_size": 23,
+      "direct_options": 15,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 23,
+          "distance": 3
+        },
+        "score": 47,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 176,
+            "shift": 3,
+            "room_changed": false,
+            "room_index": 5
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 23,
+          "distance": 3
+        },
+        "score": 47,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 176,
+            "shift": 3,
+            "room_changed": false,
+            "room_index": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-09-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 200,
+      "target_size": 124,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 124,
+          "distance": 2
+        },
+        "score": 49,
+        "delta": 6,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 200,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 9
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 124,
+          "distance": 2
+        },
+        "score": 50,
+        "delta": 7,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 200,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-09-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 200,
+      "target_size": 124,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 124,
+          "distance": 2
+        },
+        "score": 49,
+        "delta": 6,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 200,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 9
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 124,
+          "distance": 2
+        },
+        "score": 49,
+        "delta": 6,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 200,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-10-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 224,
+      "target_size": 50,
+      "direct_options": 16,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 224,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 224,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-10-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 224,
+      "target_size": 50,
+      "direct_options": 6,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 4
+        },
+        "score": 43,
+        "delta": 0,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 224,
+            "shift": -4,
+            "room_changed": false,
+            "room_index": 11
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 4
+        },
+        "score": 43,
+        "delta": 0,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 224,
+            "shift": -4,
+            "room_changed": false,
+            "room_index": 11
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-11-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 247,
+      "target_size": 72,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 72,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 247,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 72,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 247,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-11-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 247,
+      "target_size": 72,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 72,
+          "distance": 1
+        },
+        "score": 48,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 247,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 72,
+          "distance": 1
+        },
+        "score": 48,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 247,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-12-room",
+      "instance": "comp02",
+      "outage": "room",
+      "index": 271,
+      "target_size": 80,
+      "direct_options": 4,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 80,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 271,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 80,
+          "distance": 0
+        },
+        "score": 44,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 271,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp02-12-teacher",
+      "instance": "comp02",
+      "outage": "teacher",
+      "index": 271,
+      "target_size": 80,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 3,
+          "changed": 3,
+          "student_periods": 286,
+          "distance": 5
+        },
+        "score": 67,
+        "delta": 24,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 22,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 258,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 7
+          },
+          {
+            "index": 260,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 4
+          },
+          {
+            "index": 271,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-01-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 10,
+      "target_size": 30,
+      "direct_options": 4,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 30,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 10,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 30,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 10,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-01-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 10,
+      "target_size": 30,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 3,
+          "changed": 3,
+          "student_periods": 90,
+          "distance": 8
+        },
+        "score": 81,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 0,
+            "shift": 4,
+            "room_changed": true,
+            "room_index": 1
+          },
+          {
+            "index": 10,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 44,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-02-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 31,
+      "target_size": 205,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 205,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 31,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 205,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 31,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-02-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 31,
+      "target_size": 205,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 16,
+          "changed": 16,
+          "student_periods": 1144,
+          "distance": 25
+        },
+        "score": 141,
+        "delta": 65,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 60,
+          "stability": 5
+        },
+        "moves": [
+          {
+            "index": 0,
+            "shift": 4,
+            "room_changed": true,
+            "room_index": 1
+          },
+          {
+            "index": 17,
+            "shift": 1,
+            "room_changed": true,
+            "room_index": 0
+          },
+          {
+            "index": 18,
+            "shift": 1,
+            "room_changed": true,
+            "room_index": 7
+          },
+          {
+            "index": 20,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 15
+          },
+          {
+            "index": 21,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 1
+          },
+          {
+            "index": 24,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 0
+          },
+          {
+            "index": 25,
+            "shift": 1,
+            "room_changed": true,
+            "room_index": 9
+          },
+          {
+            "index": 26,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 4
+          },
+          {
+            "index": 27,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 11
+          },
+          {
+            "index": 29,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 30,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 0
+          },
+          {
+            "index": 31,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 7
+          },
+          {
+            "index": 32,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 9
+          },
+          {
+            "index": 36,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 14
+          },
+          {
+            "index": 41,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 11
+          },
+          {
+            "index": 44,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-03-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 52,
+      "target_size": 130,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 52,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 13
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 52,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 13
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-03-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 52,
+      "target_size": 130,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 87,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 52,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 87,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 52,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-04-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 73,
+      "target_size": 325,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 325,
+          "distance": 2
+        },
+        "score": 88,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 73,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 15
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 325,
+          "distance": 2
+        },
+        "score": 88,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 73,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-04-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 73,
+      "target_size": 325,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 325,
+          "distance": 2
+        },
+        "score": 88,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 73,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 15
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 325,
+          "distance": 2
+        },
+        "score": 88,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 73,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-05-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 94,
+      "target_size": 44,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 44,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 94,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 44,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 94,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-05-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 94,
+      "target_size": 44,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 56,
+          "distance": 8
+        },
+        "score": 84,
+        "delta": 8,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 51,
+            "shift": 4,
+            "room_changed": false,
+            "room_index": 6
+          },
+          {
+            "index": 94,
+            "shift": -4,
+            "room_changed": false,
+            "room_index": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-06-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 115,
+      "target_size": 130,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 89,
+        "delta": 13,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 115,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 89,
+        "delta": 13,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 115,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 14
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-06-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 115,
+      "target_size": 130,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 89,
+        "delta": 13,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 115,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 89,
+        "delta": 13,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 115,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-07-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 135,
+      "target_size": 160,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 224,
+          "distance": 1
+        },
+        "score": 84,
+        "delta": 8,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 135,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 14
+          },
+          {
+            "index": 143,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 10
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-07-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 135,
+      "target_size": 160,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 5,
+          "changed": 5,
+          "student_periods": 323,
+          "distance": 9
+        },
+        "score": 91,
+        "delta": 15,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 3
+        },
+        "moves": [
+          {
+            "index": 128,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 2
+          },
+          {
+            "index": 135,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 7
+          },
+          {
+            "index": 144,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 11
+          },
+          {
+            "index": 160,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 10
+          },
+          {
+            "index": 163,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 13
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-08-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 156,
+      "target_size": 100,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 3
+        },
+        "score": 79,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 156,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 3
+        },
+        "score": 79,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 156,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-08-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 156,
+      "target_size": 100,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 3
+        },
+        "score": 79,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 156,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 3
+        },
+        "score": 79,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 156,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-09-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 177,
+      "target_size": 50,
+      "direct_options": 11,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 177,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 177,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-09-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 177,
+      "target_size": 50,
+      "direct_options": 7,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 79,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 177,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 5
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 79,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 177,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-10-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 198,
+      "target_size": 130,
+      "direct_options": 6,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 198,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 198,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-10-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 198,
+      "target_size": 130,
+      "direct_options": 4,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 2
+        },
+        "score": 88,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 198,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 12
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 2
+        },
+        "score": 88,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 198,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 12
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-11-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 219,
+      "target_size": 30,
+      "direct_options": 39,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 30,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 219,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 30,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 219,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-11-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 219,
+      "target_size": 30,
+      "direct_options": 32,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 30,
+          "distance": 2
+        },
+        "score": 76,
+        "delta": 0,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 219,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 3
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 30,
+          "distance": 2
+        },
+        "score": 76,
+        "delta": 0,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 219,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-12-room",
+      "instance": "comp03",
+      "outage": "room",
+      "index": 240,
+      "target_size": 50,
+      "direct_options": 15,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 240,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 5
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 77,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 240,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp03-12-teacher",
+      "instance": "comp03",
+      "outage": "teacher",
+      "index": 240,
+      "target_size": 50,
+      "direct_options": 8,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 78,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 240,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 78,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 240,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-01-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 11,
+      "target_size": 3,
+      "direct_options": 20,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 3,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 11,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 2
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 3,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 11,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 2
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-01-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 11,
+      "target_size": 3,
+      "direct_options": 13,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 3,
+          "distance": 1
+        },
+        "score": 40,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 11,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 3,
+          "distance": 1
+        },
+        "score": 40,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 11,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-02-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 35,
+      "target_size": 76,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 168,
+          "distance": 2
+        },
+        "score": 42,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 35,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 9
+          },
+          {
+            "index": 36,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-02-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 35,
+      "target_size": 76,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 152,
+          "distance": 3
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 14,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 10
+          },
+          {
+            "index": 35,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 10
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-03-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 59,
+      "target_size": 76,
+      "direct_options": 8,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 76,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 59,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 12
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 76,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 59,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 12
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-03-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 59,
+      "target_size": 76,
+      "direct_options": 6,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 76,
+          "distance": 4
+        },
+        "score": 42,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 59,
+            "shift": 4,
+            "room_changed": false,
+            "room_index": 10
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 76,
+          "distance": 4
+        },
+        "score": 42,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 59,
+            "shift": 4,
+            "room_changed": false,
+            "room_index": 10
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-04-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 83,
+      "target_size": 70,
+      "direct_options": 8,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 70,
+          "distance": 2
+        },
+        "score": 49,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 83,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 12
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 70,
+          "distance": 2
+        },
+        "score": 40,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 83,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 10
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-04-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 83,
+      "target_size": 70,
+      "direct_options": 8,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 70,
+          "distance": 2
+        },
+        "score": 49,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 83,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 12
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 70,
+          "distance": 2
+        },
+        "score": 49,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 83,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 12
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-05-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 107,
+      "target_size": 125,
+      "direct_options": 6,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 125,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 107,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 125,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 107,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-05-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 107,
+      "target_size": 125,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 125,
+          "distance": 4
+        },
+        "score": 47,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 107,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 125,
+          "distance": 4
+        },
+        "score": 47,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 107,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-06-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 131,
+      "target_size": 30,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 48,
+          "distance": 1
+        },
+        "score": 41,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 128,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 0
+          },
+          {
+            "index": 131,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-06-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 131,
+      "target_size": 30,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 5,
+          "changed": 5,
+          "student_periods": 323,
+          "distance": 5
+        },
+        "score": 45,
+        "delta": 7,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 3
+        },
+        "moves": [
+          {
+            "index": 112,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 14
+          },
+          {
+            "index": 119,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 12
+          },
+          {
+            "index": 131,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 1
+          },
+          {
+            "index": 134,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 2
+          },
+          {
+            "index": 135,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 13
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-07-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 154,
+      "target_size": 121,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 121,
+          "distance": 3
+        },
+        "score": 43,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 154,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 121,
+          "distance": 3
+        },
+        "score": 43,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 154,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-07-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 154,
+      "target_size": 121,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 121,
+          "distance": 3
+        },
+        "score": 43,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 154,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 121,
+          "distance": 3
+        },
+        "score": 43,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 154,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-08-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 178,
+      "target_size": 70,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 70,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 178,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 70,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 178,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-08-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 178,
+      "target_size": 70,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 170,
+          "distance": 6
+        },
+        "score": 44,
+        "delta": 6,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 178,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 16
+          },
+          {
+            "index": 225,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 11
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-09-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 202,
+      "target_size": 13,
+      "direct_options": 18,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 13,
+          "distance": 2
+        },
+        "score": 40,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 202,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "FEASIBLE",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 13,
+          "distance": 2
+        },
+        "score": 45,
+        "delta": 7,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 202,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-09-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 202,
+      "target_size": 13,
+      "direct_options": 18,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 13,
+          "distance": 2
+        },
+        "score": 40,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 202,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 13,
+          "distance": 2
+        },
+        "score": 40,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 202,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-10-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 226,
+      "target_size": 80,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 80,
+          "distance": 3
+        },
+        "score": 46,
+        "delta": 8,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 226,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 14
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 80,
+          "distance": 3
+        },
+        "score": 47,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 226,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-10-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 226,
+      "target_size": 80,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 80,
+          "distance": 3
+        },
+        "score": 46,
+        "delta": 8,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 226,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 14
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 80,
+          "distance": 3
+        },
+        "score": 46,
+        "delta": 8,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 226,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 14
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-11-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 250,
+      "target_size": 5,
+      "direct_options": 11,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 5,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 250,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 5,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 250,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-11-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 250,
+      "target_size": 5,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 115,
+          "distance": 4
+        },
+        "score": 59,
+        "delta": 21,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 20,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 250,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 0
+          },
+          {
+            "index": 270,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-12-room",
+      "instance": "comp04",
+      "outage": "room",
+      "index": 274,
+      "target_size": 60,
+      "direct_options": 21,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 60,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 274,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 60,
+          "distance": 0
+        },
+        "score": 39,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 274,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp04-12-teacher",
+      "instance": "comp04",
+      "outage": "teacher",
+      "index": 274,
+      "target_size": 60,
+      "direct_options": 18,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 60,
+          "distance": 1
+        },
+        "score": 42,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 274,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 13
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 60,
+          "distance": 1
+        },
+        "score": 42,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 274,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 13
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-01-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 6,
+      "target_size": 50,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 6,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 2
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 6,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 2
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-01-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 6,
+      "target_size": 50,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 90,
+          "distance": 4
+        },
+        "score": 325,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 6,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 7
+          },
+          {
+            "index": 21,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-02-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 19,
+      "target_size": 60,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 60,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 19,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 4
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 60,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 19,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-02-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 19,
+      "target_size": 60,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 60,
+          "distance": 1
+        },
+        "score": 320,
+        "delta": 6,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 19,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 60,
+          "distance": 1
+        },
+        "score": 320,
+        "delta": 6,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 19,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-03-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 31,
+      "target_size": 10,
+      "direct_options": 15,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 10,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 31,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 10,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 31,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-03-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 31,
+      "target_size": 10,
+      "direct_options": 11,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 10,
+          "distance": 1
+        },
+        "score": 314,
+        "delta": 0,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 31,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 8
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 10,
+          "distance": 1
+        },
+        "score": 314,
+        "delta": 0,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 31,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-04-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 44,
+      "target_size": 30,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 30,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 44,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 30,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 44,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-04-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 44,
+      "target_size": 30,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 7,
+          "changed": 7,
+          "student_periods": 1100,
+          "distance": 7
+        },
+        "score": 485,
+        "delta": 171,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 170,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 36,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 4
+          },
+          {
+            "index": 38,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 39,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 41,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 8
+          },
+          {
+            "index": 44,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 1
+          },
+          {
+            "index": 45,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 2
+          },
+          {
+            "index": 46,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-05-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 57,
+      "target_size": 100,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      }
+    },
+    {
+      "case": "comp05-05-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 57,
+      "target_size": 100,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 11,
+          "changed": 11,
+          "student_periods": 1620,
+          "distance": 34
+        },
+        "score": 557,
+        "delta": 243,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 242,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 35,
+            "shift": 3,
+            "room_changed": false,
+            "room_index": 0
+          },
+          {
+            "index": 36,
+            "shift": 4,
+            "room_changed": false,
+            "room_index": 4
+          },
+          {
+            "index": 37,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 1
+          },
+          {
+            "index": 38,
+            "shift": 4,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 56,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 1
+          },
+          {
+            "index": 57,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 0
+          },
+          {
+            "index": 58,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 63,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 64,
+            "shift": -4,
+            "room_changed": false,
+            "room_index": 4
+          },
+          {
+            "index": 66,
+            "shift": -4,
+            "room_changed": false,
+            "room_index": 6
+          },
+          {
+            "index": 67,
+            "shift": -4,
+            "room_changed": false,
+            "room_index": 7
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-06-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 69,
+      "target_size": 20,
+      "direct_options": 16,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 69,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 0
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 69,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-06-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 69,
+      "target_size": 20,
+      "direct_options": 10,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 3
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 69,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 2
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 3
+        },
+        "score": 315,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 69,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 2
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-07-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 82,
+      "target_size": 440,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      }
+    },
+    {
+      "case": "comp05-07-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 82,
+      "target_size": 440,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      }
+    },
+    {
+      "case": "comp05-08-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 95,
+      "target_size": 130,
+      "direct_options": 4,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 327,
+        "delta": 13,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 95,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 327,
+        "delta": 13,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 95,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-08-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 95,
+      "target_size": 130,
+      "direct_options": 4,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 327,
+        "delta": 13,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 95,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 130,
+          "distance": 3
+        },
+        "score": 327,
+        "delta": 13,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 95,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-09-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 107,
+      "target_size": 370,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 5,
+          "changed": 5,
+          "student_periods": 750,
+          "distance": 11
+        },
+        "score": 375,
+        "delta": 61,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 60,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 100,
+            "shift": 5,
+            "room_changed": true,
+            "room_index": 0
+          },
+          {
+            "index": 101,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 0
+          },
+          {
+            "index": 106,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 0
+          },
+          {
+            "index": 107,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 108,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-09-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 107,
+      "target_size": 370,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 3,
+          "changed": 3,
+          "student_periods": 540,
+          "distance": 9
+        },
+        "score": 348,
+        "delta": 34,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 34,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 100,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 101,
+            "shift": 5,
+            "room_changed": false,
+            "room_index": 0
+          },
+          {
+            "index": 107,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-10-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 120,
+      "target_size": 150,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 2,
+          "student_periods": 240,
+          "distance": 0
+        },
+        "score": 316,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 120,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 4
+          },
+          {
+            "index": 121,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-10-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 120,
+      "target_size": 150,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 3,
+          "changed": 3,
+          "student_periods": 590,
+          "distance": 6
+        },
+        "score": 364,
+        "delta": 50,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 50,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 111,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 112,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 0
+          },
+          {
+            "index": 120,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-11-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 133,
+      "target_size": 170,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 310,
+          "distance": 2
+        },
+        "score": 331,
+        "delta": 17,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 16,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 131,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 3
+          },
+          {
+            "index": 133,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-11-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 133,
+      "target_size": 170,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 320,
+          "distance": 2
+        },
+        "score": 368,
+        "delta": 54,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 54,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 130,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 4
+          },
+          {
+            "index": 133,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp05-12-room",
+      "instance": "comp05",
+      "outage": "room",
+      "index": 145,
+      "target_size": 110,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      }
+    },
+    {
+      "case": "comp05-12-teacher",
+      "instance": "comp05",
+      "outage": "teacher",
+      "index": 145,
+      "target_size": 110,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      }
+    },
+    {
+      "case": "comp06-01-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 15,
+      "target_size": 50,
+      "direct_options": 9,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 15,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 15,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-01-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 15,
+      "target_size": 50,
+      "direct_options": 8,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 45,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 15,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 2
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 1
+        },
+        "score": 45,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 15,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 2
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-02-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 45,
+      "target_size": 25,
+      "direct_options": 2,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 25,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 45,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 4
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 25,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 45,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-02-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 45,
+      "target_size": 25,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 50,
+          "distance": 3
+        },
+        "score": 45,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 12,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 17
+          },
+          {
+            "index": 45,
+            "shift": -2,
+            "room_changed": false,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-03-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 75,
+      "target_size": 145,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 145,
+          "distance": 3
+        },
+        "score": 62,
+        "delta": 21,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 20,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 75,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 145,
+          "distance": 3
+        },
+        "score": 62,
+        "delta": 21,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 20,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 75,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-03-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 75,
+      "target_size": 145,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 145,
+          "distance": 3
+        },
+        "score": 62,
+        "delta": 21,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 20,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 75,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 145,
+          "distance": 3
+        },
+        "score": 62,
+        "delta": 21,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 20,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 75,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-04-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 105,
+      "target_size": 20,
+      "direct_options": 11,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 2
+        },
+        "score": 52,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 105,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 2
+        },
+        "score": 43,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 105,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-04-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 105,
+      "target_size": 20,
+      "direct_options": 11,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 2
+        },
+        "score": 52,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 105,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 2
+        },
+        "score": 52,
+        "delta": 11,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 105,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-05-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 135,
+      "target_size": 100,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 135,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 135,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-05-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 135,
+      "target_size": 100,
+      "direct_options": 2,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 4
+        },
+        "score": 50,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 135,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 10
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 4
+        },
+        "score": 50,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 8,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 135,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 10
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-06-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 165,
+      "target_size": 100,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 3
+        },
+        "score": 46,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 165,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 3
+        },
+        "score": 46,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 165,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 11
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-06-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 165,
+      "target_size": 100,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 3
+        },
+        "score": 46,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 165,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 100,
+          "distance": 3
+        },
+        "score": 46,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 165,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-07-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 195,
+      "target_size": 83,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 150,
+          "distance": 3
+        },
+        "score": 49,
+        "delta": 8,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 195,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 14
+          },
+          {
+            "index": 205,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-07-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 195,
+      "target_size": 83,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 3,
+          "changed": 3,
+          "student_periods": 360,
+          "distance": 3
+        },
+        "score": 48,
+        "delta": 7,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 191,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 15
+          },
+          {
+            "index": 195,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 9
+          },
+          {
+            "index": 209,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-08-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 225,
+      "target_size": 50,
+      "direct_options": 3,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 225,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 225,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-08-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 225,
+      "target_size": 50,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 80,
+          "distance": 2
+        },
+        "score": 43,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 225,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 13
+          },
+          {
+            "index": 256,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-09-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 255,
+      "target_size": 78,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 3,
+          "student_periods": 158,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 255,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 12
+          },
+          {
+            "index": 256,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          },
+          {
+            "index": 262,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 13
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-09-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 255,
+      "target_size": 78,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 106,
+          "distance": 4
+        },
+        "score": 49,
+        "delta": 8,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 221,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 0
+          },
+          {
+            "index": 255,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-10-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 285,
+      "target_size": 30,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "FEASIBLE",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 40,
+          "distance": 4
+        },
+        "score": 45,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 285,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 0
+          },
+          {
+            "index": 290,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 7
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-10-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 285,
+      "target_size": 30,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 60,
+          "distance": 4
+        },
+        "score": 43,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 256,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 7
+          },
+          {
+            "index": 285,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-11-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 315,
+      "target_size": 145,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 145,
+          "distance": 2
+        },
+        "score": 53,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 315,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 14
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 145,
+          "distance": 2
+        },
+        "score": 53,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 315,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 14
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-11-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 315,
+      "target_size": 145,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 145,
+          "distance": 2
+        },
+        "score": 53,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 315,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 14
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 145,
+          "distance": 2
+        },
+        "score": 53,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 12,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 315,
+            "shift": 2,
+            "room_changed": false,
+            "room_index": 14
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-12-room",
+      "instance": "comp06",
+      "outage": "room",
+      "index": 345,
+      "target_size": 40,
+      "direct_options": 8,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 40,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 345,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 4
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 40,
+          "distance": 0
+        },
+        "score": 42,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 345,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp06-12-teacher",
+      "instance": "comp06",
+      "outage": "teacher",
+      "index": 345,
+      "target_size": 40,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 40,
+          "distance": 1
+        },
+        "score": 43,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 345,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 12
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 40,
+          "distance": 1
+        },
+        "score": 43,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 345,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 12
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-01-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 18,
+      "target_size": 99,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 199,
+          "distance": 3
+        },
+        "score": 25,
+        "delta": 6,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 9,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 11
+          },
+          {
+            "index": 18,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 10
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-01-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 18,
+      "target_size": 99,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 3,
+          "changed": 3,
+          "student_periods": 315,
+          "distance": 9
+        },
+        "score": 55,
+        "delta": 36,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 34,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 0,
+            "shift": 4,
+            "room_changed": true,
+            "room_index": 11
+          },
+          {
+            "index": 4,
+            "shift": 4,
+            "room_changed": false,
+            "room_index": 6
+          },
+          {
+            "index": 18,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 11
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-02-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 54,
+      "target_size": 105,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 2,
+          "student_periods": 195,
+          "distance": 1
+        },
+        "score": 25,
+        "delta": 6,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 52,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 12
+          },
+          {
+            "index": 54,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 11
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-02-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 54,
+      "target_size": 105,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 205,
+          "distance": 6
+        },
+        "score": 24,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 1,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 10
+          },
+          {
+            "index": 54,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 10
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-03-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 90,
+      "target_size": 8,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 8,
+          "distance": 0
+        },
+        "score": 20,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 90,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 8,
+          "distance": 0
+        },
+        "score": 20,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 90,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-03-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 90,
+      "target_size": 8,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 31,
+          "distance": 4
+        },
+        "score": 21,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 90,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 2
+          },
+          {
+            "index": 127,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-04-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 126,
+      "target_size": 20,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 2
+        },
+        "score": 22,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 126,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "FEASIBLE",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 2
+        },
+        "score": 22,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 126,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-04-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 126,
+      "target_size": 20,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 2
+        },
+        "score": 22,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 126,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 2
+        },
+        "score": 22,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 126,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-05-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 162,
+      "target_size": 20,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 4
+        },
+        "score": 22,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 162,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "FEASIBLE",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 4
+        },
+        "score": 22,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 162,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 15
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-05-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 162,
+      "target_size": 20,
+      "direct_options": 5,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 4
+        },
+        "score": 22,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 162,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 20,
+          "distance": 4
+        },
+        "score": 22,
+        "delta": 3,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 162,
+            "shift": -4,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-06-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 198,
+      "target_size": 147,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 147,
+          "distance": 3
+        },
+        "score": 44,
+        "delta": 25,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 24,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 198,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 18
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 147,
+          "distance": 3
+        },
+        "score": 44,
+        "delta": 25,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 24,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 198,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 18
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-06-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 198,
+      "target_size": 147,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 147,
+          "distance": 3
+        },
+        "score": 44,
+        "delta": 25,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 24,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 198,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 18
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 147,
+          "distance": 3
+        },
+        "score": 44,
+        "delta": 25,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 24,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 198,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 18
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-07-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 235,
+      "target_size": 90,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "FEASIBLE",
+        "metrics": {
+          "retimed": 1,
+          "changed": 3,
+          "student_periods": 118,
+          "distance": 3
+        },
+        "score": 24,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 235,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 10
+          },
+          {
+            "index": 249,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 8
+          },
+          {
+            "index": 250,
+            "shift": -3,
+            "room_changed": false,
+            "room_index": 8
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-07-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 235,
+      "target_size": 90,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 170,
+          "distance": 6
+        },
+        "score": 31,
+        "delta": 12,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 179,
+            "shift": 3,
+            "room_changed": true,
+            "room_index": 11
+          },
+          {
+            "index": 235,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 16
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-08-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 271,
+      "target_size": 99,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 3,
+          "student_periods": 199,
+          "distance": 4
+        },
+        "score": 24,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 3
+        },
+        "moves": [
+          {
+            "index": 271,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 17
+          },
+          {
+            "index": 274,
+            "shift": 4,
+            "room_changed": true,
+            "room_index": 11
+          },
+          {
+            "index": 345,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-08-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 271,
+      "target_size": 99,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 5,
+          "changed": 5,
+          "student_periods": 494,
+          "distance": 9
+        },
+        "score": 34,
+        "delta": 15,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 10,
+          "stability": 5
+        },
+        "moves": [
+          {
+            "index": 271,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 12
+          },
+          {
+            "index": 272,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 11
+          },
+          {
+            "index": 307,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 9
+          },
+          {
+            "index": 308,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 16
+          },
+          {
+            "index": 317,
+            "shift": 1,
+            "room_changed": true,
+            "room_index": 2
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-09-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 307,
+      "target_size": 85,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 3,
+          "student_periods": 195,
+          "distance": 2
+        },
+        "score": 24,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 2,
+          "stability": 3
+        },
+        "moves": [
+          {
+            "index": 306,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 11
+          },
+          {
+            "index": 307,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 17
+          },
+          {
+            "index": 345,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-09-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 307,
+      "target_size": 85,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 3,
+          "student_periods": 185,
+          "distance": 6
+        },
+        "score": 28,
+        "delta": 9,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 6,
+          "stability": 3
+        },
+        "moves": [
+          {
+            "index": 274,
+            "shift": 4,
+            "room_changed": true,
+            "room_index": 11
+          },
+          {
+            "index": 307,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 17
+          },
+          {
+            "index": 345,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-10-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 343,
+      "target_size": 50,
+      "direct_options": 1,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 20,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 343,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 50,
+          "distance": 0
+        },
+        "score": 20,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 343,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-10-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 343,
+      "target_size": 50,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "FEASIBLE",
+        "metrics": {
+          "retimed": 4,
+          "changed": 5,
+          "student_periods": 325,
+          "distance": 10
+        },
+        "score": 39,
+        "delta": 20,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 16,
+          "stability": 4
+        },
+        "moves": [
+          {
+            "index": 274,
+            "shift": 4,
+            "room_changed": true,
+            "room_index": 11
+          },
+          {
+            "index": 295,
+            "shift": 1,
+            "room_changed": false,
+            "room_index": 12
+          },
+          {
+            "index": 307,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 17
+          },
+          {
+            "index": 343,
+            "shift": -3,
+            "room_changed": true,
+            "room_index": 12
+          },
+          {
+            "index": 345,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-11-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 379,
+      "target_size": 15,
+      "direct_options": 23,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 15,
+          "distance": 1
+        },
+        "score": 23,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 379,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 19
+          }
+        ]
+      },
+      "full": {
+        "status": "FEASIBLE",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 15,
+          "distance": 1
+        },
+        "score": 24,
+        "delta": 5,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 379,
+            "shift": -1,
+            "room_changed": true,
+            "room_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-11-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 379,
+      "target_size": 15,
+      "direct_options": 23,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 15,
+          "distance": 1
+        },
+        "score": 23,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 379,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 19
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 1,
+          "changed": 1,
+          "student_periods": 15,
+          "distance": 1
+        },
+        "score": 23,
+        "delta": 4,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 4,
+          "stability": 0
+        },
+        "moves": [
+          {
+            "index": 379,
+            "shift": -1,
+            "room_changed": false,
+            "room_index": 19
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-12-room",
+      "instance": "comp07",
+      "outage": "room",
+      "index": 415,
+      "target_size": 24,
+      "direct_options": 4,
+      "direct": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 24,
+          "distance": 0
+        },
+        "score": 20,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 415,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 0,
+          "changed": 1,
+          "student_periods": 24,
+          "distance": 0
+        },
+        "score": 20,
+        "delta": 1,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 1
+        },
+        "moves": [
+          {
+            "index": 415,
+            "shift": 0,
+            "room_changed": true,
+            "room_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "comp07-12-teacher",
+      "instance": "comp07",
+      "outage": "teacher",
+      "index": 415,
+      "target_size": 24,
+      "direct_options": 0,
+      "direct": {
+        "status": "INFEASIBLE",
+        "metrics": null,
+        "delta": null
+      },
+      "full": {
+        "status": "OPTIMAL",
+        "metrics": {
+          "retimed": 2,
+          "changed": 2,
+          "student_periods": 32,
+          "distance": 4
+        },
+        "score": 21,
+        "delta": 2,
+        "term_deltas": {
+          "capacity": 0,
+          "days": 0,
+          "compactness": 0,
+          "stability": 2
+        },
+        "moves": [
+          {
+            "index": 382,
+            "shift": 2,
+            "room_changed": true,
+            "room_index": 1
+          },
+          {
+            "index": 415,
+            "shift": -2,
+            "room_changed": true,
+            "room_index": 6
+          }
+        ]
+      }
+    }
+  ]
+}

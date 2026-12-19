@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>924 次停用模拟 · 课表修复实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#142f3a;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1150px;margin:auto;padding:0 32px}
+header{background:#113543;color:#fff;padding:24px 0 35px}
+.brand,.line,.tools,.row,.pair,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:650;letter-spacing:.05em;color:#82e4ca}
+.brand svg{width:27px;height:27px}
+.line,.key{justify-content:space-between}
+h1{font-size:clamp(25px,4vw,40px);letter-spacing:-.03em;margin:24px 0 6px;line-height:1.3}
+h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:16px}
+header p{color:#d0e4e6}small,.muted{font-size:13px;color:#526871}
+button,select{background:#fff;font:inherit;color:inherit;border-radius:8px;border:1px solid #c5d4d4;padding:8px 12px;max-width:100%;height:44px;cursor:pointer}
+button:disabled{opacity:.45}button:hover:not(:disabled){border-color:#158474}select{min-width:0}
+.tools{padding:22px 0;gap:16px 30px}.tools label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+.range{flex:1}input{accent-color:#057662;flex:1;min-width:90px}output{font-weight:650;min-width:54px}
+.board{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+section,article{border:1px solid #dce5e0;border-radius:14px;background:white;padding:24px;min-width:0}
+.lead{font-size:22px;line-height:1.5;margin:10px 0 20px}strong{color:#086c5c}
+.bar{height:26px;display:flex;background:#edf1ef;overflow:hidden;border-radius:5px;margin:7px 0 14px}
+.bar b{height:100%;width:0}
+.dir{background:#27556d}.ext{background:#098473}.over{background:#cf8730}.fail{background:#d5dfdd}
+.key>span{font-size:14px}.key span:before{background:var(--dot);content:"";width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:7px}
+.key{padding:5px 0}.key b{font-size:16px}.note{border-top:1px solid #dae3df;padding-top:14px;margin-top:14px}
+article{background:#e9f3ef;border:1px solid #cddfd9}
+.big{font-size:36px;font-weight:650;letter-spacing:-.04em;line-height:1.25}
+article .pair{gap:25px;margin:20px 0}article h2{font-size:18px}
+.cases{margin:18px 0}.cases .line{gap:8px}.casegrid{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:24px;margin-top:18px}
+.cases select{width:100%;font-size:14px}.pick{display:grid;align-content:start;gap:12px;min-width:0}
+.row button{height:36px;font-size:14px;padding:3px 12px}.row span{font-size:13px}
+#detail{min-width:0;padding-left:22px;border-left:1px solid #dce5e0}
+#detail>*+*{margin-top:10px}#detail h3{overflow-wrap:anywhere}
+.change{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px;border-top:1px solid #e0e7e2;padding-top:8px;font-size:14px;overflow-wrap:anywhere}
+.change span:last-child{color:#086c5c;font-weight:600}.flag{font-weight:600;font-size:14px;color:#814b11}
+footer{margin:18px 0 40px}footer p{margin-top:6px}
+@media(max-width:870px){.board{grid-template-columns:1fr}.tools{gap:12px}.range{flex-basis:100%}}
+@media(max-width:690px){main,header>div{padding:0 14px}article,section{padding:16px}.casegrid{grid-template-columns:1fr}#detail{padding:14px 0 0;border:0;border-top:1px solid #dce5e0}.tools label{width:100%;font-size:14px}.tools select{flex:1}.row button{height:44px}.change{font-size:13px}.big{font-size:28px}.brand{font-size:13px}.lead{font-size:18px}article .pair{gap:20px}}
+@media print{body{background:white}*{print-color-adjust:exact}.row button{display:none}section,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 23h6L21 7h7"/><path d="M2 7h6l13 16h7" stroke="#ffb05f"/></svg> WFLA &nbsp; / &nbsp; 校园运筹研究</div>
+<h1>多调动一节课，能解决多少停用？</h1>
+<p>924 组同日对照 &nbsp; · &nbsp; 所有停用均为模拟事件 &nbsp; · &nbsp; 可离线查阅</p>
+</div></header>
+<main>
+<div class="tools">
+<label>样本<select id="source"><option value="0">合成中学 · 提前通知</option><option value="2">合成中学 · 临上课通知</option><option value="1">公开大学基准 · Udine</option></select></label>
+<label>停用<select id="cause"><option value="">全部类型</option><option value="teacher">教师缺席</option><option value="room">教室停用</option></select></label>
+<label class="range">接受的改动上限<input id="limit" type="range" min="1" max="7" value="2"><output for="limit" id="cap"></output></label>
+</div>
+<div class="board">
+<section>
+<h2>合规且未超上限的候选方案</h2>
+<p class="lead" id="headline" aria-live="polite"></p>
+<div id="bar" class="bar" aria-hidden="true"><b class="dir"></b><b class="ext"></b><b class="over"></b><b class="fail"></b></div>
+<div id="keys"></div>
+<p class="muted note">滑动上限会筛选已记录的候选。超出上限只表示这份方案改动较多，未另行求解带上限的新问题。</p>
+</section>
+<article>
+<h2 id="context"></h2><div class="pair" id="contextNumbers"></div><p id="explain"></p>
+<p id="caution" class="muted note"></p>
+</article>
+</div>
+<section class="cases">
+<div class="line"><h2>逐例查看联动方案</h2><span class="muted">原课次、时间和教室均可在研究记录中核对</span></div>
+<div class="casegrid">
+<div class="pick">
+<select id="group" aria-label="案例类别"><option value="new">联动新增 · 上限内</option><option value="all">全部案例</option><option value="over">已超上限</option><option value="failed">同日无解</option><option value="both">两种方式都可行</option></select>
+<select id="which" aria-label="案例"></select>
+<div class="row"><button id="prev">上一例</button><button id="next">下一例</button><span id="position"></span></div>
+</div>
+<div id="detail" aria-live="polite"></div>
+</div>
+</section>
+<footer class="muted">
+<p>每个案例只关闭一个资源一节。直接调整只能改受影响的课次，联动调整可以移动同一天的其他未锁课次。两种方法都保留教师、学生群体、持续时间和房间容量限制。</p>
+<p>按调时课次、改动课次、学生节次和起始节次位移依次优化。学生节次为涉及人数乘持续节数的总和，同一学生可能重复计入。公共基准采用课程群表示冲突。</p>
+<p>数据出自 benchmarks/school-pairs.json、benchmarks/notice.json 和 benchmarks/udine/results.json。两种通知时间使用同一批 780 个中学案例。页面只展示留存结果，不会上传数据或更改任何课表。</p>
+</footer>
+</main>
+<script type="application/json" id="pairs">__PAIRED_RECORDS__</script>
+<script>
+'use strict';
+const sets=JSON.parse(document.getElementById('pairs').textContent);
+const $=id=>document.getElementById(id);
+const node=(tag,txt,cl='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cl;return n};
+const ok=s=>s==='OPTIMAL'||s==='FEASIBLE';
+const label=s=>({OPTIMAL:'已证最优',FEASIBLE:'可行，未证最优',INFEASIBLE:'范围内无解',UNKNOWN:'未定'})[s];
+const where=(t,r)=>'周'+'一二三四五'[Math.floor(t/9)]+' P'+(t%9+1)+' · '+r;
+let selected=[], subset=[];
+function detail(){
+  const i=$('which').selectedIndex, c=selected[i], box=$('detail');box.replaceChildren();
+  $('prev').disabled=i<=0;$('next').disabled=i<0||i===selected.length-1;
+  $('position').textContent=(i+1)+' / '+selected.length;
+  if(!c){box.append(node('p','这一分类暂时没有案例。可切换到全部案例。','muted'));return}
+  const [id,kind,a,b,time,num,mass,distance,penalty,moves]=c;
+  box.append(node('h3',id+' · '+(kind==='room'?'教室停用':'教师缺席')),
+             node('p','直接调整 '+label(a)+'　 联动调整 '+label(b),'muted'));
+  if(!ok(b)){box.append(node('p',b==='INFEASIBLE'?'固定教学日、人员与其他硬约束时，没有可行修复。放宽规则需要另行授权和验证。':'时限内未确定可行性。'));return}
+  box.append(node('p','调时 '+time+' 课次　改动 '+num+' 课次　涉及 '+mass+' 学生节次　总位移 '+distance+' 节'));
+  if(penalty!==null)box.append(node('p','原赛制罚分变化 '+(penalty>0?'+':'')+penalty+' · 正值代表变差','flag'));
+  if(num>+$('limit').value)box.append(node('p','这份方案超出了当前改动上限。','flag'));
+  for(const [k,a,r,t,s] of moves){
+    const pieces=penalty===null?[k,where(a,r),'→ '+where(t,s)]:['课次索引 '+k,(a<0?'提前 '+(-a)+' 节':a>0?'推迟 '+a+' 节':'时间不变'),r?'换教室':'教室不变'];
+    const row=node('div','','change');row.append(...pieces.map(x=>node('span',x)));box.append(row);
+  }
+}
+function choose(){
+  const cap=+$('limit').value;
+  const lookup={all:()=>true,new:c=>!ok(c[2])&&ok(c[3])&&c[5]<=cap,over:c=>ok(c[3])&&c[5]>cap,failed:c=>c[3]==='INFEASIBLE',both:c=>ok(c[2])&&ok(c[3])};
+  selected=subset.filter(lookup[$('group').value]);
+  const pick=$('which');pick.replaceChildren();
+  for(const c of selected)pick.add(new Option(c[0]+' · '+(c[1]==='room'?'教室':'教师')));
+  pick.disabled=!selected.length;detail();
+}
+function draw(){
+  const sample=+$('source').value, which=sample===1;
+  subset=sets[sample].filter(c=>!$('cause').value||c[1]===$('cause').value);
+  const max=Math.max(...subset.map(c=>c[5]||0));
+  $('limit').max=max;const cap=+$('limit').value;$('cap').textContent=cap+' 课次';
+  const direct=subset.filter(c=>ok(c[2])).length, full=subset.filter(c=>ok(c[3])),accepted=full.filter(c=>c[5]<=cap);
+  const n=subset.length,m=accepted.length;
+  const lines=[['只改受影响课次即可',direct,'#27556d'],['允许联动后新增',m-direct,'#098473'],['候选超出改动上限',full.length-m,'#cf8730'],['同日无解',n-full.length,'#d5dfdd']];
+  $('headline').replaceChildren('在 '+n+' 例中，从 '+direct+' 例增至 ',node('strong',m+' 例'),'。');
+  $('keys').replaceChildren();
+  lines.forEach(([txt,value,color],i)=>{
+    $('bar').children[i].style.width=value/n*100+'%';
+    const row=node('div','','key');row.style.setProperty('--dot',color);
+    row.append(node('span',txt),node('b',value+' 例'));$('keys').append(row);
+  });
+  const stats=which?[[full.filter(c=>c[8]>0).length,'原赛制罚分上升'],[full.filter(c=>c[3]==='FEASIBLE').length,'可行但未证最优']]:
+    ['teacher','room'].map(k=>[accepted.filter(c=>c[1]===k&&!ok(c[2])).length,k==='teacher'?'教师停用新增':'教室停用新增']);
+  $('context').textContent=which?'全部 '+full.length+' 份合规方案的代价':'改动上限内，联动帮到了谁？';
+  $('contextNumbers').replaceChildren();
+  for(const [v,txt] of stats){const d=node('div','');d.append(node('div',v+' 例','big'),node('small',txt));$('contextNumbers').append(d)}
+  $('explain').textContent=which?'原赛制还考虑课表紧凑度、教室稳定性等。满足硬约束、少改动的方案仍可能损失这些质量。':'把上限放到 '+max+' 课次，可覆盖已找到的 '+full.length+' 个同日方案。符合当前上限的占全部停用案例的 '+(100*m/n).toFixed(1)+'%。';
+  $('caution').textContent=which?'六份课表属于同一公开基准系列。罚分按 UD2 规则复算，计数包含超出上限的候选。':'这一组来自一张固定的合成中学课表。每个学科课次的第一节分别测试，两类停用等权，未按现实频率加权。';
+  if(sample===2)$('caution').textContent='同一批合成中学案例，临上课才知停用。锁住之前开始的课，禁止把课移回过去。全天可调时有 643 个方案，加上时间限制后剩 547 个。';
+  choose();
+}
+$('source').onchange=$('cause').onchange=$('limit').oninput=draw;
+$('group').onchange=choose;$('which').onchange=detail;
+$('prev').onclick=()=>{$('which').selectedIndex--;detail()};
+$('next').onclick=()=>{$('which').selectedIndex++;detail()};
+draw();
+</script>
+</body>
+</html>
