@@ -1,0 +1,46 @@
+<details class="panel controls" {{ 'open' if error }}><summary>编辑输入与重新计算</summary>
+<form method="post" enctype="multipart/form-data" id="model">
+<input type="hidden" name="csrf" value="{{ csrf_token }}">
+<p>{% if kind=='route' %}时间以铃声为零点、30 秒为单位填写秒数。修改 delays 比较不同偏移。权重逐格填写相似基线日 D + S 均值。{% else %}仅用匿名代号。展开下方数据表修改字段，或直接编辑 JSON。{% endif %}导入文件时优先使用文件内容。</p>
+<div id="fields"></div>
+<label for="payload">输入 JSON</label>
+<textarea id="payload" name="payload" spellcheck="false" rows="13">{{ payload }}</textarea>
+<div class="actions">
+<label>导入 <input type="file" name="case" accept=".json,application/json"></label>
+<button>重新计算</button><button class="ghost" type="button" data-save>保存输入</button><a href="/lab/{{ kind }}">恢复示例</a></div>
+</form></details>
+{% if output and kind=='route' %}
+{% set rows=output.valid %}
+{% if rows %}
+<div class="route-best"><div class="eyebrow">最小化最坏分值 &nbsp; / &nbsp; {{ output.ties|length }} 个最优顺序</div>
+<div class="order">{% for name in rows[0].order %}<b>{{ name }}</b>{% if not loop.last %}{{ icon('arrow') }}{% endif %}{% endfor %}</div>
+<p>最坏重叠分 <strong>{{ '%g'|format(output.best) }}</strong> &nbsp; · &nbsp; {{ rows|length }} 种可行 &nbsp; · &nbsp; {{ output.rejected|length }} 种排除</p></div>
+{% else %}<p class="warn">所有顺序都违反至少一项限制，请复核时窗、转场和偏移情形。</p>{% endif %}
+{% set comparison=[] %}
+{% for item in rows %}
+{% set r={'顺序':item.order|join(' → '), '原流程':'是' if item.baseline else '否'} %}
+{% for delay in output.delays %}{% set _=r.update({('%+d 秒'|format(delay)):item.scores[loop.index0]}) %}{% endfor %}
+{% set _=r.update({'最坏分':item.worst, '最优':'✓' if item.worst==output.best else ''}) %}
+{% set _=comparison.append(r) %}{% endfor %}
+{{ table('整条路线偏移后的得分',comparison,'replay') }}
+{% if output.rejected %}<details class="panel"><summary>查看 {{ output.rejected|length }} 个不可行顺序与原因</summary>
+{% for row in output.rejected[:80] %}<p>{{ row.order|join(' → ') }} &nbsp; · &nbsp; {{ row.reason }}</p>{% endfor %}
+{% if output.rejected|length>80 %}<p>其余记录请下载结果 JSON。</p>{% endif %}</details>{% endif %}
+{{ table('时窗与每半分钟权重',weights,'weights') }}
+<p>同分时保留可行的原流程。模型只枚举单人按指定时刻出发、站间不等待的顺序，不判断交接点是否获准。重叠分下降不能推断实际拥堵改善。</p>
+{% elif output %}
+{% set cards=output.metrics.items()|list %}{{ stats(cards[:4]) }}
+<p class="{{ 'notice' if output.status in ('OPTIMAL','FEASIBLE') else 'warn' }}">{{ {'OPTIMAL':'给定约束和目标下已证明最优','FEASIBLE':'找到可行方案，未证明最优','UNKNOWN':'在时限内未得出结论','INFEASIBLE':'给定约束下没有可行方案'}.get(output.status,output.status) }} · {{ output.status }}</p>
+{% for message in output.warnings %}<p class="warn">{{ message }}</p>{% endfor %}
+{{ table('方案对照',output.comparison,kind ~ '-comparison') }}{{ table('分配明细',output.rows,kind) }}
+{% if kind=='exams' and output.details.conflicts %}
+{% set conflicts=[] %}{% for r in output.details.conflicts %}{% set _=conflicts.append({'科目甲':r.exam_a,'科目乙':r.exam_b,'共同考生':r.common}) %}{% endfor %}
+{{ table('共同考生冲突表',conflicts,'exam-conflicts') }}
+{% endif %}
+{% if output.details.waitlists %}
+{% set waiting=[] %}{% for place,items in output.details.waitlists.items() %}{% set _=waiting.append({'场次':place,'候补顺序':items|join('、') or '无'}) %}{% endfor %}
+{{ table('候补记录',waiting,kind ~ '-waitlist') }}
+{% endif %}
+{% if cards|length>4 %}{{ table('补充指标',[dict(cards[4:])],kind ~ '-metrics') }}{% endif %}
+<details class="panel"><summary>完整计算记录</summary><pre>{{ output.details|tojson(indent=2) }}</pre></details>
+{% endif %}

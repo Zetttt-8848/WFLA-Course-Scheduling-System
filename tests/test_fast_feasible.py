@@ -56,6 +56,16 @@ def test_preassigned_264_real_synthetic_fixture():
     actual = {(sid, section["id"]) for section in result["sections"] for sid in section["students"]}
     assert actual == {(r["student"], r["section"]) for r in data["enrollments"]}
     assert sum(r["课型"] == "待安排" for r in timetable_rows(data, result)) == 132
+    from wfla.rehearsal import rehearse
+    tables, report = rehearse(data, result)
+    assert report["source"] == "synthetic"
+    assert len(tables["pairs"]) <= 30
+    assert len(tables["pairs"]) == len(report["accepted"]) + len(report["rejected"])
+    assert all(not row["audit"] for row in report["accepted"])
+    assert all(r["有效OD"] + r["待安排"] == 264 for r in tables["checks"])
+    assert all(r["原地"] + r["同侧"] + r["路线未知"] + r["穿越"] == r["有效OD"] for r in tables["line"])
+    with pytest.raises(ValueError):
+        rehearse(dict(data, students=[]), result)
     courses = {c["id"]: c for c in data["courses"]}
     timetable = {lesson["id"]: lesson for lesson in result["lessons"]}
     for section in result["sections"]:

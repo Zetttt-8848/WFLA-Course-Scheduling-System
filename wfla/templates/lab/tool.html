@@ -1,0 +1,21 @@
+{% extends 'lab/base.html' %}
+{% macro table(title,rows,filename) %}
+{% if rows %}<section class="panel results">
+<div class="spread"><h2>{{ title }}</h2><button type="button" class="link" data-csv="{{ filename }}">{{ icon('download') }} CSV</button></div>
+<div class="scroll" tabindex="0"><table aria-label="{{ title }}"><thead><tr>{% for field in rows[0] %}<th>{{ field }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in rows %}<tr>{% for field in rows[0] %}<td {% if row.get(field)==none %}class="null"{% endif %}>{{ row.get(field) if row.get(field)!=none else '—' }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+{% endmacro %}
+{% macro stats(items) %}<div class="stats">{% for label,value in items %}<div>{{ label }}<strong>{{ value if value!=none else '—' }}</strong></div>{% endfor %}</div>{% endmacro %}
+{% macro upload(key,label) %}<label>{{ label }}<input type="file" name="{{ key }}" accept=".csv,text/csv"></label>{% endmacro %}
+{% block content %}
+<nav class="sub">{% for key,info in (models if kind in models else pilot).items() %}<a href="/lab/{{ key }}" {% if key==kind %}aria-current="page"{% endif %}>{{ info[0] }}</a>{% endfor %}</nav>
+<div class="title spread"><div><h1>{{ meta[0] }}</h1><p>{{ meta[1] }}</p></div>
+<div class="actions">{% if output %}<span class="tag">{{ '合成示例' if demo else '本机输入' }}</span><button type="button" data-export="{{ kind }}" class="ghost">{{ icon('download') }} 结果 JSON</button><button type="button" class="ghost" data-print>打印</button>{% endif %}</div></div>
+{% if error %}<p role="alert" class="warn">{{ error }} &nbsp; <a href="/lab/{{ kind }}">返回示例</a></p>{% endif %}
+{% if kind in ['od','swap'] %}{% include 'lab/bridge.html' %}
+{% elif kind=='pairs' %}{% include 'lab/pairs.html' %}
+{% else %}{% include 'lab/model.html' %}{% endif %}
+{% if output %}<script type="application/json" id="output">{{ output|tojson }}</script>{% endif %}
+<p class="note">此页仅在本机计算，不写回课表。请先导出所需结果，再切换页面。短横线表示未提供或无法计算。<br>真实数据限校内授权使用，请勿公开个人记录、路径图和小人数明细。</p>
+{% endblock %}

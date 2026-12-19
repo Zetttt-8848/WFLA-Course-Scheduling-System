@@ -17,7 +17,7 @@ def solve_flexible(data, seconds=60, locks=None):
     if locks: return dict(status='INVALID_DATA', message='灵活并行模式尚不支持锁课重排')
     from .solver import candidates, course_sessions, fixed_occupancy, resource_hints
     sections, limits = candidates(data)
-    quick = bool(data['config'].get('quick_feasible', False))
+    quick = data['config'].get('quick_feasible') is True
     preassigned = (len(data['enrollments']) == len(data['choices'])
                    and (quick or len(data['students']) >= 100))
     incumbent = None

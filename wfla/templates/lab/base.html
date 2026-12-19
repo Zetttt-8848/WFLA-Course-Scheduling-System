@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if meta %}{{ meta[0] }} · {% endif %}WFLA 校园运筹</title>
+<link rel="stylesheet" href="/static/lab.css">
+<script defer src="/static/lab.js"></script>
+</head>
+<body>
+{% macro icon(name) %}
+{% set paths = {
+'pulse':'M2 12h5l3-9 4 18 3-9h5',
+'split':'M3 5h4c6 0 4 14 10 14h4m-4-4 4 4-4 4M3 19h4c2 0 3-2 4-4m3-7c1-2 2-3 4-3h3m-4-4 4 4-4 4',
+'path':'M8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m13 14a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+'swap':'M3 7h18l-4-4m4 14H3l4 4',
+'plot':'M3 3v18h18M7 16l4-6 4 3 6-9',
+'users':'M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2m-3-14a4 4 0 1 1-8 0 4 4 0 1 1 8 0m4-3q6 3 0 7m1 4q4 1 4 6',
+'book':'M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+'clock':'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+'court':'M2 5h20v14H2zM12 5v14m3-7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M2 9h3v6H2m20-6h-3v6h3',
+'arrow':'M4 12h16m-6-6 6 6-6 6','download':'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+'sheet':'M4 3h16v18H4ZM4 9h16M4 15h16M10 9v12M15 9v12'
+} %}
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ paths[name] }}"/></svg>
+{% endmacro %}
+<header><div class="wrap bar">
+<a href="/lab" class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103545"/><path d="M5 23h5l10-11h11" fill="none" stroke="#67e0be" stroke-width="3"/><path d="M5 12h5l10 11h11" fill="none" stroke="#ffb05f" stroke-width="3"/></svg>WFLA <span>校园运筹</span></a>
+<nav><a href="/lab" {% if request.path!='/lab/brief' %}aria-current="page"{% endif %}>工作台</a><a href="/">排课系统</a><a href="/lab/brief" {% if request.path=='/lab/brief' %}aria-current="page"{% endif %}>试点手册</a></nav>
+<span class="local">{{ '本机演示库' if config.DEMO_DB else '本机运行' }}</span>
+</div></header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer class="wrap"><span>WFLA &nbsp; / &nbsp; 校园运筹学计划 &nbsp; · &nbsp; v{{ version }}</span><a href="/download/project.zip">{{ icon('download') }} 下载本地程序</a></footer>
+</body>
+</html>

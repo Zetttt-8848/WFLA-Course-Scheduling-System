@@ -7,6 +7,8 @@ import multiprocessing
 import secrets
 import threading
 import zipfile
+from . import __version__
+from .lab import lab
 from flask import Flask, abort, flash, redirect, render_template, request, send_file, session, url_for
 from .schema import TABLES, empty_dataset, normalize, slot, active_slots, day_period
 from .validation import validate
@@ -21,17 +23,24 @@ ROOT=Path(__file__).resolve().parent.parent
 def project_archive():
     output=io.BytesIO()
     with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED) as archive:
-        for folder in ("wfla","tests","docs"):
-            for file in (ROOT/folder).rglob("*"):
-                if file.is_file() and "__pycache__" not in file.parts and file.suffix in (".py",".html",".css",".md"):
+        for pattern in ("wfla/*.py", "wfla/templates/**/*.html", "wfla/static/*.css", "wfla/static/*.js",
+                        "tests/test_*.py", "tests/corridor*.mjs", "docs/*.md", "docs/images/workbench.png",
+                        "docs/images/log.png", "docs/WFLA-pilot-forms.pdf", "scenario/*.py", "scenario/example.json", "bridge/*.py",
+                        "allocations/*.py", "scenario/README.md", "allocations/README.md", "bridge/README.md",
+                        *(f"bridge/synthetic/{n}.csv" for n in ("timetable","lunch","zones","students","classes","overrides")),
+                        *(f"allocations/examples/{n}.json" for n in ("clubs","courts","exams","volunteers"))):
+            for file in ROOT.glob(pattern):
+                if file.is_file() and not file.is_symlink():
                     archive.write(file,"WFLA-Course-Scheduling-System/"+file.relative_to(ROOT).as_posix())
-        for name in ("README.md","LICENSE",".gitignore","requirements.txt","requirements-dev.txt","pytest.ini","run.py","start.bat","start.ps1"):
+        for name in ("WFLA_Corridor_Log.html","README.md","LICENSE",".gitignore","requirements.txt","requirements-dev.txt","pytest.ini","run.py","start.bat","start.ps1"):
             if (ROOT/name).exists():archive.write(ROOT/name,"WFLA-Course-Scheduling-System/"+name)
     return output.getvalue()
 
 
 def create_app(database=None,testing=False):
     app=Flask(__name__)
+    app.json.ensure_ascii=False
+    app.register_blueprint(lab)
     app.config.update(SECRET_KEY=secrets.token_hex(32),MAX_CONTENT_LENGTH=10*1024*1024,TESTING=testing,
                       SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SAMESITE="Strict",TRUSTED_HOSTS=["localhost","127.0.0.1"])
     store=Store(database or ROOT/"instance"/"wfla.sqlite3")
@@ -49,7 +58,7 @@ def create_app(database=None,testing=False):
 
     @app.context_processor
     def common():
-        return dict(tables=TABLES,csrf_token=session.get("csrf",""),versions=store.list_datasets(),active_id=session.get("dataset_id"))
+        return dict(tables=TABLES,csrf_token=session.get("csrf",""),versions=store.list_datasets(),active_id=session.get("dataset_id"),version=__version__)
 
     def current():
         raw=request.form.get("v") if request.method=="POST" else request.args.get("v")
@@ -81,8 +90,11 @@ def create_app(database=None,testing=False):
 
     @app.post('/school/demo')
     def demo_school():
-        data=school_demo(1);data['config']['quick_feasible']=False
-        save(data); flash('已载入12名虚构学生。实验室、教师和分班均为演示数据。')
+        large=request.form.get("size")=="264"
+        data=school_demo(22 if large else 1)
+        data['config']['quick_feasible']=large
+        data['config']['title']=f"新规则演示 · {len(data['students'])} 人（合成）"
+        save(data); flash(f"已载入 {len(data['students'])} 名虚构学生。实验室、教师和分班均为演示数据。")
         return redirect(url_for('index'))
 
     @app.get('/manage')
@@ -372,15 +384,20 @@ def create_app(database=None,testing=False):
         if issues:
             flash("调整未保存，原方案保留："+"；".join(issues[:8]),"error")
             return redirect(url_for("run_page",run_id=run_id))
-        result.update(status="FEASIBLE",message="手动调整后独立审计通过，原方案保留。",audit=[],parent_run=run_id)
+        # The parent solver's objective and proof cannot describe a manual edit.
+        for key in ("quality", "seconds", "general_status", "spread_probe"):
+            result.pop(key, None)
+        result.update(status="FEASIBLE",method="manual",scope=f"基于方案 #{run_id} 的手动调整，仅核查硬约束",
+                      message=f"手动调整后独立审计通过。原方案 #{run_id} 保留，原评分与最优性不沿用。",
+                      audit=[],parent_run=run_id)
         new_id=store.new_run(run["dataset_id"]);store.finish(new_id,result)
         return redirect(url_for("run_page",run_id=new_id))
 
     @app.get("/download/project.zip")
-    def project_zip():return download(project_archive(),"WFLA-Course-Scheduling-System-v0.2.0.zip","application/zip")
+    def project_zip():return download(project_archive(),f"WFLA-Course-Scheduling-System-v{__version__}.zip","application/zip")
 
     @app.get("/health")
-    def health():return {"status":"ok","version":"0.2.0"}
+    def health():return {"status":"ok","version":__version__,"service":"wfla-scheduler","demo":app.config.get("DEMO_DB",False)}
 
     @app.errorhandler(400)
     @app.errorhandler(404)

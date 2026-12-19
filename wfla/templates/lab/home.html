@@ -1,0 +1,34 @@
+{% extends 'lab/base.html' %}
+{% block content %}
+<section class="hero">
+<div class="lead">
+<div class="eyebrow">P4 &nbsp; / &nbsp; 午餐走廊试点</div>
+<h1>第四节下课后的走廊</h1>
+<p>餐车离开后，走廊还堵吗？<br>以铃声为零点，对照餐车、盒饭与双向等候的时间。</p>
+<div class="actions"><a class="primary" href="/lab/log?source=synthetic">打开合成示例 {{ icon('arrow') }}</a><a class="text-link" href="/lab/log">空白观察簿</a></div>
+</div>
+<div class="chart">
+<div class="spread"><strong>铃声前后 7 分钟</strong><small>合成记录 · 每列 30 秒</small></div>
+<div class="heat">
+<div class="bell">下课铃</div>
+{% for label,values in [('餐车',[0,1,3,2,1,0,0,0,0,0,0,0,0,0]),('盒饭',[0,1,2,3,3,3,3,2,1,0,0,0,0,0]),('对堵',[0,0,0,0,1,3,2,2,1,1,0,0,0,0])] %}
+<b>{{ label }}</b>{% for count in values %}<i class="tone-{{ count }} {{ 'hot' if loop.index and label=='对堵' }}" title="{{ label }} · {{ (loop.index0-4)*30 }} 秒起 · {{ count }} 格">{{ count if count else '' }}</i>{% endfor %}
+{% endfor %}
+<div class="axis"><span>−120s</span><span>0</span><span>+120s</span><span>+300s</span></div>
+</div>
+<p>数字为每半分钟内符合条件的 10 秒格数</p>
+</div>
+</section>
+<div class="section-name"><h2>午餐试点</h2><a href="/lab/brief">访谈与审批记录 {{ icon('arrow') }}</a></div>
+<div class="steps">{% for key, info in pilot.items() %}
+<a href="/lab/{{ key }}" class="step"><div class="spread">{{ icon(info[2]) }}<small>0{{ loop.index }}</small></div>
+<h3>{{ info[0] }} {{ icon('arrow') }}</h3><p>{{ info[1] }}</p></a>
+{% endfor %}</div>
+<div class="section-name"><h2>校内资源分配</h2><small>可修改输入，比较不同方案</small></div>
+<div class="apps">{% for key, info in models.items() %}
+<a href="/lab/{{ key }}" class="app">{{ icon(info[2]) }}<div><h3>{{ info[0] }}</h3><p>{{ info[1] }}</p></div>{{ icon('arrow') }}</a>
+{% endfor %}</div>
+<div class="section-name"><h2>选课与排课</h2></div>
+<a class="app" href="/">{{ icon('sheet') }}<div><h3>打开学期课表</h3><p>录入六科组合，核查师资和教室。可从已生成的方案直接分析第四节去向。</p></div>{{ icon('arrow') }}</a>
+<p class="note">使用合成数据即可完成演练。现场观察和试点需分别获批，发现阻塞或风险时先停止并报告校方。</p>
+{% endblock %}

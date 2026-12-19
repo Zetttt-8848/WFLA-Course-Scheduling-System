@@ -1,0 +1,21 @@
+<details class="panel controls" {{ 'open' if error }}><summary>导入观察簿 CSV 与预设判据</summary>
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label>同一路线的多份观察记录<input type="file" name="logs" accept=".csv,text/csv" required multiple></label>
+<p>先按相同星期、相近去向量和可比校情选日。主点与邻点需使用同一天的方案编号、路线、配对编号与实际铃声。仅导入参照日也能得到基线权重。中止记录单列，事后请补全日期、路线、点位、主邻角色与参照或试点标记。</p>
+<div class="grid">{% for name,label in limits.items() %}<label>{{ label }}<input type="number" min="{{ 1 if name in ['minimum_pairs','improvement'] else 0 }}" name="{{ name }}" value="{{ request.form.get(name,'') }}"></label>{% endfor %}</div>
+<p>六项全部留空时只做描述。后四项为单对容许增量的上限，须在看结果前由校方约定。这些数值不用于判断通道安全。</p>
+<div class="actions"><button>分析完整日</button><a href="/lab/pairs">载入五对示例</a></div>
+</form></details>
+{% if output %}
+{% set r=output %}
+{{ stats([('有效配对',r.pairs|length),('主点改善',r.improved),('中位差（秒）',r.median),('范围（秒）',('%+d 至 %+d'|format(r.low,r.high)) if r.low!=none else none)]) }}
+<p class="notice">{{ r.decision }}</p>
+{% if request.method=='GET' %}<p class="warn">D 组主点少堵 40 秒，但邻点增加 30 秒，末班晚 2 分钟。请先复核当天的转移效应和供餐时限。示例仅列已知指标。</p>{% endif %}
+{% for risk in r.risks %}<p class="warn">中止记录 · {{ risk }}</p>{% endfor %}
+{% if r.excluded or r.warnings %}<details class="panel"><summary>未纳入记录与待核项目（{{ r.excluded|length + r.warnings|length }}）</summary>{% for message in r.excluded+r.warnings %}<p>{{ message }}</p>{% endfor %}</details>{% endif %}
+{{ table('试点减参照 · 负值表示对堵减少',r.pairs,'pairs') }}
+<p>每条路线每天是一个分析单位。J 为全窗严重对堵格数乘 10 秒。缺失与中止日不补零，缺少同步邻点时无法判断是否转移。</p>
+{% if request.method=='POST' %}{{ table('逐日核查',r.days,'days') }}{{ table('完整基线日 · 各点 D + S 均值',r.profiles,'profiles') }}
+<p>先核对观察点、交接点和日期的可比性，再将对应权重填入交接顺序模型。此表从铃前 120 秒开始。</p>{% endif %}
+{% endif %}

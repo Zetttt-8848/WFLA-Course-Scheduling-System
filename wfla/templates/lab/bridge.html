@@ -1,0 +1,39 @@
+<section class="panel controls">
+<div class="spread"><h2>选择输入</h2><a href="/lab/{{ kind }}">载入合成示例</a></div>
+<form method="get" class="actions">
+<label>本机方案 <select name="run" required><option value="">选择已通过审计的课表</option>
+{% for r in runs %}<option value="{{ r.id }}" {{ 'selected' if run_id==r.id }}>#{{ r.id }} · 输入 v{{ r.dataset_id }} · {{ r.created[:10] }}</option>{% endfor %}</select></label>
+<button class="ghost" {% if not runs %}disabled{% endif %}>读取课表</button><a href="/">去排课</a></form>
+{% if kind=='od' or run_id %}
+<details {{ 'open' if run_id or error }}><summary>{{ '方案 #' ~ run_id ~ ' · 填写午餐去向' if run_id else '从课次明细 CSV 导入' }}</summary>
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf_token }}">
+{% if kind=='swap' %}<div class="grid">
+{% for label in ['候选课 A','候选课 B'] %}<label>{{ label }}<select name="lesson" required><option value="">选择第四节单节课</option>{% for row in candidates %}<option value="{{ row['课次'] }}">星期{{ row['星期'] }} · {{ row['课程'] }} · {{ row['教室'] }} · {{ row['课次'] }}</option>{% endfor %}</select></label>{% endfor %}</div>
+{% if candidates|length < 2 %}<p class="warn">此方案不足两节可互换的课。已排除迷你班、固定房间、专用教室、双节、实验、锁定及非学科课次。</p>{% endif %}
+<p>仅比较同一天的普通课。若候选不足，保留原排课。请在教务确认后使用。</p>{% endif %}
+<div class="grid">
+{% if not run_id %}{{ upload('timetable','课次明细（必填）') }}{% endif %}
+{{ upload('lunch','逐人午餐点 / 当天例外') }}{{ upload('zones','观察线分区（可附楼栋、楼层）') }}
+{{ upload('classes','按行政班指定午餐点（可选）') }}
+{% if not run_id %}{{ upload('students','学生表（按行政班指定时必填）') }}{% endif %}
+</div>
+<p>逐人例外优先于班级表。{{ '缺午餐表时只汇总起点。' if kind=='od' else '换房需提供午餐点和分区。' }}请核对编码，虚拟学号不能直接关联真实学生。</p>
+<button>{{ '比较两间教室' if kind=='swap' else '生成汇总表' }}</button>
+</form>
+<p>下载 CSV 样表 &nbsp; {% for name,title in [('timetable','课次'),('lunch','午餐点'),('zones','分区'),('students','学生'),('classes','班级'),('overrides','例外')] %}<a href="/lab/samples/{{ name }}.csv">{{ title }}</a> &nbsp;{% endfor %}</p>
+</details>{% endif %}</section>
+{% if output and kind=='od' %}
+{{ table('逐日核对',output.checks,'checks') }}
+<p>表内人数按当天全部课次中的学生代号去重。缺少第四节、待安排和地点未知分别计数。午餐表中多出的编码单列。</p>
+{{ table('观察线两侧',output.line,'line') }}
+{% if output.line %}<p>对冲潜力取反向穿越人数的较小值。侧别不确定的行程单列，房号不代表真实路线。</p>{% endif %}
+{{ table('第四节起点',output.origins,'p4_origins') }}{{ table('起讫人数 · OD',output.od,'p4_od') }}
+{% elif output %}
+{% set a,b=output.before,output.after %}
+{{ stats([('穿越人数',a.crossings|string ~ ' → ' ~ b.crossings),('对冲潜力',a.counterflow|string ~ ' → ' ~ b.counterflow),('上个课间学生换房',a.student_moves|string ~ ' → ' ~ b.student_moves),('上个课间教师换房',a.teacher_moves|string ~ ' → ' ~ b.teacher_moves)]) }}
+<p class="notice">{{ output.term }} · 星期{{ output.day }} · {{ output.rooms|join(' ⇄ ') }} · 两班 {{ a.participants }} 人。原课表和互换副本均通过硬约束审计。{% if run_id %} 本机方案 #{{ run_id }}。{% endif %}</p>
+{% if demo %}<p>算例假设第三节师生均在原教室。午餐穿越减少 22 人，同时带来前一课间的转场，结果不能直接换算成节省的秒数。</p>{% elif b.unknown or a.unknown %}<p class="warn">存在未核实路线，请结合未知人数核查穿越量。</p>{% endif %}
+{% set comparison=[] %}{% for key,label in metrics.items() %}{% set _=comparison.append({'指标':label,'原安排':a[key],'互换后':b[key],'差值':b[key]-a[key]}) %}{% endfor %}
+{{ table('两班影响明细',comparison,'swap') }}
+{% endif %}

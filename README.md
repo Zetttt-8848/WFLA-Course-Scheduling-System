@@ -1,10 +1,28 @@
-# WFLA Course Scheduling System
+# WFLA 校园运筹与排课系统
 
-本机运行的中文排课网站，MIT 开源。当前版本 **v0.2.0**，重点是选课、资源约束和可审计的课表，页面使用 Flask/Jinja2。
+[![验证](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/workflows/verify.yml/badge.svg)](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/workflows/verify.yml)
+
+**v0.3.0** · 用现有课表核对第四节去向，按铃声对齐走廊记录，在离线副本中比较送餐顺序和教室互换。另有六科排课、社团、考试、志愿岗位和运动场预约工具。全套示例均为合成数据，尚未完成现场试点。
+
+[下载完整程序](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/archive/refs/heads/main.zip) · [单文件观察簿](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/main/WFLA_Corridor_Log.html) · [五页可打印表单](docs/WFLA-pilot-forms.pdf) · [试用指南](docs/operations.md)
+
+![工作台中的七分钟铃声对齐示例和试点工具](docs/images/workbench.png)
+
+## 先看三个结果
+
+| 合成复算 | 可检查的结果 | 解释 |
+| --- | --- | --- |
+| [第四节走廊](docs/corridor.md) | 42 个小格，严重对堵 100 秒，物品占用 200 秒，同格重叠 80 秒 | 区分无需求和双侧受阻。重叠不能说明因果 |
+| [交接顺序](scenario/README.md) | 只看准时选 Q → P → R，同时考虑晚 30 秒选 P → R → Q | 最坏分从原顺序的 8 降为 5。分值不代表改善秒数 |
+| [264 人预分班](docs/fast-feasible.md) | 两个年级共 84 个教学班，390 个学科课次，72 个公共课次，独立审计 0 项冲突 | 已取得可行解，不能据此承诺任意全校输入的速度或最优性 |
+
+![离线观察簿合成示例](docs/images/log.png)
+
+**只用观察簿**时，保存 HTML 后双击即可离线使用。点击「合成示例」练习，切回「现场记录」可打印空白表。数据不自动保存，请在关闭页面前导出 CSV。使用真实输入前需要校方授权，不向公开仓库提交实际名单、观察记录或路线图。
 
 ## 下载与启动
 
-[下载源码 ZIP](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/archive/refs/heads/main.zip)，解压后双击 `start.bat`。需先安装 Python 3.11—3.13 并加入 PATH；首次启动下载依赖，后续排课不调用外部 API。浏览器地址为 **http://127.0.0.1:5000**，无需域名或 Excel 软件。数据库和真实输入仅保存在本机 `instance/`，不包含在下载包中。
+下载完整程序并解压，Windows 双击 `start.bat`。需先安装 Python 3.11—3.13 并加入 PATH。首次启动下载依赖，依赖齐全后可离线运行。[工作台](http://127.0.0.1:5000/lab) 和 [排课系统](http://127.0.0.1:5000/) 共用本机服务。Flask 配合 Waitress 仅监听本机，排课数据库保存在 `instance/`，不包含在程序下载包中。
 
 ```powershell
 python -m venv .venv
@@ -12,11 +30,32 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -X utf8 run.py --open
 ```
 
-macOS/Linux 使用 `.venv/bin/python`，尚未在这些平台实测。端口占用时可用 `--port 5001`。
+macOS/Linux 使用 `.venv/bin/python`。端口占用时可用 `--port 5001`。加上 `--demo` 使用独立的演示数据库，适合在正式录入前试用。
+
+## 复算与模型
+
+从仓库根目录在安装好依赖的 Python 环境中运行。复算目录须为新目录。最后一项 400 人社团报名为独立合成压力测试，不代表真实学校规模。
+
+```sh
+python scenario/replay.py
+python -m wfla.room_swap --demo
+python -m wfla.fast_feasible --seconds 60 --out local/stress-264
+python -m wfla audit local/stress-264/input.json local/stress-264/result.json
+python -m wfla.rehearsal local/stress-264
+python -m allocations clubs --scale -o local/clubs-400.json
+```
+
+压力测试目录内有输入、课表 JSON、CSV、四视图 Excel 与审计摘要。演练命令只接受原版 264 人合成输入，在 `pilot/` 另建虚拟分区和午餐点，保留未核实路线。每周一至周五各按课次代号取最多六对，逐一与同一份原课表比较。查看 `checks.csv`、`line.csv`、`comparison.csv` 和 `swaps.json`。这些随机分区不表示实际楼层布局。
+
+| 模块 | 操作说明 |
+| --- | --- |
+| 第四节去向、路径不确定性和房间副本审计 | [课表适配器](bridge/README.md) |
+| 交接时窗、分值、完整配对、中止披露 | [交接与复盘](scenario/README.md) |
+| 社团志愿、共同考生、志愿者休息、整场和分区 | [资源分配实验](allocations/README.md) |
 
 ## 老师怎么用
 
-1. 首页点 **新建学期**，在“规则”确认年级节次、学科课时和自修要求。
+1. 从工作台进入 **排课系统**，点 **新建学期**，在“规则”确认年级节次、学科课时和自修要求。
 2. **录入选课**：下载“一行一名学生”或“一行一个组合”的 Excel 模板后上传，也可在网页选择六门课并填写行政班、人数。组合模式生成匿名学号；补齐姓名/学号后才能对应真实个人。
 3. **配置资源**：按学科、HL/SL、任教年级填写教师人数，或提供姓名。跨层级、跨年级同一老师只算一个资源，跨科资格在高级数据表增加，不能重复登记成两人。
 4. **公共课分工**：TOK、Career Navigation 按两个行政班一位老师建立分工，两个班分别上课。六个行政班默认需要三位不同老师。
@@ -60,22 +99,23 @@ G11/G12 默认3 HL＋3 SL，4 HL＋2 SL须按学期记录有效批准。G10 仍�
 
 `flex_solver.py` 用统一 CP-SAT 联合安排分班、教师、教室、学科课次、公共课和自修。硬约束包括逐人不重叠、年级关闭节次、师资资格/禁排/周负荷、教室类型/容量、规定课时、连续实验课及自修座位。
 
-自修是求解变量，占用真实的房间座位；未安排的空堂只显示“待安排”。公共课可与其他班学科课并行，但共享师生和房间统一检查。对六科分班及公共课完全相同的已预分班学生，模型仅合并冗余的共同可用时间约束，仍分别求解每人的自修座位，允许分流到不同房间。
+自修占用实际教室座位，未安排的空堂只显示“待安排”。公共课可与其他班学科课并行，共享师生和房间统一检查。常规模型逐人安排自修。符合条件的预分班快速求解先按相同课次组合汇总座位需求，再还原到个人，允许分流到不同房间。两条路径都必须通过逐人审计。
 
-优化按有界权重依次考虑：较少教学班、较低教室使用代价、学科课在各天的集中超额。有限时限下 `FEASIBLE` 仅为有效方案，**不表示最佳**；`OPTIMAL` 也只表示当前候选班数和这三个目标下已证明最优。其他教学偏好、完整六项软评分仍未实现。显式测试用的 `quick_feasible` 可提前返回首个解；网页新学期和网页演示默认在60秒预算内继续优化。
+常规优化按有界权重依次考虑较少教学班、较低教室使用代价、学科课在各天的集中超额。`FEASIBLE` 表示通过审计的可行方案。`OPTIMAL` 只表示当前候选班数和这三个目标下已证明最优。其他教学偏好、完整六项软评分仍未实现。网页新学期和 12 人演示默认在 60 秒预算内继续优化。264 人压力样例启用 `quick_feasible`，取得审计通过的首解即可返回。
 
 `max_sections=0` 暂用容量下限＋1个候选班的有限范围，校方可调大。`INFEASIBLE` 仅针对该范围；`UNKNOWN` 是未得出结论，不能写成无解。当前中文诊断是资源核查方向，尚非经重算证明的最小松弛方案。
 
 ## 演示与测试
 
-首页展开“体验演示”可载入新规则的12人小样例；名单、教师、实验室完全虚构，含预设分班，具体课次/教师/房间由求解器计算。旧v0.1演示的规模性能不能用来代表新增公共课和座位约束后的性能。实测范围见[验收记录](docs/验收记录.md)。
+排课页展开「体验演示 / 历史记录」可载入新规则的 12 人或 264 人样例。名单、教师、实验室完全虚构，含预设分班，具体课次、教师和房间由求解器计算。[历史验收记录](docs/验收记录.md)中的 v0.2.0 压力测试保留原结果，新增快速路径见[本版验证记录](docs/fast-feasible.md)。安装 Node.js 22 或更新版本后可运行观察簿及跨语言测试。
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -X utf8 -m pytest -q --basetemp=instance/pytest-run
+node --test tests/corridor.test.mjs
 ```
 
-`--basetemp`只指向专用测试目录，pytest会清理它；勿指向存放学校数据的目录。`pytest.ini`将测试发现范围限定在tests，避免收集下载包解压后的重复测试。
+`--basetemp` 只指向专用测试目录，pytest 会清理它。请勿指向存放学校数据的目录。测试范围为 `tests`、`bridge` 和 `scenario`。
 
 ## 独立命令行
 
