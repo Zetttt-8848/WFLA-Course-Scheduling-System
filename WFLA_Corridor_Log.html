@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>午餐走廊观察簿 · WFLA 校园运筹学</title>
+<style>
+:root {
+  --ink:#152c37; --teal:#08675e; --paper:#f6f7f4; --muted:#52666d; --border:#dbe2de;
+  --wash:#e6f2ec; --orange:#bb4a1d; --error:#a52e23;
+  color:var(--ink); background:var(--paper);
+  font:15px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
+[hidden],#print-view {display:none!important}
+a,button,summary,select {cursor:pointer}
+a {color:var(--teal); text-underline-offset:4px}
+button,input,select,textarea {font:inherit; color:inherit; background:white; border:1px solid #cdd7d3; border-radius:8px; padding:8px 12px; min-width:0}
+button,.flex,.back,summary,.mark,.toggle,.tag {display:flex; align-items:center; gap:8px}
+.flex {flex-wrap:wrap}
+.between {justify-content:space-between}
+button {justify-content:center; font-weight:600; font-size:14px; line-height:1.4; min-height:39px; white-space:nowrap}
+button.primary {background:var(--teal); color:white; border-color:var(--teal)}
+button:hover:not(:disabled),a:hover {border-color:var(--teal); color:var(--teal); background:#edf6f2}
+button.primary:hover:not(:disabled) {background:#024941; color:white}
+button:disabled {cursor:default; opacity:.6}
+:focus-visible {outline:3px solid #58a9dc; outline-offset:2px}
+.wrap,main {width:min(1192px,calc(100% - 64px)); margin:auto}
+header {background:white; border-bottom:1px solid var(--border)}
+.wrap {padding:15px 0; gap:16px}
+.mark {font-size:18px; gap:10px; font-weight:700; letter-spacing:.035em}
+.mark svg {height:34px; width:34px}
+.mark span {font-weight:500; letter-spacing:0; font-size:15px; color:var(--muted)}
+.back {font-size:13px; font-weight:600; text-decoration:none; border-left:1px solid var(--border); margin-left:10px; padding-left:16px}
+.tools small {margin-right:10px}
+small,.muted,.help {font-size:13px; color:var(--muted)}
+h1 {font-size:clamp(26px,3vw,34px); line-height:1.25; letter-spacing:-.035em}
+h2,summary {font-size:18px; font-weight:700; line-height:1.5}
+h3 {font-size:15px}
+.intro {padding:30px 0 20px; gap:15px}
+.intro p {color:var(--muted); font-size:14px; margin-top:7px}
+.toggle {background:#e9ede9; border:1px solid var(--border); border-radius:10px; padding:3px; gap:0}
+.toggle button {border:none; background:transparent; padding:6px 18px; min-height:34px; color:var(--muted)}
+.toggle button[aria-pressed="true"] {background:white; color:var(--teal); box-shadow:0 1px 4px #152c3720}
+#source button[aria-pressed="true"] {color:white; background:var(--teal)}
+.panel {background:white; border:1px solid var(--border); border-radius:15px; margin-bottom:16px; padding:22px 24px; box-shadow:0 2px 3px #152c3704}
+.safety {background:#fff2e6; color:#803917; padding:9px 14px; border:1px solid #f6dabe; border-radius:10px; margin-bottom:18px; font-size:14px; flex-wrap:nowrap}
+.safety span {flex:1}
+.safety button {border-color:#d99064; color:#903713; background:#fff9f4; font-size:13px; min-height:32px; padding:6px 10px}
+.safety button:hover:not(:disabled) {background:#933b16; color:white; border-color:#933b16}
+.safety.stopped {background:#fee8e3; color:var(--error); border-color:#f8b6a6}
+#reason {margin-bottom:16px; color:var(--error)}
+#reason input {width:100%; margin-top:5px}
+.tag {color:var(--teal); font-weight:600; background:var(--wash); padding:3px 9px; border-radius:6px; font-size:12px}
+.tag.pending {color:#55636b; background:#eef1f2}
+.dashboard {display:grid; grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr); gap:26px}
+.metrics {border-left:1px solid var(--border); padding-left:26px; display:flex; flex-direction:column}
+#figures {margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:9px 22px; flex:1}
+.figure {min-width:0; border-top:1px solid #e5eae7; padding-top:8px}
+.figure small {display:block}
+.figure strong {font-size:27px; font-weight:650; line-height:1.3; letter-spacing:-.03em; overflow-wrap:anywhere}
+.figure:first-child strong {color:var(--orange)}
+.figure span {color:var(--muted); font-size:12px; margin-left:6px}
+#chart {--name:69px; margin:19px 0 12px}
+.track {display:grid; grid-template-columns:var(--name) repeat(14,minmax(0,1fr)); align-items:center; font-size:13px; margin-bottom:4px}
+.track>span {color:var(--muted); font-size:12px; font-weight:500}
+.track>span b {display:inline-block; width:18px; color:var(--ink)}
+.track i,.key i {text-align:center; background:#f0f3f1; font-weight:600; font-style:normal; color:#64766e; line-height:26px; border-radius:4px; margin:0 2px; position:relative}
+.track .missing {background:repeating-linear-gradient(135deg,#f0f2ef 0 3px,#f9faf9 3px 6px); color:#778883}
+.track,.key {--light:#cdebe4; --med:#65c0b1; --dark:#08675e}
+.track.d,.track.h {--light:#ffdfca; --med:#f4a674; --dark:#bb491b}
+.i1.i1 {background:var(--light); color:var(--ink)}
+.i2.i2 {background:var(--med); color:var(--ink)}
+.i3.i3 {background:var(--dark); color:white}
+.track i:nth-child(6)::before {content:""; position:absolute; width:2px; left:-3px; top:-4px; bottom:-1px; background:#bd5729}
+.axis {height:23px; margin-left:var(--name); color:#5b7077; font-size:11px; line-height:1.2; position:relative}
+.axis span {position:absolute; transform:translateX(-50%); white-space:nowrap; top:1px}
+.axis span:first-child {transform:none}
+.axis span:last-child {transform:translateX(-100%)}
+.axis .bell {color:var(--orange); font-weight:700}
+.key {font-size:12px; color:var(--muted); gap:4px}
+.key i {width:18px; line-height:18px; margin:0}
+#readout {border-top:1px solid var(--border); padding-top:13px; margin-top:16px}
+details.panel {padding:0 24px}
+summary {list-style:none; padding:16px 0; gap:12px}
+summary::-webkit-details-marker {display:none}
+summary small {font-weight:400; font-size:13px; margin-left:auto; text-align:right; overflow-wrap:anywhere; flex:1}
+summary svg:last-child {color:var(--teal); transition:transform .2s}
+details[open]>summary svg:last-child {transform:rotate(180deg)}
+#metadata {border-top:1px solid var(--border); padding:12px 0 20px}
+.fields {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+.fields label {font-size:13px; color:var(--muted)}
+.fields :is(input,select,textarea) {display:block; width:100%; margin-top:4px; color:var(--ink); height:41px; font-size:14px; padding:7px 9px}
+.fields textarea {height:84px; resize:vertical; min-height:60px}
+#metadata h3 {margin:20px 0 10px}
+#metadata p {margin-bottom:12px}
+#entryHead {gap:14px; margin-bottom:10px}
+#entryHead h2 {margin-right:auto}
+#guidance {margin:14px 0 8px}
+#rules {font-size:13px; color:var(--muted)}
+#rules summary {display:inline-flex; font-size:13px; font-weight:600; padding:0 0 10px; color:var(--teal); gap:5px}
+#rules p {max-width:900px; margin-bottom:9px}
+#rules strong {color:var(--ink)}
+#validation {font-size:13px; font-weight:600; color:var(--error); padding-bottom:10px}
+#grid {max-height:min(68vh,650px); overflow:auto; border-radius:9px; border:1px solid var(--border); scroll-padding-top:48px}
+table {width:100%; border-collapse:separate; border-spacing:0; text-align:center; font-size:14px}
+#grid table {table-layout:fixed}
+th,td {font-weight:500; vertical-align:middle; padding:4px 5px; border-bottom:1px solid #e9eeeb}
+thead th {position:sticky; top:0; z-index:1; background:#edf3ef; font-size:13px; white-space:nowrap; padding:10px 0; color:var(--muted); font-weight:600}
+#grid th:first-child {width:72px}
+#grid th:nth-child(2) {width:108px}
+tbody tr:last-child>* {border-bottom:none}
+#grid tbody tr.alt {background:#f8faf8}
+#grid tr:focus-within {background:#e4f2ee!important}
+#grid .zero>* {border-top:2px solid #e38c54}
+#grid .zero th {color:var(--orange); font-weight:700}
+#grid td input {width:100%; text-align:center; padding:5px 2px; height:36px; border-radius:5px; background:white}
+#grid td input:disabled {background:#f0f2f1; color:#64766e}
+#grid td.auto {font-size:13px; color:var(--teal); font-weight:600}
+#grid th:last-child {width:80px}
+#grid .status {font-size:12px; color:var(--muted)}
+#grid .valid {color:var(--teal)}
+#grid .invalid {color:var(--error)}
+#grid tr:has(.invalid) input {border-color:var(--error)}
+#grid .raw .auto {width:7%}
+#entryFoot {margin-top:14px}
+#entryFoot button {min-height:34px; font-size:13px}
+#agreement {padding:0 0 18px}
+#agreement button {margin-top:12px}
+#difference {margin-top:12px; white-space:pre-wrap; color:var(--teal)}
+#toast {position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:white; max-width:95vw; padding:11px 19px; border-radius:10px; box-shadow:0 5px 25px #152c3744; font-size:14px; z-index:2; width:max-content}
+#toast:empty {display:none}
+footer {display:flex; gap:18px; justify-content:space-between; padding:0 0 32px; color:var(--muted); font-size:13px}
+@media(max-width:960px) {
+  .wrap,main {width:calc(100% - 36px)}
+  .tools small {display:none}
+  .dashboard {grid-template-columns:minmax(0,1fr); gap:13px}
+  .metrics {padding:13px 0 0; border-left:none; border-top:1px solid var(--border)}
+  #figures {grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
+  .figure {border:none; padding-top:0}
+  .fields {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #chart {margin:14px 0 9px}
+  #grid .raw .auto {display:none}
+}
+@media(max-width:720px) {
+  .wrap,main {width:calc(100% - 24px)}
+  .wrap {padding:12px 0; gap:12px}
+  .mark {font-size:16px}
+  .mark svg {height:28px; width:28px}
+  .mark span {font-size:13px}
+  .tools {width:100%; display:grid; grid-template-columns:1fr 1fr auto; gap:6px}
+  .tools button {padding:7px 10px}
+  .intro {padding:19px 0 12px; gap:12px}
+  .intro p {font-size:13px}
+  .toggle {width:100%}
+  .toggle button {flex:1; padding:6px}
+  .safety {padding:10px; font-size:12px; margin-bottom:12px; gap:7px}
+  .safety svg {display:none}
+  .panel {padding:15px 12px; border-radius:12px; margin-bottom:12px}
+  details.panel {padding:0 12px}
+  h2,summary {font-size:16px}
+  summary {gap:7px}
+  summary small {font-size:12px}
+  .fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fields :is(input,select,textarea),#grid td input {font-size:16px}
+  #figures {grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px}
+  .figure strong {font-size:22px}
+  .figure small,.help {font-size:12px}
+  #chart {--name:54px}
+  .track {font-size:12px; margin-bottom:3px}
+  .track i {margin:0 1px; line-height:23px; border-radius:3px}
+  .track i:nth-child(6)::before {left:-2px; top:-3px}
+  .track>span b {width:14px}
+  .axis {font-size:10px}
+  .axis span.minor {display:none}
+  #entryHead {gap:7px}
+  #entryHead small {font-size:12px}
+  #entry {padding:15px 9px}
+  #grid table {font-size:13px}
+  #grid th:first-child {display:none}
+  #grid th:nth-child(2) {width:44px}
+  #grid th:last-child {width:36px}
+  #grid .long {display:none}
+  #grid .short {display:inline}
+  #grid td,#grid tbody th {padding:3px 2px}
+  #grid .status {font-size:11px}
+  #grid td input {height:39px}
+  #grid .summary th:nth-child(2) {width:43px}
+  #grid .summary .status,#grid .summary th:last-child {display:none}
+  #grid .summary tr:has(.invalid) th {color:var(--error)}
+  footer {font-size:12px; flex-wrap:wrap; gap:7px}
+}
+@media(min-width:721px) {.short {display:none}}
+@media(max-width:385px) {
+  .key {display:none}
+  #chart {--name:43px}
+  .track>span {font-size:11px}
+  .track>span b {width:11px}
+  .figure small {font-size:11px}
+  .figure span {font-size:10px}
+}
+@page {size:A4 portrait; margin:13mm}
+@media print {
+  :root {background:white}
+  body>:not(#print-view) {display:none!important}
+  #print-view {display:block!important; color:#152c37; font-size:10pt}
+  .sheet+.sheet {break-before:page}
+  .sheet h2 {font-size:18pt; margin:5mm 0}
+  .sheet p {margin:3mm 0; white-space:pre-wrap; overflow-wrap:anywhere}
+  .paper-tables {display:grid; grid-template-columns:1fr 1fr; gap:5mm}
+  .sheet table {border-collapse:collapse; font-size:9pt; width:100%}
+  .sheet th,.sheet td {border:1px solid #889891; height:8mm; padding:0 1mm; color:#152c37; position:static}
+  .sheet tr.zero>* {border-top:2px solid #152c37}
+  .sheet tbody tr:last-child>* {border-bottom:1px solid #889891}
+  .sheet .half td {height:9mm; min-width:12mm}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="clipboard" viewBox="0 0 24 24"><path d="M8 4H4v17h16V4h-4M8 2h8v5H8zm0 10h8m-8 4h5"/></symbol>
+</svg>
+<header>
+  <div class="wrap flex between">
+    <div class="flex">
+      <div class="mark">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#08675e" stroke="none"/><path stroke="white" stroke-width="2.2" d="M7 12h21m-6-5 6 5-6 5m7 7H8m6-5-6 5 6 5"/></svg>
+        WFLA <span>校园运筹学</span>
+      </div>
+      <a class="back" id="back" href="/lab" hidden>← 工作台</a>
+    </div>
+    <div class="tools flex">
+      <small>本地处理 · 不自动保存</small>
+      <input type="file" accept=".csv,text/csv" id="file" hidden>
+      <button id="import"><svg aria-hidden="true"><use href="#upload"/></svg>导入 CSV</button>
+      <button class="primary" id="export"><svg aria-hidden="true"><use href="#download"/></svg>导出 CSV</button>
+      <button id="print" title="打印原表与汇总表"><svg aria-hidden="true"><use href="#printer"/></svg>打印</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="intro flex between">
+    <div>
+      <h1>午餐走廊观察簿</h1>
+      <p>以第四节实际下课铃为零点，记录铃前 2 分钟至铃后 5 分钟。</p>
+    </div>
+    <div class="toggle" id="source" aria-label="数据来源" role="group">
+      <button data-source="field">现场记录</button>
+      <button data-source="synthetic">合成示例</button>
+    </div>
+  </div>
+  <div class="safety flex" id="safety">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 4v6q-1 6-9 10-8-4-9-10V6zM12 7v5m0 4v.1"/></svg>
+    <span id="safetyText"></span>
+    <button id="stop">停止观察</button>
+  </div>
+  <label id="reason" hidden>安全事件或停止原因（先报告，安全后再填）
+    <input id="stop_reason" maxlength="80" autocomplete="off">
+  </label>
+  <section class="panel">
+    <div class="dashboard">
+      <div>
+        <div class="flex between">
+          <h2>铃声对齐图</h2>
+          <div class="key flex">每 30 秒内的格数 <i>0</i><i class="i1">1</i><i class="i2">2</i><i class="i3">3</i></div>
+        </div>
+        <div id="chart"></div>
+        <p class="help" id="chartNote"></p>
+      </div>
+      <div class="metrics">
+        <div class="flex between">
+          <h2>整窗汇总</h2>
+          <div class="tag" id="status" role="status"></div>
+        </div>
+        <div id="figures"></div>
+      </div>
+    </div>
+    <p id="readout" class="help"></p>
+  </section>
+  <details class="panel" id="information">
+    <summary><svg aria-hidden="true"><use href="#clipboard"/></svg>观察信息与复盘 <small id="metaTitle"></small><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <div id="metadata">
+      <p class="help">每天每点一张表。只记匿名代号，不填姓名、联系方式或可识别路线。相邻点应同步另记。配对复盘需登记日期、点位及类型、参照或试点、路线、配对编号和实际铃声。</p>
+      <div class="fields" id="setup"></div>
+      <h3>交接与异常</h3>
+      <p class="help">按当天实际时刻记录。缺失留空，窗口末仍堵只能报“仍未恢复”。</p>
+      <div class="fields" id="review"></div>
+    </div>
+  </details>
+  <section class="panel" id="entry">
+    <div class="flex" id="entryHead">
+      <h2>观察记录</h2>
+      <small id="progress"></small>
+      <div class="toggle" id="mode" aria-label="记录表" role="group">
+        <button data-mode="10s">10 秒原表</button>
+        <button data-mode="30s">30 秒汇总</button>
+      </div>
+    </div>
+    <p id="guidance" class="help"></p>
+    <details id="rules">
+      <summary>查看判定与记录方法<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <p>获准后从安全的室内固定视角观察，不进通道，不布设物件，不追踪个人。甲看车、饭与两端等候，乙数过线人次。先练习并核对分歧。若一端不可见，取消双向判定。</p>
+      <p><strong>C 餐车、B 盒饭</strong> 在格末占用通行空间记 1，否则为 0。只在远处看到的车、车上未卸下的饭不计。<strong>等候</strong> 指想通过却受阻的人，聊天停留不计。<strong>L / R</strong> 分别记整格向右 / 向左的过线人次，往返分开计。</p>
+      <p><strong>U 占用</strong> 指 C 或 B 任一成立。<strong>D 严重对堵</strong> 需格末两端都在等且整格无人过线。<strong>H 同格重叠</strong> 需 D 和 U 在同一个 10 秒格成立。<strong>S 单侧</strong> 仅一端等候。两端都等但有人通过时，D、S 均为 0。</p>
+      <p>每 30 秒合并三格。max(C,B) ≤ U ≤ min(3,C+B)，max(0,D+U−3) ≤ H ≤ min(D,U)，D+S ≤ 3。若 D=3，L+R 必须为 0。每个 D 格折合 10 秒，无法测得个人等待时长。</p>
+    </details>
+    <p id="validation" role="alert" hidden></p>
+    <div id="grid" role="region" aria-label="按时间排列的记录表" tabindex="0"></div>
+    <div id="entryFoot" class="flex between">
+      <small>含起点，不含终点。按 Enter 前进，也可从表格粘贴多行数值。</small>
+      <div class="flex">
+        <button id="reset">新建记录</button>
+        <button id="save" class="primary"><svg aria-hidden="true"><use href="#download"/></svg>导出 CSV</button>
+      </div>
+    </div>
+  </section>
+  <details class="panel" id="double-check">
+    <summary><svg aria-hidden="true"><use href="#clipboard"/></svg>双人试记复核<small>对照两份 10 秒原表</small><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+    <div id="agreement">
+      <p class="help">在同一视角独立试记后，用另一位观察者的 CSV 核对本页。只比较双方都看清的小格，缺测单列。请讨论分歧原因并记入复盘，不自动合并或覆盖。</p>
+      <input type="file" accept=".csv,text/csv" id="second" hidden>
+      <button id="compare">选取另一份 CSV</button>
+      <p class="help" id="difference" role="status"></p>
+    </div>
+  </details>
+  <footer><span>WFLA · 校园运筹学　/　走班人流与午餐配送</span><span>仅在本页内存中处理，刷新或关闭前请导出。</span></footer>
+</main>
+<div id="toast" role="status"></div>
+<div id="print-view"></div>
+<noscript>需要启用 JavaScript 才能使用离线观察簿。</noscript>
+<script id="engine">
+"use strict";
+const Logbook = (() => {
+  const ten = ["C","B","wait","L","R"], half = ["C","B","U","D","H","S","L","R"];
+  const metadata = ("date point role arm pair plan route timetable bell left_ref right_ref arrival parked " +
+    "departure cleared handoff last_handoff late_classes rework extra_minutes end_blocked stopped stop_reason notes").split(" ");
+  const prefix = ["version","source","mode",...metadata];
+  const header = [...prefix, "start_s", ...half, "raw"];
+  const range = (n, fn) => Array.from({length:n}, (_,i) => fn(i));
+  const starts = range(14, i => -120+i*30);
+  const columns = mode => mode === "10s" ? ten : half;
+  const blankRows = mode => range(mode === "10s" ? 42 : 14, () => columns(mode).map(() => ""));
+  function blank() {
+    return {source:"field", mode:"10s", rows:blankRows("10s"),
+      meta:{...Object.fromEntries(metadata.map(k => [k, ""])), stopped:"0"}};
+  }
+  function example() {
+    // Synthetic reconstruction matching the published half-minute profile and totals.
+    const state = blank();
+    state.source = "synthetic";
+    Object.assign(state.meta, {
+      role:"main", arm:"baseline", point:"M", date:"2026-12-07", bell:"11:40:00",
+      left_ref:"甲侧", right_ref:"乙侧", end_blocked:"0", pair:"A", route:"示例路线",
+      plan:"演示", timetable:"模拟课表", notes:"合成练习，非现场记录。"
+    });
+    const masks = {
+      C:[0,1,7,3,1], B:[0,2,3,7,7,7,7,3,1], D:[0,0,0,0,4,7,3,3,2,1],
+      S:[0,0,0,4,3,0,4,4,4]
+    };
+    state.rows = range(42, i => {
+      const has = key => ((masks[key][Math.floor(i/3)] || 0) >> (i%3)) & 1;
+      const d = has("D");
+      const wait = d || i === 29 ? 2 : has("S");
+      return [has("C"), has("B"), wait, d ? 0 : i % 3 === 0 ? 2 : 1,
+        d ? 0 : i % 3 === 0 ? 0 : 1+(i >= 30 && i < 36 ? 1 : 0)].map(String);
+    });
+    return state;
+  }
+  function checkRow(row, mode) {
+    const names = columns(mode), limits = mode==="10s" ? [1,1,2] : [3,3,3,3,3,3];
+    if (!Array.isArray(row) || row.length !== names.length) throw Error("列数有误");
+    for (const [i,x] of row.entries()) {
+      if (typeof x !== "string") throw Error("原始字段必须为文本");
+      if (x === "" || x === "?") continue;
+      const max = limits[i] ?? (mode === "10s" ? 1000000 : 3000000);
+      if (!/^(0|[1-9]\d*)$/.test(x) || +x > max) {
+        const name = names[i] === "wait" ? "等候" : names[i];
+        return {error:name+" 应为 0 至 "+max+" 的整数"};
+      }
+    }
+    if (row.some(x => x === "" || x === "?")) return {missing:true};
+    if (mode === "10s") {
+      const [C,B,wait,L,R] = row.map(Number), U = C || B;
+      const D = +(wait === 2 && L+R === 0);
+      return {counts:[C,B,U,D,U*D,+(wait===1),L,R], dual:+(wait===2)};
+    }
+    const [C,B,U,D,H,S,L,R] = row.map(Number);
+    if (U < Math.max(C,B) || U > C+B) return {error:"占用 U 应在 max(C,B) 与 min(3,C+B) 之间"};
+    if (H < D+U-3 || H > Math.min(D,U)) return {error:"重叠 H 应在 max(0,D+U−3) 与 min(D,U) 之间"};
+    if (D+S > 3) return {error:"对堵 D 与单侧 S 之和不能超过 3"};
+    if (D === 3 && L+R !== 0) return {error:"三格都对堵时，L 和 R 应为 0"};
+    return {counts:row.map(Number)};
+  }
+  const sum = rows => half.map((_,i) => rows.reduce((s,r) => s+r[i],0));
+  function analyze({mode,rows,meta}) {
+    const checks = rows.map(row => checkRow(row, mode));
+    const groups = starts.map((_,i) => {
+      const raw = mode === "10s" ? checks.slice(i*3, i*3+3) : [checks[i]];
+      return raw.every(r => r.counts) ? sum(raw.map(r => r.counts)) : null;
+    });
+    const valid = groups.filter(Boolean), errors = [];
+    checks.forEach((r,i) => { if(r.error) errors.push("第 "+(i+1)+" 行 · "+r.error); });
+    const complete = valid.length === 14 && meta.stopped === "0";
+    const totals = complete ? sum(valid) : null;
+    let stats = null;
+    if (totals) {
+      const [C,,U,D,H,S,L,R] = totals;
+      stats = {J:10*D, occupied:10*U, overlap:10*H, boxes:10*(U-C), single:10*S, crossings:L+R};
+    }
+    return {checks, groups, valid:valid.length, errors, complete, totals, stats,
+      dual:complete && mode === "10s" ? checks.reduce((s,r) => s+r.dual,0) : null};
+  }
+
+  const timeFields = ["bell","arrival","parked","departure","cleared","handoff","last_handoff"];
+  function validateMeta(m) {
+    for (const key of metadata) {
+      if (typeof m[key] !== "string" || m[key].length > (key === "notes" ? 1000 : 80) ||
+          /[\x00-\x09\x0b-\x1f]/.test(m[key]) || (key !== "notes" && /\n/.test(m[key]))) {
+        throw Error("字段过长或含有非法字符 · "+key);
+      }
+    }
+    const options = {role:["","main","neighbor"], arm:["","baseline","trial","practice"],
+      stopped:["0","1"], end_blocked:["","0","1"]};
+    for (const [key,list] of Object.entries(options)) {
+      if(!list.includes(m[key])) throw Error("枚举值无效 · "+key);
+    }
+    if (m.date && (!/^\d{4}-\d{2}-\d{2}$/.test(m.date) || m.date.startsWith("0000") ||
+        !Number.isFinite(Date.parse(m.date)) || new Date(m.date).toISOString().slice(0,10) !== m.date)) {
+      throw Error("日期无效");
+    }
+    for (const key of timeFields) {
+      if (m[key] && !/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(m[key])) throw Error("时刻无效 · "+key);
+    }
+    for (const key of ["late_classes","rework","extra_minutes"]) {
+      if (m[key] && (!/^(0|[1-9]\d*)$/.test(m[key]) || +m[key]>1000000)) throw Error("迟到、返工、额外工作分钟均须为 0 至 1000000 的整数或空白");
+    }
+  }
+  // Guard free-text cells that spreadsheet software might otherwise evaluate.
+  const unsafe = /^\s*['=+\-@＝＋－＠]/u;
+  const protect = value => unsafe.test(value) ? "'"+value : value;
+  const unprotect = value => value.startsWith("'") && unsafe.test(value.slice(1)) ? value.slice(1) : value;
+  const quote = value => '"' + String(value).replace(/"/g,'""') + '"';
+  function csv(state) {
+    const {mode,rows,meta,source} = state;
+    validateMeta(meta);
+    const result = analyze(state);
+    if (result.errors.length) throw Error(result.errors[0]);
+    const base = ["1",source,mode,...metadata.map(k => protect(meta[k]))];
+    const records = starts.map((start,i) => {
+      const values = result.groups[i] ?? half.map(() => "");
+      const raw = mode === "10s" ? rows.slice(i*3,i*3+3) : rows[i];
+      return [...base,start,...values,JSON.stringify(raw)];
+    });
+    return "\ufeff"+[header,...records].map(r => r.map(quote).join(",")).join("\r\n")+"\r\n";
+  }
+  function parse(text) {
+    if (text.length > 256*1024 || text.includes("\ufffd")) throw Error("请导入 256 KB 以内的 UTF-8 观察簿 CSV");
+    const data = text.replace(/^\ufeff/,"").replace(/\r\n?/g,"\n");
+    const out = [];
+    let record = [], value = "", quoted = false, closed = false;
+    for (let i=0; i < data.length; i++) {
+      const ch = data[i];
+      if (quoted) {
+        if (ch !== '"') value += ch;
+        else if (data[i+1] === '"') { value += '"'; i++; }
+        else { quoted=false; closed=true; }
+      } else if (ch === "," || ch === "\n") {
+        record.push(value);
+        if (record.length > header.length || out.length > 14) throw Error("行数或列数过多");
+        value = ""; closed = false;
+        if (ch === "\n") { out.push(record); record=[]; }
+      } else if (closed || (ch === '"' && value !== "")) throw Error("CSV 引号格式有误");
+      else if (ch === '"') quoted = true;
+      else value += ch;
+    }
+    if (quoted) throw Error("CSV 引号未闭合");
+    if (record.length || closed || value) out.push([...record,value]);
+    return out;
+  }
+  function restore(text) {
+    const [head,...records] = parse(text);
+    if (records.length !== 14 || head.length !== header.length || head.some((v,i) => v !== header[i])) {
+      throw Error("请选择本观察簿导出的 CSV，须包含表头及 14 行记录");
+    }
+    const [version,source,mode] = records[0];
+    if (version !== "1" || !["field","synthetic"].includes(source) || !["10s","30s"].includes(mode)) {
+      throw Error("版本、来源或录入方式无效");
+    }
+    const state = blank();
+    state.source=source; state.mode=mode; state.rows=[];
+    metadata.forEach((k,i) => { state.meta[k]=unprotect(records[0][3+i]); });
+    validateMeta(state.meta);
+    records.forEach((r,i) => {
+      if (r.length !== header.length || prefix.some((_,k) => r[k] !== records[0][k]) ||
+          r[prefix.length] !== String(starts[i])) throw Error("第 "+(i+1)+" 行 · 列数、时段或观察信息不一致");
+      let raw;
+      try { raw = JSON.parse(r.at(-1)); } catch { throw Error("第 "+(i+1)+" 行 · 原始记录损坏"); }
+      if (!Array.isArray(raw) || (mode==="10s" && raw.length !== 3)) throw Error("原始记录数量不符");
+      if (mode === "10s") state.rows.push(...raw);
+      else state.rows.push(raw);
+    });
+    const result = analyze(state);
+    if (result.errors.length) throw Error(result.errors[0]);
+    records.forEach((r,i) => {
+      if (half.some((_,j) => r[prefix.length+1+j] !== String(result.groups[i]?.[j] ?? ""))) {
+        throw Error("第 "+(i+1)+" 行 · 30 秒汇总与原始记录不符，未导入");
+      }
+    });
+    return state;
+  }
+  function compare(a,b) {
+    if (a.mode !== "10s" || b.mode !== "10s") throw Error("双人复核需要两份 10 秒原表");
+    if (a.source !== b.source) throw Error("现场记录与合成示例不能混合");
+    if (a.meta.stopped === "1" || b.meta.stopped === "1") throw Error("中止记录须单列披露，不参与试判");
+    const keys = ["date","point","bell","left_ref","right_ref","role","route","arm"];
+    for (const k of keys) {
+      if (a.meta[k] !== b.meta[k]) throw Error("两份记录的日期、铃声、方向、点位或类型不一致");
+    }
+    if (a.source === "field" && ["date","point","bell","left_ref","right_ref"].some(k => !a.meta[k].trim())) {
+      throw Error("现场记录须注明日期、点位、铃声及左右参照");
+    }
+    const diff = [], missing = [];
+    a.rows.forEach((row,i) => {
+      const other = b.rows[i];
+      const x = checkRow(row,"10s"), y = checkRow(other,"10s");
+      if (x.error || y.error) throw Error("请先修正第 "+(i+1)+" 格的错误");
+      if (!x.counts || !y.counts) { missing.push(i); return; }
+      const keys = ten.filter((k,c) => row[c] !== other[c]);
+      if (keys.length) diff.push({i,keys});
+    });
+    return {diff,missing,valid:42-missing.length};
+  }
+  return {blank,example,columns,blankRows,analyze,checkRow,csv,restore,compare,metadata,timeFields,starts};
+})();
+</script>
+
+
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const format = n => n > 0 ? "+"+n : String(n);
+  const fieldNames = {C:"餐车",B:"盒饭",U:"占用",D:"对堵",H:"重叠",S:"单侧",wait:"等候",L:"向右",R:"向左"};
+  const figures = {J:"严重对堵 J",occupied:"任一占用 U",overlap:"同格重叠 H",boxes:"仅盒饭",single:"单侧等候 S",crossings:"过线总量"};
+  const info = {
+    date:"观察日期",point:"点位代号",role:"点位类型",bell:"下课铃响",left_ref:"左侧参照",right_ref:"右侧参照",
+    arm:"记录类型",pair:"配对编号",plan:"方案编号",route:"路线代号",timetable:"课表版本",
+    arrival:"到车",parked:"停靠",departure:"离车",cleared:"物品清空",handoff:"交接完成",last_handoff:"末班交接",
+    late_classes:"迟到班数",rework:"返工次数",extra_minutes:"新增工作（分钟）",end_blocked:"窗口末仍堵",
+    notes:"异常、缺测、调课、额外变动及负责人反馈"
+  };
+  const choices = {
+    role:{main:"主点",neighbor:"邻点"}, arm:{baseline:"参照",trial:"试点",practice:"练习"},
+    end_blocked:{"1":"是，仍未恢复","0":"否"}
+  };
+  const drafts = {field:Logbook.blank(), synthetic:Logbook.example()};
+  const dirty = new Set();
+  const views = {field:"10s",synthetic:"10s"};
+  let state = new URLSearchParams(location.search).get("source") === "synthetic" ? drafts.synthetic : drafts.field;
+
+  let timer;
+  const stopped = () => state.meta.stopped === "1";
+  const entered = () => state.rows.some(row => row.some(Boolean));
+  const view = () => views[state.source];
+  function toast(message) {
+    $("toast").textContent = message;
+    clearTimeout(timer);
+    timer = setTimeout(() => { $("toast").textContent = ""; },5000);
+  }
+  function metaTitle() {
+    const m = state.meta;
+    $("metaTitle").textContent = [m.date,m.point,choices.role[m.role],m.bell].filter(Boolean).join(" · ") || "日期、点位、交接情况";
+  }
+  function connect(k) {
+    const input = $(k);
+    input.addEventListener("input", () => {
+      let x = input.value;
+      if (Logbook.timeFields.includes(k) && x.length === 5) x += ":00";
+      state.meta[k] = x;
+      $("difference").textContent = "";
+      dirty.add(state.source);
+      metaTitle();
+    });
+  }
+  function buildMetadata() {
+    for (const [k,title] of Object.entries(info)) {
+      const label = document.createElement("label");
+      label.textContent = title;
+      const field = document.createElement(choices[k] ? "select" : k === "notes" ? "textarea" : "input");
+      if (choices[k]) {
+        field.add(new Option(k === "end_blocked" ? "不清楚" : "未指定",""));
+        for (const [value,name] of Object.entries(choices[k])) field.add(new Option(name,value));
+      } else if (k === "date") field.type = "date";
+      else if (Logbook.timeFields.includes(k)) { field.type = "time"; field.step = 1; }
+      else if (k === "notes") { field.maxLength = 1000; label.style.gridColumn = "1 / -1"; }
+      else {
+        field.maxLength = 80;
+        if (["late_classes","rework","extra_minutes"].includes(k)) field.inputMode = "numeric";
+      }
+      field.id = k;
+      field.autocomplete = "off";
+      label.append(field);
+      ($(Object.keys(info).indexOf(k) < 11 ? "setup" : "review")).append(label);
+      connect(k);
+    }
+    connect("stop_reason");
+  }
+  function selectButtons(id,key,value) {
+    $(id).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed",b.dataset[key] === value));
+  }
+  function render() {
+    selectButtons("source","source",state.source);
+    $("safety").classList.toggle("stopped",stopped());
+    $("safetyText").textContent = stopped()
+      ? "观察已终止。请立即报告当值老师，勿为补齐数据继续观察。该日须单列披露，不能进入整窗比较。"
+      : "仅在校方许可的室内观察。遇推挤、跌倒、出口受阻或大范围停滞，立即停止并报告当值老师。";
+    $("stop").hidden = stopped();
+    $("reason").hidden = !stopped();
+    $("reset").textContent = state.source === "synthetic" ? "还原示例" : "新建记录";
+    for (const k of [...Object.keys(info),"stop_reason"]) $(k).value = state.meta[k];
+    metaTitle();
+    buildTable();
+  }
+  function buildTable() {
+    selectButtons("mode","mode",view());
+    const raw = view() === "10s", derived = view() !== state.mode;
+    const cols = Logbook.columns(view());
+    $("guidance").textContent = (raw
+      ? "餐车、盒饭填 0 或 1。等候填 0（无）、1（单侧）或 2（两端）。L、R 填过线人次。每三格自动汇总。"
+      : derived ? "按每三个 10 秒格自动生成，修改请回原表。"
+      : "直接抄录半分钟表。C 至 S 填 0 至 3，L、R 填人次。手录汇总无法反推原表。") +
+      " 未看清填 ? 或留空。任何缺项使整行汇总缺测。";
+    const table = document.createElement("table");
+    table.className = raw ? "raw" : "summary";
+    table.setAttribute("aria-label",raw ? "10 秒原始观察表" : "30 秒汇总表");
+    const head = table.createTHead().insertRow();
+    const metricCols = raw ? ["U","D","H","S"] : [];
+    head.innerHTML = '<th>序号</th><th>起始<span class="long">秒</span></th>' +
+      cols.map(k => k === "wait" ? "<th>等候</th>" : '<th>'+k+'<span class="long"> '+fieldNames[k]+'</span></th>').join("") +
+      metricCols.map(k => '<th class="auto">'+k+" "+fieldNames[k]+"</th>").join("") + "<th>状态</th>";
+    const body = table.createTBody();
+    const result = Logbook.analyze(state);
+    const records = derived ? result.groups : state.rows;
+    records.forEach((values,i) => {
+      const row = body.insertRow(), start = -120+(raw ? 10 : 30)*i;
+      if (Math.floor(i/(raw?3:1)) % 2) row.classList.add("alt");
+      if (start === 0) row.classList.add("zero");
+      row.innerHTML = "<th>"+(i+1)+'</th><th scope="row">'+format(start)+"</th>";
+      cols.forEach((key,c) => {
+        const cell = row.insertCell();
+        if (derived) { cell.textContent = values?.[c] ?? "—"; return; }
+        const input = document.createElement("input");
+        input.inputMode = "numeric";
+        input.autocomplete = "off";
+        input.setAttribute("aria-label", "第 "+(i+1)+" 行，起始 "+start+" 秒，"+fieldNames[key]);
+        input.value = values[c];
+        input.disabled = stopped() && !result.checks[i].error;
+        input.addEventListener("input",() => {
+          values[c] = input.value;
+          dirty.add(state.source);
+          update();
+        });
+        cell.append(input);
+      });
+      metricCols.forEach(() => { row.insertCell().className = "auto"; });
+      row.insertCell().className = "status";
+    });
+    $("grid").replaceChildren(table);
+    $("grid").scrollTop = 0;
+    update();
+  }
+  function update() {
+    const result = Logbook.analyze(state);
+    $("difference").textContent = "";
+    const {groups,valid,checks,stats,errors,complete,dual} = result;
+    const sample = state.source === "synthetic";
+    const derived = view() !== state.mode;
+    const records = derived ? groups.map(counts => ({counts})) : checks;
+    const rows = $("grid").querySelectorAll("tbody tr");
+    records.forEach(({counts,error},i) => {
+      const row = rows[i], cell = row.lastChild;
+      cell.textContent = error ? "有误" : counts ? "完成" : !derived && state.rows[i].every(v => !v) ? "—" : "缺测";
+      cell.className = "status "+(error ? "invalid" : counts ? "valid" : "");
+      cell.title = error || "";
+      row.querySelectorAll(".auto").forEach((td,j) => { td.textContent = counts?.[2+j] ?? "—"; });
+      row.querySelectorAll("input").forEach(x => x.setAttribute("aria-invalid",String(!!error)));
+    });
+    $("progress").textContent = (sample?"合成 · ":"")+(derived?"只读 · ":"")+
+      records.filter(r => r.counts).length+" / "+records.length+" 行有效";
+    $("validation").hidden = !errors.length;
+    $("validation").textContent = errors.length+" 行需更正。"+(errors[0] || "");
+    $("status").textContent = stopped() ? "已终止" : (sample ? "合成 · " : "")+valid+" / 14 行有效";
+    $("status").classList.toggle("pending",!complete);
+    $("chartNote").textContent = complete ?
+      (dual === null ? "手录汇总无法区分双侧慢行。" :
+        "两端同时等候 "+dual+" 格，其中仍有人通过 "+(dual-result.totals[3])+" 格。")+
+        "时间重叠仅用于筛查，不能证明因果。" :
+      "每格 10 秒，三格合为一列。斜纹表示缺测或有误，0 表示未出现。";
+    $("figures").innerHTML = Object.entries(figures).map(([k,title]) =>
+      '<div class="figure"><small>'+title+"</small><strong>"+(stats?.[k] ?? "—")+"</strong><span>"+
+        (k==="crossings" ? "人次" : "秒")+"</span></div>").join("");
+    $("readout").textContent = (sample ? "合成练习，非校内实测。切回现场记录可继续填写原草稿。" :
+      "本页不自动保存，切换示例会保留本页草稿。")+
+      (complete ? " 过线人次 L 向右 "+result.totals[6]+"，R 向左 "+result.totals[7]+"。请另行核对点位、日期和复盘信息。" :
+        stopped() ? " 请保留停止原因和本次记录。" : " 完整录入后显示整窗数据，未完成时仍可导出草稿。");
+    let chart = '<div class="axis">';
+    for (let i=0;i<=14;i+=2) {
+      const label = i===4 ? "铃响 0" : format(i*30-120)+(i===14?" s":"");
+      chart += '<span class="'+(i===4 ? "bell" : i===2 || i===6 || i===10 || i===12 ? "minor" : "")+
+        '" style="left:'+(100*i/14)+'%">'+label+'</span>';
+    }
+    chart += "</div>";
+    for (const [c,key] of Logbook.columns("30s").slice(0,6).entries()) {
+      chart += '<div class="track '+key.toLowerCase()+'"><span><b>'+key+"</b>"+fieldNames[key]+"</span>";
+      groups.forEach((values,i) => {
+        const x = values?.[c], start = Logbook.starts[i];
+        const title = format(start)+" 至 "+format(start+30)+" 秒，"+fieldNames[key]+(values?x+" 格":"缺测");
+        chart += '<i class="'+(values ? "i"+x : "missing")+'" title="'+title+'">'+(x ?? "·")+"</i>";
+      });
+      chart += "</div>";
+    }
+    $("chart").innerHTML = chart;
+  }
+  $("grid").addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    const inputs = [...$("grid").querySelectorAll("input:not(:disabled)")];
+    const i = inputs.indexOf(event.target);
+    if (i < 0) return;
+    event.preventDefault();
+    const next = inputs[i+(event.shiftKey?-1:1)];
+    if (next) { next.focus(); next.select(); }
+  });
+  $("grid").addEventListener("paste",event => {
+    const text = event.clipboardData?.getData("text/plain");
+    if (!text || !/[\t\r\n]/.test(text)) return;
+    event.preventDefault();
+    if (stopped() || state.mode !== view() || event.target.tagName !== "INPUT") return;
+    if (text.length > 65536) { toast("一次只能粘贴本表范围内的数值。"); return; }
+    const top = event.target.closest("tr").sectionRowIndex;
+    const left = event.target.closest("td").cellIndex-2;
+    const rows = text.replace(/\r\n?/g,"\n").replace(/\n$/,"").split("\n").map(s => s.split("\t"));
+    const width = rows[0].length;
+    if (top+rows.length > state.rows.length || left+width > state.rows[0].length ||
+        rows.some(r => r.length !== width)) {
+      toast("范围超出表格或各行列数不一，请只复制录入列，不含标题、格号、起始秒。");
+      return;
+    }
+    const proposed = state.rows.map(row => row.slice());
+    let overwrite = false;
+    for (const [i,values] of rows.entries()) {
+      const row = proposed[top+i];
+      const previous = row.splice(left,width,...values);
+      if (previous.some(Boolean)) overwrite = true;
+      const {error} = Logbook.checkRow(row,state.mode);
+      if (error) { toast("未粘贴 · 第 "+(top+i+1)+" 行，"+error); return; }
+    }
+    if (overwrite && !confirm("粘贴将覆盖所选范围内已有的数据。继续？")) return;
+    state.rows = proposed;
+    dirty.add(state.source);
+    buildTable();
+    const last = $("grid").querySelector("tbody").rows[top+rows.length-1];
+    last.cells[left+width+1].querySelector("input").focus();
+    toast("已粘贴 "+rows.length+" 行、"+width+" 列，请核查汇总。");
+  });
+  $("mode").addEventListener("click", event => {
+    const next = event.target.dataset.mode;
+    if (!next || next === view()) return;
+    if (!entered() && !stopped()) {
+      state.mode = next; state.rows = Logbook.blankRows(next);
+    } else if (state.mode === "30s") {
+      toast("无法反推原表。如需逐格录入，请先导出，再新建现场记录。");
+      return;
+    }
+    views[state.source] = next;
+    buildTable();
+  });
+  $("source").addEventListener("click",event => {
+    const source = event.target.dataset.source;
+    if (!source || source === state.source) return;
+    state = drafts[source];
+    render();
+  });
+  $("stop").onclick = () => {
+    state.meta.stopped = "1";
+    dirty.add(state.source);
+    render();
+    $("safety").scrollIntoView({block:"center"});
+  };
+  $("reset").onclick = () => {
+    const source = state.source;
+    if (!confirm(source === "synthetic" ? "还原合成示例？本页示例的改动将被清除。" :
+        "新建空白记录会清除当前现场草稿，请先导出需要保留的数据。继续新建？")) return;
+    drafts[source] = state = source === "synthetic" ? Logbook.example() : Logbook.blank();
+    dirty.delete(source);
+    views[source] = "10s";
+    render();
+    window.scrollTo(0,0);
+  };
+  function save() {
+    try {
+      const csv = Logbook.csv(state);
+      const blob = new Blob([csv],{type:"text/csv;charset=utf-8"});
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = ["WFLA",state.source,state.meta.date || "draft",state.meta.role,
+        state.meta.point.replace(/[^\p{L}\p{N}_-]/gu,"").slice(0,20),
+        state.meta.arm,state.mode,stopped() ? "stopped" : ""].filter(Boolean).join("_")+".csv";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href),30000);
+      dirty.delete(state.source);
+      toast("已生成 CSV，请确认下载并重新导入核对。");
+    } catch (error) { toast("未导出 · "+error.message); }
+  }
+  $("save").onclick = $("export").onclick = save;
+  $("compare").onclick = () => $("second").click();
+  $("second").onchange = async event => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 256*1024) throw Error("文件超过 256 KB");
+      const other = Logbook.restore(await file.text());
+      const {diff,missing,valid} = Logbook.compare(state,other);
+      const lines = ["双方完整 "+valid+" 格，其中分歧 "+diff.length+" 格。"];
+      if (missing.length) lines.push("缺测格号　"+missing.map(i => i+1).join("、"));
+      for (const {i,keys} of diff) {
+        const cells = keys.map(k => {
+          const c = Logbook.columns("10s").indexOf(k);
+          return fieldNames[k]+" "+state.rows[i][c]+" / "+other.rows[i][c];
+        });
+        lines.push("第 "+(i+1)+" 格（"+format(i*10-120)+" 秒）　"+cells.join("，"));
+      }
+      if (diff.length) lines.splice(1,0,"分歧值按“本页 / 另一份”排列。");
+      $("difference").textContent = lines.join("\n");
+    } catch (error) { $("difference").textContent = "未复核 · "+error.message; }
+  };
+  $("import").onclick = () => $("file").click();
+  $("file").onchange = async event => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 256*1024) throw Error("文件超过 256 KB");
+      const next = Logbook.restore(await file.text());
+      const name = next.source === "synthetic" ? "合成示例" : "现场记录";
+      if (dirty.has(next.source) && !confirm("导入将覆盖未导出的"+name+"草稿。继续导入？")) return;
+      drafts[next.source] = state = next;
+      views[next.source] = next.mode;
+      dirty.delete(next.source);
+      render();
+      toast("已核对并导入"+name+"，请检查观察信息。");
+    } catch (error) { toast("未导入 · "+error.message); }
+  };
+  window.addEventListener("beforeunload",event => {
+    if (dirty.size) { event.preventDefault(); event.returnValue = true; }
+  });
+
+  // Print the original observation and review forms on separate portrait sheets.
+  function printSheets() {
+    const root = $("print-view"), result = Logbook.analyze(state), m = state.meta;
+    root.replaceChildren();
+    function add(parent,name,text) {
+      const el = document.createElement(name);
+      el.textContent = text;
+      parent.append(el);
+      return el;
+    }
+    function line(parent,keys) {
+      add(parent,"p",keys.map(k => (info[k] || "停止原因")+" "+(choices[k]?.[m[k]] || m[k] || "________")).join("　"));
+    }
+    function sheet(title) {
+      const section = add(root,"section","");
+      section.className = "sheet";
+      add(section,"strong","WFLA　/　午餐走廊观察簿　　"+(state.source === "synthetic"?"合成示例 · 非现场数据":"现场记录")+
+        (stopped()?"　已终止，不纳入整窗比较":""));
+      add(section,"h2",title);
+      return section;
+    }
+    function table(parent,headers,records,zeroIndex) {
+      const t = add(parent,"table","");
+      const header = t.createTHead().insertRow();
+      headers.forEach(h => add(header,"th",h));
+      const body = t.createTBody();
+      records.forEach((values,i) => {
+        const row = body.insertRow();
+        if (i === zeroIndex) row.className = "zero";
+        values.forEach(v => add(row,"td",v));
+      });
+      return t;
+    }
+    const a = sheet("A　10 秒原始观察表");
+    line(a,["date","point","left_ref","right_ref","bell"]);
+    add(a,"p","格末车 C、盒饭 B 占用填 1，否则填 0。等候填 0（无）、1（单端）、2（两端）。L 向右，R 向左，记整格人次。未看清写 ?，漏测不填零。"+(state.mode === "30s" ? "本次直接录入汇总，原表留空。" : ""));
+    const both = add(a,"div","");
+    both.className = "paper-tables";
+    for (const offset of [0,21]) {
+      const rows = Array.from({length:21}, (_,j) => {
+        const i = offset+j;
+        return [i+1,format(-120+10*i),...(state.mode === "10s" ? state.rows[i] : ["","","","",""])];
+      });
+      table(both,["格号","起始秒","C","B","等候","L","R"],rows,12-offset);
+    }
+    line(a,["arrival","parked","departure","cleared","handoff"]);
+    line(a,["end_blocked","stop_reason"]);
+    add(a,"p","仅在校方许可的安全室内观察。遇风险立即停止并报告当值老师，不为补齐数据继续计时。");
+    const b = sheet("B　30 秒汇总与当天复盘");
+    line(b,["date","point","role","arm","pair"]);
+    line(b,["plan","route","timetable"]);
+    const rows = result.groups.map((counts,i) => [format(Logbook.starts[i])+" 至 "+format(Logbook.starts[i]+30),...(counts || Array(8).fill(""))]);
+    rows.push(["合计",...(result.totals || Array(8).fill(""))]);
+    table(b,["相对铃声 / 秒",...Logbook.columns("30s")],rows,4).className = "half";
+    add(b,"p","每三格合并。U 为 C 或 B，D 为两端均等且无人过线，H 为 D 与 U 同格，S 为单侧等候。若缺测整行留空。有效 "+result.valid+" / 14 行。");
+    add(b,"p",Object.entries(figures).map(([k,name]) => name+" "+(result.stats?.[k] ?? "____")+(k==="crossings"?" 人次":" 秒")).join("　"));
+    line(b,["last_handoff","late_classes","rework","extra_minutes"]);
+    add(b,"p","邻点严重对堵 ______ 秒。异常、缺测、调课、额外变动及负责人反馈");
+    add(b,"p",m.notes || "___________________________________________________________________");
+  }
+  window.addEventListener("beforeprint",printSheets);
+  window.addEventListener("afterprint",() => $("print-view").replaceChildren());
+  $("print").onclick = () => window.print();
+  $("back").hidden = !["http:","https:"].includes(location.protocol);
+  buildMetadata();
+  render();
+})();
+</script>
+</body>
+</html>
