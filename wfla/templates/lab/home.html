@@ -28,7 +28,7 @@
 <div class="apps">{% for key, info in models.items() %}
 <a href="/lab/{{ key }}" class="app">{{ icon(info[2]) }}<div><h3>{{ info[0] }}</h3><p>{{ info[1] }}</p></div>{{ icon('arrow') }}</a>
 {% endfor %}</div>
-<div class="section-name"><h2>选课与排课</h2></div>
+<div class="section-name"><h2>选课与排课</h2><a href="/static/timetable-demo.html" target="_blank" rel="noopener">浏览 264 人演示课表 {{ icon('arrow') }}</a></div>
 <a class="app" href="/">{{ icon('sheet') }}<div><h3>打开学期课表</h3><p>录入六科组合，核查师资和教室。可从已生成的方案直接分析第四节去向。</p></div>{{ icon('arrow') }}</a>
 <p class="note">使用合成数据即可完成演练。现场观察和试点需分别获批，发现阻塞或风险时先停止并报告校方。</p>
 {% endblock %}

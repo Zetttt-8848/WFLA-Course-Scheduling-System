@@ -4,7 +4,9 @@
 
 **v0.3.0** · 用现有课表核对第四节去向，按铃声对齐走廊记录，在离线副本中比较送餐顺序和教室互换。另有六科排课、社团、考试、志愿岗位和运动场预约工具。全套示例均为合成数据，尚未完成现场试点。
 
-[下载完整程序](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/archive/refs/heads/main.zip) · [单文件观察簿](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/main/WFLA_Corridor_Log.html) · [五页可打印表单](docs/WFLA-pilot-forms.pdf) · [试用指南](docs/operations.md)
+[下载完整程序](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/archive/refs/heads/main.zip) · [264 人离线课表](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/main/wfla/static/timetable-demo.html) · [单文件观察簿](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/main/WFLA_Corridor_Log.html) · [五页可打印表单](docs/WFLA-pilot-forms.pdf) · [试用指南](docs/operations.md)
+
+无需安装即可查看一份已生成的可行课表。下载后双击 `wfla/static/timetable-demo.html`，可切换学生、教师、教室和教学班，打印当前周表。这是一次固定的合成快照，重新求解可能产生不同的可行安排。
 
 ![工作台中的七分钟铃声对齐示例和试点工具](docs/images/workbench.png)
 
@@ -42,6 +44,7 @@ python -m wfla.room_swap --demo
 python -m wfla.fast_feasible --seconds 60 --out local/stress-264
 python -m wfla audit local/stress-264/input.json local/stress-264/result.json
 python -m wfla.rehearsal local/stress-264
+python -m wfla.showcase local/stress-264/result.json local/timetable-demo.html
 python -m allocations clubs --scale -o local/clubs-400.json
 ```
 

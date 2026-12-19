@@ -24,6 +24,7 @@ def project_archive():
     output=io.BytesIO()
     with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED) as archive:
         for pattern in ("wfla/*.py", "wfla/templates/**/*.html", "wfla/static/*.css", "wfla/static/*.js",
+                        "wfla/static/timetable-demo.html",
                         "tests/test_*.py", "tests/corridor*.mjs", "docs/*.md", "docs/images/workbench.png",
                         "docs/images/log.png", "docs/WFLA-pilot-forms.pdf", "scenario/*.py", "scenario/example.json", "bridge/*.py",
                         "allocations/*.py", "scenario/README.md", "allocations/README.md", "bridge/README.md",

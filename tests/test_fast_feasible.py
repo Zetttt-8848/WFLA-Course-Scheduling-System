@@ -66,6 +66,12 @@ def test_preassigned_264_real_synthetic_fixture():
     assert all(r["原地"] + r["同侧"] + r["路线未知"] + r["穿越"] == r["有效OD"] for r in tables["line"])
     with pytest.raises(ValueError):
         rehearse(dict(data, students=[]), result)
+    from wfla.showcase import build
+    example = build(result)
+    assert "ANON-12-0132" in example and "ANON-11-0001" in example
+    assert "http://" not in example and "https://" not in example
+    with pytest.raises(ValueError):
+        build(dict(result, status="UNKNOWN"))
     courses = {c["id"]: c for c in data["courses"]}
     timetable = {lesson["id"]: lesson for lesson in result["lessons"]}
     for section in result["sections"]:

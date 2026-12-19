@@ -174,7 +174,7 @@ def test_portable_zip_has_all_examples_without_local_files():
     with ZipFile(BytesIO(project_archive())) as archive:
         assert archive.testzip() is None
         names = {p.split("/", 1)[1] for p in archive.namelist()}
-        assert {"WFLA_Corridor_Log.html", "wfla/static/lab.js", "wfla/templates/lab/pairs.html",
+        assert {"WFLA_Corridor_Log.html", "wfla/static/lab.js", "wfla/templates/lab/pairs.html", "wfla/static/timetable-demo.html",
                 "bridge/synthetic/timetable.csv", "scenario/example.json", "allocations/examples/clubs.json",
                 "tests/test_lab.py", "start.bat"} <= names
         assert not any(p.startswith(("tmp/", "instance/", "local/", "exports/", "uploads/", ".venv/"))

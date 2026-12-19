@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>WFLA · 264 人周课表演示</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7f5;font:15px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#142f3c;margin:0}
+main{max-width:1190px;margin:auto;padding:26px 24px}header,nav,.labels,.pager,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}header b{font-size:19px;letter-spacing:.4px}header span{color:#08675e;font-size:14px;font-weight:600}
+section{background:#103545;color:white;border-radius:17px;padding:25px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h1{font-size:29px;margin:0 0 4px;line-height:1.35}p{margin:0;color:#52696b}section p{color:#c9dedf}section strong{color:#7eedca;font-size:26px;display:block}section div{font-size:13px}section .line{gap:30px}
+button,select{font:inherit;border:1px solid #cfdddb;border-radius:7px;padding:7px 14px;cursor:pointer;background:white;color:#195650;max-width:100%}
+[aria-pressed=true]{background:#08675e;color:white;border-color:#08675e}button:hover,select:hover{border-color:#08675e}
+nav{margin:22px 0 16px}.pager{gap:6px}.pager button{padding:7px 13px}select{min-width:220px}
+.labels{font-size:13px;margin:14px 0;color:#4d6266}.labels b{font-size:16px;color:#152f38}
+.dot:before{display:inline-block;content:"";margin-right:6px;width:10px;height:10px;border-radius:3px;background:#62bdac}
+.dot.lab:before{background:#eea466}.dot.common:before{background:#8aa5d9}.dot.study:before{background:#c7d6d7}
+.scroll{overflow:auto;border:1px solid #d6e3e0;border-radius:13px;background:white}table{border-spacing:0;width:100%;table-layout:fixed;min-width:815px}
+th,td{border-bottom:1px solid #e0eae7;border-right:1px solid #e0eae7;padding:5px;text-align:left;vertical-align:middle}
+thead th{text-align:center;background:#fff;font-size:14px;padding:12px 4px}th:first-child{width:56px;text-align:center;position:sticky;left:0;background:white;color:#41605e}
+td:last-child,th:last-child{border-right:none}tr:last-child>*{border-bottom:none}td{height:67px}
+.cell{background:#def4ed;color:#12514b;border-radius:7px;padding:8px 10px;line-height:1.25;overflow-wrap:anywhere}.cell b{display:block;font-size:14px}
+.cell small{display:block;font-size:12px;opacity:.9;margin-top:6px}
+.cell.lab{background:#ffead5;color:#7b4317}.cell.common{background:#e6edff;color:#344f80}
+.cell.study{background:#eaf0f0;color:#506467}.cell.open{background:#fff4e1;color:#784f20;border:1px dashed #ca964d}
+.off{background:repeating-linear-gradient(135deg,#f8faf9,#f8faf9 4px,#edf2f0 4px,#edf2f0 6px)}
+tr.break td{height:auto;text-align:center;letter-spacing:4px;font-size:12px;color:#47776e;background:#f2f8f6}
+footer{font-size:13px;color:#52696b;margin:16px 0}footer p{margin:6px 0}.print{font-size:13px}
+@media(max-width:730px){main{padding:15px}section{padding:20px}section .line{gap:20px}h1{font-size:23px}.pager{width:100%}.pager select{min-width:0;flex:1;width:100px}.line{gap:6px}button,select{padding:7px 10px}.scroll{border-radius:8px}}
+@media print{@page{size:A4 landscape;margin:7mm}main{padding:0}header{margin:0 0 6px}header button,nav,section .line,section p{display:none}section{background:white;color:#143e46;padding:0}h1{font-size:18px}.labels{margin:5px 0}th,td{height:auto;padding:2px}td{height:45px}.cell{padding:4px 5px}.cell b{font-size:12px}.cell small{font-size:10px;margin-top:3px}footer{font-size:11px;margin:4px 0}*{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><b>WFLA &nbsp; / &nbsp; 校园运筹</b><span>合成课表 · 离线浏览</span><button class="print" onclick="window.print()">打印当前课表</button></header>
+<section><div><h1>264 人的第四节课</h1><p>G11 与 G12 共用教室、师资和自修座位。切换对象，查看同一份排课结果。</p></div>
+<div class="line"><div><strong>84</strong>学科教学班</div><div><strong>390</strong>学科课次</div><div><strong>72</strong>公共课次</div><div><strong>0</strong>硬冲突</div></div></section>
+<nav><div class="line" id="tabs"><button>学生</button><button>教师</button><button>教室</button><button>教学班</button></div>
+<div class="pager"><button aria-label="上一个" id="prev">←</button><select id="who" aria-label="选择对象"></select><button aria-label="下一个" id="next">→</button></div></nav>
+<div class="labels"><b id="title" aria-live="polite"></b><div class="line"><span class="dot">学科</span><span class="dot lab">实验</span><span class="dot common">公共课</span><span class="dot study">自修</span></div></div>
+<div class="scroll" tabindex="0"><table aria-label="周课表"><thead><tr><th>节次</th><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th></tr></thead><tbody id="week"></tbody></table></div>
+<footer><p>固定分班演示，结果通过独立审计，未证明最优。双节课显示为两格。斜纹为关闭节次，待安排与自修分别统计。小屏幕可左右滑动。</p>
+<p>全部师生、课程分配与实验室均为虚构示例。正式使用前需核对资源和学校规则。本文件只读，可离线切换视图。</p></footer>
+<noscript>请启用浏览器脚本以显示离线课表。</noscript>
+</main>
+<script type="application/json" id="fixture">{{ payload|tojson }}</script>
+<script>
+"use strict";
+const {roster,lessons,days}=JSON.parse(document.getElementById("fixture").textContent);
+const who=document.getElementById("who"), tabs=[...document.querySelectorAll("#tabs button")];
+let kind=0;
+const key=[9,7,6,8];
+function choose(k){
+  kind=k;
+  tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===k)));
+  const options=k===0?roster.map(([id,group],i)=>new Option(group+" · "+id,String(i))):
+    [...new Set(lessons.map(r=>r[key[k]]).filter(Boolean))].sort().map(v=>new Option(v,v));
+  who.replaceChildren(...options);
+  refresh();
+}
+function refresh(){
+  const id=who.value;
+  const chosen=lessons.filter(r=>kind===0?r[9].includes(Number(id)):r[key[kind]]===id);
+  const grade=kind===0?roster[Number(id)][2]:null;
+  const target=document.getElementById("week");
+  target.replaceChildren();
+  const budget=grade?days[grade]:[9,9,9,9,8];
+  const count=chosen.reduce((a,r)=>a+r[2],0);
+  const owner=kind===0?roster[Number(id)][0]:id;
+  const pending=chosen.filter(r=>r[5]==="待安排").length;
+  document.getElementById("title").textContent=owner+"　·　"+count+" 节"+(pending?"（含待安排 "+pending+" 节）":"");
+  for(let t=1;t<=Math.max(...budget);t++){
+    if(t===5){
+      const line=target.insertRow();line.className="break";
+      const lunch=line.insertCell();lunch.colSpan=6;lunch.textContent="午间";
+    }
+    const row=target.insertRow();
+    const head=document.createElement("th");head.scope="row";head.textContent=t;row.append(head);
+    for(let d=1;d<=5;d++){
+      const cell=row.insertCell();
+      if(t>budget[d-1]) cell.className="off";
+      for(const r of chosen){
+        const [day,start,len,subject,level,type,room,teacher,section,people]=r;
+        if(day!==d||start>t||start+len<=t)continue;
+        const div=document.createElement("div"), b=document.createElement("b"), sub=document.createElement("small");
+        div.className="cell "+({"实验":"lab","公共课":"common","自修":"study","待安排":"open"}[type]||"");
+        b.textContent=[subject,level,type==="实验"?"实验":""].filter(Boolean).join(" ");
+        sub.textContent=[kind!==2?room:"",kind!==1?teacher:"",kind!==0?people.length+" 人":""].filter(Boolean).join(" · ")||"暂留";
+        div.append(b,sub);cell.append(div);
+      }
+    }
+  }
+}
+tabs.forEach((b,i)=>b.onclick=()=>choose(i));
+who.onchange=refresh;
+for(const [name,step] of [["prev",-1],["next",1]]) document.getElementById(name).onclick=()=>{
+  who.selectedIndex=(who.selectedIndex+step+who.length)%who.length;refresh();
+};
+choose(0);
+</script></body></html>
