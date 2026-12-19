@@ -17,6 +17,21 @@ def solve_flexible(data, seconds=60, locks=None):
     if locks: return dict(status='INVALID_DATA', message='灵活并行模式尚不支持锁课重排')
     from .solver import candidates, course_sessions, fixed_occupancy, resource_hints
     sections, limits = candidates(data)
+    quick = bool(data['config'].get('quick_feasible', False))
+    preassigned = (len(data['enrollments']) == len(data['choices'])
+                   and (quick or len(data['students']) >= 100))
+    incumbent = None
+    if preassigned:
+        from .fast_feasible import try_preassigned
+        remaining = seconds - (time.monotonic() - began)
+        # Reserve time for the full solver if the restricted attempt fails.
+        allowance = min(30, remaining * (0.65 if quick else 0.35))
+        if allowance > 0:
+            incumbent = try_preassigned(data, sections, limits, time.monotonic() + allowance)
+        if incumbent and quick:
+            incumbent['seconds'] = round(time.monotonic() - began, 3)
+            return incumbent
+    hint_teachers = {s['id']: s['teacher'] for s in incumbent['sections']} if incumbent else {}
     m = cp_model.CpModel()
     total = data['config']['days']*data['config']['periods_per_day']
     courses = {c['id']: c for c in data['courses']}
@@ -110,7 +125,9 @@ def solve_flexible(data, seconds=60, locks=None):
             eligible = sorted({q['teacher'] for q in data['qualifications'] if q['course'] == cid})
             staff = teacher_vars[sid] = {t:m.new_bool_var('teach_'+sid+'_'+t) for t in eligible}
             m.add(sum(staff.values()) == a)
-            preferred = section['teacher'] or eligible[(len(course_sections[cid])-1)%len(eligible)]
+            # Unused automatic candidates have no teacher in a complete incumbent.
+            preferred = (hint_teachers.get(sid) if incumbent else
+                         section['teacher'] or eligible[(len(course_sections[cid])-1)%len(eligible)])
             for tid,v in staff.items():m.add_hint(v,int(tid==preferred))
             if section['teacher']: m.add(staff[section['teacher']] == 1)
             for tid,v in staff.items(): loads[tid].append(c['periods']*v)
@@ -195,14 +212,33 @@ def solve_flexible(data, seconds=60, locks=None):
     room_weight = max_spread+1
     class_weight = max_room*room_weight+max_spread+1
     m.minimize(class_weight*sum(activation.values())+room_weight*sum(room_cost)+sum(spread_cost))
+    if incumbent:
+        # Hints only. The full model still explores all legal staff and rooms.
+        by_id = {e['id']: e for e in events + activity_events}
+        representative = {rid: key for key, ids in room_members.items() for rid in ids}
+        for item in incumbent['lessons'] + incumbent['activities']:
+            ev = by_id[item['id']]
+            m.add_hint(ev['start_var'], item['start'])
+            m.add_hint(ev['rooms'][representative[item['room']]], 1)
+        for item in incumbent['studies']:
+            for student in item['students']:
+                m.add_hint(study_vars[student, item['room'], item['start']], 1)
     if m.validate(): return dict(status='MODEL_INVALID',message=m.validate())
     solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = max(1,seconds-(time.monotonic()-began))
-    solver.parameters.num_search_workers = 8; solver.parameters.random_seed = 42
-    solver.parameters.stop_after_first_solution = bool(data['config'].get('quick_feasible',False))
+    solver.parameters.max_time_in_seconds = max(0,seconds-(time.monotonic()-began))
+    solver.parameters.num_search_workers = 4 if preassigned else 8
+    solver.parameters.random_seed = 42
+    solver.parameters.stop_after_first_solution = quick
     status = solver.solve(m)
     result = dict(status=solver.status_name(status),seconds=round(time.monotonic()-began,3),limits=limits,
                   scheduling_mode='flexible',scope='当前输入及候选班数上限；六门选课允许灵活并行')
+    if incumbent and status == cp_model.UNKNOWN:
+        incumbent.update(seconds=result['seconds'], general_status='UNKNOWN')
+        incumbent['message'] += ' 完整模型在剩余时间内未找到另一份课表。'
+        return incumbent
+    if incumbent and status == cp_model.INFEASIBLE:
+        result.update(status='AUDIT_FAILED', message='初解审计与完整模型结论不一致，请复核输入和排课约束。')
+        return result
     if status not in (cp_model.OPTIMAL,cp_model.FEASIBLE):
         result['message'] = ('当前班数范围内无解：请检查公共课教师负荷、自修座位、实验室及禁排。' if status == cp_model.INFEASIBLE else '本次限时内未找到可行方案，尚不能判断无解。')
         result['suggestions'] = resource_hints(data,sections)
@@ -237,4 +273,8 @@ def solve_flexible(data, seconds=60, locks=None):
     result['audit'] = audit(data,result)
     result['message'] = '硬约束零冲突。' + ('已证明当前班数范围与三个目标下最优。' if status == cp_model.OPTIMAL else '已找到可行课表，尚未证明最优。')
     if result['audit']: result.update(status='AUDIT_FAILED',message='独立检查失败，方案不可交付')
+    if incumbent and result['status'] == 'FEASIBLE' and incumbent['quality']['objective'] < result['quality']['objective']:
+        incumbent.update(seconds=result['seconds'], general_status='FEASIBLE')
+        incumbent['message'] += ' 完整模型限时内找到的候选未优于初解。'
+        return incumbent
     return result

@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "sessions": [
+    {"id": "天文", "when": ["2026-09-11", "15:00", "15:45"], "teacher": "T1", "room":"R1", "seats": 2, "reserved": 1, "equipment": ["望远镜-1"]},
+    {"id": "戏剧", "when": ["2026-09-11", "16:00", "16:45"], "teacher": "T2", "room":"R1", "seats": 1, "reserved": 0}
+  ],
+  "students": [
+    {"id": "甲", "available": ["天文","戏剧"], "choices": ["天文","戏剧"], "limit": 2},
+    {"id": "乙", "available": ["天文"], "choices": ["天文"], "limit": 2},
+    {"id": "丙", "available": ["戏剧"], "choices": ["戏剧"], "limit": 2}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "start": -60,
+  "delays": [0, 30],
+  "transfer": 30,
+  "baseline": ["P", "Q", "R"],
+  "weight_start": -60,
+  "stops": {
+    "P": {"earliest": -60, "latest": 60, "service": 30, "weights": [3, 1, 0, 3, 2, 1]},
+    "Q": {"earliest": -60, "latest": 120, "service": 30, "weights": [1, 2, 2, 1, 0, 1]},
+    "R": {"earliest": 0, "latest": 120, "service": 30, "weights": [1, 1, 2, 1, 3, 3]}
+  }
+}

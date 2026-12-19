@@ -1,0 +1,25 @@
+{
+  "courts": [{"id":"1","capacity":12},{"id":"2","capacity":12},{"id":"3","capacity":12}],
+  "slots": [
+    {"id":"周一","when":["2026-09-14","16:00","17:00"],"supervised":true,"split":true,"prime":true,
+     "locked":[{"reason":"体育课","courts":["3"]}]},
+    {"id":"周二","when":["2026-09-15","16:00","17:00"],"supervised":true,"split":true,"prime":true,"rain":true},
+    {"id":"周三","when":["2026-09-16","16:00","17:00"],"supervised":true,"split":true,"prime":false,
+     "locked":[{"reason":"维护","courts":["1"]}]},
+    {"id":"周四","when":["2026-09-17","16:00","17:00"],"supervised":true,"split":false,"prime":false}
+  ],
+  "groups":[
+    {"id":"甲","waited_weeks":0,"prime_used":2},
+    {"id":"乙","waited_weeks":2,"prime_used":0},
+    {"id":"丙","waited_weeks":1,"prime_used":0},
+    {"id":"丁","waited_weeks":3,"prime_used":1}
+  ],
+  "requests":[
+    {"id":"A","group":"甲","need":2,"players":20,"slots":["周一","周三"]},
+    {"id":"B","group":"甲","need":"all","players":28,"slots":["周四"]},
+    {"id":"C","group":"乙","need":1,"players":9,"slots":["周一","周二"]},
+    {"id":"D","group":"丙","need":1,"players":8,"slots":["周一","周三"]},
+    {"id":"E","group":"丁","need":"all","players":30,"slots":["周四"]}
+  ],
+  "notice_hours":24
+}
