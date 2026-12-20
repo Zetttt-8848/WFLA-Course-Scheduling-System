@@ -1,0 +1,75 @@
+{
+  "retrieved": "2026-12-20",
+  "level_source": "https://registrar.brown.edu/students/course-enrollment/courses",
+  "registration": {
+    "source": "https://cs.brown.edu/courses/enrolling/",
+    "updated": "2026-04-12",
+    "lower_fall_preregistration_caps": true,
+    "protected_groups": [
+      "incoming_graduates",
+      "first_years"
+    ],
+    "reserved_counts": null,
+    "placement_0220": "January placement exam notation can satisfy prerequisite, no course credit inferred",
+    "before": {
+      "CSCI1010": [
+        "CSCI0500",
+        "CSCI1570"
+      ],
+      "CSCI1570": [
+        "CSCI0500",
+        "CSCI1010"
+      ]
+    },
+    "scope": "undergraduate",
+    "graduate_path": "standard_waiver_check"
+  },
+  "courses": {
+    "CSCI0190": {
+      "source": "https://cs.brown.edu/courses/info/csci0190/",
+      "required": "summer_placement_assignment_pass",
+      "scope": "all_interested_students"
+    },
+    "CSCI0111": {
+      "source": "https://cs111-docs.cs.brown.edu/s/syllabus-f26",
+      "section": "S01",
+      "asynchronous_s02": false,
+      "remote": "contact_before_registration",
+      "lab": {
+        "minutes": 120,
+        "weekly": 1,
+        "size_range": [
+          18,
+          24
+        ],
+        "in_person": true,
+        "channel": "CAB_shopping_period"
+      },
+      "first": "2026-09-09",
+      "quizzes": [
+        "2026-10-16",
+        "2026-11-09"
+      ],
+      "final": "2026-12-17"
+    },
+    "CSCI0111-E": {
+      "source": "https://cs.brown.edu/courses/csci0111e/fall26/resources/syllabus.html",
+      "application_deadline": "2026-09-10T17:00",
+      "admission_process": "application_random_selection_invitation",
+      "response_hours": 24,
+      "request_override_after_invitation": true,
+      "lab": {
+        "minutes": 120,
+        "weekly": 1,
+        "size_range": [
+          18,
+          24
+        ],
+        "in_person": true,
+        "one_off_switch_request": "Tuesday_night_of_lab_week",
+        "clock": null
+      },
+      "lecture_room": "CIT 368"
+    }
+  }
+}

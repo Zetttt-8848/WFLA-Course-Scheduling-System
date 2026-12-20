@@ -1,0 +1,400 @@
+{
+  "schema": "chicago-cmsc-2026-27-1",
+  "school_id": "uchicago.edu",
+  "program_id": "uchicago.edu/p/83f13f012c4c8509d1ad",
+  "terms": {
+    "Summer 2026": "listing",
+    "Autumn 2026": "listing",
+    "Winter 2027": "preview",
+    "Spring 2027": "preview"
+  },
+  "sources": {
+    "data": {
+      "url": "https://course-info.cs.uchicago.edu/data/course-data-26-27.js",
+      "sha256": "9027f279a8a24609bcd2833a8a430b94eb02588583a9ea4fb6ef18d6bda557a3",
+      "accessed": "2026-12-20"
+    },
+    "overview": {
+      "url": "https://course-info.cs.uchicago.edu/guavaE/undergrad/index.html",
+      "sha256": "a2a3c552a4042ae8196587e99943a18bc7adcf6b4f4596e2dc174afa6d397b2e",
+      "accessed": "2026-12-20"
+    },
+    "calendar": {
+      "url": "https://course-info.cs.uchicago.edu/",
+      "sha256": "0d8237c4d8a5287eb9d77eb9b0efa49101f6ea5565db6270e8edc2853cdfca46",
+      "accessed": "2026-12-20"
+    },
+    "sequence": {
+      "url": "https://cs.uchicago.edu/academics/undergraduate/new-introductory-computer-science-sequence/",
+      "sha256": "e2230ba878c1bb94d1ae9d9122a9d6d2ee25266634a5f01e2823a756a4a55665",
+      "accessed": "2026-12-20"
+    },
+    "degrees": {
+      "url": "https://cs.uchicago.edu/academics/undergraduate/program-overview/",
+      "sha256": "1871104079ef97a79a20e425bc33816679bd238f995416c50a4ac2188d28f0e6",
+      "accessed": "2026-12-20"
+    },
+    "catalog": {
+      "url": "https://registrar.uchicago.edu/registration/course-catalogs/",
+      "sha256": "f49cf6bc1bd5fceed23d4adc2b17f3a0c8313f759decb6241bc0bfadf2ccf080",
+      "accessed": "2026-12-20"
+    },
+    "registration": {
+      "url": "https://registrar.uchicago.edu/faculty-staff/catalog-schedule-production/schedule-of-classes/",
+      "sha256": "2881b50e7f79fef0768bf6dd935e3b02e82b0de833ddde0512ed39594ce6daf8",
+      "accessed": "2026-12-20"
+    },
+    "revision": {
+      "url": "https://cs.uchicago.edu/academics/undergraduate/new-cs-major-requirements-in-ay-2024-25/",
+      "sha256": "316ba21c0864ce9fac99eefe973c4246f72985e279a20c9ace3f8e96debac785",
+      "accessed": "2026-12-20"
+    },
+    "areas": {
+      "url": "https://course-info.cs.uchicago.edu/static/combined-designations.html",
+      "sha256": "8aad3acff44d2233eef40696be2003dd2e9adb87da43371dd9587c11675cbd58",
+      "accessed": "2026-12-20"
+    },
+    "waitlist": {
+      "url": "https://cs.uchicago.edu/academics/cmsc-waitlist-info/",
+      "sha256": "52dd4e10c6e12fe2b5df8d86882eef81e03e3b26205627f8dca414d005ce3fdf",
+      "accessed": "2026-12-20"
+    },
+    "faq": {
+      "url": "https://cs.uchicago.edu/academics/undergraduate/cs-major-faq/",
+      "sha256": "bd4b06c652fba38b05375abe18b2d1689ba5d1cebaa8cb1897f07cf36af9ac09",
+      "accessed": "2026-12-20"
+    },
+    "honors": {
+      "url": "https://cs.uchicago.edu/academics/undergraduate/revised-policy-for-honors-in-the-cs-major/",
+      "sha256": "c7490e804c279468b5d19a1c0bf14a203b639ca2fba89a577d0b65fc1c20508f",
+      "accessed": "2026-12-20"
+    }
+  },
+  "policy": {
+    "source_keys": [
+      "revision",
+      "faq",
+      "areas",
+      "honors",
+      "data",
+      "sequence",
+      "waitlist",
+      "degrees"
+    ],
+    "scope": "CS subject count, excluding general education, partial only",
+    "revision": {
+      "effective": "AY 2024-25",
+      "continuing_at_revision_may_keep_prior_catalog": true,
+      "intro_sequence": [
+        "CMSC 14100",
+        "CMSC 14200",
+        "CMSC 14300",
+        "CMSC 14400"
+      ],
+      "BA": {
+        "total": 14,
+        "theory_ABC": [
+          1,
+          1,
+          0
+        ],
+        "electives": 8,
+        "min_areas": 5,
+        "max_areas_per_elective": 1,
+        "specialization_designation": false
+      },
+      "BS": {
+        "total": 15,
+        "theory_ABC": [
+          1,
+          1,
+          1
+        ],
+        "core_systems": 1,
+        "machine_learning_min": 1,
+        "specialization_courses": 3,
+        "free_electives": 3,
+        "related_field_removed": true
+      }
+    },
+    "faq": {
+      "first_theory_suggested_latest": {
+        "year": 3,
+        "quarter": 1,
+        "mandatory": false
+      },
+      "optional_if_placed_and_enrolled": {
+        "any_of": [
+          "CMSC 27200",
+          "CMSC 27230"
+        ],
+        "BA_theory_ABC": [
+          0,
+          1,
+          1
+        ],
+        "BS_theory_ABC": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "intro_2026_27": {
+      "source": "data:prerequisites",
+      "each_any_of": {
+        "CMSC 14100": [
+          "placed:MATH 15100",
+          "completed:MATH 13100",
+          "consent"
+        ],
+        "CMSC 14200": [
+          "completed:CMSC 14100",
+          "placed:CMSC 14200"
+        ],
+        "CMSC 14300": [
+          "completed:CMSC 14200",
+          "placed:CMSC 14300"
+        ],
+        "CMSC 14400": [
+          "completed:CMSC 14300",
+          "placed:CMSC 14400"
+        ]
+      }
+    },
+    "honors": {
+      "matriculation_from": "AY 2026-27",
+      "route": "approved_thesis",
+      "major_gpa_min": 3.5,
+      "exclude_from_major_gpa": [
+        "CMSC 14100",
+        "CMSC 14200",
+        "CMSC 14300"
+      ],
+      "legacy_course_route_last_quarter": "Spring 2027"
+    },
+    "waitlist": {
+      "MPCS_in_scope": false,
+      "CMSC_1xx_2xx": "undergraduate",
+      "CMSC_3xx": "graduate",
+      "ug_open_local_time": "09:00",
+      "ug_open_day": "first_day_ug_add_drop",
+      "soft_priority_factors": [
+        "seniority",
+        "graduation_need"
+      ],
+      "cross_level_sections": "request_own_level_only"
+    },
+    "areas": {
+      "edition": null,
+      "specialization_groups": [
+        "Computer Security and Privacy",
+        "Computer Systems",
+        "Data Science",
+        "Human Computer Interaction",
+        "Machine Learning",
+        "Programming Languages",
+        "Theory"
+      ],
+      "additional_breadth_groups": [
+        "Miscellaneous",
+        "Software Engineering",
+        "Quantum Computing",
+        "Visual Computing",
+        "Robotics"
+      ],
+      "specialization_first_any_of": {
+        "Computer Security and Privacy": [
+          "CMSC 23200"
+        ],
+        "Data Science": [
+          "CMSC 21800"
+        ],
+        "Human Computer Interaction": [
+          "CMSC 20300",
+          "CMSC 20310"
+        ]
+      },
+      "major_minor_at_most_one": [
+        "CMSC 25500",
+        "TTIC 31230"
+      ],
+      "legacy_overlap_cautions": [
+        "Computer Systems",
+        "Programming Languages",
+        "Theory"
+      ]
+    },
+    "approval": {
+      "registration_live": null,
+      "delivery": null,
+      "student_access": null,
+      "institutional_partnership": null,
+      "enrollment": null
+    }
+  },
+  "summary": {
+    "all": {
+      "sections": 196,
+      "offerings": 155,
+      "numeric_codes": 131,
+      "timed": 181,
+      "timed_with_room": 73,
+      "lab_rows": 47,
+      "lab_listings": 126,
+      "lab_with_room": 75,
+      "limit_fields": 173,
+      "prereq_fields": 111,
+      "antireq_fields": 16,
+      "cross_listed_rows": 45
+    },
+    "undergraduate": {
+      "sections": 106,
+      "offerings": 73,
+      "numeric_codes": 58,
+      "timed": 105,
+      "timed_with_room": 39,
+      "lab_rows": 37,
+      "lab_listings": 103,
+      "lab_with_room": 58,
+      "limit_fields": 104,
+      "prereq_fields": 92,
+      "antireq_fields": 16,
+      "cross_listed_rows": 23
+    },
+    "terms": {
+      "Summer 2026": {
+        "all": {
+          "sections": 10,
+          "offerings": 10,
+          "numeric_codes": 10,
+          "timed": 9,
+          "timed_with_room": 7,
+          "lab_rows": 0,
+          "lab_listings": 0,
+          "lab_with_room": 0,
+          "limit_fields": 9,
+          "prereq_fields": 4,
+          "antireq_fields": 1,
+          "cross_listed_rows": 2
+        },
+        "undergraduate": {
+          "sections": 9,
+          "offerings": 9,
+          "numeric_codes": 9,
+          "timed": 8,
+          "timed_with_room": 7,
+          "lab_rows": 0,
+          "lab_listings": 0,
+          "lab_with_room": 0,
+          "limit_fields": 8,
+          "prereq_fields": 4,
+          "antireq_fields": 1,
+          "cross_listed_rows": 1
+        }
+      },
+      "Autumn 2026": {
+        "all": {
+          "sections": 61,
+          "offerings": 48,
+          "numeric_codes": 47,
+          "timed": 60,
+          "timed_with_room": 60,
+          "lab_rows": 23,
+          "lab_listings": 71,
+          "lab_with_room": 71,
+          "limit_fields": 56,
+          "prereq_fields": 37,
+          "antireq_fields": 4,
+          "cross_listed_rows": 19
+        },
+        "undergraduate": {
+          "sections": 31,
+          "offerings": 21,
+          "numeric_codes": 21,
+          "timed": 31,
+          "timed_with_room": 31,
+          "lab_rows": 17,
+          "lab_listings": 54,
+          "lab_with_room": 54,
+          "limit_fields": 31,
+          "prereq_fields": 29,
+          "antireq_fields": 4,
+          "cross_listed_rows": 9
+        }
+      },
+      "Winter 2027": {
+        "all": {
+          "sections": 63,
+          "offerings": 45,
+          "numeric_codes": 45,
+          "timed": 59,
+          "timed_with_room": 6,
+          "lab_rows": 24,
+          "lab_listings": 55,
+          "lab_with_room": 4,
+          "limit_fields": 59,
+          "prereq_fields": 34,
+          "antireq_fields": 8,
+          "cross_listed_rows": 15
+        },
+        "undergraduate": {
+          "sections": 37,
+          "offerings": 21,
+          "numeric_codes": 21,
+          "timed": 37,
+          "timed_with_room": 1,
+          "lab_rows": 20,
+          "lab_listings": 49,
+          "lab_with_room": 4,
+          "limit_fields": 37,
+          "prereq_fields": 31,
+          "antireq_fields": 8,
+          "cross_listed_rows": 10
+        }
+      },
+      "Spring 2027": {
+        "all": {
+          "sections": 62,
+          "offerings": 52,
+          "numeric_codes": 48,
+          "timed": 53,
+          "timed_with_room": 0,
+          "lab_rows": 0,
+          "lab_listings": 0,
+          "lab_with_room": 0,
+          "limit_fields": 49,
+          "prereq_fields": 36,
+          "antireq_fields": 3,
+          "cross_listed_rows": 9
+        },
+        "undergraduate": {
+          "sections": 29,
+          "offerings": 22,
+          "numeric_codes": 22,
+          "timed": 29,
+          "timed_with_room": 0,
+          "lab_rows": 0,
+          "lab_listings": 0,
+          "lab_with_room": 0,
+          "limit_fields": 28,
+          "prereq_fields": 28,
+          "antireq_fields": 3,
+          "cross_listed_rows": 3
+        }
+      }
+    },
+    "is_grad_positive": 30,
+    "waitlist_levels": {
+      "undergraduate": 106,
+      "graduate": 52,
+      "unknown": 38
+    },
+    "area_entries": 138,
+    "area_codes": 80,
+    "exact_code_overlap": 51,
+    "limit_above_room_size_sections": [
+      13012
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "scale-balance-v2",
+  "evidence": "synthetic",
+  "comparison": "scale-redesign-v1",
+  "phase": "all exposed cases. Development and regression only",
+  "arms": ["delay", "combined"],
+  "scope": "No campus excluded. Reconstruct and freeze the same delayed resource variants as v1 including every original enrollee. Do not read the v1 redesign solution during optimization. Force every originally complete member of normal or lab_tight to remain complete respectively.",
+  "resources": "Each delayed alternative has unchanged input and unchanged 15s optimization, 45s total, 768 MiB, one worker and seed per school relative to scale-redesign-v1. Report each solution separately, retain failures.",
+  "primary": "Satisfy global hard and original-person guards. Maximize K. Minimize count of originally served people over 150 minutes, then all active people over 150. Maximize original elective preferences. These are three staged searches, 4 seconds for service, 6 for excess and remaining time for preferences. Stop lexicographic search if the prior stage remains unproven. Keep the best in-budget incumbent within one search.",
+  "caps": "Every eligible bundle requires a band-specific laboratory seat. Bound K by distributing all available lab sections optimistically among bands, ignoring tracks and conflicts between roles. Use power only if attained. The original threshold 100K>=95N is unchanged.",
+  "individual_peak_minutes": 150,
+  "equity": "Compare fixed hash ties with deterministic exchanges inside the exact same eligibility and protection cell. One pass, move a seat only if the sum over all groups of squared shortfalls in persons to the 95 percent target divided by N strictly decreases. Include all group memberships. Protect small groups without removing anyone from N. Do not claim an optimum for this heuristic.",
+  "secondary": "Check all original and redesign v1 people, group counts, first choices, active and paired day peaks and teaching days for instructors and students, including regressions. No claim of joint improvement if both peaks do not strictly decrease or hard guards fail. Also report from-scratch v1 service losses on the same budget, which are not constrained.",
+  "failure": "Do not count an invalid or absent schedule. Keep K, losses and resource usage separately for each version and do not choose among versions after results."
+}

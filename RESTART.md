@@ -1,0 +1,69 @@
+# 大学排课研究恢复记录 · 未完成
+
+截至 2026-12-20。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
+
+## 恢复与检查
+
+从仓库根目录开始。用 Python 3.12 或 3.13 虚拟环境和 Node 22。下一条最短复核命令是 `python -m university.progress --check`。若本地仍有修改，先核实所属批次，勿用重置或清理覆盖。所有求解命令选用新的输出目录，已封存的文件只重放。
+
+~~~sh
+git status -sb
+git rev-parse HEAD
+git ls-remote origin refs/heads/codex/top40-undergrad-scheduling
+python -m pip install -r requirements-dev.txt
+python -m university.progress --check
+python -m pytest -q
+node --test tests/corridor.test.mjs
+python -m university.baseline.replay
+node university/baseline/verify.cjs
+python scenario/replay.py
+python -m wfla.room_swap --demo
+python -m university.web.smoke
+python -m university.campus demo joint --mode balanced --out output/restart/joint
+python -m university.campus replay output/restart/joint
+python -m university.web --open
+~~~
+
+[浏览器复核步骤与回滚](university/web/README.md)。本机页面仅供本地操作。课表导出的复核包可用 `python -m university.web.verify bundle.zip` 重建。班级和人员上传须预先脱敏。真实数据、映射和结果都应留在获授权的本地环境。
+
+## 已验证的研究版本
+
+|代码起点|已执行与保留结果|限制或反例|
+|---|---|---|
+|dba4155|[历史时间回归](university/baseline/README.md)，289,824 组，全部判定与班号对齐|没有真实学生分母。2027 排名完整名次仍属二手交叉比对|
+|ef62691，5d19048|[joint-v1](university/campus/PROTOCOL.md) 与独立逐日审计。90 席最多满足 90/100，94 席仍失败，另增至 95 席才过线|证明适用于明确列出的授权选项|
+|e07fcd3，be32e4f，b9dd6b1|[校历迁移](university/trials/README.md)，29 校及后续 12 校。逐一重建常态、21 个规定事故和 1 个额外极端情景的各方法|纯合成。接触结果后均归入开发回归，不能再作独立验收|
+|7185fa0，0efdf3b|[全局恢复](university/trials/REMEDIES.md)再测，开发 251/609 与迁移 114/252 同时符合合成联合门槛|部分轻度情景提高总体分数却让新人失配，前次失败保留|
+|e5aaf8e|[常态预置](university/trials/readiness.json)并核对 123 个新增需求事件|仅 26 个同时达到联合和新增人群标准，重档 0/41|
+|f8f6001，b9dd6b1|[人数规模压力](university/scale/README.md)，同一情景合成名单总数 669,952。紧缺、另加实验室、另改时段分别登记|小型同质课程网络。改时后学生峰值 P95 上升，组合方案 UC Irvine 差一人，未证明容量不足|
+|0efdf3b，b9dd6b1，62160c0|[Illinois](university/hybrid/README.md)同组需求的原完整保护、匹配与逐项必修保护|局部公开时刻加假设。先前超限四例仍保留。15 分钟假设下 397/632，未达到算术线|
+|81d115f，62160c0|[本机工作台](university/web/README.md)与上次必修保护。回环服务、上传、资源占用、事故、撤销和受污染导出测试|交互预算有上限。未连接真实学生系统|
+
+## 研究重放
+
+以下仅重建公开数据或重放归档。完整逐人复核可能持续较长时间。求解与重放分开执行。封存数据与独立重算不一致时保留原副本，先查输入哈希、学期和代码版本。
+
+~~~sh
+python -m university.inventory
+python -m university.progress --check --xlsx output/research/progress.xlsx
+python -m university.pathways
+python -m university.census.faculty_detail.extension.margin_report
+python -m university.campus.proofs
+python -m university.trials.archive --workers 2
+python -m university.trials.remedies verify --retain
+python -m university.trials.remedies verify --transfer --retain
+python -m university.trials.readiness report
+python -m university.hybrid.run report
+python -m university.hybrid.continuity report --strict
+python -m university.scale.report
+python -m university.scale.redesign_report
+~~~
+
+## 正式验证仍缺的条件
+
+[统一台账](university/progress.jsonl)中的 real_full 均为待核验。按排名不大于 40 并含并列确定的 41 校共 902 个学校与场景位置，尚无完整、经授权的独立留出学期。N、K、硬违规及 pass_95 为空。不存在可据以宣称达标或失败的真实整校比例。
+
+1. 逐校补齐适用届别的本科专业分母、方向、学制、跨院规则、年级交叉与实际开班。公开声明专业、工资全时当量、在册人数不能替代选课请求、教师时段或名额。榜单及目录的范围差异见[覆盖说明](university/README.md)。
+2. 使用[匿名输入模板](university/exchange/README.md)接收全体独立需求、资格与备选、已有占用、保留席位、可用教师合同、教室设备、例外与通勤。先核实校区、学期、遗漏及授权，再登记每校各个规定事件的真实强度与时限。不得把输入文件自报状态当作确认。
+3. 归档新增试验仍须保留原有结果。已暴露单元只能复测。正式检验应另封存学期，在同一解中复核全员分班、时间、共享资源、学习进度、师生负荷、直接受损组和新增人群。
+4. 当前研究缺口包括大规模多院系异质选课、低覆盖组、重度新增、部分恢复无解或受扰动上限限制、学生峰值升高和无观测工作量。新版本先冻结处理方式，再全量运行相同面板和独立重算。只保留可公开的聚合事实、程序与仿真证书。
