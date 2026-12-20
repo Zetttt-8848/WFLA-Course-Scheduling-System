@@ -1,0 +1,376 @@
+{
+  "study": "scale-roster-v1",
+  "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+  "code_hash": "a8e6260fc4d672d443ab73bb852596df2900caf1df61b40aff3bbaa5a4b30fbc",
+  "sources": {
+    "mit.edu": {
+      "source_hash": "b7ed13566ab3d3f6614126bf50b92001a32d12765327f4ad7ba516a4e50e6d60",
+      "split": "development",
+      "N": 4535,
+      "labels": 54,
+      "legacy_paths": 2,
+      "unitid": 166683,
+      "end_assumed": false
+    },
+    "princeton.edu": {
+      "source_hash": "8d0206fd4d6f2eae9e040b8eb772c4bb71810361e8978b86941e1cd344d3c493",
+      "split": "development",
+      "N": 5813,
+      "labels": 38,
+      "legacy_paths": 2,
+      "unitid": 186131,
+      "end_assumed": false
+    },
+    "harvard.edu": {
+      "source_hash": "a4027556bb6b73972fe92d263335b39349a5d0e43da114649c09c5b338d344f2",
+      "split": "development",
+      "N": 8844,
+      "labels": 50,
+      "legacy_paths": 2,
+      "unitid": 166027,
+      "end_assumed": false
+    },
+    "yale.edu": {
+      "source_hash": "82de529e36b2df3373437fbc773c7747689d47202f78dfe900acde25d25e4764",
+      "split": "development",
+      "N": 6814,
+      "labels": 81,
+      "legacy_paths": 2,
+      "unitid": 130794,
+      "end_assumed": false
+    },
+    "caltech.edu": {
+      "source_hash": "687050d781ecb7c54a93ba7dc6bbb7d6f883592bea3428184ee37f541c35ca50",
+      "split": "development",
+      "N": 987,
+      "labels": 26,
+      "legacy_paths": 2,
+      "unitid": 110404,
+      "end_assumed": false
+    },
+    "stanford.edu": {
+      "source_hash": "c5e1a98ecb37c910c9d4c5e396ee0a138d1b2bd6dd7447d48e4c0a96d7124f38",
+      "split": "development",
+      "N": 7904,
+      "labels": 67,
+      "legacy_paths": 3,
+      "unitid": 243744,
+      "end_assumed": false
+    },
+    "upenn.edu": {
+      "source_hash": "01fed622953a542b194ca9c35c105f4d458a7166f5fd8a51f4bfd58a93586e1c",
+      "split": "development",
+      "N": 11478,
+      "labels": 212,
+      "legacy_paths": 3,
+      "unitid": 215062,
+      "end_assumed": false
+    },
+    "duke.edu": {
+      "source_hash": "b1fb9d46c760492cf3bd6cdaa4e5123529f002bb4b0e6476443524ca287d5374",
+      "split": "development",
+      "N": 6523,
+      "labels": 56,
+      "legacy_paths": 3,
+      "unitid": 198419,
+      "end_assumed": false
+    },
+    "jhu.edu": {
+      "source_hash": "7a9036bcd75b81e22ac754109fa3a9acb0d4ff348182d28b02b2c6f3bff9da2a",
+      "split": "development",
+      "N": 6356,
+      "labels": 89,
+      "legacy_paths": 2,
+      "unitid": 162928,
+      "end_assumed": false
+    },
+    "northwestern.edu": {
+      "source_hash": "134dbf25a8ca62d1a6aaf722ef941937d53a07b6a7f8fa9fe5ca09f45201a919",
+      "split": "transfer",
+      "N": 9399,
+      "labels": 82,
+      "legacy_paths": 2,
+      "unitid": 147767,
+      "end_assumed": false
+    },
+    "uchicago.edu": {
+      "source_hash": "a5c7ca3655d2802326b9e61327a234f5f05ad2456ed653b8dd1f1c7eb381d3e8",
+      "split": "development",
+      "N": 7598,
+      "labels": 58,
+      "legacy_paths": 2,
+      "unitid": 144050,
+      "end_assumed": true
+    },
+    "columbia.edu": {
+      "source_hash": "24b5a046a95edec540655bf2308d86117d86d1a68c449aed109ae71b8d248449",
+      "split": "development",
+      "N": 9164,
+      "labels": 182,
+      "legacy_paths": 3,
+      "unitid": 190150,
+      "end_assumed": false
+    },
+    "dartmouth.edu": {
+      "source_hash": "a36b23e069095b1718635d30788c750669cadce53e3a66db16ac71eaaabdc947",
+      "split": "development",
+      "N": 4637,
+      "labels": 53,
+      "legacy_paths": 3,
+      "unitid": 182670,
+      "end_assumed": false
+    },
+    "cmu.edu": {
+      "source_hash": "24c4e17193c4f6fe3230927a3cadc86c2ab393b69af75dcc2cd1e4142cc91b23",
+      "split": "development",
+      "N": 7377,
+      "labels": 75,
+      "legacy_paths": 2,
+      "unitid": 211440,
+      "end_assumed": false
+    },
+    "cornell.edu": {
+      "source_hash": "93f3fb6c8d726030f1934ecc7e7b27bcd7eb421893a74491908ea1edc9d63ec8",
+      "split": "transfer",
+      "N": 16128,
+      "labels": 91,
+      "legacy_paths": 3,
+      "unitid": 190415,
+      "end_assumed": false
+    },
+    "brown.edu": {
+      "source_hash": "394b3ccad870fb21ea19b9ff6aac40de3ccbe75bdfd1d211b1d25ccaf533b0dc",
+      "split": "development",
+      "N": 7910,
+      "labels": 89,
+      "legacy_paths": 2,
+      "unitid": 217156,
+      "end_assumed": false
+    },
+    "rice.edu": {
+      "source_hash": "4550ec861b598f23d57603bc5115683fb57ca6faa747fe4d005af8fdaf7f7eee",
+      "split": "development",
+      "N": 4789,
+      "labels": 116,
+      "legacy_paths": 2,
+      "unitid": 227757,
+      "end_assumed": false
+    },
+    "vanderbilt.edu": {
+      "source_hash": "fac83005ec718ecca2fc8b24e985253a19773777b92ebe76541ab634fc920da3",
+      "split": "development",
+      "N": 7221,
+      "labels": 69,
+      "legacy_paths": 3,
+      "unitid": 221999,
+      "end_assumed": false
+    },
+    "wustl.edu": {
+      "source_hash": "00f064da2bace0a097491b2b7025f8f63607f6f93f4d8ad2e359062e3a53ac6f",
+      "split": "development",
+      "N": 8220,
+      "labels": 118,
+      "legacy_paths": 4,
+      "unitid": 179867,
+      "end_assumed": false
+    },
+    "berkeley.edu": {
+      "source_hash": "7341b895f6cef055f81b84b392d593d64452bacf19282bfdfeeea97a08114a68",
+      "split": "transfer",
+      "N": 33070,
+      "labels": 109,
+      "legacy_paths": 3,
+      "unitid": 110635,
+      "end_assumed": false
+    },
+    "ucla.edu": {
+      "source_hash": "2adde8473c37f83256b86744969b66c91e95f72fc91c3cc1d46d9f4af296663f",
+      "split": "transfer",
+      "N": 33475,
+      "labels": 143,
+      "legacy_paths": 2,
+      "unitid": 110662,
+      "end_assumed": false
+    },
+    "nd.edu": {
+      "source_hash": "496aeadcf34438105797e63fb61a2db143ee820f6df49aafa93ee4008cea3b3b",
+      "split": "development",
+      "N": 8880,
+      "labels": 67,
+      "legacy_paths": 2,
+      "unitid": 152080,
+      "end_assumed": false
+    },
+    "emory.edu": {
+      "source_hash": "0fcbe82679b24400d0c9712dbfe57df00bd1a8d21cb3d7fbc063dd2becbd5cd4",
+      "split": "transfer",
+      "N": 7407,
+      "labels": 104,
+      "legacy_paths": 3,
+      "unitid": 139658,
+      "end_assumed": false
+    },
+    "georgetown.edu": {
+      "source_hash": "fd03787ed586de97b38a2a4fe9f0d558e158c663465a2574eb7ebaf716881926",
+      "split": "development",
+      "N": 7833,
+      "labels": 67,
+      "legacy_paths": 3,
+      "unitid": 131496,
+      "end_assumed": false
+    },
+    "umich.edu": {
+      "source_hash": "22a9fc68d3d1e27f462e898149b3e3dd9245a6b1c90763c5590294ceab8e46bc",
+      "split": "development",
+      "N": 34454,
+      "labels": 128,
+      "legacy_paths": 2,
+      "unitid": 170976,
+      "end_assumed": false
+    },
+    "virginia.edu": {
+      "source_hash": "8649927ba9f995d63469d9b3accf73060d5c6b8013938a95d80bebe0a9fd4ff3",
+      "split": "development",
+      "N": 17885,
+      "labels": 87,
+      "legacy_paths": 2,
+      "unitid": 234076,
+      "end_assumed": false
+    },
+    "unc.edu": {
+      "source_hash": "4d1fea81f756d11cc43bd362cea915b52915c3fd51367f385b51fc2977a4ddf2",
+      "split": "transfer",
+      "N": 20885,
+      "labels": 96,
+      "legacy_paths": 2,
+      "unitid": 199120,
+      "end_assumed": false
+    },
+    "usc.edu": {
+      "source_hash": "cbf4cfd76167b7d0b49dd20a8f8ecbad6863c955445cc7cb44e51b37a658214e",
+      "split": "transfer",
+      "N": 20630,
+      "labels": 207,
+      "legacy_paths": 3,
+      "unitid": 123961,
+      "end_assumed": false
+    },
+    "gatech.edu": {
+      "source_hash": "9eb7e197ef819a36853fbaf6e3c3d140b72b20f86d49c7044cfa3026af5a4d3c",
+      "split": "development",
+      "N": 20591,
+      "labels": 43,
+      "legacy_paths": 3,
+      "unitid": 139755,
+      "end_assumed": false
+    },
+    "ucsd.edu": {
+      "source_hash": "e50ec206c9feb4b675376d32dd59d51040cceadad9a44ab42862c35d8bfa1775",
+      "split": "transfer",
+      "N": 34955,
+      "labels": 165,
+      "legacy_paths": 2,
+      "unitid": 110680,
+      "end_assumed": false
+    },
+    "bc.edu": {
+      "source_hash": "96d1ac085bc15280666c21ab08bc2efc58390526f78f138182450c5dd3cf7e1a",
+      "split": "development",
+      "N": 10314,
+      "labels": 55,
+      "legacy_paths": 3,
+      "unitid": 164924,
+      "end_assumed": false
+    },
+    "nyu.edu": {
+      "source_hash": "eb61961e3f225060fe2144575c9933cfe79f4a355f15f1173373a5d21971195d",
+      "split": "development",
+      "N": 29060,
+      "labels": 175,
+      "legacy_paths": 2,
+      "unitid": 193900,
+      "end_assumed": false
+    },
+    "tufts.edu": {
+      "source_hash": "3391fb7474345556ee8e4bdb84f76c806451aa59cea70c5fbe6f00152db2d8a6",
+      "split": "transfer",
+      "N": 7126,
+      "labels": 83,
+      "legacy_paths": 2,
+      "unitid": 168148,
+      "end_assumed": false
+    },
+    "bu.edu": {
+      "source_hash": "da8d6934fa868ac2336d661de523c3f9a8ebba8238a9bab1ffb7fbb261c6f025",
+      "split": "development",
+      "N": 18805,
+      "labels": 202,
+      "legacy_paths": 2,
+      "unitid": 164988,
+      "end_assumed": false
+    },
+    "utexas.edu": {
+      "source_hash": "06b4848995490c42cbc5e8b7f75b5c942750dd3cc694414ca6a8468218ed0175",
+      "split": "transfer",
+      "N": 43165,
+      "labels": 144,
+      "legacy_paths": 2,
+      "unitid": 228778,
+      "end_assumed": false
+    },
+    "ucdavis.edu": {
+      "source_hash": "320d0996472e7f81c0e91c2e3db5a04e192589cf0e39d40bfc12e1d6e67bc48b",
+      "split": "transfer",
+      "N": 32273,
+      "labels": 125,
+      "legacy_paths": 2,
+      "unitid": 110644,
+      "end_assumed": false
+    },
+    "uci.edu": {
+      "source_hash": "801e278e43b46d94df99d4eaa5f8712406693293cdd95b74bfcdc72f9a45d170",
+      "split": "transfer",
+      "N": 30204,
+      "labels": 86,
+      "legacy_paths": 2,
+      "unitid": 110653,
+      "end_assumed": false
+    },
+    "ufl.edu": {
+      "source_hash": "2dae5ee860078d13d326f28412fa6928477759eef0acfd9b7febd2f4d2cb479d",
+      "split": "development",
+      "N": 36573,
+      "labels": 160,
+      "legacy_paths": 2,
+      "unitid": 134130,
+      "end_assumed": false
+    },
+    "illinois.edu": {
+      "source_hash": "a3b4bd0b6fd610338e692cdcfb5c7b1dbec59066419484f3e29e8f4cfaf160e0",
+      "split": "development",
+      "N": 37140,
+      "labels": 194,
+      "legacy_paths": 2,
+      "unitid": 145637,
+      "end_assumed": false
+    },
+    "wisc.edu": {
+      "source_hash": "231a676b78b2adfcb68c3b70268abddedd55a57a11abd12ea49660e2fd7cde98",
+      "split": "development",
+      "N": 38040,
+      "labels": 223,
+      "legacy_paths": 2,
+      "unitid": 240444,
+      "end_assumed": false
+    },
+    "wfu.edu": {
+      "source_hash": "71ee753146b6d0e759ff80f479be9e73b17a0fbfca0bd57462416081469f5e89",
+      "split": "development",
+      "N": 5490,
+      "labels": 62,
+      "legacy_paths": 2,
+      "unitid": 199847,
+      "end_assumed": false
+    }
+  }
+}

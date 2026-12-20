@@ -1,0 +1,676 @@
+{
+  "version": "2026-12-20",
+  "review_target": "2026-fall",
+  "records": [
+    {
+      "school_id": "mit.edu",
+      "scope": "MIT 秋季预选分班",
+      "layer": "allocator",
+      "effect": "sectioning",
+      "note": "自动分班找不到无冲突组合时，相冲突科目将不获分班。没有据此推断不得注册。",
+      "locator": "Understanding Your Schedule",
+      "edition": "Fall 2026",
+      "sources": [
+        "https://registrar.mit.edu/registration-academics/registration-information/understanding-your-schedule"
+      ]
+    },
+    {
+      "school_id": "princeton.edu",
+      "scope": "本科选课",
+      "layer": "policy",
+      "effect": "petition",
+      "note": "本科规定不得选择时间冲突的课程。注册处另列出时段冲突的特殊请求。需向学校确认具体条件。",
+      "locator": "The Academic Year / Adding or Dropping Courses",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://ua.princeton.edu/policies-resources/academic-regulations/academic-year",
+        "https://registrar.princeton.edu/student-and-alumni-services/course-selection/adding-or-dropping-courses"
+      ]
+    },
+    {
+      "school_id": "harvard.edu",
+      "scope": "Harvard College",
+      "layer": "policy",
+      "effect": "petition",
+      "condition": "degree_exception",
+      "note": "通常禁止。某门课获 EPC 相关小组豁免，或毕业年级学生仅能以这两课满足学位且毕业前无替代机会时，分别有豁免或经 Resident Dean 提请 Administrative Board 的可能。通识与非通识课同修仍须出席通识课。",
+      "locator": "Simultaneous Enrollment / Exceptions",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.fas.harvard.edu/enrollment"
+      ]
+    },
+    {
+      "school_id": "yale.edu",
+      "scope": "Yale College",
+      "layer": "policy",
+      "effect": "prohibited",
+      "note": "本科选课条款禁止选择上课时间重叠的课程。",
+      "locator": "Registration and Enrollment in Courses / Overlapping meeting times",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://catalog.yale.edu/ycps/academic-regulations/registration-enrollment-courses/registration-enrollment-courses.pdf"
+      ]
+    },
+    {
+      "school_id": "caltech.edu",
+      "scope": "Caltech 注册处",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors",
+        "advisor"
+      ],
+      "note": "注册有时间冲突的两门课须双方任课教师和导师同意。",
+      "locator": "FAQ / conflicting meeting times",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.caltech.edu/current-students/faq"
+      ]
+    },
+    {
+      "school_id": "stanford.edu",
+      "scope": "Stanford 自助注册",
+      "layer": "system",
+      "effect": "permits",
+      "note": "系统可接受重叠注册。仍需分别核查课程出勤等要求。",
+      "locator": "Enroll in a Class / Tips",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://studentservices.stanford.edu/my-academics/enroll-classes/how-do-i-enroll/enroll-class"
+      ]
+    },
+    {
+      "school_id": "stanford.edu",
+      "scope": "Stanford 候补递补",
+      "layer": "waitlist",
+      "effect": "blocks_promotion",
+      "note": "与现有课程有时间冲突会阻止从候补名单转入。",
+      "locator": "Enroll in a Class / Tips",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://studentservices.stanford.edu/my-academics/enroll-classes/how-do-i-enroll/enroll-class"
+      ]
+    },
+    {
+      "school_id": "upenn.edu",
+      "scope": "College of Arts & Sciences",
+      "layer": "policy",
+      "effect": "petition",
+      "condition": "short_or_flexible",
+      "reference_minutes": 15,
+      "approvers": [
+        "both_instructors"
+      ],
+      "lead_business_days": 2,
+      "lead_type": "advisory_before_selection_end",
+      "note": "重叠不超过 15 分钟且获双方教师书面许可时，可向 College Office 申请，宜至少提前两个工作日。灵活安排个人时段的工作室或实验课另有特例。通常不适合一年级学生。",
+      "locator": "Courseload / Time Conflicts",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://www.college.upenn.edu/advising-resources/policies-and-procedures/policies-governing-courses-and-registration/courseload"
+      ]
+    },
+    {
+      "school_id": "duke.edu",
+      "scope": "Duke 注册处候补处理",
+      "layer": "waitlist",
+      "effect": "blocks_promotion",
+      "note": "解决时间冲突后才可能从候补班转入。",
+      "locator": "Registration Policies / Waitlist",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.duke.edu/registration/policies/"
+      ]
+    },
+    {
+      "school_id": "jhu.edu",
+      "scope": "KSAS / WSE 本科",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors"
+      ],
+      "note": "自助注册不接受重叠时间。注册造成冲突的第二门课之前，需将双方教师明确书面许可交给 SEAM。",
+      "locator": "Prohibition on Registering for Courses that Meet at the Same Time / Time Conflicts",
+      "edition": "Spring 2024 起（注册处说明）",
+      "sources": [
+        "https://e-catalogue.jhu.edu/ksas-wse/undergraduate-policies/academic-policies/registration-policies/registration-policies.pdf",
+        "https://studentaffairs.jhu.edu/registrar/students/registration/waitlisting-a-class/"
+      ]
+    },
+    {
+      "school_id": "northwestern.edu",
+      "scope": "Northwestern 本科",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors"
+      ],
+      "note": "自助选课不允许重叠。轻微重叠须申请，涉及各门课的任课教师均须明确同意，部分还需本学院许可。",
+      "locator": "Time Conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://www.registrar.northwestern.edu/registration-graduation/registration/time-conflict.html"
+      ]
+    },
+    {
+      "school_id": "uchicago.edu",
+      "scope": "College",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors",
+        "dean"
+      ],
+      "note": "通常禁止，同时修读须取得双方教师许可并获 College 的 Dean of Students 批准。",
+      "locator": "Enrollment Policies / simultaneous enrollment",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://college.uchicago.edu/advising/enrollment-policies"
+      ]
+    },
+    {
+      "school_id": "columbia.edu",
+      "scope": "Columbia 候补转入",
+      "layer": "waitlist",
+      "effect": "resolve_after_promotion",
+      "note": "由候补转入引发冲突，须在 Change of Program 结束前在 Vergil 解决，或按本学院规定申诉。",
+      "locator": "Add or Drop a Class / Wait List",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.columbia.edu/content/add-or-drop-class"
+      ]
+    },
+    {
+      "school_id": "columbia.edu",
+      "scope": "Columbia 注册处",
+      "layer": "policy",
+      "effect": "resolve_conflicts",
+      "note": "所有选课冲突与超学分问题最迟需在 Change of Program 结束时解决。",
+      "locator": "Add or Drop a Class / Change of Program Period",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.columbia.edu/content/add-or-drop-class"
+      ]
+    },
+    {
+      "school_id": "dartmouth.edu",
+      "scope": "Dartmouth Arts & Sciences",
+      "layer": "system",
+      "effect": "registration_error",
+      "note": "选中的课程与另一节有时间重叠时，注册处建议改选其他课程或班次。",
+      "locator": "Common Warnings and FAQ / Time Conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.dartmouth.edu/students/registration/coursesdartmouth/common-warnings-and-faq"
+      ]
+    },
+    {
+      "school_id": "cmu.edu",
+      "scope": "CMU 本科冲突申请",
+      "layer": "policy",
+      "effect": "petition",
+      "condition": "cmu_examples",
+      "reference_minutes": 10,
+      "allowed_class_codes": [
+        "4",
+        "5"
+      ],
+      "lead_business_days": 5,
+      "lead_type": "required_before_add_deadline",
+      "note": "限校方认定为 senior 的 class 4 或 5 本科生提出。可能受理的例子包括毕业前最后一年主修两门均必需且无法替代，或非标准排课导致的重叠严格少于 10 分钟。至少在加课截止前五个工作日提交。拒绝后不可上诉。通过也不豁免先修、限制及余位。",
+      "locator": "Course Time Conflicts FAQs",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://www.cmu.edu/hub/registrar/registration/ctc-faq.html"
+      ]
+    },
+    {
+      "school_id": "cornell.edu",
+      "scope": "Cornell 注册处",
+      "layer": "system",
+      "effect": "registration_error",
+      "note": "选课出现时间冲突错误。特殊情况联系本学院注册处询问处理途径。",
+      "locator": "Common Enrollment Errors / time conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.cornell.edu/students/enrollment/common-enrollment-errors"
+      ]
+    },
+    {
+      "school_id": "brown.edu",
+      "scope": "Brown 本科",
+      "layer": "policy",
+      "effect": "petition",
+      "condition": "usually_rejected_above",
+      "reference_minutes": 10,
+      "approvers": [
+        "both_instructors",
+        "committee_or_delegate"
+      ],
+      "note": "原则上禁止。双方教师同意后可提请委员会主席或其授权的学术院长审查。必到时段重叠超过 10 分钟通常不获批准，网上部分不能替代面对面授课时间以满足该指引。",
+      "locator": "Registering for Courses / Enrolling Courses with Overlapping Meeting Times",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://college.brown.edu/design-your-education/explore-open-curriculum/course-selection/registering-courses"
+      ]
+    },
+    {
+      "school_id": "rice.edu",
+      "scope": "Rice ESTHER",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors"
+      ],
+      "note": "ESTHER 阻止时段冲突。Special Registration 专页明确须申请电子 override 并获各任课教师许可，时间冲突不能与其他类型合并申请。FAQ 另列签表，具体渠道应随学期复核。",
+      "locator": "Special Registration / Overlapping or Double-Booked Courses",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.rice.edu/students/special-registration",
+        "https://registrar.rice.edu/students/registration-FAQs"
+      ]
+    },
+    {
+      "school_id": "vanderbilt.edu",
+      "scope": "Vanderbilt YES",
+      "layer": "system",
+      "effect": "registration_error",
+      "note": "只要重叠即视作冲突。候补可查 drop-if-enrolled 流程。共同必修的组件需同时提交。",
+      "locator": "Registration Procedures / Common Registration Errors",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://www.vanderbilt.edu/enrollmentbulletin/registration-essentials/registration-procedures-2/"
+      ]
+    },
+    {
+      "school_id": "wustl.edu",
+      "scope": "WashU 本科",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "provost",
+        "home_school"
+      ],
+      "note": "不能选重叠课程。仅极特殊情形可获例外，需教务长办公室与学生本学院同时批准。",
+      "locator": "Undergraduate Policies / overlapping meeting times",
+      "edition": "2026–27",
+      "sources": [
+        "https://bulletin.wustl.edu/undergrad/undergraduatestudy/",
+        "https://bulletin.wustl.edu/undergrad/Bulletin_2026-27_Undergrad.pdf"
+      ]
+    },
+    {
+      "school_id": "berkeley.edu",
+      "scope": "Berkeley 注册系统",
+      "layer": "system",
+      "effect": "conditional",
+      "condition": "either_allows",
+      "note": "冲突的两门课中至少一门预设允许重叠，且学生遇到冲突提示时确认，才有可能通过该检查。",
+      "locator": "How to Enroll in Classes / scheduling conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://www.registrar.berkeley.edu/enrollment/how-to-enroll-in-classes/"
+      ]
+    },
+    {
+      "school_id": "berkeley.edu",
+      "scope": "Berkeley 自动候补",
+      "layer": "waitlist",
+      "effect": "conditional_promotion",
+      "condition": "either_allows",
+      "note": "与在选班冲突且双方均未设为允许重叠时，不会自动递补。人工候补另有处理程序。",
+      "locator": "How to Enroll in Classes / Automatic wait lists",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://www.registrar.berkeley.edu/enrollment/how-to-enroll-in-classes/"
+      ]
+    },
+    {
+      "school_id": "berkeley.edu",
+      "scope": "EECS / EE 本科",
+      "layer": "policy",
+      "effect": "conditional",
+      "note": "讲课和实验课默认禁止时间冲突，个别开课可能设置不同。需核实系统标记和教师许可。即使允许上课时间冲突，也不能推定有备用考试安排。",
+      "locator": "Getting into EE Classes / Time Conflict Policy",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://eecs.berkeley.edu/resources/undergrads/faqs/getting-into-ee-classes/"
+      ]
+    },
+    {
+      "school_id": "ucla.edu",
+      "scope": "Economics 本科",
+      "layer": "policy",
+      "effect": "prohibited",
+      "includes_exams": true,
+      "note": "经济系不允许选上课或考试时段相同的两门课。选择冲突课不会获得调整。",
+      "locator": "Economics FAQ / same meeting and/or exam times",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://economics.ucla.edu/undergraduate/current-students/faq/"
+      ]
+    },
+    {
+      "school_id": "nd.edu",
+      "scope": "Notre Dame 注册系统",
+      "layer": "system",
+      "effect": "registration_error",
+      "note": "时间相同或重叠会报告冲突 CRN，需调整课表或咨询学业指导相关院长申请例外。",
+      "locator": "Registration Error Messages / Time Conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.nd.edu/enrollment-registration/registration/registration-resources/registration-error-messages/"
+      ]
+    },
+    {
+      "school_id": "emory.edu",
+      "scope": "Emory 注册处职员 Quick Enroll",
+      "layer": "system",
+      "effect": "registration_error",
+      "note": "已选课程冲突时系统报告未注册。手册列出改选或由职员执行 override，未说明学生申请资格。",
+      "locator": "Quick Enroll / Time Scheduling Conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.emory.edu/faculty-staff/training-material/add-drop-swap-quick-enroll.html"
+      ]
+    },
+    {
+      "school_id": "georgetown.edu",
+      "scope": "Georgetown 本科时段规则待核",
+      "layer": "gap",
+      "effect": "unknown",
+      "note": "查得同一课程讲课与实验、讨论等组件的联选说明。共同修读不能直接证明可选上课时刻重叠的课程。未用法学院或暑期条款推断秋季本科政策。",
+      "locator": "Linked Classes / What are Linked Classes?",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.georgetown.edu/registration/registration-resources/linked-classes/"
+      ]
+    },
+    {
+      "school_id": "umich.edu",
+      "scope": "Ann Arbor 注册系统",
+      "layer": "system",
+      "effect": "permits",
+      "note": "注册处说明可通过 Time Conflict is okay 选项在系统中登记两个同时开课的班。另需核查本学院与院系规定。",
+      "locator": "Registration Terms & Tips / Time Conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://ro.umich.edu/registration/registration-terms-tips"
+      ]
+    },
+    {
+      "school_id": "umich.edu",
+      "scope": "LSA",
+      "layer": "policy",
+      "effect": "petition",
+      "condition": "irregular_component",
+      "approvers": [
+        "both_instructors"
+      ],
+      "note": "哪怕短暂重叠也禁止。例外只限至少一门课没有经常性固定课时，如独立研究或可独立工作的实习。若注册重叠课程须征求双方教师许可。",
+      "locator": "Registration / Time Conflicts",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://lsa.umich.edu/lsa/academics/lsa-academic-policies-and-procedures/registration.html"
+      ]
+    },
+    {
+      "school_id": "umich.edu",
+      "scope": "Economics 本科",
+      "layer": "policy",
+      "effect": "prohibited",
+      "note": "经济系提示经济学课的正式上课时间不得与已选课程重叠。",
+      "locator": "Econ FAQ / overlap",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://lsa.umich.edu/econ/undergraduates/faq.html"
+      ]
+    },
+    {
+      "school_id": "virginia.edu",
+      "scope": "Engineering 本科",
+      "layer": "policy",
+      "effect": "petition",
+      "note": "本科登记表可申请与已选课程时间冲突的例外，公开索引未列资格细则。",
+      "locator": "Undergraduate Registration Forms / Time Conflict Override",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://engineering.virginia.edu/undergraduate-study/current-undergrads/degree-information/undergraduate-registration-forms"
+      ]
+    },
+    {
+      "school_id": "unc.edu",
+      "scope": "UNC Chapel Hill 注册系统",
+      "layer": "system",
+      "effect": "registration_error",
+      "note": "选课错误可由时间冲突触发。职员 Quick Enroll 有相应操作，学生是否适用未核实。",
+      "locator": "Student Center Enrollment Guide / SSM Scheduling & Registration Support",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.unc.edu/new-student-center-enrollment-guide/",
+        "https://curricula.unc.edu/ssm-scheduling-registration-support/"
+      ]
+    },
+    {
+      "school_id": "usc.edu",
+      "scope": "USC Viterbi ECE 本科",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors"
+      ],
+      "note": "有正当理由时，须提交在线时段冲突表并取得双方任课教师签名。",
+      "locator": "Student Services FAQs / time conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://minghsiehece.usc.edu/students/student-services-faqs/"
+      ]
+    },
+    {
+      "school_id": "gatech.edu",
+      "scope": "Georgia Tech 注册系统",
+      "layer": "system",
+      "effect": "registration_error",
+      "note": "上课时间相同或重叠会显示冲突 CRN，处理方为开课院系。",
+      "locator": "Common Registration Error Messages / TIME CONFLICT",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.gatech.edu/info/common-registration-error-messages"
+      ]
+    },
+    {
+      "school_id": "ucsd.edu",
+      "scope": "UCSD Academic Senate EPC",
+      "layer": "policy",
+      "effect": "prohibited",
+      "includes_exams": true,
+      "note": "必到活动或必须参加的考试时间相同或重叠，均不允许选课。建议换班或另一学季修读。",
+      "locator": "Policy on Course Schedule Conflicts",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://senate.ucsd.edu/operating-procedures/educational-policies/courses/epc-policies-on-courses/policy-course-schedule-conflicts/"
+      ]
+    },
+    {
+      "school_id": "bc.edu",
+      "scope": "Boston College 本科",
+      "layer": "system",
+      "effect": "registration_error",
+      "note": "已选课时间重叠会导致注册失败。另有冲突审批表，不能从表格存在推定必获认可。",
+      "locator": "Undergraduate Registration / Class Time Conflict in a Term · Approval/Override Form",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://www.bc.edu/bc-web/offices/student-services/registrar/course-registration/undergraduate-registration.html",
+        "https://ccc.bc.edu/content/dam/bc1/offices/student-services/registrar/approval-override-editable.pdf"
+      ]
+    },
+    {
+      "school_id": "nyu.edu",
+      "scope": "Tandon 本科",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "advisor",
+        "both_instructors",
+        "academic_affairs"
+      ],
+      "note": "工程学院禁止重叠。特殊情况获导师及教师同意后，可提交冲突审批表与加退课表，需本科 Academic Affairs 批准。不能推广至文理学院。",
+      "locator": "Registration Forms / Time Conflict Approval Form",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://engineering.nyu.edu/academics/registration/registration-forms"
+      ]
+    },
+    {
+      "school_id": "nyu.edu",
+      "scope": "Stern 本科候补",
+      "layer": "waitlist",
+      "effect": "blocks_promotion",
+      "note": "与已选课时间冲突，或加入后超过学期 18 单位限制，将无法转入候补班。",
+      "locator": "Class Registration / waitlist",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://www.stern.nyu.edu/current-students/undergraduate/academics/class-registration"
+      ]
+    },
+    {
+      "school_id": "tufts.edu",
+      "scope": "Tufts AS&E",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors",
+        "dean"
+      ],
+      "note": "须双方教师和院长审批。获准后仍需有名额且没有其他注册错误才可由 Student Services 加入。",
+      "locator": "Register for Courses / Enrollment Error?",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://students.tufts.edu/registrar/courses-and-calendars/register-courses"
+      ]
+    },
+    {
+      "school_id": "bu.edu",
+      "scope": "Boston University 本科",
+      "layer": "policy",
+      "effect": "prohibited",
+      "note": "本科生不得同时选择上课时间有任何重叠的两门课。",
+      "locator": "Undergraduate Student Registration and Overlapping Class Times",
+      "edition": "Fall 2024 起",
+      "sources": [
+        "https://www.bu.edu/academics/policies/undergraduate-student-registration-and-overlapping-class-times/"
+      ]
+    },
+    {
+      "school_id": "utexas.edu",
+      "scope": "UT Austin 注册处",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors_or_departments"
+      ],
+      "note": "通过冲突申请表提出请求，需两门课的教师或院系电子签名。仍需分别核查先修、学分、限制及开放状态。",
+      "locator": "Add/Drop a Course / Time Conflict Override Request",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://onestop.utexas.edu/registration-and-degree-planning/registering-for-classes/add-drop-a-course/"
+      ]
+    },
+    {
+      "school_id": "ucdavis.edu",
+      "scope": "UC Davis Schedule Builder",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors"
+      ],
+      "note": "系统不允许直接添加时间冲突课。须获双方教师许可并核查 Permission to Add。",
+      "locator": "Enrollment Restrictions / Schedule Builder",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.ucdavis.edu/registration/schedule/restrictions",
+        "https://registrar.ucdavis.edu/registration"
+      ]
+    },
+    {
+      "school_id": "uci.edu",
+      "scope": "Biological Sciences",
+      "layer": "policy",
+      "effect": "prohibited",
+      "includes_exams": true,
+      "note": "生命科学学院即使有教师许可也不接受时间重叠。期末考试时间也须自行避免冲突。",
+      "locator": "Bio Sci enrollment FAQs / overlapping meeting times",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://undergraduate.bio.uci.edu/academics/enrollment-faqs/",
+        "https://undergraduate.bio.uci.edu/resources/policies/"
+      ]
+    },
+    {
+      "school_id": "ufl.edu",
+      "scope": "UF 注册处候补",
+      "layer": "waitlist",
+      "effect": "blocks_promotion",
+      "note": "候补收到通知后，与已有课程时间冲突会阻止注册。加入候补与从候补转入是不同步骤。",
+      "locator": "Waitlist FAQs / ENROLL FROM WAITLIST",
+      "edition": "Fall 2026 Drop/Add 及 Spring 2027 Advance Registration 更新页",
+      "sources": [
+        "https://registrar.ufl.edu/registration/waitlist"
+      ]
+    },
+    {
+      "school_id": "illinois.edu",
+      "scope": "Grainger 工程本科",
+      "layer": "policy",
+      "effect": "petition",
+      "approvers": [
+        "both_instructors"
+      ],
+      "note": "自助系统阻止重叠。申请须双方教师确认参与方式并提供同意邮件。由 Grainger 本科项目办公室审核。",
+      "locator": "Undergraduate Academic Advising / Time Conflict",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://advising.grainger.illinois.edu/course-registration/time-conflict"
+      ]
+    },
+    {
+      "school_id": "wisc.edu",
+      "scope": "UW–Madison 进入候补名单",
+      "layer": "waitlist",
+      "effect": "join_allowed",
+      "note": "可为与现有课程有时间冲突的课程排候补。页面这条说明没有保证可最终转入。",
+      "locator": "Course Search & Enroll / Wait List FAQ",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://kb.wisc.edu/registrar/15002"
+      ]
+    },
+    {
+      "school_id": "wisc.edu",
+      "scope": "Data Science 本科选课建议",
+      "layer": "advice",
+      "effect": "avoid",
+      "note": "Data Science 选课通讯明确建议不要选择有时间冲突的课。",
+      "locator": "DS Enrollment Information Newsletter / Enrollment Advice",
+      "edition": "Fall 2026",
+      "sources": [
+        "https://stat.wisc.edu/wp-content/uploads/sites/895/2026/04/Fall-2026-DS-Enrollment-Information-Newsletter-3-of-3_-Enrollment-Advice.pdf"
+      ]
+    },
+    {
+      "school_id": "wfu.edu",
+      "scope": "Wake Forest 自动候补",
+      "layer": "waitlist",
+      "effect": "blocks_promotion",
+      "note": "候补班与已注册班有任何重叠都会影响自动转入资格。学分容量也须足够。",
+      "locator": "Course Registration / auto-promotion",
+      "edition": "未标适用学期",
+      "sources": [
+        "https://registrar.wfu.edu/registration/course-registration/",
+        "https://registrar.wfu.edu/registration/course-registration/registration-how-to/"
+      ]
+    }
+  ]
+}

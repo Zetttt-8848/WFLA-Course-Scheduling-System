@@ -1,0 +1,141 @@
+{
+  "id": "linked-public-v1",
+  "registered_utc": "2026-12-20T09:25:17Z",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "split": "development",
+  "variant": "development",
+  "methods": [
+    "published",
+    "coverage",
+    "balanced-1-1"
+  ],
+  "timing": "Joint-v1 20 s per method, one worker, fresh audit, no pooled successes. Limit results to named course baskets. No institution-wide or individual eligibility claim.",
+  "gatech.edu": {
+    "degrees": [
+      "Bachelor of Science in Physics",
+      "Bachelor of Science in Applied Physics"
+    ],
+    "source": "https://physics.gatech.edu/undergraduate/course-schedule",
+    "basket": "First Year Fall, only the common two MATH courses from a 15 credit recommendation, 4 credits total, no statement on the other courses.",
+    "courses": [
+      "MATH 1551",
+      "MATH 1553"
+    ],
+    "rule": "https://math.gatech.edu/node/99",
+    "calendar": "Main Fall term assigned to meetings with no section dates. Actual studio membership restrictions not available for all sections. Eligibility conditional, not assumed to be verified.",
+    "scope": "All returned lecture-studio pairs with known times and two exact AV Seating values. No historical capacity substitution.",
+    "cohort": "Half per suggested degree. Vary enrollment around the bottleneck course's linked AV ceiling. No grade-specific demand available.",
+    "scenarios": [
+      {
+        "id": "base",
+        "demand_pct": 100,
+        "seating_pct": 100,
+        "walk": 15
+      },
+      {
+        "id": "low",
+        "demand_pct": 80,
+        "seating_pct": 100,
+        "walk": 15
+      },
+      {
+        "id": "high",
+        "demand_pct": 120,
+        "seating_pct": 100,
+        "walk": 15
+      },
+      {
+        "id": "reduced",
+        "demand_pct": 100,
+        "seating_pct": 75,
+        "walk": 15
+      },
+      {
+        "id": "delay",
+        "demand_pct": 100,
+        "seating_pct": 100,
+        "walk": 30
+      }
+    ],
+    "staff": "Two pools of three hypothetical lecturers and six studio teachers per school, cyclic alternatives at identical times and rooms. Candidate staff qualifications assumed across the two courses. Published teacher is a proxy.",
+    "workload": "Intensity 3 for lectures and 4 for studio, never from the subject or course number. No homework dates or assessment weights inferred."
+  },
+  "rice.edu": {
+    "source": "https://ga.rice.edu/programs-study/departments-programs/engineering/computational-applied-mathematics-operations-research/",
+    "basket": "Separate hypothetical combinations of courses present in each official degree table. Years, pairings, cohort membership and previous qualifications remain assumed. No graduation or full-term claim.",
+    "paths": [
+      [
+        "operations-research-bs",
+        1,
+        60,
+        [
+          "COMP 140",
+          "CMOR 302"
+        ]
+      ],
+      [
+        "mechanical-engineering-bsme",
+        2,
+        40,
+        [
+          "CMOR 220",
+          "CMOR 302"
+        ]
+      ],
+      [
+        "computational-applied-mathematics-ba",
+        3,
+        30,
+        [
+          "CMOR 302",
+          "CMOR 420"
+        ]
+      ],
+      [
+        "mechanical-engineering-bsme",
+        1,
+        65,
+        [
+          "CMOR 220",
+          "CMOR 304"
+        ]
+      ]
+    ],
+    "scope": "All timed primary undergraduate records for five selected courses. Retain 220 additional blocks and shared maximum. Model a common first lecture for all nine by explicit assumption. The 520 cross listing never creates undergraduate seats.",
+    "resources": "Annual matriculant eligibility explicitly assigned to a subset of the COMP 140 group independently of year. Keep all published reserves. Shared enrollment maxima apply. Other unknown reserves and pre-existing use are uncertainties, not observations. Synthetic teaching spaces and instructors because no public locations. One lecture room and one lecturer per singleton/common offering and four shared studio assistants for concurrent meetings.",
+    "scenarios": [
+      {
+        "id": "base",
+        "demand_pct": 100,
+        "matriculant_pct": 75,
+        "outside_520": 10
+      },
+      {
+        "id": "low",
+        "demand_pct": 80,
+        "matriculant_pct": 75,
+        "outside_520": 10
+      },
+      {
+        "id": "high",
+        "demand_pct": 120,
+        "matriculant_pct": 75,
+        "outside_520": 10
+      },
+      {
+        "id": "no_reserved_eligibility",
+        "demand_pct": 100,
+        "matriculant_pct": 0,
+        "outside_520": 10
+      },
+      {
+        "id": "shared_outside",
+        "demand_pct": 100,
+        "matriculant_pct": 75,
+        "outside_520": 20
+      }
+    ],
+    "workload": "Intensity 3 except additional block or lecture/lab 4, anonymous proxy. No weekday-specific homework inferred."
+  }
+}

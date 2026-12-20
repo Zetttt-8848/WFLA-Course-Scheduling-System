@@ -1,0 +1,21 @@
+{
+  "id": "illinois-continuity-v1",
+  "school_id": "illinois.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "phase": "development",
+  "purpose": "原两臂复核中发现完整人数相同可伴随原获配人失配。用同一已发表的固定课表配班结果保护原完整者，量化保留原有分配资格的代价。",
+  "source": "illinois-sample-t3-v1",
+  "reference": "published",
+  "comparison": "coverage",
+  "scenarios": ["base", "light", "surge", "tight", "ceiling", "travel15"],
+  "variant": "stress",
+  "arms": {"stable": "coverage", "stable-balanced": "balanced"},
+  "weights": [1, 1],
+  "limits": "inherited unchanged from each frozen Illinois input",
+  "constraints": "Same requests and options. Everyone complete in published must stay complete. No extra resources. Compare each arm separately with the original same-scenario results.",
+  "priority": ["full_students", "graduating_if_applicable", "mandatory_units", "section_changes", "student_changes", "remaining_frozen_mode_priorities"],
+  "primary": ["K", "lost_vs_published", "newly_complete_vs_published", "section_changes", "assignment_changes"],
+  "secondary": ["worst_group", "paired_load_differences", "no_loss_guard", "both_primary_improved"],
+  "failure": "Keep missing candidates and limits in the ledger. No alternate run or aggregate can replace an unsuccessful attempt."
+}

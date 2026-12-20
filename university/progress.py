@@ -23,6 +23,8 @@ from .policies.atlanta import summarize as atlanta_summary
 from .policies.rice_reservations import meetings as rice_reservations
 from .policies.enrollment import summarize as eligibility_summary
 from .trials.locations import progress_rows as location_results
+from .hybrid.run import progress_rows as simulated_public
+from .policies.conflict_rules import records as conflict_cards
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -44,6 +46,21 @@ def historic():
 
 
 def supplements():
+    cards={}
+    for x in conflict_cards():
+        cards.setdefault(x["school_id"],[]).append(x)
+    for key,entries in sorted(cards.items()):
+        yield row(school_id=key,term="2026-fall",scenario_id="administrative_overlap_rules",
+                  run_id="20261220-conflict",evidence_type="real_partial",
+                  coverage=dict(layers=[x["layer"] for x in entries],effects=[x["effect"] for x in entries]),
+                  status="unverified" if all(x["layer"]=="gap" for x in entries) else "reference_only",
+                  blocker="no_case_approval",artifact_path="university/policies/conflict_rules.json")
+    for src in sorted((BASE/"catalogs"/"pathways"/"branches"/"data").glob("*/coverage.json")):
+        x=json.loads(src.read_text("utf-8"))
+        yield row(school_id=x["school_id"],term=x["edition"],scenario_id="degree_branches",
+                  run_id=x["schema"],evidence_type="real_partial",status="reference_only",
+                  coverage={k:v for k,v in x.items() if type(v) is int},
+                  blocker="not_all_directions_confirmed",artifact_path=src.relative_to(BASE.parent).as_posix())
     for f in sorted((BASE/"policies"/"enrollment-fall").glob("*.edu.json")):
         yield row(school_id=f.stem,term="2026-fall",scenario_id="published_eligibility",
                   evidence_type="real_partial",coverage=eligibility_summary(f.stem),run_id="access-fall-v1",
@@ -123,6 +140,8 @@ def records():
     for raw in posthoc():
         yield row(**raw)
     for raw in location_results():
+        yield row(**raw)
+    for raw in simulated_public():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():

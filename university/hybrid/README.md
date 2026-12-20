@@ -1,0 +1,27 @@
+# 公开班次与假设请求的联选仿真
+
+所有研究均限定于选中的本科课程，证据类型 public_simulation。登记见[实验设计](registry.json)和[预先冻结的输入摘要](inputs.json)，另有[Illinois 第三学期面板](../illinois/README.md)。学校网页和采集版本分别见[Atlanta](../policies/ATLANTA.md)、[Rice 跨列](../policies/RICE_CASES.md)、[Rice 保留名额](../policies/RICE_RESERVATIONS.md)。没有学生真实组合、跨院师资合同、完整占用或逐人授权信息。班级和师资条件的缺口均不能据此关闭。
+
+## Georgia Tech
+
+[物理学院的 Physics 与 Applied Physics 学士示例](https://physics.gatech.edu/undergraduate/course-schedule)在大一秋季把 MATH 1551、1553 同列为两个 2 学分项目。仅此交集纳入需求，占示例 15 学分中的 4 学分。另一条微积分路径未混入。两个专业的分配比例为模拟假设。按[数学系规则](https://math.gatech.edu/node/99)同时选择相同字母的讲课和 Studio。只保留课程表内时段明确、讲课和 Studio 都有 AV 目录 Seating 的配对，得到 21 对、28 个不同班次。MATH 1553 J 按当期课表保留 MWF 和三个周五选择，未按一般性上课频率修改。不能将这个子集视为学校全部班次。
+
+实际房间和时刻固定，面板用公布座位作为乐观上限，再测试 75% 的假设可用量。课程上限和日期未知，统一采用主学期教学日期。低、中、高三组分别按最紧课程的教室联选上限的 80%、100%、120% 向上取整。跨楼时间取 15 或 30 分钟。给定三个讲课岗位和六个 Studio 岗位，按开始时刻、既有安排和可用性列出两个人选。全部为虚构岗位。固定基准中的授课者也由同一算法指定，不能当作原校教师课表。
+
+## Rice
+
+基于 [Operations Research BS](https://ga.rice.edu/programs-study/departments-programs/engineering/computational-applied-mathematics-operations-research/operations-research-bs/)、[Mechanical Engineering BSME](https://ga.rice.edu/programs-study/departments-programs/engineering/mechanical-engineering/mechanical-engineering-bsme/) 和 [Computational and Applied Mathematics BA](https://ga.rice.edu/programs-study/departments-programs/engineering/computational-applied-mathematics-operations-research/computational-applied-mathematics-ba/) 表中的实际课号，逐项保留官网页、原表编号和行号。登记的 4 种双课组合和年级假设仅供试验。各课同学期修读、资格核准、人数及优先资格分布均未由校方证实。
+
+- CMOR 220 的 9 个班都有相同时刻的第一段和另一个必选段。假定第一段为一间 153 席的共同讲课。第二段分别占用本班上限和共同上限，每人只在第二段扣减一次共同名额。9 个实际班号及各自第二时段保留。假设 4 位实验助教和 4 间教学空间，轮换备选岗位。
+- CMOR 420 只纳入本科号。共同上限 40，模拟 CMOR 520 已占 10 或 20 席，不生成研究生需求。COMP 140 的 4 个班均为 72 席，其中保留 60、59、60、60 席。只有明确带 FA26 标签的合成请求能获得这些名额，年级不赋予资格。每个班保留公布的上限，未观测的其他占用、保留量和释放规则仍是缺口。
+- 本次观察无法获知真实房间，全部岗位和教室都依照实验登记假设提供，共用同一虚拟教学点。负荷强度只区分教学活动，未按专业、课号或分数推断难度。单日峰值单位为强度分钟。
+
+## 复现
+
+~~~sh
+python -m university.hybrid.run verify
+python -m university.hybrid.run report
+python -m university.hybrid.run run --out output/repeat-linked
+~~~
+
+verify 从原始结构化课表与输入规则重建各个已归档实验，再核对逐人分班、必需组件和时间地点。report 额外生成 output/research/public-simulations.xlsx，列出完整人数、分组、共同样本的负荷与原完整获配者失配人数。run 从干净的冻结版本开始单独重跑 Rice 和 Georgia Tech，保留本机环境和时间。单个方法失败时不使用其他版本替代。归档工具只接收对应运行目录与同一版本的可复核输入。
