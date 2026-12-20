@@ -82,3 +82,9 @@ python -m university.trials.archive --split development --from-runs output/new-p
 `python -m university.trials.intake verify` 按原预置表逐人复核需求和解，重构[上界证明](intake.json)。`python -m university.trials.intake report` 生成 intake-bounds.xlsx。固定既有完整者，按可用课包、互斥开班与独立组件池分别计算上界。人数缺口只对互不重叠的人群相加。不同组件池增加的席位可重复服务同一人。
 
 在 8f055af 的 123 个合成单元中，已获配的总人数和新增人数均与对应上界相等。轻、中、重分别有 17、39、41 校在不增资源时无法让新增组达到 95%。即便放开原申报名额至所在教室的物理容量，分别仍有 2、19、37 校至少一项人数上界不足。其他单元还要检验同时开班、个体兼容性和改动上限。另行[登记资源对照](expansion.json)，原条件的结论不变。
+
+### 授权对照的复现顺序
+
+在干净的冻结版本执行 `python -m university.trials.expansion run --out output/repeat-authorization`。每个校历先检查初始表和原事件、冻结新增名单和资源，再恢复。可用 `--parts 3 --partition 0` 等互斥分片执行。每个求解只用一名工作线程。分片 0、1、2 都完成后，在尚未归档该版的工作副本中用 `python -m university.trials.expansion release --out output/repeat-authorization` 导入。已发证书使用 `python -m university.trials.expansion verify` 复核，`python -m university.trials.expansion report` 生成 intake-resources.xlsx。
+
+预检共计 342 个情景条件。其中 123 组只准放出房间余座，123 组还允许把房间容量提高到可选班额，96 组使用少一个组件名额的预算。另 27 组下界为零，不能设置负预算。67 个条件与该事件下的另一输入字节规范化后完全相同，直接引用同一次测量。审批名额、启用班额要求的教室增量、按实际入座人数计的教室增量分别列出，教室可跨时段复用。

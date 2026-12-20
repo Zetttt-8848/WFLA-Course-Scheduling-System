@@ -39,6 +39,7 @@ python -m university.web --open
 |527bc0a|[原预算重算](university/scale/balance.json)，82 份改时试验均可核。组合 UC Irvine 为 28,704/30,204|相对第一轮组合，15,181 人次失配，首选下降，5 校学生峰值 P95 仍为 210|
 |8f055af|[逐人保护](university/scale/guard.json)，全部 82 次达到保留第一轮完整者时的上界，共同人群峰值无人恶化。组合 UC Irvine 28,700/30,204|教师峰值 P95 维持 90。组合仍有 10,984 个重叠组低于线，首选损失 45,410 人次|
 |8f055af|[需求上界](university/trials/intake.json)，123 起事件的总体及新增人数均达原条件下的上界|原条件下 97 起不能同时达到两项人数指标。独立[资源实验](university/trials/expansion.json)保留这些失败|
+|22a7dc4|[授权对照设计](university/trials/expansion.json)，预检 342 个单元、275 个独立输入，另 67 个与同事件的对照完全相同|同一输入共用一份结果。原 123 次结果全部保留，尚无真实可用增量|
 |0efdf3b，b9dd6b1，62160c0|[Illinois](university/hybrid/README.md)同组需求的原完整保护、匹配与逐项必修保护|局部公开时刻加假设。先前超限四例仍保留。15 分钟假设下 397/632，未达到算术线|
 |81d115f，62160c0|[本机工作台](university/web/README.md)与上次必修保护。回环服务、上传、资源占用、事故、撤销和受污染导出测试|交互预算有上限。未连接真实学生系统|
 
@@ -51,6 +52,8 @@ python -m university.inventory
 python -m university.progress --check --xlsx output/research/progress.xlsx
 python -m university.pathways
 python -m university.census.faculty_detail.extension.margin_report
+python -m university.census.faculty_detail.extension.course_report
+python -m university.catalogs.pathways.union.coverage --deep
 python -m university.campus.proofs
 python -m university.trials.archive --workers 2
 python -m university.trials.remedies verify --retain

@@ -6,6 +6,10 @@
 
 可复核数据入口包括[首批课表证据索引](policies/EVIDENCE_INDEX.md)、[专业关联](catalogs/pathways/combined/README.md)、[工程届别](catalogs/pathways/engineering/README.md)、[跨校与实习](catalogs/pathways/transitions/README.md)、[师生交叉统计](census/faculty_detail/extension/cross_report.md)。[原排课和仿真对照](hybrid/README.md)、[逐校应急试验](trials/README.md)、[人数规模与额外预算](scale/README.md)均保留对应的失败记录。
 
+最新的[逐项专业对账](catalogs/pathways/union/README.md)含 41 校的来源和缺口。对 4,332 条目录记录，2,869 条有关联资料，338 条能在同一份示例中定位四年的明确课号。可运行 `python -m university.catalogs.pathways.union.coverage --deep`。另见 [USC 工程样表](catalogs/pathways/viterbi/README.md)与 [Emory NBB 秋季班次](policies/EMORY.md)。
+
+[班量与修课工作簿](census/faculty_detail/extension/course_report.md)用 `python -m university.census.faculty_detail.extension.course_report` 生成。每校取可核主班规模七档的最新一份年表。38 校为 2025 秋，2 校为 2024 秋，Johns Hopkins 为 2022 秋。同年附属班资料有 31 校完整。分档反映已上课班级的规模，推不出可开班师资、教室上限或现有余座。
+
 联合排课入口、校历与批次数据见 [campus](campus/README.md)、[policies](policies/README.md)、[census](census/README.md)。[正式验收规则](campus/PROTOCOL.md)单独冻结。整校真实需求、教师可用量和教室资源不完整，**真实全校结果尚无法验证**。运行 `python -m university.inventory` 生成可筛选的统计表，`python -m university.progress --check` 复核同一份[进度表](progress.jsonl)。
 
 ## 原有单人本科排课时间检查
