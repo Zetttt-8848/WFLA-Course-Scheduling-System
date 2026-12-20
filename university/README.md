@@ -100,3 +100,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [九校本科层次复核](policies/LEVEL_AUDIT.md)保留 3,369 条时段的依据，工作台只叠加可逐号或按明确层次核对的 1,859 条。`python -m university.policies.level_book` 生成 41 校主参考与九校明细。另见[Duke 交叉培养](catalogs/pathways/duke/README.md)、[Boston College 同期共选](census/faculty_detail/extension/bc_pairs.md)。
 
 [Wisconsin 首年联选实验登记](madison/design.json)冻结 66 个 FIG 的所有必选课、9 个条件、38 次运行和校历、教室、来源哈希。人员与授权为仿真假设，实验室和时刻缺口不代填。[Boston College 近期注册差错](census/faculty_detail/extension/bc_current.md)区分具体课对与全部受影响人数下界。
+
+[Wisconsin FIG 联选实验](madison/README.md)可从公开来源复建每个组的申请和联选组合，按同一教学日期、教室和人员账本运行四种算法。另见[教室容量冲突与设备核查](policies/MADISON.md)和[时刻待补清单](census/faculty_detail/extension/wisconsin_check.md)。
