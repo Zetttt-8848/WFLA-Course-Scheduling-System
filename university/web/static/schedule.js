@@ -1,0 +1,265 @@
+import {h,L,fmt,pct,ratio,time,date,add,weekday,wkdays,weekDates,uniq,view,btn,mark,method,icon,find,kv,join,
+        components,modes,field,option,options,facts,table,link,empty,line,modal,badge,why,reasonCounts,dims} from './ui.js'
+
+const filters={all:'全校课表',campus:'校区',major:'专业',discipline:'学科',year:'年级',student:'学生',instructor:'教师',room:'教室',course:'课程'}
+const attr={major:'majors',discipline:'disciplines',year:'year',campus:'campus'}
+const attributes=(p,x)=>[p[attr[x]]].flat().map(k=>String(k||'(unknown)'))
+const asSet=items=>new Set(items.flatMap(p=>p.sections||[]))
+const legendColor=(d,code)=>'c'+(d.courses.findIndex(x=>x.id===code)+3)%7
+const action=(s,txt)=>find('section',s.id,txt)
+const held=sec=>sec.choice?fmt(sec.seats?.assigned)+' / '+fmt(sec.seats?.capacity):'—'
+const teacher=(d,k)=>d.teachers.find(t=>t.id===k)
+const room=(d,k)=>d.rooms.find(t=>t.id===k)
+const personal=(k,id)=>find(k,id,h(id))
+function filter(d){
+  const mode=view.mode, v=view.person
+  const people=d.students
+  let values=[], ids=null, group=null, selected=null
+  if(Object.hasOwn(attr,mode)) values=uniq(people.flatMap(p=>attributes(p,mode)))
+  if(mode==='student') values=people.map(p=>p.id)
+  if(mode==='instructor') values=d.teachers.map(p=>p.id)
+  if(mode==='room') values=d.rooms.map(r=>r.id)
+  if(mode==='course') values=d.courses.map(c=>c.id)
+  const pick=values.includes(v)?v:(values[0]??'')
+  view.person=pick
+  if(mode==='student'){
+    selected=people.find(p=>p.id===pick)
+    ids=asSet(selected?[selected]:[])
+  }else if(mode==='instructor'){
+    selected=teacher(d,pick)
+    ids=asSet(selected?[selected]:[])
+  }else if(Object.hasOwn(attr,mode)){
+    selected=people.filter(p=>attributes(p,mode).includes(pick))
+    ids=asSet(selected)
+    group=d.groups.find(x=>x.axis===mode&&x.labels[0]===pick)
+  }
+  const rows=d.sections.filter(s=>ids?ids.has(s.id):mode==='room'?s.choice?.room===pick:mode==='course'?s.course===pick:true)
+  return {pick,values,rows,selected,group}
+}
+function filterBar(d,chosen) {
+  const {pick,values,selected,group}=chosen
+  const which=view.mode
+  const individual=which==='student'||which==='instructor'
+  const label=k=>which==='year'?k==='(unknown)'?'未知年级':k+' 年级':k
+  const next=values.length?`<select id="pick" aria-label="${h(filters[which])}标识">${values.map(k=>option(k,label(k),pick)).join('')}</select>`:''
+  const info=selected&&individual?`<div class="detail-quick">${which==='student'?
+    mark(selected.complete,'完整获配','部分或缺课','待分配')+' '+fmt(selected.credits)+' 学分':
+    '授课 '+fmt(selected.sections?.length)+' 班'}<span>峰值 ${fmt(selected.load?.peak)}</span>
+    ${d.stats?.valid?btn('daily','逐日负荷 '+icon('right'),'link'):''}</div>`:
+    group?`<div class="detail-quick">组内完整 ${group.K} / ${group.N} · ${ratio(group.K,group.N)}</div>`:''
+  return `<div class="filters"><div class="chooser"><span class="selectlead">${icon('layers')}<select id="mode" aria-label="课表范围">${options(filters,which)}</select></span>${next}</div>
+    ${info}<div class="seg" aria-label="展示方式">
+    ${btn('week',icon('calendar')+'周视图',view.kind==='week'?'chosen':'',`aria-pressed="${view.kind==='week'}"`)}
+    ${btn('list',icon('list')+'清单',view.kind==='list'?'chosen':'',`aria-pressed="${view.kind==='list'}"`)}</div></div>`
+}
+function pager(d,weeks,date0){
+  const last=Math.min(6,Math.floor((Date.parse(d.calendar.last)-Date.parse(date0))/86400000))
+  return `<div class="pager">${btn('back',icon('left'),'icon',`aria-label="上一周" ${view.offset===0?'disabled':''}`)}
+    <label class="datepick"><b>${date(date0)} – ${date(add(date0,last))}</b> <span>第 ${view.offset+1} 周</span>${icon('down')}
+      <select id="week" aria-label="选择教学周">${weeks.map((x,i)=>option(i,'第 '+(i+1)+' 周 · '+date(x),view.offset)).join('')}</select>
+    </label>${btn('next',icon('right'),'icon',`aria-label="下一周" ${view.offset>=weeks.length-1?'disabled':''}`)}</div>`
+}
+// All intersecting components in a day are partitioned into independent columns.
+// A dense cluster becomes an accessible list to avoid covering short or simultaneous classes.
+export function arrange(events){
+  const batches=[]
+  for(const event of events.slice().sort((a,b)=>a.a-b.a||a.b-b.b||a.sec.id.localeCompare(b.sec.id))){
+    let g=batches.at(-1)
+    if(!g||event.a>=g.b){
+      g={a:event.a,b:event.b,items:[],ends:[]}
+      batches.push(g)
+    }
+    let col=g.ends.findIndex(x=>x<=event.a)
+    if(col<0)col=g.ends.length
+    g.ends[col]=event.b
+    g.b=Math.max(g.b,event.b)
+    g.items.push({...event,col})
+  }
+  return batches
+}
+function spread(d,rows){
+  const weeks=weekDates(d)
+  view.offset=Math.min(weeks.length-1,Math.max(0,view.offset))
+  const start=weeks[view.offset]
+  const events=rows.flatMap(sec=>sec.blocks.filter(b=>b[0]>=start&&b[0]<add(start,7)).map(([day,a,b])=>({day,a,b,sec})))
+  const days=events.some(e=>weekday(e.day)>4)||d.calendar.first>add(start,4)?7:5
+  const min=events.length?Math.max(0,Math.floor((Math.min(...events.map(x=>x.a))-10)/60)):8
+  const max=events.length?Math.min(24,Math.max(min+4,Math.ceil((Math.max(...events.map(x=>x.b))+5)/60))):17
+  const height=Math.max(58,Math.min(88,575/(max-min)))
+  const y=a=>((a/60-min)*height).toFixed(2)+'px'
+  const tall=(a,b)=>Math.max(17,(b-a)*height/60-3).toFixed(2)+'px'
+  const columns=Array.from({length:days},(_,j)=>add(start,j))
+  const times=Array.from({length:max-min},(_,j)=>min+j)
+  const occupied=uniq(events.map(x=>x.sec.course))
+  const chip=(sec,start,end,n,i)=>{
+    const stamp=time(start)+'–'+time(end)
+    const color=legendColor(d,sec.course)
+    const title=h([sec.course,'#'+sec.id,stamp,sec.choice?.room,...(sec.choice?.teachers||[])].filter(Boolean).join(' · '))
+    const short=(end-start)*height/60<42
+    const block=`top:${y(start)};height:${tall(start,end)};width:calc(${100/n}% - 5px);left:calc(${100*i/n}% + 3px)`
+    return btn('section',`<strong>${h(sec.course)}</strong>
+      ${(!short?'<small>'+stamp+(n===1?' · '+h(sec.choice?.room||sec.id):'')+'</small>':'')}
+      ${n===1 && end-start>=68?'<small>'+L(components,sec.component)+' · '+held(sec)+' 人</small>':''}`,
+      `course ${color} ${n>1?'narrow':''} ${short?'short':''}`,
+      `data-key="${h(sec.id)}" style="${block}" title="${title}" aria-label="${title}"`)
+  }
+  const grid=columns.map(day=>{
+    const off=d.calendar.breaks?.find(x=>x.first<=day&&day<=x.last)
+    const skipped=day<d.calendar.first||day>d.calendar.last
+    const clusters=arrange(events.filter(x=>x.day===day))
+    const items=clusters.map((batch,j)=>{
+      const n=batch.ends.length
+      if(n>2 || batch.items.some(e=>(e.b-e.a)*height/60<20)){
+        const unique=uniq(batch.items.map(e=>e.sec.course))
+        const same=unique.length===1
+        const text=same?unique[0]:batch.items.length+' 个时段'
+        const attr=`data-key="${day}" data-part="${j}" style="top:${y(batch.a)};height:${tall(batch.a,batch.b)}"`
+        return btn('cluster',`<strong>${h(text)}${same?' × '+batch.items.length:''}</strong>
+         <small>${time(batch.a)}–${time(batch.b)} · 查看全部</small>`,
+         'course cluster '+(same?legendColor(d,unique[0]):'c6'),attr)
+      }
+      return batch.items.map(e=>chip(e.sec,e.a,e.b,n,e.col)).join('')
+    }).join('')
+    return `<div class="day ${off||skipped?'holiday':''}">${items}${off?'<span>'+h(off.name||'停课')+'</span>':''}</div>`
+  }).join('')
+  const cs=`--days:${days};--step:${height}px;--hours:${max-min}`
+  const holidayTag=columns.map(day=>d.calendar.overrides?.find(x=>x.date===day)).filter(Boolean)
+  return `<div class="weekbar">${pager(d,weeks,start)}<small>${events.length} 次授课 · 当地时间</small></div>
+    <div class="cal-wrap" style="${cs}" tabindex="0"><div class="cal">
+    <div class="day-head"><small>时间</small>${columns.map(day=>`<div>${wkdays[weekday(day)]} <span>${Number(day.slice(-2))}</span></div>`).join('')}</div>
+    <div class="weekgrid"><div class="times">${times.map(hour=>`<span style="top:${y(hour*60)}">${time(hour*60)}</span>`).join('')}</div>
+    ${grid}${!events.length?`<div class="no-time">本周没有匹配的定时授课。可切换教学周或查看清单。</div>`:''}</div></div></div>
+    ${holidayTag.length?'<p class="wrap-note">按特殊教学日上课 '+join(holidayTag.map(x=>x.date+' · '+x.follows))+'</p>':''}
+    <div class="legend">${occupied.map(k=>find('course',k,`<i></i>${h(k)}`,'legend-key '+legendColor(d,k))).join('')}
+    ${view.mode!=='all'?btn('reset-filter','清除筛选','link'):''}</div>`
+}
+function list(rows){
+  return `<div class="weekbar"><b>全学期 · ${rows.length} 个候选班</b><small>班号可查看详情</small></div>`+
+    table(['班号','课程','组件','教师','教室','已分配 / 容量','状态'],rows.map(s=>[
+      action(s,h(s.id)),h(s.course),L(components,s.component),join(s.choice?.teachers),h(s.choice?.room),
+      held(s),s.choice?badge(s.blocks.length?'已排':'异步','mint'):badge(s.cancelled?'已取消':s.status==='tba'?'待定':'未开班')]),'未找到匹配班次','limit-table')
+}
+export function cluster(day,j){
+  const {rows}=filter(view.d)
+  const events=rows.flatMap(sec=>sec.blocks.filter(b=>b[0]===day).map(([day,a,b])=>({day,a,b,sec})))
+  const z=arrange(events)[j]
+  modal(date(day)+' · 同期班次',table(['时间','课程','班号','教师','房间','获配 / 容量'],z.items.map(({sec:s,a,b})=>[
+    time(a)+'–'+time(b),h(s.course),action(s,h(s.id)),join(s.choice.teachers),h(s.choice.room),held(s)])),true)
+}
+export function section(k){
+  const d=view.d, sec=d.sections.find(x=>x.id===k), op=sec.choice
+  if(!sec)return
+  const course=d.courses.find(x=>x.id===sec.course)
+  const patterns={}
+  for(const [day,a,b] of sec.blocks){
+    const name=wkdays[weekday(day)]+' '+time(a)+'–'+time(b)
+    ;(patterns[name]??=[]).push(day)
+  }
+  const roomData=room(d,op?.room)
+  const rules=[sec.locked?'锁定班次':'',sec.required?'必开班次':'',sec.cancelled?'取消':''].filter(Boolean)
+  const persons=d.students.filter(p=>p.sections?.includes(k))
+  const pools=sec.pools.map(code=>[h(code),fmt(d.pools[code]?.assigned),fmt(d.pools[code]?.external),fmt(d.pools[code]?.capacity)])
+  const about=`<div class="stack">
+    <div class="row">${mark(Boolean(op),'已排入','未排入')}${badge(L(components,sec.component))}${badge(fmt(course?.credits)+' 学分')}
+      ${rules.map(r=>badge(r,'amber')).join('')}${sec.source?link(sec.source,'公开班级页'):''}</div>
+    ${facts([['班号',h(sec.id)],['授课教师',op?op.teachers.map(k=>personal('instructor',k)).join('、'):'—'],
+      ['房间',op?.room?personal('room',op.room)+' · '+h(roomData?.building)+' · 物理容量 '+fmt(roomData?.capacity):'—'],
+      ['分配 / 班额',held(sec)+' · 外部占用 '+fmt(sec.seats?.external)],
+      ['预留',Object.entries(sec.reserves||{}).map(([k,v])=>h(k)+' '+fmt(v)).join('、')||'无已登记预留'],
+      ['必需组件',join(course?.components)],['联选标识',h(sec.link)],['跨列课号',join(course?.aliases)],
+      ['许可组合',h(op?.id)+' · 共 '+fmt(sec.choices)+' 个'],
+      ['课堂强度',fmt(sec.intensity)+' · '+h(sec.intensity_source)],
+      ['作业 / 备课 / 批改', [sec.homework_minutes,sec.prep_minutes,sec.grading_minutes].map(x=>fmt(x)).join(' / ')+' 分钟']])}
+    ${pools.length?'<h3>共享名额</h3>'+table(['名额组','已分配','外部','上限'],pools):''}
+    <h3>实际教学日 · ${sec.blocks.length} 次</h3>
+    ${table(['星期与时刻','首次','末次','次数'],Object.entries(patterns).map(([k,x])=>[k,h(x[0]),h(x.at(-1)),x.length]),sec.status==='async'?'异步教学':'没有已核验的授课时段')}
+    ${sec.blocks.length?`<details><summary>查看全部教学日</summary>${table(['日期','星期','时间'],sec.blocks.map(([day,a,b])=>[h(day),wkdays[weekday(day)],time(a)+'–'+time(b)]))}</details>`:''}
+    <details><summary>已分配学生 · ${persons.length} 人</summary><div class="tags">${persons.map(p=>personal('student',p.id)).join('')}</div></details></div>`
+  modal(sec.course+' · '+sec.id,about)
+}
+export function daily(x){
+  const load=x.load
+  const cur=Object.entries(load.daily).sort((a,b)=>a[0].localeCompare(b[0]))
+  const tally=`<div class="tiles">${kv('峰值 · 强度分钟',fmt(load.peak))}${kv('高负荷相邻',fmt(load.adjacent_high)+' 次')}
+    ${kv('最长连续上课',fmt(load.longest_run)+' 分钟')}${kv('忙碌天数',fmt(load.days))}</div>`
+  const req=x.requests?`<h3>已登记请求</h3>${table(['编号','获准课程','需求数','分配'],x.requests.map(r=>[
+    h(r.id),join(r.courses),fmt(r.count??1),join((x.assignments?.[r.id]||[]).map(t=>t.course+' · '+t.sections.join(' + ')))]))}`:''
+  const rows=cur.map(([day,p])=>[h(day),join(p.sections),p.class_minutes,p.intensity_minutes,p.longest_run,p.adjacent_high,
+        p.meal_window,p.travel_minutes,p.prep_window??'—'])
+  modal(x.id+' · 逐日负荷',`<div class="stack">${tally}
+    ${x.baseline?'<p class="sub">上版单日峰值 '+fmt(x.baseline.peak)+' · 当前 '+fmt(load.peak)+'</p>':''}
+    ${req}<h3>每日授课与通勤</h3><p class="sub">时长单位为分钟。课堂强度乘时长按当日累加。未注明具体日期的课外工作量单列。</p>
+    ${table(['日期','班号','课堂','强度分钟','最长连堂','相邻高负荷','用餐窗口','通勤','备课窗口'],rows,'没有定时授课日')}
+    ${facts([['作业分钟',fmt(load.homework_minutes)],['备课 / 批改',fmt(load.prep_minutes)+' / '+fmt(load.grading_minutes)],
+       ['偏好满足',pct(load.preference_rate)],['不受欢迎时段',fmt(load.unpopular)],['长空档',fmt(load.long_gaps)]])}
+    </div>`,true)
+}
+function side(d){
+  const s=d.stats,N=d.meta.N,K=s?.K,ok=s?.valid
+  const missing=K==null?null:N-K
+  const goal=d.cuts.target
+  const gap=K==null?null:Math.max(0,goal-K)
+  const summary=`<aside class="stack">
+    <section class="card metrics" tabindex="-1" id="results">
+      <div class="titleline"><h2>排课结果</h2>${ok?mark(s.hard_violations===0,icon('verify')+'核验通过','违规'):badge(s?'无有效方案':'待求解')}</div>
+      <p class="sub">完整获配人数 / 冻结需求</p>
+      <div class="score"><span><b>${fmt(K)}</b> / ${fmt(N)}</span><strong>${ratio(K,N)}</strong></div>
+      <div class="meter" role="img" aria-label="获配比例 ${ratio(K,N)}"><i style="width:${N&&K!=null?100*K/N:0}%" class="${gap?'low':''}"></i><em></em></div>
+      <div class="row between note"><span>95% 需 ${fmt(goal)} 人</span>
+        ${!N?'无法评估':gap?'<b class="warn">还差 '+fmt(gap)+' 人</b>':'未完整 '+fmt(missing)+' 人'}</div>
+      <div class="stats">${kv('硬约束违规',fmt(s?.hard_violations))}${kv('开班 / 候选',fmt(s?.open_count)+' / '+fmt(d.sections.length))}
+        ${kv('必修满足率',pct(s?.required_rate))}${kv('授课教师',fmt(s?.teachers_used))}</div>
+      ${d.incident?line('应急联合条件',mark(s?.change?.combined_threshold)) : ''}
+      ${s?.probe?line('同时可用额外课包',fmt(s.probe.simultaneous_probes)):''}
+      ${d.cuts.proved_below?`<p class="notice">容量上界为 ${fmt(d.cuts.K_upper)} 人，当前预算无法达到 95%。</p>`:''}
+      ${btn('diagnostics','查看缺口与约束 '+icon('right'),'link more')}
+    </section>
+    <section class="card plan">
+    <div class="titleline"><h2>${d.incident?'应急方案':'求解设置'}</h2>${icon('tune')}</div>
+    ${d.incident?`<p>${L(method,d.incident.active)} · ${L(modes,s?.log.status)}</p>
+      <a href="#incident" class="btn primary wide">比较恢复方案</a>`:
+      `<div class="row between"><span class="sub">当前策略</span><b>${L(method,s?.label)}</b></div>
+       ${s?.log.status?`<div class="row between"><span class="sub">求解状态</span><span>${L(modes,s.log.status)} · ${fmt(s.log.runtime_s,2)} 秒</span></div>`:''}
+       ${btn('solver',icon('play')+(d.stats?'重新排课':'开始排课'),'primary wide')}
+       ${d.previous?btn('previous',icon('reset')+'切回'+L(method,d.previous.label),'compact wide'):''}`}
+    ${btn('audit',icon('verify')+'独立复核课表','wide')}
+    </section>
+    <section class="card evidence-card"><div class="row">${icon('info')}<b>真实全校 · 尚无法验证</b></div>
+    <p class="sub">${d.evidence_type==='public_simulation'?'仅使用部分公开班次。学生请求与可用教学资源含仿真假设。':
+      d.evidence_type==='synthetic'?'仅用于模拟。师生、需求和教学资源为合成设定。':'本机导入数据仅作排课和复核。全校人数、权限及覆盖范围仍须独立核实。'}</p>
+    ${btn('meta','查看输入与口径 '+icon('right'),'link')}</section>
+  </aside>`
+  return summary
+}
+export function schedule(){
+  const d=view.d, chosen=filter(d)
+  const warning=d.attempt?`<div class="notice">最近一次求解未取得有效新方案，保留原状态。${L(modes,d.attempt.status)} · ${h(d.attempt.reason||'请检查需求及可用资源')}</div>`:''
+  const banner=d.incident?`<p class="notice">应急预览 · ${L(method,d.incident.active)}。${d.stats?.valid?'显示已独立复核的剩余教学安排。':'没有可安全使用的课表。'} <a class="link" href="#incident">查看事故与影响 →</a></p>`:''
+  const small=`<div class="phone-status"><span>完整获配 <b>${fmt(d.stats?.K)} / ${fmt(d.meta.N)}</b></span>
+    ${d.stats?.valid?mark(d.stats.hard_violations===0,'硬违规 0','有违规'):badge('暂无有效方案')}
+    ${btn('results','排课结果 '+icon('down'),'link')}</div>`
+  return `${warning}${banner}${small}<div class="layout"><section class="card timetable">
+    ${filterBar(d,chosen)}
+    ${view.kind==='list'?list(chosen.rows):d.stats?.valid?spread(d,chosen.rows):empty((d.incident?'该策略没有可核验的课表。':'尚未生成有效课表。')+
+      '<br>'+btn(d.incident?'go-incident':'solver',d.incident?'查看其他方案':'设置与求解','primary'))}
+    </section>${side(d)}</div>`
+}
+export function diagnostics(d){
+  const s=d.stats
+  const missing=d.students.filter(x=>x.complete===false)
+  const low=d.groups.filter(x=>!x.threshold_met)
+  modal('缺口与约束',`<div class="stack"><div class="tiles">${kv('冻结人数',fmt(d.meta.N))}${kv('目标人数',fmt(d.cuts.target))}
+    ${kv('当前完整人数',fmt(s?.K))}${kv('单项容量上界',fmt(d.cuts.K_upper))}</div>
+    <p class="notice ${d.cuts.proved_below?'':'neutral'}">${d.cuts.proved_below?
+      '单项容量已能证明无法达标。至少还需 '+fmt(d.cuts.additional_seats_lower_bound)+' 个对应席位，增加后仍需重排验证。':
+      '该上界忽略时空、资格、联选和预留冲突。上界足够仍须用同一张可核验课表确认。'}</p>
+    <h3>必需组件的容量上界</h3>
+    ${table(['课程','组件','必须参加','许可席位上界','完整人数上界','达线所缺'],d.cuts.cuts.map(x=>[
+      h(x.course),L(components,x.component),fmt(x.forced_people),fmt(x.authorized_capacity_upper),fmt(x.K_upper),fmt(x.shortfall_to_target)]))}
+    <h3>未完整学生 · ${s?.valid?missing.length:'—'}</h3>
+    ${table(['学生','专业','已获学分','最低学分','未满足项'],missing.map(p=>[personal('student',p.id),join(p.majors),fmt(p.credits),fmt(p.min_credits),
+      p.reasons.map(why).join('、')]),s?.valid?'当前需求均完整获配':'无有效课表，无法统计')}
+    <h3>低于 95% 的分组</h3>
+    ${table(['维度','标签','K / N','未满足项'],low.map(x=>[L(dims,x.axis),join(x.labels),x.K+' / '+x.N,reasonCounts(x.reasons)]),s?.valid?'已评估分组均达到样本算术线':'尚未评估')}
+    ${d.attempt?.excluded?`<details><summary>上次求解的排除项</summary><pre>${h(JSON.stringify(d.attempt.excluded,null,2))}</pre></details>`:''}</div>`,true)
+}

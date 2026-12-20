@@ -1,5 +1,9 @@
 # 美国大学本科排课研究
 
+本地交互入口见[大学排课工作台](web/README.md)。在仓库根目录安装 `requirements.txt`，执行 `python -m university.web --open`。默认打开 Rice 公开时刻结合模拟需求的局部试验。可切换到院校规则仿真或导入已脱敏的本机资料。
+
+可复核数据入口包括[首批课表证据索引](policies/EVIDENCE_INDEX.md)、[专业关联](catalogs/pathways/combined/README.md)、[工程届别](catalogs/pathways/engineering/README.md)、[跨校与实习](catalogs/pathways/transitions/README.md)、[师生交叉统计](census/faculty_detail/extension/cross_report.md)。[原排课和仿真对照](hybrid/README.md)、[逐校应急试验](trials/README.md)、[人数规模与额外预算](scale/README.md)均保留对应的失败记录。
+
 联合排课入口、校历与批次数据见 [campus](campus/README.md)、[policies](policies/README.md)、[census](census/README.md)。[正式验收规则](campus/PROTOCOL.md)单独冻结。整校真实需求、教师可用量和教室资源不完整，**真实全校结果尚无法验证**。运行 `python -m university.inventory` 生成可筛选的统计表，`python -m university.progress --check` 复核同一份[进度表](progress.jsonl)。
 
 ## 原有单人本科排课时间检查

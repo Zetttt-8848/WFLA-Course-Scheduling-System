@@ -1,0 +1,156 @@
+import {h,L,fmt,pct,ratio,sign,view,btn,mark,method,icon,find,kv,join,field,option,options,facts,table,link,empty,
+        badge,why,reasonCounts,dims,eventLabel,levels,cases,origins} from './ui.js'
+
+const metrics={peak:'峰值 · 强度分钟',adjacent_high:'相邻高负荷次数',high_same_day:'同日高负荷',longest_run:'最长连续分钟',
+  missed_meals:'缺少用餐窗口',long_gaps:'长空档次数',gap_minutes:'空档分钟',fragmented_gaps:'碎片空档',
+  early:'早课',late:'晚课',travel_minutes:'通勤分钟',building_changes:'跨楼次数',campus_changes:'跨校区次数',days:'到校天数',
+  class_minutes:'授课总分钟',prep_variety:'备课种类',prep_window_min:'连续备课窗口下限',preference_rate:'偏好满足比例',
+  unpopular:'不受欢迎时段',async_minutes:'异步分钟',homework_minutes:'作业分钟',prep_minutes:'备课分钟',grading_minutes:'批改分钟'}
+const asMetric=(metric,val)=>metric==='preference_rate'?pct(val):fmt(val)
+const colHead=(text,more='')=>`<div class="titleline"><h2>${text}</h2>${more}</div>`
+function groups(d){
+  const axes=Object.fromEntries([['all','所有维度'],...Object.entries(dims).filter(([k])=>d.groups.some(g=>g.axis===k))])
+  if(!Object.hasOwn(axes,view.axis))view.axis='all'
+  const visible=d.groups.filter(g=>(view.axis==='all'||g.axis===view.axis)&&(!view.low||!g.threshold_met))
+  return `<section class="card stack">
+    ${colHead('分组覆盖',badge(d.stats.groups_below+' 个组低于 95%',d.stats.groups_below?'amber':'mint'))}
+    <div class="row between"><select aria-label="选择分组维度" id="axis">${options(axes,view.axis)}</select>
+      <label class="check"><input id="low" type="checkbox" ${view.low?'checked':''}>只看未达线分组</label></div>
+    ${table(['维度','分组','完整 / 总数','完整率','组内 95%','未完整原因'],visible.map(g=>{
+      const name=join(g.labels,' · ')
+      const key=g.axis==='major_year'?'major':g.axis
+      return [L(dims,g.axis),g.axis==='affected'||g.labels[0]==='(unknown)'?name:find(key,g.labels[0],name),
+        fmt(g.K)+' / '+fmt(g.N),`<div class="fraction"><i style="--ratio:${100*g.rate}%"></i>${ratio(g.K,g.N)}</div>`,mark(g.threshold_met),reasonCounts(g.reasons)]
+    }),'当前筛选中没有分组','limit-table')}
+    <p class="sub">按完整率从低到高排列。双专业进入两个分组，总人数只计一次。未完整原因可重叠。点击标签查看对应课表。</p></section>`
+}
+function loads(d){
+  const pair=d.paired
+  const role=view.role
+  const stats=d.stats[role]
+  const pop=stats[view.compare]
+  const ref=pair?.[role]
+  const primary=ref?.paired.peak
+  const people=(role==='student'?d.students:d.teachers).filter(p=>view.compare==='all'||(role==='student'?p.complete:p.sections?.length))
+  const keys=Object.keys(metrics).filter(k=>pop[k]?.n)
+  const rows=keys.map(k=>{
+    const v=pop[k]
+    return [metrics[k],fmt(v.n),...['mean','median','p90','p95','max'].map(z=>asMetric(k,v[z]))]
+  })
+  const exact=Object.keys(metrics).filter(k=>ref?.paired?.[k]?.before.n).map(k=>{
+    const v=ref.paired[k]
+    return [metrics[k],fmt(v.before.n),asMetric(k,v.before.mean),asMetric(k,v.after.mean),asMetric(k,v.before.p95),
+      asMetric(k,v.after.p95),sign(v.difference.median),sign(v.difference.p90),sign(v.difference.p95),fmt(v.improved),fmt(v.worse)]
+  })
+  people.sort((a,b)=>b.load.peak-a.load.peak||b.load.adjacent_high-a.load.adjacent_high||a.id.localeCompare(b.id))
+  return `<section class="card stack">
+    ${colHead('师生负荷',`<div class="seg">${['student','instructor'].map(k=>find('role',k,k==='student'?'学生':'教师',role===k?'chosen':'')).join('')}</div>`)}
+    <div class="row between"><select aria-label="负荷统计对象" id="compare">${options({active:role==='student'?'完整获配学生':'实际授课教师',all:'名册全体'},view.compare)}</select>
+      <span class="sub">共 ${fmt(people.length)} 人</span></div>
+    <div class="tiles">${kv('单日峰值 P95',fmt(pop.peak.p95))}${kv('最重单日峰值',fmt(pop.peak.max))}
+      ${kv('相邻高负荷总次',fmt(pop.adjacent_high.total))}${kv('连续最长 · 分钟',fmt(pop.longest_run.max))}</div>
+    <p class="sub">课堂强度 × 分钟按日求和，取每人最高值再计算分位数。强度 ≥ 4 且间隔不超过 15 分钟计一次相邻。未观测的作业和备课量留空。</p>
+    ${table(['指标','有效人数','均值','中位数','P90','P95','最大值'],rows)}
+    ${pair?`<h3>相同人员的配对变化</h3>
+      <div class="row">${badge(L(method,d.previous.label)+' → '+L(method,d.stats.label))}
+        ${mark(pair.no_loss_guard,'通过保护检查','存在退化')}
+        ${mark(pair.both_primary_improved,'师生峰值双降','未同时改善')}</div>
+      <p class="sub">共同活跃 ${fmt(ref.common)} 人。峰值改善 ${fmt(primary.improved)} 人，恶化 ${fmt(primary.worse)} 人。
+      学生原完整者失配 ${fmt(pair.lost.length)} 人，已获必修数下降 ${fmt(pair.mandatory_losses.length)} 人。</p>
+      ${table(['指标','人数','原均值','新均值','原P95','新P95','差值中位数','差值P90','差值P95','改善','恶化'],exact)}
+      <p class="sub">差值为新减原。到校天数等指标没有统一的改善方向。保护检查同时比较全体与共同人群的最大峰值、相邻高负荷总数、获配和必修。</p>
+      <details><summary>查看失配与必修退化人员</summary>
+      <p>失配 · ${join(pair.lost)}</p><p>必修减少 · ${join(pair.mandatory_losses)}</p></details>`:
+      '<p class="sub">保留同一批人员的上一版课表后可查看配对变化。</p>'}
+    <h3>个人明细</h3>
+    ${table(['匿名标识','峰值','连续分钟','相邻高负荷','缺用餐窗口','通勤分钟','到校天数','逐日'],people.map(p=>[
+      find(role,p.id,h(p.id)),...[p.load.peak,p.load.longest_run,p.load.adjacent_high,p.load.missed_meals,p.load.travel_minutes,p.load.days].map(n=>fmt(n)),
+      find('profile',p.id,'查看')]),'当前对象无可用记录','limit-table')}
+  </section>`
+}
+export function analysis(){
+  const d=view.d, s=d.stats
+  if(!s?.valid)return empty('本方案尚无可独立核验的课表。<br><a href="#schedule" class="btn primary">返回工作台</a>')
+  return `<div class="stack">
+    <section class="card tiles">${kv('完整获配',fmt(s.K)+' / '+fmt(s.N))}${kv('已满足必修',fmt(s.required_met)+' / '+fmt(s.required))}
+    ${kv('原首选',fmt(s.first_choices)+' / '+fmt(s.choice_total))}${kv('获准替代',fmt(s.approved_alternatives)+' / '+fmt(s.choice_total))}</section>
+    ${groups(d)}${loads(d)}</div>`
+}
+const sc=x=>x.split('.').map((k,i)=>k==='normal'?'常态':L(i?levels:eventLabel,k)).join(' · ')
+const runTable=series=>table(['场景','方法','K / N','硬违规','低覆盖组','样本线','学生 P95','教师 P95','运行秒'],
+  series.map(x=>[L(cases,x.setting||x.scenario_id),L(method,x.method||x.run_id),fmt(x.K)+' / '+fmt(x.N),
+    fmt(x.hard_violations),fmt(x.groups_below),mark(x.threshold_met,'达到','未达','未评估'),fmt(x.student_load_p95),
+    fmt(x.instructor_load_p95),fmt(x.runtime_s,2)]))
+export function research(){
+  const db=view.research
+  if(!db)return empty('正在核对本地进度表…')
+  const list=view.catalog.schools
+  if(!Object.hasOwn(db.schools,view.school))view.school=list[0].key
+  const p=db.schools[view.school], c=p.headcount,cat=p.catalog
+  const unverified=p.confirmation.filter(x=>x.pass_95==null)
+  const emergency=p.emergency.filter(x=>x.required)
+  const names={scale_normal:'规模常态',scale_lab_tight:'实验室紧缺'}
+  const sums=p.curriculum
+  return `<div class="research-head"><div><h1>院校证据</h1>
+    <p class="sub">U.S. News 2027 暂定研究名单 · 名次不超过 40，保留并列 · ${list.length} 个报告单位</p></div>
+    <select aria-label="选择院校证据" id="school">${list.map(x=>option(x.key,'#'+x.rank+'  '+x.cn,view.school)).join('')}</select></div>
+    <div class="layout evidence">
+    <div class="stack"><section class="card stack">
+      ${colHead(h(p.info.cn),badge('真实全校 · 尚无法验证','amber'))}
+      <p class="sub">${h(p.info.en)} · ${h(c.scope)} · ${h(c.enrollment_year)} 年 IPEDS</p>
+      <div class="tiles">${kv('在册学生',fmt(c.students_total))}${kv('本科在册',fmt(c.undergraduates))}
+        ${kv('教学人员',fmt(c.instructional_total))}${kv('教学助理',fmt(c.teaching_assistants))}</div>
+      <p class="sub">教学人员包含全职与兼职。按报告单位计数，不能直接换算为当期本科授课人数或可用工时。</p>
+      <details><summary>学生分层与全职职级</summary>
+        ${facts([['首次入学',fmt(c.first_time)],['转入',fmt(c.transfer_in)],['继续就读',fmt(c.continuing)],['非学位',fmt(c.non_seeking)],
+          ['教学人员 FTE',fmt(c.instructional_fte)],['全职 / 兼职',fmt(c.instructional_full_time)+' / '+fmt(c.instructional_part_time)],
+          ['教授 / 副教授',fmt(c.professors)+' / '+fmt(c.associate_professors)],['助理教授',fmt(c.assistant_professors)],
+          ['Instructor / Lecturer',fmt(c.instructors)+' / '+fmt(c.lecturers)]])}
+      </details>
+      <div class="notice">真实全校的 ${db.required} 个规定场景中有 ${unverified.length} 个尚未核验。完整需求、资格、可用岗位、教室及实际席位未齐，分母和分子均未确认。</div>
+      <details><summary>逐场景查看真实验收状态</summary>
+      ${table(['学期','情景','K','N','验证'],p.confirmation.map(x=>['2026 秋',sc(x.scenario_id),fmt(x.K),fmt(x.N),mark(x.pass_95,'通过','未通过','尚无法验证')]))}</details>
+    </section>
+    <section class="card stack">
+      ${colHead('专业与培养路径',badge(h(cat.term)))}
+      <p>${h(cat.scope)}</p>
+      <div class="tiles">${kv('原目录总数',fmt(cat.official_total))}${kv('目录记录数',fmt(cat.verified_programs))}
+        ${kv('培养依据关联',fmt(sums.evidence))}${kv('含四年课号',fmt(sums.sample_with_four_year_codes))}</div>
+      ${facts([['目录统计单位',h(cat.official_measure)],['具名课程清单',fmt(sums.named_list)],['示例计划',fmt(sums.sample)],
+       ['含年级及课号',fmt(sums.sample_with_year_code)],['覆盖限制',h(cat.gaps)]])}
+      <p class="sub">空值表示此批材料未核实该项。关联的课程清单与年级计划不代表已为该专业的所有在读学生排课。</p>
+      <h3>开课证据</h3>
+      ${table(['来源组','记录单位','规模','有时刻','本科关联且有时刻'],p.offerings.map(x=>[
+        link(x.source_example,x.scope),h(x.unit),fmt(x.records),fmt(x.timed),fmt(x.ug_timed)]))}
+      <details><summary>逐项限制</summary><ul>${p.offerings.map(x=>'<li>'+h(x.scope)+' · '+h(x.limitations)+'</li>').join('')}</ul></details>
+    </section>
+    ${p.public.length?`<section class="card stack">${colHead('公开课表 · 模拟分配',badge('局部研究','sky'))}
+    <p class="sub">课程和时刻来自选取样本，需求及部分供给为设定。所有版本逐条列出。</p>${runTable(p.public)}</section>`:''}
+    <section class="card stack">${colHead('合成压力测试',badge('仅仿真','sky'))}
+      <p class="sub">院校规则小规模面板，按合成需求计算。首轮全局重排有 ${emergency.filter(x=>x.combined_threshold).length} / ${emergency.length} 个规定情景同时达到覆盖、恢复、变动和运行预算线。</p>
+      ${runTable(p.normal)}
+      <details><summary>全局重排逐场景结果与极端测试</summary>
+      ${table(['场景','K / N','恢复 / 受损','新增 K / N','改班','恢复秒','联合检查'],p.emergency.map(x=>[
+        (x.required?'':'极端 · ')+sc(x.scenario_id),fmt(x.K)+' / '+fmt(x.N),x.affected?fmt(x.recovered)+' / '+fmt(x.affected):'—',
+        x.new_N?fmt(x.new_K)+' / '+fmt(x.new_N):'—',fmt(x.changed_sections),fmt(x.recovery_s,2),
+        mark(x.combined_threshold,'达到','未达','无解记录')]))}</details>
+      <h3>标称人数下的课程网络</h3>
+      <p class="sub">仅以公开在册人数及四个入学层校准。使用合成请求、同质教学资源和固定课程网络。</p>
+      ${runTable(p.scale.map(x=>({...x,method:'分组联合分配',setting:names[x.scenario_id]})))}
+    </section></div>
+    <aside class="stack">
+      <section class="card stack"><h2>教学制度</h2>
+        ${facts([['制度',L({semester:'学期制',quarter:'学季制',trimester:'三学期制'},p.info.system)],
+        ['起止',h(p.calendar.first)+' 至 '+h(p.calendar.last)],['时段模板',fmt(p.templates)],['停课区间',fmt(p.calendar.breaks.length)]])}
+        ${btn('open-panel',icon('calendar')+'打开该校合成课表','primary wide')}
+        ${view.catalog.public.some(x=>x.key===view.school)?btn('open-published','打开公开课表仿真','wide'):''}
+      </section>
+      <section class="card stack"><h2>规则与缺口</h2>
+        ${p.rules.map(r=>`<p class="rule"><b>${h(r.kind)}</b>${h(r.detail)}</p>`).join('')}
+        <p class="sub">${join(p.calendar_gaps)}</p>
+      </section>
+      <section class="card stack"><h2>核查来源</h2>
+        ${link('https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx','NCES · IPEDS 数据文件')}
+        ${p.sources.map(x=>`<div class="source">${link(x.url,x.source)}<small>${x.kind==='policy'?'教学规则':'专业目录'} · ${h(x.date)}</small></div>`).join('')}
+      </section></aside></div>`
+}

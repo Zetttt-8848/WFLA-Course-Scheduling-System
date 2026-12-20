@@ -1,0 +1,219 @@
+"""HTTP regression tests for the isolated, local-only course desk."""
+from io import BytesIO
+from copy import deepcopy
+import json
+import re
+from zipfile import ZipFile
+
+import pytest
+from openpyxl import load_workbook
+
+from . import create_app,service
+from .verify import verify
+from .exports import pack,download
+from .projection import board,research
+from ..campus.fixtures import capacity_demo,joint_demo,concentration
+from ..campus.schema import Invalid
+from ..campus.protocol import digest,scenarios
+from ..exchange import export_xlsx
+
+
+def login(c):
+    home=c.get("/")
+    assert home.status_code==200 and b"desk.js" in home.data
+    assert "no-store" in home.headers["Cache-Control"]
+    assert home.headers["X-Frame-Options"]=="DENY"
+    token=re.search(rb'<meta name="desk" content="([^"]+)">',home.data)[1].decode()
+    return {"X-WFLA-Desk":token,"If-Match":"0"}
+
+
+@pytest.fixture
+def desk():
+    app=create_app()
+    app.testing=True
+    c=app.test_client()
+    h=login(c)
+    def post(path,data=None,expect=200):
+        body={"data":data} if isinstance(data,bytes) else {"json":data or {}}
+        r=c.post("/api/"+path,headers=h,**body)
+        assert r.status_code==expect,r.json
+        if expect==200 and "version" in r.json:
+            h["If-Match"]=str(r.json["version"])
+            return r.json["view"]
+        return r.json
+    def export(k,expect=200):
+        r=c.get(f"/export/{k}?version="+h["If-Match"])
+        assert r.status_code==expect,(r.status_code,r.data[:100])
+        return r.data
+    return c,h,post,export
+
+
+def sample(key):
+    return dict(kind="example",key=key)
+
+
+def test_ephemeral_sessions_origin_and_versions(desk):
+    c,h,post,_=desk
+    assert c.get("/health").json["local_only"]
+    assert c.get("/",headers={"Host":"nonlocal.example"}).status_code==400
+    assert c.get("/",environ_overrides={"REMOTE_ADDR":"192.0.2.4"}).status_code==403
+    assert c.get("/api/catalog").status_code==403
+    assert c.post("/api/demo",json=sample("joint"),headers={**h,"Origin":"https://www.example.com"}).status_code==403
+    assert c.get("/api/catalog",headers=h).status_code==200
+    post("demo",sample("joint"))
+    assert c.post("/api/demo",headers={**h,"If-Match":"0"},json=sample("capacity")).status_code==409
+    assert c.get("/api/state",headers=h).json["view"]["meta"]["N"]==4
+    assert c.get("/export/plan.json?version=0").status_code==409
+    b=c.application.test_client()
+    assert b.get("/export/input.json?version=1").status_code==401
+    h2=login(b)
+    assert b.get("/api/state",headers=h).status_code==403
+    assert b.get("/export/plan.json?version=1").status_code==409
+    assert b.post("/api/demo",headers=h2,json=sample("linked")).json["view"]["meta"]["N"]==34
+    assert post("clear")["cleared"]
+    assert c.get("/api/state",headers=h).status_code==401
+
+
+def test_registered_research_is_separate_from_real_school_confirmation(desk):
+    c,h,_,_=desk
+    d=c.get("/api/state",headers=h).json["view"]
+    assert d["school_id"]=="rice.edu" and d["stats"]["K"]==d["meta"]["N"]==195
+    assert d["evidence_type"]=="public_simulation" and d["stats"]["pass_95"] is None
+    assert d["paired"] and d["groups"] and d["pools"]
+    assert sum(bool(s["choice"]) for s in d["sections"])==d["stats"]["open_count"]
+    r=research()
+    assert set(r["schools"])=={x["key"] for x in service.catalog()["schools"]}
+    for item in r["schools"].values():
+        assert {t["scenario_id"] for t in item["confirmation"]}==set(scenarios())
+        assert all(t["pass_95"] is None and t["K"] is t["N"] is None for t in item["confirmation"])
+        assert item["normal"] and item["scale"] and item["sources"]
+
+
+def test_local_load_preserves_denominator_and_external_replay(desk):
+    c,h,post,export=desk
+    original=capacity_demo()
+    data=export_xlsx(original)
+    d=post("import",data)
+    assert d["meta"]["input_hash"]==digest(original)
+    assert d["meta"]["N"]==100 and d["stats"] is None
+    assert d["cuts"]["K_upper"]==90
+    assert d["cuts"]["additional_seats_lower_bound"]==5
+    export("bundle.zip",422)
+    result=post("solve",dict(mode="coverage"))
+    assert result["stats"]["K"]==90 and result["stats"]["threshold"] is False
+    assert len([a for a in result["students"] if a["complete"]])==90
+    assert post("audit")["valid"]
+    assert not post("audit",dict(table={}))["valid"]
+    plan=json.loads(export("plan.json"))
+    bad=deepcopy(plan)
+    bad["assignments"].pop(next(iter(bad["assignments"])))
+    diagnostic=post("audit",dict(raw_table=pack(bad).decode()))
+    assert diagnostic["valid"] is False and diagnostic["K"] is None and diagnostic["errors"]
+    post("activate",dict(table=bad),422)
+    post("audit",dict(raw_table='{"open":{},"open":{}}'),422)
+    assert json.loads(export("plan.json"))==plan
+    old=export("bundle.zip")
+    assert verify(old)["K"]==90
+    verified=post("activate",dict(table=plan))
+    assert verified["stats"]["threshold"] is None
+    assert verified["stats"]["pass_95"] is None and verified["stats"]["K"]==90
+    assert verify(export("bundle.zip"))["hard_violations"]==0
+    book=load_workbook(BytesIO(export("summary.xlsx")),read_only=True)
+    assert book["分配"].max_row==101 and book["逐次授课"].max_row>1
+    book.close()
+
+
+def test_import_cannot_overwrite_good_state_with_damaged_or_identifying_input(desk):
+    c,h,post,export=desk
+    d=post("demo",sample("joint"))
+    p=joint_demo()
+    p["students"][0]["name"]="identifying field"
+    post("import",pack(p),422)
+    post("import",b"not a file",422)
+    post("import",b'{"students":[],"students":[]}',422)
+    assert digest(json.loads(export("input.json")))==d["meta"]["input_hash"]
+    post("demo",dict(kind="published",key="../private",case="base"),422)
+    assert post("audit")["valid"]
+
+
+def test_day_and_comparison_have_a_stable_cohort(desk):
+    _,_,post,export=desk
+    before=post("demo",sample("comfort"))
+    after=post("solve",dict(mode="balanced",weights=[1,1],protect=False))
+    assert after["stats"]["K"]==before["stats"]["K"]
+    assert after["paired"]["both_primary_improved"]
+    assert after["paired"]["student"]["common"]==after["meta"]["N"]
+    uid=after["students"][0]["id"]
+    person=post("person",dict(role="student",id=uid))
+    assert max(x["intensity_minutes"] for x in person["load"]["daily"].values())==person["load"]["peak"]
+    assert person["baseline"]["peak"]>person["load"]["peak"]
+    assert post("previous")["stats"]==before["stats"]
+    assert post("previous")["stats"]==after["stats"]
+    assert verify(export("bundle.zip"))["valid"]
+
+
+def test_local_incident_needs_explicit_scope_and_new_students_remain_in_N(desk):
+    _,_,post,export=desk
+    doc=capacity_demo()
+    post("import",pack(doc))
+    post("solve",dict(mode="coverage"))
+    spec=dict(event="demand_surge",level="light")
+    post("incident",spec,422)
+    person=dict(doc["students"][0],id="NEW")
+    post("incident",dict(spec,explicit=True,new_students=[dict(person,email="redacted")]),422)
+    post("incident",dict(spec,explicit=True,new_students=[person,person]),422)
+    baseline=export("plan.json")
+    d=post("incident",dict(spec,explicit=True,roster_json=pack([person]).decode()))
+    assert d["meta"]["N"]==101
+    assert set(d["incident"]["options"])=={"none","local","global"}
+    for name,v in d["incident"]["options"].items():
+        assert v["N"]==101
+        delta=v["change"]
+        assert delta["affected"]==0 and delta["recovery_rate"] is None and delta["new_N"]==1
+        assert post("switch",dict(strategy=name))["incident"]["active"]==name
+    packfile=export("bundle.zip")
+    assert verify(packfile)["N"]==101
+    with ZipFile(BytesIO(packfile)) as z:
+        entries={key:json.loads(z.read(key)) for key in z.namelist()}
+    entries["changes.json"]["new_K"]=2
+    entries["report.json"]["hashes"]["changes"]=digest(entries["changes.json"])
+    stream=BytesIO()
+    with ZipFile(stream,"w") as z:
+        for k,v in entries.items():
+            z.writestr(k,pack(v))
+    with pytest.raises(Invalid,match="Effects"):
+        verify(stream.getvalue())
+    post("restore",dict(restored=False),422)
+    post("activate",dict(table=json.loads(baseline)),422)
+    assert post("restore",dict(restored=True))["incident"] is None
+    assert baseline==export("plan.json")
+
+
+def test_no_certificate_no_export_and_blocked_room_rejected(desk):
+    _,_,post,export=desk
+    before=post("demo",sample("joint"))
+    table=json.loads(export("plan.json"))
+    room=next(x["choice"]["room"] for x in before["sections"] if x["choice"])
+    building=next(r["building"] for r in before["rooms"] if r["id"]==room)
+    z=post("incident",dict(level="light",event="building_closure",explicit=True,buildings=[building]))
+    table["input_hash"]=z["meta"]["input_hash"]
+    diag=post("audit",dict(table=table))
+    assert not diag["valid"] and any(e["code"]=="room_closed" and e["entity"]==room for e in diag["errors"])
+    assert z["incident"]["impact"]["affected"]
+    if not z["stats"]["valid"]:
+        export("plan.json",422)
+        export("summary.xlsx",422)
+        export("bundle.zip",422)
+    post("restore",dict(restored=True))
+    z=post("incident",dict(level="light",event="instructor_absence"))
+    assert all(not item["valid"] for item in z["incident"]["options"].values())
+    export("bundle.zip",422)
+
+
+def test_anonymous_teacher_assumption_is_specific_and_typed():
+    sample_doc=joint_demo()
+    sample_doc["teachers"][0]["basis"]="assumed_single_section_post"
+    assert service.upload(export_xlsx(sample_doc))["doc"]==sample_doc
+    sample_doc["teachers"][0]["basis"]="unsupported_personal_label"
+    with pytest.raises(Invalid):
+        service.upload(pack(sample_doc))

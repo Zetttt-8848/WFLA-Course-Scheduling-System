@@ -1,0 +1,170 @@
+"""Present audited outcomes, explicit uncertainty and cohort-level effects to the local browser."""
+from __future__ import annotations
+from functools import lru_cache
+from collections import Counter
+import json
+
+from .service import ROOT,active,laboratories,school_info
+from ..campus.protocol import cohort,freeze,scenarios
+from ..campus.diagnostics import seat_cuts
+from ..campus.runner import read
+
+SCALARS=("required","required_met","required_rate","primary_rate","alternative_rate","teachers_used",
+         "choice_total","first_choices","approved_alternatives","open_count","candidate_sections")
+FLAGS=("status","runtime_s","candidate_s","peak_mib","groups","routes","complete_search","scope","limit_reason")
+
+
+def indices(v,keys):
+    return {k:v.get(k) for k in keys}
+
+
+def outcomes(c):
+    if not c:
+        return None
+    a=c["audit"]
+    m=c["manifest"]
+    s=c["summary"]
+    result=dict(label=c["label"],valid=bool(a and a["valid"]),N=m["N"],K=a["K"] if a else None,
+                hard_violations=a["hard_violations"] if a else None,pass_95=None,threshold=s.get("threshold_met"),
+                status=s.get("status"),log=indices(c["log"],FLAGS),limits=m["limits"],seed=m["seed"])
+    if a:
+        result.update(indices(a,SCALARS))
+        result.update(groups_below=sum(not g["threshold_met"] for g in a["groups"]),worst=a["groups"][0]
+                       if a["groups"] else None)
+        if c["loads"]:
+            for role in ("student","instructor"):
+                result[role]=dict(active_n=len(c["loads"][role]["active_ids"]),
+                                  all=c["loads"][role]["all"],active=c["loads"][role]["active"])
+    if c.get("change"):
+        result["change"]=c["change"]
+    if c.get("probe"):
+        result["probe"]=c["probe"]
+    return result
+
+
+def _time(x):
+    return f"{x//60:02d}:{x%60:02d}"
+
+
+def board(state):
+    doc,c=active(state)
+    a=c["audit"] if c else None
+    people,duplicates,zero=cohort(doc)
+    m=c["manifest"] if c else freeze(doc,variant="interactive")
+    sections=[]
+    sources=(doc.get("provenance") or {}).get("offerings")
+    for sec in doc["sections"]:
+        k=sec["id"]
+        chosen=c["plan"]["open"].get(k) if c and c["plan"] else None
+        choice=next((o for o in sec["options"] if o["id"]==chosen),None)
+        blocks=[list(x[:3]) for x in a["events"][k]] if a and chosen else []
+        details=indices(sec,("id","course","component","intensity","intensity_source","link","locked","occupied",
+                            "required","reserves","status","cancelled","features","prep_minutes","grading_minutes",
+                            "homework_minutes","workload_source","async_minutes"))
+        details.update(choice=choice,choices=len(sec["options"]),blocks=blocks,
+                       seats=a["occupancy"].get(k) if a else None)
+        if state["identity"]["kind"]=="published" and isinstance(sources,dict):
+            ref=sources.get(k,{})
+            if isinstance(ref,dict):
+                details["source"]=ref.get("url")
+        details["pools"]=[p["id"] for p in doc.get("seat_pools",[]) if k in p["sections"]]
+        sections.append(details)
+
+    def person(role,k,v):
+        out=indices(v,("id","campus","year","majors","disciplines","min_credits","max_credits")
+                    if role=="student" else ("id","max_minutes","qualified"))
+        if a:
+            if role=="student":
+                out.update(a["outcomes"][k])
+            else:
+                out.update(sections=a["taught"][k])
+            out["load"]=c["loads"][role]["people"][k]
+        return out
+    meta=dict(N=m["N"],enrolled=m["enrolled_count"],classified=m["covered_records"],duplicates=len(duplicates),
+              zero=len(zero),incomplete=sum(1 for p in people.values() if p.get("incomplete") or not p.get("requests")),
+              input_hash=m["input_hash"],demand_hash=m["demand_hash"],pass_95=None)
+    if meta["enrolled"] is not None:
+        meta["unaccounted"]=meta["enrolled"]-meta["classified"]
+    d=dict(identity=state["identity"],school=school_info(doc["school_id"]),schema=doc["schema"],
+           school_id=doc["school_id"],evidence_type=doc["evidence_type"],term=doc["term"],
+           scenario=doc["scenario_id"],calendar=doc["calendar"],meta=meta,stats=outcomes(c),
+           courses=[indices(x,("id","credits","components","aliases")) for x in doc["courses"]],
+           sections=sections,teachers=[person("instructor",v["id"],v) for v in doc["teachers"]],
+           students=[person("student",k,v) for k,v in sorted(people.items())],
+           rooms=[indices(r,("id","building","campus","capacity","features")) for r in doc["rooms"]],
+           laboratories=laboratories(doc),groups=a["groups"] if a else [],pools=a.get("seat_pools",{}) if a else {},
+           cuts=seat_cuts(doc),action=state["action"],attempt=state["attempt"],original=outcomes(state["normal"]),
+           incident=None,previous=None,paired=None,has_published="published" in doc)
+    if state.get("incident"):
+        z=state["incident"]
+        event={k:v for k,v in z["event"].items() if k not in ("new_students","input_hash","original_hash")}
+        event["added"]=len(z["event"]["new_students"])
+        d["incident"]=dict(event=event,impact=z["impact"],detected=z["detection_s"],
+                           errors=z["raw_errors"][:150],error_count=len(z["raw_errors"]),
+                           options={k:outcomes(v) for k,v in z["choices"].items()},active=state["active"])
+        before=state["normal"]["plan"]["open"]
+        original={s["id"]:s for s in state["doc"]["sections"]}
+        for section in sections:
+            sid=section["id"]
+            section["before"]=next((o for o in original[sid]["options"] if o["id"]==before.get(sid)),None)
+    elif state["comparison"]:
+        before=state["previous"]
+        d["previous"]=outcomes(before)
+        pair=state["comparison"]
+        d["paired"]={**indices(pair,("lost","mandatory_losses","no_loss_guard","both_primary_improved")),
+                     **{r:indices(pair[r],("common","paired")) for r in ("student","instructor")}}
+    return d
+
+
+@lru_cache(maxsize=1)
+def research():
+    """Explanation only. Published experiments and simulations remain in separate fields."""
+    profiles=read(ROOT/"policies/profiles.json")
+    ins={r["school_id"]:r for r in read(ROOT/"census/institutions.json")}
+    catalogs={r["school_id"]:r for r in read(ROOT/"catalogs/coverage.json")}
+    sources=read(ROOT/"catalogs/sources.json")
+    curriculum={s["school_id"]:s["counts"] for s in
+                read(ROOT/"catalogs/pathways/combined/coverage.json")["schools"]}
+    offerings={s["school_id"]:s for s in read(ROOT/"policies/evidence_index.json")["schools"]}
+    panel={}
+    for k,p in profiles.items():
+        catalog=catalogs[k]
+        src=[dict(url=v["url"],source=v["locator"],date=v.get("extracted"),kind="policy")
+             for v in p["sources"].values()]
+        src.extend(dict(url=s["url"],source=s["table"],date=s["accessed"],kind="catalog")
+                   for s in sources if s["school_id"]==k)
+        panel[k]=dict(info=school_info(k),headcount=ins[k],calendar=p["calendar"],
+                      rules=p["rules"],calendar_gaps=p["gaps"],templates=len(p["templates"]),
+                      curriculum=curriculum[k],offerings=offerings[k]["datasets"],
+                      catalog=indices(catalog,("official_total","official_measure","verified_programs","comparable",
+                                      "mapped_programs","distinct_titles","term","scope","gaps")),
+                      sources=src,evidence={},normal=[],emergency=[],scale=[],public=[],confirmation=[])
+    counts=Counter()
+    with (ROOT/"progress.jsonl").open(encoding="utf-8") as f:
+        for raw in f:
+            r=json.loads(raw)
+            item=panel.get(r["school_id"])
+            if not item:
+                continue
+            category=r["evidence_type"]
+            counts[category]+=1
+            item["evidence"][category]=item["evidence"].get(category,0)+1
+            x=r.get("coverage") or {}
+            base=indices(r,("scenario_id","run_id","status","N","K","hard_violations","affected",
+                         "recovered","newly_unserved","runtime_s","student_load_p95","instructor_load_p95"))
+            if category=="real_full":
+                item["confirmation"].append({**base,**indices(r,("pass_95","blocker"))})
+                continue
+            if category=="public_simulation" and r["status"]!="registered":
+                item["public"].append(dict(base,**indices(x,("setting","method","threshold_met","groups_below"))))
+            if category!="synthetic":
+                continue
+            if r["run_id"]=="scale-roster-v1":
+                item["scale"].append(dict(base,**indices(x,("groups_below","threshold_met","lab_bounds"))))
+            if r["run_id"].startswith("policy-grid-v1-"):
+                if r["scenario_id"]=="normal":
+                    item["normal"].append(dict(base,**indices(x,("method","groups_below","threshold_met","worst"))))
+                elif x.get("method")=="global":
+                    item["emergency"].append(dict(base,**indices(x,("required","combined_threshold",
+                                    "new_K","new_N","recovery_s","changed_sections","within_deadline"))))
+    return dict(schools=panel,counts=counts,required=len(list(scenarios())))

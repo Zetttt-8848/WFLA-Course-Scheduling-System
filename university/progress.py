@@ -35,10 +35,12 @@ from .policies.northwestern import summarize as northwestern_summary
 from .policies.evidence_index import progress_rows as offering_index
 from .catalogs.pathways.combined.coverage import progress_rows as linked_curricula
 from .catalogs.pathways.engineering.records import progress_rows as engineering_cohorts
+from .catalogs.pathways.transitions.records import progress_rows as transition_sources
+from .policies.tufts import progress_rows as tufts_offerings
 from .trials.readiness import progress_rows as preparedness
 from .policies.components import progress_rows as course_components
 from .policies.yale import progress_rows as yale_catalog
-from .census.faculty_detail.extension import illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas
+from .census.faculty_detail.extension import illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas, penn
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -168,6 +170,10 @@ def records():
         yield row(**raw)
     for raw in engineering_cohorts():
         yield row(**raw)
+    for raw in transition_sources():
+        yield row(**raw)
+    for raw in tufts_offerings():
+        yield row(**raw)
     rice=rice_summary()
     yield row(school_id=rice["school_id"],term=rice["term"],scenario_id="public_mixed_offerings",
               evidence_type="real_partial",run_id="rice-202710-v1",coverage=rice,status="reference_only",
@@ -215,7 +221,7 @@ def records():
         yield row(**raw)
     for raw in yale_catalog():
         yield row(**raw)
-    for module in (illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas):
+    for module in (illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas, penn):
         for raw in module.progress_rows():
             yield row(**raw)
     # The target population is a research question, never a synthetic denominator.

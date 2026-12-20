@@ -1,0 +1,107 @@
+{
+  "school_id": "upenn.edu",
+  "period": "Fall 2025",
+  "ira_dashboard": "https://ira.upenn.edu/penn-numbers/university-composition",
+  "ira_selection": "University, AY 2026, fall student/employee census, once per home school",
+  "design_scope": "Weitzman School of Design, Fall 2025 per file name, school categories (overlap unknown)",
+  "comparison": "cds_extension.json, upenn.edu, 2025–26",
+  "facts": {
+    "university": {
+      "students": {
+        "full_time": 24331,
+        "part_time": 5053,
+        "total": 29384,
+        "full_time_undergraduate": 10325,
+        "full_time_graduate_professional": 14006
+      },
+      "faculty": {
+        "standing": 2995,
+        "associated": 3054,
+        "total": 6049,
+        "academic_support_staff": 2151
+      },
+      "undergraduate": {
+        "The College of Arts and Sciences": 7212,
+        "School of Engineering and Applied Science": 1782,
+        "School of Nursing": 401,
+        "The Wharton School": 1841,
+        "total": 11236
+      },
+      "graduate": {
+        "Annenberg School for Communication": 69,
+        "School of Arts and Sciences": 2112,
+        "School of Dental Medicine": 852,
+        "Weitzman School of Design": 714,
+        "Graduate School of Education": 1707,
+        "School of Engineering and Applied Science": 5139,
+        "Carey Law School": 970,
+        "Perelman School of Medicine": 2164,
+        "School of Nursing": 798,
+        "School of Social Policy & Practice": 493,
+        "School of Veterinary Medicine": 607,
+        "The Wharton School": 2523,
+        "total": 18148
+      }
+    },
+    "ira": {
+      "Traditional Undergraduates": 9989,
+      "Other Undergraduates": 1247,
+      "Graduate & Professional Students": 18148,
+      "Postdoctoral Affiliates": 1354,
+      "Standing Faculty": 2995,
+      "Associated Faculty": 3054
+    },
+    "design": {
+      "Architecture": {
+        "majors": 32,
+        "minors": 3
+      },
+      "Fine Arts": {
+        "majors": 10,
+        "minors": 36
+      },
+      "Design": {
+        "majors": 35,
+        "minors": 44
+      },
+      "faculty": {
+        "standing_tenured_tenure_track": 54,
+        "associated_practice_adjunct_visiting": 17,
+        "senior_lecturers": 9,
+        "postdoctoral_fellows": 1,
+        "lecturers": 126
+      }
+    }
+  },
+  "sources": {
+    "university": {
+      "url": "https://www.upenn.edu/about/facts",
+      "accessed_utc": "2026-12-20",
+      "bytes": 88419,
+      "observed_sha256": "7541f5ec71b296cd2cfba7a78a71b80aeee7af4e933f053c69b01f8b8cba2f9e",
+      "selected_sha256": "348278bcbc01d9843028db999d2325e1f6e2d3de8a4801df8c2f2c608d9c040a"
+    },
+    "ira": {
+      "url": "https://public.tableau.com/views/UniversityComposition-Publicv3JAN2025/Comparison.pdf?:showVizHome=no",
+      "accessed_utc": "2026-12-20",
+      "bytes": 36643,
+      "observed_sha256": "b4900afc6fd1edef982faa7da9b502e789a553fe94a79a58f2745d73f9aae0c4",
+      "selected_sha256": "f6a7f446529810941f826350329ef1c10a38a3a35d017e4304d4c017c29b43c5"
+    },
+    "design": {
+      "url": "https://www.design.upenn.edu/sites/default/files/uploads/WeitzmanSchoolProfileFall2025.pdf",
+      "accessed_utc": "2026-12-20",
+      "bytes": 543326,
+      "observed_sha256": "7155049d111e9daa4620df74b5b28b4b0f8ce8bd9b82dac760a6522e843f182a",
+      "selected_sha256": "ab07bc85a36e54601fe1809ab1ba70e28dc8f1480a3508006fb83f04879e0f72"
+    }
+  },
+  "differences": {
+    "university_ug_minus_cds_ug": 1247,
+    "university_ug_minus_cds_b2_ug": 0,
+    "ira_traditional_minus_cds_ug": 0,
+    "ira_traditional_minus_cds_b2_degree_seeking": 0,
+    "university_grad_minus_cds_grad": 3954,
+    "university_total_minus_cds_total": 5201
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="desk" content="{{ token }}">
+  <title>WFLA · 大学排课工作台</title>
+  <link rel="stylesheet" href="/static/desk.css">
+  <link rel="icon" href="/static/mark.svg">
+  <script type="module" src="/static/desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳到工作区</a>
+  <header>
+    <div class="top limit">
+      <a class="brand" href="#schedule"><img width="38" height="38" src="/static/mark.svg" alt="">
+        <span><b>WFLA</b> 大学排课</span></a>
+      <nav aria-label="工作区">
+        <a href="#schedule" data-nav="schedule">课表工作台</a>
+        <a href="#groups" data-nav="groups">分组与负荷</a>
+        <a href="#incident" data-nav="incident">应急重排</a>
+        <a href="#research" data-nav="research">院校证据</a>
+      </nav>
+      <button class="local link" data-do="privacy"><i></i>本机工作区</button>
+    </div>
+  </header>
+  <main id="workspace" class="limit" tabindex="-1">
+    <div class="pending">正在从原始记录核对课表…</div>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-name">
+    <div class="modal-top"><h2 id="modal-name"></h2><button class="icon quiet" aria-label="关闭" data-do="close">×</button></div>
+    <div id="body"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="busy" role="status" aria-live="polite" hidden><div><i></i><span></span><small></small></div></div>
+  <noscript>需启用 JavaScript 才能操作本机排课工作台。</noscript>
+</body>
+</html>

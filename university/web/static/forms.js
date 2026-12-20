@@ -1,0 +1,136 @@
+import {$,h,L,fmt,view,btn,mark,method,icon,find,kv,join,modes,field,option,options,facts,table,empty,
+        badge,why,levels,line,modal,close,scopeTitle,cases,exportLink} from './ui.js'
+
+const policyMethods=['published','coverage','decomposed','balanced-1-1','balanced-2-1','balanced-1-2']
+const initial=()=>view.d.identity
+const exitNote=()=>view.d.identity.kind==='local'||view.d.action!=='opened'||view.d.incident?
+  `<p class="notice">打开新数据将替换本机当前版本。${view.d.stats?.valid?exportLink('bundle.zip','先导出当前方案','link'):exportLink('input.json','先导出当前输入','link')}</p>`:''
+export function demo(){
+  const i=initial()
+  const kinds={published:'公开课表与仿真需求',panel:'院校规则 · 合成压力测试',example:'教学与验收反例'}
+  modal('切换数据集',`<div class="stack">${exitNote()}
+    ${field('数据类别','kind',options(kinds,i.kind==='local'?'published':i.kind))}
+    <div id="demo-key"></div><div id="demo-case"></div><div id="demo-method"></div>
+    <p id="demo-note" class="sub"></p>
+    <div class="row between">${btn('import','从本机导入','link') }${btn('load','打开数据集 '+icon('right'),'primary')}</div></div>`)
+  dataset('kind')
+}
+export function dataset(changed){
+  const i=initial(),kind=$('#kind').value, catalog=view.catalog
+  if(changed==='kind'){
+    const data=kind==='example'?catalog.demos:catalog.schools.filter(x=>kind==='panel'||catalog.public.some(a=>a.key===x.key))
+    const current=i.kind===kind?i.key:kind==='published'?'rice.edu':view.d.school?.key
+    $('#demo-key').innerHTML=field(kind==='example'?'案例':'学校','key',data.map(x=>option(x.key,x.label||x.cn+' · '+x.en,current)).join(''))
+  }
+  const key=$('#key').value
+  const list=catalog.public.filter(x=>x.key===key)
+  if(changed!=='case'){
+    $('#demo-case').innerHTML=kind==='published'?field('情景','case',list.map(x=>option(x.case,
+      (cases[x.case]||x.case)+' · '+x.N+' 人',key===i.key?i.case:'base')).join('')):''
+    $('#demo-case').hidden=kind!=='published'
+  }
+  const x=list.find(t=>t.case===$('#case')?.value)
+  const choices=kind==='panel'?policyMethods:x?.methods||[]
+  $('#demo-method').innerHTML=kind==='example'?'':field('核验已归档方案','method',choices.map(k=>option(k,method[k],
+    key===i.key&&i.kind===kind&&choices.includes(i.method)?i.method:choices.includes('balanced-1-1')?'balanced-1-1':'coverage')).join(''))
+  $('#demo-method').hidden=kind==='example'
+  $('#demo-note').textContent=kind==='panel'?'使用该校校历与时段规则构造小型联合排课面板。所有分班、资源及占用均为仿真。':
+    kind==='example'?'仅用匿名虚构数据核对硬约束和边界。打开后可在工作台更换求解策略。':
+    '基于部分公开班次重建。需求、供给和资格含假设。每次打开都从原始输入复核一次。'
+}
+export const demoSpec=()=>({kind:$('#kind').value,key:$('#key').value,case:$('#case')?.value,method:$('#method')?.value})
+export function upload(){
+  modal('导入学校与学期',`<div class="stack">${exitNote()}<p>先在本机将师生信息替换为匿名代号。请勿导入姓名、联系方式、原始学号或未经授权的记录。</p>
+    <div class="file-box"><label class="field">匿名输入 · campus-1 JSON 或 exchange-1 Excel<input id="upload-file" type="file" accept=".xlsx,.json"></label>
+    <small>最大 48 MiB。工作簿内的公式、宏或外部引用均不接受。</small></div>
+    <div class="row">${exportLink('blank.xlsx',icon('export')+'空白模板') }
+      ${exportLink('baseline.xlsx','当前输入示例')}</div>
+    <details><summary>字段与核对方法</summary><p>先配置校历、通勤、教学资源和班次许可，再填写全部学生及获准课程。保留缺资料者与所有难排学生。导入后查看冻结需求、零需求说明及在册差额，再选择排课策略。</p></details>
+    <div class="row between"><a href="/static/guide.html" class="link" target="_blank" rel="noopener">完整填写说明 ↗</a>${btn('upload','检查并导入','primary')}</div></div>`)
+}
+export function solve(){
+  const d=view.d
+  const variants={balanced:'联合排课 · 师生均衡',coverage:'联合排课 · 覆盖优先',decomposed:'分步排课'}
+  if(d.has_published)variants.published='固定原有时段再分班'
+  if(['synthetic','public_simulation'].includes(d.evidence_type))variants.readiness='联合排课 · 预置余量'
+  modal('求解设置',`<div class="stack">
+    <div class="row">${scopeTitle(d)} · ${fmt(d.meta.N)} 人 · ${fmt(d.sections.length)} 个候选班</div>
+    ${field('排课策略','solve-mode',options(variants,'balanced'))}
+    <div id="weight-box">${field('均衡权重 · 学生 / 教师','weights',options({equal:'1 / 1 · 同等权重',student:'2 / 1 · 倾向学生',teacher:'1 / 2 · 倾向教师'},'equal'))}</div>
+    <div id="keep-box" ${d.stats?.valid?'':'hidden'}><label class="check"><input type="checkbox" id="protect" ${d.stats?.valid?'checked':''}>保护当前完整获配者</label>
+      <small>保持完整获配，允许更换班次。原部分获配者的必修变化另行核对。</small></div>
+    <div id="solve-explain" class="notice neutral"></div>
+    <p class="sub">交互求解预算为 20 秒、单线程和 768 MiB。无新方案时保留当前课表。达到时间或内存限制的结果会单列。</p>
+    <div class="row end">${btn('solve',icon('play')+'开始求解','primary')}</div></div>`)
+  updateMode()
+}
+export function updateMode(){
+  const mode=$('#solve-mode').value
+  $('#weight-box').hidden=!['balanced','readiness'].includes(mode)
+  $('#keep-box').hidden=!view.d.stats?.valid||!['coverage','balanced','readiness'].includes(mode)
+  $('#solve-explain').textContent={
+    balanced:'在硬约束、完整获配、必修等服务目标基础上优化高负荷集聚。分别比较共同人群与全体师生。',
+    coverage:'在许可组合内联合确定开班、教师、时段、教室和人员分配，以完整获配为首要目标。',
+    published:'保留输入中的原教学安排，仅在原开班中重新分配。若原时段违反硬约束，可能没有方案。',
+    decomposed:'先安排教学资源，再分配学生。两步共享最终核验器，第一步的时段选择会限制后续分班。',
+    readiness:'在现有预算内测试各等价请求组同时多容纳一份完整课包的可能性。探针不计入真实分配与分母。'
+  }[mode]
+}
+export const solveSpec=()=>({mode:$('#solve-mode').value,weights:({equal:[1,1],student:[2,1],teacher:[1,2]})[$('#weights').value],
+                            protect:!$('#keep-box').hidden&&$('#protect').checked})
+export function exports(){
+  const d=view.d
+  const choices=[['blank.xlsx','空白导入模板','附 13 张数据表及填写说明。'],['baseline.xlsx','常态输入表','可编辑的学校、学期、资源与请求。'],
+    ['input.json','当前输入','含当前事故对剩余教学安排的限制。']]
+  if(d.stats?.valid) choices.unshift(['bundle.zip','完整复核包','输入、冻结名册、课表、运行日志与适用的事故基线。'],
+    ['summary.xlsx','课表与分组','逐次授课、学生分班、个人负荷与受影响人员。'],
+    ['plan.json','分配方案','配合相同输入与名册在本机重新校验。'],['manifest.json','冻结名册','含评测版本、匿名编号、指纹和资源预算。'])
+  modal('导出本机文件',`<div class="stack">
+    <p class="sub">导出的逐人文件仅限已授权环境使用。生成前会再次复核当前分配。</p>
+    <div class="downloads">${choices.map(([f,title,note])=>exportLink(f,`<span><b>${title}</b><small>${note}</small></span>
+      <span class="row">${f.split('.').pop().toUpperCase()} ${icon('export')}</span>`,'download')).join('')}</div>
+    <details><summary>独立重放命令</summary><pre>python -m university.web.verify bundle.zip</pre>
+    <p>重建逐人分配和约束，不能单凭此包核实原始资料授权、完整性或计时。</p></details></div>`)
+}
+export function audit(){
+  modal('独立复核课表',`<div class="stack"><p class="sub">从输入重新展开教学日期、人员、房间和席位占用。外部文件必须与当前输入哈希一致。无效课表不会替换当前版本。</p>
+    ${view.d.stats?.valid?btn('audit-current',icon('verify')+'复核当前方案','primary wide'):''}
+    <div class="file-box stack"><label class="field">外部方案 · plan.json<input type="file" id="audit-file" accept=".json"></label>
+    ${btn('audit-external','检查外部方案','wide')}</div><div id="audit-result"></div></div>`)
+}
+export function auditResult(x,isFile){
+  $('#audit-result').innerHTML=`<section class="stack">
+    <div class="titleline">${mark(x.valid,'独立复核通过','复核未通过')}<span>${fmt(x.hard_violations)} 项硬违规</span></div>
+    ${x.valid?line('完整获配',fmt(x.K)+' / '+fmt(x.N)):table(['问题','对象','班号','说明'],x.errors.map(r=>[
+        why(r.code),h(r.entity),join(r.sections),h(r.detail)]))}
+    <small>输入 SHA-256</small><code>${h(x.input_hash)}</code>
+    ${isFile&&x.valid&&!view.d.incident?btn('activate','使用已核验方案','primary'):''}
+    ${isFile&&view.d.incident?'<p class="sub">事件期间仅可检查，不能替换基线。</p>':''}</section>`
+}
+export function meta(){
+  const d=view.d,m=d.meta,s=d.stats
+  modal('输入与分母核对',`<div class="stack"><div class="row">${badge(scopeTitle(d),'sky')}${badge(h(d.term))}</div>
+    ${facts([['学校标识',h(d.school_id)],['场景',h(d.scenario)],['校历',h(d.calendar.first)+' 至 '+h(d.calendar.last)],
+      ['在册人数',fmt(m.enrolled)],['已分类独立人数',fmt(m.classified)],['在册差额',fmt(m.unaccounted)],
+      ['完全相同重复项',fmt(m.duplicates)],['有理由的零需求',fmt(m.zero)],['需求不完整仍计入',fmt(m.incomplete)],
+      ['冻结需求 N',fmt(m.N)],['完整获配 K',fmt(s?.K)],['硬约束违规',fmt(s?.hard_violations)],
+      ['原始首选',fmt(s?.first_choices)+' / '+fmt(s?.choice_total)],['获准替代',fmt(s?.approved_alternatives)+' / '+fmt(s?.choice_total)],
+      ['候选用时',fmt(s?.log.candidate_s,3)+' 秒'],['进程峰值',fmt(s?.log.peak_mib)+' MiB'],
+      ['预算',s?fmt(s.limits.seconds)+' 秒 · '+fmt(s.limits.memory_mib)+' MiB':'—'],
+      ['方案状态',L(modes,s?.log.status)],['样本与预算线',mark(s?.threshold,'达到','未达','未评估')],['真实全校验收','尚无法验证']])}
+    <small>输入 SHA-256</small><code>${h(m.input_hash)}</code><small>需求 SHA-256</small><code>${h(m.demand_hash)}</code>
+    ${d.identity.revision?'<small>初始样例运行版本</small><code>'+h(d.identity.revision)+'</code>':''}
+    <p class="sub">只计完整取得要求组合的独立学生。逐校单独比较 100K 与 95N，不能用显示的百分数判定。</p></div>`)
+}
+export function rollback(){
+  modal('回滚到事件前课表',`<div class="stack"><p>恢复后将退出本次事故预览。仍有关闭或请假的资源时不得使用原表。</p>
+    <label class="check"><input id="restored" type="checkbox">已确认原资源恢复，本次限制已解除</label>
+    <div class="row end">${btn('restore','复核后回滚','primary','disabled')}</div></div>`)
+}
+export function privacy(){
+  modal('本机工作区',`<div class="stack"><p>运行在本机回环地址。当前课表和匿名输入暂存在进程内，不自动写入学校系统。复核 Excel 生成期间会使用本机临时目录。</p>
+    <p>同一浏览器的标签页共享此工作区。空闲一小时后再次访问或退出服务器会失去本次状态。已下载的文件由你保管。</p>
+    <p class="sub">页面使用本地代码与样式。只有主动打开来源链接时才会访问外部资料。</p>
+    <label class="check"><input type="checkbox" id="clear-check">确认删除本次工作区内存中的数据</label>
+    <div class="row end">${btn('clear','清空本机工作区','danger','disabled')}</div></div>`)
+}

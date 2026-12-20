@@ -120,6 +120,8 @@ def inspect_person(p,role):
     allowed=set(HEADERS[role])-{"extra","row_key"}
     if role=="students":
         allowed.add("requests")
+    if role=="teachers" and p.get("basis")=="assumed_single_section_post":
+        allowed.add("basis")
     need(set(p)<=allowed,"人员表存在未支持字段，请按模板核对")
 
 
