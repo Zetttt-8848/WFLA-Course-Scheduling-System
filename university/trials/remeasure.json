@@ -1,0 +1,24 @@
+{
+  "id": "fixed-basket-remedies-v1",
+  "registered_utc": "2026-12-20T09:14:49Z",
+  "version": "policy-grid-v1",
+  "basis": "be32e4f913c97aced104b7b2129aec4429206694",
+  "evidence_type": "synthetic",
+  "purpose": "Development after observing preserved baseline failures. No confirmation claims.",
+  "bounds": "Recompute cuts for every development profile and each shock independent of the optimizer. Never prune a row on failure.",
+  "capacity": {
+    "selection": "Development schools with an independently proved normal upper below target. Only where a Core-A / Core-B bound is sharp. Inapplicable cases stay in the baseline.",
+    "delta": "Original and a new authorized alternative at Core-B time with the same teacher. Use the largest existing room (ties by ID), even if conflicting. Compare same capacity, target minus original upper minus one, exact gap, full target gap. Retain original placements. This is a new resource and authorization scenario.",
+    "mode": "coverage",
+    "variant": "development",
+    "guard": "No change to roster, profile, original assignment choices, equipment, contracts, time, or policy; no inference about real student numbers."
+  },
+  "recovery": {
+    "scope": "All 29 development campuses, all 21 shocks and the additional extreme, identical incidence on the archived balanced-1-1 baseline",
+    "candidate": "Apply section-change ceilings and full-roster and victim thresholds to a single coordinated model, retaining all existing hard constraints. Start a fresh clock for each incident including detection, modeling, solving and replay. Do not substitute an older plan on failure.",
+    "budget": "joint-v1 limits unchanged, preserve all intact, one worker and development seed",
+    "primary": "Joint coverage, zero hard, recovery and disturbance success. Record all lost passes vs archived global. Count missed deadlines. No best-of-two estimates.",
+    "secondary": "Bound infeasible modified conditions separately from original conditions. Keep difficulty and domain labels as is."
+  },
+  "transfer": "No transfer cases used in this analysis. Freeze a separate transfer revision before the first transfer run."
+}

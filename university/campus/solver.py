@@ -187,7 +187,7 @@ def _quality_groups(person):
 
 
 def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
-             max_routes,affected,partial):
+             max_routes,affected,partial,change_ceiling=None):
     faculty=_resource_constraints(model,inst,opened)
     stages=[]
     if staff_only:
@@ -267,6 +267,16 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
             else:
                 changed.append(1-opened.get((sid,prev),0))
         stages.extend([("section_changes",sum(changed)),("student_changes",sum(reassignments))])
+        if change_ceiling is not None:
+            # No constraint is softened. If the independently frozen joint goal is
+            # unreachable, still deliver maximum coverage under the original rules.
+            met=model.new_bool_var("recovery service threshold")
+            model.add(100*sum(complete)>=SPEC["goal"][0]*cost_people).only_enforce_if(met)
+            model.add(100*sum(affected_complete)>=SPEC["recovery_min_percent"]*len(affected)).only_enforce_if(met)
+            model.add(sum(changed)<=change_ceiling).only_enforce_if(met)
+            # One extra met dominates any difference in K. Maximizing K within
+            # the same state avoids an extra solve just for the indicator.
+            stages[0]=("service_then_full_students",-((cost_people+1)*met+sum(complete)))
     if balanced and floor_counts:
         floor=model.new_int_var(0,10000,"group floor")
         for terms in floor_counts.values():
@@ -302,7 +312,7 @@ def _decode(inst,solver,opened,grouped):
 
 def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
           before=None,fixed=None,locked_people=(),preserve=(),affected=(),
-          weights=(1,1),expand=False,max_routes=120000,partial=True):
+          weights=(1,1),expand=False,max_routes=120000,partial=True,change_ceiling=None):
     """Return one complete witness and a log. A timeout is not an infeasibility claim."""
     start=monotonic()
     deadline=start+seconds
@@ -310,6 +320,10 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
              weights=list(weights),stages=[],candidate_s=None,plan=None,complete_search=False)
     if mode not in ("coverage","balanced","published","decomposed","supply"):
         raise Invalid("Unknown optimization mode")
+    if change_ceiling is not None:
+        if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","balanced"):
+            raise Invalid("An incident with a verified starting timetable and integer edit limit is required")
+        log.update(change_ceiling=change_ceiling)
     if tuple(weights) not in ((1,1),(2,1),(1,2)):
         raise Invalid("Unregistered or nonpositive comfort weights")
     if mode=="decomposed":
@@ -333,7 +347,8 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         log["excluded_options"]=dict(inst.excluded)
         stages,grouped,num=_compile(inst,model,opened,balanced=mode=="balanced",weights=weights,
                                     preserve=set(preserve),expand=expand,staff_only=mode=="supply",
-                                    max_routes=max_routes,affected=set(affected),partial=partial)
+                                    max_routes=max_routes,affected=set(affected),partial=partial,
+                                    change_ceiling=change_ceiling)
         log.update(groups=len(grouped),routes=num,options=len(opened),build_s=monotonic()-start)
         for label,objective in stages:
             inst.check_time()

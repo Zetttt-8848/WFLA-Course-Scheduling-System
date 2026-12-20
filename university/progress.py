@@ -17,6 +17,8 @@ from .observations.review import progress_rows as timed_evidence
 from .policies.travel import progress_rows as travel_evidence
 from .trials.archive import progress_rows as diagnostics
 from .policies.rice_data import summarize as rice_summary
+from .policies.rice_cases import summarize as rice_details
+from .trials.remedies import progress_rows as posthoc
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -62,6 +64,11 @@ def records():
               evidence_type="real_partial",run_id="rice-202710-v1",coverage=rice,status="reference_only",
               blocker="mixed_levels_no_inferred_eligibility_or_room",
               artifact_path="university/policies/rice-fall/index.json")
+    for subject in ("CMOR","ECON"):
+        yield row(school_id="rice.edu",term="2026-fall",scenario_id="group_limits_"+subject,
+                  run_id="rice-202710-detail-v1",evidence_type="real_partial",coverage=rice_details(subject),
+                  status="reference_only",blocker="shared_maximum_not_remaining_seats_or_entitlement",
+                  artifact_path=f"university/policies/rice-cases/{subject}.json")
     for raw in counterexamples():
         yield row(**raw)
     for raw in load_contrasts():
@@ -69,6 +76,8 @@ def records():
     for raw in minority_test():
         yield row(**raw)
     for raw in diagnostics():
+        yield row(**raw)
+    for raw in posthoc():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():

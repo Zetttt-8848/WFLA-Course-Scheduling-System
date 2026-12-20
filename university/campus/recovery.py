@@ -120,7 +120,7 @@ def _limits(event):
     return SPEC["levels"].get(event["level"],dict(recovery_seconds=20,max_changed_share=1))
 
 
-def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage"):
+def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage",service_first=False):
     """The three methods all start from the same plan and receive their own fixed budget."""
     start=monotonic()
     context=impact(doc,plan,event)
@@ -138,6 +138,8 @@ def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage
     else:
         old_loads=measure(doc,context["before"])
     limits=_limits(event)
+    if service_first:
+        shared_time=monotonic()-start
     methods={}
     for strategy in strategies or SPEC["repairs"]:
         clock=monotonic()
@@ -146,11 +148,22 @@ def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage
         else:
             fixed,locked=_targets(context,strategy)
             budget=limits["recovery_seconds"]-shared_time-(monotonic()-clock)
+            ceiling=None
+            if service_first:
+                # Reserve replay time before the deadline. The budget never increases.
+                budget-=min(1.0,.05*limits["recovery_seconds"])
+                ceiling=(round(100*limits["max_changed_share"])*len(plan["open"]))//100
             b=execute(changed,mode=mode,variant=variant,manifest=manifest,before=plan,
                       affected=context["affected"],locked_people=locked,fixed=fixed,
-                      preserve=context["intact"],seconds_left=budget)
+                      preserve=context["intact"],seconds_left=budget,change_ceiling=ceiling)
         elapsed=monotonic()-clock+shared_time
         b["change"]=changes(context,event,b,old_loads,limits,elapsed)
+        if service_first:
+            # Delivery includes an independent audit and generating the impact report.
+            elapsed=monotonic()-clock+shared_time
+            if elapsed>limits["recovery_seconds"] and b["change"].get("within_deadline"):
+                b["change"]=changes(context,event,b,old_loads,limits,elapsed)
+            b["change"]["recovery_s"]=elapsed
         methods[strategy]=b
     return dict(event=event,changed=changed,manifest=manifest,
                 impact={k:sorted(context[k]) for k in ("affected","entrants","intact","staff","displaced","touched")},
