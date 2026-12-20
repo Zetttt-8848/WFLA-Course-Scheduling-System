@@ -1,0 +1,134 @@
+{
+  "protocol": "joint-v1",
+  "created_utc": "2026-12-20T07:56:30Z",
+  "term": "2026-fall",
+  "study_type": "development",
+  "real_confirmation": "requires_new_sealed_manifest",
+  "population_source": "university/baseline/ranking.json",
+  "primary": "complete verified requests in a single shared timetable",
+  "goal": [
+    95,
+    100
+  ],
+  "seeds": {
+    "development": 260901,
+    "stress": 260902,
+    "transfer": 260903,
+    "replication": 260904
+  },
+  "budgets": {
+    "development": {
+      "seconds": 20,
+      "memory_mib": 768,
+      "workers": 1
+    },
+    "stress": {
+      "seconds": 120,
+      "memory_mib": 1152,
+      "workers": 1
+    },
+    "transfer": {
+      "seconds": 30,
+      "memory_mib": 768,
+      "workers": 1
+    },
+    "interactive": {
+      "seconds": 20,
+      "memory_mib": 768,
+      "workers": 1
+    }
+  },
+  "normal": {
+    "id": "normal",
+    "required": true
+  },
+  "events": [
+    "instructor_absence",
+    "lab_closure",
+    "building_closure",
+    "demand_surge",
+    "section_cancelled",
+    "travel_delay",
+    "compound"
+  ],
+  "levels": {
+    "light": {
+      "targeted_share": 0.05,
+      "new_share": 0.02,
+      "delay_minutes": 10,
+      "recovery_seconds": 20,
+      "max_changed_share": 0.2
+    },
+    "medium": {
+      "targeted_share": 0.15,
+      "new_share": 0.05,
+      "delay_minutes": 20,
+      "recovery_seconds": 20,
+      "max_changed_share": 0.4
+    },
+    "heavy": {
+      "targeted_share": 0.3,
+      "new_share": 0.1,
+      "delay_minutes": 35,
+      "recovery_seconds": 20,
+      "max_changed_share": 0.6
+    }
+  },
+  "extreme": {
+    "id": "all_teaching_sites_closed",
+    "required": false
+  },
+  "event_period": "future_only",
+  "recovery_min_percent": 95,
+  "allowed_newly_unserved": 0,
+  "comfort": {
+    "primary": [
+      "student_peak_p95",
+      "instructor_peak_p95"
+    ],
+    "max_primary_increase": 0,
+    "require_one_strict_reduction_per_side": true,
+    "protected": [
+      "student_peak_max",
+      "instructor_peak_max",
+      "adjacent_high_total"
+    ],
+    "max_protected_increase": 0,
+    "weights": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "intensity_threshold": 4,
+    "adjacent_gap_minutes": 15,
+    "meal": [
+      690,
+      840,
+      30
+    ],
+    "early": 540,
+    "late": 1050,
+    "long_gap": 90
+  },
+  "algorithms": [
+    "published",
+    "coverage",
+    "balanced"
+  ],
+  "repairs": [
+    "none",
+    "local",
+    "global"
+  ],
+  "transfer_rule": "hold out domains with sum of Unicode codepoints divisible by 5; only simulated profile transfer",
+  "split": "Historical fall 2026 is development. Actual holdout must have separately sealed future term, authorization, evidence and school-specific budgets."
+}

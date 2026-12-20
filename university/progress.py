@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from .baseline.replay import population
 from .policies import progress_rows as calendars
+from .campus.protocol import scenarios, SPEC
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -28,6 +29,13 @@ def records():
     yield from historic()
     for raw in calendars():
         yield row(**raw)
+    # The target population is a research question, never a synthetic denominator.
+    for s in population():
+        for scenario in scenarios():
+            yield row(school_id=s["domain"], term=SPEC["term"], scenario_id=scenario,
+                      run_id="evidence-gap-v1", evidence_type="real_full", status="unverified",
+                      blocker="unsealed_term_no_complete_requests_staff_rooms_or_seats",
+                      artifact_path="university/campus/PROTOCOL.md")
     folder = BASE / "records"
     for file in sorted(folder.glob("*.jsonl")):
         for value in file.read_text(encoding="utf8").splitlines():
