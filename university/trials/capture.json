@@ -1,0 +1,11 @@
+{
+  "id": "capture-recovery-v2",
+  "version": "policy-grid-v1",
+  "registered_utc": "2026-12-20T09:29:17Z",
+  "basis": "fixed-basket-remedies-v1",
+  "cohort": "Original pre-incident balanced-1-1 and every registered original shock from the 29 unsealed profiles. Keep 29 extreme failures separately.",
+  "purpose": "Post-hoc engineering regression after 16 observed failures to deliver an on-time plan. Preserve all baseline rows.",
+  "solver": "Each solver phase retains the latest decoded improving incumbent in memory before the original budget. Stop the optimization phase before decode reserve. Add redundant upper bounds on simultaneous forced demand. Preserve all hard constraints, victim groups and enrollment. No borrowing a previous repair as an answer.",
+  "timing": "joint-v1 development seed and limits, service-first, retain previous one second margin and time the validation and impact. One run per cell. No change to disruption ceilings.",
+  "intervention": "Separate new version. Report every success and loss against both older versions at the same N, never the union. All failed attempts remain."
+}

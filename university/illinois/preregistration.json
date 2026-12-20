@@ -1,0 +1,26 @@
+{
+  "id": "illinois-sample-t3-v1",
+  "school_id": "illinois.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "question": "在这组模拟请求、席位和师资假设下，公开时段与允许三节讲课调整时段的两种模型，各能完整满足多少请求人？",
+  "design": "先固定样表第三学期、室容量可核的面授路径及程序规则。使用同一份输入成对运行。样本按控制表配额构造，非随机样本。",
+  "primary_scenario": "base",
+  "modes": ["published", "coverage"],
+  "variant": "stress",
+  "primary_endpoint": "独立审计无硬冲突的 K/N。每个请求组完成、一门课程联选齐全且学分达到该生所建模的全部学分才计 1。仅报告所选子课表，不能外推全学期。",
+  "comparison": "在各自的同一分母、同一预算内比较 coverage 与 published 的 K 差。只有两个解均经复核、资源与时间合规且两端最优性可证时才解释为最优值差。其余只报候选结果、界及状态。",
+  "secondary": ["逐专业 K/N 与未完成原因", "课程组件需求和假设席位上界", "假设时段启用数", "未建模学分和来源缺口"],
+  "failures": "超时无候选、无解、数据不一致、审计失败分列，K 保持未知。不得删低覆盖组、合并敏感性分母或报告为实际达标。",
+  "mobilization": "限所选面授 MATH 241 或 STAT 400 原 11:00–11:50 MWF 的讲课。在同室、原日期星期与原分钟数下，按 10、9、8 时顺序最多取一个未见公开占用的模板。所有原课必须保留。真实批准、师资及室可用性未知。",
+  "scenarios": {
+    "base": {"year_divisor": 4, "seat_fraction": [3,4], "travel": 10, "demo": false},
+    "light": {"year_divisor": 6, "seat_fraction": [3,4], "travel": 10, "demo": false},
+    "surge": {"year_divisor": 3, "seat_fraction": [3,4], "travel": 10, "demo": false},
+    "tight": {"year_divisor": 4, "seat_fraction": [1,2], "travel": 10, "demo": false},
+    "ceiling": {"year_divisor": 4, "seat_fraction": [1,1], "travel": 10, "demo": false},
+    "travel15": {"year_divisor": 4, "seat_fraction": [3,4], "travel": 15, "demo": false},
+    "demo": {"year_divisor": null, "seat_fraction": [3,4], "travel": 10, "demo": true}
+  },
+  "development_only": ["demo"]
+}

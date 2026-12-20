@@ -1,0 +1,178 @@
+{
+  "term": "2026-fall",
+  "checked": "2026-12-20",
+  "locator": "creditHours, courseSectionInformation, classScheduleInformation, sectionRegistrationNotes, detailedSections 内 sectionNotes、sectionText、sectionCappArea、specialApproval。",
+  "scope": "只编译本次本科样表所用的一组先修分支及现场组件，未复刻全部准入规则。sections 是本研究选定的班别范围，须再核时段和房间。",
+  "courses": {
+    "CS 173": {
+      "credits": 3,
+      "sections": {
+        "LEC": "BL1",
+        "LBD": "BD[12]"
+      },
+      "prerequisites": [
+        "CS 124",
+        "MATH 221"
+      ],
+      "excludes": [
+        "MATH 213"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/CS/173.xml?mode=detail",
+      "sha256": "a5c332ae62941b61af0a938caec7f8741785bb202d8491be2c0fdf12ca4ccba0",
+      "note": "限制名单列 CS + Chemistry，BL1 联 BD。AL 路径讨论课无匹配教室，BL2 面向其他专业。"
+    },
+    "CS 222": {
+      "credits": 1,
+      "sections": {
+        "LCD": "SL1"
+      },
+      "prerequisites": [
+        "CS 128"
+      ],
+      "corequisites": [
+        "CS 225"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/CS/222.xml?mode=detail",
+      "sha256": "452d7fcaec4e281fccf2f4ea95ae8237dd463af541dbbc6aef6843c86a0fc1b1",
+      "note": "仅本科 CS 及组合专业 SL1。CSP 限 Chicago City Scholars。须已修或同修 CS 225，本例只取同修。"
+    },
+    "CS 225": {
+      "credits": 4,
+      "sections": {
+        "LEC": "AL1",
+        "LBD": "AB[A-J]"
+      },
+      "prerequisites": [
+        "CS 128",
+        "CS 173"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/CS/225.xml?mode=detail",
+      "sha256": "d4dc99b083059f98396bcf9307bb71bb8bebea3712659b68cb80844c86053e22",
+      "note": "AL1 限主修或组合等本科路径，AL2 留给其他群体。须联选一门实验讨论和一门讲课。"
+    },
+    "CS 233": {
+      "credits": 4,
+      "sections": {
+        "LCD": "AL1"
+      },
+      "prerequisites": [
+        "CS 128",
+        "CS 173"
+      ],
+      "corequisites": [
+        "CS 225"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/CS/233.xml?mode=detail",
+      "sha256": "b245141a70cd0d7408fa35aa979f0847d75f944a9da743d0c93363145e4ba2c6",
+      "note": "AL1 面向 CS 和组合本科。与 CS 225 只取同修分支。排除同址同时 AL2 与远程班。"
+    },
+    "MATH 225": {
+      "credits": 2,
+      "sections": {
+        "LCD": "SL1"
+      },
+      "prerequisites": [
+        "MATH 221"
+      ],
+      "excludes": [
+        "MATH 125",
+        "ASRM 406",
+        "MATH 415"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/MATH/225.xml?mode=detail",
+      "sha256": "d704cd6a0f35bada06941ecac8218668d963fbdbd9599c0a86aa4cb7d6638165",
+      "note": "只在样表该选择行也是两学分时纳入。"
+    },
+    "MATH 241": {
+      "credits": 4,
+      "sections": {
+        "LEC": "[A-D]L[12]",
+        "DIS": "[A-D]D[A-Z]"
+      },
+      "prerequisites": [
+        "MATH 231"
+      ],
+      "excludes": [
+        "MATH 292"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/MATH/241.xml?mode=detail",
+      "sha256": "aded5717142c8354e932507b5861f74165ea7502bf32f57d49cae7bdcb095fdb",
+      "note": "秋季讲课、讨论首字母必须相同。排除 Merit、LLC、荣誉路径。BDK 与 BDN 的说明未列额外身份限制。"
+    },
+    "STAT 400": {
+      "credits": 4,
+      "sections": {
+        "LEC": "UL[12]",
+        "DIS": "UD[1-8]"
+      },
+      "prerequisites": [
+        "MATH 231"
+      ],
+      "aliases": [
+        "MATH 463"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/STAT/400.xml?mode=detail",
+      "sha256": "01b45ef0b3cb488ffddb1648daf872247a7fc0d942404d5ae998b005ed07220f",
+      "note": "本科四学分，非首次入学新生。UL1、UL2 须联 UD1–UD8。其他配对组无可匹配讲课教室。MATH 463 同课。"
+    },
+    "ECON 202": {
+      "credits": 3,
+      "sections": {
+        "LEC": "LE1",
+        "LAB": "LA[1-8]"
+      },
+      "prerequisites": [
+        "MATH 221"
+      ],
+      "excludes": [
+        "PSYC 235",
+        "SOC 280",
+        "STAT 100"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/ECON/202.xml?mode=detail",
+      "sha256": "6c959e49c6f4e19643ad3f14f4e9c1bcc1c6002fa1158575acd27294d4195614",
+      "note": "LE1 须联一节实验。先前统计学分可能冲突，假设无此记录。晚间考试未建模。"
+    },
+    "CHEM 232": {
+      "credits": 4,
+      "sections": {
+        "LEC": "AL[12]",
+        "DIS": "AQ[A-Z0-9]"
+      },
+      "prerequisites": [
+        "CHEM 204"
+      ],
+      "excludes": [
+        "CHEM 236"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/CHEM/232.xml?mode=detail",
+      "sha256": "21e8273b122adf97765c809fac464eb9fbaf77398f80d3a2a1114006fa6d91b3",
+      "note": "只取四学分现场讲课与 AQ 讨论，排除三学分 EL1。与 CHEM 236 互斥。"
+    },
+    "CHEM 236": {
+      "credits": 4,
+      "sections": {
+        "LEC": "AL1",
+        "DIS": "AD[A-Z2-9]"
+      },
+      "prerequisites": [
+        "CHEM 204"
+      ],
+      "excludes": [
+        "CHEM 232"
+      ],
+      "url": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/CHEM/236.xml?mode=detail",
+      "sha256": "5998f896ce7c2a5a0e0f20f9b7dfc94b82dd800742132a7660169f96b7e3aeaa",
+      "note": "讲课加讨论，排除 Merit AD1。与 CHEM 232 互斥。先修采用 CHEM 204 分支。"
+    }
+  },
+  "context": {
+    "url": "https://dair.illinois.edu/access-data/student-enrollment/",
+    "pdf": "https://tableau.admin.uillinois.edu/views/SnapshotTotalEnrollment_17830328858640/EnrollmentSnapshot.pdf",
+    "sha256": "d8a9fe5be76c04a175e3b79309e6ca70d3474e3be733523581c61df79c4f3923",
+    "locator": "Total Enrollment Snapshot / Student Level, Fall 2026, all filters except term set to All, p.1",
+    "undergraduate": 39393,
+    "graduate": 20241,
+    "professional": 1426
+  }
+}

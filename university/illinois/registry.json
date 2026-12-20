@@ -1,0 +1,160 @@
+{
+  "id": "illinois-sample-t3-v1",
+  "study_hash": "33e01c78d56187afa026936ceac927390e5da7f00ab83f7ece5118a916c04222",
+  "units": {
+    "base": {
+      "scenario": "base",
+      "manifest_hash": "f7a9f22cbdd7fac5d464b54571d647d6f77c58f9e26f5cec57c4724ccce79e50",
+      "variant": "stress",
+      "limits": {
+        "seconds": 120,
+        "memory_mib": 1152,
+        "workers": 1
+      },
+      "seed": 260902,
+      "input_hash": "354c508cbc6468dfec9d0fe5a62b07bdd6149ff04060ff2b9bf69ee63aaf1f49",
+      "demand_hash": "20884253ec39aac2ec12ceffacfceac06db4eef586c51350cd220628ec5122af",
+      "N": 632,
+      "requests": 1874,
+      "section_count": 130,
+      "course_count": 10,
+      "rooms": 50,
+      "options": 133,
+      "modeled_credit_hours": 5740,
+      "sample_credit_hours": 9975,
+      "upper_bound_complete": 446
+    },
+    "light": {
+      "scenario": "light",
+      "manifest_hash": "43fa4788444ee2d0bc79e1728903445ff9225b938bcc4111900cccc9501066d0",
+      "variant": "stress",
+      "limits": {
+        "seconds": 120,
+        "memory_mib": 1152,
+        "workers": 1
+      },
+      "seed": 260902,
+      "input_hash": "ea527bf13136bf8439ce888c46c3a7ff4eb0d9615fb6c36a6308f50c5bfbebcf",
+      "demand_hash": "96292bc01209d307ffe7074df755896e2a749e0da7cb397e2bc370c1959ad47e",
+      "N": 421,
+      "requests": 1249,
+      "section_count": 130,
+      "course_count": 10,
+      "rooms": 50,
+      "options": 133,
+      "modeled_credit_hours": 3826,
+      "sample_credit_hours": 6643,
+      "upper_bound_complete": 418
+    },
+    "surge": {
+      "scenario": "surge",
+      "manifest_hash": "2f1a391ce6d8e2f66028026263b6f6da448ff8be93c8772b4d5dc8fcccf37bc1",
+      "variant": "stress",
+      "limits": {
+        "seconds": 120,
+        "memory_mib": 1152,
+        "workers": 1
+      },
+      "seed": 260902,
+      "input_hash": "16684964b0a889dffcc2b74d41eee98c702b848bc124739e5e46505bc544fa3b",
+      "demand_hash": "4b30920366b0af3e734b8ee5822662ac31c71f7a58560604fd468f80fa4572eb",
+      "N": 843,
+      "requests": 2498,
+      "section_count": 130,
+      "course_count": 10,
+      "rooms": 50,
+      "options": 133,
+      "modeled_credit_hours": 7645,
+      "sample_credit_hours": 13302,
+      "upper_bound_complete": 472
+    },
+    "tight": {
+      "scenario": "tight",
+      "manifest_hash": "61fe5181283fa8586b95be86c7bde298a7d1ce191541a8bd6ed8848c03ed9aff",
+      "variant": "stress",
+      "limits": {
+        "seconds": 120,
+        "memory_mib": 1152,
+        "workers": 1
+      },
+      "seed": 260902,
+      "input_hash": "7020bbaa6ebb77cd86a661f9e6b8df3bdc82cae70387f00b9c65b52617cf4953",
+      "demand_hash": "20884253ec39aac2ec12ceffacfceac06db4eef586c51350cd220628ec5122af",
+      "N": 632,
+      "requests": 1874,
+      "section_count": 130,
+      "course_count": 10,
+      "rooms": 50,
+      "options": 133,
+      "modeled_credit_hours": 5740,
+      "sample_credit_hours": 9975,
+      "upper_bound_complete": 325
+    },
+    "ceiling": {
+      "scenario": "ceiling",
+      "manifest_hash": "e2a522f69986a6bd661456183529abb2b7ea533dbfe265df88c24334edd5890d",
+      "variant": "stress",
+      "limits": {
+        "seconds": 120,
+        "memory_mib": 1152,
+        "workers": 1
+      },
+      "seed": 260902,
+      "input_hash": "071b187fbe5a8ebe3f74e5ab0fc459b1e2b7c37c69dd55ce9002a0392f294b1a",
+      "demand_hash": "20884253ec39aac2ec12ceffacfceac06db4eef586c51350cd220628ec5122af",
+      "N": 632,
+      "requests": 1874,
+      "section_count": 130,
+      "course_count": 10,
+      "rooms": 50,
+      "options": 133,
+      "modeled_credit_hours": 5740,
+      "sample_credit_hours": 9975,
+      "upper_bound_complete": 567
+    },
+    "travel15": {
+      "scenario": "travel15",
+      "manifest_hash": "25b9a91e7b7e1084a138b28ddef1bc226a5d701421e2fce2e632aba7e55efea0",
+      "variant": "stress",
+      "limits": {
+        "seconds": 120,
+        "memory_mib": 1152,
+        "workers": 1
+      },
+      "seed": 260902,
+      "input_hash": "f37aa6a42dc4db811195a9f4283d11f9cd835534bd94fd42fdb1831ffc24bc3e",
+      "demand_hash": "20884253ec39aac2ec12ceffacfceac06db4eef586c51350cd220628ec5122af",
+      "N": 632,
+      "requests": 1874,
+      "section_count": 130,
+      "course_count": 10,
+      "rooms": 50,
+      "options": 133,
+      "modeled_credit_hours": 5740,
+      "sample_credit_hours": 9975,
+      "upper_bound_complete": 446
+    },
+    "demo": {
+      "scenario": "demo",
+      "manifest_hash": "f93b6df97125232d469a8d94836c442fe8b25917899b6762ecdbd42344b50a7b",
+      "variant": "development",
+      "limits": {
+        "seconds": 20,
+        "memory_mib": 768,
+        "workers": 1
+      },
+      "seed": 260901,
+      "input_hash": "a9cd830c80fbb3a5005eefe762949aaef54a521be2feaa1196c4a1327d7f4b35",
+      "demand_hash": "0720334aec19c840084ab3377ab2f438f3d57f4444b9060069d33cd0af731857",
+      "N": 3,
+      "requests": 7,
+      "section_count": 47,
+      "course_count": 7,
+      "rooms": 19,
+      "options": 47,
+      "modeled_credit_hours": 23,
+      "sample_credit_hours": 47,
+      "upper_bound_complete": 3
+    }
+  }
+}

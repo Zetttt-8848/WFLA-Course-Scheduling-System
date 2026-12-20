@@ -41,8 +41,33 @@ def historic():
                   artifact_path="university/baseline/schools.json")
 
 
+def supplements():
+    for src in sorted((BASE/"catalogs"/"pathways"/"data").glob("*/coverage.json")):
+        x=json.loads(src.read_text("utf-8"))
+        yield row(school_id=x["school_id"],term=x["term"] or "undated",scenario_id="native_programs",
+                  run_id=x["schema"],evidence_type="real_partial",status="reference_only",
+                  coverage={k:v for k,v in x.items() if type(v) is int or k=="scopes"},
+                  blocker="context_not_fully_audited_degree_coverage",
+                  artifact_path=src.relative_to(BASE.parent).as_posix())
+    path=BASE/"illinois"/"registry.json"
+    raw=json.loads(path.read_text("utf-8"))
+    for label,unit in raw["units"].items():
+        yield row(school_id="illinois.edu",term="2026-fall",scenario_id="third_term_"+label,
+                  run_id=raw["id"]+"-registered",evidence_type="public_simulation",status="registered",
+                  N=unit["N"],coverage=unit,blocker="synthetic_demand_partial_credits",
+                  artifact_path="university/illinois/registry.json")
+    for name in ("capture","locations"):
+        trial=json.loads((BASE/"trials"/(name+".json")).read_text("utf-8"))
+        from .trials.registry import schools
+        for key in (schools("development") if name=="capture" else ["illinois.edu"]):
+            yield row(school_id=key,term="2026-fall",scenario_id="registered_"+name,
+                      run_id=trial["id"],evidence_type="synthetic",status="registered",
+                      blocker="development_only",artifact_path="university/trials/"+name+".json")
+
+
 def records():
     yield from historic()
+    yield from supplements()
     for raw in calendars():
         yield row(**{**raw, "run_id":raw["run_id"]+"-scheduling-2"})
     for raw in populations():
