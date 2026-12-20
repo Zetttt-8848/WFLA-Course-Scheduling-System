@@ -70,3 +70,7 @@ python -m university.campus.proofs --new output/research/repeat.json
 可选的 `seat_expansion` 包含授权依据 `source` 与整数总额 `budget`。一个班只能选一个版本。带 `increase_from` 的选项须指向本班原始选项且只改名额和标识。额度按启用后的班额差支付，空余名额也计费。教室容量、占用、资格和保留席位照常复核。增加教室容量必须另行提供输入和来源。独立校验会按班列明已用份额并拒绝超支，重排时调班额也算一次班次变动。
 
 在新增需求重排时可用 `entry_guard=True` 配合 `service_first=True` 加验新增组获配人数。该检查和全校整数门槛、受损组、扰动上限分别核验。即使新增门槛无法达到，仍报告原始全校分子与所有新增申请者。
+
+### 跨课程开班配额
+
+`seat_pools` 除了共享选课容量和外部占用，还可设置整数 `max_open`。关联班次只要已开就计一次，包括空班。求解器约束各班次全部可选时段的开班决定，校验器从导出的开班表重新计数并按池报告 `shared_opening_limit`。Excel 扩展字段支持无损往返。

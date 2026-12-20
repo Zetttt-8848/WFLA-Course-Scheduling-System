@@ -384,6 +384,11 @@ def _replay(doc,plan,manifest,affected):
         assigned_count=sum(len(section_users[sec]) for sec in members)
         external=group.get("outside",0)+sum(sections[sec].get("occupied",0) for sec in members)
         pools[group["id"]]=dict(assigned=assigned_count,external=external,capacity=group["capacity"])
+        if "max_open" in group:
+            active=sorted(set(members)&set(catalogue))
+            pools[group["id"]].update(opened=len(active),max_open=group["max_open"])
+            if len(active)>group["max_open"]:
+                fail("shared_opening_limit",group["id"],secs=active,detail=len(active)-group["max_open"])
         if assigned_count+external>group["capacity"]:
             fail("shared_capacity",group["id"],secs=list(members),
                  detail=assigned_count+external-group["capacity"])

@@ -59,6 +59,10 @@ def _student_cost(p, route):
 
 def _resource_constraints(model,inst,opened):
     rooms,faculty,courses=defaultdict(list),defaultdict(list),defaultdict(list)
+    for pool in inst.raw.get("seat_pools",[]):
+        if "max_open" in pool:
+            model.add(sum(opened[x.key] for sid in pool["sections"]
+                          for x in inst.by_section[sid])<=pool["max_open"])
     if "seat_expansion" in inst.raw:
         inst.expense=sum(inst.increase[key]*x for key,x in opened.items())
         model.add(inst.expense<=inst.raw["seat_expansion"]["budget"])

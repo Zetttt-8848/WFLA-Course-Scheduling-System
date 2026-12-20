@@ -114,6 +114,8 @@ def _validate(doc):
         check(number(group["capacity"]) and number(group.get("outside",0)),
               "Invalid shared capacity or independent outside use")
         check(token(group["source"]),"Missing authority for shared capacity")
+        if "max_open" in group:
+            check(number(group["max_open"],0,len(group["sections"])),"Invalid shared opening limit")
     history=doc.get("history",{})
     if history:
         check("incident" in doc or "timetable" in history,"Missing history binding")

@@ -70,6 +70,23 @@ def test_legal_variants_only_and_one_physical_seat_ledger():
     assert optimum(d,"coverage")[1]==v
 
 
+def test_common_authorization_can_limit_openings_even_for_empty_sections():
+    from ..exchange import export_xlsx,import_xlsx
+    d=joint_demo()
+    del d["sections"][1]["required"]
+    d["seat_pools"]=[dict(id="shared",capacity=10,max_open=1,sections=["A1","B1"],source="policy")]
+    assert import_xlsx(export_xlsx(d))==d
+    for mode in ("coverage","physical","decomposed"):
+        p=solve(d,mode=mode)["plan"]
+        a=audit(d,p)
+        assert a["valid"] and a["K"]==0 and a["seat_pools"]["shared"]["opened"]==1
+        p["open"]["B1"]="move"
+        assert "shared_opening_limit" in {r["code"] for r in audit(d,p)["errors"]}
+    d["seat_pools"][0]["max_open"]=True
+    with pytest.raises(ValueError):
+        solve(d)
+
+
 def test_dated_travel_availability_accessible_and_locked_combinations():
     rng=Random(32918)
     for iteration in range(14):
