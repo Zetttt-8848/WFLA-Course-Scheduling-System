@@ -159,7 +159,10 @@ def research():
             if category=="real_full":
                 item["confirmation"].append({**base,**indices(r,("term","pass_95","blocker"))})
                 continue
-            if category=="real_partial" and r["scenario_id"].startswith("usc_programs_"):
+            # Census margins use the same "usc_programs_" prefix. Only the
+            # registrar's component archive has a section-level denominator.
+            if (category=="real_partial" and r["artifact_path"]=="university/policies/USC.md"
+                    and r["scenario_id"].startswith("usc_programs_")):
                 item["offerings"].append(dict(scope="USC 注册处 · "+r["scenario_id"].removeprefix("usc_programs_"),
                      source_example="https://classes.usc.edu/term/20263/catalogue/program",
                      records=x["unique_section_ids"],unit="不同班号",timed=x["timed_ids"],ug_timed=None,
