@@ -154,7 +154,7 @@ function institutionalSupply(p){
   const order=Object.keys(flags)
   const supply=p.offerings.slice().sort((x,y)=>order.indexOf(x.coverage_role)-order.indexOf(y.coverage_role))
   return `<div class="stack" id="offering-evidence"><h3>开课证据</h3>
-    <p class="sub">各组的统计单位和覆盖范围不同。重复班号、补充大纲与教学时段按来源保留，不能直接相加。</p>
+    <p class="sub">各组分别记录班号、课程或时段。同一班可有多条时段，有时刻的条数可能大于课程数。早期表和补充资料不可直接相加。</p>
     ${table(['用途','来源组','单位','规模','有时刻','有本科依据且有时刻'],supply.map(x=>[
       L(flags,x.coverage_role),link(x.source_example,x.scope),h(x.unit),fmt(x.records),fmt(x.timed),fmt(x.ug_timed)]))}
     <details><summary>去重方法与逐项限制</summary>

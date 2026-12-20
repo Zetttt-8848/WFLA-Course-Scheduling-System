@@ -25,7 +25,7 @@
 | 2024–25 | 0 | +3 | +3,500 | 1 |
 | 2025–26 | 0 | +2 | +1 | 0 |
 
-2024–25 原表 Graduate School 接触课时为横线。已列 15 行和高于总数，不可用差值倒填缺格。2025–26 另述 School of Government 以 FY 2025 的 271 个活动估算 3,306 小时，这个估算单列，不再加到总表，也不拿它解释上一年度差额。2024–25 的 Government 教学占比在叙述和 Table 3 各为 42% 与 41%。2025–26 的 Government、Civic Life & Leadership 服务占比在叙述中为 38%、35%，Table 3 为 49%、39%。`narrative_differences` 同时保留原文两组说法。
+2024–25 原表 Graduate School 接触课时为横线。已列 15 行和高于总数，不可用差值倒填缺格。2025–26 另述 School of Government 以 FY 2025 的 271 个活动估算 3,306 小时，这个估算单列，不再加到总表，也不拿它解释上一年度差额。2024–25 的 Government 教学占比在叙述和 Table 3 各为 42% 与 41%。2025–26 的 Government、Civic Life & Leadership 服务占比在叙述中为 38%、35%，Table 3 为 49%、35%。`narrative_differences` 同时保留原文两组说法。
 
 ### 重读
 

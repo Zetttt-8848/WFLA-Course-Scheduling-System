@@ -81,9 +81,25 @@ function extract(nodes) {
 }
 
 async function readProgram(page, entry) {
-  await navigate(page,entry.source);
+  // Use each public catalogue link in turn. Navigating within this page
+  // avoids downloading the entire application for each new program.
+  const suffix='/program/'+entry.program+'/school/'+entry.school;
+  await page.locator('a[href$="'+suffix+'"]').first().click({timeout:18000});
+  await page.waitForURL(u=>[TERM+suffix,CATALOGUE+suffix].includes(u.href),{timeout:20000});
+  const header = page.locator('.item-description').first();
+  const empty = page.getByText('No Courses',{exact:true}).first();
+  // Skeleton panels are visible well before courses have actually loaded.
+  await header.or(empty).first().waitFor({state:'visible',timeout:35000});
+  if(await empty.isVisible()) {
+    await sleep(2500);
+    if(await empty.isVisible() && !await header.isVisible()) {
+      if(![TERM+suffix,CATALOGUE+suffix].includes(page.url()) || !/Fall 2026/.test(await page.title()))
+        throw Error('Unverified term');
+      return {...entry,displayed_url:page.url(),retrieved:new Date().toISOString(),notice:'No Courses'};
+    }
+  }
+  await header.waitFor({state:'visible',timeout:15000});
   const panel = page.locator('mat-expansion-panel');
-  await panel.first().waitFor({state:'visible',timeout:50000});
   const expand = page.getByText('Expand All',{exact:true}).first();
   if(await expand.isVisible()) {
     await expand.click({timeout:25000});
@@ -111,9 +127,14 @@ async function run() {
     if(robots.status()!==404) throw Error('Robots file changed. Check site policies before recapture.');
     const dest=path.join(folder,'index.json');
     const write=(file,data)=>fs.writeFileSync(file,JSON.stringify(data)+'\n',{flag:'wx'});
-    if(!fs.existsSync(dest)) write(dest,await listing(page));
+    const publicIndex=await listing(page);
+    if(!fs.existsSync(dest)) write(dest,publicIndex);
     const index=JSON.parse(fs.readFileSync(dest,'utf8'));
     if(!index.source.startsWith(CATALOGUE) || !index.retrieved.startsWith(today())) throw Error('Use a new dated output folder');
+    const urls=set=>set.programs.map(p=>p.source).sort().join('\n');
+    if(urls(index)!==urls(publicIndex)) throw Error('Program list changed. Review before resuming.');
+    const reviews=path.join(folder,'reviews');
+    fs.mkdirSync(reviews,{recursive:true});
     const all=requested.includes('ALL');
     const queue=index.programs.filter(p=>all || requested.includes(p.program));
     const order=p=>requested.includes(p.program)?requested.indexOf(p.program):requested.length;
@@ -124,19 +145,29 @@ async function run() {
       if(!/^[A-Z0-9_-]+$/.test(program)||!/^[A-Z0-9_-]+$/.test(school)||
          source!==TERM+'/program/'+program+'/school/'+school) throw Error('Check index entries');
       const file=path.join(folder,school+'_'+program+'.json');
-      if(fs.existsSync(file)) continue;
+      const review=path.join(reviews,school+'_'+program+'.json');
+      if(fs.existsSync(file) || fs.existsSync(review)) continue;
       if(!index.retrieved.startsWith(today())) throw Error('Review new day');
       await sleep(5000);
       try {
         const facts=await readProgram(page,entry);
-        write(file,facts);
-        console.log(school,program,facts.records.length,facts.records.reduce((n,r)=>n+r.rows.length,0));
+        if(facts.notice) {
+          write(review,facts);
+          console.log(school,program,facts.notice);
+        } else {
+          write(file,facts);
+          console.log(school,program,facts.records.length,facts.records.reduce((n,r)=>n+r.rows.length,0));
+        }
         failures=0;
       } catch(e) {
         const message=e.message.split('\n')[0].slice(0,99);
         console.log('Review',school,program,message);
+        fs.appendFileSync(path.join(reviews,'attempts.jsonl'),JSON.stringify({...entry,
+          retrieved:new Date().toISOString(),outcome:e.name==='TimeoutError'?'timeout':'unverified'})+'\n');
         if(++failures>=3 || /HTTP (401|403|429)|host/.test(message)) throw Error('Stopped for review');
       }
+      if(page.url()!==publicIndex.source) await page.goBack({waitUntil:'domcontentloaded',timeout:20000});
+      await page.locator('a[href*="program/"]').first().waitFor({state:'visible',timeout:25000});
     }
   } finally {await browser.close();}
 }

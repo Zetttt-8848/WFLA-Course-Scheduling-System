@@ -85,6 +85,9 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
     assert set(r["schools"])=={x["key"] for x in service.catalog()["schools"]}
     ids=[v for v in r["schools"]["usc.edu"]["offerings"] if v["dataset"]=="usc-engineering"]
     assert len(ids)==1 and (ids[0]["records"],ids[0]["timed"],ids[0]["ug_timed"])==(1436,1236,819)
+    assert r["edition"]=="campus" and ids[0]["coverage_role"]=="earlier"
+    current,=[v for v in r["schools"]["usc.edu"]["offerings"] if v["coverage_role"]=="anchor"]
+    assert (current["records"],current["timed"],current["ug_timed"])==(9630,7220,4578)
     for item in r["schools"].values():
         assert {t["scenario_id"] for t in item["confirmation"]}==set(scenarios())
         assert all(t["pass_95"] is None and t["K"] is t["N"] is None for t in item["confirmation"])
@@ -98,6 +101,7 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
         assert sum(r["condition"]=="floor" for r in item["intake"])==3
         assert sum(v["coverage_role"]=="anchor" for v in item["offerings"])==1
         assert item["reference"]["anchor_dataset"] in {v["dataset"] for v in item["offerings"]}
+        assert all(v["timed"] for v in item["offerings"] if v["coverage_role"]=="anchor")
         assert len(item["standby"])==8 and len(item["callup"])==4
         for record in item["callup"]:
             assert record["N"]>=record["K"] and record["H"]>=record["certified"]

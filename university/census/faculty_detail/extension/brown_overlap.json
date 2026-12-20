@@ -1,0 +1,280 @@
+{
+  "school_id": "brown.edu",
+  "graduation_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "group": "Final Computer Science concentration. Major at course time not determined.",
+  "source": "Course View first row for each fully labelled course in the prior Concentration View selection",
+  "reference": "brown_progression.json",
+  "omitted": {
+    "CSCI1300": "Incomplete course title in reference PDF"
+  },
+  "measure": "Displayed concentrator count and whole percent of concentrators taking the course",
+  "diagnostic": "Assume nearest percent and one integer denominator per row. Intersect necessary inclusive intervals only to test consistency. No replacement denominator adopted.",
+  "missing": [
+    "confirmed shared denominator",
+    "overlap of subjects",
+    "term at enrollment",
+    "unique students across courses",
+    "requests"
+  ],
+  "reference_source": {
+    "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/ConcentrationView.pdf?:showVizHome=no",
+    "accessed_utc": "2026-12-20",
+    "bytes": 340384,
+    "observed_sha256": "ccc6bfaed61293b85fac13db4cf8aab85dd1f9e63d0a4584da143a1394f37709",
+    "selected_sha256": "5985e01540dc9e1129ec9930d30272e329cf443d40b187a5630943b5f5c40a30"
+  },
+  "facts": {
+    "MATH0520": {
+      "cs_count": 645,
+      "printed_percent": 62
+    },
+    "APMA1650": {
+      "cs_count": 615,
+      "printed_percent": 59
+    },
+    "CSCI0320": {
+      "cs_count": 565,
+      "printed_percent": 54
+    },
+    "CSCI0220": {
+      "cs_count": 539,
+      "printed_percent": 52
+    },
+    "CSCI0200": {
+      "cs_count": 476,
+      "printed_percent": 46
+    },
+    "CSCI1470": {
+      "cs_count": 403,
+      "printed_percent": 39
+    },
+    "CSCI0150": {
+      "cs_count": 382,
+      "printed_percent": 37
+    },
+    "CSCI0330": {
+      "cs_count": 331,
+      "printed_percent": 32
+    },
+    "CSCI1430": {
+      "cs_count": 323,
+      "printed_percent": 31
+    },
+    "CSCI0300": {
+      "cs_count": 316,
+      "printed_percent": 30
+    },
+    "CSCI1951A": {
+      "cs_count": 305,
+      "printed_percent": 29
+    },
+    "CSCI1420": {
+      "cs_count": 285,
+      "printed_percent": 27
+    },
+    "MATH0100": {
+      "cs_count": 285,
+      "printed_percent": 27
+    }
+  },
+  "sources": {
+    "MATH0520": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=MATH0520%20--%20Linear%20Algebra",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331333,
+      "observed_sha256": "51b91f5dcc4bcf0f629900bcdced5c673d9f0b27955f17f75ebcb3d7dff02044",
+      "selected_sha256": "667f2797a227309e3fa4a12069216ecb601ea6f333fa0b90e19a7ca615b7105c"
+    },
+    "APMA1650": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=APMA1650%20--%20Statistical%20Inference%20I",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331715,
+      "observed_sha256": "969999dc423c2bc0d78ae4508afbecb486dd33a91225b24466b696c507e76dc0",
+      "selected_sha256": "a16e452c1e3ed6d20e0037b7f7d15ba214b851ad53a56dff5a99b8527c5fad53"
+    },
+    "CSCI0320": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI0320%20--%20Intro%20to%20Software%20Engineering",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331474,
+      "observed_sha256": "971514eba0658ccfd5e3127544c72af5223147e9ddfc9c4f416d28bf4492d84e",
+      "selected_sha256": "d96fd7d2182580b9fb72776da659b6425a0b311a932a284e69684daf2aa7b673"
+    },
+    "CSCI0220": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI0220%20--%20Discrete%20Structrs%2FProbablty",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331144,
+      "observed_sha256": "48f8ffa3c4397f036de1d2f807c799b024a1bc830660a8f65165e1ff2e238058",
+      "selected_sha256": "2452a3cba5661175a93f191fa190c51922db5fb49649c1df3c551cfae94b54cf"
+    },
+    "CSCI0200": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI0200%20--%20Prog%20Des%3A%20Data%20Structure%20%26%20Alg",
+      "accessed_utc": "2026-12-20",
+      "bytes": 332942,
+      "observed_sha256": "de5d9105293f52efcb758f6f23ef8532ac4badf4277f659e96cc3b2e4ebc34ca",
+      "selected_sha256": "008b0b46875c0fcb6a7726481ce7e15dc7c02ef956adf2398f8eb6ee1e914259"
+    },
+    "CSCI1470": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI1470%20--%20Deep%20Learning",
+      "accessed_utc": "2026-12-20",
+      "bytes": 330582,
+      "observed_sha256": "42bae053338661691f07ac8ed87277077a2b3410a2d7a9ae5890dee5aeb3a5f8",
+      "selected_sha256": "be83953ba6586d83ca2efb397f6b31d4472b28797438a1f1883c7fbfb6f0c041"
+    },
+    "CSCI0150": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI0150%20--%20Intro%20to%20Programming%2FComp%20Sci",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331105,
+      "observed_sha256": "ebeaa4fd05f73ec0d81d6957064cf20348d1bac95f07685548f7ba30cfcfeb7d",
+      "selected_sha256": "cdf5eb1faa13aa3baa25c652baa2637ee856f7dc2cd0964b6c98b1f9c94b274a"
+    },
+    "CSCI0330": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI0330%20--%20Intro%20to%20Computer%20Systems",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331393,
+      "observed_sha256": "a0705685c2419f2e0083bac491b7764cbf6e1e060631f878e7bdb944e32d8cde",
+      "selected_sha256": "9cc043a3094fd8e47d751b484b8a615bb43dc770b7871d09bf2454bf1ae1f493"
+    },
+    "CSCI1430": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI1430%20--%20Computer%20Vision",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331494,
+      "observed_sha256": "27419a7963953a2caad213c3706fe3f446d5aa5a7da4cac600dc7e54430d8695",
+      "selected_sha256": "62aa2d3997043723dbb324bacfbaa25e617bd2d6b31a1067799a08db523bece8"
+    },
+    "CSCI0300": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI0300%20--%20Fundamentals%20of%20Computer%20Sys",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331128,
+      "observed_sha256": "1cc7cd82db8da1b1bf57acb11e2289ff8b390ebb21fab34d5d1dc439bcf56f45",
+      "selected_sha256": "162f84e903855dfabb760e2c07386519c4aedbd50a1dfc7413159bfe8c4e2e77"
+    },
+    "CSCI1951A": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI1951A%20--%20Data%20Science",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331393,
+      "observed_sha256": "22d674f7ccbcfc8885ce5ec3262c6d4494f9d94fa735db8202bd42a6fb5b2420",
+      "selected_sha256": "1a94f264a01bc29ce3d19e4b7281b1f423ce929a9a53c78b498f4fc43324a787"
+    },
+    "CSCI1420": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=CSCI1420%20--%20Machine%20Learning",
+      "accessed_utc": "2026-12-20",
+      "bytes": 331221,
+      "observed_sha256": "06d47c2278427166ef75bc04e170976f78c157eea27b2722164e5de45bf8d29a",
+      "selected_sha256": "ee98c945be8041fd4f5df45b7d925d94c25fa71a84e0324d124ccb5dc4d089e8"
+    },
+    "MATH0100": {
+      "url": "https://tableau.brown.edu/t/PublicContent/views/CourseProgressionDashboard/CourseView.pdf?:showVizHome=no&Full%20Course%20Name%20for%20Report=MATH0100%20--%20Single%20Variable%20Calculus%5C%2C%20II",
+      "accessed_utc": "2026-12-20",
+      "bytes": 332789,
+      "observed_sha256": "f09e77da030ba6f688aa8a9ca54b8b9ab058113ada59db06f3dd25624c385bb0",
+      "selected_sha256": "ee98c945be8041fd4f5df45b7d925d94c25fa71a84e0324d124ccb5dc4d089e8"
+    }
+  },
+  "controls": {
+    "displayed_total": 808,
+    "details": {
+      "MATH0520": {
+        "diagnostic_denominator_range": [
+          1032,
+          1048
+        ],
+        "displayed_total_compatible": false
+      },
+      "APMA1650": {
+        "diagnostic_denominator_range": [
+          1034,
+          1051
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI0320": {
+        "diagnostic_denominator_range": [
+          1037,
+          1056
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI0220": {
+        "diagnostic_denominator_range": [
+          1027,
+          1046
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI0200": {
+        "diagnostic_denominator_range": [
+          1024,
+          1046
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI1470": {
+        "diagnostic_denominator_range": [
+          1021,
+          1046
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI0150": {
+        "diagnostic_denominator_range": [
+          1019,
+          1046
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI0330": {
+        "diagnostic_denominator_range": [
+          1019,
+          1050
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI1430": {
+        "diagnostic_denominator_range": [
+          1026,
+          1059
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI0300": {
+        "diagnostic_denominator_range": [
+          1037,
+          1071
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI1951A": {
+        "diagnostic_denominator_range": [
+          1034,
+          1070
+        ],
+        "displayed_total_compatible": false
+      },
+      "CSCI1420": {
+        "diagnostic_denominator_range": [
+          1037,
+          1075
+        ],
+        "displayed_total_compatible": false
+      },
+      "MATH0100": {
+        "diagnostic_denominator_range": [
+          1037,
+          1075
+        ],
+        "displayed_total_compatible": false
+      }
+    },
+    "necessary_intersection_only": [
+      1037,
+      1046
+    ],
+    "compatible_with_displayed_total": 0,
+    "shared_denominator_confirmed": null,
+    "pair_counts": null
+  }
+}

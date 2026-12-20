@@ -120,6 +120,8 @@ async function main(){
       await p.locator('#callup').scrollIntoViewIfNeeded()
       await p.locator('#callup').screenshot({path:join(output,'09-callup.png')})
       await p.selectOption('#school','usc.edu')
+      assert.match(await text('#offering-evidence'),/9,630/)
+      assert.match(await text('#offering-evidence'),/4,578/)
       await p.locator('#programs summary').click()
       await p.fill('#program-query','computer science')
       await p.selectOption('#program-filter','4')

@@ -128,7 +128,7 @@ def research():
     catalogs={r["school_id"]:r for r in read(ROOT/"catalogs/coverage.json")}
     sources=read(ROOT/"catalogs/sources.json")
     curriculum=by_school()
-    union=evidence_union.load()
+    union=evidence_union.load("campus")
     offerings={s["school_id"]:s for s in union["schools"]}
     panel={}
     for k,p in profiles.items():

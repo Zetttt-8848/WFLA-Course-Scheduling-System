@@ -8,7 +8,7 @@
 
 [逐项专业对账](catalogs/pathways/expanded/README.md)含 41 校的来源和缺口。对 4,332 条目录记录，2,988 条有关联资料，354 条能在同一份示例中定位四年的明确课号。可运行 `python -m university.catalogs.pathways.expanded.coverage --deep`。另见 [USC 工程样表](catalogs/pathways/viterbi/README.md)与 [Emory NBB 秋季班次](policies/EMORY.md)。
 
-[USC 注册处首批快照](policies/USC.md)在全部项目索引中取工程与三个关联项目，共 1,436 个不重复班号。1,236 个有完整钟点。链接批次包含不同层次的课程，不能直接把公开分母视作可用本科席位。
+[USC 秋季项目索引](policies/USC_CAMPUS.md)核对了全部 244 个学院与项目组合。保留[首批 19 项](policies/USC.md)与另 200 个有班项目，25 个明确暂无开课。9,630 个不同班号中有 7,220 个时刻齐全，4,578 个同时有本科号段。地点需登录，跨列、保留与班额仍需核对。可用 `python -m university.policies.evidence_union --edition campus --check --xlsx output/research/section-union-campus.xlsx` 导出 41 所学校的主参考和全部 94 组来源。另见[Brown 两种课程口径间的分母差异](census/faculty_detail/extension/brown_overlap.md)。
 
 运行 `python -m university.directory` 生成 program-coverage.xlsx 和 program-coverage.jsonl。按专业 ID 检索培养证据，逐校回查目录、师生、主班和缺失项。在工作台的「院校证据」也能搜索并打开原始材料。该版合并了 [Illinois Grainger](catalogs/pathways/grainger/README.md)、[Wharton 方向](catalogs/pathways/wharton/README.md)与 [Emory College](catalogs/pathways/emory/README.md)。另见 [USC 入学和专业边际](census/faculty_detail/extension/usc.md)与[四门课的教室、考核及实际使用限制](policies/USC_CASES.md)。
 

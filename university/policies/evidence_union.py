@@ -264,6 +264,37 @@ def _cases(schools, keys):
             batch="P29", ids=ids)
 
 
+def _san_diego(schools, keys):
+    """Only for the enlarged campus edition. Keep the original CSE capacity table as a supplement."""
+    from . import enrollment, san_diego
+
+    sid = san_diego.SCHOOL
+    previous, = [r for r in schools[sid]["datasets"] if r["dataset"] == "dept-cse"]
+    previous.update(coverage_role="supplement",
+                    method_note="原表 46 行中 45 行有完整班别。无班别的 CSE-090 不进入标识键集合。")
+    complete = (r for r in enrollment.sections(sid) if r["section"])
+    keys["dept-cse"] = _keys("course_section", "有完整班别的课号与班别", complete,
+                             lambda r: (r["course"], r["section"]), _attr("slots"))
+    rows = list(san_diego.meetings())
+    lectures = [r for r in rows if r["component"] == "lecture"]
+    ids = _keys("course_section", "讲课课号与完整班别", lectures,
+                lambda r: (r["course"], r["section"]), _timed)
+    if ids.values - keys["dept-cse"].values:
+        raise ValueError("CSE lecture keys must match the original capacity table")
+    dated = [r for r in rows if r["dates"] and _timed(r)]
+    limits = [r for r in dated if r["section_max"] is not None]
+    _add(schools, keys, sid, prior._scope(
+        "ucsd-calendar", "case", "UC San Diego 三门 CSE 课程主页对照",
+        "policies/SAN_DIEGO.md", lectures[0]["source"], "讲课班号", len(lectures), sum(map(_timed, rows)),
+        "按 001 班别与院系主页路径核对。限额是目标。只对讲课计日期和限额。"
+        "讨论段缺独立班号。日期是逐次进度，班号全部在 CSE 原始表内。",
+        dated=len(dated), ug_timed=sum(map(_timed, rows)), ug_dated=len(dated),
+        room_reference=sum(_timed(r) and r["nominal_capacity"] is not None for r in rows),
+        class_limit=sum(r["section_max"] is not None for r in lectures), dated_limit=len(limits),
+        joint_clock_room_limit=sum(r["nominal_capacity"] is not None for r in limits)),
+        batch="P31", ids=ids)
+
+
 def _pathways(schools, keys):
     from ..catalogs.pathways.wharton_sections import records as wharton
 
@@ -364,6 +395,8 @@ def build(edition=DEFAULT):
     _usc(schools, keys, edition)
     _cases(schools, keys)
     _pathways(schools, keys)
+    if edition == "campus":
+        _san_diego(schools, keys)
     for school in schools.values():
         _annotate(school, keys)
     all_datasets = [r["dataset"] for r in prior.select(data)]
