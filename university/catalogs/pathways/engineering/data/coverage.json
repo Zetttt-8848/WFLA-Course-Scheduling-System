@@ -1,0 +1,256 @@
+{
+  "schema": "engineering-1",
+  "schools": {
+    "cornell.edu": {
+      "scope": "Duffield College of Engineering BS, 2026 linked diagrams, semester labels only",
+      "sources": [
+        "flowcharts",
+        "handbook",
+        "affiliation"
+      ],
+      "period_label": "entry-fall-2026",
+      "directory": 91,
+      "associated_ids": 14,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "sample_plans": 14,
+      "directory_duffield": 14,
+      "semesters": 112,
+      "positions": 575,
+      "positions_with_code": 283,
+      "positions_with_choices": 27,
+      "positions_with_combination": 18,
+      "positions_with_multiple_labels": 9,
+      "named_labels": 307,
+      "patterns": 40,
+      "requires": 154,
+      "prior_or_concurrent": 13,
+      "usually_together": 17
+    },
+    "tufts.edu": {
+      "scope": "School of Engineering, public sheet index and advising policy only",
+      "sources": [
+        "tufts",
+        "rules"
+      ],
+      "period_label": "class-of-2026-to-2030",
+      "directory": 83,
+      "associated_ids": 16,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "index_links": 80,
+      "programs_reported": 16,
+      "primary_contexts": 16,
+      "second_contexts": 4,
+      "sheet_links_by_class": {
+        "2026": 2,
+        "2027": 20,
+        "2028": 20,
+        "2029": 20,
+        "2030": 20
+      },
+      "unmatched_primary_contexts": 2
+    },
+    "vanderbilt.edu": {
+      "scope": "School of Engineering, advising sheets, classes and sample schedules",
+      "sources": [
+        "sheets",
+        "incoming"
+      ],
+      "period_label": "2026-2027",
+      "directory": 69,
+      "associated_ids": 8,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "sample_plans": 8,
+      "prior_edition_pages": 1,
+      "pdfs": 17,
+      "groups": 79,
+      "rules": 185,
+      "semesters": 64,
+      "positions": 323,
+      "coded_positions": 188,
+      "choice_positions": 13,
+      "combined_positions": 47,
+      "code_labels": 270,
+      "sample_with_four_year_codes": 8,
+      "term_differences": 2,
+      "degree_minimum_matches": 8,
+      "group_floor_differences": 2,
+      "clauses_none": 43,
+      "clauses_prerequisite": 220,
+      "clauses_prior_or_concurrent": 15,
+      "clauses_corequisite": 50,
+      "clauses_qualifier": 17,
+      "areas": 4,
+      "area_positions": 58,
+      "area_rules": 57,
+      "clauses_review": 1
+    }
+  },
+  "origins": {
+    "flowcharts": {
+      "url": "https://www.duffield.cornell.edu/advising/choose-your-academic-pathway/engineering-major-flowcharts/",
+      "sha256": "d71f9c3442967b3219f51d09c9d20913e9421d9205a1e0256455eeee11cbef15",
+      "accessed": "2026-12-20"
+    },
+    "handbook": {
+      "url": "https://www.duffield.cornell.edu/engineering-undergraduate-handbook/",
+      "sha256": "5a012aa019b551c50ed097523291367a223fe6b67ae854714dbbd23e06676b3f",
+      "accessed": "2026-12-20"
+    },
+    "affiliation": {
+      "url": "https://www.duffield.cornell.edu/advising/choose-your-academic-pathway/",
+      "sha256": "e2569514c19a4b97f3d916ed8fa3f025e3964405f8392f136b77e0ac1fc91322",
+      "accessed": "2026-12-20"
+    },
+    "sheets": {
+      "url": "https://engineering.vanderbilt.edu/academics/undergraduate/academic-services/",
+      "sha256": "882b76b7883a062e80a5f633b8f1dd04bb3bac768ea27e61d880b0e45d015936",
+      "accessed": "2026-12-20"
+    },
+    "incoming": {
+      "url": "https://engineering.vanderbilt.edu/academics/undergraduate/academic-services/first-year-information/",
+      "sha256": "74b8d415be8514a69e0c27e98e8795975d6846d0c30818e9fd5f9c04584e77ab",
+      "accessed": "2026-12-20"
+    },
+    "tufts": {
+      "url": "https://students.tufts.edu/academic-advising-and-undergraduate-studies/undergraduate-advising/engineering-advising/engineering-degree-sheets",
+      "sha256": "257c91c650980e6cc391c4de3f98e986c572dd1ca06ec2eb8abd220c84be8ae5",
+      "accessed": "2026-12-20"
+    },
+    "rules": {
+      "url": "https://students.tufts.edu/academic-advising-and-undergraduate-studies/guidance-academic-policies-engineering",
+      "sha256": "95a77a57b8abd547df5b222891502c4ae109c9530da52e7ba26d8837fe746fd2",
+      "accessed": "2026-12-20"
+    }
+  },
+  "vuse_checks": {
+    "Biomedical Engineering": {
+      "term_discrepancies": [
+        [
+          4,
+          16,
+          17
+        ],
+        [
+          8,
+          14,
+          15
+        ]
+      ],
+      "printed_terms_sum": 127,
+      "group_heading_floor_sum": 127,
+      "degree_minimum": 127,
+      "repeated_in_grid": {
+        "PHYS 1601": [
+          2,
+          3
+        ],
+        "PHYS 1601L": [
+          2,
+          3
+        ]
+      }
+    },
+    "Chemical Engineering": {
+      "term_discrepancies": [],
+      "printed_terms_sum": 124,
+      "group_heading_floor_sum": 124,
+      "degree_minimum": 124,
+      "repeated_in_grid": {}
+    },
+    "Civil Engineering": {
+      "term_discrepancies": [],
+      "printed_terms_sum": 125,
+      "group_heading_floor_sum": 125,
+      "degree_minimum": 125,
+      "repeated_in_grid": {}
+    },
+    "Computer Science": {
+      "term_discrepancies": [],
+      "printed_terms_sum": 120,
+      "group_heading_floor_sum": 124,
+      "degree_minimum": 120,
+      "repeated_in_grid": {},
+      "reconciliation": {
+        "assume_all_stated_overlaps": 6,
+        "variable_groups": [
+          1,
+          10
+        ],
+        "integer_hour_pairs_matching_minimum": [
+          [
+            17,
+            20
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            19,
+            18
+          ]
+        ]
+      }
+    },
+    "Electrical and Computer Engineering": {
+      "term_discrepancies": [],
+      "printed_terms_sum": 122,
+      "group_heading_floor_sum": 122,
+      "degree_minimum": 122,
+      "repeated_in_grid": {},
+      "missing_area_rules": [
+        [
+          3,
+          [
+            [
+              "ECE 4285"
+            ]
+          ]
+        ]
+      ]
+    },
+    "Engineering Science": {
+      "term_discrepancies": [],
+      "printed_terms_sum": 122,
+      "group_heading_floor_sum": 122,
+      "degree_minimum": 122,
+      "repeated_in_grid": {}
+    },
+    "Environmental Engineering": {
+      "term_discrepancies": [],
+      "printed_terms_sum": 120,
+      "group_heading_floor_sum": 126,
+      "degree_minimum": 120,
+      "repeated_in_grid": {},
+      "reconciliation": {
+        "assume_all_stated_overlaps": 6,
+        "variable_groups": [],
+        "integer_hour_pairs_matching_minimum": [
+          []
+        ]
+      }
+    },
+    "Mechanical Engineering": {
+      "term_discrepancies": [],
+      "printed_terms_sum": 126,
+      "group_heading_floor_sum": 126,
+      "degree_minimum": 126,
+      "repeated_in_grid": {}
+    }
+  },
+  "hypothetical_registration_states": {
+    "incorrect_package": 226,
+    "package_only": 2,
+    "seat_missing": 20,
+    "unverified": 8
+  },
+  "files": {
+    "cornell.edu.jsonl": "740fba48de0e330a0a4cea18bb57bf75d101ce45e5b938c5a87df8cf2caa25f6",
+    "rules.json": "887a93f5c2ae78f5ea5039fb87cd04e84e092030a2ef7ed7187ada7645755010",
+    "tufts.edu.jsonl": "656edfa70341e433b495ddfb67d12d78ce52614edb159416f9d2aa8f652ee37e",
+    "vanderbilt.edu.jsonl": "93b1c24b2ccd9bc64286f80134e7cba810d017e968e9331375fd84e955eab0e9"
+  }
+}

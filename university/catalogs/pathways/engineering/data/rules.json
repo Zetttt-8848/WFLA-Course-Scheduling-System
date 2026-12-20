@@ -1,0 +1,112 @@
+{
+  "cornell.edu": {
+    "source": "affiliation",
+    "field": "Exploring Majors",
+    "first_year_incoming": "unaffiliated",
+    "external_transfer": "affiliated",
+    "application": {
+      "when": "upon_meeting_major_criteria",
+      "before_semester": 5
+    },
+    "source_cohort": "handbook",
+    "cohort_label": "Fall 2026",
+    "basis": "entry_term",
+    "flowchart_exception_but_linked": "Independent Major"
+  },
+  "tufts.edu": {
+    "source": "rules",
+    "basis": "anticipated_graduation_year_at_matriculation",
+    "newer_sheet": "approved_listed_with_form",
+    "older_than_matriculation": "unavailable",
+    "intro_computing": [
+      {
+        "last_sheet": 2028,
+        "options": [
+          "ES2",
+          "CS11"
+        ],
+        "petition": "SOE-Engineering_or_SOE-Computing_after_CS10_placement_or_retired_ES2_exemption"
+      },
+      {
+        "first_sheet": 2029,
+        "options": [
+          "ES2",
+          "CS10"
+        ],
+        "petition": "CS11_after_placement"
+      }
+    ],
+    "intro_engineering": {
+      "first_year_only": "EN1",
+      "transfer_or_unmet_in_first_year": "petition_SOE-Engineering"
+    },
+    "foundations": {
+      "first_year_only": "EN3",
+      "entry_on_or_after": "Fall 2026",
+      "petition_populations": [
+        "transfer",
+        "earlier_entry_new_sheet_requiring_EN3"
+      ],
+      "petition_options": [
+        "ES85",
+        "TML14/ENT14",
+        "TML10/ENT10",
+        "TML15/ENT15",
+        "ACL13"
+      ],
+      "ACL13": "when_completed_in_first_year"
+    }
+  },
+  "vanderbilt.edu": {
+    "source": "incoming",
+    "term": "Fall 2026",
+    "audience": "incoming_first_year_engineering",
+    "field": "Introduction to Engineering modules Q2-Q5, registration waitlist Q1, sample fall curriculum",
+    "requirement": {
+      "timing": "first_semester",
+      "modules": [
+        "ES 1401",
+        "ES 1402",
+        "ES 1403"
+      ],
+      "successive_weeks": [
+        5,
+        5,
+        5
+      ],
+      "single_transaction": true,
+      "pilot": "ES 1404",
+      "pilot_duration": "full_semester",
+      "no_path_change_after_class_count": 2
+    },
+    "components": {
+      "all_seats_required": true,
+      "waitlist_suffices": false,
+      "lecture_must_include_corresponding_discussion_when_present": true
+    },
+    "sample_chemistry": {
+      "components": [
+        [
+          "CHEM 1601",
+          "lecture",
+          3
+        ],
+        [
+          "CHEM 1601",
+          "discussion",
+          0
+        ],
+        [
+          "CHEM 1601L",
+          "lab",
+          1
+        ]
+      ],
+      "exception": "AP_Chemistry_5_advising_for_substitute"
+    },
+    "primary_major_change": {
+      "class_of": 2030,
+      "within_school_from": "2027-03-01"
+    }
+  }
+}

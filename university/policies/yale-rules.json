@@ -1,0 +1,140 @@
+{
+  "edition": "Yale College Programs of Study 2026–27",
+  "retrieved": "2026-12-20",
+  "notation": {
+    "source": "https://bulletin.yale.edu/sites/default/files/ycps-2023-2024.pdf",
+    "edition": "2023–24",
+    "fall": "a",
+    "spring": "b",
+    "both": "a or b"
+  },
+  "listing": {
+    "source": "https://catalog.yale.edu/ycps/key-to-course-listings/",
+    "degree_credit": "listed_subject_departments",
+    "science_lab": "L",
+    "reading_period": "RP"
+  },
+  "registration": {
+    "source": "https://registrar.yale.edu/registration/yale-college-registration/how-yale-college-students-register-for-classes",
+    "section_source": "https://catalog.yale.edu/departmental_academic_support/registration_add_drop/waitlisting/",
+    "discussion_or_lab": "simultaneous_if_associated",
+    "waitlisting": "registration_period_only_if_offered",
+    "section_waitlist_claim_hours": 24,
+    "lecture_waitlist_for_associated_sections": false
+  },
+  "courses": {
+    "CPSC 3231": {
+      "one_of_each": [
+        [
+          "CPSC 2230"
+        ]
+      ]
+    },
+    "CPSC 2900": {
+      "all": [
+        "faculty_supervisor",
+        "dus_permission"
+      ]
+    },
+    "CPSC 4900": {
+      "all": [
+        "faculty_supervisor",
+        "dus_permission"
+      ]
+    },
+    "CPSC 4550": {
+      "one_of_each": [
+        [
+          "CPSC 3650",
+          "former_CPSC_365",
+          "instructor_permission"
+        ]
+      ]
+    },
+    "CPSC 4750": {
+      "options": [
+        [
+          "CPSC 1001",
+          "MATH 1200"
+        ],
+        [
+          "instructor_permission"
+        ]
+      ],
+      "reading_period": true
+    },
+    "CPSC 4880": {
+      "manual_grouping": [
+          "CPSC 4770",
+          "CPSC 4520",
+          "CPSC 4800",
+          "CPSC 4830",
+          "instructor_permission"
+      ]
+    },
+    "ECON 1108": {
+      "after_exclusion": [
+        "ECON 1110",
+        "ECON 1115"
+      ],
+      "limited": true
+    },
+    "ECON 1110": {
+      "after_exclusion": [
+        "ECON 1108",
+        "ECON 1115"
+      ],
+      "years": [
+        1,
+        2
+      ],
+      "limited": true
+    },
+    "ECON 1111": {
+      "one_of_each": [
+        [
+          "ECON 1108",
+          "ECON 1110",
+          "ECON 1115"
+        ]
+      ],
+      "after_exclusion": [
+        "ECON 1116"
+      ],
+      "years": [
+        1,
+        2
+      ]
+    },
+    "ECON 4433": {
+      "one_of_each": [
+        [
+          "MATH 1180",
+          "MATH 1200",
+          "instructor_permission"
+        ]
+      ]
+    },
+    "ECON 4455": {
+      "after_exclusion": [
+        "ECON 2144"
+      ],
+      "one_of_each": [
+        [
+          "ECON 121",
+          "ECON 125",
+          "intermediate_micro_equivalent"
+        ]
+      ]
+    },
+    "ECON 4460": {
+      "one_of_each": [
+        [
+          "ECON 2122",
+          "ECON 2126",
+          "instructor_permission"
+        ]
+      ]
+    }
+  }
+}
