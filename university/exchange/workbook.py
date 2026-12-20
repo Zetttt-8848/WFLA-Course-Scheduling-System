@@ -61,6 +61,8 @@ GUIDE=[
     ("02  授课","同一 pattern 可跨多行。星期按 MTWRFSU，R 为周四。时间使用 24 小时制 HH:MM，日期使用 YYYY-MM-DD。"),
     ("03  通勤","每行是一个有向楼间下界，单位分钟。两个方向都要记录。跨校区使用不同的楼宇 ID。"),
     ("04  课程","每门课的 components 是必选组件集合。学分用同一整数单位。允许半学分时请将所有学分量统一乘 2。"),
+    ("整组许可","04 表 extra 支持 registration_sets 和 additional_components。10 表 extra 的 atomic_requests 表示同一学生必须一起登记的请求组。"),
+    ("总班额","09 表 extra 可给出 max_offered，约束实际开班名额总和及池外占用。与已分配席位和开班数量上限分别检查。"),
     ("05 / 06  资源","教师的 max_minutes 是整学期授课分钟上限。教室容量是物理上限。只填获准可用资源，外部占用另记。"),
     ("07 / 08  班次","同班的不同许可组合逐行列出。课程、组件、教师、地点和时段 ID 需可追踪。未给定许可的组合不会被自动补全。"),
     ("09  合班","同一个物理班可用 aliases 跨列。跨不同班另设共享上限，outside 为各班 occupied 之外的其他占用。"),
@@ -119,7 +121,7 @@ def inspect_person(p,role):
     visit(p,0)
     allowed=set(HEADERS[role])-{"extra","row_key"}
     if role=="students":
-        allowed.add("requests")
+        allowed.update(("requests","atomic_requests"))
     if role=="teachers" and p.get("basis")=="assumed_single_section_post":
         allowed.add("basis")
     need(set(p)<=allowed,"人员表存在未支持字段，请按模板核对")

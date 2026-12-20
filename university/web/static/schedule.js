@@ -255,11 +255,17 @@ export function diagnostics(d){
   modal('缺口与约束',`<div class="stack"><div class="tiles">${kv('冻结人数',fmt(d.meta.N))}${kv('目标人数',fmt(d.cuts.target))}
     ${kv('当前完整人数',fmt(s?.K))}${kv('单项容量上界',fmt(d.cuts.K_upper))}</div>
     <p class="notice ${d.cuts.proved_below?'':'neutral'}">${d.cuts.proved_below?
-      '单项容量已能证明无法达标。至少还需 '+fmt(d.cuts.additional_seats_lower_bound)+' 个对应席位，增加后仍需重排验证。':
-      '该上界忽略时空、资格、联选和预留冲突。上界足够仍须用同一张可核验课表确认。'}</p>
+      '在原资格和班次许可下，至少还缺 '+fmt(d.cuts.additional_seats_lower_bound)+' 个可用席位。只加名额不一定能解决，调整后须重新验证。':
+      '容量检查未发现足以否定目标的单项缺口。时空、资格、联选和预留仍需整表验证。'}</p>
+    ${d.cuts.cuts.some(x=>x.registration_cut)?`<h3>受联选资格限制的人群</h3>
+    <p class="sub">下列人群必须修读同一课程，按许可只能使用列出的班号。各行可能包含同一学生，缺额不可相加。</p>
+    ${table(['课程','组件','所需人数','可选班号及容量','至少缺额'],d.cuts.cuts.filter(x=>x.registration_cut).map(x=>[
+      h(x.course),L(components,x.component),fmt(x.forced_people),
+      Object.entries(x.by_section).map(([id,seats])=>h(id)+' × '+fmt(seats)).join('、')||'无可用组合',
+      fmt(x.forced_people-x.authorized_capacity_upper)]))}`:''}
     <h3>必需组件的容量上界</h3>
     ${table(['课程','组件','必须参加','许可席位上界','完整人数上界','达线所缺'],d.cuts.cuts.map(x=>[
-      h(x.course),L(components,x.component),fmt(x.forced_people),fmt(x.authorized_capacity_upper),fmt(x.K_upper),fmt(x.shortfall_to_target)]))}
+      h(x.course)+(x.registration_cut?' · 受限组':''),L(components,x.component),fmt(x.forced_people),fmt(x.authorized_capacity_upper),fmt(x.K_upper),fmt(x.shortfall_to_target)]))}
     <h3>未完整学生 · ${s?.valid?missing.length:'—'}</h3>
     ${table(['学生','专业','已获学分','最低学分','未满足项'],missing.map(p=>[personal('student',p.id),join(p.majors),fmt(p.credits),fmt(p.min_credits),
       p.reasons.map(why).join('、')]),s?.valid?'当前需求均完整获配':'无有效课表，无法统计')}

@@ -13,14 +13,16 @@ from ..campus.metrics import measure,comparison
 from ..campus.diagnostics import seat_cuts
 from ..campus.disrupt import design
 from ..campus.recovery import repair,rollback
-from ..campus.fixtures import joint_demo,capacity_demo,cross_listed,concentration
+from ..campus.fixtures import joint_demo,capacity_demo,cross_listed,concentration,registration_demo,registration_budget
 from ..exchange import load_input
 from ..exchange.workbook import inspect_person
 from ..baseline.replay import population
 
 ROOT=Path(__file__).resolve().parents[1]
 DEMOS={"joint":("师资与教室冲突",joint_demo),"capacity":("90 席与 100 份请求",capacity_demo),
-       "linked":("跨列课与必选实验",cross_listed),"comfort":("高负荷课程分散",concentration)}
+       "linked":("跨列课与必选实验",cross_listed),"comfort":("高负荷课程分散",concentration),
+       "registration":("整组注册与资格限制",registration_demo),
+       "redistribute":("相同总名额 · 授权调剂",lambda:registration_budget(redistribute=True))}
 STRATEGIES={"published","coverage","physical","decomposed","balanced","readiness"}
 
 

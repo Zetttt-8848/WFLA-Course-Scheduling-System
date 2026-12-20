@@ -57,6 +57,27 @@ def capacity_demo(seats=90,n=100):
              students=[person(f"S{i:05}",["A"]) for i in range(n)],published={"A1":"only"})
     return d
 
+def registration_budget(delta=0,*,redistribute=False):
+    """Separate permissions on the fixed roster. No extra teacher, room, or minute."""
+    if type(delta) is not int or not 0<=delta<=2 or redistribute and delta:
+        raise ValueError("Use a separate limit change or a transfer")
+    d=registration_demo()
+    first,second=d["sections"][:2]
+    label="move" if redistribute else "plus-"+str(delta)
+    d["scenario_id"]="cohort-"+label
+    ceiling=14+delta
+    d["seat_pools"]=[dict(id="combined",sections=["A1","A2"],capacity=ceiling,
+                          max_offered=ceiling,source="explicit synthetic limit "+label)]
+    if not redistribute:
+        d["seat_expansion"]=dict(budget=delta,source="synthetic separate capacity authorization")
+    for shift in range(1,3 if redistribute else 1+delta):
+        a,b=first["options"][0],second["options"][0]
+        first["options"].append(dict(a,id=f"raise-{shift}",capacity=a["capacity"]+shift,
+                                     **({} if redistribute else {"increase_from":a["id"]})))
+        if redistribute:
+            second["options"].append(dict(b,id=f"lower-{shift}",capacity=b["capacity"]-shift))
+    return d
+
 
 def joint_demo(n=4):
     """Three options and one fixed class. Only one option avoids both resource clashes."""
@@ -134,3 +155,31 @@ def copy_case(doc,scenario):
     new=deepcopy(doc)
     new["scenario_id"]=scenario
     return new
+
+def registration_demo():
+    """Two reserved introductory cohorts sharing a lecture, plus a third approved path."""
+    d=system("registration",14)
+    source="synthetic paired-section authorization"
+    groups=[("Red",6,"D1",3),("Blue",6,"D2",3),("Green",2,None,4)]
+    rules=[dict(id=g,sections=["A1",lab] if lab else ["A2"],credits=u,
+                source=source,any_tags=[g],requires_tags=["Admitted"],excludes_tags=["NoPermit"])
+           for g,n,lab,u in groups]
+    rules[1]["allowed_courses"]=["X"]
+    d["courses"]=[course("A",aliases=["X"],additional_components=["DIS"],registration_sets=rules),course("B")]
+    d["rooms"]=[building("Hall",14),building("Class",6)]
+    d["teachers"]=[staff("Instructor",["A","B"]),staff("Assistant",["A:DIS"])]
+    for sid,topic,kind,period,room,person_id,n in [
+        ("A1","A","LEC","M1","Hall","Instructor",10),
+        ("A2","A","LEC","M2","Hall","Instructor",4),
+        ("D1","A","DIS","T1","Class","Assistant",6),
+        ("D2","A","DIS","W1","Class","Assistant",6),
+        ("B1","B","LEC","M3","Hall","Instructor",14)]:
+        d["sections"].append(section(sid,topic,[option("class",period,room,person_id,n)],kind,required=True))
+    d["published"]={s["id"]:"class" for s in d["sections"]}
+    for label,n,_,units in groups:
+        for j in range(n):
+            p=person(label+str(j),["X" if label=="Blue" else "A","B"],tags=["Admitted",label],
+                     majors=[label],min_credits=units+3,max_credits=units+3,
+                     atomic_requests=[dict(id="paired",requests=["R1","R2"],source=source)])
+            d["students"].append(p)
+    return d

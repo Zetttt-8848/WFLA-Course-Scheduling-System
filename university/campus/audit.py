@@ -291,7 +291,20 @@ def _replay(doc,plan,manifest,affected):
                     qualified=previous_courses.intersection(aliases.get(r,r) for r in rule["courses"])
                     if len(qualified)<rule.get("count",1):
                         fail("prerequisite_group",uid,owner=uid,detail=[cid,ix])
-                credits+=c["credits"]
+                earning=c["credits"]
+                if "registration_sets" in c:
+                    same=[b for b in c["registration_sets"] if sorted(b["sections"])==sorted(entry["sections"])]
+                    if len(same)!=1:
+                        fail("unapproved_registration_set",uid,owner=uid,detail=[cid,entry["sections"]])
+                    else:
+                        rule=same[0]
+                        earning=rule.get("credits",earning)
+                        if (("allowed_courses" in rule and raw not in rule["allowed_courses"]) or
+                            any(tag not in student_tags for tag in rule.get("requires_tags",[])) or
+                            ("any_tags" in rule and not any(tag in student_tags for tag in rule["any_tags"])) or
+                            any(tag in student_tags for tag in rule.get("excludes_tags",[]))):
+                            fail("registration_set_eligibility",uid,owner=uid,detail=[cid,rule["id"]])
+                credits+=earning
                 components=[]
                 links=set()
                 for sec in entry["sections"]:
@@ -314,13 +327,19 @@ def _replay(doc,plan,manifest,affected):
                             fail("accessibility",uid,owner=uid,detail=sec)
                     section_users[sec].add(uid)
                     owned[uid].add(sec)
-                if Counter(components)!=Counter(c["components"]) or len(links)>1:
+                if (any(components.count(k)!=1 for k in c["components"]) or
+                    any(v!=1 or k not in c["components"]+c.get("additional_components",[])
+                        for k,v in Counter(components).items()) or len(links)>1):
                     fail("missing_or_incompatible_component",uid,owner=uid,detail=cid)
                 if raw in req.get("primary",req["courses"][:count]):
                     primary+=1
                 else:
                     alternative+=1
                 fulfilled+=1
+        for block in p.get("atomic_requests",[]):
+            sizes=[(len(picks.get(k,[])),requirements[k].get("count",1)) for k in block["requests"]]
+            if any(chosen for chosen,_ in sizes) and any(a!=b for a,b in sizes):
+                fail("split_registration_group",uid,owner=uid,detail=block["id"])
         for cid in courses_taken:
             c=courses[cid]
             if not {aliases[r] for r in c.get("corequisites",[])}<=courses_taken:
@@ -389,6 +408,12 @@ def _replay(doc,plan,manifest,affected):
             pools[group["id"]].update(opened=len(active),max_open=group["max_open"])
             if len(active)>group["max_open"]:
                 fail("shared_opening_limit",group["id"],secs=active,detail=len(active)-group["max_open"])
+        if "max_offered" in group:
+            active=sorted(set(members)&set(catalogue))
+            total=group.get("outside",0)+sum(catalogue[s]["capacity"] for s in active)
+            pools[group["id"]].update(offered=total,max_offered=group["max_offered"])
+            if total>group["max_offered"]:
+                fail("shared_offered_limit",group["id"],secs=active,detail=total-group["max_offered"])
         if assigned_count+external>group["capacity"]:
             fail("shared_capacity",group["id"],secs=list(members),
                  detail=assigned_count+external-group["capacity"])

@@ -94,3 +94,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Vanderbilt 文理学院](catalogs/pathways/vanderbilt/README.md)将 46 个专业与 58 份制度和方向资料逐项对应，保留旧版 AXLE 样图。[USC 逐班校历](policies/USC_DIALOGS.md)已核对首批六门 CSCI 的 47 个班号，实际出勤和联选限制仍待核。
 
 [USC 秋季课程交叉核对](catalogs/pathways/viterbi26/FALL.md)逐项核查 902 次课号引用，独立检查两个版本 218 个秋季栏。另见[组件和集中期末](policies/USC_FOCUS.md)、[第二批逐班校历](policies/USC_CORE.md)。[Wisconsin 66 组首年方案](census/faculty_detail/extension/wisconsin_figs.md)与[两组历史报道](census/faculty_detail/extension/wisconsin_history.md)分开记录。
+
+[整组联选与班额调剂](campus/README.md)支持按许可精确选择班号组合。工作台选「整组注册与资格限制」查看最大流识别的 12/14 反例，再选「相同总名额 · 授权调剂」重新联合排课，比较调剂前后的分班与班额。

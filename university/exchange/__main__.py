@@ -7,7 +7,7 @@ from .workbook import export_xlsx,load_input,summary,import_xlsx
 from ..campus.protocol import digest,seal
 from ..campus.runner import save,write_run
 from ..campus.schema import Invalid
-from ..campus.fixtures import joint_demo,cross_listed,concentration
+from ..campus.fixtures import joint_demo,cross_listed,concentration,registration_demo
 
 
 def main():
@@ -15,18 +15,19 @@ def main():
     subs=p.add_subparsers(dest="cmd",required=True)
     make=subs.add_parser("template")
     make.add_argument("--out",required=True,type=Path)
-    make.add_argument("--sample",choices=("blank","joint","linked","comfort"),default="joint")
+    make.add_argument("--sample",choices=("blank","joint","linked","comfort","registration"),default="joint")
     for action in ("check","convert","seal","solve"):
         a=subs.add_parser(action)
         a.add_argument("file",type=Path)
         if action!="check":
             a.add_argument("--out",required=True,type=Path)
         if action=="solve":
-            a.add_argument("--mode",choices=("published","decomposed","balanced","coverage"),default="coverage")
+            a.add_argument("--mode",choices=("published","decomposed","balanced","coverage","physical"),default="coverage")
     args=p.parse_args()
     try:
         if args.cmd=="template":
-            doc=dict(blank=lambda:None,joint=joint_demo,linked=cross_listed,comfort=concentration)[args.sample]()
+            doc=dict(blank=lambda:None,joint=joint_demo,linked=cross_listed,comfort=concentration,
+                     registration=registration_demo)[args.sample]()
         else:
             doc=load_input(args.file)
         result=summary(doc) if doc is not None else {"template":"blank"}

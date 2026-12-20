@@ -63,6 +63,10 @@ def _resource_constraints(model,inst,opened):
         if "max_open" in pool:
             model.add(sum(opened[x.key] for sid in pool["sections"]
                           for x in inst.by_section[sid])<=pool["max_open"])
+        if "max_offered" in pool:
+            offered=sum((x.seats+inst.sections[sid].get("occupied",0))*opened[x.key]
+                        for sid in pool["sections"] for x in inst.by_section[sid])
+            model.add(offered+pool.get("outside",0)<=pool["max_offered"])
     if "seat_expansion" in inst.raw:
         inst.expense=sum(inst.increase[key]*x for key,x in opened.items())
         model.add(inst.expense<=inst.raw["seat_expansion"]["budget"])

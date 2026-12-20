@@ -27,3 +27,7 @@ python -m university.campus replay output/private/decision
 - 工作簿中的绿色栏为 JSON，示意见填写说明。第 13 张用于保留机器可读的原始依据、空值与可选字段。表格与 JSON 互转时重新比较输入指纹，无法无损表达时请保留原 JSON。导入限 48 MiB，不读取宏、公式、外部链接或自行声明的教学历史。格式详情见 [列字典](workbook.py) 与 [联合模型](../campus/README.md)。
 
 check 的 unaccounted 是在册数减已交付的不同个人记录数。它不等同于缺课人数。未知在册数保留空值。输入字段的真实性、校方批准的例外、全校名单完整度、资源开放情况和独立学期均需另行核对。任何本地导入都不会触发真实全校认证。
+
+## 导入联选组合
+
+`python -m university.exchange template --sample registration --out output/private/registration.xlsx` 生成具备跨列、组合资格和分组学分的可用样例。保持 exchange-1 表头不变。04 表的 extra 对象可列 registration_sets 和 additional_components，10 表的 extra 可列 atomic_requests，09 表的 extra 可列 max_offered。详见[各字段与复核说明](../campus/README.md)。整组规则在 Excel 往返、求解、重新分班和独立复核时保留。

@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 from .diagnostics import seat_cuts
-from .fixtures import capacity_demo,joint_demo,cross_listed
+from .fixtures import capacity_demo,joint_demo,cross_listed,registration_demo,registration_budget
 from .runner import execute,read,save,signpost
 from .protocol import digest,freeze
 
@@ -13,7 +13,11 @@ CASES={
     "extra-4":lambda:capacity_demo(94),
     "extra-5":lambda:capacity_demo(95),
     "joint":joint_demo,"quota":cross_listed,
-    "quota-empty":lambda:cross_listed(0)
+    "quota-empty":lambda:cross_listed(0),
+    "linked-registration":registration_demo,
+    "registration-plus-one":lambda:registration_budget(1),
+    "registration-plus-two":lambda:registration_budget(2),
+    "registration-move":lambda:registration_budget(redistribute=True)
 }
 
 
@@ -24,11 +28,12 @@ def instance(case):
     return doc
 
 
-def produce(path):
+def produce(path, cases=None):
     entries=[]
-    for case in CASES:
+    for case in CASES if cases is None else cases:
         d=instance(case)
-        modes=["coverage","decomposed","balanced"] if case=="joint" else ["coverage"]
+        modes=(["coverage","decomposed","balanced"] if case=="joint" else
+               ["published","coverage","physical","balanced"] if case=="linked-registration" else ["coverage"])
         for mode in modes:
             b=execute(d,mode=mode)
             entries.append({**{k:v for k,v in b.items() if k not in ("manifest","audit")},
@@ -51,7 +56,8 @@ def verify(path):
                 or digest(audit["outcomes"])!=r["individual_hash"]
                 or summary["K"]>r["cut"]["K_upper"]):
             raise ValueError("Ledger does not support summary")
-        if r["case"] in ("original","extra-4","extra-5") and summary["K"]!=r["cut"]["K_upper"]:
+        if (r["case"] in ("original","extra-4","extra-5","linked-registration") or
+                r["case"].startswith("registration-")) and summary["K"]!=r["cut"]["K_upper"]:
             raise ValueError("Seat bound not sharp")
         yield dict(school_id=d["school_id"],term=d["term"],scenario_id=d["scenario_id"],
                    run_id=path.stem+"-"+raw["mode"],evidence_type="synthetic",
@@ -73,7 +79,8 @@ def progress_rows():
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--new",type=Path,help="Write a new synthetic evidence file. Never overwrites data.")
+    cli.add_argument("--case",choices=CASES,action="append",help="One or more predeclared new cases.")
     args=cli.parse_args()
-    rows=produce(args.new) if args.new else progress_rows()
+    rows=produce(args.new,args.case) if args.new else progress_rows()
     for r in rows:
         print(r["school_id"],r["scenario_id"],r["run_id"],r["K"],"/",r["N"],r["status"])

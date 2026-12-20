@@ -109,6 +109,12 @@ class Instance:
         self.courses={c["id"]:c for c in doc["courses"]}
         self.alias={a:k for k,c in self.courses.items() for a in [k,*c.get("aliases",[])]}
         self.sections={s["id"]:s for s in doc["sections"]}
+        self.set_rules={}
+        for cid,c in self.courses.items():
+            if "registration_sets" in c:
+                order=c["components"]+c.get("additional_components",[])
+                self.set_rules[cid]={tuple(sorted(row["sections"],key=lambda x:
+                    order.index(self.sections[x]["component"]))):row for row in c["registration_sets"]}
         self.rooms={r["id"]:r for r in doc["rooms"]}
         self.teachers={t["id"]:t for t in doc["teachers"]}
         self.people=cohort(doc)[0]
@@ -240,6 +246,13 @@ class Instance:
             groups[key].append(uid)
         return list(groups.values())
 
+    def bundle_credits(self,parts):
+        cid=parts[0].course
+        if cid in self.set_rules:
+            item=self.set_rules[cid][tuple(x.sec for x in parts)]
+            return item.get("credits",self.courses[cid]["credits"])
+        return self.courses[cid]["credits"]
+
     def bundles(self,p,raw):
         cid=self.alias[raw]
         c=self.courses[cid]
@@ -253,7 +266,8 @@ class Instance:
             return
         choices=[]
         tags=set(p.get("tags",[]))
-        for component in c["components"]:
+        eligible=defaultdict(list)
+        for component in c["components"]+c.get("additional_components",[]):
             alternatives=[x for x in self.units[cid,component] if x.seats and allowed(p,x.events)
                           and raw in self.sections[x.sec].get("allowed_courses",[raw])
                           and set(self.sections[x.sec].get("requires_tags",[]))<=tags
@@ -262,7 +276,24 @@ class Instance:
                                x.sec in p.get("continued_sections",[]))
                           and (x.room is None or set(p.get("features",[]))<=set(self.rooms[x.room]["features"]))]
             choices.append(alternatives)
-        for parts in product(*choices):
+            if cid in self.set_rules:
+                for x in alternatives:
+                    eligible[x.sec].append(x)
+
+        def permitted():
+            if cid not in self.set_rules:
+                yield from product(*choices)
+                return
+            for key,rule in self.set_rules[cid].items():
+                self.check_time()
+                if (raw not in rule.get("allowed_courses",[raw]) or
+                    not tags.issuperset(rule.get("requires_tags",[])) or
+                    "any_tags" in rule and tags.isdisjoint(rule["any_tags"]) or
+                    not tags.isdisjoint(rule.get("excludes_tags",[]))):
+                    continue
+                yield from product(*(eligible[s] for s in key))
+
+        for parts in permitted():
             self.check_time()
             if len({x.link for x in parts if x.link})>1:
                 continue
@@ -281,6 +312,13 @@ class Instance:
                 yield Route({},(),0,0,0)
             return
         menu={v:list(self.bundles(p,v)) for r in reqs for v in r["courses"]}
+        # All earlier members of an atomic block have already committed to
+        # either a full selection or no enrollment. Intersections are allowed.
+        atomic=defaultdict(list)
+        for block in p.get("atomic_requests",[]):
+            ordered=[r["id"] for r in reqs if r["id"] in block["requests"]]
+            for i,k in enumerate(ordered):
+                atomic[k].append(ordered[0] if i else None)
         # Build request groups incrementally. A lecture/lab package remains atomic.
         def visit(i,chosen,parts,seen,credit,required,preferred,complete):
             self.check_time()
@@ -304,15 +342,25 @@ class Instance:
             primary=set(r.get("primary",r["courses"][:need]))
             minimum=need if hard else self.mandatory_minimum.get(uid,{}).get(r["id"],0)
             for size in range(need,minimum-1,-1):
+                if r["id"] in atomic:
+                    if size not in (0,need) or any((other in chosen)!=(size>0)
+                            for other in atomic[r["id"]] if other is not None):
+                        continue
                 for subset in combinations(r["courses"],size):
                     physical=[self.alias[v] for v in subset]
                     if len(set(physical))!=len(physical) or set(physical)&seen:
                         continue
-                    total=credit+sum(self.courses[c]["credits"] for c in physical)
-                    if total>p["max_credits"]:
-                        continue
+                    variable=any(c in self.set_rules for c in physical)
+                    if not variable:
+                        total=credit+sum(self.courses[c]["credits"] for c in physical)
+                        if total>p["max_credits"]:
+                            continue
                     for combination in product(*(menu[v] for v in subset)):
                         self.check_time()
+                        if variable:
+                            total=credit+sum(self.bundle_credits(parts) for parts in combination)
+                            if total>p["max_credits"]:
+                                continue
                         extra=tuple(x for pack in combination for x in pack)
                         if any(intersect(x.events,y.events,self.travel)
                                for x in extra for y in parts) or any(

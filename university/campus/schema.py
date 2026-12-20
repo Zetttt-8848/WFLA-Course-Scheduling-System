@@ -78,6 +78,43 @@ def _limits(row):
             check(number(row[name]),"Invalid load limit: "+name)
 
 
+def _registration_sets(c,sections,aliases):
+    """A listed enrollment is a whole tuple, never a Cartesian closure."""
+    base=set(c["components"])
+    extra=c.get("additional_components",[])
+    check(tokens(extra) and base.isdisjoint(extra),"Invalid additional component kinds")
+    if "registration_sets" not in c:
+        check(not extra,"Additional components need explicit registration sets")
+        return
+    rows=_index(c["registration_sets"],"registration sets")
+    used=set()
+    for entry in rows.values():
+        check(set(entry)<={"id","sections","source","allowed_courses","requires_tags","any_tags",
+                           "excludes_tags","credits"} and token(entry.get("source")),
+              "Registration set needs a source and recognized fields")
+        group=entry["sections"]
+        check(tokens(group,empty=False) and set(group)<=sections.keys() and
+              all(sections[k]["course"]==c["id"] for k in group),"Foreign or duplicate registration section")
+        kinds={sections[k]["component"] for k in group}
+        check(len(kinds)==len(group) and base<=kinds<=base.union(extra),
+              "Registration set must include every mandatory component once")
+        check(len({sections[k]["link"] for k in group if "link" in sections[k]})<=1,
+              "Registration set contradicts section links")
+        key=frozenset(group)
+        check(key not in used,"Duplicate physical registration set")
+        used.add(key)
+        for label in ("requires_tags","any_tags","excludes_tags"):
+            check(tokens(entry.get(label,[]),empty=label!="any_tags" or label not in entry),
+                  "Invalid registration eligibility")
+        if "allowed_courses" in entry:
+            check(tokens(entry["allowed_courses"],empty=False) and
+                  all(aliases.get(q)==c["id"] for q in entry["allowed_courses"]),
+                  "Registration set references foreign course")
+        if "credits" in entry:
+            check(number(entry["credits"]),"Invalid registration credits")
+    check(len({"credits" in row for row in rows.values()})<=1,"Mixed registration credit conventions")
+
+
 def _validate(doc):
     check(doc["schema"]=="campus-1","Expected campus-1")
     for key in ("school_id","term","scenario_id"):
@@ -116,6 +153,8 @@ def _validate(doc):
         check(token(group["source"]),"Missing authority for shared capacity")
         if "max_open" in group:
             check(number(group["max_open"],0,len(group["sections"])),"Invalid shared opening limit")
+        if "max_offered" in group:
+            check(number(group["max_offered"]),"Invalid aggregate offered capacity")
     history=doc.get("history",{})
     if history:
         check("incident" in doc or "timetable" in history,"Missing history binding")
@@ -135,8 +174,10 @@ def _validate(doc):
         for k in ("min_sections","max_sections"):
             if k in c:check(number(c[k]),"Invalid course offering bound")
         for component,value in c.get("contact_minutes",{}).items():
-            check(component in c["components"] and number(value,1),"Invalid contact target")
+            check(component in c["components"]+c.get("additional_components",[]) and number(value,1),
+                  "Invalid contact target")
     for c in courses.values():
+        _registration_sets(c,sections,aliases)
         check(set(c.get("corequisites",[]))<=set(aliases),"Unknown corequisite")
         for label in ("prerequisite_groups","corequisite_groups"):
             check(isinstance(c.get(label,[]),list),"Expected requirement groups")
@@ -169,7 +210,7 @@ def _validate(doc):
             check(past and past["outstanding"]==0 and s.get("locked")==past["option"],
                   "Historical section lacks a matching immutable teaching record")
         c=courses[s["course"]]
-        check(s["component"] in c["components"],"Unknown component")
+        check(s["component"] in c["components"]+c.get("additional_components",[]),"Unknown component")
         check(tokens(s.get("requires_tags",[])) and tokens(s.get("excludes_tags",[])),
               "Invalid section eligibility")
         if "allowed_courses" in s:
@@ -231,6 +272,10 @@ def _validate(doc):
             if key in p:check(type(p[key]) is bool,"Invalid student flag")
         if "year" in p:check(token(str(p["year"])),"Invalid year label")
         requests=_index(p.get("requests",[]),"requests")
+        for block in _index(p.get("atomic_requests",[]),"atomic requests").values():
+            check(set(block)=={"id","requests","source"} and token(block["source"]) and
+                  tokens(block["requests"],empty=False) and set(block["requests"])<=requests.keys(),
+                  "Unknown or malformed all-or-none request group")
         for req in requests.values():
             check(tokens(req["courses"],empty=False) and number(req.get("count",1),1,len(req["courses"])),
                   "Invalid choice set")

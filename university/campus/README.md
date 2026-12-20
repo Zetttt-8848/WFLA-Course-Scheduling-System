@@ -74,3 +74,25 @@ python -m university.campus.proofs --new output/research/repeat.json
 ### 跨课程开班配额
 
 `seat_pools` 除了共享选课容量和外部占用，还可设置整数 `max_open`。关联班次只要已开就计一次，包括空班。求解器约束各班次全部可选时段的开班决定，校验器从导出的开班表重新计数并按池报告 `shared_opening_limit`。Excel 扩展字段支持无损往返。
+
+## 允许的联选组合与整组注册
+
+课程的 `registration_sets` 列出允许登记的物理班号集合。未给此字段时，按原组件和 link 规则检查。字段存在且为空数组时不允许登记。课程的 components 始终全部必需，additional_components 只在精确列入某组时随组必选。每个组合给出唯一 id、sections、source，可另列 requires_tags（全部具备）、any_tags（至少一个）、excludes_tags（任一命中即拒绝）及 allowed_courses（允许的目录课号）。同一物理组合只列一次。各组合学分不同时必须全部逐项列 credits。不会自动把两个许可组合交叉拼成新组合。
+
+学生的 `atomic_requests` 逐组写 id、requests、source。一个组中全部请求均达到各自选课数量，或整组均不登记。是否完成独立请求仍由原规则决定。多组可交叉。取消班次、资格失效、换教师和改期都不能打散约束。明确获准的退课例外应另行登记、重新锁定，不能由求解器推定。
+
+共享池的 capacity 管实际占用。max_open 管打开的班数。max_offered 管开班总名额，按每个成员班选中容量加上池外占用 outside，不因尚有空位而放宽。班内既有占用已在该班总额中。一个池内不同班的教师和教室仍分别校验。
+
+### 可复核的资格缺口
+
+对必选的课程和组件，按可能登记的班号集合合并学生，构造从请求组到物理班的最大流。容量为该班单个最大名额方案扣除已占用数。最小割导出一组学生及其能用的全部班号，独立求和复核缺额。忽略日期和其他课程等限制仅用于计算乐观上界。不同割的缺额不可直接求和。此项不会缩减真实求解模型。
+
+~~~sh
+python -m university.campus demo registration --mode physical --out output/registration/fixed
+python -m university.campus demo redistribute --mode balanced --out output/registration/transfer
+python -m university.campus replay output/registration/transfer
+python -m university.campus.proofs --case linked-registration --new output/registration/fixed-rerun.json
+python -m university.campus.proofs --case registration-plus-one --case registration-plus-two --case registration-move --new output/registration/other-permissions.json
+~~~
+
+合成示例中 12 人受资格约束只能进 A1，另 2 人只能进 A2。两组讨论与额外课程 B 一起校验。原班额 10 和 4，理论最多 12/14，固定班表、联合、按班号合并及均衡四种方法均达到上界。只允许在 A1 加席时加 1 席只能到 13/14，加 2 席可到 14/14。另行预授权调剂时，模型在相同教师、教室、时段和总名额内选择 12 和 2，也达到 14/14。调剂授权没有加入原场景。见[原始四种分班](../evidence/bounds/registration-v1.json)和[另行授权的三个情景](../evidence/bounds/registration-budget-v1.json)。

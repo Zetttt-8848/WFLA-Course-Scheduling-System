@@ -1,14 +1,16 @@
 """Local university timetable CLI. Public exports are deliberately limited to fictitious cases."""
 import argparse
 import json
-from .fixtures import capacity_demo, joint_demo, cross_listed, concentration, hidden_group
+from .fixtures import (capacity_demo, joint_demo, cross_listed, concentration, hidden_group,
+                       registration_demo, registration_budget)
 from .runner import read, write_run, verify_run
 from .audit import audit
 from .schema import validate
 from .protocol import freeze, SPEC
 
 FIXTURES={"capacity":capacity_demo,"joint":joint_demo,"linked":cross_listed,
-          "comfort":concentration,"minority":hidden_group}
+          "comfort":concentration,"minority":hidden_group,"registration":registration_demo,
+          "redistribute":lambda:registration_budget(redistribute=True)}
 
 
 def main():
