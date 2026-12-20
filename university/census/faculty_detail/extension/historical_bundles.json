@@ -1,0 +1,574 @@
+{
+  "school_id": null,
+  "ranked_school_attribution": false,
+  "status": "external_historical_reference_only",
+  "scope": "Undergraduate first-semester engineering, one unnamed large American Midwestern university.",
+  "cohort_note": "Authors give Fall 2001 to Fall 2012 entry endpoints and separately describe 10 years. Pooled only.",
+  "outcomes": "Recorded co-enrollment patterns, not preference, demand, timetable or optimization outcomes.",
+  "codes": {
+    "PC": "预备微积分",
+    "C1": "微积分 I",
+    "C2": "微积分 II",
+    "HC2": "应用荣誉微积分 II",
+    "MC": "多变量微积分",
+    "DE": "微分方程",
+    "GCL": "普通化学讲授",
+    "GC1": "普通化学实验 1",
+    "GC2": "普通化学实验 2",
+    "SRL": "结构与反应性讲授",
+    "SRB": "结构与反应性实验",
+    "ITE": "工程导论",
+    "ITC": "计算机与编程导论",
+    "PHL": "普通物理 I 讲授",
+    "PHB": "普通物理 I 实验",
+    "TEP": "工程职业",
+    "ITP": "心理学导论",
+    "ITS": "社会学导论",
+    "POE": "经济学原理 I"
+  },
+  "math_strata": [
+    "PC",
+    "C1",
+    "C2",
+    "HC2",
+    "MC",
+    "DE"
+  ],
+  "table4": "Five most common patterns per starting math stratum.",
+  "table5_columns": [
+    "more_than_13",
+    "not_more_than_13"
+  ],
+  "missing": [
+    "time slots",
+    "course codes",
+    "all unlisted bundle frequencies",
+    "course-level credits",
+    "term observations",
+    "reason for table denominator differences",
+    "capacity",
+    "staff"
+  ],
+  "sources": {
+    "paper": {
+      "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/110782/Customized%20Course%20Advising%20Investigating%20Engineering%20Student%20Success%20with%20Incoming%20Profiles%20and%20Patterns%20of%20Concurrent%20Course%20Enrollment.pdf%3Bsequence%3D1",
+      "handle": "https://hdl.handle.net/2027.42/110782",
+      "doi": "https://doi.org/10.1145/2567574.2567589",
+      "locator": "LAK 2014, Tables 4 and 5, sections 4 and 5",
+      "accessed_utc": "2026-12-20",
+      "method": "Selected aggregate counts and concurrent-component indicators, web PDF text",
+      "observed_sha256": null,
+      "selected_sha256": "ac0cfb82e4b9fbab0d35b6e9ab105aa7a27702fc507cf84cb578f4620dbe76e4"
+    }
+  },
+  "facts": {
+    "entire_entry_sample": 12836,
+    "by_math": {
+      "PC": 578,
+      "C1": 4418,
+      "C2": 3208,
+      "HC2": 849,
+      "MC": 2315,
+      "DE": 703
+    },
+    "load": {
+      "PC": [
+        339,
+        239
+      ],
+      "C1": [
+        2963,
+        1455
+      ],
+      "C2": [
+        2147,
+        1057
+      ],
+      "HC2": [
+        601,
+        246
+      ],
+      "MC": [
+        1629,
+        669
+      ],
+      "DE": [
+        532,
+        168
+      ]
+    },
+    "patterns": [
+      {
+        "math_stratum": "PC",
+        "frequency": 121,
+        "term_credits": 13,
+        "components": [
+          "PC",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "PC",
+        "frequency": 44,
+        "term_credits": 15,
+        "components": [
+          "PC",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITE",
+          "TEP"
+        ]
+      },
+      {
+        "math_stratum": "PC",
+        "frequency": 24,
+        "term_credits": 13,
+        "components": [
+          "PC",
+          "GCL",
+          "ITE",
+          "TEP"
+        ]
+      },
+      {
+        "math_stratum": "PC",
+        "frequency": 12,
+        "term_credits": 15,
+        "components": [
+          "PC",
+          "GCL",
+          "ITE",
+          "ITP"
+        ]
+      },
+      {
+        "math_stratum": "PC",
+        "frequency": 10,
+        "term_credits": 15,
+        "components": [
+          "PC",
+          "GCL",
+          "ITE",
+          "ITS"
+        ]
+      },
+      {
+        "math_stratum": "C1",
+        "frequency": 402,
+        "term_credits": 13,
+        "components": [
+          "C1",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITC"
+        ]
+      },
+      {
+        "math_stratum": "C1",
+        "frequency": 364,
+        "term_credits": 13,
+        "components": [
+          "C1",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "C1",
+        "frequency": 232,
+        "term_credits": 15,
+        "components": [
+          "C1",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITC",
+          "TEP"
+        ]
+      },
+      {
+        "math_stratum": "C1",
+        "frequency": 165,
+        "term_credits": 15,
+        "components": [
+          "C1",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITE",
+          "TEP"
+        ]
+      },
+      {
+        "math_stratum": "C1",
+        "frequency": 97,
+        "term_credits": 13,
+        "components": [
+          "C1",
+          "SRL",
+          "SRB",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "C2",
+        "frequency": 200,
+        "term_credits": 13,
+        "components": [
+          "C2",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITC"
+        ]
+      },
+      {
+        "math_stratum": "C2",
+        "frequency": 163,
+        "term_credits": 13,
+        "components": [
+          "C2",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "C2",
+        "frequency": 153,
+        "term_credits": 13,
+        "components": [
+          "C2",
+          "ITC",
+          "PHL",
+          "PHB"
+        ]
+      },
+      {
+        "math_stratum": "C2",
+        "frequency": 130,
+        "term_credits": 15,
+        "components": [
+          "C2",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITC",
+          "TEP"
+        ]
+      },
+      {
+        "math_stratum": "C2",
+        "frequency": 118,
+        "term_credits": 13,
+        "components": [
+          "C2",
+          "SRL",
+          "SRB",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "HC2",
+        "frequency": 42,
+        "term_credits": 13,
+        "components": [
+          "HC2",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITC"
+        ]
+      },
+      {
+        "math_stratum": "HC2",
+        "frequency": 41,
+        "term_credits": 13,
+        "components": [
+          "HC2",
+          "ITC",
+          "PHL",
+          "PHB"
+        ]
+      },
+      {
+        "math_stratum": "HC2",
+        "frequency": 38,
+        "term_credits": 15,
+        "components": [
+          "HC2",
+          "ITC",
+          "PHL",
+          "PHB",
+          "TEP"
+        ]
+      },
+      {
+        "math_stratum": "HC2",
+        "frequency": 33,
+        "term_credits": 13,
+        "components": [
+          "HC2",
+          "SRL",
+          "SRB",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "HC2",
+        "frequency": 33,
+        "term_credits": 15,
+        "components": [
+          "HC2",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITC",
+          "TEP"
+        ]
+      },
+      {
+        "math_stratum": "MC",
+        "frequency": 96,
+        "term_credits": 13,
+        "components": [
+          "MC",
+          "SRL",
+          "SRB",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "MC",
+        "frequency": 94,
+        "term_credits": 13,
+        "components": [
+          "MC",
+          "ITC",
+          "PHL",
+          "PHB"
+        ]
+      },
+      {
+        "math_stratum": "MC",
+        "frequency": 76,
+        "term_credits": 13,
+        "components": [
+          "MC",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "MC",
+        "frequency": 75,
+        "term_credits": 15,
+        "components": [
+          "MC",
+          "ITC",
+          "PHL",
+          "PHB",
+          "TEP"
+        ]
+      },
+      {
+        "math_stratum": "MC",
+        "frequency": 66,
+        "term_credits": 13,
+        "components": [
+          "MC",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITC"
+        ]
+      },
+      {
+        "math_stratum": "DE",
+        "frequency": 30,
+        "term_credits": 16,
+        "components": [
+          "DE",
+          "ITC",
+          "MC",
+          "POE"
+        ]
+      },
+      {
+        "math_stratum": "DE",
+        "frequency": 23,
+        "term_credits": 13,
+        "components": [
+          "DE",
+          "ITC",
+          "PHL",
+          "PHB"
+        ]
+      },
+      {
+        "math_stratum": "DE",
+        "frequency": 21,
+        "term_credits": 13,
+        "components": [
+          "DE",
+          "SRL",
+          "SRB",
+          "ITE"
+        ]
+      },
+      {
+        "math_stratum": "DE",
+        "frequency": 18,
+        "term_credits": 13,
+        "components": [
+          "DE",
+          "GCL",
+          "GC1",
+          "GC2",
+          "ITC"
+        ]
+      },
+      {
+        "math_stratum": "DE",
+        "frequency": 18,
+        "term_credits": 13,
+        "components": [
+          "DE",
+          "SRL",
+          "SRB",
+          "ITC"
+        ]
+      }
+    ]
+  },
+  "controls": {
+    "visible_by_math": {
+      "PC": 211,
+      "C1": 1260,
+      "C2": 764,
+      "HC2": 187,
+      "MC": 407,
+      "DE": 110
+    },
+    "visible_by_term_credits": {
+      "13": 2170,
+      "15": 739,
+      "16": 30
+    },
+    "pair_counts_visible_patterns_only": {
+      "C1|GC1": 1163,
+      "C1|GC2": 1163,
+      "C1|GCL": 1163,
+      "C1|ITC": 634,
+      "C1|ITE": 626,
+      "C1|SRB": 97,
+      "C1|SRL": 97,
+      "C1|TEP": 397,
+      "C2|GC1": 493,
+      "C2|GC2": 493,
+      "C2|GCL": 493,
+      "C2|ITC": 483,
+      "C2|ITE": 281,
+      "C2|PHB": 153,
+      "C2|PHL": 153,
+      "C2|SRB": 118,
+      "C2|SRL": 118,
+      "C2|TEP": 130,
+      "DE|GC1": 18,
+      "DE|GC2": 18,
+      "DE|GCL": 18,
+      "DE|ITC": 89,
+      "DE|ITE": 21,
+      "DE|MC": 30,
+      "DE|PHB": 23,
+      "DE|PHL": 23,
+      "DE|POE": 30,
+      "DE|SRB": 39,
+      "DE|SRL": 39,
+      "GC1|GC2": 2056,
+      "GC1|GCL": 2056,
+      "GC1|HC2": 75,
+      "GC1|ITC": 1123,
+      "GC1|ITE": 933,
+      "GC1|MC": 142,
+      "GC1|PC": 165,
+      "GC1|TEP": 604,
+      "GC2|GCL": 2056,
+      "GC2|HC2": 75,
+      "GC2|ITC": 1123,
+      "GC2|ITE": 933,
+      "GC2|MC": 142,
+      "GC2|PC": 165,
+      "GC2|TEP": 604,
+      "GCL|HC2": 75,
+      "GCL|ITC": 1123,
+      "GCL|ITE": 979,
+      "GCL|ITP": 12,
+      "GCL|ITS": 10,
+      "GCL|MC": 142,
+      "GCL|PC": 211,
+      "GCL|TEP": 628,
+      "HC2|ITC": 154,
+      "HC2|ITE": 33,
+      "HC2|PHB": 79,
+      "HC2|PHL": 79,
+      "HC2|SRB": 33,
+      "HC2|SRL": 33,
+      "HC2|TEP": 71,
+      "ITC|MC": 265,
+      "ITC|PHB": 424,
+      "ITC|PHL": 424,
+      "ITC|POE": 30,
+      "ITC|SRB": 18,
+      "ITC|SRL": 18,
+      "ITC|TEP": 508,
+      "ITE|ITP": 12,
+      "ITE|ITS": 10,
+      "ITE|MC": 172,
+      "ITE|PC": 211,
+      "ITE|SRB": 365,
+      "ITE|SRL": 365,
+      "ITE|TEP": 233,
+      "ITP|PC": 12,
+      "ITS|PC": 10,
+      "MC|PHB": 169,
+      "MC|PHL": 169,
+      "MC|POE": 30,
+      "MC|SRB": 96,
+      "MC|SRL": 96,
+      "MC|TEP": 75,
+      "PC|TEP": 68,
+      "PHB|PHL": 424,
+      "PHB|TEP": 113,
+      "PHL|TEP": 113,
+      "SRB|SRL": 383
+    },
+    "visible_frequency": 2939,
+    "table4_denominator": 12071,
+    "unlisted_frequency": 9132,
+    "outside_table4_strata": 765,
+    "table5_totals": [
+      8211,
+      3834
+    ],
+    "table5_denominator": 12045,
+    "table4_minus_table5": {
+      "PC": 0,
+      "C1": 0,
+      "C2": 4,
+      "HC2": 2,
+      "MC": 17,
+      "DE": 3
+    }
+  }
+}

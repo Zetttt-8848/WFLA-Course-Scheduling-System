@@ -57,6 +57,8 @@ python -m university.progress --check --xlsx output/research/progress.xlsx
 python -m university.pathways
 python -m university.census.faculty_detail.extension.margin_report
 python -m university.census.faculty_detail.extension.course_report
+python -m university.census.faculty_detail.extension.load_report
+python -m university.catalogs.pathways.wharton_sections.records
 python -m university.catalogs.pathways.union.coverage --deep
 python -m university.catalogs.pathways.grainger.records
 python -m university.policies.usc_cases

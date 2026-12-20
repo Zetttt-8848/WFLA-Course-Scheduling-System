@@ -1,0 +1,157 @@
+{
+  "school_id": "umich.edu",
+  "lecture_terms": [
+    "Fall 2002",
+    "Fall 2003",
+    "Fall 2004",
+    "Fall 2005",
+    "Fall 2006",
+    "Fall 2007"
+  ],
+  "coursework_window": "Fall 2002 through Spring 2008",
+  "population": "General chemistry lecture students in registrar data, pooled over six fall terms",
+  "exclusions": "Withdrawals before the normal drop/add deadline",
+  "nonconcurrent_includes": [
+    "different terms",
+    "lecture only"
+  ],
+  "studio": "One integrated course with mandatory combined instruction, not two distinct choices",
+  "fields_absent": [
+    "course codes verified for the period",
+    "per-term counts",
+    "section pairs",
+    "requests",
+    "current instructional capacity",
+    "teacher schedule availability"
+  ],
+  "source_type": "2012 University of Michigan dissertation, chapter 3, Table 3.2 and sections 3.4.1–3.4.2",
+  "lecture_columns": [
+    "total",
+    "same_term",
+    "not_same_term"
+  ],
+  "meeting_units": "weekly component name, meetings, minutes each",
+  "instructor_unit": "Number of instructors across the study within each format. Overlap unknown.",
+  "transcription": "Web text read, studio concurrent cell position detached, reconstructed in controls.",
+  "facts": {
+    "lecture": {
+      "traditional": [
+        8624,
+        5390,
+        3234
+      ],
+      "extra_time": [
+        466,
+        232,
+        234
+      ],
+      "integrated_studio": [
+        348,
+        null,
+        0
+      ],
+      "all": [
+        9438,
+        5970,
+        3468
+      ]
+    },
+    "instructors": {
+      "traditional": 12,
+      "extra_time": 1,
+      "separate_lab": 1,
+      "integrated_studio": 2
+    },
+    "weekly": {
+      "traditional": [
+        [
+          "lecture",
+          3,
+          50
+        ],
+        [
+          "discussion",
+          1,
+          50
+        ]
+      ],
+      "extra_time": [
+        [
+          "lecture",
+          4,
+          50
+        ],
+        [
+          "discussion",
+          1,
+          50
+        ]
+      ],
+      "separate_lab": [
+        [
+          "laboratory_discussion",
+          1,
+          180
+        ],
+        [
+          "lecture",
+          1,
+          50
+        ]
+      ],
+      "integrated_studio": [
+        [
+          "lecture",
+          3,
+          50
+        ],
+        [
+          "lab_discussion_block_total",
+          null,
+          300
+        ]
+      ]
+    },
+    "studio": {
+      "credits": 5,
+      "historical_term_cap": 96
+    },
+    "rounded_percent_including_studio": {
+      "same_term": 63,
+      "different_terms": 22,
+      "lecture_only": 15
+    }
+  },
+  "controls": {
+    "two_separate_courses": {
+      "lecture_denominator": 9090,
+      "same_term": 5622,
+      "not_same_term": 3468,
+      "share": 0.61848185
+    },
+    "implied_studio_same_term": 348,
+    "scheduled_minutes_per_week": {
+      "traditional": 200,
+      "extra_time": 250,
+      "separate_lab": 230,
+      "integrated_studio": 450
+    },
+    "discrete_course_pair_scheduled_minutes": {
+      "traditional": 430,
+      "extra_time": 480
+    }
+  },
+  "sources": {
+    "thesis": {
+      "url": "https://deepblue.lib.umich.edu/bitstream/2027.42/96160/1/rslahti_1.pdf",
+      "handle": "https://hdl.handle.net/2027.42/96160",
+      "printed_pages": [
+        93,
+        99
+      ],
+      "observed_sha256": null,
+      "accessed_utc": "2026-12-20",
+      "selected_sha256": "fddbb8fa26f0fde276ea928158fbefc34c9e392ac8acfd79a8a15917da473f79"
+    }
+  }
+}

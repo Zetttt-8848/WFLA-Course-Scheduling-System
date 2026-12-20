@@ -18,6 +18,8 @@
 
 [全年本科修读学分](census/faculty_detail/extension/e12.md)与秋季在册数分别统计。另见 [UC Davis、Johns Hopkins 与 UNC 院系秋季表](policies/TERM_TABLES.md)。原表的班额、剩余数量与开放注册状态有时互相矛盾，必须先核对资格和开放状态。
 
+用 `python -m university.census.faculty_detail.extension.load_report` 生成[年度、入学与共选统计](census/faculty_detail/extension/load_report.md)。Michigan 的同季实验人数只适用于过去的六个秋季，另一个匿名论文样本不计入目标学校。另见 [Wharton 九系课表](catalogs/pathways/wharton_sections/README.md)，原表缺失的 AM/PM 只有另表明确吻合时才标为确证。
+
 ## 原有单人本科排课时间检查
 
 新开发分支保留旧版四年样本。新增的[逐学期观测](catalogs/plans/README.md)独立采集。用 `python -m university.pathways` 生成学期和年级工作簿。规划表没有说明年级时保留空白。MIT 的 6-4 在工程学院和计算学院两次链接同一张学位图。原目录保留两条，路径模型按一个项目、两个学院计。UCLA 的 0452 区分 BA 和 BS，0453 对应不同学院，均保留。
