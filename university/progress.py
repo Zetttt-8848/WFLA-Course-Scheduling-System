@@ -9,12 +9,14 @@ from .inventory import progress_rows as populations
 from .campus.proofs import progress_rows as counterexamples
 from .campus.comparison import progress_rows as load_contrasts
 from .campus.incidents import progress_rows as minority_test
-from .pathways import progress_rows as study_plans
+from .pathways import progress_rows as study_plans, supplemental_progress
 from .trials.registry import progress_rows as trial_registry
 from .census.populations import progress_rows as campus_sources
+from .census.margins import progress_rows as marginal_sources
 from .observations.review import progress_rows as timed_evidence
 from .policies.travel import progress_rows as travel_evidence
 from .trials.archive import progress_rows as diagnostics
+from .policies.rice_data import summarize as rice_summary
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -41,16 +43,25 @@ def records():
         yield row(**{**raw, "run_id":raw["run_id"]+"-scheduling-2"})
     for raw in populations():
         yield row(**raw)
+    for raw in supplemental_progress():
+        yield row(**raw)
     for raw in study_plans():
         yield row(**raw)
     for raw in trial_registry():
         yield row(**raw)
     for raw in campus_sources():
         yield row(**raw)
+    for raw in marginal_sources():
+        yield row(**raw)
     for raw in timed_evidence():
         yield row(**raw)
     for raw in travel_evidence():
         yield row(**raw)
+    rice=rice_summary()
+    yield row(school_id=rice["school_id"],term=rice["term"],scenario_id="public_mixed_offerings",
+              evidence_type="real_partial",run_id="rice-202710-v1",coverage=rice,status="reference_only",
+              blocker="mixed_levels_no_inferred_eligibility_or_room",
+              artifact_path="university/policies/rice-fall/index.json")
     for raw in counterexamples():
         yield row(**raw)
     for raw in load_contrasts():

@@ -16,3 +16,11 @@ def test_grid_study_does_not_infer_year_from_terms():
     assert sum(p["check"]=="difference" for p in rows)==3
     assert all(p["year"] is None for p in rows if p["school_id"]=="nyu.edu")
     assert sum(r["coverage"]["inspected"] for r in progress_rows())==741
+
+
+def test_fifth_and_sixth_year_supplement():
+    from .pathways import periods, supplemental_progress, more_plans
+    assert sum(r["tables"] for r in more_plans())==119
+    assert sum(r["linked_codes"] for r in more_plans())==2613
+    assert {"Fifth Year","Sixth Year"}<={r["year"] for r in periods("rice.edu",supplement=True)}
+    assert len(list(supplemental_progress()))==31

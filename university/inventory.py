@@ -12,7 +12,7 @@ from .policies import offerings
 from .policies.facilities import progress_rows as available_evidence
 from .reports import export_book
 from .catalogs.model import PRIMARY
-from .pathways import grids,grouped_directory
+from .pathways import grids,grouped_directory,more_plans
 
 ROOT = Path(__file__).parent
 
@@ -37,7 +37,7 @@ def keyed(path):
 def inventory():
     census=keyed("census/institutions.json")
     directories=keyed("catalogs/coverage.json")
-    curricular={r["school_id"]:r for r in grids()}
+    curricular={r["school_id"]:r for r in [*grids(),*more_plans()]}
     cross={x["school_id"]:x for x in data("census/cds.json")}
     checks=keyed("census/reconciliation.json")
     profiles=load_profiles()
