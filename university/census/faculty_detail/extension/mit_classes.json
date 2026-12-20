@@ -1,0 +1,313 @@
+{
+  "school_id": "mit.edu",
+  "section": "I3",
+  "definition": {
+    "bands": [
+      "2-9",
+      "10-19",
+      "20-29",
+      "30-39",
+      "40-49",
+      "50-99",
+      "100+",
+      "Total"
+    ],
+    "counts": "Fall CDS I3 class sections and separately scheduled subsections, reported separately.",
+    "minimum": "Lower bound of all enrollments across the displayed size bands, not undergraduate-only.",
+    "maximum": "No finite band-derived upper bound if the 100+ group is positive.",
+    "missing": "Unreported, not separately legible or excluded. Do not impute as 0."
+  },
+  "terms": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "other_check": "mit_enrollment.json Fall 2026, Registrar first tables, no duplicate records",
+  "sources": {
+    "2021": {
+      "url": "https://ir.mit.edu/projects/2021-22-common-data-set/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 174873,
+      "observed_sha256": "9e0bfc9fc99f37f6a4eca3f7c5a432832d748eadb20daf6908e218ca6b1ec1c5",
+      "selected_sha256": "2cd100922f58ae37ea9b5e8e53a8f2743e1fd0e17583c7c2b731a6e7037f1ab4"
+    },
+    "2022": {
+      "url": "https://ir.mit.edu/projects/2022-23-common-data-set/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 175062,
+      "observed_sha256": "310b193e75854f5f80e4467f3c7952e73627cf378c43e76f10fb26e571edc144",
+      "selected_sha256": "42096671b9ad939322c6d8abef32f092da27309d8be6b363f982b3816b08dafd"
+    },
+    "2023": {
+      "url": "https://ir.mit.edu/projects/2023-24-common-data-set/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 176020,
+      "observed_sha256": "8669f6bec986812c5fdf72d34825206dff0ee1ffcd3d48c0bc3bec7ac640c9a7",
+      "selected_sha256": "d86fcc102e2e5ef1a0c7385d1f7f3347023a87ca574d181f0a64044573f7c55a"
+    },
+    "2024": {
+      "url": "https://ir.mit.edu/projects/2024-25-common-data-set/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 175215,
+      "observed_sha256": "776f8aec0783b0f8bd55da4c07198bcb87f36bec965d84137405802670cbcbd1",
+      "selected_sha256": "144ca52f75aab0bb76691ec7eab3b4c885cb49910cc5b4aee7fbd9d3aacaa3a4"
+    },
+    "2025": {
+      "url": "https://ir.mit.edu/projects/2025-26-common-data-set/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 174275,
+      "observed_sha256": "89a8bdc18dbf4c3c2f3bf045f313c734df3beacfb684dd5bfa228c708a38b45b",
+      "selected_sha256": "0f57315d79f28f8db93b07b04d145a65ebbad878b8b090e80f112d9253f18f2e"
+    },
+    "primary": {
+      "url": "https://registrar.mit.edu/statistics-reports/enrollment-statistics-year",
+      "accessed_utc": "2026-12-20",
+      "bytes": 177260,
+      "observed_sha256": "58e3b3df83bc8b233e4ab10b9c15232c903198a9ac4a368d44fd07dff0b0b2c0",
+      "selected_sha256": "b1b42ec3266500398a8f5ec9e9c4d4b0e55d71b98577d8fa2f1d3ad47c428b9f",
+      "table_sha256": "a0e8a4e6111ab89b35b6f340f8f205953c39de59e7a3043d79f959bffca11cf9"
+    },
+    "secondary": {
+      "url": "https://registrar.mit.edu/stats-reports/double-major",
+      "accessed_utc": "2026-12-20",
+      "bytes": 125641,
+      "observed_sha256": "91a8f0c66ec8f8db6dff6a3a5b7cd0dfa115e271d38f7427572683a38d5612a2",
+      "selected_sha256": "0c54629f93e97c67590667a7d5a86aa58d0b3cb0dedf83022ee877758795d928",
+      "table_sha256": "acf841b79bb8c0f215b0b9c8648f16cfe67d31ea1a41d93bcf52855df30d3e8e"
+    },
+    "check": {
+      "url": "https://registrar.mit.edu/stats-reports/majors-count",
+      "accessed_utc": "2026-12-20",
+      "bytes": 124283,
+      "observed_sha256": "b8a31900133389a7aad06a255d8caac2f13b208e948208934572322154e09933",
+      "selected_sha256": "c612b4f2cc174e61f7d187a5aa8d69442964dc9f3309dab8facc3d75f8362326",
+      "table_sha256": "a12a95ec0da18f8ec5f0a464bec644139621fce62f75532d586e96b90b35911d"
+    }
+  },
+  "facts": {
+    "2021": {
+      "tables": {
+        "sections": 62,
+        "subsections": 63
+      },
+      "values": {
+        "sections": [
+          424,
+          282,
+          106,
+          57,
+          33,
+          80,
+          36,
+          1018
+        ],
+        "subsections": [
+          70,
+          108,
+          43,
+          20,
+          11,
+          24,
+          2,
+          278
+        ]
+      }
+    },
+    "2022": {
+      "tables": {
+        "sections": 59,
+        "subsections": 60
+      },
+      "values": {
+        "sections": [
+          417,
+          304,
+          104,
+          57,
+          43,
+          63,
+          36,
+          1024
+        ],
+        "subsections": [
+          77,
+          92,
+          47,
+          23,
+          13,
+          12,
+          2,
+          266
+        ]
+      }
+    },
+    "2023": {
+      "tables": {
+        "sections": 59,
+        "subsections": 60
+      },
+      "values": {
+        "sections": [
+          454,
+          284,
+          128,
+          72,
+          44,
+          93,
+          35,
+          1110
+        ],
+        "subsections": [
+          66,
+          92,
+          51,
+          18,
+          24,
+          15,
+          3,
+          269
+        ]
+      }
+    },
+    "2024": {
+      "tables": {
+        "sections": 58,
+        "subsections": 59
+      },
+      "values": {
+        "sections": [
+          449,
+          295,
+          119,
+          66,
+          49,
+          79,
+          41,
+          1098
+        ],
+        "subsections": [
+          60,
+          103,
+          50,
+          20,
+          13,
+          22,
+          3,
+          271
+        ]
+      }
+    },
+    "2025": {
+      "tables": {
+        "sections": 58,
+        "subsections": 59
+      },
+      "values": {
+        "sections": [
+          509,
+          287,
+          137,
+          53,
+          43,
+          92,
+          41,
+          1162
+        ],
+        "subsections": [
+          56,
+          103,
+          54,
+          21,
+          10,
+          25,
+          3,
+          272
+        ]
+      }
+    }
+  },
+  "controls": {
+    "2021": {
+      "sections": {
+        "reported_total": 1018,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 16418,
+        "all_enrollments_upper_bound": null
+      },
+      "subsections": {
+        "reported_total": 278,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 4520,
+        "all_enrollments_upper_bound": null
+      }
+    },
+    "2022": {
+      "sections": {
+        "reported_total": 1024,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 16134,
+        "all_enrollments_upper_bound": null
+      },
+      "subsections": {
+        "reported_total": 266,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 4024,
+        "all_enrollments_upper_bound": null
+      }
+    },
+    "2023": {
+      "sections": {
+        "reported_total": 1110,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 18378,
+        "all_enrollments_upper_bound": null
+      },
+      "subsections": {
+        "reported_total": 269,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 4622,
+        "all_enrollments_upper_bound": null
+      }
+    },
+    "2024": {
+      "sections": {
+        "reported_total": 1098,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 18218,
+        "all_enrollments_upper_bound": null
+      },
+      "subsections": {
+        "reported_total": 271,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 4670,
+        "all_enrollments_upper_bound": null
+      }
+    },
+    "2025": {
+      "sections": {
+        "reported_total": 1162,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 18638,
+        "all_enrollments_upper_bound": null
+      },
+      "subsections": {
+        "reported_total": 272,
+        "complete_bands_and_total": true,
+        "visible_bands": 7,
+        "all_enrollments_lower_bound": 4802,
+        "all_enrollments_upper_bound": null
+      }
+    }
+  }
+}

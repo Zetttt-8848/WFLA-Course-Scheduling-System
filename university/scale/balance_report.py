@@ -15,8 +15,8 @@ from ..campus.protocol import digest
 from ..reports import export_book
 
 
-def across(key,arm,item,old):
-    x,d,ref,plan,a=inspect(key,arm,item)
+def across(key,arm,item,old,guard=False):
+    x,d,ref,plan,a=inspect(key,arm,item,guard)
     reg=old["registration"]
     check(reg["manifest"]==manifest(d) and reg["reference_hash"]==digest(ref["witness"])
           and reg["control"]==d["counterfactual"],"Prior study does not have exactly the same input")
@@ -35,10 +35,15 @@ def across(key,arm,item,old):
         check(not metrics["original"]["student"]["lost"] and
               metrics["redesign1"]["student"]["paired"]+metrics["redesign1"]["student"]["gained"]==x["K"],
               "Mismatched student cohort")
+        if guard:
+            check(not metrics["redesign1"]["student"]["lost"] and
+                  not metrics["redesign1"]["student"]["metrics"]["peak"]["increased"] and
+                  not metrics["original"]["student"]["metrics"]["peak"]["increased"],
+                  "Lost person or worsened peak")
     return x,y,a,b,ref["ledger"]["audit"],metrics
 
 
-def tabulate(dest):
+def tabulate(dest,guard=False):
     dest=Path(dest)
     dest.mkdir(exist_ok=True,parents=True)
     prefix=["学校","改时条件"]
@@ -56,15 +61,19 @@ def tabulate(dest):
     measures=[prefix+["比较基准","身份","指标","原活跃","新活跃","共同","新活跃者","退出活跃","数值上升","数值下降"]+
               [s+" "+k for s in ("原活跃","新活跃","共同原","共同新","配对差值") for k in spread_keys]]
     totals={arm:Counter() for arm in DESIGN["arms"]}
+    protections=[prefix+["原始 K","第一轮 K","保护后 K","无人员保护上界","保留第一轮完整者时上界",
+                  "达到人员保护上界","保护导致上界下降","必需实验班","无需超标的人数","必然超标的原完整者",
+                  "实际超过 150","第一轮后失配","共同学生恶化","共同教师恶化","首个目标状态","阶段数"]]
     groupcount=0
-    with (dest/"balanced-groups.csv").open("w",newline="",encoding="utf-8-sig") as f:
+    stem="protected" if guard else "balanced"
+    with (dest/(stem+"-groups.csv")).open("w",newline="",encoding="utf-8-sig") as f:
         writer=csv.writer(f)
         writer.writerow(prefix+["维度","分组","年级","N","原 K","第一轮 K","第二轮 K","新过线","原过线",
                       "第一轮过线","无先修","无兼容时段","有组合未分配","上界","上界不足"])
         for key in schools():
             past=release1(key)
-            for arm,item in released(key).items():
-                x,y,a,b,start,metrics=across(key,arm,item,past[arm])
+            for arm,item in released(key,guard).items():
+                x,y,a,b,start,metrics=across(key,arm,item,past[arm],guard)
                 before=x["changes"]
                 m=item["manifest"]
                 r=item["result"]
@@ -84,6 +93,13 @@ def tabulate(dest):
                     continue
                 p=x["comfort"]
                 q=log["capacity"]
+                if guard:
+                    alt=metrics["redesign1"]
+                    protections.append(cols+[start["K"],y["K"],a["K"],q["max_K"],p["restricted_upper"],
+                          p["reached_restricted_upper"],q["max_K"]-p["restricted_upper"],str(p["constrained_slots"]),
+                          q["can_stay_cool"],q["forced_protected_peak"],p["hot"],alt["student"]["lost"],
+                          alt["student"]["metrics"]["peak"]["increased"],alt["instructor"]["metrics"]["peak"]["increased"],
+                          log["stages"][0]["status"] if log["stages"] else None,len(log["stages"])])
                 caps.append(cols+[x["N"],x["K"],x["bounds"]["room_lab_seats_upper"],q["compatible"],q["max_K"],
                     p["service_proven"],str(q["by_band"]),str(q["tail_segments"]),p["hot_floor"],p["hot"],p["hot_proven"],
                     p["protected_hot"],before["sharp_minimum_rooms"] if arm=="combined" else None,
@@ -143,15 +159,23 @@ def tabulate(dest):
            ["时段","delay 只延迟两段选修，combined 用紧缺预算另补同类实验室至下界，同时延迟选修。"],
            ["负荷",f"peak 为有效教学日最高课堂分钟。超标指超过 {TARGET} 分钟，不代表实际难度或作业。"],
            ["统计","days 为有课日数，components 为获配组件或执教班次数。活跃教师与学生分别计算，个人变化只比较交集。"],
-           ["组别",f"balanced-groups.csv 共 {groupcount:,} 组。分组有重叠，不能将缺口直接相加成人数。"],
+           ["组别",f"{stem}-groups.csv 共 {groupcount:,} 组。分组有重叠，不能将缺口直接相加成人数。"],
            ["分数","所有组距整数目标的正缺额平方分别除以 N 再求和。交换前后仅用于度量平手处理。"],
            ["限制","上界取每方向可行人数，按班额拆分后取前若干段。下界忽略其他人的竞争，未达界不证明失败。"]]
-    export_book(dest/"balance.xlsx",{"使用说明":notes,"同预算汇总":total,"逐校服务":service,
-                                     "上界与峰值":caps,"分组与公平性":groups,"全体与配对":measures})
+    tables={"使用说明":notes,"同预算汇总":total,"逐校服务":service,
+            "上界与峰值":caps,"分组与公平性":groups,"全体与配对":measures}
+    if guard:
+        tables["完整者保护"]=protections
+        notes.append(["第三轮","本次保护第一轮所有完整获配者。超标只有在该人没有其他时段可避免时才允许。"])
+        for rows in tables.values():
+            rows[0]=[name.replace("第二轮","第三轮").replace("原完整者超标","第一轮完整者超标") for name in rows[0]]
+    export_book(dest/("protected.xlsx" if guard else "balance.xlsx"),tables)
     return total
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,default=Path("output/research/scale"))
-    print(tabulate(parser.parse_args().out))
+    parser.add_argument("--guard",action="store_true")
+    args=parser.parse_args()
+    print(tabulate(args.out,args.guard))

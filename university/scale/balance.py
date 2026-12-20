@@ -54,7 +54,7 @@ def _concentrated(d):
     return evaluate
 
 
-def _model(d,prior):
+def _model(d,prior,*,personal=False):
     model=cp_model.CpModel()
     high=_concentrated(d)
     by=Counter()
@@ -74,7 +74,8 @@ def _model(d,prior):
         if protected:
             check(bool(paths),"Previous entry has no route")
             protected_n+=n
-        if any(not high(r) for r in paths):
+        can_reduce=any(not high(r) for r in paths)
+        if can_reduce:
             cool+=n
         elif protected:
             forced_hot+=n
@@ -83,6 +84,8 @@ def _model(d,prior):
             x=model.new_int_var(0,n,"flow")
             xs.append(x)
             if high(route):
+                if personal and can_reduce:
+                    model.add(x==0)
                 excessive.append(x)
                 if protected:
                     old.append(x)

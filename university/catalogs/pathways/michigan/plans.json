@@ -1,0 +1,893 @@
+{
+  "schema": "michigan-economics-plans-v1",
+  "school_id": "umich.edu",
+  "program_id": "umich.edu/p/1e7657a0bcf3b61f9dfe",
+  "sources": {
+    "paths": {
+      "url": "https://lsa.umich.edu/content/dam/econ-assets/Econdocs/SAMPLE%20PATHS%20THROUGH%20THE%20MAJOR%201.pdf",
+      "accessed": "2026-12-20",
+      "locator": "pp. 1-2, six year x term grids, notes",
+      "edition": null,
+      "sha256": "98c25e539f1c36a14e539de384099e5497bd260739a877260eb48f4c03e9ad32",
+      "method": "public_pdf"
+    },
+    "annual": {
+      "url": "https://lsa.umich.edu/content/dam/lsa-site-assets/documents/saa-documents/course-bulletin/LSA-Bulletin-2025-26.pdf",
+      "accessed": "2026-12-20",
+      "locator": "pp. 285-288 Winter 2026 economics major, 682, 684-5, 734-5, 805 course entries",
+      "edition": "2025-26",
+      "sha256": "5667d12006823003a3ae10d8e75f01340924bc607a3cb283921ce048a493bcf4",
+      "method": "public_pdf"
+    },
+    "scope": {
+      "url": "https://lsa.umich.edu/econ/undergraduates/requirements-for-the-major-and-minor.html",
+      "accessed": "2026-12-20",
+      "locator": "Paths Through the Major in Economics",
+      "edition": null,
+      "sha256": null,
+      "method": "public_page_manual_review"
+    },
+    "next": {
+      "url": "https://lsa.umich.edu/lsa/academics/majors-minors/economics-major.html",
+      "accessed": "2026-12-20",
+      "locator": "Prerequisites, Requirements, Residency, Honors, effective Winter 2027",
+      "edition": "Winter 2027",
+      "sha256": null,
+      "method": "public_page_manual_review"
+    }
+  },
+  "rules": {
+    "shared": {
+      "sources": [
+        "annual",
+        "next"
+      ],
+      "effective_versions": [
+        "Winter 2026",
+        "Winter 2027"
+      ],
+      "prereqs_min_grade": "C",
+      "declaration_major_gpa_min": 2.0,
+      "major_credits_min": 30,
+      "before_declaration_all_of": [
+        "ECON 101",
+        "ECON 102",
+        "MATH 115"
+      ],
+      "math_115_substitutes": [
+        "ECON 210",
+        "MATH 116",
+        "MATH 121",
+        "MATH 156",
+        "MATH 185",
+        "MATH 186",
+        "MATH 205",
+        "MATH 215",
+        "MATH 276",
+        "MATH 285",
+        "MATH 295",
+        "MATH 296"
+      ],
+      "not_substitutes": {
+        "ECON 101": [
+          "ECON 101X"
+        ],
+        "ECON 102": [
+          "ECON 102X"
+        ],
+        "MATH 115": [
+          "MATH 120"
+        ]
+      },
+      "theory_all": [
+        "ECON 401",
+        "ECON 402"
+      ],
+      "theory_recommended_order": [
+        "ECON 401",
+        "ECON 402"
+      ],
+      "core_min_grade": "C-",
+      "statistics_one_of": {
+        "basic": [
+          "DATASCI 101",
+          "STATS 206",
+          "STATS 250",
+          "STATS 280"
+        ],
+        "intermediate": [
+          "STATS 426",
+          "ECON 451"
+        ],
+        "advanced": [
+          "ECON 453"
+        ]
+      },
+      "econometrics_one_of": {
+        "basic": [
+          "ECON 251"
+        ],
+        "intermediate": [
+          "ECON 452"
+        ],
+        "advanced": [
+          "ECON 454"
+        ]
+      },
+      "planning_prerequisites": {
+        "ECON 451": [
+          "MATH 116"
+        ],
+        "ECON 453": [
+          "MATH 215",
+          "MATH 217"
+        ]
+      },
+      "elective_credits": {
+        "min": 15,
+        "levels": [
+          300,
+          400
+        ],
+        "department": "ECON",
+        "advanced_min": 9,
+        "advanced_level": 400,
+        "advanced_requisite_any": [
+          "ECON 401",
+          "ECON 402"
+        ],
+        "advanced_on_ann_arbor_min": 4
+      },
+      "ann_arbor_required": [
+        "ECON 401",
+        "ECON 402"
+      ],
+      "off_campus_advance_review": true
+    },
+    "honors_delta_only": {
+      "annual": {
+        "effective": "Winter 2026",
+        "ECON 497": {
+          "terms": 1
+        }
+      },
+      "next": {
+        "effective": "Winter 2027",
+        "ECON 497": {
+          "credits": 1
+        },
+        "ECON 495": {
+          "required": true
+        }
+      }
+    },
+    "sample_key": {
+      "source": "paths",
+      "3E": {
+        "level": 300
+      },
+      "4E": {
+        "level": 400,
+        "enforced_prerequisite": "ECON 401"
+      },
+      "3E*": {
+        "level": 300,
+        "advance_approval": true,
+        "transfer_abroad": true
+      },
+      "annual_sequence": [
+        "basic",
+        "intermediate"
+      ],
+      "may_be_less_frequent": [
+        "advanced"
+      ]
+    }
+  },
+  "listing_credits": {
+    "ECON 101": {
+      "source": "annual",
+      "page": 682,
+      "full_term": 4,
+      "half_term": 3
+    },
+    "ECON 102": {
+      "source": "annual",
+      "page": 682,
+      "full_term": 4,
+      "half_term": 3
+    },
+    "ECON 251": {
+      "source": "annual",
+      "page": 682,
+      "full_term": 4,
+      "half_term": null
+    },
+    "ECON 401": {
+      "source": "annual",
+      "page": 684,
+      "full_term": 4,
+      "half_term": null
+    },
+    "ECON 402": {
+      "source": "annual",
+      "page": 684,
+      "full_term": 4,
+      "half_term": null
+    },
+    "ECON 451": {
+      "source": "annual",
+      "page": 685,
+      "full_term": 4,
+      "half_term": null
+    },
+    "ECON 452": {
+      "source": "annual",
+      "page": 685,
+      "full_term": 4,
+      "half_term": null
+    },
+    "MATH 115": {
+      "source": "annual",
+      "page": 734,
+      "full_term": 4,
+      "half_term": null
+    },
+    "MATH 116": {
+      "source": "annual",
+      "page": 734,
+      "full_term": 4,
+      "half_term": null
+    },
+    "MATH 215": {
+      "source": "annual",
+      "page": 735,
+      "full_term": 4,
+      "half_term": null
+    },
+    "MATH 217": {
+      "source": "annual",
+      "page": 735,
+      "full_term": 4,
+      "half_term": null
+    },
+    "STATS 250": {
+      "source": "annual",
+      "page": 805,
+      "full_term": 4,
+      "half_term": null
+    },
+    "ECON 453": null,
+    "ECON 454": null
+  },
+  "examples": [
+    {
+      "id": "basic",
+      "page": 1,
+      "pair": 1,
+      "sequence_label": "basic",
+      "terms": [
+        {
+          "year": 1,
+          "season": "fall",
+          "items": [
+            {
+              "code": "MATH 115"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 1,
+          "season": "winter",
+          "items": [
+            {
+              "code": "STATS 250"
+            },
+            {
+              "code": "ECON 101"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 251"
+            },
+            {
+              "code": "ECON 102"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "winter",
+          "items": [
+            {
+              "code": "ECON 401"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 402"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "winter",
+          "items": [
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "fall",
+          "items": [
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "winter",
+          "items": [
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        }
+      ]
+    },
+    {
+      "id": "intermediate",
+      "page": 1,
+      "pair": 2,
+      "sequence_label": "intermediate",
+      "terms": [
+        {
+          "year": 1,
+          "season": "fall",
+          "items": [
+            {
+              "code": "MATH 115"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 1,
+          "season": "winter",
+          "items": [
+            {
+              "code": "MATH 116"
+            },
+            {
+              "code": "ECON 101"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 451"
+            },
+            {
+              "code": "ECON 102"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "winter",
+          "items": [
+            {
+              "code": "ECON 452"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 401"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "winter",
+          "items": [
+            {
+              "code": "ECON 402"
+            },
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "fall",
+          "items": [
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "winter",
+          "items": [
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "page": 1,
+      "pair": 3,
+      "sequence_label": "advanced",
+      "terms": [
+        {
+          "year": 1,
+          "season": "fall",
+          "items": [
+            {
+              "code": "MATH 116"
+            },
+            {
+              "code": "ECON 101"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 1,
+          "season": "winter",
+          "items": [
+            {
+              "code": "MATH 215"
+            },
+            {
+              "code": "ECON 102"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 401"
+            },
+            {
+              "code": "MATH 217"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "winter",
+          "items": [
+            {
+              "code": "ECON 402"
+            },
+            {
+              "code": "ECON 453"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 454"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "winter",
+          "items": [
+            {
+              "elective": "3E"
+            },
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "fall",
+          "items": [
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "winter",
+          "items": [
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        }
+      ]
+    },
+    {
+      "id": "junior_semester_abroad",
+      "page": 2,
+      "pair": 1,
+      "sequence_label": null,
+      "terms": [
+        {
+          "year": 1,
+          "season": "fall",
+          "items": [
+            {
+              "code": "MATH 115"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 1,
+          "season": "winter",
+          "items": [
+            {
+              "code": "STATS 250"
+            },
+            {
+              "code": "ECON 101"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 251"
+            },
+            {
+              "code": "ECON 102"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "winter",
+          "items": [
+            {
+              "code": "ECON 401"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 402"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "winter",
+          "items": [],
+          "abroad": true
+        },
+        {
+          "year": 4,
+          "season": "fall",
+          "items": [
+            {
+              "elective": "4E"
+            },
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "winter",
+          "items": [
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        }
+      ]
+    },
+    {
+      "id": "junior_year_abroad",
+      "page": 2,
+      "pair": 2,
+      "sequence_label": null,
+      "terms": [
+        {
+          "year": 1,
+          "season": "fall",
+          "items": [
+            {
+              "code": "MATH 115"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 1,
+          "season": "winter",
+          "items": [
+            {
+              "code": "MATH 116"
+            },
+            {
+              "code": "ECON 101"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 451"
+            },
+            {
+              "code": "ECON 102"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "winter",
+          "items": [
+            {
+              "code": "ECON 452"
+            },
+            {
+              "code": "ECON 401"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "fall",
+          "items": [
+            {
+              "elective": "3E*"
+            }
+          ],
+          "abroad": true
+        },
+        {
+          "year": 3,
+          "season": "winter",
+          "items": [],
+          "abroad": true
+        },
+        {
+          "year": 4,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 402"
+            },
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "winter",
+          "items": [
+            {
+              "elective": "4E"
+            },
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        }
+      ]
+    },
+    {
+      "id": "late_start_or_junior_transfer",
+      "page": 2,
+      "pair": 3,
+      "sequence_label": null,
+      "terms": [
+        {
+          "year": 1,
+          "season": "fall",
+          "items": [],
+          "abroad": false
+        },
+        {
+          "year": 1,
+          "season": "winter",
+          "items": [],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 101"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 2,
+          "season": "winter",
+          "items": [
+            {
+              "code": "ECON 102"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "fall",
+          "items": [
+            {
+              "code": "ECON 401"
+            },
+            {
+              "code": "STATS 250"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 3,
+          "season": "winter",
+          "items": [
+            {
+              "code": "ECON 402"
+            },
+            {
+              "code": "ECON 251"
+            },
+            {
+              "elective": "3E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "fall",
+          "items": [
+            {
+              "elective": "3E"
+            },
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        },
+        {
+          "year": 4,
+          "season": "winter",
+          "items": [
+            {
+              "elective": "4E"
+            },
+            {
+              "elective": "4E"
+            }
+          ],
+          "abroad": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "directory": 128,
+    "linked_directory_ids": 1,
+    "example_count": 6,
+    "years_shown": 4,
+    "term_cells": 48,
+    "term_cells_with_codes": 30,
+    "terms_abroad": 3,
+    "empty_cells": 2,
+    "items": 75,
+    "course_occurrences": 45,
+    "different_codes": 14,
+    "known_credit_codes": 12,
+    "occurrences_with_credit": 43,
+    "elective_markers": {
+      "3E": 11,
+      "4E": 18,
+      "3E*": 1
+    },
+    "plans_with_numbered_course_each_year": 0,
+    "modeled_programs": null,
+    "tested_programs": null
+  }
+}
