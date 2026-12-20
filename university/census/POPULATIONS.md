@@ -10,7 +10,7 @@ python -B -m university.census.cds_extension verify
 
 工作簿保留六张表。长表每行表示一处统计坐标，包含域名、秋季年份、校方时点或日期依据、表、学院或行标签、指标、值、单位、空值状态、来源位置、查阅日及链接。原件索引按链接对应到来源清单和 SHA-256。统计校方人数和任命，未转化为有需求的学生、专业授课人数或可用工时。逐校状态的数值格与空白格仅指已展开的表格，无法获得整份资料时格数不填，避免把未查到的报告当作观察到零人。
 
-当前展开 [MIT 和 Georgia Tech](README.md)、[CDS 与 UC](CROSS_SCHOOL.md)、[校内分项](DETAIL.md)、[跨年和任命表](CAMPUS_REPORTS.md)、本批五校及[校方表格补充核读](REVIEW.md)。共 41 校、68 个来源的 3,468 个坐标，其中 2,798 格有数值，670 格原表为空或未列。分项、合计和交叉核对可能呈现同一群体，勿对整个数值列求和。41 校有至少一种学生统计，37 校另有人员统计。覆盖范围可能限于单一学院、校区或项目。完整专业与年级覆盖仍未知。跨校比较另有 [IPEDS 报告单位数据](institutions.json)。
+当前展开 [MIT 和 Georgia Tech](README.md)、[CDS 与 UC](CROSS_SCHOOL.md)、[校内分项](DETAIL.md)、[跨年和任命表](CAMPUS_REPORTS.md)、本批五校、[校方表格补充核读](REVIEW.md)及[四校不同统计期](PERIODS.md)。共 41 校、72 个来源的 3,593 个坐标，其中 2,923 格有数值，670 格原表为空或未列。分项、合计和交叉核对可能呈现同一群体，勿对整个数值列求和。41 校均有学生与人员统计，期别未必一致。数字年份表示秋季，AY 表示学年，FY 表示财年。覆盖范围可能限于单一学院、校区或项目。完整专业与年级覆盖仍未知。跨校比较另有 [IPEDS 报告单位数据](institutions.json)。
 
 ## CDS 新增材料
 
@@ -32,4 +32,4 @@ Penn 的 B1 脚注明列统计范围，只包含传统项目的学位生。B2 �
 python -B -m university.census.cds_extension replay --cache tmp/census/cds_extension
 ~~~
 
-统一进度表由 populations.progress_rows() 补充本批、campus_reports 及 review 的 32 条记录，仅表示 real_partial 统计旁证。其他既有批次继续由 university.inventory 生成。
+统一进度表由 populations.progress_rows() 补充本批、campus_reports、review 及 periods 的 40 条记录，仅表示 real_partial 统计旁证。其他既有批次继续由 university.inventory 生成。

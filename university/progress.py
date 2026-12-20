@@ -13,6 +13,7 @@ from .pathways import progress_rows as study_plans
 from .trials.registry import progress_rows as trial_registry
 from .census.populations import progress_rows as campus_sources
 from .observations.review import progress_rows as timed_evidence
+from .policies.travel import progress_rows as travel_evidence
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -46,6 +47,8 @@ def records():
     for raw in campus_sources():
         yield row(**raw)
     for raw in timed_evidence():
+        yield row(**raw)
+    for raw in travel_evidence():
         yield row(**raw)
     for raw in counterexamples():
         yield row(**raw)

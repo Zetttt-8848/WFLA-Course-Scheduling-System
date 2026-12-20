@@ -5,7 +5,7 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from . import campus_reports, cds, cds_extension, detail, review, uc
+from . import campus_reports, cds, cds_extension, detail, periods, review, uc
 from .source import read
 
 
@@ -51,6 +51,7 @@ def progress_rows():
                    status="reference_only", blocker="not_term_enrollment_requests",
                    artifact_path="university/census/cds_extension.json")
     yield from review.progress_rows()
+    yield from periods.progress_rows()
 
 
 def source(row, series, basis, *, link=None):
@@ -283,13 +284,32 @@ def reviewed_rows():
                     yield record
 
 
+def period_rows():
+    reports = periods.period_rows()
+    periods.verify(reports)
+    for report in reports:
+        for panel in report["panels"]:
+            term = panel["term"]
+            ref = source(report, report["series"], term)
+            # Do not convert an academic/fiscal year to a fall census.
+            period = int(term[:4]) if term.endswith("-fall") else term
+            for label, cells in panel["rows"].items():
+                for field, value in zip(panel["columns"], cells, strict=True):
+                    record = cell(ref, period, panel["subject"], panel["table"], label, panel["table"],
+                                  field, value, panel["locator"], panel["note"])
+                    if not report["raw_sha256"]:
+                        record["status"] = "校表核读，原件未锁定"
+                    yield record
+
+
 def observations():
-    for series in (mit_rows, georgia_rows, cds_rows, uc_rows, detail_rows, report_rows, reviewed_rows):
+    for series in (mit_rows, georgia_rows, cds_rows, uc_rows, detail_rows, report_rows, reviewed_rows,
+                   period_rows):
         yield from series()
 
 
 FIELDS = {
-    "school_id": "school_id", "year": "秋季年份", "group": "学生或教师", "panel": "分表",
+    "school_id": "school_id", "year": "秋季年份或原报告期", "group": "学生或教师", "panel": "分表",
     "unit": "学院或原表行", "item": "项目或指标", "field": "列或统计项", "value": "数值",
     "metric": "单位", "status": "证据", "series": "系列", "basis": "原表日期依据",
     "locator": "原表定位", "notes": "对象与限制", "retrieved": "提取日 UTC", "url": "校方原表",
@@ -298,6 +318,9 @@ FIELDS = {
 
 def reference_index():
     refs = {}
+    for item in periods.period_rows():
+        refs[item["url"]] = (item["raw_sha256"], "periods.json", item["url"], None,
+                             "文件" if item["raw_sha256"] else "人工核读，未锁原件")
     for item in read("review.json"):
         refs[item["url"]] = (item["raw_sha256"], "review.json", item["url"], None,
                              "文件" if item["raw_sha256"] else "人工核读，未锁原件")
@@ -352,7 +375,7 @@ def coverage(rows):
 
         def years(category):
             dates = {r["year"] for r in numeric if r["group"] == category and not r["series"].startswith("CDS")}
-            return "、".join(str(d) for d in sorted(dates)) or "尚未提取"
+            return "、".join(sorted(str(d) for d in dates)) or "尚未提取"
 
         cds_note = gaps[school]["limitation"] if school in gaps else "已核 B1 和 I1A"
         reviewed = {r["panel"] for r in group if r["series"] == "CDS 核读 2025–26"}
@@ -372,7 +395,7 @@ def as_sheets(rows):
         "使用说明": [
             ["主题", "阅读方法"],
             ["范围", "本工作簿只展开校方统计。全校统一基线由 IPEDS 2024 暂定版另行核对。"],
-            ["筛选", "先选学校、秋季年份和分表，再选学院、项目或列。不得把合计、分项与不同来源重复相加。"],
+            ["筛选", "先选学校、统计期和分表，再选学院、项目或列。数字年份代表秋季，AY 为学年，FY 为财年。不可对合计、分项与不同来源重复相加。"],
             ["逐校状态", "校方数值与空格仅计长表中的单元格，不代表实际学生数或覆盖率。校方表未核不等于学校没有公布。"],
             ["空白", "空白或未列保留空值。明示的零保留数字 0。右侧的日期依据区分报表日与统计截点。"],
             ["口径", "MIT 第二专业为登记，Tufts 合聘按院内统计，另有去重合计。UPenn B1 仅传统学位项目。"],
@@ -382,7 +405,7 @@ def as_sheets(rows):
             ["限制", "人数不能直接推定选课需求、任课人数或可用工时。未知项需在授权范围内另行核对。"],
         ],
         "逐校状态": [
-            ["school_id", "机构", "UNITID", "2025–26 CDS", "其他学生校表秋季", "其他人员校表秋季",
+            ["school_id", "机构", "UNITID", "2025–26 CDS", "其他学生校表期别", "其他人员校表期别",
              "数值格数", "空白格数", "个人共选需求", "专业实际任课人数", "教师可用工时", "完整需求分母 N"],
             *coverage(rows),
         ],
