@@ -90,3 +90,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [教学工作量与共选分母工作簿](census/faculty_detail/extension/activity_report.md)可用 `python -m university.census.faculty_detail.extension.activity_report` 生成。22 个工作表同时保留学期、计数对象和原表差异。
 
 [USC Viterbi 2026 年分表](catalogs/pathways/viterbi26/README.md)逐格转录 33 张本科培养图，并把与旧版可对照的 991 个位置、35 项规则线索和待核差异整理到同一工作簿。
+
+[Vanderbilt 文理学院](catalogs/pathways/vanderbilt/README.md)将 46 个专业与 58 份制度和方向资料逐项对应，保留旧版 AXLE 样图。[USC 逐班校历](policies/USC_DIALOGS.md)已核对首批六门 CSCI 的 47 个班号，实际出勤和联选限制仍待核。
