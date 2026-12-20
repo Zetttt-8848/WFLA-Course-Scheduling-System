@@ -88,3 +88,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [UCLA 历史样表](catalogs/pathways/tassels/README.md)覆盖 36 个目录条目，分列三年和四年路径。4 个学分异常案例仍在核查表内。[UC Irvine EASE](census/faculty_detail/extension/irvine_ease.md)区分有优先注册的首年组合、历史分组和学校公布的分组人数上限。
 
 [教学工作量与共选分母工作簿](census/faculty_detail/extension/activity_report.md)可用 `python -m university.census.faculty_detail.extension.activity_report` 生成。22 个工作表同时保留学期、计数对象和原表差异。
+
+[USC Viterbi 2026 年分表](catalogs/pathways/viterbi26/README.md)逐格转录 33 张本科培养图，并把与旧版可对照的 991 个位置、35 项规则线索和待核差异整理到同一工作簿。

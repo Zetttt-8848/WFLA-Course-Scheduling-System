@@ -58,6 +58,7 @@ from .trials import intake
 from .trials import expansion
 from .trials import reserve
 from .catalogs.pathways.viterbi import records as viterbi
+from .catalogs.pathways.viterbi26 import records as viterbi26
 from .catalogs.pathways.union import coverage as cumulative
 from .policies import emory,usc
 from .policies import usc_cases
@@ -273,7 +274,7 @@ def records():
                    usc_cases, usc_census, grainger, term_tables, e12, michigan_pair, wharton_sections,
                    reserve, wharton, mit_ocw, course_cases, unc_activity, evidence_union, unc_supervision,
                    callup, northwestern_enrollment, cornell_cohort, emory_degrees, expanded_degrees,
-                   san_diego, usc_campus, brown_overlap, irvine_ease, tassels):
+                   san_diego, usc_campus, brown_overlap, irvine_ease, tassels, viterbi26):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in evidence_union.progress_rows("campus"):
