@@ -1,0 +1,84 @@
+{
+  "as_of": "2026-12-19",
+  "original": {
+    "US-Undergraduate-Explorer.html": "bb6ab5cb71b0c0451d4db5e5c700de9c28f963b47f6658b063a834868b00b2fb",
+    "US-Undergraduate-Research-Kit.zip": "2c3231e0a0ae4b0871824443a1a458e697b823860b439bde472033de84928208",
+    "US-Undergraduate-Scheduling-2026.xlsx": "4ef051cc037a69ecdf52deeec45a13352ebccc8b2debffd8078cef1b272db87d"
+  },
+  "cases": {
+    "cases_15_3.csv": "ba9eeb9b82b1de6a0e54ec91fb2ada7c4c9046e0bcd6829d58e3cd26c74f82fd",
+    "cases_15_4.csv": "1be153da864a4c4a950ae9f753dae96e8b731d6eec92be673f8c9c68c3603489",
+    "cases_39_3.csv": "08300c49f9f75fd9ce658c00b6cda56c8bb75866091012ba1106d1ac1d56cf66",
+    "cases_39_4.csv": "070a1bdfc1c7a7b7f780653b5919abfb4c9eae5730a343e93af7735311ab8432"
+  },
+  "benchmark": [
+    {
+      "id": 15,
+      "fields": [
+        "CS",
+        "ECON",
+        "MATH"
+      ],
+      "pool": [
+        23,
+        27,
+        32
+      ],
+      "cases": 19872,
+      "baseline": 14514,
+      "success": 15434
+    },
+    {
+      "id": 15,
+      "fields": [
+        "CS",
+        "ECON",
+        "MATH",
+        "BIOMG"
+      ],
+      "pool": [
+        23,
+        27,
+        32,
+        13
+      ],
+      "cases": 258336,
+      "baseline": 133099,
+      "success": 151779
+    },
+    {
+      "id": 39,
+      "fields": [
+        "CS",
+        "ECON",
+        "MATH"
+      ],
+      "pool": [
+        12,
+        8,
+        11
+      ],
+      "cases": 1056,
+      "baseline": 871,
+      "success": 1012
+    },
+    {
+      "id": 39,
+      "fields": [
+        "CS",
+        "ECON",
+        "MATH",
+        "MCB"
+      ],
+      "pool": [
+        12,
+        8,
+        11,
+        10
+      ],
+      "cases": 10560,
+      "baseline": 6671,
+      "success": 8888
+    }
+  ]
+}

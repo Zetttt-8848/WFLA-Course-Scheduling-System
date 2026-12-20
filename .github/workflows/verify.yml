@@ -1,7 +1,7 @@
 name: Verify local toolkit
 on:
   push:
-    branches: [main]
+    branches: [main, codex/top40-undergrad-scheduling]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -35,5 +35,7 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: node --test tests/corridor.test.mjs
       - run: python -m pytest -q
+      - run: python -m university.baseline.replay
+      - run: node university/baseline/verify.cjs
       - run: python scenario/replay.py
       - run: python -m wfla.room_swap --demo

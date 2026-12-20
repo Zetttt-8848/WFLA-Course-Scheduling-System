@@ -1,0 +1,40 @@
+{
+  "columns": [
+    "id",
+    "subject",
+    "course",
+    "ref",
+    "section",
+    "type",
+    "days",
+    "start",
+    "end",
+    "first",
+    "last",
+    "note"
+  ],
+  "urls": {
+    "15/CS": "https://classes.cornell.edu/browse/roster/FA26/subject/CS",
+    "15/ECON": "https://classes.cornell.edu/browse/roster/FA26/subject/ECON",
+    "15/MATH": "https://classes.cornell.edu/browse/roster/FA26/subject/MATH",
+    "15/BIOMG": "https://classes.cornell.edu/browse/roster/FA26/subject/BIOMG",
+    "39/CS": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/CS.xml?mode=cascade",
+    "39/ECON": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/ECON.xml?mode=cascade",
+    "39/MATH": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/MATH.xml?mode=cascade",
+    "39/MCB": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/MCB.xml?mode=cascade",
+    "32/CSCI-UA": "https://cs.nyu.edu/dynamic/courses/schedule/?semester=fall_2026",
+    "41/MTH": "https://math.wfu.edu/semester-schedule/"
+  },
+  "other": [
+    {
+      "id": 32,
+      "scope": "2026 秋纽约大学计算机系课表仅取 CSCI-UA，排除研究生及其他前缀、3 个已取消班。保留线上班和习题课，合列课只计一次。共 88 班 88 条，ref 为括号内班号。",
+      "url": "https://bulletins.nyu.edu/undergraduate/arts-science/courses/csci-ua/"
+    },
+    {
+      "id": 41,
+      "scope": "2026 秋维克森林大学数学系课表仅取本科目录列出的 MTH 课程，排除 16 个 600/700 段班。合列 STA 课只计一次。共 60 班 61 条，112-E 分两条，104 的 Fall 1、Fall 2 分别计班，未推算起止日期。",
+      "url": "https://bulletin.wfu.edu/undergraduate/departments-programs/mathematics/"
+    }
+  ]
+}

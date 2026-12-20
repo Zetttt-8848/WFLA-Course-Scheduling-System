@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>美国本科课程图谱 · 2026 秋</title>
+<style>
+:root{--ink:#152f3d;--teal:#00695e;--green:#dbeee8;--muted:#536872;--line:#dce3df;--paper:#fff;--bg:#f4f6f3;--orange:#a74b24;--sand:#fff0e3;--navh:73px;--r:15px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ol,ul,figure{margin:0}h1,h2,h3{line-height:1.35}h1{font-size:28px;letter-spacing:-.04em}h2{font-size:18px}h3{font-size:15px}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select,summary{cursor:pointer}button{padding:0;background:none;border:0}button:disabled{opacity:.45;cursor:default}a{color:var(--teal);text-underline-offset:3px}a:hover{color:#002e27}
+[hidden]{display:none!important}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+:focus-visible{outline:3px solid #b55517;outline-offset:3px}
+.flex,.line,.act,.link,.title,.nav button,.btn,.tag{display:flex;align-items:center;gap:8px}.line{justify-content:space-between}.act{flex-wrap:wrap}.link,.tag{display:inline-flex;gap:3px;font-size:12px;white-space:nowrap}.link{font-weight:600;min-height:26px;text-decoration:none}.link:hover{text-decoration:underline}.link svg{width:14px;height:14px}
+.tag{border-radius:4px;color:var(--teal);background:#e6f4ef;padding:2px 7px;font-weight:600}.tag.std{color:#864717;background:var(--sand)}
+.muted,.hint,small{color:var(--muted)}.hint{font-size:13px}small{font-size:12px}.num,.eyebrow,.code{font-family:Consolas,Menlo,monospace}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:.1em;font-weight:700}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:8}
+.wrap{width:min(1376px,100%);margin:auto;padding:0 34px}
+.top{height:calc(var(--navh) - 1px);display:flex;align-items:center;gap:clamp(22px,6vw,102px)}
+.brand{display:flex;align-items:center;gap:11px;line-height:1.24}.brand strong{font-size:18px;letter-spacing:.02em}.brand .eyebrow{display:block;font-size:10px;letter-spacing:.17em;margin-top:4px}.logo{width:39px;height:39px;stroke:none}
+.nav{display:flex;gap:28px;align-self:stretch}.nav button{position:relative;padding:0 4px;font-size:15px;font-weight:600;color:var(--muted)}.nav button[aria-pressed=true]{color:var(--teal)}.nav button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:0;right:0;background:currentColor;height:3px;border-radius:3px 3px 0 0}.nav button:hover{color:var(--teal)}
+.about{margin-left:auto;color:var(--muted);font-size:13px}.about:hover{color:var(--teal)}
+main{padding-top:25px!important;padding-bottom:30px!important}.layout{display:grid;grid-template-columns:271px minmax(0,1fr);gap:22px;align-items:start}
+.panel,.side{padding:21px 24px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 4px #17312603;min-width:0;overflow-wrap:anywhere}
+.stack{display:grid;gap:16px;min-width:0}.side{position:sticky;top:calc(var(--navh) + 24px);padding:0;max-height:calc(100dvh - var(--navh) - 48px);display:flex;flex-direction:column;overflow:hidden}
+.filter{padding:18px 16px 13px;border-bottom:1px solid #e8ecea}.filter h2{font-size:16px}
+.search{position:relative;margin:13px 0 9px}.search svg{position:absolute;left:12px;top:12px;color:var(--muted)}
+input,select{background:#fff;border:1px solid #c9d5d0;border-radius:8px;padding:8px 10px;min-height:42px;max-width:100%}
+input{width:100%;padding-left:37px}input::placeholder{color:#6a7f84;font-size:13px}input:focus,select:focus{border-color:var(--teal)}
+.segments{display:inline-flex;border-radius:9px;padding:3px;background:#eef2f0;align-items:stretch;gap:2px;font-size:13px}.segments button{flex:1;white-space:nowrap;padding:6px 12px;line-height:1.45;border-radius:7px;color:var(--muted)}
+.segments button:hover{color:var(--teal)}.segments [aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 1px 3px #102f2921;font-weight:650}
+.filter .segments,.form .segments{display:flex}.filter .segments button{padding-inline:6px}
+#schools{padding:8px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bfcfc8 transparent}
+.school{display:grid;align-items:center;width:100%;grid-template-columns:30px 1fr 17px;gap:8px;text-align:left;padding:10px 7px;border-radius:9px;line-height:1.4}
+.school .num{font-size:12px;text-align:center;color:#627577}.school strong{display:block;font-size:14px;font-weight:600}.school small{margin-top:2px;display:block}.school svg{color:var(--teal);opacity:0}.school:hover{background:#f4f7f5}.school[aria-current=true]{background:var(--green);color:#00554b}.school[aria-current=true] :is(.num,small){color:#176659}.school[aria-current=true] svg{opacity:1}
+.empty{text-align:center;padding:24px 12px}.empty button{margin:12px auto 0}.brow{color:#cbeee3;font-size:12px;letter-spacing:.06em}.brow span+span{margin-left:10px;padding-left:10px;border-left:1px solid #ffffff4f}
+.hero{background:#123e41;color:white;border:0;display:grid;grid-template-columns:1.1fr minmax(270px,1fr);gap:18px 36px;padding-top:24px;padding-bottom:17px}
+.hero h1{margin:7px 0 3px}.english{font-family:Georgia,serif;font-size:17px;color:#d8ece8;line-height:1.35}
+.term{align-self:center}.dates{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#cae4df}.dates b{font:600 21px/1.4 "Segoe UI",sans-serif;color:#fff;margin-left:6px}.axis{display:flex;position:relative;margin:9px 0 4px;height:10px;border-radius:4px;background:repeating-linear-gradient(90deg,#adcfc136 0 2px,transparent 2px 6px)}
+.axis b{position:absolute;background:#81d9ba;top:2px;height:6px;border-radius:4px}.axis b::before,.axis b::after{content:'';position:absolute;top:-2px;left:0;width:10px;height:10px;border-radius:5px;background:#a5ebcf;box-shadow:0 0 0 2px #123e41;transform:translateX(-50%)}.axis b::after{left:100%;background:#f9b480}.axis b.unknown::after{display:none}
+.months{display:flex;justify-content:space-around;font-size:11px;color:#c5ded7}.footline{grid-column:1/-1;border-top:1px solid #ffffff2b;padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#dfedeb}.footline .link{color:#b0ebd4}
+.title svg{color:var(--teal);width:21px;height:21px}.title small{font-weight:400}.head{flex-wrap:wrap;margin-bottom:14px}.programme{font-weight:600;font-size:15px;max-width:100%;text-overflow:ellipsis;flex:1 1 290px;padding-left:10px}
+.planbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px}.planbar .act{gap:12px}
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:19px;gap:15px}
+.year{position:relative;padding-top:15px}.year:before{content:'';position:absolute;left:0;top:3px;border-top:2px solid #c5ded6;width:calc(100% + 15px)}.year:last-child:before{width:100%}.year:after{content:'';position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px white}.year.na:after{background:#b3bfba}.year h3,.compare h3{color:var(--teal);font-size:14px;margin-bottom:6px}.year .num{opacity:.72;font-size:11px;margin-left:7px}.year p{line-height:1.7}.na{color:var(--muted)}
+.note{margin-top:16px;font-size:13px;background:#f4f7f5;padding:10px 13px;border-radius:7px;color:#49615f}.compare{display:grid;grid-template-columns:1fr 1.4fr;align-items:start;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}.compare:last-child{border:none;padding-bottom:0}
+.week .head{margin-bottom:8px}.weeklist{display:grid;margin-top:12px}.weekrow{display:grid;align-items:center;gap:13px;grid-template-columns:minmax(135px,1fr) 134px 117px 47px 24px;padding:12px 0;border-top:1px solid #e7ece9}.weekrow:last-child{padding-bottom:0}.weekrow .item{display:grid;gap:4px;font-size:13px}.weekrow .item small{display:flex;align-items:center;gap:7px}
+.daystrip{display:flex;gap:3px}.daystrip i{font:normal 12px/24px "Microsoft YaHei",sans-serif;width:24px;text-align:center;border-radius:5px;background:#edf1ef;color:#5a6b66}.daystrip .on{background:var(--teal);color:white}.template .daystrip .on{background:#96451e;color:#fff}.times{font-size:14px;white-space:nowrap;font-weight:600}.weekrow .link{justify-content:center;background:#eef4f1;border-radius:6px}
+.btn{justify-content:center;min-height:38px;padding:6px 13px;border:1px solid #c7d8d2;background:white;border-radius:8px;color:var(--teal);font-weight:600;font-size:13px}
+.btn:hover{background:#eef7f3}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn.primary:hover{background:#005248}
+#directory,.closeMobile{display:none}
+footer{border-top:1px solid var(--line);font-size:12px;color:var(--muted);margin-top:20px;padding:16px 0;line-height:1.7}
+dialog{padding:0;border:1px solid var(--line);width:min(740px,93vw);border-radius:18px;max-height:84dvh;color:var(--ink);box-shadow:0 22px 60px #123e4138}dialog::backdrop{background:#0d262a80}body:has(dialog[open]){overflow:hidden}
+.dhead{position:sticky;z-index:2;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 22px}.dhead .search{margin-bottom:2px}.close{border-radius:8px;background:#edf2ef;width:36px;height:36px}
+.dbody{padding:20px 22px}.dbody h3{margin:18px 0 6px;color:var(--teal)}.dbody h3:first-child{margin-top:0}.dbody p{line-height:1.8}.detailrow{border-bottom:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}.detailrow .line{align-items:flex-start}.detailrow:last-child{border:none}
+
+.solver{grid-template-columns:320px minmax(0,1fr);gap:18px}.solver .panel{padding:21px}.solver .form{display:grid;gap:14px}
+.sintro{margin-bottom:20px}.sintro h1{margin-bottom:4px}.form label,.form fieldset{display:grid;gap:5px;min-width:0;padding:0;margin:0;border:0}.form legend,.form .label{font-size:13px;font-weight:650}.form legend{padding:0;margin-bottom:5px}.form .segments button{padding:8px 5px}.form select{width:100%;font-weight:600}.chip{font-size:12px;text-decoration:underline;text-underline-offset:4px;color:var(--teal);padding:4px}
+#fields{display:grid;gap:12px}.form .act{justify-content:space-between}.form .hint{padding-top:11px;border-top:1px solid var(--line)}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);vertical-align:middle}.t0{--c:#006c60;--t:#d6eee6;--fg:#004e44}.t1{--c:#c06529;--t:#ffe7d6;--fg:#783208}.t2{--c:#4264ab;--t:#e3ecfd;--fg:#294a84}.t3{--c:#885291;--t:#f3e3f8;--fg:#663373}
+.resultHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.resultHead h2{color:var(--teal)}.resultHead h2.bad{color:var(--orange)}.resultHead .count{font-size:21px;font-weight:650;line-height:1}.resultHead h2 svg{width:22px;height:22px}
+.verdict{background:#edf6f2;color:#145e50;padding:10px 12px;border-radius:8px;margin:13px 0;font-size:13px}.verdict.bad{background:var(--sand);color:#803915}
+.weekgrid{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));margin:12px 0 18px;padding-bottom:8px;font-size:12px;line-height:1.3}
+.weekgrid .wh{text-align:center;padding:5px 0 10px;font-weight:600}.weekgrid .col{height:var(--h);position:relative;border-left:1px solid #e3ebe7;background:repeating-linear-gradient(to bottom,#dee7e2 0px,#dee7e2 1px,transparent 1px,transparent var(--step));border-bottom:1px solid #dee7e2}.weekgrid .col:last-child{border-right:1px solid var(--line)}
+.weekgrid .scale{height:var(--h);position:relative;font-size:11px;color:var(--muted)}.scale span{position:absolute;transform:translateY(-50%)}
+.slot{position:absolute;left:3px;right:3px;border-left:3px solid var(--c);background:var(--t);border-radius:5px;padding:0 4px;display:flex;justify-content:center;flex-direction:column;color:var(--fg);overflow:hidden;white-space:nowrap}.slot b{font-size:12px}.slot span{font-size:11px}
+.slot .compact{display:none}.bundle{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(110px,.68fr) minmax(110px,1.5fr) auto;gap:8px;font-size:13px;align-items:center}.bundle:last-child{padding-bottom:0}.bundle strong{font-size:14px}.bundle .link{justify-self:end}
+#cycle{display:flex;align-items:center;gap:7px}.mini{display:inline-grid;place-items:center;border-radius:6px;background:#edf4f0;color:var(--teal);width:32px;height:32px}.mini:hover{background:var(--green)}
+.diagnosis{padding:17px 0}.diagnosis h3{margin:0 0 10px}.diagnosis ul{padding-left:20px;margin-top:10px}.diagnosis li{margin-top:6px}.diagnosis .btn{font-size:14px;margin-top:14px;white-space:normal;text-align:left}
+.bench{margin-top:18px}.bench h2{margin-bottom:4px}.bgrid{display:grid;gap:20px;grid-template-columns:1fr 1fr;margin:14px 0}.bstat{border-top:1px solid var(--line);padding-top:12px}.bstat b{font-size:17px}.bstat i{font-style:normal;color:var(--teal);font-weight:600}.bar{height:12px;border-radius:4px;background:#e7ece9;margin:9px 0;overflow:hidden;display:flex}.bar b,.legend i{background:var(--teal)}.bar em,.legend i.more{background:#d57b46}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.legend i.left{background:#e7ece9}
+summary{font-size:13px;color:var(--teal);font-weight:600;min-height:28px}details p{font-size:13px;color:var(--muted);margin:7px 0}
+@media(max-width:1140px){.wrap{padding-inline:20px}.layout{gap:16px;grid-template-columns:241px minmax(0,1fr)}.solver{grid-template-columns:275px minmax(0,1fr)}.panel{padding:18px}.hero{gap:15px}.weekrow{gap:9px;grid-template-columns:minmax(116px,1fr) 123px 108px 41px 24px}.times{font-size:13px}.daystrip i{width:22px}.slot span{display:none}.weekgrid .slot{padding:0 2px}.footline{gap:4px}}
+@media(max-width:920px){.layout{display:block}.top{gap:32px}.wrap{max-width:820px}.nav{gap:19px}.side{display:none}.side.open{position:fixed;display:flex;top:0;left:0;height:100dvh;max-height:100dvh;width:min(380px,93vw);border-radius:0 15px 15px 0;z-index:31}.closeMobile{display:block}#directory{display:flex;margin-bottom:12px;width:100%;justify-content:space-between;padding:10px 14px}.mask{background:#0d262a80;position:fixed;inset:0;z-index:30}body:has(.side.open){overflow:hidden}.solver>.stack{margin-top:15px}.solver .form{grid-template-columns:1fr 1fr;gap:13px}.form .wide,#fields{grid-column:1/-1}#fields{grid-template-columns:repeat(2,minmax(0,1fr))}.form .act{justify-content:flex-start}.form .hint{padding:0;border:none}.form label{font-size:13px}.slot span{display:block}}
+@media(max-width:660px){:root{--navh:102px;--r:12px}.wrap{padding-inline:13px}.top{display:grid;grid-template-columns:1fr auto;grid-template-rows:59px 42px;gap:0}.brand strong{font-size:17px}.logo{width:34px;height:34px}.nav{grid-row:2;grid-column:1/-1;gap:0}.nav button{flex:1;justify-content:center;font-size:14px}.about{font-size:12px;gap:4px}main{padding-top:12px!important}.panel,.solver .panel{padding:16px}.stack{gap:12px}
+.hero{grid-template-columns:1fr;gap:14px}.hero h1{font-size:24px}.english{font-size:15px}.footline{font-size:12px}.dates b{font-size:19px}.months{font-size:11px}h2{font-size:16px}.head{gap:9px;margin-bottom:11px}.head .segments button{padding:6px 9px}.head .title small{display:none}.title{gap:6px}.title svg{width:18px}
+.years{grid-template-columns:1fr;gap:0;margin-top:13px}.year{padding:0 0 13px 21px}.year:last-child{padding-bottom:0}.year:before{height:100%;width:1px;top:9px;left:4px;border:0;border-left:2px solid #cadfd8}.year:last-child:before{display:none}.year:after{top:6px}.year h3{margin-bottom:2px}.year p{font-size:13px}.note{font-size:12px;margin-top:12px}.compare{grid-template-columns:1fr;gap:3px}.compare h3{margin-bottom:1px}.compare .act{gap:8px}.weekrow{grid-template-columns:1fr auto auto 23px;gap:6px 9px}.weekrow .item{grid-column:1/-1;font-size:14px}.weekrow .item small{font-size:11px}.weekrow .daystrip{gap:2px}.daystrip i{width:20px;line-height:22px}.weekrow .times{font-size:13px}.weekrow .duration{font-size:11px}.weeklist{margin-top:9px}.hint{font-size:12px}
+.sintro h1{font-size:22px}.sintro{margin:8px 2px 14px}.solver .form{grid-template-columns:1fr;gap:11px}.form .segments button{padding:8px 5px}.form legend{margin-bottom:3px}.solver .form fieldset{display:grid;grid-template-columns:1fr}.form .act{justify-content:space-between}.bgrid{grid-template-columns:1fr;gap:14px}.weekgrid{grid-template-columns:35px repeat(5,minmax(0,1fr));margin-inline:-4px}.weekgrid .slot{left:1px;right:1px;border-width:2px;padding:0 1px;text-align:center;border-radius:3px}.slot .full,.slot span{display:none}.slot .compact{display:block;font-size:11px}.weekgrid .scale{font-size:10px}.bundle{grid-template-columns:1fr auto}.bundle .meet{grid-row:2;grid-column:1/-1}.bundle .link{grid-column:2;grid-row:1}.bundle>div:first-child{display:flex;align-items:center;gap:7px}.bundle small{font-size:11px}.bstat strong{font-size:13px}.dhead,.dbody{padding:14px}.head .act{gap:5px}
+}
+@media(max-width:390px){.wrap{padding-inline:10px}.panel,.solver .panel{padding:14px 12px}.weekrow{gap:5px}.weekrow .times{font-size:12px}.weekrow .daystrip i{width:18px}.form select{font-size:13px;padding-inline:5px}#fields{gap:10px}.brand{gap:7px}.brand strong{font-size:16px}.form .label{font-size:12px}.head .segments button{padding-inline:7px}}
+@media print{body{background:#fff}.wrap{max-width:none;padding-inline:0}header{position:static}header .nav,header .about,.side,#directory,.noPrint,.btn,.chip,#cycle,footer{display:none!important}.top{height:48px}.layout{display:block}.panel{break-inside:avoid;margin-bottom:9px}.hero{print-color-adjust:exact}.weekrow,.bundle,.bstat,.year,.weekgrid{break-inside:avoid}.solver .form{display:flex;flex-wrap:wrap}#fields{display:flex;flex-wrap:wrap;gap:10px}.weekgrid,.bar,.daystrip,.segments,.swatch{print-color-adjust:exact}.segments button[aria-pressed=false]{display:none}main{padding-top:10px!important}.stack{display:block}.years{display:grid;grid-template-columns:repeat(4,1fr)}}
+.majorChoice{position:relative;min-width:0;flex:1 1 300px}
+.majorChoice .programme{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.majorText{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #c9d5d0;border-radius:8px;padding:9px 11px;font-size:15px;font-weight:600;line-height:1.45}
+.majorText svg{transform:rotate(90deg);width:16px;color:var(--teal)}
+.majorChoice:hover .majorText{border-color:var(--teal)}
+.majorChoice:focus-within .majorText{outline:3px solid #b55517;outline-offset:2px}
+.compact i{display:block;font:600 10px/1.1 "Segoe UI",sans-serif}
+@media(max-width:460px){.majorText{font-size:14px}.form #fields .label{font-size:12px}.form #fields small{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 40 40" class="logo" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#075e56"/><path d="M8 9h9v9H8zm12 0h12v5H20zM8 21h9v10H8zm12-4h5v14h-5z" fill="#dff5e9"/><rect x="28" y="17" width="4" height="8" rx="1" fill="#f3ab73"/></svg><div><strong>美国本科课程图谱</strong><span class="eyebrow">FALL 2026 · U.S.</span></div></div>
+<nav class="nav" aria-label="研究视图"><button id="exploreTab" type="button" aria-controls="explore" aria-pressed="true"><span data-icon="atlas"></span>院校浏览</button><button id="solveTab" type="button" aria-controls="lab" aria-pressed="false"><span data-icon="grid"></span>选课实验</button></nav>
+<button id="about" class="about flex"><span data-icon="info"></span>数据说明</button></div></header>
+<main class="wrap">
+<section class="layout" id="explore" aria-label="院校浏览">
+<div class="mask" id="mask" hidden></div>
+<aside class="side" id="picker" aria-label="院校目录">
+ <div class="filter">
+ <div class="line"><h2>院校目录</h2><small id="count" aria-live="polite"></small><button class="close closeMobile" id="closePicker" aria-label="关闭目录"><span data-icon="close"></span></button></div>
+ <div class="search"><span data-icon="search"></span><input type="search" id="query" autocomplete="off" aria-label="搜索中英文校名、域名或专业" placeholder="搜索校名、域名或专业"></div>
+ <div class="segments" id="systems" role="group" aria-label="学制筛选"><button data-system="" aria-pressed="true">全部</button><button data-system="semester" aria-pressed="false">学期制</button><button data-system="quarter" aria-pressed="false">学季制</button></div>
+ </div>
+ <div id="schools"></div>
+</aside>
+<div id="schoolView">
+<button id="directory" class="btn" aria-controls="picker" aria-expanded="false"><span class="flex"><span data-icon="search"></span>查找或切换院校</span><span class="flex"><span id="nSchools"></span><span data-icon="right"></span></span></button>
+<div class="stack">
+<section class="hero panel" id="hero" aria-live="polite"></section>
+<section class="panel" aria-label="专业修读路径">
+ <div class="line head"><h2 class="title"><span data-icon="route"></span>修读路径<small id="majCount"></small></h2><div class="segments" role="group" aria-label="切换专业或年级视图"><button id="byMajor" aria-pressed="true">按专业</button><button id="byYear" aria-pressed="false">按年级</button></div></div>
+ <div id="paths"></div>
+</section>
+<section class="panel week">
+ <div class="line head"><h2 class="title"><span data-icon="calendar"></span>每周时段</h2><div class="segments" id="kinds" role="group" aria-label="时段类别"></div></div>
+ <p class="hint">同校时段可重叠。各行是独立样本，不代表同一名学生的课表。时间按校区当地时钟显示。</p>
+ <div class="weeklist" id="weekly"></div><div id="more"></div>
+</section>
+</div></div>
+</section>
+<section id="lab" aria-label="选课实验" hidden>
+ <div class="sintro"><h1>这几门课能一起上吗？</h1><p class="muted">在同校同学期内尝试不同注册号。只检验上课时间，结果不保证有名额或符合注册条件。</p></div>
+ <div class="layout solver">
+  <section class="panel form">
+   <fieldset><legend>校区</legend><div class="segments" id="campuses"><button data-id="15">康奈尔</button><button data-id="39">伊利诺伊 · UIUC</button></div></fieldset>
+   <fieldset><legend>选课数量</legend><div class="segments" id="sizes"><button data-n="3">三门</button><button data-n="4">四门</button></div></fieldset>
+   <div id="fields"></div>
+   <div class="act wide noPrint"><span class="muted">试一组</span><button class="chip" id="fitDemo">换班可行</button><button class="chip" id="failDemo">始终冲突</button><button class="chip" id="linkDemo">讲课带讨论</button></div>
+   <div class="wide hint" id="eligibility"></div>
+  </section>
+  <div class="stack"><section class="panel" id="outcome" aria-label="兼容性结果"></section></div>
+ </div>
+ <section class="panel bench">
+  <h2 class="title"><span data-icon="chart"></span>换班能多排出多少种选课组合？</h2>
+  <p class="hint">每个学科各选一门课，遍历四组样本内的全部课程组合。每种组合计一次，按注册号数值从小到大尝试。</p>
+  <div class="bgrid" id="bench"></div>
+  <div class="legend"><span><i></i>各取首号就可行</span><span><i class="more"></i>换号后新增可行</span><span><i class="left"></i>仍有冲突</span></div>
+  <details class="note"><summary>样本边界与计算方法</summary><p>仅纳入康奈尔的 LEC 或伊利诺伊大学厄巴纳－香槟分校的 Lecture 所在注册号。每个注册号下的全部记录须具备星期、起止时间和统一的全学期日期，且不含排除日。</p><p>同一注册号下的讲课、讨论等环节必须整体纳入。未连接到该注册号的独立讨论、实验和其他课程要求不会自动补配。没有使用上课人数、学生需求、先修资格、学分、步行时间、考试或实时余位。</p><p>以周为单位检验同日区间重叠，前课结束与后课开始同刻允许衔接。先尝试可选注册号较少的课程，冲突时退回并尝试下一种。页面的可行率仅描述此处列出的课程组合，不能当作学生选课成功率。</p></details>
+ </section>
+</section>
+<footer id="footer"></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dhead"><div class="line"><h2 id="modalTitle"></h2><button class="close" id="dismiss" aria-label="关闭"><span data-icon="close"></span></button></div><div class="search" id="lookupBox" hidden><span data-icon="search"></span><input id="lookup" type="search" placeholder="按课程、班号或注册号搜索" aria-label="在本校明细中搜索"></div></div><div class="dbody" id="modalBody"></div></dialog>
+<noscript>本地交互和排课计算需要启用 JavaScript。</noscript>
+<script type='application/json' id='data'>__DATA__</script>
+
+<script id="solver">
+/* Same full-term screen and ordering as university/benchmark.py and timetable.py.
+   After screening, all candidate meetings share a single 106+ day interval
+   with no exclusions. A shared weekday therefore always gives a shared date. */
+const DAYS='MTWRFSU';
+const endDay={15:'2026-12-07',39:'2026-12-09'};
+function groupBy(rows,key){
+  const grouped=new Map();
+  for(const row of rows){
+    if(!grouped.has(row[key]))grouped.set(row[key],[]);
+    grouped.get(row[key]).push(row);
+  }
+  return grouped;
+}
+function overlap(a,b){
+  return a.start<b.end && b.start<a.end && [...a.days].some(day=>b.days.includes(day));
+}
+function collision(rows){
+  for(let i=0;i<rows.length;i++) for(let j=0;j<i;j++) if(overlap(rows[i],rows[j]))return [rows[j],rows[i]];
+  return null;
+}
+function catalog(rows,id){
+  const groups=groupBy(rows.filter(r=>r.id===id),'ref'),courses=new Map(),subjects={};
+  const lecture=id===15?'LEC':'Lecture',last=endDay[id];
+  for(const ref of [...groups.keys()].sort((a,b)=>Number(a)-Number(b))){
+    const meetings=groups.get(ref);
+    if(!meetings.some(m=>m.type===lecture) || !meetings.every(m=>m.start&&m.end&&m.days&&!m.omit?.length&&m.first==='2026-08-24'&&m.last===last))continue;
+    const {course,subject}=meetings[0];
+    if(!courses.has(course)){
+      courses.set(course,[]);
+      (subjects[subject]??=[]).push(course);
+    }
+    courses.get(course).push({ref,course,meetings,invalid:!!collision(meetings)});
+  }
+  Object.values(subjects).forEach(s=>s.sort());
+  return {courses,subjects};
+}
+function choose(pool,picks,limit=Infinity){
+  const sets=picks.map(k=>pool.courses.get(k));
+  const first=sets.map(set=>set[0]);
+  const baseline=collision(first.flatMap(b=>b.meetings));
+  const order=sets.map((_,i)=>i).sort((a,b)=>sets[a].length-sets[b].length);
+  const results=[],chosen=[];
+  function step(n,occupied){
+    if(n===order.length){results.push(chosen.slice());return}
+    const i=order[n];
+    for(const bundle of sets[i]){
+      if(bundle.invalid || bundle.meetings.some(r=>occupied.some(m=>overlap(m,r))))continue;
+      chosen[i]=bundle;
+      step(n+1,occupied.concat(bundle.meetings));
+      if(results.length>=limit)return;
+    }
+  }
+  step(0,[]);
+  return {results,baseline,first,total:sets.reduce((n,s)=>n*s.length,1)};
+}
+function core(pool,picks){
+  let group=picks.slice();
+  for(const key of picks){
+    const fewer=group.filter(k=>k!==key);
+    if(fewer.length && !choose(pool,fewer,1).results.length)group=fewer;
+  }
+  return group;
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {schools,detail,benchmark}=JSON.parse($('data').textContent);
+const icons={
+  atlas:'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1z M12 6v14',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  calendar:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
+  grid:'M3 4h18v16H3zM9 4v16m6-16v16M3 10h18M3 15h12',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M11 11h1v5h1m-1-9v.4',
+  route:'M8 6h8a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M21 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',arrow:'M5 12h14m-6-6 6 6-6 6',
+  out:'M6 18 18 6H8m10 0v10',close:'M6 6l12 12M6 18 18 6',
+  chart:'M3 4v16h18M7 16v-5m5 5V5m5 11V9',
+  check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0m-13 0 3 3 5-6',
+  alert:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v5m0 3v.1'
+};
+const ico=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`;
+document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=ico(n.dataset.icon));
+const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>n.toLocaleString('zh-CN'), pad=n=>String(n).padStart(2,'0');
+const school=id=>schools.find(s=>s.id===id);
+const systems={semester:'学期制',quarter:'学季制',trimester:'三学期制',other:'其他学制'};
+const normalize=s=>s.toLowerCase().replace(/[\s.,·-]/g,'');
+const dec=t=>Number(t.slice(0,2))*60+Number(t.slice(-2));
+const dayCN=s=>'周'+[...s].map(d=>'一二三四五六日'[DAYS.indexOf(d)]).join('、');
+const range=m=>e(m.start)+'–'+e(m.end);
+const bySchool=groupBy(detail,'id');
+const stats=[schools.length,schools.reduce((n,s)=>n+s.majors.length,0),schools.reduce((n,s)=>n+s.blocks.length,0),detail.length];
+function link(url,name,aria=name){
+  if(!/^https?:\/\/[^\s]+$/i.test(url??''))return '';
+  return `<a class="link" href="${e(url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(aria)}，联网查看原文" title="联网查看原文">${e(name)}${ico('out')}</a>`;
+}
+function links(item,label='来源'){
+  return link(item.url,label)+link(item.extra_url,'补充来源')+link(item.third_url,'相关说明');
+}
+function press(n,v){n.setAttribute('aria-pressed',String(v))}
+function switchSet(id,attr,v){
+  $(id).querySelectorAll('button').forEach(el=>press(el,el.dataset[attr]===String(v)));
+}
+function displayTab(lab){
+  $('explore').hidden=lab;$('lab').hidden=!lab;
+  press($('exploreTab'),!lab);press($('solveTab'),lab);
+  window.scrollTo(0,0);
+}
+$('exploreTab').onclick=()=>displayTab(false);$('solveTab').onclick=()=>displayTab(true);
+$('nSchools').textContent=stats[0]+' 所';
+$('footer').textContent=`本地研究样本  ·  ${stats[0]} 所院校  /  ${stats[1]} 条专业路径  /  ${stats[2]} 条时段样本  /  ${num(stats[3])} 条上课记录。浏览与计算均离线完成，点击原文链接需联网。`;
+let selected=schools[0],system='',major=0,year=0,yearView=false,kind='';
+const aliases={1:'mit',5:'caltech',9:'jhu',12:'columbia',14:'cmu',19:'washu',20:'ucb',21:'ucla',25:'umich',26:'uva',27:'unc',28:'usc',29:'gatech git',30:'ucsd',31:'bc',32:'nyu',34:'bu',35:'utaustin',36:'ucd',37:'uci',38:'uf',39:'uiuc',40:'uwmadison',41:'wfu'};
+const majorKey=m=>normalize([m.name,m.field,({'计算机相关':'computer cs','经济学相关':'econom econ'})[m.field]].join('|'));
+const index=schools.map(s=>[s,normalize([s.cn,s.en,s.domain,aliases[s.id]||'',...s.majors.map(majorKey)].join('|'))]);
+function searchTerms(s){
+  return s.trim().toLowerCase().replace(/计算机科学|计算机|电脑/g,'computer').replace(/经济学?/g,'econom').replace(/数学/g,'math').replace(/护理/g,'nurs').replace(/物理/g,'phys').replace(/工程/g,'eng').split(/\s+/).map(normalize);
+}
+function listSchools(reset=false){
+  const terms=searchTerms($('query').value);
+  const hits=index.filter(([s,k])=>(!system||s.system===system)&&terms.every(t=>k.includes(t))).map(([s])=>s);
+  $('count').textContent=hits.length+' / '+stats[0]+' 所';
+  $('schools').innerHTML=hits.map(s=>`<button class="school" aria-current="${s===selected}" data-school="${s.id}" title="${e(s.en)}"><span class="num">${pad(s.id)}</span><span><strong>${e(s.cn)}</strong><small>${e(s.domain)} · ${e(systems[s.system])}</small></span>${ico('right')}</button>`).join('')||'<div class="empty">没有匹配的院校。<button id="clear" class="btn">重置筛选</button></div>';
+  if(reset)$('schools').scrollTop=0;
+}
+$('query').oninput=()=>listSchools(true);
+$('query').onkeydown=ev=>{if(ev.key==='Enter')$('schools').querySelector('.school')?.click()};
+$('systems').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;system=b.dataset.system;switchSet('systems','system',system);listSchools(true)};
+const mobile=matchMedia('(max-width:920px)');
+function drawer(show,focus=false){
+  $('picker').classList.toggle('open',show);
+  $('directory').setAttribute('aria-expanded',String(show));$('mask').hidden=!show;
+  for(const el of [document.querySelector('header'),$('schoolView')])el.inert=show;
+  if(show)$('query').focus();else if(focus&&mobile.matches)$('directory').focus();
+}
+$('directory').onclick=()=>drawer(true);
+$('mask').onclick=$('closePicker').onclick=()=>drawer(false,true);
+mobile.addEventListener('change',()=>drawer(false));
+document.addEventListener('keydown',ev=>{
+  if(ev.key!=='Escape')return;
+  if($('modal').open){ev.preventDefault();$('modal').close()}
+  else if(!$('mask').hidden){ev.preventDefault();drawer(false,true)}
+});
+$('schools').onclick=ev=>{
+  const btn=ev.target.closest('button');if(!btn)return;
+  if(btn.id==='clear'){$('query').value='';$('systems').querySelector('button').click();$('query').focus();return}
+  selected=school(+btn.dataset.school);
+  for(const b of $('schools').querySelectorAll('.school'))b.setAttribute('aria-current',String(b===btn));
+  const q=searchTerms($('query').value);
+  major=Math.max(0,selected.majors.findIndex(m=>q.filter(t=>t&&!normalize([selected.cn,selected.en,selected.domain,aliases[selected.id]].join('|')).includes(t)).every(t=>majorKey(m).includes(t))));
+  kind='';drawer(false,true);renderSchool();window.scrollTo(0,0);
+};
+const monthDay=d=>d?d.slice(5).replace('-',' / '):'未核实';
+function renderSchool(){
+  const c=selected.calendar;
+  const pos=d=>100*(Date.parse(d)-Date.UTC(2026,7,1))/(Date.UTC(2027,0,1)-Date.UTC(2026,7,1));
+  $('hero').innerHTML=`<div><div class="brow"><span>U.S. News 2027 · #${e(selected.rank)}</span><span>${e(c.term)}</span><span>${e(systems[selected.system])}</span><span>${e(selected.domain)}</span></div>
+    <h1>${e(selected.cn)}</h1><p class="english" lang="en">${e(selected.en)}</p></div>
+    <div class="term"><div class="dates"><span>开课<b>${e(monthDay(c.first))}</b></span><span>末次授课<b>${e(monthDay(c.last))}</b></span></div>
+    <div class="axis" aria-hidden="true">${c.first?`<b class="${c.last?'':'unknown'}" style="left:${pos(c.first)}%;width:${c.last?pos(c.last)-pos(c.first):0}%"></b>`:''}</div>
+    <div class="months" aria-hidden="true">${[8,9,10,11,12].map(n=>`<span>${n} 月</span>`).join('')}</div></div>
+    <div class="footline"><span>${e(c.note)}</span><span class="act">${links(c,'校历')}</span></div>`;
+  $('majCount').textContent=selected.majors.length+' 个样例';
+  renderPaths();renderWeek();
+}
+const yearNames=['大一','大二','大三','大四'];
+function renderPaths(refocus=false){
+  const ms=selected.majors,m=ms[major];
+  press($('byMajor'),!yearView);press($('byYear'),yearView);
+  const showYear=(m,i)=>e(m.years[i]||'未列出该年安排');
+  const refs=m=>`<span class="act"><small>${e(m.edition)}</small>${links(m,'培养方案')}</span>`;
+  if(yearView){
+    $('paths').innerHTML=`<div class="segments" id="yearButtons" role="group" aria-label="选择年级">${yearNames.map((y,i)=>`<button data-y="${i}" aria-pressed="${i===year}">${y}</button>`).join('')}</div>${ms.map(m=>`<div class="compare"><div><h3 lang="en">${e(m.name)}</h3>${refs(m)}</div><p>${showYear(m,year)}</p></div>`).join('')}<p class="hint">未列出该年安排的专业，可切回按专业查看未分年的要求。</p>`;
+    $('yearButtons').onclick=ev=>{const btn=ev.target.closest('button');if(!btn)return;year=+btn.dataset.y;renderPaths(true)};
+    if(refocus)$('yearButtons').children[year].focus({preventScroll:true});
+  }else{
+    $('paths').innerHTML=`<div class="planbar"><div class="majorChoice"><div class="majorText" lang="en" aria-hidden="true">${e(m.name)}${ico('right')}</div><select class="programme" id="major" aria-label="切换专业">${ms.map((m,i)=>`<option value="${i}" ${major===i?'selected':''}>${e(m.name)}</option>`).join('')}</select></div>${refs(m)}</div>
+    <div class="years">${yearNames.map((y,i)=>`<article class="year ${m.years[i]?'':'na'}"><h3>${y}<span class="num">Y${i+1}</span></h3><p>${showYear(m,i)}</p></article>`).join('')}</div>
+    <p class="note">${e(m.other||'请按对应版本核对先修课及毕业要求。')}</p>`;
+    $('major').onchange=ev=>{major=+ev.target.value;renderPaths(true)};
+    if(refocus)$('major').focus({preventScroll:true});
+  }
+}
+$('byMajor').onclick=()=>{yearView=false;renderPaths()};$('byYear').onclick=()=>{yearView=true;renderPaths()};
+function renderWeek(){
+  const bs=selected.blocks;
+  $('kinds').innerHTML=[['','全部'],['section','实际班次'],['standard','模板']].map(([k,label])=>{
+    const count=bs.filter(b=>!k||k===b.kind).length;
+    return count?`<button data-kind="${k}" aria-pressed="${k===kind}">${label} ${count}</button>`:'';
+  }).join('');
+  $('weekly').innerHTML=bs.filter(b=>!kind||b.kind===kind).map(b=>{
+    const temp=b.kind==='standard';
+    return `<div class="weekrow ${temp?'template':''}"><div class="item"><small><span class="tag ${temp?'std':''}">${temp?'排课模板':'实际班次'}</span>${e(b.term)}</small>${e(b.label)}</div>
+    <div class="daystrip" aria-label="${e(dayCN(b.days))}" role="img" title="${e(dayCN(b.days))}">${[...'MTWRF'].map((d,j)=>`<i class="${b.days.includes(d)?'on':''}">${'一二三四五'[j]}</i>`).join('')}</div><span class="times">${range(b)}</span><small class="duration">${dec(b.end)-dec(b.start)} 分</small>${link(b.url,'',b.label+' 的来源')}</div>`;
+  }).join('');
+  const rows=bySchool.get(selected.id);
+  $('more').innerHTML=rows?`<div class="act" style="margin-top:16px"><button id="openRows" class="btn">${ico('search')}查看 ${num(rows.length)} 条上课记录</button>${endDay[selected.id]?`<button class="btn primary" id="tryHere">用本校数据选课 ${ico('arrow')}</button>`:''}</div>`:'';
+  if(rows)$('openRows').onclick=()=>showData(selected.id);
+  if($('tryHere'))$('tryHere').onclick=()=>{campus=selected.id;example(true);displayTab(true)};
+}
+$('kinds').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;kind=b.dataset.kind;renderWeek();$('kinds').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('dismiss').onclick=()=>$('modal').close();
+$('about').onclick=()=>{
+ $('modalTitle').textContent='如何阅读这份图谱';
+ $('lookupBox').hidden=true;
+ $('modalBody').innerHTML=`<h3>${stats[0]} 所院校的本科研究样本</h3><p>采用 U.S. News 2027 National Universities 前 40 名，第 34 名有 8 校并列，下一档为第 42 名。<a target="_blank" rel="noopener noreferrer" href="https://www.prnewswire.com/news-releases/mit-claims-no-1-spot-in-us-news-2027-best-colleges-rankings-302885278.html">发布方说明</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.forwardpathway.us/us-colleges-ranking">名次汇编</a>。目录左侧为样本编号，校名上方列出排名。调查于 2026 年 12 月 19 日整理。</p><p>可按校名、英文缩写、学校域名或专业关键词筛选。学季类包括 Caltech 的 First Term。时间轴标出常规上课的首末日，跨度内包含假期。</p>
+ <h3>修读路径</h3><p>各校资料的版本和适用学院可能不同。这里摘录培养方案的示例课程或指定节点，同一年级的内容可能只是建议。未明确年级的要求保留在专业备注中，不按课程编号猜测。不同专业样例也不一定属于同一届。</p>
+ <h3>每周时段</h3><p>绿色标记已列入课程表或大纲的班次，橙色标记学校提供的排课模板。高亮格表示上课日，右侧是当地的上课起止时间和单次时长。各行须分别核对年份和适用条件。</p>
+ <h3>上课明细和实验</h3><p>${[...bySchool.keys()].map(k=>e(school(k).cn)).join('、')}提供抽样明细。同一个注册号可以包含多个时段。选课实验只使用其中两校满足日期要求且含讲课的注册号。请以校方当前课表、先修与注册规定为准。</p>
+ <h3>本地运行</h3><p>浏览、搜索和计算不上传数据。只有主动打开标有箭头的学校来源链接时才需要联网。</p>`;
+ $('modal').showModal();
+};
+function showData(id){
+ const rows=bySchool.get(id);
+ $('modalTitle').textContent=school(id).cn+' · 明细';
+ $('lookupBox').hidden=false;$('lookup').value='';
+ function update(){
+   const q=normalize($('lookup').value),hits=rows.filter(m=>normalize([m.course,m.ref,m.section,m.type].join('|')).includes(q));
+   $('modalBody').innerHTML=`<p class="hint" role="status">匹配 ${hits.length} / ${rows.length} 条时段。同号多行属于一个注册号。日期缺失或时间不全时请核对原文。</p>`+hits.map(m=>`<div class="detailrow"><div class="line"><b>${e(m.course)} · ${e(m.section)} <span class="muted">#${e(m.ref)}</span></b>${link(m.url,'来源')}</div><div>${e(m.type)} · ${m.days&&m.start&&m.end?dayCN(m.days)+' '+range(m):'时间未完整列出'} · ${m.index}/${m.total}</div><small>${m.first&&m.last?e(m.first+' 至 '+m.last):'未列完整日期'} ${e(m.note)}</small></div>`).join('');
+   $('modal').scrollTop=0;
+ }
+ $('lookup').oninput=update;update();$('modal').showModal();$('lookup').focus();
+}
+
+
+const pools={15:catalog(detail,15),39:catalog(detail,39)};
+let campus=15,size=3,picks=[],solution=0,outcome;
+const fields=()=>benchmark.find(b=>b.id===campus&&b.fields.length===size).fields;
+const subj={CS:'计算机',ECON:'经济学',MATH:'数学',BIOMG:'生物化学与分子遗传学',MCB:'分子与细胞生物学'};
+const campusName=id=>id===15?'康奈尔':'伊利诺伊 · UIUC';
+function example(good,linked=false){
+  const options=pools[campus].subjects;
+  const preset=good?(linked?['CS 307','ECON 102','MATH 101','MCB 100']:[]):({
+    '15-3':['CS 1110','ECON 1120','MATH 3040'],
+    '15-4':['CS 1110','ECON 1110','MATH 1106','BIOMG 4311'],
+    '39-3':['CS 100','ECON 303','MATH 103'],
+    '39-4':['CS 100','ECON 102','MATH 101','MCB 250']
+  })[campus+'-'+size];
+  picks=fields().map((f,i)=>options[f].includes(preset[i])?preset[i]:options[f][0]);
+  calculate();
+}
+function calculate(focusId){
+  switchSet('campuses','id',campus);switchSet('sizes','n',size);
+  const pool=pools[campus];
+  $('fields').innerHTML=fields().map((f,i)=>{
+    const choices=pool.subjects[f];
+    return `<label class="t${i}"><span class="line"><span class="label"><i class="swatch"></i> ${subj[f]}</span><small>${choices.length} 门</small></span>
+    <select id="course${i}" aria-label="${subj[f]}课程" data-i="${i}">${choices.map(c=>`<option ${c===picks[i]?'selected':''}>${e(c)}</option>`).join('')}</select></label>`;
+  }).join('');
+  if(focusId)$(focusId).focus({preventScroll:true});
+  const optCount=[...pool.courses.values()].reduce((n,b)=>n+b.length,0);
+  $('eligibility').innerHTML=`<strong>${e(school(campus).cn)}</strong><br>2026-08-24 至 ${endDay[campus]}<br>${pool.courses.size} 门课 · ${optCount} 个含讲课的注册号<br>同号的讲课和讨论须同时参加。独立注册号的其他要求需另行核对。<br><button class="chip" id="audit">查看本校原始时段</button>`;
+  $('audit').onclick=()=>showData(campus);
+  solution=0;outcome=choose(pool,picks);renderResult();
+}
+$('fields').onchange=ev=>{
+ const i=+ev.target.dataset.i;
+ picks[i]=ev.target.value;calculate('course'+i);
+};
+$('campuses').onclick=ev=>{const b=ev.target.closest('button');if(!b||+b.dataset.id===campus)return;campus=+b.dataset.id;example(true)};
+$('sizes').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;size=+b.dataset.n;picks=fields().map((f,i)=>picks[i]||pools[campus].subjects[f][0]);calculate()};
+$('fitDemo').onclick=()=>example(true);$('failDemo').onclick=()=>example(false);
+$('linkDemo').onclick=()=>{campus=39;example(true,true)};
+function clashMessage([a,b]){
+ const days=[...a.days].filter(d=>b.days.includes(d)).join('');
+ const start=a.start>b.start?a.start:b.start,end=a.end<b.end?a.end:b.end;
+ return `${e(a.course)} #${e(a.ref)} 与 ${e(b.course)} #${e(b.ref)} 在${dayCN(days)} ${e(start)}–${e(end)} 重叠`;
+}
+function bundles(bs){
+ return bs.map((b,i)=>{
+   const row=b.meetings[0];
+   return `<div class="bundle t${i}"><div><strong><i class="swatch"></i> ${e(b.course)}</strong><div><small>${e(row.section)} 班 · #${e(b.ref)}</small></div></div>
+   <div class="meet">${b.meetings.map(m=>`<div>${['Lecture','LEC'].includes(m.type)?'讲课':m.type==='Discussion/Recitation'?'讨论':e(m.type)}　${dayCN(m.days)} ${range(m)}</div>`).join('')}</div>${link(row.url,'来源',b.course+' 的来源')}</div>`;
+ }).join('');
+}
+function schedule(bs){
+ const rows=bs.flatMap((b,i)=>b.meetings.map(m=>({...m,i})));
+ const start=Math.floor(Math.min(...rows.map(m=>dec(m.start)))/60),end=Math.ceil(Math.max(...rows.map(m=>dec(m.end)))/60);
+ const step=Math.max(40,Math.min(68,338/(end-start))),h=step*(end-start);
+ const days=[...'MTWRF'];
+ return `<div class="weekgrid" aria-hidden="true" style="--h:${h}px;--step:${step}px"><span></span>${days.map(d=>`<div class="wh">${dayCN(d)}</div>`).join('')}
+ <div class="scale">${Array.from({length:end-start+1},(_,j)=>`<span style="top:${j*step}px">${pad(start+j)}:00</span>`).join('')}</div>
+ ${days.map(d=>`<div class="col">${rows.filter(m=>m.days.includes(d)).map(m=>{
+   const y=step*(dec(m.start)/60-start),height=step*(dec(m.end)-dec(m.start))/60;
+   const name=e(m.course),suffix=m.type==='Discussion/Recitation'?' 讨论':'';
+   return `<div class="slot t${m.i}" style="top:${y}px;height:${height}px" title="${name+suffix} · ${range(m)}"><b class="full">${name}${suffix}</b><b class="compact"><i>${e(m.subject)}</i>${e(m.course.split(' ').pop())}${suffix?'*':''}</b>${height>=36?`<span>${range(m)}</span>`:''}</div>`;
+ }).join('')}</div>`).join('')}</div>`;
+}
+function diagnosis(){
+ const pool=pools[campus],minimal=core(pool,picks),poss=choose(pool,minimal).total;
+ const info=minimal.map(k=>`<b>${e(k)}</b>（${pool.courses.get(k).length} 个号）`).join('、');
+ const replacements=[];
+ for(const key of minimal){
+   const i=picks.indexOf(key);
+   const alt=pool.subjects[fields()[i]].find(c=>c!==key&&choose(pool,picks.map((v,j)=>i===j?c:v),1).results.length);
+   if(alt)replacements.push(`<button class="btn" data-i="${i}" data-alt="${e(alt)}">${e(key)} ${ico('arrow')} ${e(alt)}</button>`);
+ }
+ return `<section class="diagnosis"><h3>哪些课程无法共存？</h3><p>单独考察 ${info}，共 ${num(poss)} 种注册号组合，全部冲突。只看这组课程，去掉其中任意一门后都可以排开。</p>
+ <div class="note">以下列出每门课取最小注册号时的时段，便于核对其中一个冲突。${bundles(outcome.first)}</div>
+ ${replacements.length?`<h3 style="margin-top:22px">换一门课再试</h3><p class="hint">其余课程不变，以下每个替换方案都能避开时间冲突。仅作时间比较，不表示课程能互抵学分。</p><div class="act">${replacements.join('')}</div>`:'<p class="note">在该组内只换一门同学科课程，仍无法排开全部所选课程。</p>'}</section>`;
+}
+function renderResult(focusId){
+ const {results,baseline,first,total}=outcome,n=results.length,bs=results[solution];
+ const message=n?(baseline?'换班后可以排开':'首选注册号即可排开'):'所选课程无法排开';
+ let summary=baseline?'各取最小注册号时，'+clashMessage(baseline)+'。':'各取最小注册号时，所有上课时段都能错开。';
+ if(n&&baseline)summary+=' 当前方案调整了 '+bs.filter((b,i)=>b.ref!==first[i].ref).map(b=>e(b.course)+' 的注册号').join('、')+'。';
+ if(!n)summary+=' 已检验所有备选组合。';
+ $('outcome').innerHTML=`<div role="status"><div class="resultHead"><h2 class="flex ${n?'':'bad'}">${ico(n?'check':'alert')}${message}</h2><span><b class="count">${num(n)}</b> / ${num(total)} 组可行</span></div>
+ <p class="verdict ${n?'':'bad'}">${summary}</p></div>
+ ${n?`<div class="line"><h3>一周上课时间</h3>${n>1?`<div id="cycle"><small>方案 ${solution+1} / ${n}</small><button class="mini" id="prev" aria-label="上一组注册号">${ico('left')}</button><button class="mini" id="next" aria-label="下一组注册号">${ico('right')}</button></div>`:'<small>仅此一组</small>'}</div>
+ ${schedule(bs)}${bundles(bs)}<p class="hint" style="margin-top:12px">各行对应一个注册号。${bs.some(b=>b.meetings.length>1)?'同号含多个时段，窄屏图中 * 标出讨论。':''}这是时间可行示例，未核对名额与个人注册要求。</p>`:diagnosis()}`;
+ if(n>1){
+   $('prev').onclick=()=>{solution=(solution+n-1)%n;renderResult('prev')};
+   $('next').onclick=()=>{solution=(solution+1)%n;renderResult('next')};
+ }
+ $('outcome').querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{
+   const i=Number(b.dataset.i);picks[i]=b.dataset.alt;calculate();$('course'+i).focus({preventScroll:true});
+ });
+ if(focusId)$(focusId).focus({preventScroll:true});
+}
+$('bench').innerHTML=benchmark.map(b=>{
+ const pct=n=>(100*n/b.cases).toFixed(1),more=b.success-b.baseline;
+ return `<article class="bstat"><div class="line"><strong>${campusName(b.id)} · ${b.fields.length} 门</strong><b>${pct(b.success)}%</b></div>
+ <small>${b.pool.join(' × ')} = ${num(b.cases)} 种课程组合</small>
+ <div class="bar" aria-hidden="true"><b style="width:${100*b.baseline/b.cases}%"></b><em style="width:${100*more/b.cases}%"></em></div>
+ <div class="line"><span>可行 ${num(b.baseline)} → ${num(b.success)}</span><i>新增 ${num(more)} 种</i></div></article>`;
+}).join('');
+listSchools();renderSchool();example(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# 本科排课时间检查
+
+这是 WFLA 排课系统的独立研究模块。它在单一校区、单一学期内，为一份课程清单选取不冲突的班次。程序只读本地数据，不连接教务系统或学生数据库。需要 Python 3.10 及以上，核心模块只用标准库。
+
+## 快速试排
+
+在本目录运行以下命令。
+
+```sh
+python plan.py sample.json
+python test_timetable.py
+```
+
+示例使用 UIUC 2026 年秋季公开的部分班号，需求是人为构造的。周一、周三中午的 [ECON 102](https://courses.illinois.edu/schedule/2026/fall/ECON/102) 36253 与 [MATH 101](https://courses.illinois.edu/schedule/2026/fall/MATH/101) 69244 撞课。经济学改为 46770 后，周一、周三的课从 13:00 开始。程序保留 [CS 307](https://courses.illinois.edu/schedule/2026/fall/CS/307) 77586 对应的周二、周四主课和周五讨论课。
+
+结果只证明所给时段可共存。课程是否可选还受独立注册的讨论课、先修、身份、可用名额、同课异号、学分和其他限制影响。
+
+## 接入其他大学的数据
+
+参照 sample.json 填入校区 campus、学期 term、默认首末日期 first 和 last，以及 requests 数组。全部时刻使用当地时间。每门 course 只有一个需求，options 列出允许的替代组合。每个组合用唯一的 ref 标识，meetings 列出该组合必须参加的所有时段。联选关系要先经校方核实，再把允许的班次组合展开成不同选项。
+
+每个时段的 days 用 MTWRFSU 表示周一至周日。start 和 end 采用 24 小时制。可用独立的 first 和 last 限定半学期或单次课，日期含两端。omit 可填不授课日期列表。遇到补课就另加一个首末日相同的时段。blocked 可填写不可用时段。gap_minutes 是同日两个时段之间至少保留的分钟数，默认零，结束与开始相接时允许选入。
+
+程序检查每门课的全部候选项，优先处理选项较少的课程。fits 给出一组满足条件的班号，conflict 给出在当前选项下仍有冲突的一组需求，删除其中任意一门后该组可排。缺少时刻、空选项或无效的星期组合会触发输入错误。不能把待定时间当作空闲。只适合单人小规模选班，搜索最坏情况随选项组合数增长。
+
+## 复核配套研究数据
+
+复现包另含 2026 年 12 月 19 日整理的 schools.json、meetings.json 及 results 目录。在解压后的目录运行以下命令即可从时段快照重新计算四个情景，原有结果会保留。
+
+```sh
+python benchmark.py meetings.json new-results
+```
+
+schools.json 的 id 是样本编号，rank 是 [U.S. News 2027 版](https://www.prnewswire.com/news-releases/mit-claims-no-1-spot-in-us-news-2027-best-colleges-rankings-302885278.html) National Universities 排名。完整学校名次使用 [Forward Pathway](https://www.forwardpathway.us/us-colleges-ranking) 和 [PrepsReview](https://www.prepsreview.com/data/us-university-rankings-2027.csv) 两份二手资料交叉比对。每校含校历、周课时段和专业。每个专业的 years 四项是分年线索，空值表示未核到对应年级，其他要求见 other。部分版本是历史示例。blocks 的 standard 是模板，section 是公开开课样本。
+
+meetings.json 收录四校十个学科样本。学校、科目和 ref 共同标识班次，index 是班次内的时段行序。complete 表示整组行是否都有固定时间。url 为课表出处。没有保存师生信息或课堂描述。二次整理仅重算结构化数据，校方网页更新后需要重新取数和复核。
+
+- [康奈尔课号规则](https://courses.cornell.edu/general-information/course-numbering/)下取 1100–4999 的 CS、ECON、MATH、BIOMG。
+- [UIUC 课号规则](https://catalog.illinois.edu/general-information/)下取 100–399 的 CS、ECON、MATH、MCB，两项状态代码均为 A。排除本科研究生共用的 400 级。
+- [NYU](https://cs.nyu.edu/dynamic/courses/schedule/?semester=fall_2026) 仅取 CSCI-UA，排除已取消班。保留线上课与习题课。
+- [Wake Forest](https://math.wfu.edu/semester-schedule/) 仅取[本科目录](https://bulletin.wfu.edu/undergraduate/departments-programs/mathematics/)内 MTH 课程。112-E 有两行，104 分上下半学期。
+- 课号与学生年级分别统计。课程号的首位不能说明就读年级。一个课程号的各个班次都计入样本，结果没有按学生数加权。
+
+## 289,824 种假设组合
+
+固定康奈尔（id 15）与 UIUC（id 39）的整学期班号，要求 8 月 24 日开始，分别在 12 月 7 日、12 月 9 日结束。每个班号须含 LEC 或 Lecture，所有关联行均有起止时刻。每个学科取一个课程号，遍历 CS、ECON、MATH 三科的笛卡尔积，另测加 BIOMG 或 MCB 的四科组合。没有实际学生志愿，所有组合等权。仅检查常规周，忽略节假日与通勤缓冲。
+
+以课程号内最小数字班号为基线，然后允许任意换班。同一班号的各时段整体参加。第二套实现直接按原始日期和时间构建两两冲突关系，逐个需求穷举校验。两者的可行性判断须一致，返回的每份方案也要通过校验。
+
+results 下文件名的两个数字依次指学校 id 和科目数。first_ref_fits 和 any_ref_fits 分别表示基线、允许换班后是否可排。最后一列按学科顺序列出一组班号，空白代表找不到方案。四种情景分别报告，不能合并为全美成功率。
+
+在固定课程及可用班次的情况下，即使穷举也无法消除所有冲突。想检验真实的 95% 目标，应按学校、专业、年级和学期预留独立请求，先冻结全部有效申请，再统计规定时间内满足全部课程、联选、资格、名额及资源限制且经独立复核的申请数。缺资料、超时和无解均计入分母。此项尚未完成。
