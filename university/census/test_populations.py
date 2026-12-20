@@ -34,7 +34,7 @@ class TestAdditionalReports(unittest.TestCase):
         sheets = populations.as_sheets(rows)
         self.assertEqual(len(sheets["逐校状态"]), len(read("crosswalk.json"))+1)
         self.assertEqual(len(sheets["校方统计长表"]), len(rows)+1)
-        self.assertEqual(len({r["school_id"] for r in rows if r["series"].startswith("CDS")}) +
+        self.assertEqual(len({r["school_id"] for r in rows if r["series"] == "CDS 2025–26"}) +
                          len(read("cds_gaps.json")), len(read("crosswalk.json")))
         self.assertFalse(any("None" in r["locator"] for r in rows))
         with self.assertRaises(ValueError):

@@ -10,11 +10,11 @@ python -B -m university.census.cds_extension verify
 
 工作簿保留六张表。长表每行表示一处统计坐标，包含域名、秋季年份、校方时点或日期依据、表、学院或行标签、指标、值、单位、空值状态、来源位置、查阅日及链接。原件索引按链接对应到来源清单和 SHA-256。统计校方人数和任命，未转化为有需求的学生、专业授课人数或可用工时。逐校状态的数值格与空白格仅指已展开的表格，无法获得整份资料时格数不填，避免把未查到的报告当作观察到零人。
 
-当前展开 [MIT 和 Georgia Tech](README.md)、[CDS 与 UC](CROSS_SCHOOL.md)、[校内分项](DETAIL.md)及[跨年和任命表](CAMPUS_REPORTS.md)。另含本批五校，共 33 校 54 个原件的 3,271 个坐标，其中 2,605 格有数值，666 格原表为空或未列。汇总、子类和交叉核对会呈现同一群体，勿对整个数值列求和。其余学校有调查入口和 [IPEDS 报告单位数据](institutions.json)，不代表已核到校内的全专业、全年级数据。
+当前展开 [MIT 和 Georgia Tech](README.md)、[CDS 与 UC](CROSS_SCHOOL.md)、[校内分项](DETAIL.md)、[跨年和任命表](CAMPUS_REPORTS.md)、本批五校及[校方表格补充核读](REVIEW.md)。共 41 校、68 个来源的 3,468 个坐标，其中 2,798 格有数值，670 格原表为空或未列。分项、合计和交叉核对可能呈现同一群体，勿对整个数值列求和。41 校有至少一种学生统计，37 校另有人员统计。覆盖范围可能限于单一学院、校区或项目。完整专业与年级覆盖仍未知。跨校比较另有 [IPEDS 报告单位数据](institutions.json)。
 
 ## CDS 新增材料
 
-[新增结果](cds_extension.json)与[来源清单](cds_extension_sources.json)不覆盖原有 26 校，合并后为 31 校。[未核清单](cds_gaps.json)逐项保留其余学校的查阅地址、当次读取状态与复核步骤。无法提取只是本批工作范围的限制。未认定学校不发布数据。
+[新增结果](cds_extension.json)与[来源清单](cds_extension_sources.json)不覆盖原有 26 校，合并后为 31 校。[直连缺口](cds_gaps.json)逐项保留其余学校的查阅地址、当次读取状态与复核步骤。在该批基础上，又核读了 5 校 B1 及其中 4 校的 I1A。工作簿标注原件未锁定的核读项，见[补充说明](REVIEW.md)。
 
 |2025–26 校方入口|B1 本科|B1 研究生|I1A 教学人员|取数位置|
 |---|---:|---:|---:|---|
@@ -32,4 +32,4 @@ Penn 的 B1 脚注明列统计范围，只包含传统项目的学位生。B2 �
 python -B -m university.census.cds_extension replay --cache tmp/census/cds_extension
 ~~~
 
-统一进度表由 populations.progress_rows() 补充本批及 campus_reports 的 14 条记录，仅表示 real_partial 统计旁证。其他既有批次继续由 university.inventory 生成。
+统一进度表由 populations.progress_rows() 补充本批、campus_reports 及 review 的 32 条记录，仅表示 real_partial 统计旁证。其他既有批次继续由 university.inventory 生成。

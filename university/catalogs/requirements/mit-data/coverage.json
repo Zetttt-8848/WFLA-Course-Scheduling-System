@@ -1,0 +1,91 @@
+{
+  "schema": "mit-sb-1",
+  "school_id": "mit.edu",
+  "edition": null,
+  "scope": "MIT SB charts, GIR lists, U subject IDs and G IDs explicitly in named rows",
+  "evidence": "catalog_only",
+  "student_demand": null,
+  "current_offerings": null,
+  "field": {
+    "degree": "table.sc_courselist / tr, table.tbl_girs",
+    "subject": "div.courseblock",
+    "general": "general.json field and source references"
+  },
+  "blocks": {
+    "observed_blocks": 6121,
+    "outside_scope_blocks": 3095,
+    "non_single_id_blocks": 57
+  },
+  "metrics": {
+    "inventory_entries": 55,
+    "chart_pages": 54,
+    "award_tables": 59,
+    "supplements": 71,
+    "chart_rows": 3187,
+    "chart_rows_by_type": {
+      "heading": 238,
+      "bundle": 2307,
+      "text": 374,
+      "summary": 268
+    },
+    "chart_subject_occurrences": 2354,
+    "distinct_chart_subject_ids": 1116,
+    "chart_prose_rows_for_review": 271,
+    "option_groups": {
+      "one_bundle": 49,
+      "select": 103,
+      "list_only": 92,
+      "each_area": 2
+    },
+    "gir_options": {
+      "@gir:Biology": 4,
+      "@gir:Chemistry": 3,
+      "@gir:Calculus I": 3,
+      "@gir:Calculus II": 3,
+      "@gir:Physics I": 4,
+      "@gir:Physics II": 3,
+      "rest": 62,
+      "laboratory": 66
+    },
+    "distinct_chart_and_gir_subject_ids": 1149,
+    "direct_matches": 1144,
+    "no_subject_record": [
+      "12.386",
+      "21G.716",
+      "21G.717",
+      "21L.715",
+      "6.4100"
+    ],
+    "subject_pages": 46,
+    "subject_records": 2918,
+    "distinct_ids": 2918,
+    "level": {
+      "U": 2910,
+      "G": 8
+    },
+    "subject_blocks_kept": 2969,
+    "explicit_year_pairs": 414,
+    "explicit_no_prereq": 1541,
+    "prereq_parsed": 1253,
+    "coreq_parsed": 105,
+    "review_needed_in_either_condition": 143,
+    "unmatched_prereq_or_coreq_ids": 17,
+    "fixed_unit_records": 2480,
+    "link_counts_by_record": {
+      "same": 791,
+      "same_confirmed": 787,
+      "meets": 779,
+      "credit_excludes": 217,
+      "link_review": 36,
+      "repeatable": 667
+    },
+    "confirmed_alias_pairs": 581
+  },
+  "files": {
+    "charts.jsonl": "4824c3784d4f284c25c2ef4af5f09f6a952e0f3ae0ebda133700992ca118e4c3",
+    "general.json": "68cf7edd964064885218bd31dda48a12fc793c3b644829aea3f85d7fef4be73e",
+    "sources.json": "19c01f85409f5f3e09c36b69846b1f64531c9390f3bb0fe3bd89464606007473",
+    "subjects-01.jsonl": "cf67c64f0257f07b17337cd5bcea402be860bd5dcb02ac72b7b0c46275dbcaea",
+    "subjects-02.jsonl": "5affc8ffff7bb28edb233f52a7c52d992078e7c9dc0d77644358cd519b1d0802"
+  }
+}

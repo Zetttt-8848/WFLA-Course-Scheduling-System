@@ -5,7 +5,7 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from . import campus_reports, cds, cds_extension, detail, uc
+from . import campus_reports, cds, cds_extension, detail, review, uc
 from .source import read
 
 
@@ -50,6 +50,7 @@ def progress_rows():
                    run_id="cds-extension-v1", evidence_type="real_partial", coverage=counts,
                    status="reference_only", blocker="not_term_enrollment_requests",
                    artifact_path="university/census/cds_extension.json")
+    yield from review.progress_rows()
 
 
 def source(row, series, basis, *, link=None):
@@ -59,8 +60,9 @@ def source(row, series, basis, *, link=None):
 
 def cell(src, year, group, panel, unit, item, field, value, locator, notes, *, metric="人"):
     """One report coordinate. Repeated totals and unknown cells are retained."""
+    allowed = (int, float) if metric == "FTE" else (int,)
     if group not in ("enrollment", "staff") or (value is not None and
-                                               (type(value) is not int or value < 0)):
+                                               (type(value) not in allowed or value < 0)):
         raise ValueError((src, item, field, value))
     if not src["url"].startswith("https://") or not src["retrieved"] or not locator or not notes:
         raise ValueError((src, item))
@@ -265,8 +267,24 @@ def report_rows():
             raise ValueError(school)
 
 
+def reviewed_rows():
+    reports = read("review.json")
+    review.verify(reports)
+    for report in reports:
+        src = source(report, report["series"], report["as_of"])
+        for panel in report["panels"]:
+            for unit, cells in panel["rows"].items():
+                for field, value in zip(panel["columns"], cells, strict=True):
+                    record = cell(src, report["fall_year"], report["subject"], panel["name"], unit,
+                                  panel["name"], field, value, panel["locator"], panel["note"],
+                                  metric=panel["metric"])
+                    if not report["raw_sha256"] and value is not None:
+                        record["status"] = "校表核读，原件未锁定"
+                    yield record
+
+
 def observations():
-    for series in (mit_rows, georgia_rows, cds_rows, uc_rows, detail_rows, report_rows):
+    for series in (mit_rows, georgia_rows, cds_rows, uc_rows, detail_rows, report_rows, reviewed_rows):
         yield from series()
 
 
@@ -280,6 +298,9 @@ FIELDS = {
 
 def reference_index():
     refs = {}
+    for item in read("review.json"):
+        refs[item["url"]] = (item["raw_sha256"], "review.json", item["url"], None,
+                             "文件" if item["raw_sha256"] else "人工核读，未锁原件")
     for name in ("cds_sources", "cds_extension_sources"):
         for item in read(name+".json"):
             for file in item["files"]:
@@ -317,7 +338,7 @@ def validate(rows):
 def coverage(rows):
     schools = {s["school_id"]: s for s in read("institutions.json")}
     gaps = {g["school_id"]: g for g in read("cds_gaps.json")}
-    cds_seen = {r["school_id"] for r in rows if r["series"].startswith("CDS")}
+    cds_seen = {r["school_id"] for r in rows if r["series"] == "CDS 2025–26"}
     if gaps.keys() & cds_seen or gaps.keys() | cds_seen != schools.keys():
         raise ValueError("CDS 缺口与机构清单不一致")
     by_school = defaultdict(list)
@@ -334,6 +355,9 @@ def coverage(rows):
             return "、".join(str(d) for d in sorted(dates)) or "尚未提取"
 
         cds_note = gaps[school]["limitation"] if school in gaps else "已核 B1 和 I1A"
+        reviewed = {r["panel"] for r in group if r["series"] == "CDS 核读 2025–26"}
+        if reviewed:
+            cds_note = ("B1 与 I1A" if "I1" in reviewed else "仅 B1") + "人工核读，原件未锁定"
         if school == "upenn.edu":
             cds_note = "B1 仅传统学位项目，另列 B2 总数"
         yield [school, identity["name"], identity["unitid"], cds_note, years("enrollment"), years("staff"),
@@ -352,7 +376,9 @@ def as_sheets(rows):
             ["逐校状态", "校方数值与空格仅计长表中的单元格，不代表实际学生数或覆盖率。校方表未核不等于学校没有公布。"],
             ["空白", "空白或未列保留空值。明示的零保留数字 0。右侧的日期依据区分报表日与统计截点。"],
             ["口径", "MIT 第二专业为登记，Tufts 合聘按院内统计，另有去重合计。UPenn B1 仅传统学位项目。"],
-            ["可追溯性", "每行列出原表位置及网址。校方原件表保留发布页、共享页、源文件或规范化 HTML 表的 SHA-256。"],
+            ["可追溯性", "每行列出原表位置及网址。可下载原件保留 SHA-256。人工核读且未能锁定原件时，文件哈希留空。"],
+            ["CDS 直连缺口", "仅指自动下载的两批。部分直连缺口已通过公开原表人工核读，见逐校状态。"],
+            ["校方差异", "Boston College 研究生柱形分项合计比校图汇总多 43，人群范围待复核，不自动调平。"],
             ["限制", "人数不能直接推定选课需求、任课人数或可用工时。未知项需在授权范围内另行核对。"],
         ],
         "逐校状态": [
@@ -364,7 +390,7 @@ def as_sheets(rows):
         "校方原件": [["来源元数据", "校方发布页", "校方共享入口", "原件", "哈希范围", "SHA-256"],
                      *([meta, publication, share, link, target, digest]
                        for link, (digest, meta, publication, share, target) in sorted(refs.items()))],
-        "CDS 未核清单": [
+        "CDS 直连缺口": [
             ["school_id", "版本", "查阅日 UTC", "访问结果", "缺口", "下一步", "查阅地址"],
             *([g[k] for k in ("school_id", "edition", "checked_utc", "access", "limitation", "next_check", "url")]
               for g in read("cds_gaps.json")),
@@ -391,7 +417,8 @@ def main():
     cli.add_argument("--output", type=Path, default=Path("output/research/populations.xlsx"))
     args = cli.parse_args()
     summary = export(args.output)
-    print(f"OK: {sum(summary.values())} positions, {summary['校表数值']} numeric")
+    total = sum(summary.values())
+    print(f"OK: {total} positions, {total-summary['空白或未列']} numeric")
 
 
 if __name__ == "__main__":
