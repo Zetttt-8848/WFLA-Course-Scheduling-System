@@ -1,0 +1,4782 @@
+{
+  "mit.edu": {
+    "school_id": "mit.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "MIT 常规秋季教学，10 月 13 日按周一课表，另设一月 IAP。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.mit.edu/calendar/current-key-dates",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://physics.mit.edu/academic-programs/subjects/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://architecture.mit.edu/index.php/resources-teaching/scheduling/classrooms",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-09",
+      "last": "2026-12-10",
+      "breaks": [
+        {
+          "name": "原住民日",
+          "first": "2026-10-12",
+          "last": "2026-10-12",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "退伍军人节",
+          "first": "2026-11-11",
+          "last": "2026-11-11",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [
+        {
+          "date": "2026-10-13",
+          "follows": "M",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "11:00",
+        "end": "12:30",
+        "label": "建筑系转载的全校教室优先安排，每周两次可选 TR 或 MW",
+        "source": "s3",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "11:00",
+        "label": "建筑系转载的全校教室优先安排，每周两次可选 TR 或 MW",
+        "source": "s3",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "09:00",
+        "end": "10:30",
+        "label": "8.01 Physics I 讲课 L1",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "F",
+        "start": "09:00",
+        "end": "10:00",
+        "label": "8.01 Physics I 讲课 L1a",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "09:00",
+        "end": "10:30",
+        "label": "8.01 Physics I 讲课 L5",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "princeton.edu": {
+    "school_id": "princeton.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "本科秋季常规排课至 Last Day of Scheduled Classes，不把之后的阅读期算作常规课。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.princeton.edu/academic-calendar-and-deadlines/academic",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://odoc.princeton.edu/sites/g/files/toruqf4336/files/documents/New%20Passing%20Time%20Model%20AY%202526.pdf#page=1",
+        "locator": "排课时间表及适用范围",
+        "edition": "2025-26 起",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://registrar.princeton.edu/course-offerings/course-details?courseid=014725&term=1272",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-02",
+      "last": "2026-12-07",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-17",
+          "last": "2026-10-25",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "09:00",
+        "end": "10:20",
+        "label": "工作日均有 80 分钟格，MW 为组合示例",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:30",
+        "end": "09:20",
+        "label": "工作日均有 50 分钟格，16:30 至 19:30 为禁排窗口",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "10:40",
+        "end": "12:00",
+        "label": "工作日均有 80 分钟格，TR 为组合示例",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "10:40",
+        "end": "12:00",
+        "label": "ECE 435 L01 机器学习与模式识别，班号 21264",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "11 月 24 日按正常课表上课，最后一节课结束后放假。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "harvard.edu": {
+    "school_id": "harvard.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "Harvard College 所属 FAS 的全年课程表，排除两段半学期课程各自的起止日。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.fas.harvard.edu/calendars",
+        "locator": "FAS Academic Calendar, Fall 2026 column and * footnote",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.fas.harvard.edu/fas-schedule",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://cs50.harvard.edu/college/2026/fall/syllabus/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-02",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "原住民日",
+          "first": "2026-10-12",
+          "last": "2026-10-12",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [
+        {
+          "date": "2026-09-02",
+          "follows": "M",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "09:00",
+        "end": "10:15",
+        "label": "Cambridge 每周两次，可选 MW、TR、MF 或 WF",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "10:30",
+        "end": "11:45",
+        "label": "Cambridge 三次课允许的 75 分钟时段，短课可早结束",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:45",
+        "end": "11:00",
+        "label": "Allston 每周两次，可选 MW、TR、MF 或 WF",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "09:00",
+        "end": "10:15",
+        "label": "CS50 主讲课，Science Center B，另行分配小班",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "11 月 11 日退伍军人节照常上课。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "yale.edu": {
+    "school_id": "yale.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "Yale College，9 月 4 日按周一上课，12 月 11 日 17:30 转入阅读期。",
+    "sources": {
+      "s1": {
+        "url": "https://college.yale.edu/academics/academic-calendar",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://catalog.yale.edu/ycps/courses/econ/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://registrar.yale.edu/fas-seas-standard-meeting-patterns-effective-fall-2026",
+        "locator": "排课时间表及适用范围",
+        "edition": "Fall 2026 起",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-02",
+      "last": "2026-12-11",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "十月假",
+          "first": "2026-10-21",
+          "last": "2026-10-25",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "十一月假",
+          "first": "2026-11-21",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [
+        {
+          "date": "2026-09-04",
+          "follows": "M",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "windows": [
+        {
+          "date": "2026-09-02",
+          "start": "08:20",
+          "end": "24:00",
+          "name": "开课或复课",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "date": "2026-10-26",
+          "start": "08:20",
+          "end": "24:00",
+          "name": "开课或复课",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "date": "2026-11-30",
+          "start": "08:20",
+          "end": "24:00",
+          "name": "开课或复课",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "date": "2026-12-11",
+          "start": "00:00",
+          "end": "17:30",
+          "name": "阅读期开始前",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MTWRF",
+        "start": "10:30",
+        "end": "11:20",
+        "label": "语言课每周五次",
+        "source": "s3",
+        "status": "template"
+      },
+      {
+        "days": "MW",
+        "start": "09:25",
+        "end": "10:15",
+        "label": "两次讲课另加一节必修讨论，讨论课时间另定",
+        "source": "s3",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:20",
+        "end": "09:10",
+        "label": "FAS 与 SEAS 每周三次讲课",
+        "source": "s3",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "11:35",
+        "end": "12:50",
+        "label": "FAS 与 SEAS 每周两次讲课，另可选 MW",
+        "source": "s3",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "09:00",
+        "end": "10:15",
+        "label": "ECON 2125a 微观经济理论，课程目录列出的上课时段",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "14:35",
+        "end": "15:50",
+        "label": "ECON 2224a 劳动经济学",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "13:05",
+        "end": "14:20",
+        "label": "ECON 2244a 人工智能与创新经济学",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "T",
+        "start": "09:25",
+        "end": "11:20",
+        "label": "ECON 2285a 兼 GLBL 3237a，单次长课",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "caltech.edu": {
+    "school_id": "caltech.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "校方称 First Term，按三段常规教学归入学季类。排除复习及考试。",
+    "sources": {
+      "s1": {
+        "url": "https://catalog.caltech.edu/current/academic-calendar/",
+        "locator": "First Term 2026 / classes, holidays, breaks",
+        "edition": "First Term 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://schedules.caltech.edu/FA2026-27.pdf#page=84",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://schedules.caltech.edu/FA2026-27.pdf#page=85",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-28",
+      "last": "2026-12-02",
+      "breaks": [
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [
+        {
+          "date": "2026-09-28",
+          "start": "08:00",
+          "end": "24:00",
+          "name": "第一学段首日",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "10:00",
+        "end": "10:55",
+        "label": "Ma 001A 06 班主课，另有周四课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "R",
+        "start": "10:00",
+        "end": "10:55",
+        "label": "Ma 001A 06 班另列的周四时段",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "10:30",
+        "end": "11:55",
+        "label": "IC/Ma 001A 01 班，须并修整合核心课并获许可",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "R",
+        "start": "14:00",
+        "end": "15:55",
+        "label": "IC/Ma 001A 01 班另列的周四时段",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "stanford.edu": {
+    "school_id": "stanford.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "常规秋季教学，不含法学院和周六上课的课程，也不把学季结束日当成教学截止日。",
+    "sources": {
+      "s1": {
+        "url": "https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027",
+        "locator": "Autumn 2026 / classes, holidays, breaks",
+        "edition": "Autumn 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://web.stanford.edu/class/cs106a/index",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Autumn 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://web.stanford.edu/class/stats117/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Autumn 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s4": {
+        "url": "https://wayback.stanford.edu/was/mp_/https:/registrar.stanford.edu/staff/courses-class-scheduling/class-meeting-patterns/class-meeting-patterns-summary",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年 · 存档",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-22",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "公民活动日",
+          "first": "2026-11-03",
+          "last": "2026-11-03",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-23",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "08:30",
+        "end": "09:20",
+        "label": "教务处旧版 50 分钟时段，多种星期组合可用，仅作历史参照",
+        "source": "s4",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:00",
+        "end": "10:20",
+        "label": "教务处旧版 80 分钟时段，亦允许仅周二或仅周四，仅作历史参照",
+        "source": "s4",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "11:30",
+        "end": "12:20",
+        "label": "CS 106A 编程方法，主课时段，不含 9 月 25 日额外一讲",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MWF",
+        "start": "10:30",
+        "end": "11:20",
+        "label": "STATS 117 概率导论讲课，另有辅导和小班",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "12 月 4 日这一截止日不适用于周六课或法学院。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "upenn.edu": {
+    "school_id": "upenn.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "宾夕法尼亚大学本科校历，12 月 8 日起进入阅读日。",
+    "sources": {
+      "s1": {
+        "url": "https://catalog.upenn.edu/undergraduate/academic-resources/calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://www2.math.upenn.edu/~pemantle/Math0025-2026C.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://lps.upenn.edu/courses/calculus-part-i/2026c",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s4": {
+        "url": "https://www.chem.upenn.edu/course-list/2026C",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s5": {
+        "url": "https://almanac.upenn.edu/penn-academic-calendar",
+        "locator": "Fall 2026 / dates and exceptions",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-25",
+      "last": "2026-12-07",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s5",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-01",
+          "last": "2026-10-04",
+          "source": "s5",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-29",
+          "source": "s5",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [
+        {
+          "date": "2026-11-24",
+          "follows": "R",
+          "source": "s5",
+          "status": "confirmed"
+        },
+        {
+          "date": "2026-11-25",
+          "follows": "F",
+          "source": "s5",
+          "status": "confirmed"
+        }
+      ],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "10:15",
+        "end": "11:45",
+        "label": "MATH 0025 几何与艺术，DRL 3C2",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "19:00",
+        "end": "21:00",
+        "label": "MATH 1400-601 微积分 I，LPS 本科及学士后项目晚课",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "MWF",
+        "start": "10:15",
+        "end": "11:44",
+        "label": "CHEM 1011-002 普通化学导论 I，保留系统原列结束分钟",
+        "source": "s4",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "10:15",
+        "end": "11:44",
+        "label": "CHEM 2410-402 有机化学原理 I，保留系统原列结束分钟",
+        "source": "s4",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "10 月 12 日照常上课。",
+        "source": "s5",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "duke.edu": {
+    "school_id": "duke.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "采用本科最后上课日，研究生课较早结束。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.duke.edu/2026-2027-academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.duke.edu/faculty-staff-resources/class-scheduling/",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://courses.cs.duke.edu/fall26/compsci101/info.php",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-10",
+          "last": "2026-10-13",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [
+        {
+          "date": "2026-08-24",
+          "start": "08:30",
+          "end": "24:00",
+          "name": "本科开课或复课",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "date": "2026-10-14",
+          "start": "08:30",
+          "end": "24:00",
+          "name": "本科开课或复课",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "date": "2026-11-30",
+          "start": "08:30",
+          "end": "24:00",
+          "name": "本科开课或复课",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "date": "2026-10-09",
+          "start": "00:00",
+          "end": "19:00",
+          "name": "秋假前",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "date": "2026-11-24",
+          "start": "00:00",
+          "end": "22:30",
+          "name": "感恩节前",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "10:05",
+        "end": "11:20",
+        "label": "秋春每周两次，第二时段，亦可选 TR、WF、MF",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:45",
+        "end": "09:35",
+        "label": "秋春每周三次，第一时段",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "08:30",
+        "end": "09:45",
+        "label": "秋春每周两次，另可选 MW、WF、MF",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "10:05",
+        "end": "11:20",
+        "label": "COMPSCI 101 讲课 01，另选一个周五实验班",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "F",
+        "start": "11:45",
+        "end": "13:00",
+        "label": "COMPSCI 101 实验 03L，多个平行班之一",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "jhu.edu": {
+    "school_id": "jhu.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "全校校历的整学期课程，排除八周短课和另行安排的院系。",
+    "sources": {
+      "s1": {
+        "url": "https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://sites.krieger.jhu.edu/faculty-affairs/files/2026/04/KSAS-Chairs-Handbook-March-2026_REM.pdf#page=54",
+        "locator": "排课时间表及适用范围",
+        "edition": "2026-03",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://mathematics.jhu.edu/undergraduate/courses/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-31",
+      "last": "2026-12-11",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-11-23",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [
+        {
+          "name": "8-Week Fall Term 1",
+          "first": "2026-08-31",
+          "last": "2026-10-26",
+          "kind": "session",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "8-Week Fall Term 2",
+          "first": "2026-10-27",
+          "last": "2026-12-23",
+          "kind": "session",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "Krieger 文理学院上午每周三次",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "10:00",
+        "end": "10:50",
+        "label": "Krieger 文理学院上午每周三次",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:00",
+        "end": "10:15",
+        "label": "Krieger 文理学院上午每周两次",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "10:30",
+        "end": "11:45",
+        "label": "Krieger 文理学院上午每周两次，周课四至五次者可嵌入上午时段",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "10:00",
+        "end": "10:50",
+        "label": "AS.110.106 (01) 微积分 I 的三次课，另有周二课",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "T",
+        "start": "13:30",
+        "end": "14:20",
+        "label": "AS.110.106 (01) 同一班另列的周二时段",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "各学院另有特定秋假。八周短学段截止日可能包括考试。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "northwestern.edu": {
+    "school_id": "northwestern.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "本科秋季学季，最后上课日为周六，12 月 7 日起期末考试。",
+    "sources": {
+      "s1": {
+        "url": "https://catalogs.northwestern.edu/undergraduate/academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://www.registrar.northwestern.edu/room-request/scheduling-compliance-policy.html",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://class-descriptions.northwestern.edu/5040/WCAS/MATH/12604",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-23",
+      "last": "2026-12-05",
+      "breaks": [
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [
+        {
+          "date": "2026-11-25",
+          "start": "00:00",
+          "end": "18:00",
+          "name": "18 时起放假",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "11:00",
+        "end": "12:20",
+        "label": "每周两次，通常可选 TR 或 MW",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "教务处分配的通用教室，三次课通常用 MWF",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "每周两次，通常可选 TR 或 MW",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "09:00",
+        "end": "09:50",
+        "label": "MATH 220-1 微分学，班号 12604，未计期中考试晚间场次",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "uchicago.edu": {
+    "school_id": "uchicago.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "住宿日历确认开课日期。本科复习期为 12 月 5–7 日，未核实最后上课日，留空。",
+    "sources": {
+      "s1": {
+        "url": "https://housing.uchicago.edu/dates-and-rates/",
+        "locator": "Autumn 2026 beginning of classes",
+        "edition": "Autumn 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://collegecatalog.uchicago.edu/thecollege/academiccalendar/",
+        "locator": "Autumn 2026 / Thanksgiving Break and Reading Period",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s3": {
+        "url": "https://registrar.uchicago.edu/faculty-staff/curriculum-management/canonical-policy/",
+        "locator": "排课时间表及适用范围",
+        "edition": "2017 起",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s4": {
+        "url": "https://guava.cs.uchicago.edu/guavaE/mobile/aut26.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Autumn 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s5": {
+        "url": "https://astrophysics.uchicago.edu/academics/current-courses/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Autumn 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-28",
+      "last": null,
+      "breaks": [
+        {
+          "name": "感恩节",
+          "first": "2026-11-23",
+          "last": "2026-11-27",
+          "source": "s2",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "partial"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "13:30",
+        "end": "14:50",
+        "label": "周一、三、五可用的较长时段，MW 为组合示例",
+        "source": "s3",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "09:30",
+        "end": "10:20",
+        "label": "教务处常规 50 分钟格，MWF 各列均列有此时段",
+        "source": "s3",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "教务处常规 80 分钟格，TR 两列均列有此时段",
+        "source": "s3",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "09:30",
+        "end": "10:20",
+        "label": "CMSC 14100-1 计算机科学入门 I 讲课，RY 251",
+        "source": "s4",
+        "status": "observed"
+      },
+      {
+        "days": "T",
+        "start": "14:00",
+        "end": "15:20",
+        "label": "CMSC 14100-1 实验或讨论时段之一，HM102",
+        "source": "s4",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "ASTR 12600 第 1 班，物质、能量、空间与时间",
+        "source": "s5",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未确认本科最后授课日。不能用阅读期前一天代替。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "columbia.edu": {
+    "school_id": "columbia.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "纽约 Columbia College 秋季常规课程。12 月 15 日进入复习期，23 日为学期结束。",
+    "sources": {
+      "s1": {
+        "url": "https://bulletin.columbia.edu/columbia-college/academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.columbia.edu/sites/default/files/content/Faculty%20Documents/Master%20Schedule%20of%20Classes.pdf#page=1",
+        "locator": "排课时间表及适用范围",
+        "edition": "2015 年文件",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://bulletin.columbia.edu/columbia-college/departments-instruction/cognitive-science/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-08",
+      "last": "2026-12-14",
+      "breaks": [
+        {
+          "name": "教学假日",
+          "first": "2026-11-02",
+          "last": "2026-11-02",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "选举日",
+          "first": "2026-11-03",
+          "last": "2026-11-03",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "教学假日及感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "08:40",
+        "end": "09:55",
+        "label": "文理及工程学院注册处教室的 75 分钟讲座模板，可选 MW 或 TR。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "13:10",
+        "end": "14:25",
+        "label": "75 分钟讲座时段之一，语言课与研讨课另列。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "14:40",
+        "end": "15:55",
+        "label": "COMS W1004 001 Java 编程讲座。",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "13:10",
+        "end": "14:25",
+        "label": "COMS W1002 001 情境计算课程。",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "9 月 8 日按正常周二课表上课。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "dartmouth.edu": {
+    "school_id": "dartmouth.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "文理本科秋季学季，按 D-Plan 安排在校学季。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://math.dartmouth.edu/~m23f26/index.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-14",
+      "last": "2026-11-17",
+      "breaks": [],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "10:10",
+        "end": "12:00",
+        "label": "MATH 23 第 1 班讲座，10A 时段，另列周五 15:30–16:20 X-hour。",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MWF",
+        "start": "10:10",
+        "end": "11:15",
+        "label": "MATH 23 第 2 班讲座，10 时段，另列周四 12:15–13:05 X-hour。",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "秋季关键日期表未单列停课日，仍需核对专题课及院系变更。",
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "cmu.edu": {
+    "school_id": "cmu.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "匹兹堡全学期课程。Mini-1 与 Mini-2 有各自的教学边界。",
+    "sources": {
+      "s1": {
+        "url": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf",
+        "locator": "Fall 2026 pp. 1–3, July 1 revision",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://www.cmu.edu/es/docs/standard-times-fall-spring.pdf#page=1",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://www.cs.cmu.edu/~15122/syllabus.shtml",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-12",
+          "last": "2026-10-16",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [
+        {
+          "date": "2026-11-03",
+          "start": "17:00",
+          "end": "24:00",
+          "name": "Democracy Day，仅保留 17 时之后开始的晚课",
+          "source": "s1",
+          "status": "confirmed",
+          "start_exclusive": true
+        }
+      ],
+      "subterms": [
+        {
+          "name": "Mini-1",
+          "first": "2026-08-24",
+          "last": "2026-10-09",
+          "kind": "instruction",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "Mini-2",
+          "first": "2026-10-19",
+          "last": "2026-12-04",
+          "kind": "instruction",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "80 分钟模板，也可 TR 或单日。本科另设 16:50–18:50 限排时段。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "秋春学期 50 分钟模板，也可 TR 或单日。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "10:00",
+        "end": "11:50",
+        "label": "110 分钟长课，也可 MW 或单日。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "15-122 编程原理讲座早班，另有周五习题课。",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "11:00",
+        "end": "12:20",
+        "label": "15-122 编程原理讲座晚一班。",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "11 月 3 日仅说明 17 时之后仍上晚课。恰在 17 时开始的班次需确认。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "cornell.edu": {
+    "school_id": "cornell.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "伊萨卡常规学期及一年级写作研讨课。七周短课另计。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.cornell.edu/calendars-exams/academic-calendar",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://courses.cornell.edu/enrollment-credit-requirements/class-meetings/",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://classes.cornell.edu/browse/roster/FA26/class/ECON/1110",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-07",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-10",
+          "last": "2026-10-13",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [
+        {
+          "name": "7 week 1",
+          "first": "2026-08-24",
+          "last": "2026-10-09",
+          "kind": "instruction",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "7 week 2",
+          "first": "2026-10-14",
+          "last": "2026-12-04",
+          "kind": "instruction",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "09:05",
+        "end": "09:55",
+        "label": "50 分钟三次课模板。同起止时刻也可每周两次 MW 或 TR。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "08:40",
+        "end": "09:55",
+        "label": "75 分钟两次课也可 MW。非标准排法需申请。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "08:40",
+        "end": "09:55",
+        "label": "ECON 1110 LEC 001 微观经济学入门。",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "08:40",
+        "end": "09:55",
+        "label": "ECON 1110 LEC 002 微观经济学入门。",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "brown.edu": {
+    "school_id": "brown.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "本科第一学期。12 月 7 日开始可选复习期，12 月 11 日只适用于未采用复习期的课程。",
+    "sources": {
+      "s1": {
+        "url": "https://bulletin.brown.edu/academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.brown.edu/sites/default/files/25-26%20COB%20Meeting%20Time%20Availability%20as%20of%20January%208%20%281%29.pdf#page=1",
+        "locator": "排课时间表及适用范围",
+        "edition": "2025–26",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://cs.brown.edu/courses/info/csci0150/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-09",
+      "last": "2026-12-11",
+      "breaks": [
+        {
+          "name": "原住民日",
+          "first": "2026-10-12",
+          "last": "2026-10-12",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "选举日",
+          "first": "2026-11-03",
+          "last": "2026-11-03",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "09:00",
+        "end": "09:50",
+        "label": "B 时段。该学年课程申报通知对部分时段的预期人数有限制。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "10:30",
+        "end": "11:50",
+        "label": "I 时段，80 分钟。此份历史排课通知附有容量限制。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "14:30",
+        "end": "15:50",
+        "label": "CSCI 0150 面向对象编程入门。",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "12 月 7 日起可由任课教师采用阅读期。仅不采用的课程可排至 12 月 11 日。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "rice.edu": {
+    "school_id": "rice.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "常规秋季学期，不含另排的四学段课程。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.rice.edu/calendars/fall-semester-2026",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.rice.edu/facstaff/standard-time-blocks-and-prime-time-scheduling",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://www.cs.rice.edu/~as143/COMP480_580_Fall26/index.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s4": {
+        "url": "https://jewishstudies.rice.edu/current-courses",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "期中假",
+          "first": "2026-10-12",
+          "last": "2026-10-13",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "11:00",
+        "end": "11:50",
+        "label": "注册处列出的标准时段示例。采用标准时段的课优先获得教室。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "14:30",
+        "end": "15:45",
+        "label": "COMP 480 概率算法与数据结构讲座，与 COMP 580 合上。",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "MWF",
+        "start": "13:00",
+        "end": "13:50",
+        "label": "FWIS 124 一年级写作研讨课。",
+        "source": "s4",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "16:00",
+        "end": "17:15",
+        "label": "HEBR 141 一年级希伯来语。",
+        "source": "s4",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "vanderbilt.edu": {
+    "school_id": "vanderbilt.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "本科各学院，12 月 11 日起进入考试与复习期。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.vanderbilt.edu/calendars/2026-27-academic/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.vanderbilt.edu/faculty-staff/academic-scheduling-policy/",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://admissions.vanderbilt.edu/visit/class-visits/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-26",
+      "last": "2026-12-10",
+      "breaks": [
+        {
+          "name": "本科秋假",
+          "first": "2026-10-22",
+          "last": "2026-10-23",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "多数学院感恩节",
+          "first": "2026-11-21",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "10:10",
+        "end": "11:00",
+        "label": "共享教室高需求时段。跨时段须获学院批准。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:45",
+        "label": "共享教室高需求时段，另有非高峰时段。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "11:15",
+        "end": "12:05",
+        "label": "CS 1101.02 编程与问题求解，招生办开放旁听课表。",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "13:15",
+        "end": "14:30",
+        "label": "AI 1010.01 生成式人工智能工具与应用，开放旁听课表。",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "感恩节假期为多数学院的安排，套用前须核对目标学院。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "wustl.edu": {
+    "school_id": "wustl.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "圣路易斯校区注册处通用秋季学期。个别学院授课结束日可能不同。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.washu.edu/calendars-exams/academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://anthropology.washu.edu/undergraduate-course-offerings",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-07",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-03",
+          "last": "2026-10-06",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "13:00",
+        "end": "13:50",
+        "label": "ANTHRO 1510 人类演化导论，三次短课。",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "10:00",
+        "end": "11:20",
+        "label": "ANTHRO 1141 医学与社会入门研讨课。",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "08:30",
+        "end": "09:50",
+        "label": "ANTHRO 1150 人类学导论课程。",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "W",
+        "start": "14:30",
+        "end": "17:20",
+        "label": "ANTHRO 1811 动植物园研究与保护，每周一次长课。",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "院系可另定秋假、感恩节和授课截止日，先以本院学期为准。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "berkeley.edu": {
+    "school_id": "berkeley.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "正式授课于 12 月 4 日结束。若包括 12 月 7 日至 11 日的阅读、复习与习题周，注册处列出的教学末日为 12 月 11 日。",
+    "sources": {
+      "s1": {
+        "url": "https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1",
+        "locator": "Fall Semester 2026 p. 1",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://www.registrar.berkeley.edu/faculty-staff-resources/aacademic-classroom-scheduling/academic-scheduling-policies/",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://classes.berkeley.edu/content/2026-fall-compsci-61a-001-lec-001",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s4": {
+        "url": "https://classes.berkeley.edu/content/2026-fall-compsci-61a-151-dis-151",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-26",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "教学行政假日",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "教学行政假日",
+          "first": "2026-11-11",
+          "last": "2026-11-11",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "非教学日",
+          "first": "2026-11-25",
+          "last": "2026-11-25",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "教学行政假日",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "11:00",
+        "label": "90 分钟教室预订模板。按 Berkeley Time 惯例，讲授通常比预订起点迟 10 分钟。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "12:30",
+        "end": "14:00",
+        "label": "90 分钟标准预订时段。排课系统会将整点或半点结束显示为前一分钟。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "12:00",
+        "end": "12:59",
+        "label": "COMPSCI 61A LEC 001 计算机程序的构造与解释，保留系统公布时刻。",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "R",
+        "start": "11:00",
+        "end": "12:29",
+        "label": "COMPSCI 61A DIS 151 讨论课，按公布时刻记录。",
+        "source": "s4",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "12 月 7 至 11 日属阅读、复习与习题周。常规课止于 12 月 4 日。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "ucla.edu": {
+    "school_id": "ucla.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "秋季学季 9 月 21 日开始，教学从 24 日起。12 月 5 日起为考试期。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.ucla.edu/faculty-staff/classrooms-and-scheduling/room-scheduling-policy",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://web.cs.ucla.edu/classes/fall26/cs31/syllabus.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-24",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "退伍军人节",
+          "first": "2026-11-11",
+          "last": "2026-11-11",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "08:00",
+        "end": "09:50",
+        "label": "周一三或周二四的两小时课按偶数整点开课。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:45",
+        "label": "75 分钟时段，周一三与周二四采用相同时间。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "12:00",
+        "end": "13:50",
+        "label": "CS 31 第 1 班计算机科学入门讲座。",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "16:00",
+        "end": "17:50",
+        "label": "CS 31 第 2 班计算机科学入门讲座。",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "nd.edu": {
+    "school_id": "nd.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "秋季常规本科教学，截止校历所列最后上课日。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.nd.edu/calendars/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.nd.edu/courses-classrooms/classes/standard-class-times/",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://academicweb.nd.edu/~m10350/instructors.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-09",
+      "breaks": [
+        {
+          "name": "期中假",
+          "first": "2026-10-17",
+          "last": "2026-10-25",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "08:00",
+        "end": "09:15",
+        "label": "周一三 75 分钟模板，100 级课程除外。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:20",
+        "end": "09:10",
+        "label": "本科每周三次的 50 分钟标准模板。",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:45",
+        "label": "本科 75 分钟模板。周二四 08:00–09:15 留给考试。",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "09:25",
+        "end": "10:15",
+        "label": "MATH 10350 第 02 班，生命与社会科学微积分 A。",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "9 月 7 日劳动节照常上课。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "emory.edu": {
+    "school_id": "emory.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "Emory College 本科常规学期。11 月 25–27 日放假，12 月 19 日是学期结束日。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.emory.edu/_includes/documents/sections/faculty-staff/ClassSchedule.pdf",
+        "locator": "排课时间表及适用范围",
+        "edition": "2023-08",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://nbb.emory.edu/documents/current-courses/2026-fall-3.16.26.pdf#page=1",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s4": {
+        "url": "https://nbb.emory.edu/documents/current-courses/2026-fall-3.16.26.pdf#page=2",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-26",
+      "last": "2026-12-09",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-12",
+          "last": "2026-10-13",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "08:30",
+        "end": "09:45",
+        "label": "两次课模板",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:30",
+        "end": "09:20",
+        "label": "注册处公用教室，三次课模板",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "17:30",
+        "end": "18:45",
+        "label": "两次课晚段，超长课安排优先级较低",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TRF",
+        "start": "17:30",
+        "end": "18:20",
+        "label": "三次课的另一组合，周五也上课",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "08:30",
+        "end": "09:45",
+        "label": "NBB 317 第 1 班，人类社会神经科学，与 ANT 317 和 PSYC 327 合开。",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "13:00",
+        "end": "14:15",
+        "label": "BIOL 320 第 1 班，动物行为学，与 PSYC 320 合开。",
+        "source": "s4",
+        "status": "observed"
+      },
+      {
+        "days": "W",
+        "start": "16:00",
+        "end": "18:45",
+        "label": "PSYC 215 第 1 班，认知，每周一次长课。",
+        "source": "s4",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "georgetown.edu": {
+    "school_id": "georgetown.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "主校区全学期课程。9 月 8 日周二采用周一课表，12 月 9–10 日为复习日。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.georgetown.edu/scheduling-policies-procedures/",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://sociology.georgetown.edu/course/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-26",
+      "last": "2026-12-08",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "学期中假期",
+          "first": "2026-10-12",
+          "last": "2026-10-12",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [
+        {
+          "date": "2026-09-08",
+          "follows": "M",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "14:00",
+        "end": "15:15",
+        "label": "两次课模板，短学期须补足教学时数",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "50 分钟模板，亦有 MTR 或 TRF",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:45",
+        "label": "75 分钟模板，亦有 MW、MF、WF、TF",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TRF",
+        "start": "10:00",
+        "end": "10:50",
+        "label": "三次课可含周五",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "14:00",
+        "end": "15:15",
+        "label": "SOCI 1001-01",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "11:00",
+        "end": "12:15",
+        "label": "SOCI 1001-02",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "14:00",
+        "end": "15:15",
+        "label": "SOCI 1001-03",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "15:30",
+        "end": "16:45",
+        "label": "SOCI 1001-04",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "umich.edu": {
+    "school_id": "umich.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "安娜堡校区，10 月 19–20 日秋假，12 月 12–13 日为复习日。课段按院系课表原样记录。",
+    "sources": {
+      "s1": {
+        "url": "https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://lsa.umich.edu/rll/undergraduates/majors-and-minors/spanish/spanish-literature-course-list.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-31",
+      "last": "2026-12-11",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋季学习假",
+          "first": "2026-10-19",
+          "last": "2026-10-20",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "10:00",
+        "end": "11:00",
+        "label": "SPANISH 295-002 西语世界文学文化导论主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MWF",
+        "start": "15:00",
+        "end": "16:00",
+        "label": "SPANISH 295-005 西语世界文学文化导论主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "13:00",
+        "end": "14:30",
+        "label": "SPANISH 332-001 短篇叙事主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "11:30",
+        "end": "13:00",
+        "label": "SPANISH 332-002 短篇叙事主课",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "virginia.edu": {
+    "school_id": "virginia.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "夏洛茨维尔 Academic Division。9 月 7 日照常上课，11 月 3 日停课。12 月 10 日起考试。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.virginia.edu/calendar/academic/2026-2027",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://latinamerican.virginia.edu/courses/fall-2026-latin-american-studies-courses",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-25",
+      "last": "2026-12-08",
+      "breaks": [
+        {
+          "name": "阅读日",
+          "first": "2026-10-03",
+          "last": "2026-10-06",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "选举日",
+          "first": "2026-11-03",
+          "last": "2026-11-03",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "10:05",
+        "end": "11:20",
+        "label": "QUEC 1010 克丘亚语入门 I 主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "11:00",
+        "end": "12:15",
+        "label": "HILA 3051 现代中美洲史主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:45",
+        "label": "SPAN 3060 社会正义写作主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "W",
+        "start": "18:00",
+        "end": "20:30",
+        "label": "AAS 4570 非裔拉丁美洲专题主课",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "Academic Division 在 9 月 7 日照常上课。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "unc.edu": {
+    "school_id": "unc.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "教堂山主校历。9 月 21 日和 10 月 6 日为健康休息日，专业学院可能另定。",
+    "sources": {
+      "s1": {
+        "url": "https://catalog.unc.edu/academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://classics.unc.edu/wp-content/uploads/sites/577/2026/08/2269-Course-List-08202026.pdf",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-17",
+      "last": "2026-12-02",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "健康休息日",
+          "first": "2026-09-21",
+          "last": "2026-09-21",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "健康休息日",
+          "first": "2026-10-06",
+          "last": "2026-10-06",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-15",
+          "last": "2026-10-16",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "14:30",
+        "end": "15:45",
+        "label": "CLAR/PWAD 115/001 LEC 12981 合开课，8 月 20 日公布",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "11:00",
+        "end": "12:15",
+        "label": "CLAR 120/001 LEC 2237，8 月 20 日公布",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "15:30",
+        "end": "16:45",
+        "label": "CLAR 243/001 LEC 15001，8 月 20 日公布",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "10 月 12 日 University Day 上课，专业学院可另定健康休息日。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "usc.edu": {
+    "school_id": "usc.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "南加大秋季一般学期。注册处排课模块要求在整点或半点前至少 10 分钟下课。",
+    "sources": {
+      "s1": {
+        "url": "https://arr.usc.edu/registration-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://arr.usc.edu/wp-content/uploads/2025/10/USC-24_ARR_SchedulingModules1.0.pdf",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://dornsife.usc.edu/engl/wp-content/uploads/sites/85/2026/03/ENGL-Course-Descriptions-Fall-2026-compressed.pdf",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-08",
+          "last": "2026-10-09",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "非教学日",
+          "first": "2026-11-11",
+          "last": "2026-11-11",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "14:00",
+        "end": "15:20",
+        "label": "模块 T，周一三、三五或一五择一",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "模块 A，每周三次",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "13:00",
+        "end": "13:50",
+        "label": "模块 F，每周三次",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "模块 L，每周两次",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "10:00",
+        "end": "11:50",
+        "label": "模块 AC，双日长课",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "12:30",
+        "end": "13:50",
+        "label": "模块 N，每周两次",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MW",
+        "start": "14:00",
+        "end": "15:50",
+        "label": "ENGL-176g 32620，系级预告",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "14:00",
+        "end": "15:20",
+        "label": "ENGL-230g 32627，系级预告",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "10:00",
+        "end": "11:20",
+        "label": "ENGL-299g 32705，系级预告",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "gatech.edu": {
+    "school_id": "gatech.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "亚特兰大校区秋季校历。校方列 12 月 7–8 日为最后两个教学日，首末日分别见校历事件。",
+    "sources": {
+      "s1": {
+        "url": "https://calendar.gatech.edu/event/2026/08/24/fall-2026-first-day-classes",
+        "locator": "First Day of Classes",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://calendar.gatech.edu/event/2026/12/07/fall-2026-final-instructional-class-days",
+        "locator": "Fall 2026 / final instructional class days",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s3": {
+        "url": "https://registrar.gatech.edu/public/files/Fall%20and%20Spring%20Scheduling%20Grids_0.pdf",
+        "locator": "排课时间表及适用范围",
+        "edition": "2020–21 起",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s4": {
+        "url": "https://math.gatech.edu/undergraduate/class-schedule-fall-2026",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s5": {
+        "url": "https://calendar.gatech.edu/event/2026/09/07/labor-day-campus-closed",
+        "locator": "Fall 2026 / dates and exceptions",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s6": {
+        "url": "https://registrar.gatech.edu/current-academic-calendar",
+        "locator": "Fall 2026 / dates and exceptions",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s7": {
+        "url": "https://calendar.gatech.edu/event/2026/11/25/thanksgiving-break-no-classes",
+        "locator": "Fall 2026 / dates and exceptions",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s8": {
+        "url": "https://calendar.gatech.edu/event/2026/11/26/thanksgiving-break-campus-closed",
+        "locator": "Fall 2026 / dates and exceptions",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-08",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s5",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-05",
+          "last": "2026-10-06",
+          "source": "s6",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节停课",
+          "first": "2026-11-25",
+          "last": "2026-11-25",
+          "source": "s7",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节闭校",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s8",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed",
+      "last_source": "s2"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "08:25",
+        "end": "09:15",
+        "label": "三学分讲课，三日组合有 MWF 或 TRF",
+        "source": "s3",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:45",
+        "label": "三学分讲课，两日组合有 MW、WF 或 TR",
+        "source": "s3",
+        "status": "template"
+      },
+      {
+        "days": "W",
+        "start": "17:00",
+        "end": "19:45",
+        "label": "三学分每周单次长课，周一至五择一，含中场休息",
+        "source": "s3",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MTWR",
+        "start": "12:30",
+        "end": "13:20",
+        "label": "MATH 1111 班次 A1，CRN 89900",
+        "source": "s4",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "08:00",
+        "end": "09:15",
+        "label": "MATH 1113 班次 A，CRN 94119",
+        "source": "s4",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "08:25",
+        "end": "09:15",
+        "label": "MATH 1113 班次 A01，CRN 89277",
+        "source": "s4",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "ucsd.edu": {
+    "school_id": "ucsd.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "秋季学季 9 月 21 日开始，9 月 24 日才开课。共 49 个教学日，12 月 5–12 日考试。",
+    "sources": {
+      "s1": {
+        "url": "https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://blink.ucsd.edu/instructors/courses/schedule-of-classes/times.html",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://mathweb.ucsd.edu/~abowers/courses/10a_fall_2026/index.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-24",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "退伍军人节",
+          "first": "2026-11-11",
+          "last": "2026-11-11",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "秋冬春标准课段，周二或周四的 50 分钟讨论课也用这组时段",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "10:00",
+        "end": "10:50",
+        "label": "秋冬春标准课段",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "T",
+        "start": "17:00",
+        "end": "19:50",
+        "label": "单晚长课，周二或周四择一",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "秋冬春标准课段",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "12:30",
+        "end": "13:50",
+        "label": "秋冬春标准课段",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "09:00",
+        "end": "09:50",
+        "label": "MATH 10A 微积分 I，讲课班 001",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "MWF",
+        "start": "15:00",
+        "end": "15:50",
+        "label": "MATH 10A 微积分 I，讲课班 002",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "bc.edu": {
+    "school_id": "bc.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "本科秋季常规学期。开课和末次上课日期取自校方两条独立校历事件。",
+    "sources": {
+      "s1": {
+        "url": "https://events.bc.edu/event/fall-2026-classes-begin",
+        "locator": "Fall 2026 classes begin",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://events.bc.edu/event/copy-of-study-dayno-classes-for-undergraduate-day-students-only",
+        "locator": "Fall 2026 / final instructional class days",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s3": {
+        "url": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/physics.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s4": {
+        "url": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/computer-science.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s5": {
+        "url": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/university-courses.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s6": {
+        "url": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/mathematics.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s7": {
+        "url": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/economics.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s8": {
+        "url": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/management/portico.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s9": {
+        "url": "https://events.bc.edu/event/labor-dayno-classes-2165",
+        "locator": "Fall 2026 / dates and exceptions",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s10": {
+        "url": "https://events.bc.edu/event/fall-breakno-classes",
+        "locator": "Fall 2026 / dates and exceptions",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s11": {
+        "url": "https://events.bc.edu/event/thanksgiving-holidays",
+        "locator": "Fall 2026 / dates and exceptions",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s12": {
+        "url": "https://www.bc.edu/bc-web/offices/student-services/registrar/academic-calendar.html",
+        "locator": "Fall 2026 Half-Term 1 / 2, Start and End",
+        "edition": "2026–27",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-31",
+      "last": "2026-12-10",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s9",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-12",
+          "last": "2026-10-12",
+          "source": "s10",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-27",
+          "source": "s11",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [
+        {
+          "name": "Half-Term 1",
+          "first": "2026-08-31",
+          "last": "2026-10-23",
+          "kind": "session",
+          "source": "s12",
+          "status": "confirmed"
+        },
+        {
+          "name": "Half-Term 2",
+          "first": "2026-10-26",
+          "last": "2026-12-10",
+          "kind": "session",
+          "source": "s12",
+          "status": "confirmed"
+        }
+      ],
+      "source": "s1",
+      "status": "confirmed",
+      "last_source": "s2"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "09:00",
+        "end": "09:50",
+        "label": "PHYS 2100-01 微积分物理 I 讲课班，另设实验课",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "10:30",
+        "end": "11:45",
+        "label": "CSCI 3369-01 经济学与计算主课，与 ECON 3360 合开",
+        "source": "s4",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "10:30",
+        "end": "11:45",
+        "label": "UNAS 1120-01 新科学视野 I 主课，须同修 PHIL 1119",
+        "source": "s5",
+        "status": "observed"
+      },
+      {
+        "days": "MWF",
+        "start": "11:00",
+        "end": "11:50",
+        "label": "MATH 1000-01 微积分预备课，Morrissey 文理学院，需院系许可。",
+        "source": "s6",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "09:00",
+        "end": "10:15",
+        "label": "ECON 2201-01 微观经济理论，Morrissey 文理学院。",
+        "source": "s7",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "10:00",
+        "end": "10:50",
+        "label": "PRTO 1000-02 Portico，Carroll 管理学院一年级课程。",
+        "source": "s8",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "nyu.edu": {
+    "school_id": "nyu.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "纽约校区通用校历，个别学院可另有安排。10 月 14 日周三执行周一课表。",
+    "sources": {
+      "s1": {
+        "url": "https://bulletins.nyu.edu/nyu/academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://cs.nyu.edu/dynamic/courses/schedule/?level=UA&semester=fall_2026",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-02",
+      "last": "2026-12-14",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-12",
+          "last": "2026-10-12",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [
+        {
+          "date": "2026-10-14",
+          "follows": "M",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "TR",
+        "start": "15:30",
+        "end": "16:45",
+        "label": "CSCI-UA.0001-001，计算机与社会，人工智能专题主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "14:00",
+        "end": "15:15",
+        "label": "CSCI-UA.0001-002，计算机与社会，编程专题主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "08:00",
+        "end": "09:15",
+        "label": "CSCI-UA.0001-003，计算机与社会，编程专题主课",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "tufts.edu": {
+    "school_id": "tufts.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "文理与工程学院本科日程。11 月 25–29 日秋假，12 月 15 日为复习日，16 日起考试。",
+    "sources": {
+      "s1": {
+        "url": "https://students.tufts.edu/family-engagement/about/important-dates",
+        "locator": "Fall 2026, AS&E",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://www.cs.tufts.edu/schedules/fall2026",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-08",
+      "last": "2026-12-14",
+      "breaks": [
+        {
+          "name": "秋假",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "10:30",
+        "end": "11:45",
+        "label": "EN 1-08 新生工程应用课，机器人专题",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "12:00",
+        "end": "13:15",
+        "label": "CS 11-01 计算机科学导论主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "10:30",
+        "end": "11:45",
+        "label": "CS 11-02 计算机科学导论主课",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MW",
+        "start": "13:30",
+        "end": "14:45",
+        "label": "CS 15-01 数据结构主课",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "家庭服务重要日期未穷尽院系停课与换日安排，需核对 AS&E 学术日历。",
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "bu.edu": {
+    "school_id": "bu.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "CGS 重要日期。10 月 13 日按周一上课。",
+    "sources": {
+      "s1": {
+        "url": "https://www.bu.edu/cgs/resources/student-services/important-dates/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://cs-web.bu.edu/courses/cs111/files/cs111_syllabus_26fall.pdf",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-02",
+      "last": "2026-12-10",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "原住民日",
+          "first": "2026-10-12",
+          "last": "2026-10-12",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [
+        {
+          "date": "2026-10-13",
+          "follows": "M",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "10:10",
+        "end": "11:00",
+        "label": "CAS CS 111 A1 讲课，另有每周实验",
+        "source": "s2",
+        "status": "observed"
+      },
+      {
+        "days": "MWF",
+        "start": "13:25",
+        "end": "14:15",
+        "label": "CAS CS 111 A2 讲课，另有每周实验",
+        "source": "s2",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未提取经核实的完整起止模板。",
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "utexas.edu": {
+    "school_id": "utexas.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "Austin 常规秋季。12 月 8、9 日为自习日。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.utexas.edu/calendars/26-27",
+        "locator": "Fall Term 2026",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.utexas.edu/schedules/269/terms",
+        "locator": "排课时间表及适用范围",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://utdirect.utexas.edu/apps/student/coursedocs/courses/nlogon/download/17386634/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-07",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假及感恩节",
+          "first": "2026-11-23",
+          "last": "2026-11-28",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "名义一小时含末尾 10 分钟换课，此列按教学时间折算",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "08:00",
+        "end": "09:15",
+        "label": "名义 90 分钟含末尾 15 分钟换课，按教学时间折算",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "09:00",
+        "end": "09:50",
+        "label": "M 408C 58375 主段，须与同号 TR 合看",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "15:30",
+        "end": "16:20",
+        "label": "M 408C 58375 第二时段",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "ucdavis.edu": {
+    "school_id": "ucdavis.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "秋季学季。9 月 21 日为学季开始，授课从 23 日算起。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.ucdavis.edu/calendar/academic-calendar",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.ucdavis.edu/faculty-staff/academic-classroom-scheduling/standard-meeting-patterns",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://explore.math.ucdavis.edu/auth_static_list/app/courses/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-23",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "退伍军人节",
+          "first": "2026-11-11",
+          "last": "2026-11-11",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MW",
+        "start": "12:10",
+        "end": "14:00",
+        "label": "标准长课，可另选 MF 或 WF",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "秋冬春标准 50 分钟",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:00",
+        "end": "10:20",
+        "label": "秋冬春标准 80 分钟",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "12:10",
+        "end": "13:00",
+        "label": "MAT 012 A01，CRN 48747 主时段",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "uci.edu": {
+    "school_id": "uci.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "quarter",
+    "scope": "秋季学季，按 Instruction Begins / Ends。",
+    "sources": {
+      "s1": {
+        "url": "https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://reg.uci.edu/addl/campus/on-module.html",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://sites.its.uci.edu/~mmcnally/its-tp26.html",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-24",
+      "last": "2026-12-04",
+      "breaks": [
+        {
+          "name": "退伍军人节",
+          "first": "2026-11-11",
+          "last": "2026-11-11",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-27",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "通用教室标准模块",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "T",
+        "start": "19:00",
+        "end": "21:50",
+        "label": "单日夜课模块",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "通用教室标准模块",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "09:00",
+        "end": "10:00",
+        "label": "CEE 15 院系表原列 9–10a，保留公布时段，不推定净授课分钟",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "ufl.edu": {
+    "school_id": "ufl.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "常规秋季。12 月 3–4 日为阅读日。",
+    "sources": {
+      "s1": {
+        "url": "https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.ufl.edu/services/room-scheduling",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://hamilton.ufl.edu/courses/fall-2026-courses/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-20",
+      "last": "2026-12-02",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "返校日",
+          "first": "2026-10-09",
+          "last": "2026-10-10",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "退伍军人节",
+          "first": "2026-11-11",
+          "last": "2026-11-11",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-23",
+          "last": "2026-11-28",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "07:25",
+        "end": "08:15",
+        "label": "第一节。每节 50 分钟，换课 15 分钟",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "R",
+        "start": "10:40",
+        "end": "11:30",
+        "label": "示例 A 周四 P4，搭配周二 P4、周四 P5",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "R",
+        "start": "11:45",
+        "end": "12:35",
+        "label": "示例 A 周四 P5，课间不算授课",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "T",
+        "start": "10:40",
+        "end": "11:30",
+        "label": "三学分示例 A 周二 P4，搭配周四 P4、P5",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "12:50",
+        "end": "13:40",
+        "label": "ISS 2440，班次 27799",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "illinois.edu": {
+    "school_id": "illinois.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "完整学期 POT 1。另有八周子学期。",
+    "sources": {
+      "s1": {
+        "url": "https://registrar.illinois.edu/fall-2026-academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://cam.illinois.edu/policies/asa-06/",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://courses.illinois.edu/schedule/2026/fall/CS/100",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-09",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-11-21",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [
+        {
+          "name": "POT A",
+          "first": "2026-08-24",
+          "last": "2026-10-16",
+          "kind": "instruction",
+          "source": "s1",
+          "status": "approximate"
+        },
+        {
+          "name": "POT B",
+          "first": "2026-10-19",
+          "last": "2026-12-09",
+          "kind": "instruction",
+          "source": "s1",
+          "status": "approximate"
+        }
+      ],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "08:00",
+        "end": "08:50",
+        "label": "全校课堂排期政策，整点开始",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "09:30",
+        "end": "10:50",
+        "label": "政策所列 80 分钟样例，另容许 75 分钟",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "R",
+        "start": "15:30",
+        "end": "16:45",
+        "label": "CS 100 AL1，CRN 30094，Lecture",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "exception",
+        "detail": "POT A、B 为校历注明的八周近似范围，非标准课须使用班次实际日期。",
+        "source": "s1",
+        "status": "confirmed"
+      }
+    ],
+    "gaps": [
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "wisc.edu": {
+    "school_id": "wisc.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "Madison 秋季学期，12 月 10 日为自习日。",
+    "sources": {
+      "s1": {
+        "url": "https://secfac.wisc.edu/academic-calendar/",
+        "locator": "Fall 2026 / classes, holidays, breaks",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://registrar.wisc.edu/wp-content/uploads/sites/1299/2021/07/Expanded-Standard-Class-Hours.pdf",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://gns.wisc.edu/literature-in-translation-courses-fall-2026/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-09-02",
+      "last": "2026-12-09",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-26",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "07:45",
+        "end": "08:35",
+        "label": "标准起点加 50 分钟，按规定时长折算",
+        "source": "s2",
+        "status": "template"
+      },
+      {
+        "days": "TR",
+        "start": "08:00",
+        "end": "09:15",
+        "label": "秋春 75 分钟时段",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "11:00",
+        "end": "11:50",
+        "label": "LITTRANS 201 Lecture 001",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "TR",
+        "start": "13:00",
+        "end": "14:15",
+        "label": "LITTRANS 215 Lecture 001",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  },
+  "wfu.edu": {
+    "school_id": "wfu.edu",
+    "term": "2026-fall",
+    "version": "2026-12-20",
+    "system": "semester",
+    "scope": "Wake Forest College 和 School of Business 本科秋季。",
+    "sources": {
+      "s1": {
+        "url": "https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/05/2026-2027-Calendar-Final.pdf",
+        "locator": "Fall Term 2026 p. 1",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-20",
+        "method": "官方网页或表格逐项核对，日期转 ISO，本地钟点转 24 小时"
+      },
+      "s2": {
+        "url": "https://prod.wp.cdn.aws.wfu.edu/sites/120/2017/06/Standard-Class-Scheduling.pdf",
+        "locator": "排课时间表及适用范围",
+        "edition": "未标年",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      },
+      "s3": {
+        "url": "https://math.wfu.edu/semester-schedule/",
+        "locator": "班次名称、星期、起止时刻",
+        "edition": "Fall 2026",
+        "extracted": "2026-12-19",
+        "method": "上轮资料复核。保留发布时段与样例说明，未按选课人数加权。"
+      }
+    },
+    "calendar": {
+      "first": "2026-08-24",
+      "last": "2026-12-07",
+      "breaks": [
+        {
+          "name": "劳动节",
+          "first": "2026-09-07",
+          "last": "2026-09-07",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "秋假",
+          "first": "2026-10-10",
+          "last": "2026-10-13",
+          "source": "s1",
+          "status": "confirmed"
+        },
+        {
+          "name": "感恩节",
+          "first": "2026-11-25",
+          "last": "2026-11-29",
+          "source": "s1",
+          "status": "confirmed"
+        }
+      ],
+      "overrides": [],
+      "windows": [],
+      "subterms": [],
+      "source": "s1",
+      "status": "confirmed"
+    },
+    "templates": [
+      {
+        "days": "MWF",
+        "start": "09:00",
+        "end": "09:50",
+        "label": "标准 50 分钟例。周一 15:30–16:45 原则上不排课",
+        "source": "s2",
+        "status": "template"
+      }
+    ],
+    "observed": [
+      {
+        "days": "MWF",
+        "start": "11:00",
+        "end": "12:15",
+        "label": "MTH 104 A1，仅 Fall 1 半学期",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "MTWF",
+        "start": "09:00",
+        "end": "09:50",
+        "label": "MTH 111 C 全学期，每周四天",
+        "source": "s3",
+        "status": "observed"
+      },
+      {
+        "days": "R",
+        "start": "16:00",
+        "end": "16:50",
+        "label": "MTH 105L B 实验，全学期",
+        "source": "s3",
+        "status": "observed"
+      }
+    ],
+    "rules": [],
+    "gaps": [
+      "未核实短学段起止日。",
+      "缺全校班次分母、师生实际占用、房间容量与设备可用性。",
+      "缺按出发地、目的地及时间区分的实测通勤矩阵。"
+    ]
+  }
+}
