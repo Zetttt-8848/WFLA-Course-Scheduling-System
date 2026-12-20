@@ -14,6 +14,7 @@ from .trials.registry import progress_rows as trial_registry
 from .census.populations import progress_rows as campus_sources
 from .observations.review import progress_rows as timed_evidence
 from .policies.travel import progress_rows as travel_evidence
+from .trials.archive import progress_rows as diagnostics
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -56,6 +57,8 @@ def records():
         yield row(**raw)
     for raw in minority_test():
         yield row(**raw)
+    for raw in diagnostics():
+        yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():
         for scenario in scenarios():
@@ -81,14 +84,37 @@ def render():
     return "\n".join(lines) + "\n"
 
 
+def spreadsheet(output,path):
+    from .reports import export_book
+    sheets={}
+    for label,title in (("real_full","真实全校待核验"),("real_partial","局部和公开事实"),
+                        ("public_simulation","基于公开数据的仿真"),("synthetic","合成压力测试")):
+        rows=[["学校","学期","场景","运行编号","证据","冻结人数","完整分配","硬违规",
+               "真实达标","学生峰值P95","教师峰值P95","受损","恢复","新增失配","求解秒",
+               "状态","未通过或未验证原因","证据文件","覆盖字段"]]
+        for record in map(json.loads,output.splitlines()):
+            if record["evidence_type"]==label:
+                rows.append([record[k] for k in HEADERS[:5]+HEADERS[6:]]+
+                            [json.dumps(record["coverage"],ensure_ascii=False,separators=(",",":"))
+                             if record["coverage"] is not None else None])
+        sheets[title]=rows
+    if sum(len(x)-1 for x in sheets.values())!=len(output.splitlines()):
+        raise ValueError("Unknown evidence category")
+    export_book(path,sheets)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
+    parser.add_argument("--xlsx",type=Path)
     path = BASE / "progress.jsonl"
+    args = parser.parse_args()
     output = render()
-    if parser.parse_args().check:
+    if args.check:
         if path.read_text("utf8") != output:
             parser.error("Run python -m university.progress to update the ledger")
     else:
         path.write_text(output, encoding="utf8", newline="\n")
     print(len(output.splitlines()), "rows")
+    if args.xlsx:
+        spreadsheet(output,args.xlsx)
