@@ -40,6 +40,8 @@ python -m university.web --open
 |8f055af|[逐人保护](university/scale/guard.json)，全部 82 次达到保留第一轮完整者时的上界，共同人群峰值无人恶化。组合 UC Irvine 28,700/30,204|教师峰值 P95 维持 90。组合仍有 10,984 个重叠组低于线，首选损失 45,410 人次|
 |8f055af|[需求上界](university/trials/intake.json)，123 起事件的总体及新增人数均达原条件下的上界|原条件下 97 起不能同时达到两项人数指标。独立[资源实验](university/trials/expansion.json)保留这些失败|
 |22a7dc4|[授权对照设计](university/trials/expansion.json)，预检 342 个单元、275 个独立输入，另 67 个与同事件的对照完全相同|同一输入共用一份结果。原 123 次结果全部保留，尚无真实可用增量|
+|63e8540|[逐项授权实测](university/trials/README.md)，275 份不同输入逐人复核。联合再加验新增组时原方案 26/123，只释放已有余座 65/123，允许增容 104/123|全部是合成实验。少一席对照 0/96。增容后 15 起改班下界超限，Cornell 重档和 Illinois 三档仍缺服务。不可将资源对照覆盖原结果|
+|c5fb086|[USC 分班](university/policies/USC.md)工程等 19 个项目，1,436 个不重复班号|缺少逐班资格、房间和保留席位等，不作为可用本科供给|
 |0efdf3b，b9dd6b1，62160c0|[Illinois](university/hybrid/README.md)同组需求的原完整保护、匹配与逐项必修保护|局部公开时刻加假设。先前超限四例仍保留。15 分钟假设下 397/632，未达到算术线|
 |81d115f，62160c0|[本机工作台](university/web/README.md)与上次必修保护。回环服务、上传、资源占用、事故、撤销和受污染导出测试|交互预算有上限。未连接真实学生系统|
 
@@ -61,6 +63,8 @@ python -m university.trials.remedies verify --transfer --retain
 python -m university.trials.readiness report
 python -m university.trials.intake verify
 python -m university.trials.intake report
+python -m university.trials.expansion verify
+python -m university.trials.expansion report
 python -m university.hybrid.run report
 python -m university.hybrid.continuity report --strict
 python -m university.scale.report
