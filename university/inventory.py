@@ -12,6 +12,7 @@ from .policies import offerings
 from .policies.facilities import progress_rows as available_evidence
 from .reports import export_book
 from .catalogs.model import PRIMARY
+from .pathways import grids,grouped_directory
 
 ROOT = Path(__file__).parent
 
@@ -36,6 +37,7 @@ def keyed(path):
 def inventory():
     census=keyed("census/institutions.json")
     directories=keyed("catalogs/coverage.json")
+    curricular={r["school_id"]:r for r in grids()}
     cross={x["school_id"]:x for x in data("census/cds.json")}
     checks=keyed("census/reconciliation.json")
     profiles=load_profiles()
@@ -58,6 +60,10 @@ def inventory():
                  cds_2025_undergraduates=cross.get(key,{}).get("undergraduates"),
                  official_programs=catalog["official_total"], denominator_comparable=catalog["comparable"],
                  official_program_measure=catalog["official_measure"],verified_programs=catalog["verified_programs"],
+                 after_verified_aliases=len(grouped_directory(key)),
+                 plan_pages_checked=curricular.get(key,{}).get("inspected"),
+                 plan_pages_with_grids=curricular.get(key,{}).get("with_plan"),
+                 plan_periods_explicit_year_term=curricular.get(key,{}).get("year_and_term"),
                  unit_mapped=catalog["mapped_programs"], modeled_programs=catalog["modeled_programs"],
                  tested_programs=catalog["tested_programs"],catalog_term=catalog["term"],program_gaps=catalog["gaps"],
                  bounds=cal["calendar_bounds"], template_slots=cal["template_slots"],

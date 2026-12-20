@@ -9,6 +9,7 @@ from .inventory import progress_rows as populations
 from .campus.proofs import progress_rows as counterexamples
 from .campus.comparison import progress_rows as load_contrasts
 from .campus.incidents import progress_rows as minority_test
+from .pathways import progress_rows as study_plans
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -34,6 +35,8 @@ def records():
     for raw in calendars():
         yield row(**{**raw, "run_id":raw["run_id"]+"-scheduling-2"})
     for raw in populations():
+        yield row(**raw)
+    for raw in study_plans():
         yield row(**raw)
     for raw in counterexamples():
         yield row(**raw)
