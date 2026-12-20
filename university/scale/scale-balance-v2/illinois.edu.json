@@ -1,0 +1,1082 @@
+{
+  "arms": {
+    "delay": {
+      "manifest": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "1bc26d05d132957c2a51371a771d6debe9c15412d9c6ba44fb6d6f27a0cfd8f0",
+          "commit": "527bc0a904cfa5da6b14f51a5ccac6ed6ba463d7",
+          "dirty": false
+        },
+        "registration": {
+          "study": "scale-balance-v2",
+          "design": "61a7edd6642780f2f46116fb8f7d35b84dccf2cf3950c1858d7b33c0f9f1d73c",
+          "manifest": {
+            "schema": "scale-roster-v1",
+            "evidence_type": "synthetic",
+            "school_id": "illinois.edu",
+            "term": "2026-fall",
+            "scenario_id": "delay",
+            "split": "development",
+            "source_hash": "a3b4bd0b6fd610338e692cdcfb5c7b1dbec59066419484f3e29e8f4cfaf160e0",
+            "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+            "N": 37140,
+            "K": null,
+            "actual_N": null,
+            "pass_95": null,
+            "input_hash": "9e921e4bb16958b16e60beb329b4a82942de6dc5edc990f956cc50df9a56d11f",
+            "demand_hash": "72f8583aaca43004bd8e9406ab43bfecd2f6a36f3437996d486f8ceb4d2e3ddc",
+            "limits": {
+              "search_seconds": 15,
+              "total_seconds": 45,
+              "memory_mib": 768,
+              "workers": 1
+            },
+            "seed": 260921
+          },
+          "source_hash": "dba2812f07a83c1bd2f22996a2946509acad61b7f5c1b4ef7d27fc14aebbeefa"
+        }
+      },
+      "result": {
+        "started_utc": "2026-12-20T11:05:25.151342+00:00",
+        "log": {
+          "status": "OPTIMAL",
+          "capacity": {
+            "max_K": 36551,
+            "compatible": 36551,
+            "by_band": {
+              "0": 9140,
+              "1": 9235,
+              "2": 9083,
+              "3": 9093
+            },
+            "full_sections": 1520,
+            "tail_segments": [
+              21,
+              20,
+              19,
+              11
+            ],
+            "places": 1600,
+            "seats": 24,
+            "can_stay_cool": 35930,
+            "forced_protected_peak": 0,
+            "protected": 35930
+          },
+          "stages": [
+            {
+              "name": "complete",
+              "status": "OPTIMAL",
+              "budget": 4,
+              "seconds": 0.0090963,
+              "branches": 161,
+              "conflicts": 0,
+              "values": [
+                36551,
+                15056,
+                15677,
+                23219
+              ],
+              "value": -36551,
+              "bound": -36551.0
+            },
+            {
+              "name": "peak",
+              "status": "OPTIMAL",
+              "budget": 6,
+              "seconds": 0.018860500000000002,
+              "branches": 217,
+              "conflicts": 2,
+              "values": [
+                36551,
+                0,
+                621,
+                23562
+              ],
+              "value": 621,
+              "bound": 621.0
+            },
+            {
+              "name": "preferred",
+              "status": "OPTIMAL",
+              "budget": 14.803246100002434,
+              "seconds": 0.008011200000000001,
+              "branches": 25,
+              "conflicts": 0,
+              "values": [
+                36551,
+                0,
+                621,
+                33950
+              ],
+              "value": -33950,
+              "bound": -33950.0
+            }
+          ],
+          "compile_s": 0.06176459998823702,
+          "groups": 95,
+          "search_s": 0.03596800000000001,
+          "route_vars": 96,
+          "sections": 20,
+          "K": 36551,
+          "protected_hot": 0,
+          "hot": 621,
+          "preferred": 33950,
+          "objective": 201682646238241,
+          "optimization_s": 0.1083851000003051
+        },
+        "timing": {
+          "prepare_s": 0.3637361000000965,
+          "solve_decode_s": 0.7201059999933932,
+          "audit_s": 0.6863165000104345,
+          "total_s": 1.7701586000039242,
+          "peak_mib": 198.82421875
+        },
+        "plan_hash": "a5b7ab51e6cbe5ff23c3670302397cabb037d054e4394c98ad5ccdcb95d1394c",
+        "audit_hash": "27f193262031833cbd3237ceaffb6e46aee1d7e25e2e2c9bba313f8f88f36c7a",
+        "certificate": {
+          "pools": {
+            "core-all-0": 175,
+            "core-all-1": 191,
+            "lecture-0-0": 89,
+            "lecture-0-1": 95,
+            "lecture-1-0": 89,
+            "lecture-1-1": 96,
+            "lecture-2-0": 87,
+            "lecture-2-1": 96,
+            "lecture-3-0": 87,
+            "lecture-3-1": 96,
+            "elective-all-0": 379,
+            "elective-all-1": 353,
+            "lab-0-0": 185,
+            "lab-0-1": 197,
+            "lab-1-0": 186,
+            "lab-1-1": 200,
+            "lab-2-0": 180,
+            "lab-2-1": 199,
+            "lab-3-0": 181,
+            "lab-3-1": 199
+          },
+          "routes": [
+            [
+              0,
+              3096,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3051,
+              0
+            ],
+            [
+              0,
+              0,
+              2999,
+              0
+            ],
+            [
+              438,
+              0
+            ],
+            [
+              0,
+              3077,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3035,
+              0
+            ],
+            [
+              0,
+              3070,
+              0,
+              0
+            ],
+            [
+              65
+            ],
+            [
+              711,
+              0
+            ],
+            [
+              417,
+              0
+            ],
+            [
+              395,
+              0
+            ],
+            [
+              691,
+              0
+            ],
+            [
+              421,
+              0
+            ],
+            [
+              422,
+              0
+            ],
+            [
+              401,
+              0
+            ],
+            [
+              0,
+              699
+            ],
+            [
+              0,
+              0,
+              3070,
+              0
+            ],
+            [],
+            [
+              0,
+              712
+            ],
+            [
+              0,
+              723
+            ],
+            [
+              0,
+              3060,
+              0,
+              0
+            ],
+            [],
+            [
+              363,
+              0
+            ],
+            [
+              654,
+              0
+            ],
+            [
+              680,
+              0
+            ],
+            [
+              392,
+              0
+            ],
+            [],
+            [],
+            [
+              58
+            ],
+            [
+              0,
+              247
+            ],
+            [
+              0,
+              219
+            ],
+            [
+              0,
+              229
+            ],
+            [
+              0,
+              273
+            ],
+            [
+              108
+            ],
+            [
+              104
+            ],
+            [
+              0,
+              264
+            ],
+            [
+              0,
+              723
+            ],
+            [
+              86
+            ],
+            [],
+            [
+              86
+            ],
+            [
+              0,
+              233
+            ],
+            [
+              62
+            ],
+            [
+              99
+            ],
+            [
+              67
+            ],
+            [
+              54
+            ],
+            [
+              0,
+              249
+            ],
+            [],
+            [
+              0,
+              267
+            ],
+            [],
+            [],
+            [
+              95
+            ],
+            [],
+            [],
+            [
+              103
+            ],
+            [],
+            [],
+            [
+              114
+            ],
+            [],
+            [
+              54
+            ],
+            [
+              63
+            ],
+            [],
+            [],
+            [
+              52
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "summary": {
+          "school_id": "illinois.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "evidence_type": "synthetic",
+          "N": 37140,
+          "K": 36551,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 194,
+            "assigned_demand_labels": 194,
+            "synthetic_memberships": 39451,
+            "double_major": 2311,
+            "strata": {
+              "first_time": {
+                "observed_2024": 9008,
+                "synthetic": 9008,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 1547,
+                "synthetic": 1547,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 25703,
+                "synthetic": 25703,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 882,
+                "synthetic": 882,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 35283,
+            "room_lab_seats_upper": 38400,
+            "K_upper": 37140,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 1.7701586000039242,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 3360,
+          "teachers": 1748,
+          "rooms": 1369,
+          "shared_teachers": 1748,
+          "shared_rooms": 1369,
+          "groups_below": 54,
+          "worst": {
+            "group": [
+              "major_year",
+              "illinois.edu/p/7a1ad63f02c2532b9401",
+              "5"
+            ],
+            "N": 10,
+            "K": 8,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 2
+            }
+          },
+          "counts": {
+            "primary": 33950,
+            "alternative": 2601,
+            "no_time_compatible_bundle": 427,
+            "prerequisite": 162
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 33950,
+          "alternatives": 2601,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "normal",
+            "added_rooms": 0,
+            "added_seats": 0,
+            "delay": 10,
+            "K_before": 35930,
+            "eligible_upper": 36978,
+            "groups_before": 233,
+            "lab_floor": 0,
+            "primary_before": 33329,
+            "sections_before": 3305,
+            "rooms_before": 1343,
+            "teachers_before": 1717,
+            "original_ledger_hash": "2c060bccf0f680eeb0114ef65c975dbeb2c1df9acbe30f97301d30990f0fa122",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 621,
+            "groups_improved": 642,
+            "groups_rescued": 179,
+            "sharp_minimum_rooms": false,
+            "group_hash": "48d3dd5d8783b657026f828a81a1ce0ead95e32cbda8780fd79072702ee01fb0"
+          },
+          "comfort": {
+            "reconstructed": true,
+            "upper": 36551,
+            "service_proven": true,
+            "hot_floor": 621,
+            "hot_proven": true,
+            "protected_hot": 0,
+            "hot": 621,
+            "shortfall_before": 4.560763591932537,
+            "shortfall_after": 4.560763591932537,
+            "swaps": 0,
+            "swap_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "load_hash": "e21aa966344c4cb5912b2c51858a5d68b1a62cbf25fb20298f41c8b2b4c0cb03"
+          }
+        }
+      }
+    },
+    "combined": {
+      "manifest": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "1bc26d05d132957c2a51371a771d6debe9c15412d9c6ba44fb6d6f27a0cfd8f0",
+          "commit": "527bc0a904cfa5da6b14f51a5ccac6ed6ba463d7",
+          "dirty": false
+        },
+        "registration": {
+          "study": "scale-balance-v2",
+          "design": "61a7edd6642780f2f46116fb8f7d35b84dccf2cf3950c1858d7b33c0f9f1d73c",
+          "manifest": {
+            "schema": "scale-roster-v1",
+            "evidence_type": "synthetic",
+            "school_id": "illinois.edu",
+            "term": "2026-fall",
+            "scenario_id": "combined",
+            "split": "development",
+            "source_hash": "a3b4bd0b6fd610338e692cdcfb5c7b1dbec59066419484f3e29e8f4cfaf160e0",
+            "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+            "N": 37140,
+            "K": null,
+            "actual_N": null,
+            "pass_95": null,
+            "input_hash": "a1d45cb8b44ecd1f2c3a8385046c75d190880ef5e4d85c859a07b33e00583870",
+            "demand_hash": "72f8583aaca43004bd8e9406ab43bfecd2f6a36f3437996d486f8ceb4d2e3ddc",
+            "limits": {
+              "search_seconds": 15,
+              "total_seconds": 45,
+              "memory_mib": 768,
+              "workers": 1
+            },
+            "seed": 260921
+          },
+          "source_hash": "e88ac5210a50d7eece5a26b7a921531aa202ae04ffdb3ba8bfae8c5101a3bb1b"
+        }
+      },
+      "result": {
+        "started_utc": "2026-12-20T11:05:28.596850+00:00",
+        "log": {
+          "status": "FEASIBLE",
+          "capacity": {
+            "max_K": 35328,
+            "compatible": 36551,
+            "by_band": {
+              "0": 9140,
+              "1": 9235,
+              "2": 9083,
+              "3": 9093
+            },
+            "full_sections": 1520,
+            "tail_segments": [
+              21,
+              20,
+              19,
+              11
+            ],
+            "places": 1472,
+            "seats": 24,
+            "can_stay_cool": 35930,
+            "forced_protected_peak": 0,
+            "protected": 32640
+          },
+          "stages": [
+            {
+              "name": "complete",
+              "status": "OPTIMAL",
+              "budget": 4,
+              "seconds": 0.061198,
+              "branches": 3092,
+              "conflicts": 133,
+              "values": [
+                35328,
+                18826,
+                20796,
+                21342
+              ],
+              "value": -35328,
+              "bound": -35328.0
+            },
+            {
+              "name": "peak",
+              "status": "FEASIBLE",
+              "budget": 6,
+              "seconds": 6.0044171,
+              "branches": 284790,
+              "conflicts": 13467,
+              "values": [
+                35328,
+                8,
+                68,
+                20340
+              ],
+              "value": 297196,
+              "bound": 0.0
+            }
+          ],
+          "compile_s": 0.0527929999952903,
+          "groups": 102,
+          "search_s": 6.0656151000000005,
+          "route_vars": 110,
+          "sections": 20,
+          "K": 35328,
+          "protected_hot": 8,
+          "hot": 68,
+          "preferred": 20340,
+          "objective": 194932472207624,
+          "optimization_s": 6.122066099997028
+        },
+        "timing": {
+          "prepare_s": 0.3447378999990178,
+          "solve_decode_s": 6.732915499989758,
+          "audit_s": 0.8111778000020422,
+          "total_s": 7.888831199990818,
+          "peak_mib": 204.16796875
+        },
+        "plan_hash": "1354d8ba2deb10aa21cf4f9dde449ad688e2d8e29d3ee9309a7f36ff9daca284",
+        "audit_hash": "95192303955df3773fb65c3cb7e8393eee9c0282ac4959b710f593e9921d9373",
+        "certificate": {
+          "pools": {
+            "core-all-0": 177,
+            "core-all-1": 177,
+            "lecture-0-0": 147,
+            "lecture-0-1": 32,
+            "lecture-1-0": 41,
+            "lecture-1-1": 141,
+            "lecture-2-0": 20,
+            "lecture-2-1": 149,
+            "lecture-3-0": 147,
+            "lecture-3-1": 33,
+            "elective-all-0": 354,
+            "elective-all-1": 354,
+            "lab-0-0": 306,
+            "lab-0-1": 66,
+            "lab-1-0": 84,
+            "lab-1-1": 293,
+            "lab-2-0": 41,
+            "lab-2-1": 309,
+            "lab-3-0": 305,
+            "lab-3-1": 68
+          },
+          "routes": [
+            [
+              0,
+              0,
+              3088,
+              8
+            ],
+            [
+              0,
+              764,
+              2287,
+              0
+            ],
+            [
+              0,
+              2989,
+              10,
+              0
+            ],
+            [
+              438,
+              0
+            ],
+            [
+              0,
+              3077,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3035,
+              0
+            ],
+            [
+              0,
+              3070,
+              0,
+              0
+            ],
+            [
+              0
+            ],
+            [
+              711,
+              0
+            ],
+            [
+              375,
+              0
+            ],
+            [
+              159,
+              1
+            ],
+            [
+              691,
+              0
+            ],
+            [
+              420,
+              0
+            ],
+            [
+              422,
+              0
+            ],
+            [
+              401,
+              0
+            ],
+            [
+              0,
+              699
+            ],
+            [
+              0,
+              3047,
+              0,
+              0
+            ],
+            [],
+            [
+              0,
+              712
+            ],
+            [
+              0,
+              596
+            ],
+            [
+              0,
+              0,
+              3060,
+              0
+            ],
+            [],
+            [
+              354,
+              0
+            ],
+            [
+              654,
+              0
+            ],
+            [
+              680,
+              0
+            ],
+            [
+              392,
+              0
+            ],
+            [
+              0,
+              127
+            ],
+            [],
+            [],
+            [
+              58
+            ],
+            [
+              0,
+              247
+            ],
+            [
+              0,
+              215
+            ],
+            [
+              0,
+              229
+            ],
+            [
+              0,
+              227
+            ],
+            [
+              15
+            ],
+            [
+              104
+            ],
+            [
+              0,
+              236
+            ],
+            [
+              0,
+              723
+            ],
+            [
+              8
+            ],
+            [],
+            [
+              0
+            ],
+            [
+              0,
+              233
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              62
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              54
+            ],
+            [
+              0,
+              0
+            ],
+            [],
+            [
+              0,
+              267
+            ],
+            [],
+            [],
+            [
+              73
+            ],
+            [],
+            [],
+            [
+              0
+            ],
+            [],
+            [],
+            [
+              113
+            ],
+            [],
+            [
+              0
+            ],
+            [
+              63
+            ],
+            [],
+            [],
+            [
+              22
+            ],
+            [
+              36
+            ],
+            [],
+            [
+              0,
+              2,
+              21,
+              0
+            ],
+            [],
+            [
+              0,
+              46
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              0,
+              2
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              1
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "summary": {
+          "school_id": "illinois.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "evidence_type": "synthetic",
+          "N": 37140,
+          "K": 35328,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 194,
+            "assigned_demand_labels": 194,
+            "synthetic_memberships": 39451,
+            "double_major": 2311,
+            "strata": {
+              "first_time": {
+                "observed_2024": 9008,
+                "synthetic": 9008,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 1547,
+                "synthetic": 1547,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 25703,
+                "synthetic": 25703,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 882,
+                "synthetic": 882,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "FEASIBLE",
+          "bounds": {
+            "target": 35283,
+            "room_lab_seats_upper": 35328,
+            "K_upper": 35328,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 7.888831199990818,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 3244,
+          "teachers": 1622,
+          "rooms": 1268,
+          "shared_teachers": 1622,
+          "shared_rooms": 1268,
+          "groups_below": 458,
+          "worst": {
+            "group": [
+              "major_year",
+              "illinois.edu/p/d3ba81ad2189216c9571",
+              "5"
+            ],
+            "N": 11,
+            "K": 8,
+            "threshold_met": false,
+            "reasons": {
+              "prerequisite": 1,
+              "no_time_compatible_bundle": 1,
+              "compatible_not_selected": 1
+            }
+          },
+          "counts": {
+            "alternative": 14988,
+            "primary": 20340,
+            "compatible_not_selected": 1223,
+            "no_time_compatible_bundle": 427,
+            "prerequisite": 162
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 20340,
+          "alternatives": 14988,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 56,
+            "added_seats": 2688,
+            "delay": 10,
+            "K_before": 32640,
+            "eligible_upper": 36978,
+            "groups_before": 1083,
+            "lab_floor": 56,
+            "primary_before": 32572,
+            "sections_before": 2998,
+            "rooms_before": 1173,
+            "teachers_before": 1500,
+            "original_ledger_hash": "901853d8c5b5d652c37bfdd522bdd8f7220ca17cbd2da5b23111ce661f40fce7",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 2688,
+            "groups_improved": 1083,
+            "groups_rescued": 625,
+            "sharp_minimum_rooms": true,
+            "group_hash": "2729fc82378d431299dde0fe18cd0d93ef1ebe81e26e4a3aaff6ad48153b09f5"
+          },
+          "comfort": {
+            "reconstructed": true,
+            "upper": 35328,
+            "service_proven": true,
+            "hot_floor": 0,
+            "hot_proven": false,
+            "protected_hot": 8,
+            "hot": 68,
+            "shortfall_before": 90.93258426637374,
+            "shortfall_after": 56.6939969538541,
+            "swaps": 184,
+            "swap_hash": "12b49f9d1aa5f8a5bd9417d8316872dfe4f644b0873604381d9e79e33d7c5547",
+            "load_hash": "c6191ebedca3f251f386d8bd0b4d53b21c5b1adfec999db21f1427f5e8ae2d07"
+          }
+        }
+      }
+    }
+  },
+  "digest": "5a01b34461af6849543a656887746b253f31cf4668656d4969eb560ba25cd93e"
+}

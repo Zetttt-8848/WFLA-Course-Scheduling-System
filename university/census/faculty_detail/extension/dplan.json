@@ -1,0 +1,291 @@
+{
+  "school_id": "dartmouth.edu",
+  "terms": [
+    "2025-summer",
+    "2025-fall",
+    "2026-winter",
+    "2026-spring"
+  ],
+  "landing": "https://www.dartmouth.edu/oir/data-reporting/factbook/studentcensus.html",
+  "scope": "Undergraduate Enrollment by D-Plan and Class, 2025-26. Includes leave and special categories.",
+  "context": "https://registrar.dartmouth.edu/students/enrollment/d-plan-changes/d-plan-petition-definitions",
+  "comparison": "dartmouth.json 2025-fall Undergraduate Total",
+  "null": "Printed row without a count for this term. Never inferred as zero.",
+  "sources": {
+    "census": {
+      "url": "https://public.tableau.com/views/EnrollmentCensus/Censussingleyear.pdf?:showVizHome=no",
+      "accessed_utc": "2026-12-20",
+      "bytes": 72110,
+      "observed_sha256": "54346a28315ee2dc84209691b0b6fd5c156c26298a049a9fefb698e8733ae77b",
+      "selected_sha256": "5e694f7266693681d395427d3e086c3d124552a4b39ad6f3798be55a3aaccba3"
+    }
+  },
+  "facts": {
+    "by_location": {
+      "On-Campus": [
+        1100,
+        4319,
+        4108,
+        4362
+      ],
+      "Off-Campus": [
+        2485,
+        545,
+        697,
+        384
+      ],
+      "Other/Undetermined": [
+        72,
+        197,
+        127,
+        127
+      ]
+    },
+    "by_plan": {
+      "Resident in Hanover (R)": {
+        "6th year & Higher": [
+          26,
+          29,
+          21,
+          31
+        ],
+        "5th year": [
+          25,
+          59,
+          42,
+          42
+        ],
+        "26's": [
+          49,
+          1038,
+          1032,
+          1043
+        ],
+        "27's": [
+          953,
+          741,
+          699,
+          994
+        ],
+        "28's": [
+          30,
+          1172,
+          1045,
+          999
+        ],
+        "29's": [
+          null,
+          1211,
+          1202,
+          1198
+        ],
+        "Incoming Exchange": [
+          17,
+          69,
+          67,
+          55
+        ],
+        "Total": [
+          1100,
+          4319,
+          4108,
+          4362
+        ]
+      },
+      "Off Campus Program (O)": {
+        "6th year & Higher": [
+          null,
+          1,
+          null,
+          1
+        ],
+        "26's": [
+          3,
+          14,
+          7,
+          null
+        ],
+        "27's": [
+          13,
+          127,
+          79,
+          33
+        ],
+        "28's": [
+          73,
+          10,
+          65,
+          62
+        ],
+        "Total": [
+          89,
+          152,
+          151,
+          96
+        ]
+      },
+      "Exchange Program (X)": {
+        "26's": [
+          null,
+          5,
+          null,
+          null
+        ],
+        "27's": [
+          null,
+          45,
+          16,
+          7
+        ],
+        "28's": [
+          null,
+          1,
+          4,
+          2
+        ],
+        "Total": [
+          null,
+          51,
+          20,
+          9
+        ]
+      },
+      "Transfer Programs (T)": {
+        "5th year": [
+          1,
+          2,
+          null,
+          null
+        ],
+        "26's": [
+          8,
+          2,
+          1,
+          1
+        ],
+        "27's": [
+          3,
+          33,
+          10,
+          3
+        ],
+        "28's": [
+          4,
+          null,
+          1,
+          1
+        ],
+        "Total": [
+          16,
+          37,
+          12,
+          5
+        ]
+      },
+      "Internships (I)": {
+        "6th year & Higher": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "5th year": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "26's": [
+          64,
+          null,
+          null,
+          null
+        ],
+        "27's": [
+          23,
+          3,
+          4,
+          1
+        ],
+        "Total": [
+          89,
+          3,
+          4,
+          1
+        ]
+      },
+      "On Leave (L)": {
+        "6th year & Higher": [
+          15,
+          5,
+          7,
+          1
+        ],
+        "5th year": [
+          48,
+          6,
+          6,
+          2
+        ],
+        "26's": [
+          958,
+          30,
+          37,
+          3
+        ],
+        "27's": [
+          206,
+          248,
+          383,
+          152
+        ],
+        "28's": [
+          1064,
+          13,
+          77,
+          115
+        ],
+        "Total": [
+          2291,
+          302,
+          510,
+          273
+        ]
+      },
+      "Other/Unknown": {
+        "Spec. Comm. / HS": [
+          null,
+          182,
+          108,
+          110
+        ],
+        "DPlan Undetermined": [
+          72,
+          15,
+          19,
+          17
+        ],
+        "Total": [
+          72,
+          197,
+          127,
+          127
+        ]
+      }
+    },
+    "Grand Total": [
+      3657,
+      5061,
+      4932,
+      4873
+    ]
+  },
+  "controls": {
+    "class_lines": 29,
+    "observed_cells": 94,
+    "empty_cells": 22,
+    "fall_2025_summary": 4653,
+    "fall_plan_minus_summary": 408,
+    "fall_resident_minus_summary": -334
+  }
+}

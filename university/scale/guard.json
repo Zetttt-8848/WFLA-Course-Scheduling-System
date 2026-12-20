@@ -1,0 +1,13 @@
+{
+  "id": "scale-protect-v3",
+  "comparison": "scale-redesign-v1",
+  "phase": "regression on exposed synthetic cases",
+  "arms": ["delay", "combined"],
+  "why": "v2 brought the P95 down in every delay trial but not in every combined case. It did not protect students newly complete in the first redesign. Test a stricter and more constrained service and peak guarantee explicitly.",
+  "population": "All schools and two alternative budgets. Freeze the same inputs and reference including every student and resource from the first redesign. Independently restore and check that alternative before solving. Require every person complete in redesign v1 to stay complete, including the original baseline. Do not combine any two results.",
+  "individual": "Under unit intensities and the existing 150-minute target, prohibit an avoidable over-target day peak for each served person. Relaxes no hard constraints. Preserve eligibility and no credit for a smaller package. If no solution is returned, report the stricter study as such. No v1 solution substitution.",
+  "goal": "Maximize K. Minimize students above 150. Maximize original elective preferences. Then improve group coverage within identical authorization cells. Protecting more students may reduce achievable K.",
+  "proof": "Reserve the minimum whole laboratory sections necessary to keep protected students in every band before optimistically distributing all remaining lab slots. The resulting bound can be stricter than a sum of all capacities. Independently check it by a knapsack recurrence or independent marginal increments.",
+  "search": "One search budget of 15 seconds, total delivery including raw audit 45 seconds, one worker, 768 MiB and prior seed. First target the two optimistic count bounds with 6 seconds. If unsuccessful, remove those targets and optimize the same criteria within the remaining time. Never relax the individual protections.",
+  "report": "Record K, verified service limits, eligibility-only minimum excess, actual excess, group shortfalls, primary and paired changes for active students and teachers, search outcomes and failed targets. Retain original, redesign and v2 records."
+}

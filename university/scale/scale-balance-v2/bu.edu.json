@@ -1,0 +1,1098 @@
+{
+  "arms": {
+    "delay": {
+      "manifest": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "1bc26d05d132957c2a51371a771d6debe9c15412d9c6ba44fb6d6f27a0cfd8f0",
+          "commit": "527bc0a904cfa5da6b14f51a5ccac6ed6ba463d7",
+          "dirty": false
+        },
+        "registration": {
+          "study": "scale-balance-v2",
+          "design": "61a7edd6642780f2f46116fb8f7d35b84dccf2cf3950c1858d7b33c0f9f1d73c",
+          "manifest": {
+            "schema": "scale-roster-v1",
+            "evidence_type": "synthetic",
+            "school_id": "bu.edu",
+            "term": "2026-fall",
+            "scenario_id": "delay",
+            "split": "development",
+            "source_hash": "da8d6934fa868ac2336d661de523c3f9a8ebba8238a9bab1ffb7fbb261c6f025",
+            "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+            "N": 18805,
+            "K": null,
+            "actual_N": null,
+            "pass_95": null,
+            "input_hash": "c6d799ff34c05ab48c79a14cfec4f8540423b8af700ccf600ece0f27e84ea7d0",
+            "demand_hash": "7436427bf63fec2b237982cee5576e0b16a8499700acdcda8f680f7f1fb66e7d",
+            "limits": {
+              "search_seconds": 15,
+              "total_seconds": 45,
+              "memory_mib": 768,
+              "workers": 1
+            },
+            "seed": 260921
+          },
+          "source_hash": "855344e56f1948e0e04c8a44da6ea4f0ab07dea6e65a851d422fb97a2a94044f"
+        }
+      },
+      "result": {
+        "started_utc": "2026-12-20T11:05:05.421278+00:00",
+        "log": {
+          "status": "OPTIMAL",
+          "capacity": {
+            "max_K": 18502,
+            "compatible": 18502,
+            "by_band": {
+              "0": 4659,
+              "1": 4600,
+              "2": 4667,
+              "3": 4576
+            },
+            "full_sections": 769,
+            "tail_segments": [
+              16,
+              16,
+              11,
+              3
+            ],
+            "places": 814,
+            "seats": 24,
+            "can_stay_cool": 18177,
+            "forced_protected_peak": 0,
+            "protected": 18177
+          },
+          "stages": [
+            {
+              "name": "complete",
+              "status": "OPTIMAL",
+              "budget": 4,
+              "seconds": 0.009398100000000001,
+              "branches": 43,
+              "conflicts": 0,
+              "values": [
+                18502,
+                9291,
+                9616,
+                11743
+              ],
+              "value": -18502,
+              "bound": -18502.0
+            },
+            {
+              "name": "peak",
+              "status": "OPTIMAL",
+              "budget": 6,
+              "seconds": 0.018340000000000002,
+              "branches": 356,
+              "conflicts": 1,
+              "values": [
+                18502,
+                0,
+                325,
+                14047
+              ],
+              "value": 325,
+              "bound": 325.0
+            },
+            {
+              "name": "preferred",
+              "status": "OPTIMAL",
+              "budget": 14.82913740000222,
+              "seconds": 0.0060165,
+              "branches": 20,
+              "conflicts": 0,
+              "values": [
+                18502,
+                0,
+                325,
+                17130
+              ],
+              "value": -17130,
+              "bound": -17130.0
+            }
+          ],
+          "compile_s": 0.03729170000588056,
+          "groups": 87,
+          "search_s": 0.0337546,
+          "route_vars": 96,
+          "sections": 20,
+          "K": 18502,
+          "protected_hot": 0,
+          "hot": 325,
+          "preferred": 17130,
+          "objective": 26174331077277,
+          "optimization_s": 0.079737699998077
+        },
+        "timing": {
+          "prepare_s": 0.15894850000040606,
+          "solve_decode_s": 0.3224430999980541,
+          "audit_s": 0.37451539999165107,
+          "total_s": 0.8559069999901112,
+          "peak_mib": 189.859375
+        },
+        "plan_hash": "efcbaf0c81394f76a0ecb1773f01201f00b5f8ec3c183407bc2d249c06035087",
+        "audit_hash": "b12ed76f638a23540aeca1e9233252ba5c1f049ba664e10d565bf7b2df412ca2",
+        "certificate": {
+          "pools": {
+            "core-all-0": 89,
+            "core-all-1": 97,
+            "lecture-0-0": 45,
+            "lecture-0-1": 49,
+            "lecture-1-0": 44,
+            "lecture-1-1": 49,
+            "lecture-2-0": 45,
+            "lecture-2-1": 49,
+            "lecture-3-0": 44,
+            "lecture-3-1": 48,
+            "elective-all-0": 193,
+            "elective-all-1": 178,
+            "lab-0-0": 93,
+            "lab-0-1": 103,
+            "lab-1-0": 92,
+            "lab-1-1": 101,
+            "lab-2-0": 93,
+            "lab-2-1": 102,
+            "lab-3-0": 91,
+            "lab-3-1": 100
+          },
+          "routes": [
+            [
+              0,
+              355
+            ],
+            [
+              0,
+              1499,
+              0,
+              0
+            ],
+            [],
+            [
+              0,
+              1533,
+              0,
+              0
+            ],
+            [
+              0,
+              347
+            ],
+            [
+              0,
+              15,
+              1568,
+              0
+            ],
+            [
+              33
+            ],
+            [
+              0,
+              10,
+              1598,
+              0
+            ],
+            [
+              0,
+              23,
+              1528,
+              0
+            ],
+            [
+              0,
+              1488,
+              0,
+              0
+            ],
+            [
+              399,
+              0
+            ],
+            [
+              45
+            ],
+            [
+              224,
+              0
+            ],
+            [
+              0,
+              370
+            ],
+            [
+              0,
+              124
+            ],
+            [
+              201,
+              0
+            ],
+            [
+              198,
+              0
+            ],
+            [
+              0,
+              0,
+              1568,
+              0
+            ],
+            [
+              355,
+              0
+            ],
+            [],
+            [
+              0,
+              1530,
+              0,
+              0
+            ],
+            [],
+            [
+              47
+            ],
+            [
+              0,
+              119
+            ],
+            [
+              0,
+              144
+            ],
+            [
+              351,
+              0
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              361,
+              0
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              55
+            ],
+            [
+              0,
+              129
+            ],
+            [
+              0,
+              124
+            ],
+            [
+              54
+            ],
+            [
+              184,
+              0
+            ],
+            [],
+            [
+              34
+            ],
+            [
+              50
+            ],
+            [],
+            [
+              0,
+              129
+            ],
+            [
+              0,
+              119
+            ],
+            [],
+            [
+              30
+            ],
+            [],
+            [
+              213,
+              0
+            ],
+            [],
+            [
+              29
+            ],
+            [],
+            [
+              208,
+              0
+            ],
+            [
+              52
+            ],
+            [],
+            [
+              0,
+              114
+            ],
+            [
+              49
+            ],
+            [
+              52
+            ],
+            [
+              36
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              28
+            ],
+            [
+              18
+            ],
+            [],
+            [],
+            [
+              28
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "summary": {
+          "school_id": "bu.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "evidence_type": "synthetic",
+          "N": 18805,
+          "K": 18502,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 202,
+            "assigned_demand_labels": 202,
+            "synthetic_memberships": 19966,
+            "double_major": 1161,
+            "strata": {
+              "first_time": {
+                "observed_2024": 3268,
+                "synthetic": 3268,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 915,
+                "synthetic": 915,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 14065,
+                "synthetic": 14065,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 557,
+                "synthetic": 557,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 17865,
+            "room_lab_seats_upper": 19536,
+            "K_upper": 18805,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.8559069999901112,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 1705,
+          "teachers": 891,
+          "rooms": 698,
+          "shared_teachers": 891,
+          "shared_rooms": 698,
+          "groups_below": 99,
+          "worst": {
+            "group": [
+              "major_year",
+              "bu.edu/p/1aee01f5dffc11fd3dc0",
+              "5"
+            ],
+            "N": 5,
+            "K": 4,
+            "threshold_met": false,
+            "reasons": {
+              "prerequisite": 1
+            }
+          },
+          "counts": {
+            "primary": 17130,
+            "no_time_compatible_bundle": 219,
+            "alternative": 1372,
+            "prerequisite": 84
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 17130,
+          "alternatives": 1372,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "normal",
+            "added_rooms": 0,
+            "added_seats": 0,
+            "delay": 10,
+            "K_before": 18177,
+            "eligible_upper": 18721,
+            "groups_before": 274,
+            "lab_floor": 0,
+            "primary_before": 16853,
+            "sections_before": 1675,
+            "rooms_before": 688,
+            "teachers_before": 879,
+            "original_ledger_hash": "9deccd2c32175e86be4bd1d450cb4c39b79e05964694b7ce1854fbe25e51d79a",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 325,
+            "groups_improved": 460,
+            "groups_rescued": 175,
+            "sharp_minimum_rooms": false,
+            "group_hash": "ac3438d8f826bcefd1b08ee82353b5c8184d20b4666b17c3dbed89b7e24e7093"
+          },
+          "comfort": {
+            "reconstructed": true,
+            "upper": 18502,
+            "service_proven": true,
+            "hot_floor": 325,
+            "hot_proven": true,
+            "protected_hot": 0,
+            "hot": 325,
+            "shortfall_before": 8.91766437805035,
+            "shortfall_after": 8.91766437805035,
+            "swaps": 0,
+            "swap_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "load_hash": "09c21a47546c17747a2159282c5f12a3b4f25ad6b17e0d7fb0e1554cf8dbe35d"
+          }
+        }
+      }
+    },
+    "combined": {
+      "manifest": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "1bc26d05d132957c2a51371a771d6debe9c15412d9c6ba44fb6d6f27a0cfd8f0",
+          "commit": "527bc0a904cfa5da6b14f51a5ccac6ed6ba463d7",
+          "dirty": false
+        },
+        "registration": {
+          "study": "scale-balance-v2",
+          "design": "61a7edd6642780f2f46116fb8f7d35b84dccf2cf3950c1858d7b33c0f9f1d73c",
+          "manifest": {
+            "schema": "scale-roster-v1",
+            "evidence_type": "synthetic",
+            "school_id": "bu.edu",
+            "term": "2026-fall",
+            "scenario_id": "combined",
+            "split": "development",
+            "source_hash": "da8d6934fa868ac2336d661de523c3f9a8ebba8238a9bab1ffb7fbb261c6f025",
+            "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+            "N": 18805,
+            "K": null,
+            "actual_N": null,
+            "pass_95": null,
+            "input_hash": "52a0730c7cafa2c5bfefc96c2ce0c70877fe5f347400f3ae054ab81545d06df4",
+            "demand_hash": "7436427bf63fec2b237982cee5576e0b16a8499700acdcda8f680f7f1fb66e7d",
+            "limits": {
+              "search_seconds": 15,
+              "total_seconds": 45,
+              "memory_mib": 768,
+              "workers": 1
+            },
+            "seed": 260921
+          },
+          "source_hash": "f9dd7971a43a78f11a94adbbf8b43c55dd8b79c3ce09ad78b3f8546eaacfedcc"
+        }
+      },
+      "result": {
+        "started_utc": "2026-12-20T11:05:07.177716+00:00",
+        "log": {
+          "status": "OPTIMAL",
+          "capacity": {
+            "max_K": 17904,
+            "compatible": 18502,
+            "by_band": {
+              "0": 4659,
+              "1": 4600,
+              "2": 4667,
+              "3": 4576
+            },
+            "full_sections": 769,
+            "tail_segments": [
+              16,
+              16,
+              11,
+              3
+            ],
+            "places": 746,
+            "seats": 24,
+            "can_stay_cool": 18177,
+            "forced_protected_peak": 0,
+            "protected": 16512
+          },
+          "stages": [
+            {
+              "name": "complete",
+              "status": "OPTIMAL",
+              "budget": 4,
+              "seconds": 0.2737874,
+              "branches": 11037,
+              "conflicts": 734,
+              "values": [
+                17904,
+                8465,
+                9382,
+                7349
+              ],
+              "value": -17904,
+              "bound": -17904.0
+            },
+            {
+              "name": "peak",
+              "status": "OPTIMAL",
+              "budget": 6,
+              "seconds": 1.350695,
+              "branches": 30746,
+              "conflicts": 1939,
+              "values": [
+                17904,
+                0,
+                0,
+                10926
+              ],
+              "value": 0,
+              "bound": 0.0
+            },
+            {
+              "name": "preferred",
+              "status": "OPTIMAL",
+              "budget": 13.236495899988222,
+              "seconds": 0.08788370000000001,
+              "branches": 3611,
+              "conflicts": 313,
+              "values": [
+                17904,
+                0,
+                0,
+                16536
+              ],
+              "value": -16536,
+              "bound": -16536.0
+            }
+          ],
+          "compile_s": 0.032583500011241995,
+          "groups": 97,
+          "search_s": 1.7123661000000001,
+          "route_vars": 121,
+          "sections": 20,
+          "K": 17904,
+          "protected_hot": 0,
+          "hot": 0,
+          "preferred": 16536,
+          "objective": 25328351932712,
+          "optimization_s": 1.7550183000130346
+        },
+        "timing": {
+          "prepare_s": 0.17887820000760257,
+          "solve_decode_s": 2.0239555000007385,
+          "audit_s": 0.333303799998248,
+          "total_s": 2.536137500006589,
+          "peak_mib": 189.859375
+        },
+        "plan_hash": "911886ffbda14a94ac492c53aee6518dff0921db7ef94da10cfbe8042fa1ab85",
+        "audit_hash": "dd60455ed7841fe5a4162ae2936f4d5a545c8cd5cc668d033020c515bf974627",
+        "certificate": {
+          "pools": {
+            "core-all-0": 90,
+            "core-all-1": 90,
+            "lecture-0-0": 44,
+            "lecture-0-1": 48,
+            "lecture-1-0": 44,
+            "lecture-1-1": 44,
+            "lecture-2-0": 45,
+            "lecture-2-1": 48,
+            "lecture-3-0": 48,
+            "lecture-3-1": 41,
+            "elective-all-0": 180,
+            "elective-all-1": 180,
+            "lab-0-0": 91,
+            "lab-0-1": 99,
+            "lab-1-0": 90,
+            "lab-1-1": 90,
+            "lab-2-0": 92,
+            "lab-2-1": 99,
+            "lab-3-0": 100,
+            "lab-3-1": 85
+          },
+          "routes": [
+            [
+              0,
+              355
+            ],
+            [
+              0,
+              1499,
+              0,
+              0
+            ],
+            [],
+            [
+              0,
+              1533,
+              0,
+              0
+            ],
+            [
+              0,
+              298
+            ],
+            [
+              0,
+              49
+            ],
+            [
+              0,
+              20,
+              1563,
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              8,
+              1576,
+              0
+            ],
+            [
+              0,
+              14,
+              1508,
+              0
+            ],
+            [
+              0,
+              1488,
+              0,
+              0
+            ],
+            [
+              399,
+              0
+            ],
+            [
+              45
+            ],
+            [
+              210,
+              0
+            ],
+            [
+              0,
+              370
+            ],
+            [
+              0,
+              124
+            ],
+            [
+              201,
+              0
+            ],
+            [
+              198,
+              0
+            ],
+            [
+              0,
+              251,
+              1303,
+              0
+            ],
+            [
+              355,
+              0
+            ],
+            [],
+            [
+              0,
+              1530,
+              0,
+              0
+            ],
+            [],
+            [
+              45
+            ],
+            [
+              0,
+              119
+            ],
+            [
+              0,
+              137
+            ],
+            [
+              351,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              199,
+              0
+            ],
+            [
+              361,
+              0
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              129
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              54
+            ],
+            [
+              126,
+              0
+            ],
+            [],
+            [
+              34
+            ],
+            [
+              0
+            ],
+            [],
+            [
+              0,
+              124
+            ],
+            [
+              0,
+              106
+            ],
+            [
+              0,
+              113
+            ],
+            [],
+            [
+              0
+            ],
+            [],
+            [
+              213,
+              0
+            ],
+            [],
+            [
+              29
+            ],
+            [
+              0,
+              0,
+              29,
+              0
+            ],
+            [],
+            [
+              199,
+              0
+            ],
+            [
+              52
+            ],
+            [],
+            [
+              0,
+              114
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              36
+            ],
+            [],
+            [],
+            [
+              0,
+              13
+            ],
+            [],
+            [
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              0,
+              24,
+              0,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              0
+            ],
+            [
+              18
+            ],
+            [
+              0,
+              5
+            ],
+            [],
+            [
+              2
+            ],
+            [
+              9,
+              0
+            ],
+            [],
+            [
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              0,
+              7
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "summary": {
+          "school_id": "bu.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "evidence_type": "synthetic",
+          "N": 18805,
+          "K": 17904,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 202,
+            "assigned_demand_labels": 202,
+            "synthetic_memberships": 19966,
+            "double_major": 1161,
+            "strata": {
+              "first_time": {
+                "observed_2024": 3268,
+                "synthetic": 3268,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 915,
+                "synthetic": 915,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 14065,
+                "synthetic": 14065,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 557,
+                "synthetic": 557,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 17865,
+            "room_lab_seats_upper": 17904,
+            "K_upper": 17904,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 2.536137500006589,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 1648,
+          "teachers": 824,
+          "rooms": 644,
+          "shared_teachers": 824,
+          "shared_rooms": 644,
+          "groups_below": 466,
+          "worst": {
+            "group": [
+              "major_year",
+              "bu.edu/p/7954a938edb9388f8717",
+              "5"
+            ],
+            "N": 5,
+            "K": 3,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 1,
+              "no_time_compatible_bundle": 1
+            }
+          },
+          "counts": {
+            "primary": 16536,
+            "no_time_compatible_bundle": 219,
+            "compatible_not_selected": 598,
+            "alternative": 1368,
+            "prerequisite": 84
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 16536,
+          "alternatives": 1368,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 29,
+            "added_seats": 1392,
+            "delay": 10,
+            "K_before": 16512,
+            "eligible_upper": 18721,
+            "groups_before": 997,
+            "lab_floor": 29,
+            "primary_before": 16375,
+            "sections_before": 1518,
+            "rooms_before": 593,
+            "teachers_before": 759,
+            "original_ledger_hash": "f9bacb44851287040b9c40cd38dc8b188a12a939e7008b02965daede176fef52",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 1392,
+            "groups_improved": 953,
+            "groups_rescued": 531,
+            "sharp_minimum_rooms": true,
+            "group_hash": "c4e197ec6d2c9d4d660f8c56b3e48663ca1724f37e14b61d73ea46504069e30d"
+          },
+          "comfort": {
+            "reconstructed": true,
+            "upper": 17904,
+            "service_proven": true,
+            "hot_floor": 0,
+            "hot_proven": true,
+            "protected_hot": 0,
+            "hot": 0,
+            "shortfall_before": 101.1957505857806,
+            "shortfall_after": 79.69062461331592,
+            "swaps": 57,
+            "swap_hash": "cc76d508a1813a3248314cba7a91e55635be9dca777d2ef0ecff859ce551441a",
+            "load_hash": "91a470be853e1d6d2fec7975be82e86e9377e797892cee7c102ab3af39e47128"
+          }
+        }
+      }
+    }
+  },
+  "digest": "dd084f73e28732264f0cca2f36ebd39283d8571bb776c00b75c6ede436c6a454"
+}

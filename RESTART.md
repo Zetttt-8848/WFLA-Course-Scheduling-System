@@ -36,6 +36,7 @@ python -m university.web --open
 |7185fa0，0efdf3b|[全局恢复](university/trials/REMEDIES.md)再测，开发 251/609 与迁移 114/252 同时符合合成联合门槛|部分轻度情景提高总体分数却让新人失配，前次失败保留|
 |e5aaf8e|[常态预置](university/trials/readiness.json)并核对 123 个新增需求事件|仅 26 个同时达到联合和新增人群标准，重档 0/41|
 |f8f6001，b9dd6b1|[人数规模压力](university/scale/README.md)，同一情景合成名单总数 669,952。紧缺、另加实验室、另改时段分别登记|小型同质课程网络。改时后学生峰值 P95 上升，组合方案 UC Irvine 差一人，未证明容量不足|
+|527bc0a|[原预算重算](university/scale/balance.json)，82 份改时试验均可核。组合 UC Irvine 为 28,704/30,204|相对第一轮组合，15,181 人次失配，首选下降，5 校学生峰值 P95 仍为 210|
 |0efdf3b，b9dd6b1，62160c0|[Illinois](university/hybrid/README.md)同组需求的原完整保护、匹配与逐项必修保护|局部公开时刻加假设。先前超限四例仍保留。15 分钟假设下 397/632，未达到算术线|
 |81d115f，62160c0|[本机工作台](university/web/README.md)与上次必修保护。回环服务、上传、资源占用、事故、撤销和受污染导出测试|交互预算有上限。未连接真实学生系统|
 
@@ -57,6 +58,7 @@ python -m university.hybrid.run report
 python -m university.hybrid.continuity report --strict
 python -m university.scale.report
 python -m university.scale.redesign_report
+python -m university.scale.balance_report
 ~~~
 
 ## 正式验证仍缺的条件
