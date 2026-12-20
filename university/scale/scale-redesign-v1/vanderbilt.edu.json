@@ -1,0 +1,1696 @@
+{
+  "digest": "4a520400e37a3bf97715587ba0505709a67c7bdc09933b23d3cc685d2afe6019",
+  "arms": {
+    "room_floor": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "vanderbilt.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "split": "development",
+          "source_hash": "fac83005ec718ecca2fc8b24e985253a19773777b92ebe76541ab634fc920da3",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7221,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "3c419ae9b6211221152a6ea49c0ffdb8a1b2af63cc08fdb538d089258760bbb4",
+          "demand_hash": "28082203f31575370b545e9cda214d998cb5b39810ae1dbb3d3beb48cdc3f8c0",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 11,
+          "added_seats": 528,
+          "delay": 0
+        },
+        "reference_hash": "6e12da2de42e8a49336a5c56f7a38c7ac8b929e46416b4724c75fba4af89c865"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 84,
+          "route_vars": 56,
+          "sections": 20,
+          "compile_s": 0.018533800001023337,
+          "search_s": 0.1791199,
+          "conflicts": 773,
+          "branches": 6695,
+          "K": 6864,
+          "preferred": 6395,
+          "objective": 1432066393021,
+          "objective_upper": 1432066393021.0
+        },
+        "timing": {
+          "prepare_s": 0.10531009999976959,
+          "solve_decode_s": 0.23896590000367723,
+          "audit_s": 0.1394635000033304,
+          "total_s": 0.48373950000677723,
+          "peak_mib": 131.84765625
+        },
+        "started_utc": "2026-12-20T10:03:44.690185+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 35,
+            "core-all-1": 35,
+            "lecture-0-0": 17,
+            "lecture-0-1": 18,
+            "lecture-1-0": 16,
+            "lecture-1-1": 17,
+            "lecture-2-0": 20,
+            "lecture-2-1": 16,
+            "lecture-3-0": 17,
+            "lecture-3-1": 19,
+            "elective-all-0": 69,
+            "elective-all-1": 69,
+            "lab-0-0": 34,
+            "lab-0-1": 36,
+            "lab-1-0": 33,
+            "lab-1-1": 35,
+            "lab-2-0": 41,
+            "lab-2-1": 33,
+            "lab-3-0": 35,
+            "lab-3-1": 39
+          },
+          "routes": [
+            [
+              1,
+              632
+            ],
+            [
+              559,
+              0
+            ],
+            [
+              87
+            ],
+            [
+              48
+            ],
+            [
+              601,
+              0
+            ],
+            [
+              632,
+              0
+            ],
+            [
+              21
+            ],
+            [
+              9,
+              564
+            ],
+            [
+              133
+            ],
+            [
+              576,
+              0
+            ],
+            [
+              43
+            ],
+            [
+              3,
+              578
+            ],
+            [
+              47
+            ],
+            [
+              87
+            ],
+            [
+              109,
+              510
+            ],
+            [
+              85
+            ],
+            [
+              147
+            ],
+            [
+              137
+            ],
+            [
+              134
+            ],
+            [
+              150
+            ],
+            [
+              42
+            ],
+            [
+              40
+            ],
+            [
+              17
+            ],
+            [
+              39
+            ],
+            [],
+            [],
+            [
+              31
+            ],
+            [
+              52
+            ],
+            [
+              115
+            ],
+            [
+              45
+            ],
+            [
+              11
+            ],
+            [
+              28
+            ],
+            [],
+            [
+              57
+            ],
+            [],
+            [
+              132
+            ],
+            [
+              107
+            ],
+            [],
+            [],
+            [],
+            [
+              42
+            ],
+            [
+              35
+            ],
+            [],
+            [
+              26
+            ],
+            [
+              38
+            ],
+            [],
+            [
+              14
+            ],
+            [
+              19
+            ],
+            [
+              10
+            ],
+            [
+              16
+            ],
+            [],
+            [],
+            [],
+            [
+              19
+            ],
+            [],
+            [],
+            [
+              8
+            ],
+            [],
+            [],
+            [
+              5,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              10
+            ],
+            [],
+            [],
+            [
+              11
+            ],
+            [],
+            [],
+            [],
+            [
+              2
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "82449f6554665073f111625cf61d5afd79d40453d4e4cb77afa5813b83ee647e",
+        "audit_hash": "5b511c652109a653c1dde94acea6f6becab57d464f065629ce76f775bb0cbc3b",
+        "summary": {
+          "school_id": "vanderbilt.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "evidence_type": "synthetic",
+          "N": 7221,
+          "K": 6864,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 69,
+            "assigned_demand_labels": 69,
+            "synthetic_memberships": 7684,
+            "double_major": 463,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1630,
+                "synthetic": 1630,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 359,
+                "synthetic": 359,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5219,
+                "synthetic": 5219,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 13,
+                "synthetic": 13,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 6860,
+            "room_lab_seats_upper": 6864,
+            "K_upper": 6864,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.48373950000677723,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 634,
+          "teachers": 317,
+          "rooms": 248,
+          "shared_teachers": 317,
+          "shared_rooms": 248,
+          "groups_below": 164,
+          "worst": {
+            "group": [
+              "major_year",
+              "vanderbilt.edu/p/131ffaeba719284a1a92",
+              "5"
+            ],
+            "N": 6,
+            "K": 4,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 1,
+              "prerequisite": 1
+            }
+          },
+          "counts": {
+            "primary": 6395,
+            "alternative": 469,
+            "compatible_not_selected": 131,
+            "no_time_compatible_bundle": 195,
+            "prerequisite": 31
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 6395,
+          "alternatives": 469,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 11,
+            "added_seats": 528,
+            "delay": 0,
+            "K_before": 6336,
+            "eligible_upper": 7190,
+            "groups_before": 371,
+            "lab_floor": 11,
+            "primary_before": 6299,
+            "sections_before": 584,
+            "rooms_before": 228,
+            "teachers_before": 292,
+            "original_ledger_hash": "99160b995b1d11c95625223f0f8b01356f9f60f92c895b8cf158eaae3aff8762",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 528,
+            "groups_improved": 360,
+            "groups_rescued": 207,
+            "sharp_minimum_rooms": true,
+            "group_hash": "c5d7ab402bbe157db240a48269bfd251b87521ef452d1cc6dd6307cbf0e233de"
+          }
+        }
+      }
+    },
+    "one_short": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "vanderbilt.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "split": "development",
+          "source_hash": "fac83005ec718ecca2fc8b24e985253a19773777b92ebe76541ab634fc920da3",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7221,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "b070c014d9f75f86bd85ad3b210c76db28481fab9e225589b4ec6cb7739dce00",
+          "demand_hash": "28082203f31575370b545e9cda214d998cb5b39810ae1dbb3d3beb48cdc3f8c0",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 10,
+          "added_seats": 480,
+          "delay": 0
+        },
+        "reference_hash": "6e12da2de42e8a49336a5c56f7a38c7ac8b929e46416b4724c75fba4af89c865"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 84,
+          "route_vars": 56,
+          "sections": 20,
+          "compile_s": 0.016001700001652353,
+          "search_s": 0.0891214,
+          "conflicts": 198,
+          "branches": 2974,
+          "K": 6816,
+          "preferred": 6419,
+          "objective": 1422053927705,
+          "objective_upper": 1422053927705.0
+        },
+        "timing": {
+          "prepare_s": 0.10452609999629203,
+          "solve_decode_s": 0.14796560000104364,
+          "audit_s": 0.164562100006151,
+          "total_s": 0.4170538000034867,
+          "peak_mib": 131.84765625
+        },
+        "started_utc": "2026-12-20T10:03:45.509804+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 35,
+            "core-all-1": 35,
+            "lecture-0-0": 17,
+            "lecture-0-1": 17,
+            "lecture-1-0": 16,
+            "lecture-1-1": 17,
+            "lecture-2-0": 18,
+            "lecture-2-1": 18,
+            "lecture-3-0": 18,
+            "lecture-3-1": 17,
+            "elective-all-0": 69,
+            "elective-all-1": 69,
+            "lab-0-0": 35,
+            "lab-0-1": 35,
+            "lab-1-0": 33,
+            "lab-1-1": 35,
+            "lab-2-0": 37,
+            "lab-2-1": 37,
+            "lab-3-0": 37,
+            "lab-3-1": 35
+          },
+          "routes": [
+            [
+              49,
+              584
+            ],
+            [
+              559,
+              0
+            ],
+            [
+              87
+            ],
+            [
+              48
+            ],
+            [
+              601,
+              0
+            ],
+            [
+              632,
+              0
+            ],
+            [
+              21
+            ],
+            [
+              9,
+              564
+            ],
+            [
+              133
+            ],
+            [
+              576,
+              0
+            ],
+            [
+              43
+            ],
+            [
+              27,
+              554
+            ],
+            [
+              47
+            ],
+            [
+              87
+            ],
+            [
+              13,
+              606
+            ],
+            [
+              85
+            ],
+            [
+              147
+            ],
+            [
+              137
+            ],
+            [
+              134
+            ],
+            [
+              150
+            ],
+            [
+              42
+            ],
+            [
+              40
+            ],
+            [
+              17
+            ],
+            [
+              39
+            ],
+            [],
+            [],
+            [
+              31
+            ],
+            [
+              4
+            ],
+            [
+              115
+            ],
+            [
+              45
+            ],
+            [
+              11
+            ],
+            [
+              28
+            ],
+            [],
+            [
+              57
+            ],
+            [],
+            [
+              132
+            ],
+            [
+              107
+            ],
+            [],
+            [],
+            [],
+            [
+              42
+            ],
+            [
+              35
+            ],
+            [],
+            [
+              26
+            ],
+            [
+              38
+            ],
+            [],
+            [
+              14
+            ],
+            [
+              19
+            ],
+            [
+              10
+            ],
+            [
+              16
+            ],
+            [],
+            [],
+            [],
+            [
+              19
+            ],
+            [],
+            [],
+            [
+              8
+            ],
+            [],
+            [],
+            [
+              5,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              10
+            ],
+            [],
+            [],
+            [
+              11
+            ],
+            [],
+            [],
+            [],
+            [
+              2
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "9071ee45dbd68bcbd5d7f9109d95d9c64ebe20b3b6ca081c685de68ddd6394c4",
+        "audit_hash": "21315f8a1ebdabca6f48291ba41d72eef30f259db829887c9b86b75c1e2576ec",
+        "summary": {
+          "school_id": "vanderbilt.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "evidence_type": "synthetic",
+          "N": 7221,
+          "K": 6816,
+          "threshold_met": false,
+          "pass_95": null,
+          "status": "below_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 69,
+            "assigned_demand_labels": 69,
+            "synthetic_memberships": 7684,
+            "double_major": 463,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1630,
+                "synthetic": 1630,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 359,
+                "synthetic": 359,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5219,
+                "synthetic": 5219,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 13,
+                "synthetic": 13,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 6860,
+            "room_lab_seats_upper": 6816,
+            "K_upper": 6816,
+            "below_95_proved_by_rooms": true,
+            "minimum_additional_lab_seats_lower_bound": 44,
+            "minimum_additional_lab_sections_lower_bound": 2,
+            "minimum_additional_lab_rooms_lower_bound": 1
+          },
+          "runtime_s": 0.4170538000034867,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 630,
+          "teachers": 315,
+          "rooms": 246,
+          "shared_teachers": 315,
+          "shared_rooms": 246,
+          "groups_below": 197,
+          "worst": {
+            "group": [
+              "major_year",
+              "vanderbilt.edu/p/131ffaeba719284a1a92",
+              "5"
+            ],
+            "N": 6,
+            "K": 4,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 1,
+              "prerequisite": 1
+            }
+          },
+          "counts": {
+            "primary": 6419,
+            "alternative": 397,
+            "compatible_not_selected": 179,
+            "no_time_compatible_bundle": 195,
+            "prerequisite": 31
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 6419,
+          "alternatives": 397,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 10,
+            "added_seats": 480,
+            "delay": 0,
+            "K_before": 6336,
+            "eligible_upper": 7190,
+            "groups_before": 371,
+            "lab_floor": 11,
+            "primary_before": 6299,
+            "sections_before": 584,
+            "rooms_before": 228,
+            "teachers_before": 292,
+            "original_ledger_hash": "99160b995b1d11c95625223f0f8b01356f9f60f92c895b8cf158eaae3aff8762",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 480,
+            "groups_improved": 354,
+            "groups_rescued": 174,
+            "sharp_minimum_rooms": false,
+            "group_hash": "54c5bf0c9443ddefbe6ee0254bd265d470cfd8b7399463808c53b7f5edbd5119"
+          }
+        }
+      }
+    },
+    "delay": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "vanderbilt.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "split": "development",
+          "source_hash": "fac83005ec718ecca2fc8b24e985253a19773777b92ebe76541ab634fc920da3",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7221,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "8eaddbd19c21c2d79d50a763fe079f6abf6205efc4230a71045564c0dbf605ff",
+          "demand_hash": "28082203f31575370b545e9cda214d998cb5b39810ae1dbb3d3beb48cdc3f8c0",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "normal",
+          "added_rooms": 0,
+          "added_seats": 0,
+          "delay": 10
+        },
+        "reference_hash": "c99629dd422630d2cf5b3f97c3ef462cda399fb42e0661a239255ed779628a84"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 77,
+          "route_vars": 96,
+          "sections": 20,
+          "compile_s": 0.024598000003607012,
+          "search_s": 0.1743713,
+          "conflicts": 339,
+          "branches": 4263,
+          "K": 7109,
+          "preferred": 7109,
+          "objective": 1483195847039,
+          "objective_upper": 1483195847039.0
+        },
+        "timing": {
+          "prepare_s": 0.1045421000017086,
+          "solve_decode_s": 0.25853469999856316,
+          "audit_s": 0.20572209999954794,
+          "total_s": 0.5687988999998197,
+          "peak_mib": 131.84765625
+        },
+        "started_utc": "2026-12-20T10:03:46.304449+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 35,
+            "core-all-1": 37,
+            "lecture-0-0": 12,
+            "lecture-0-1": 23,
+            "lecture-1-0": 25,
+            "lecture-1-1": 9,
+            "lecture-2-0": 17,
+            "lecture-2-1": 20,
+            "lecture-3-0": 15,
+            "lecture-3-1": 22,
+            "elective-all-0": 72,
+            "elective-all-1": 71,
+            "lab-0-0": 25,
+            "lab-0-1": 48,
+            "lab-1-0": 52,
+            "lab-1-1": 19,
+            "lab-2-0": 35,
+            "lab-2-1": 42,
+            "lab-3-0": 31,
+            "lab-3-1": 46
+          },
+          "routes": [
+            [
+              0,
+              0,
+              633,
+              0
+            ],
+            [
+              0,
+              559,
+              0,
+              0
+            ],
+            [
+              87,
+              0
+            ],
+            [
+              0,
+              48
+            ],
+            [
+              0,
+              601,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              632
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              573,
+              0,
+              0,
+              0
+            ],
+            [
+              24,
+              109
+            ],
+            [
+              0,
+              485,
+              0,
+              91
+            ],
+            [
+              0,
+              70
+            ],
+            [
+              3,
+              0,
+              578,
+              0
+            ],
+            [
+              0,
+              82
+            ],
+            [
+              87,
+              0
+            ],
+            [
+              619,
+              0,
+              0,
+              0
+            ],
+            [
+              85,
+              0
+            ],
+            [
+              0,
+              147
+            ],
+            [
+              103,
+              34
+            ],
+            [
+              12,
+              122
+            ],
+            [
+              0,
+              150
+            ],
+            [
+              42,
+              0
+            ],
+            [
+              0,
+              40
+            ],
+            [
+              17
+            ],
+            [
+              41,
+              0
+            ],
+            [
+              27
+            ],
+            [
+              12
+            ],
+            [
+              0,
+              68
+            ],
+            [
+              0,
+              84
+            ],
+            [
+              0,
+              153
+            ],
+            [
+              0,
+              45
+            ],
+            [
+              11
+            ],
+            [
+              0,
+              135
+            ],
+            [],
+            [
+              83,
+              0
+            ],
+            [
+              14
+            ],
+            [
+              0,
+              132
+            ],
+            [
+              15
+            ],
+            [],
+            [
+              13
+            ],
+            [
+              0,
+              42
+            ],
+            [
+              51,
+              0
+            ],
+            [],
+            [],
+            [
+              14
+            ],
+            [
+              10
+            ],
+            [],
+            [
+              7
+            ],
+            [],
+            [
+              19
+            ],
+            [],
+            [],
+            [
+              8
+            ],
+            [],
+            [
+              17
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              9
+            ],
+            [],
+            [
+              10
+            ],
+            [],
+            [],
+            [
+              11
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "cc624f6185e1ad1d205b8b09df2f462090f582f43bac19596e173f1c0ae41369",
+        "audit_hash": "709a6fdcdb81c46b4fd5119afe8a9af94b36de43c23294ed307b427f31d76135",
+        "summary": {
+          "school_id": "vanderbilt.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "evidence_type": "synthetic",
+          "N": 7221,
+          "K": 7109,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 69,
+            "assigned_demand_labels": 69,
+            "synthetic_memberships": 7684,
+            "double_major": 463,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1630,
+                "synthetic": 1630,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 359,
+                "synthetic": 359,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5219,
+                "synthetic": 5219,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 13,
+                "synthetic": 13,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 6860,
+            "room_lab_seats_upper": 7584,
+            "K_upper": 7221,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.5687988999998197,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 656,
+          "teachers": 338,
+          "rooms": 266,
+          "shared_teachers": 338,
+          "shared_rooms": 266,
+          "groups_below": 23,
+          "worst": {
+            "group": [
+              "major_year",
+              "vanderbilt.edu/p/131ffaeba719284a1a92",
+              "5"
+            ],
+            "N": 6,
+            "K": 4,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 1,
+              "prerequisite": 1
+            }
+          },
+          "counts": {
+            "primary": 7109,
+            "prerequisite": 31,
+            "no_time_compatible_bundle": 81
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 7109,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "normal",
+            "added_rooms": 0,
+            "added_seats": 0,
+            "delay": 10,
+            "K_before": 6995,
+            "eligible_upper": 7190,
+            "groups_before": 69,
+            "lab_floor": 0,
+            "primary_before": 6517,
+            "sections_before": 651,
+            "rooms_before": 269,
+            "teachers_before": 343,
+            "original_ledger_hash": "42728cb032267d8151a71cb1fd9d7b6d22c024c4d5297c34aad857ed99fd8737",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 114,
+            "groups_improved": 176,
+            "groups_rescued": 46,
+            "sharp_minimum_rooms": false,
+            "group_hash": "6302e0aa8bd57824d12f4bd406a3f71112b8bf839642404a1c72b115b4f8d207"
+          }
+        }
+      }
+    },
+    "combined": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "vanderbilt.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "split": "development",
+          "source_hash": "fac83005ec718ecca2fc8b24e985253a19773777b92ebe76541ab634fc920da3",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7221,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "7315d924c346c30d94b031dc4d34abecfe44a2e9d3c976ab79c0f43f1f94955a",
+          "demand_hash": "28082203f31575370b545e9cda214d998cb5b39810ae1dbb3d3beb48cdc3f8c0",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 11,
+          "added_seats": 528,
+          "delay": 10
+        },
+        "reference_hash": "6e12da2de42e8a49336a5c56f7a38c7ac8b929e46416b4724c75fba4af89c865"
+      },
+      "result": {
+        "log": {
+          "status": "FEASIBLE",
+          "groups": 84,
+          "route_vars": 112,
+          "sections": 20,
+          "compile_s": 0.02381980000063777,
+          "search_s": 15.003572700000001,
+          "conflicts": 40822,
+          "branches": 197669,
+          "K": 6864,
+          "preferred": 6864,
+          "objective": 1432079940086,
+          "objective_upper": 1432079940089.0
+        },
+        "timing": {
+          "prepare_s": 0.14222249999875203,
+          "solve_decode_s": 15.06439600000158,
+          "audit_s": 0.14931010000873357,
+          "total_s": 15.355928600009065,
+          "peak_mib": 131.84765625
+        },
+        "started_utc": "2026-12-20T10:03:47.285278+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 35,
+            "core-all-1": 35,
+            "lecture-0-0": 20,
+            "lecture-0-1": 13,
+            "lecture-1-0": 30,
+            "lecture-1-1": 4,
+            "lecture-2-0": 18,
+            "lecture-2-1": 19,
+            "lecture-3-0": 2,
+            "lecture-3-1": 34,
+            "elective-all-0": 70,
+            "elective-all-1": 68,
+            "lab-0-0": 40,
+            "lab-0-1": 26,
+            "lab-1-0": 62,
+            "lab-1-1": 8,
+            "lab-2-0": 37,
+            "lab-2-1": 39,
+            "lab-3-0": 4,
+            "lab-3-1": 70
+          },
+          "routes": [
+            [
+              0,
+              0,
+              633,
+              0
+            ],
+            [
+              0,
+              559,
+              0,
+              0
+            ],
+            [
+              87,
+              0
+            ],
+            [
+              0,
+              48
+            ],
+            [
+              0,
+              0,
+              0,
+              601
+            ],
+            [
+              0,
+              7,
+              0,
+              625
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              573,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              133
+            ],
+            [
+              0,
+              56,
+              0,
+              520
+            ],
+            [
+              0,
+              52
+            ],
+            [
+              581,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              87,
+              0
+            ],
+            [
+              619,
+              0,
+              0,
+              0
+            ],
+            [
+              85,
+              0
+            ],
+            [
+              147,
+              0
+            ],
+            [
+              45,
+              92
+            ],
+            [
+              134,
+              0
+            ],
+            [
+              0,
+              150
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              0,
+              40
+            ],
+            [
+              17
+            ],
+            [
+              39,
+              0
+            ],
+            [
+              27
+            ],
+            [
+              12
+            ],
+            [
+              0,
+              68
+            ],
+            [
+              0,
+              84
+            ],
+            [
+              104,
+              0
+            ],
+            [
+              0,
+              45
+            ],
+            [
+              11
+            ],
+            [
+              0,
+              0
+            ],
+            [],
+            [
+              57,
+              0
+            ],
+            [
+              0
+            ],
+            [
+              118,
+              14
+            ],
+            [
+              107,
+              0
+            ],
+            [
+              15
+            ],
+            [],
+            [
+              0
+            ],
+            [
+              0,
+              42
+            ],
+            [
+              35,
+              0
+            ],
+            [],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              38
+            ],
+            [],
+            [
+              14
+            ],
+            [
+              19,
+              0
+            ],
+            [
+              10
+            ],
+            [
+              16,
+              0
+            ],
+            [],
+            [
+              7
+            ],
+            [],
+            [
+              0
+            ],
+            [],
+            [],
+            [
+              8
+            ],
+            [],
+            [
+              17
+            ],
+            [
+              0,
+              0,
+              0,
+              5
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              0
+            ],
+            [],
+            [
+              10
+            ],
+            [],
+            [],
+            [
+              11
+            ],
+            [],
+            [],
+            [],
+            [
+              2,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "ffbbb8f524cfe621a3e5a3edc7c2014faf91f69e77837f5830eea73c37a93b95",
+        "audit_hash": "1b3ef6c2cd2e9dae1364cef511537b4fa6184e1219b51b629ca7fc60b6262a17",
+        "summary": {
+          "school_id": "vanderbilt.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "evidence_type": "synthetic",
+          "N": 7221,
+          "K": 6864,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 69,
+            "assigned_demand_labels": 69,
+            "synthetic_memberships": 7684,
+            "double_major": 463,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1630,
+                "synthetic": 1630,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 359,
+                "synthetic": 359,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5219,
+                "synthetic": 5219,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 13,
+                "synthetic": 13,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "FEASIBLE",
+          "bounds": {
+            "target": 6860,
+            "room_lab_seats_upper": 6864,
+            "K_upper": 6864,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 15.355928600009065,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 634,
+          "teachers": 318,
+          "rooms": 248,
+          "shared_teachers": 318,
+          "shared_rooms": 248,
+          "groups_below": 149,
+          "worst": {
+            "group": [
+              "major_year",
+              "vanderbilt.edu/p/131ffaeba719284a1a92",
+              "5"
+            ],
+            "N": 6,
+            "K": 4,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 1,
+              "prerequisite": 1
+            }
+          },
+          "counts": {
+            "primary": 6864,
+            "compatible_not_selected": 245,
+            "prerequisite": 31,
+            "no_time_compatible_bundle": 81
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 6864,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 11,
+            "added_seats": 528,
+            "delay": 10,
+            "K_before": 6336,
+            "eligible_upper": 7190,
+            "groups_before": 371,
+            "lab_floor": 11,
+            "primary_before": 6299,
+            "sections_before": 584,
+            "rooms_before": 228,
+            "teachers_before": 292,
+            "original_ledger_hash": "99160b995b1d11c95625223f0f8b01356f9f60f92c895b8cf158eaae3aff8762",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 528,
+            "groups_improved": 359,
+            "groups_rescued": 222,
+            "sharp_minimum_rooms": true,
+            "group_hash": "a30a835b1cb6602113afd016c4a2b40778e64359d9ccdec62c623489aa977174"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2865 @@
+{
+  "version": "2026-12-20",
+  "term": "2026-fall",
+  "evidence_type": "real_partial",
+  "schools": [
+    {
+      "school_id": "bc.edu",
+      "name": "波士顿学院",
+      "system": "semester",
+      "first": "2026-08-31",
+      "last": "2026-12-10",
+      "calendar_source": "https://events.bc.edu/event/fall-2026-classes-begin",
+      "calendar_end_source": "https://events.bc.edu/event/copy-of-study-dayno-classes-for-undergraduate-day-students-only",
+      "weekly_templates": 0,
+      "sample_intervals": 6,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "09:00",
+          "end": "09:50",
+          "scope": "PHYS 2100-01 微积分物理 I 讲课班，另设实验课",
+          "source": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/physics.html"
+        },
+        {
+          "days": "TR",
+          "start": "10:30",
+          "end": "11:45",
+          "scope": "CSCI 3369-01 经济学与计算主课，与 ECON 3360 合开",
+          "source": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/computer-science.html"
+        },
+        {
+          "days": "TR",
+          "start": "10:30",
+          "end": "11:45",
+          "scope": "UNAS 1120-01 新科学视野 I 主课，须同修 PHIL 1119",
+          "source": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/university-courses.html"
+        },
+        {
+          "days": "MWF",
+          "start": "11:00",
+          "end": "11:50",
+          "scope": "MATH 1000-01 微积分预备课，Morrissey 文理学院，需院系许可。",
+          "source": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/mathematics.html"
+        },
+        {
+          "days": "TR",
+          "start": "09:00",
+          "end": "10:15",
+          "scope": "ECON 2201-01 微观经济理论，Morrissey 文理学院。",
+          "source": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/economics.html"
+        },
+        {
+          "days": "TR",
+          "start": "10:00",
+          "end": "10:50",
+          "scope": "PRTO 1000-02 Portico，Carroll 管理学院一年级课程。",
+          "source": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/management/portico.html"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-bc",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 6,
+          "source_example": "https://www.bc.edu/bc-web/academics/sites/university-catalog/courses/arts-sciences/physics.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 6,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "berkeley.edu",
+      "name": "加州大学伯克利分校",
+      "system": "semester",
+      "first": "2026-08-26",
+      "last": "2026-12-04",
+      "calendar_source": "https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1",
+      "calendar_end_source": "https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1",
+      "weekly_templates": 75,
+      "sample_intervals": 2,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 3,
+      "conflict_cards": 3,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "12:00",
+          "end": "12:59",
+          "scope": "COMPSCI 61A LEC 001 计算机程序的构造与解释，保留系统公布时刻。",
+          "source": "https://classes.berkeley.edu/content/2026-fall-compsci-61a-001-lec-001"
+        },
+        {
+          "days": "R",
+          "start": "11:00",
+          "end": "12:29",
+          "scope": "COMPSCI 61A DIS 151 讨论课，按公布时刻记录。",
+          "source": "https://classes.berkeley.edu/content/2026-fall-compsci-61a-151-dis-151"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-berkeley",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://classes.berkeley.edu/content/2026-fall-compsci-61a-001-lec-001",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "berkeley-eecs",
+          "extent": "department",
+          "scope": "Berkeley EECS 双表与九班索引",
+          "unit": "CCN 班号",
+          "records": 775,
+          "source_example": "https://www2.eecs.berkeley.edu/Scheduling/CS/schedule-f.html",
+          "guide": "university/policies/BERKELEY.md",
+          "limitations": "本科仅按官方编号段。9 条日期及限额来自约五个月前的索引，日期含复习周。室容与限额存在差异。",
+          "timed": 732,
+          "dated": 9,
+          "ug_timed": 555,
+          "ug_dated": 8,
+          "room_reference": 437,
+          "class_limit": 9,
+          "dated_limit": 9,
+          "joint_clock_room_limit": 5,
+          "links": "两个占位分班案例及本研对应课程",
+          "reservations": "早期索引预留对象"
+        }
+      ]
+    },
+    {
+      "school_id": "brown.edu",
+      "name": "布朗大学",
+      "system": "semester",
+      "first": "2026-09-09",
+      "last": "2026-12-11",
+      "calendar_source": "https://bulletin.brown.edu/academic-calendar/",
+      "calendar_end_source": "https://bulletin.brown.edu/academic-calendar/",
+      "weekly_templates": 11,
+      "sample_intervals": 1,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "14:30",
+          "end": "15:50",
+          "scope": "CSCI 0150 面向对象编程入门。",
+          "source": "https://cs.brown.edu/courses/info/csci0150/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-brown",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://cs.brown.edu/courses/info/csci0150/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "bu.edu",
+      "name": "波士顿大学",
+      "system": "semester",
+      "first": "2026-09-02",
+      "last": "2026-12-10",
+      "calendar_source": "https://www.bu.edu/cgs/resources/student-services/important-dates/",
+      "calendar_end_source": "https://www.bu.edu/cgs/resources/student-services/important-dates/",
+      "weekly_templates": 24,
+      "sample_intervals": 2,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "10:10",
+          "end": "11:00",
+          "scope": "CAS CS 111 A1 讲课，另有每周实验",
+          "source": "https://cs-web.bu.edu/courses/cs111/files/cs111_syllabus_26fall.pdf"
+        },
+        {
+          "days": "MWF",
+          "start": "13:25",
+          "end": "14:15",
+          "scope": "CAS CS 111 A2 讲课，另有每周实验",
+          "source": "https://cs-web.bu.edu/courses/cs111/files/cs111_syllabus_26fall.pdf"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-bu",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://cs-web.bu.edu/courses/cs111/files/cs111_syllabus_26fall.pdf",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "caltech.edu",
+      "name": "加州理工学院",
+      "system": "quarter",
+      "first": "2026-09-28",
+      "last": "2026-12-02",
+      "calendar_source": "https://catalog.caltech.edu/current/academic-calendar/",
+      "calendar_end_source": "https://catalog.caltech.edu/current/academic-calendar/",
+      "weekly_templates": 0,
+      "sample_intervals": 4,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 19,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "10:00",
+          "end": "10:55",
+          "scope": "Ma 001A 06 班主课，另有周四课",
+          "source": "https://schedules.caltech.edu/FA2026-27.pdf#page=84"
+        },
+        {
+          "days": "R",
+          "start": "10:00",
+          "end": "10:55",
+          "scope": "Ma 001A 06 班另列的周四时段",
+          "source": "https://schedules.caltech.edu/FA2026-27.pdf#page=84"
+        },
+        {
+          "days": "TR",
+          "start": "10:30",
+          "end": "11:55",
+          "scope": "IC/Ma 001A 01 班，须并修整合核心课并获许可",
+          "source": "https://schedules.caltech.edu/FA2026-27.pdf#page=85"
+        },
+        {
+          "days": "R",
+          "start": "14:00",
+          "end": "15:55",
+          "scope": "IC/Ma 001A 01 班另列的周四时段",
+          "source": "https://schedules.caltech.edu/FA2026-27.pdf#page=85"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-caltech",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://schedules.caltech.edu/FA2026-27.pdf#page=84",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "caltech-roster",
+          "extent": "broad",
+          "scope": "Caltech 秋季课表",
+          "unit": "原课表行",
+          "records": 2748,
+          "source_example": "https://schedules.caltech.edu/FA2026-27.pdf#page=3",
+          "guide": "university/policies/PUBLIC.md",
+          "limitations": "混合层次，缺逐班日期和本科筛选依据。",
+          "timed": 481,
+          "dated": 0,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": 49,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "cmu.edu",
+      "name": "卡内基梅隆大学",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-04",
+      "calendar_source": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf",
+      "calendar_end_source": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf",
+      "weekly_templates": 154,
+      "sample_intervals": 2,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 534,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "09:30",
+          "end": "10:50",
+          "scope": "15-122 编程原理讲座早班，另有周五习题课。",
+          "source": "https://www.cs.cmu.edu/~15122/syllabus.shtml"
+        },
+        {
+          "days": "TR",
+          "start": "11:00",
+          "end": "12:20",
+          "scope": "15-122 编程原理讲座晚一班。",
+          "source": "https://www.cs.cmu.edu/~15122/syllabus.shtml"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-cmu",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://www.cs.cmu.edu/~15122/syllabus.shtml",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "columbia.edu",
+      "name": "哥伦比亚大学",
+      "system": "semester",
+      "first": "2026-09-08",
+      "last": "2026-12-14",
+      "calendar_source": "https://bulletin.columbia.edu/columbia-college/academic-calendar/",
+      "calendar_end_source": "https://bulletin.columbia.edu/columbia-college/academic-calendar/",
+      "weekly_templates": 44,
+      "sample_intervals": 2,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 2,
+      "travel_cards": 1,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "14:40",
+          "end": "15:55",
+          "scope": "COMS W1004 001 Java 编程讲座。",
+          "source": "https://bulletin.columbia.edu/columbia-college/departments-instruction/cognitive-science/"
+        },
+        {
+          "days": "TR",
+          "start": "13:10",
+          "end": "14:25",
+          "scope": "COMS W1002 001 情境计算课程。",
+          "source": "https://bulletin.columbia.edu/columbia-college/departments-instruction/cognitive-science/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-columbia",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://bulletin.columbia.edu/columbia-college/departments-instruction/cognitive-science/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "columbia-roster",
+          "extent": "division",
+          "scope": "Columbia College Bulletin 院系页",
+          "unit": "原课表行",
+          "records": 1998,
+          "source_example": "https://bulletin.columbia.edu/columbia-college/departments-instruction/mathematics/",
+          "guide": "university/policies/ROSTERS.md",
+          "limitations": "本科时间取 UN、GU。限额按班号计公开分母，不合并共享席位。",
+          "timed": 1662,
+          "dated": 0,
+          "ug_timed": 1364,
+          "ug_dated": 0,
+          "room_reference": 12,
+          "class_limit": 1972,
+          "dated_limit": 0,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "cornell.edu",
+      "name": "康奈尔大学",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-07",
+      "calendar_source": "https://registrar.cornell.edu/calendars-exams/academic-calendar",
+      "calendar_end_source": "https://registrar.cornell.edu/calendars-exams/academic-calendar",
+      "weekly_templates": 162,
+      "sample_intervals": 2,
+      "observed_scopes": 2,
+      "nominal_rooms_in_first_inventory": 9,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "08:40",
+          "end": "09:55",
+          "scope": "ECON 1110 LEC 001 微观经济学入门。",
+          "source": "https://classes.cornell.edu/browse/roster/FA26/class/ECON/1110"
+        },
+        {
+          "days": "TR",
+          "start": "08:40",
+          "end": "09:55",
+          "scope": "ECON 1110 LEC 002 微观经济学入门。",
+          "source": "https://classes.cornell.edu/browse/roster/FA26/class/ECON/1110"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-cornell",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://classes.cornell.edu/browse/roster/FA26/class/ECON/1110",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "cornell-roster",
+          "extent": "broad",
+          "scope": "Cornell 课程名册 FA26",
+          "unit": "原课表行",
+          "records": 10773,
+          "source_example": "https://classes.cornell.edu/api/2.0/search/classes.json?roster=FA26&subject=AAP",
+          "guide": "university/policies/ROSTERS.md",
+          "limitations": "原分母混合校区与层次。本科时间限 MAIN、ITH、UG。迁移留出校，只核对事实。",
+          "timed": 7924,
+          "dated": 7924,
+          "ug_timed": 5413,
+          "ug_dated": 5413,
+          "room_reference": 0,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": "注册组件分组",
+          "reservations": null
+        },
+        {
+          "dataset": "legacy-cornell",
+          "extent": "legacy",
+          "scope": "2026-12-19 旧版时段子样本",
+          "unit": "旧课表行",
+          "records": 509,
+          "source_example": "https://classes.cornell.edu/browse/roster/FA26/subject/CS",
+          "guide": "university/policies/README.md",
+          "limitations": "只用于重放和核对。与新版本可能重叠，不累计。",
+          "timed": 442,
+          "dated": 442,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "dartmouth.edu",
+      "name": "达特茅斯学院",
+      "system": "quarter",
+      "first": "2026-09-14",
+      "last": "2026-11-17",
+      "calendar_source": "https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026",
+      "calendar_end_source": "https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026",
+      "weekly_templates": 6,
+      "sample_intervals": 4,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "10:10",
+          "end": "12:00",
+          "scope": "MATH 23 班 1 正课",
+          "source": "https://math.dartmouth.edu/~m23f26/index.html"
+        },
+        {
+          "days": "F",
+          "start": "15:30",
+          "end": "16:20",
+          "scope": "MATH 23 班 1 X-hour，是否启用须查逐次通知",
+          "source": "https://math.dartmouth.edu/~m23f26/index.html"
+        },
+        {
+          "days": "MWF",
+          "start": "10:10",
+          "end": "11:15",
+          "scope": "MATH 23 班 2 正课",
+          "source": "https://math.dartmouth.edu/~m23f26/index.html"
+        },
+        {
+          "days": "R",
+          "start": "12:15",
+          "end": "13:05",
+          "scope": "MATH 23 班 2 X-hour，是否启用须查逐次通知",
+          "source": "https://math.dartmouth.edu/~m23f26/index.html"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-dartmouth",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://math.dartmouth.edu/~m23f26/index.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "dartmouth-eng",
+          "extent": "department",
+          "scope": "Dartmouth Engineering",
+          "unit": "院系行",
+          "records": 89,
+          "source_example": "https://engineering.dartmouth.edu/courses/schedules",
+          "guide": "university/policies/QUARTER.md",
+          "limitations": "本科栏按目录链接直接匹配。未将 X-hour 视为必到。",
+          "timed": 67,
+          "dated": 0,
+          "ug_timed": 33,
+          "ug_dated": 0,
+          "room_reference": 0,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": "四对跨列及跨学期连续要求",
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "duke.edu",
+      "name": "杜克大学",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-04",
+      "calendar_source": "https://registrar.duke.edu/2026-2027-academic-calendar/",
+      "calendar_end_source": "https://registrar.duke.edu/2026-2027-academic-calendar/",
+      "weekly_templates": 40,
+      "sample_intervals": 2,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 2,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "10:05",
+          "end": "11:20",
+          "scope": "COMPSCI 101 讲课 01，另选一个周五实验班",
+          "source": "https://courses.cs.duke.edu/fall26/compsci101/info.php"
+        },
+        {
+          "days": "F",
+          "start": "11:45",
+          "end": "13:00",
+          "scope": "COMPSCI 101 实验 03L，多个平行班之一",
+          "source": "https://courses.cs.duke.edu/fall26/compsci101/info.php"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-duke",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://courses.cs.duke.edu/fall26/compsci101/info.php",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "emory.edu",
+      "name": "埃默里大学",
+      "system": "semester",
+      "first": "2026-08-26",
+      "last": "2026-12-09",
+      "calendar_source": "https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html",
+      "calendar_end_source": "https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html",
+      "weekly_templates": 28,
+      "sample_intervals": 3,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 138,
+      "conflict_cards": 1,
+      "travel_cards": 1,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "08:30",
+          "end": "09:45",
+          "scope": "NBB 317 第 1 班，人类社会神经科学，与 ANT 317 和 PSYC 327 合开。",
+          "source": "https://nbb.emory.edu/documents/current-courses/2026-fall-3.16.26.pdf#page=1"
+        },
+        {
+          "days": "MW",
+          "start": "13:00",
+          "end": "14:15",
+          "scope": "BIOL 320 第 1 班，动物行为学，与 PSYC 320 合开。",
+          "source": "https://nbb.emory.edu/documents/current-courses/2026-fall-3.16.26.pdf#page=2"
+        },
+        {
+          "days": "W",
+          "start": "16:00",
+          "end": "18:45",
+          "scope": "PSYC 215 第 1 班，认知，每周一次长课。",
+          "source": "https://nbb.emory.edu/documents/current-courses/2026-fall-3.16.26.pdf#page=2"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-emory",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://nbb.emory.edu/documents/current-courses/2026-fall-3.16.26.pdf#page=1",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "gatech.edu",
+      "name": "佐治亚理工学院",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-08",
+      "calendar_source": "https://calendar.gatech.edu/event/2026/08/24/fall-2026-first-day-classes",
+      "calendar_end_source": "https://calendar.gatech.edu/event/2026/12/07/fall-2026-final-instructional-class-days",
+      "weekly_templates": 58,
+      "sample_intervals": 3,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MTWR",
+          "start": "12:30",
+          "end": "13:20",
+          "scope": "MATH 1111 班次 A1，CRN 89900",
+          "source": "https://math.gatech.edu/undergraduate/class-schedule-fall-2026"
+        },
+        {
+          "days": "TR",
+          "start": "08:00",
+          "end": "09:15",
+          "scope": "MATH 1113 班次 A，CRN 94119",
+          "source": "https://math.gatech.edu/undergraduate/class-schedule-fall-2026"
+        },
+        {
+          "days": "MW",
+          "start": "08:25",
+          "end": "09:15",
+          "scope": "MATH 1113 班次 A01，CRN 89277",
+          "source": "https://math.gatech.edu/undergraduate/class-schedule-fall-2026"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-gatech",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://math.gatech.edu/undergraduate/class-schedule-fall-2026",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "atlanta-math",
+          "extent": "department",
+          "scope": "Georgia Tech Atlanta 数学系",
+          "unit": "班号",
+          "records": 438,
+          "source_example": "https://math.gatech.edu/undergraduate/class-schedule-fall-2026",
+          "guide": "university/policies/ATLANTA.md",
+          "limitations": "本科目录仅证实课程层次。室容仅取 AV Seating，排除借用前后学期对照值。",
+          "timed": 426,
+          "dated": 0,
+          "ug_timed": 391,
+          "ug_dated": 0,
+          "room_reference": 350,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": "指定数学课讲课与 Studio 同字母匹配",
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "georgetown.edu",
+      "name": "乔治城大学",
+      "system": "semester",
+      "first": "2026-08-26",
+      "last": "2026-12-08",
+      "calendar_source": "https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/",
+      "calendar_end_source": "https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/",
+      "weekly_templates": 89,
+      "sample_intervals": 4,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 0,
+      "travel_cards": 1,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "14:00",
+          "end": "15:15",
+          "scope": "SOCI 1001-01",
+          "source": "https://sociology.georgetown.edu/course/"
+        },
+        {
+          "days": "MW",
+          "start": "11:00",
+          "end": "12:15",
+          "scope": "SOCI 1001-02",
+          "source": "https://sociology.georgetown.edu/course/"
+        },
+        {
+          "days": "TR",
+          "start": "14:00",
+          "end": "15:15",
+          "scope": "SOCI 1001-03",
+          "source": "https://sociology.georgetown.edu/course/"
+        },
+        {
+          "days": "TR",
+          "start": "15:30",
+          "end": "16:45",
+          "scope": "SOCI 1001-04",
+          "source": "https://sociology.georgetown.edu/course/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-georgetown",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://sociology.georgetown.edu/course/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "harvard.edu",
+      "name": "哈佛大学",
+      "system": "semester",
+      "first": "2026-09-02",
+      "last": "2026-12-04",
+      "calendar_source": "https://registrar.fas.harvard.edu/calendars",
+      "calendar_end_source": "https://registrar.fas.harvard.edu/calendars",
+      "weekly_templates": 70,
+      "sample_intervals": 1,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "09:00",
+          "end": "10:15",
+          "scope": "CS50 主讲课，Science Center B，另行分配小班",
+          "source": "https://cs50.harvard.edu/college/2026/fall/syllabus/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-harvard",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://cs50.harvard.edu/college/2026/fall/syllabus/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "illinois.edu",
+      "name": "伊利诺伊大学厄巴纳-香槟分校",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-09",
+      "calendar_source": "https://registrar.illinois.edu/fall-2026-academic-calendar/",
+      "calendar_end_source": "https://registrar.illinois.edu/fall-2026-academic-calendar/",
+      "weekly_templates": 15,
+      "sample_intervals": 1,
+      "observed_scopes": 2,
+      "nominal_rooms_in_first_inventory": 309,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "R",
+          "start": "15:30",
+          "end": "16:45",
+          "scope": "CS 100 AL1，CRN 30094，Lecture",
+          "source": "https://courses.illinois.edu/schedule/2026/fall/CS/100"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-illinois",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://courses.illinois.edu/schedule/2026/fall/CS/100",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "illinois-roster",
+          "extent": "broad",
+          "scope": "Course Explorer 秋季学科表",
+          "unit": "原课表行",
+          "records": 13627,
+          "source_example": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/AAS.xml?mode=cascade",
+          "guide": "university/policies/PUBLIC.md",
+          "limitations": "本科只按课程本科课时和明确限制过滤。教室名义容量不能证明当季开放。",
+          "timed": 10450,
+          "dated": 10298,
+          "ug_timed": 1673,
+          "ug_dated": 1672,
+          "room_reference": 4083,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "legacy-illinois",
+          "extent": "legacy",
+          "scope": "2026-12-19 旧版时段子样本",
+          "unit": "旧课表行",
+          "records": 825,
+          "source_example": "https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall/CS.xml?mode=cascade",
+          "guide": "university/policies/README.md",
+          "limitations": "只用于重放和核对。与新版本可能重叠，不累计。",
+          "timed": 776,
+          "dated": 776,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "jhu.edu",
+      "name": "约翰斯·霍普金斯大学",
+      "system": "semester",
+      "first": "2026-08-31",
+      "last": "2026-12-11",
+      "calendar_source": "https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/",
+      "calendar_end_source": "https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/",
+      "weekly_templates": 22,
+      "sample_intervals": 2,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 1,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "10:00",
+          "end": "10:50",
+          "scope": "AS.110.106 (01) 微积分 I 的三次课，另有周二课",
+          "source": "https://mathematics.jhu.edu/undergraduate/courses/"
+        },
+        {
+          "days": "T",
+          "start": "13:30",
+          "end": "14:20",
+          "scope": "AS.110.106 (01) 同一班另列的周二时段",
+          "source": "https://mathematics.jhu.edu/undergraduate/courses/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-jhu",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://mathematics.jhu.edu/undergraduate/courses/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "mit.edu",
+      "name": "麻省理工学院",
+      "system": "semester",
+      "first": "2026-09-09",
+      "last": "2026-12-10",
+      "calendar_source": "https://registrar.mit.edu/calendar/current-key-dates",
+      "calendar_end_source": "https://registrar.mit.edu/calendar/current-key-dates",
+      "weekly_templates": 32,
+      "sample_intervals": 3,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 6,
+      "conflict_cards": 1,
+      "travel_cards": 1,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "09:00",
+          "end": "10:30",
+          "scope": "8.01 Physics I 讲课 L1",
+          "source": "https://physics.mit.edu/academic-programs/subjects/"
+        },
+        {
+          "days": "F",
+          "start": "09:00",
+          "end": "10:00",
+          "scope": "8.01 Physics I 讲课 L1a",
+          "source": "https://physics.mit.edu/academic-programs/subjects/"
+        },
+        {
+          "days": "TR",
+          "start": "09:00",
+          "end": "10:30",
+          "scope": "8.01 Physics I 讲课 L5",
+          "source": "https://physics.mit.edu/academic-programs/subjects/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-mit",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://physics.mit.edu/academic-programs/subjects/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "mit-ug",
+          "extent": "broad",
+          "scope": "注册处课表与目录 U 标记匹配",
+          "unit": "本科时间行",
+          "records": 1868,
+          "source_example": "https://registrar.mit.edu/sites/default/files/2026-09/Fall2026ClassroomScheduleSeptember29.pdf",
+          "guide": "university/observations/README.md",
+          "limitations": "剔除取消、测验等。850 条省略时长的时间行按一小时解释。部分原行拆为多段。",
+          "timed": 1659,
+          "dated": 0,
+          "ug_timed": 1659,
+          "ug_dated": 0,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "nd.edu",
+      "name": "圣母大学",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-09",
+      "calendar_source": "https://registrar.nd.edu/calendars/",
+      "calendar_end_source": "https://registrar.nd.edu/calendars/",
+      "weekly_templates": 21,
+      "sample_intervals": 1,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "09:25",
+          "end": "10:15",
+          "scope": "MATH 10350 第 02 班，生命与社会科学微积分 A。",
+          "source": "https://academicweb.nd.edu/~m10350/instructors.html"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-nd",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://academicweb.nd.edu/~m10350/instructors.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "northwestern.edu",
+      "name": "西北大学",
+      "system": "quarter",
+      "first": "2026-09-23",
+      "last": "2026-12-05",
+      "calendar_source": "https://catalogs.northwestern.edu/undergraduate/academic-calendar/",
+      "calendar_end_source": "https://catalogs.northwestern.edu/undergraduate/academic-calendar/",
+      "weekly_templates": 21,
+      "sample_intervals": 1,
+      "observed_scopes": 2,
+      "nominal_rooms_in_first_inventory": 118,
+      "conflict_cards": 1,
+      "travel_cards": 1,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "09:00",
+          "end": "09:50",
+          "scope": "MATH 220-1 微分学，班号 12604，未计期中考试晚间场次",
+          "source": "https://class-descriptions.northwestern.edu/5040/WCAS/MATH/12604"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-northwestern",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://class-descriptions.northwestern.edu/5040/WCAS/MATH/12604",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "dept-stat",
+          "extent": "department",
+          "scope": "STAT 院系表",
+          "unit": "院系行",
+          "records": 25,
+          "source_example": "https://statistics.northwestern.edu/courses/2026-2027-course-schedule.html",
+          "guide": "university/policies/ENROLLMENT.md",
+          "limitations": "与六院表有交集。部分讨论时刻与分班资格需核。",
+          "timed": 26,
+          "dated": 0,
+          "ug_timed": 21,
+          "ug_dated": 0,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": "部分预先分配班次"
+        },
+        {
+          "dataset": "northwestern-six",
+          "extent": "division",
+          "scope": "Northwestern 六院 5040",
+          "unit": "班号",
+          "records": 3808,
+          "source_example": "https://class-descriptions.northwestern.edu/5040",
+          "guide": "university/policies/NORTHWESTERN.md",
+          "limitations": "扣除已确认的 18 条期中。其余未确认多时段仍可能包含考试或非常规活动。实验时刻不完整。",
+          "timed": 2525,
+          "dated": 0,
+          "ug_timed": 1592,
+          "ug_dated": 0,
+          "room_reference": 19,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": "化学八组双向班次要求，两条矛盾单列",
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "nyu.edu",
+      "name": "纽约大学",
+      "system": "semester",
+      "first": "2026-09-02",
+      "last": "2026-12-14",
+      "calendar_source": "https://bulletins.nyu.edu/nyu/academic-calendar/",
+      "calendar_end_source": "https://bulletins.nyu.edu/nyu/academic-calendar/",
+      "weekly_templates": 0,
+      "sample_intervals": 3,
+      "observed_scopes": 2,
+      "nominal_rooms_in_first_inventory": 25,
+      "conflict_cards": 2,
+      "travel_cards": 1,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "15:30",
+          "end": "16:45",
+          "scope": "CSCI-UA.0001-001，计算机与社会，人工智能专题主课",
+          "source": "https://cs.nyu.edu/dynamic/courses/schedule/?level=UA&semester=fall_2026"
+        },
+        {
+          "days": "MW",
+          "start": "14:00",
+          "end": "15:15",
+          "scope": "CSCI-UA.0001-002，计算机与社会，编程专题主课",
+          "source": "https://cs.nyu.edu/dynamic/courses/schedule/?level=UA&semester=fall_2026"
+        },
+        {
+          "days": "TR",
+          "start": "08:00",
+          "end": "09:15",
+          "scope": "CSCI-UA.0001-003，计算机与社会，编程专题主课",
+          "source": "https://cs.nyu.edu/dynamic/courses/schedule/?level=UA&semester=fall_2026"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-nyu",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://cs.nyu.edu/dynamic/courses/schedule/?level=UA&semester=fall_2026",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "dept-csci-ua",
+          "extent": "department",
+          "scope": "CSCI-UA 院系表",
+          "unit": "院系行",
+          "records": 91,
+          "source_example": "https://cs.nyu.edu/dynamic/courses/schedule/?level=UA&semester=fall_2026",
+          "guide": "university/policies/ENROLLMENT.md",
+          "limitations": "有单向及相互矛盾的讨论班说明。与旧基线重叠。",
+          "timed": 88,
+          "dated": 0,
+          "ug_timed": 88,
+          "ug_dated": 0,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": "仅限双向组件，保留矛盾",
+          "reservations": null
+        },
+        {
+          "dataset": "legacy-nyu",
+          "extent": "legacy",
+          "scope": "2026-12-19 旧版时段子样本",
+          "unit": "旧课表行",
+          "records": 88,
+          "source_example": "https://cs.nyu.edu/dynamic/courses/schedule/?semester=fall_2026",
+          "guide": "university/policies/README.md",
+          "limitations": "只用于重放和核对。与新版本可能重叠，不累计。",
+          "timed": 88,
+          "dated": 0,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "princeton.edu",
+      "name": "普林斯顿大学",
+      "system": "semester",
+      "first": "2026-09-02",
+      "last": "2026-12-07",
+      "calendar_source": "https://registrar.princeton.edu/academic-calendar-and-deadlines/academic",
+      "calendar_end_source": "https://registrar.princeton.edu/academic-calendar-and-deadlines/academic",
+      "weekly_templates": 55,
+      "sample_intervals": 1,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 25,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "10:40",
+          "end": "12:00",
+          "scope": "ECE 435 L01 机器学习与模式识别，班号 21264",
+          "source": "https://registrar.princeton.edu/course-offerings/course-details?courseid=014725&term=1272"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-princeton",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://registrar.princeton.edu/course-offerings/course-details?courseid=014725&term=1272",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "rice.edu",
+      "name": "莱斯大学",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-04",
+      "calendar_source": "https://registrar.rice.edu/calendars/fall-semester-2026",
+      "calendar_end_source": "https://registrar.rice.edu/calendars/fall-semester-2026",
+      "weekly_templates": 1,
+      "sample_intervals": 3,
+      "observed_scopes": 4,
+      "nominal_rooms_in_first_inventory": 4,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "14:30",
+          "end": "15:45",
+          "scope": "COMP 480 概率算法与数据结构讲座，与 COMP 580 合上。",
+          "source": "https://www.cs.rice.edu/~as143/COMP480_580_Fall26/index.html"
+        },
+        {
+          "days": "MWF",
+          "start": "13:00",
+          "end": "13:50",
+          "scope": "FWIS 124 一年级写作研讨课。",
+          "source": "https://jewishstudies.rice.edu/current-courses"
+        },
+        {
+          "days": "MW",
+          "start": "16:00",
+          "end": "17:15",
+          "scope": "HEBR 141 一年级希伯来语。",
+          "source": "https://jewishstudies.rice.edu/current-courses"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-rice",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://www.cs.rice.edu/~as143/COMP480_580_Fall26/index.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "rice-index",
+          "extent": "broad",
+          "scope": "Rice 202710 学科目录",
+          "unit": "原课表行",
+          "records": 5319,
+          "source_example": "https://courses.rice.edu/courses/!SWKSCAT.cat?p_action=QUERY&p_term=202710&p_subj=AAAS",
+          "guide": "university/policies/RICE.md",
+          "limitations": "未用校历补逐班日期。另有三个系的重合明细，不能重复计数。",
+          "timed": 2512,
+          "dated": 0,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "rice-cmor",
+          "extent": "case",
+          "scope": "Rice CMOR 有时刻主班号",
+          "unit": "主班号时刻行",
+          "records": 49,
+          "source_example": "https://courses.rice.edu/courses/!SWKSCAT.cat?p_action=COURSE&p_term=202710&p_crn=12961",
+          "guide": "university/policies/RICE_CASES.md",
+          "limitations": "排除附加外部班号。仅显式列举本科资格的行计入本科时间，共享组需另查。",
+          "timed": 49,
+          "dated": 49,
+          "ug_timed": 33,
+          "ug_dated": 33,
+          "room_reference": 0,
+          "class_limit": 40,
+          "dated_limit": 49,
+          "joint_clock_room_limit": 0,
+          "links": "官方跨列与共享上限",
+          "reservations": null
+        },
+        {
+          "dataset": "rice-comp",
+          "extent": "case",
+          "scope": "Rice COMP 有时刻主班号",
+          "unit": "主班号时刻行",
+          "records": 85,
+          "source_example": "https://courses.rice.edu/courses/!SWKSCAT.cat?p_action=COURSE&p_term=202710&p_crn=10036",
+          "guide": "university/policies/RICE_RESERVATIONS.md",
+          "limitations": "排除附加外部班号。仅显式列举本科资格的行计入本科时间，共享组需另查。",
+          "timed": 85,
+          "dated": 85,
+          "ug_timed": 42,
+          "ug_dated": 42,
+          "room_reference": 0,
+          "class_limit": 81,
+          "dated_limit": 85,
+          "joint_clock_room_limit": 0,
+          "links": "官方跨列与共享上限",
+          "reservations": "COMP 140 入学批次"
+        },
+        {
+          "dataset": "rice-econ",
+          "extent": "case",
+          "scope": "Rice ECON 有时刻主班号",
+          "unit": "主班号时刻行",
+          "records": 58,
+          "source_example": "https://courses.rice.edu/courses/!SWKSCAT.cat?p_action=COURSE&p_term=202710&p_crn=10021",
+          "guide": "university/policies/RICE_CASES.md",
+          "limitations": "排除附加外部班号。仅显式列举本科资格的行计入本科时间，共享组需另查。",
+          "timed": 58,
+          "dated": 58,
+          "ug_timed": 37,
+          "ug_dated": 37,
+          "room_reference": 0,
+          "class_limit": 47,
+          "dated_limit": 58,
+          "joint_clock_room_limit": 0,
+          "links": "官方跨列与共享上限",
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "stanford.edu",
+      "name": "斯坦福大学",
+      "system": "quarter",
+      "first": "2026-09-22",
+      "last": "2026-12-04",
+      "calendar_source": "https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027",
+      "calendar_end_source": "https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027",
+      "weekly_templates": 20,
+      "sample_intervals": 2,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 13,
+      "conflict_cards": 2,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "11:30",
+          "end": "12:20",
+          "scope": "CS 106A 编程方法，主课时段，不含 9 月 25 日额外一讲",
+          "source": "https://web.stanford.edu/class/cs106a/index"
+        },
+        {
+          "days": "MWF",
+          "start": "10:30",
+          "end": "11:20",
+          "scope": "STATS 117 概率导论讲课，另有辅导和小班",
+          "source": "https://web.stanford.edu/class/stats117/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-stanford",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://web.stanford.edu/class/cs106a/index",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "tufts.edu",
+      "name": "塔夫茨大学",
+      "system": "semester",
+      "first": "2026-09-08",
+      "last": "2026-12-14",
+      "calendar_source": "https://students.tufts.edu/family-engagement/about/important-dates",
+      "calendar_end_source": "https://students.tufts.edu/family-engagement/about/important-dates",
+      "weekly_templates": 45,
+      "sample_intervals": 4,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 1,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "10:30",
+          "end": "11:45",
+          "scope": "EN 1-08 新生工程应用课，机器人专题",
+          "source": "https://www.cs.tufts.edu/schedules/fall2026"
+        },
+        {
+          "days": "TR",
+          "start": "12:00",
+          "end": "13:15",
+          "scope": "CS 11-01 计算机科学导论主课",
+          "source": "https://www.cs.tufts.edu/schedules/fall2026"
+        },
+        {
+          "days": "TR",
+          "start": "10:30",
+          "end": "11:45",
+          "scope": "CS 11-02 计算机科学导论主课",
+          "source": "https://www.cs.tufts.edu/schedules/fall2026"
+        },
+        {
+          "days": "MW",
+          "start": "13:30",
+          "end": "14:45",
+          "scope": "CS 15-01 数据结构主课",
+          "source": "https://www.cs.tufts.edu/schedules/fall2026"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-tufts",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://www.cs.tufts.edu/schedules/fall2026",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "ucdavis.edu",
+      "name": "加州大学戴维斯分校",
+      "system": "quarter",
+      "first": "2026-09-23",
+      "last": "2026-12-04",
+      "calendar_source": "https://registrar.ucdavis.edu/calendar/academic-calendar",
+      "calendar_end_source": "https://registrar.ucdavis.edu/calendar/academic-calendar",
+      "weekly_templates": 170,
+      "sample_intervals": 1,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 4,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "12:10",
+          "end": "13:00",
+          "scope": "MAT 012 A01，CRN 48747 主时段",
+          "source": "https://explore.math.ucdavis.edu/auth_static_list/app/courses/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-ucdavis",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://explore.math.ucdavis.edu/auth_static_list/app/courses/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "uchicago.edu",
+      "name": "芝加哥大学",
+      "system": "quarter",
+      "first": "2026-09-28",
+      "last": null,
+      "calendar_source": "https://housing.uchicago.edu/dates-and-rates/",
+      "calendar_end_source": null,
+      "weekly_templates": 21,
+      "sample_intervals": 3,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "09:30",
+          "end": "10:20",
+          "scope": "CMSC 14100-1 计算机科学入门 I 讲课，RY 251",
+          "source": "https://guava.cs.uchicago.edu/guavaE/mobile/aut26.html"
+        },
+        {
+          "days": "T",
+          "start": "14:00",
+          "end": "15:20",
+          "scope": "CMSC 14100-1 实验或讨论时段之一，HM102",
+          "source": "https://guava.cs.uchicago.edu/guavaE/mobile/aut26.html"
+        },
+        {
+          "days": "TR",
+          "start": "09:30",
+          "end": "10:50",
+          "scope": "ASTR 12600 第 1 班，物质、能量、空间与时间",
+          "source": "https://astrophysics.uchicago.edu/academics/current-courses/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-uchicago",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://guava.cs.uchicago.edu/guavaE/mobile/aut26.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "uci.edu",
+      "name": "加州大学欧文分校",
+      "system": "quarter",
+      "first": "2026-09-24",
+      "last": "2026-12-04",
+      "calendar_source": "https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf",
+      "calendar_end_source": "https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf",
+      "weekly_templates": 38,
+      "sample_intervals": 1,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "09:00",
+          "end": "10:00",
+          "scope": "CEE 15 院系表原列 9–10a，保留公布时段，不推定净授课分钟",
+          "source": "https://sites.its.uci.edu/~mmcnally/its-tp26.html"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-uci",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://sites.its.uci.edu/~mmcnally/its-tp26.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "ucla.edu",
+      "name": "加州大学洛杉矶分校",
+      "system": "quarter",
+      "first": "2026-09-24",
+      "last": "2026-12-04",
+      "calendar_source": "https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1",
+      "calendar_end_source": "https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1",
+      "weekly_templates": 16,
+      "sample_intervals": 2,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 190,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "12:00",
+          "end": "13:50",
+          "scope": "CS 31 第 1 班计算机科学入门讲座。",
+          "source": "https://web.cs.ucla.edu/classes/fall26/cs31/syllabus.html"
+        },
+        {
+          "days": "MW",
+          "start": "16:00",
+          "end": "17:50",
+          "scope": "CS 31 第 2 班计算机科学入门讲座。",
+          "source": "https://web.cs.ucla.edu/classes/fall26/cs31/syllabus.html"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-ucla",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://web.cs.ucla.edu/classes/fall26/cs31/syllabus.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "ucla-phil-cs",
+          "extent": "department",
+          "scope": "UCLA Philosophy 与 CS 31",
+          "unit": "院系行",
+          "records": 92,
+          "source_example": "https://philosophy.ucla.edu/wp-content/uploads/2026/10/26FALL-SOC.pdf",
+          "guide": "university/policies/QUARTER.md",
+          "limitations": "本科栏仅指官方本科编号段。CS 31 按白天解释，候选组件未获授权。",
+          "timed": 92,
+          "dated": 0,
+          "ug_timed": 83,
+          "ug_dated": 0,
+          "room_reference": 84,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "ucsd.edu",
+      "name": "加州大学圣迭戈分校",
+      "system": "quarter",
+      "first": "2026-09-24",
+      "last": "2026-12-04",
+      "calendar_source": "https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html",
+      "calendar_end_source": "https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html",
+      "weekly_templates": 65,
+      "sample_intervals": 2,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 139,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "09:00",
+          "end": "09:50",
+          "scope": "MATH 10A 微积分 I，讲课班 001",
+          "source": "https://mathweb.ucsd.edu/~abowers/courses/10a_fall_2026/index.html"
+        },
+        {
+          "days": "MWF",
+          "start": "15:00",
+          "end": "15:50",
+          "scope": "MATH 10A 微积分 I，讲课班 002",
+          "source": "https://mathweb.ucsd.edu/~abowers/courses/10a_fall_2026/index.html"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-ucsd",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://mathweb.ucsd.edu/~abowers/courses/10a_fall_2026/index.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "dept-cse",
+          "extent": "department",
+          "scope": "CSE 院系表",
+          "unit": "院系行",
+          "records": 46,
+          "source_example": "https://cse.ucsd.edu/undergraduate/fall-2026-undergraduate-course-updates",
+          "guide": "university/policies/ENROLLMENT.md",
+          "limitations": "限额为参考，排除两条 9999，缺时刻。",
+          "timed": 0,
+          "dated": 0,
+          "ug_timed": 0,
+          "ug_dated": 0,
+          "room_reference": null,
+          "class_limit": 44,
+          "dated_limit": 0,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": "候补优先与专业限制"
+        }
+      ]
+    },
+    {
+      "school_id": "ufl.edu",
+      "name": "佛罗里达大学",
+      "system": "semester",
+      "first": "2026-08-20",
+      "last": "2026-12-02",
+      "calendar_source": "https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/",
+      "calendar_end_source": "https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/",
+      "weekly_templates": 70,
+      "sample_intervals": 1,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 192,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "12:50",
+          "end": "13:40",
+          "scope": "ISS 2440，班次 27799",
+          "source": "https://hamilton.ufl.edu/courses/fall-2026-courses/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-ufl",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 1,
+          "source_example": "https://hamilton.ufl.edu/courses/fall-2026-courses/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 1,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "umich.edu",
+      "name": "密歇根大学安娜堡分校",
+      "system": "semester",
+      "first": "2026-08-31",
+      "last": "2026-12-11",
+      "calendar_source": "https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf",
+      "calendar_end_source": "https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf",
+      "weekly_templates": 30,
+      "sample_intervals": 4,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 7,
+      "conflict_cards": 3,
+      "travel_cards": 2,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "10:00",
+          "end": "11:00",
+          "scope": "SPANISH 295-002 西语世界文学文化导论主课",
+          "source": "https://lsa.umich.edu/rll/undergraduates/majors-and-minors/spanish/spanish-literature-course-list.html"
+        },
+        {
+          "days": "MWF",
+          "start": "15:00",
+          "end": "16:00",
+          "scope": "SPANISH 295-005 西语世界文学文化导论主课",
+          "source": "https://lsa.umich.edu/rll/undergraduates/majors-and-minors/spanish/spanish-literature-course-list.html"
+        },
+        {
+          "days": "MW",
+          "start": "13:00",
+          "end": "14:30",
+          "scope": "SPANISH 332-001 短篇叙事主课",
+          "source": "https://lsa.umich.edu/rll/undergraduates/majors-and-minors/spanish/spanish-literature-course-list.html"
+        },
+        {
+          "days": "TR",
+          "start": "11:30",
+          "end": "13:00",
+          "scope": "SPANISH 332-002 短篇叙事主课",
+          "source": "https://lsa.umich.edu/rll/undergraduates/majors-and-minors/spanish/spanish-literature-course-list.html"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-umich",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://lsa.umich.edu/rll/undergraduates/majors-and-minors/spanish/spanish-literature-course-list.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "unc.edu",
+      "name": "北卡罗来纳大学教堂山分校",
+      "system": "semester",
+      "first": "2026-08-17",
+      "last": "2026-12-02",
+      "calendar_source": "https://catalog.unc.edu/academic-calendar/",
+      "calendar_end_source": "https://catalog.unc.edu/academic-calendar/",
+      "weekly_templates": 37,
+      "sample_intervals": 3,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 10,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "14:30",
+          "end": "15:45",
+          "scope": "CLAR/PWAD 115/001 LEC 12981 合开课，8 月 20 日公布",
+          "source": "https://classics.unc.edu/wp-content/uploads/sites/577/2026/08/2269-Course-List-08202026.pdf"
+        },
+        {
+          "days": "TR",
+          "start": "11:00",
+          "end": "12:15",
+          "scope": "CLAR 120/001 LEC 2237，8 月 20 日公布",
+          "source": "https://classics.unc.edu/wp-content/uploads/sites/577/2026/08/2269-Course-List-08202026.pdf"
+        },
+        {
+          "days": "TR",
+          "start": "15:30",
+          "end": "16:45",
+          "scope": "CLAR 243/001 LEC 15001，8 月 20 日公布",
+          "source": "https://classics.unc.edu/wp-content/uploads/sites/577/2026/08/2269-Course-List-08202026.pdf"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-unc",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://classics.unc.edu/wp-content/uploads/sites/577/2026/08/2269-Course-List-08202026.pdf",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "upenn.edu",
+      "name": "宾夕法尼亚大学",
+      "system": "semester",
+      "first": "2026-08-25",
+      "last": "2026-12-07",
+      "calendar_source": "https://catalog.upenn.edu/undergraduate/academic-resources/calendar/",
+      "calendar_end_source": "https://catalog.upenn.edu/undergraduate/academic-resources/calendar/",
+      "weekly_templates": 0,
+      "sample_intervals": 4,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 10,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "10:15",
+          "end": "11:45",
+          "scope": "MATH 0025 几何与艺术，DRL 3C2",
+          "source": "https://www2.math.upenn.edu/~pemantle/Math0025-2026C.html"
+        },
+        {
+          "days": "MW",
+          "start": "19:00",
+          "end": "21:00",
+          "scope": "MATH 1400-601 微积分 I，LPS 本科及学士后项目晚课",
+          "source": "https://lps.upenn.edu/courses/calculus-part-i/2026c"
+        },
+        {
+          "days": "MWF",
+          "start": "10:15",
+          "end": "11:44",
+          "scope": "CHEM 1011-002 普通化学导论 I，保留系统原列结束分钟",
+          "source": "https://www.chem.upenn.edu/course-list/2026C"
+        },
+        {
+          "days": "TR",
+          "start": "10:15",
+          "end": "11:44",
+          "scope": "CHEM 2410-402 有机化学原理 I，保留系统原列结束分钟",
+          "source": "https://www.chem.upenn.edu/course-list/2026C"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-upenn",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://www2.math.upenn.edu/~pemantle/Math0025-2026C.html",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "usc.edu",
+      "name": "南加州大学",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-04",
+      "calendar_source": "https://arr.usc.edu/registration-calendar/",
+      "calendar_end_source": "https://arr.usc.edu/registration-calendar/",
+      "weekly_templates": 52,
+      "sample_intervals": 3,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 6,
+      "conflict_cards": 1,
+      "travel_cards": 2,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MW",
+          "start": "14:00",
+          "end": "15:50",
+          "scope": "ENGL-176g 32620，系级预告",
+          "source": "https://dornsife.usc.edu/engl/wp-content/uploads/sites/85/2026/03/ENGL-Course-Descriptions-Fall-2026-compressed.pdf"
+        },
+        {
+          "days": "TR",
+          "start": "14:00",
+          "end": "15:20",
+          "scope": "ENGL-230g 32627，系级预告",
+          "source": "https://dornsife.usc.edu/engl/wp-content/uploads/sites/85/2026/03/ENGL-Course-Descriptions-Fall-2026-compressed.pdf"
+        },
+        {
+          "days": "MW",
+          "start": "10:00",
+          "end": "11:20",
+          "scope": "ENGL-299g 32705，系级预告",
+          "source": "https://dornsife.usc.edu/engl/wp-content/uploads/sites/85/2026/03/ENGL-Course-Descriptions-Fall-2026-compressed.pdf"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-usc",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://dornsife.usc.edu/engl/wp-content/uploads/sites/85/2026/03/ENGL-Course-Descriptions-Fall-2026-compressed.pdf",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "utexas.edu",
+      "name": "得克萨斯大学奥斯汀分校",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-07",
+      "calendar_source": "https://registrar.utexas.edu/calendars/26-27",
+      "calendar_end_source": "https://registrar.utexas.edu/calendars/26-27",
+      "weekly_templates": 15,
+      "sample_intervals": 2,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "09:00",
+          "end": "09:50",
+          "scope": "M 408C 58375 主段，须与同号 TR 合看",
+          "source": "https://utdirect.utexas.edu/apps/student/coursedocs/courses/nlogon/download/17386634/"
+        },
+        {
+          "days": "TR",
+          "start": "15:30",
+          "end": "16:20",
+          "scope": "M 408C 58375 第二时段",
+          "source": "https://utdirect.utexas.edu/apps/student/coursedocs/courses/nlogon/download/17386634/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-utexas",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://utdirect.utexas.edu/apps/student/coursedocs/courses/nlogon/download/17386634/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "vanderbilt.edu",
+      "name": "范德堡大学",
+      "system": "semester",
+      "first": "2026-08-26",
+      "last": "2026-12-10",
+      "calendar_source": "https://registrar.vanderbilt.edu/calendars/2026-27-academic/",
+      "calendar_end_source": "https://registrar.vanderbilt.edu/calendars/2026-27-academic/",
+      "weekly_templates": 15,
+      "sample_intervals": 2,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 4,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "11:15",
+          "end": "12:05",
+          "scope": "CS 1101.02 编程与问题求解，招生办开放旁听课表。",
+          "source": "https://admissions.vanderbilt.edu/visit/class-visits/"
+        },
+        {
+          "days": "TR",
+          "start": "13:15",
+          "end": "14:30",
+          "scope": "AI 1010.01 生成式人工智能工具与应用，开放旁听课表。",
+          "source": "https://admissions.vanderbilt.edu/visit/class-visits/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-vanderbilt",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://admissions.vanderbilt.edu/visit/class-visits/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "virginia.edu",
+      "name": "弗吉尼亚大学",
+      "system": "semester",
+      "first": "2026-08-25",
+      "last": "2026-12-08",
+      "calendar_source": "https://registrar.virginia.edu/calendar/academic/2026-2027",
+      "calendar_end_source": "https://registrar.virginia.edu/calendar/academic/2026-2027",
+      "weekly_templates": 4,
+      "sample_intervals": 4,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 4,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "10:05",
+          "end": "11:20",
+          "scope": "QUEC 1010 克丘亚语入门 I 主课",
+          "source": "https://latinamerican.virginia.edu/courses/fall-2026-latin-american-studies-courses"
+        },
+        {
+          "days": "TR",
+          "start": "11:00",
+          "end": "12:15",
+          "scope": "HILA 3051 现代中美洲史主课",
+          "source": "https://latinamerican.virginia.edu/courses/fall-2026-latin-american-studies-courses"
+        },
+        {
+          "days": "TR",
+          "start": "09:30",
+          "end": "10:45",
+          "scope": "SPAN 3060 社会正义写作主课",
+          "source": "https://latinamerican.virginia.edu/courses/fall-2026-latin-american-studies-courses"
+        },
+        {
+          "days": "W",
+          "start": "18:00",
+          "end": "20:30",
+          "scope": "AAS 4570 非裔拉丁美洲专题主课",
+          "source": "https://latinamerican.virginia.edu/courses/fall-2026-latin-american-studies-courses"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-virginia",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://latinamerican.virginia.edu/courses/fall-2026-latin-american-studies-courses",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "wfu.edu",
+      "name": "维克森林大学",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-07",
+      "calendar_source": "https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/05/2026-2027-Calendar-Final.pdf",
+      "calendar_end_source": "https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/05/2026-2027-Calendar-Final.pdf",
+      "weekly_templates": 28,
+      "sample_intervals": 3,
+      "observed_scopes": 1,
+      "nominal_rooms_in_first_inventory": 2,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "11:00",
+          "end": "12:15",
+          "scope": "MTH 104 A1，仅 Fall 1 半学期",
+          "source": "https://math.wfu.edu/semester-schedule/"
+        },
+        {
+          "days": "MTWF",
+          "start": "09:00",
+          "end": "09:50",
+          "scope": "MTH 111 C 全学期，每周四天",
+          "source": "https://math.wfu.edu/semester-schedule/"
+        },
+        {
+          "days": "R",
+          "start": "16:00",
+          "end": "16:50",
+          "scope": "MTH 105L B 实验，全学期",
+          "source": "https://math.wfu.edu/semester-schedule/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-wfu",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 3,
+          "source_example": "https://math.wfu.edu/semester-schedule/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 3,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        },
+        {
+          "dataset": "legacy-wfu",
+          "extent": "legacy",
+          "scope": "2026-12-19 旧版时段子样本",
+          "unit": "旧课表行",
+          "records": 61,
+          "source_example": "https://math.wfu.edu/semester-schedule/",
+          "guide": "university/policies/README.md",
+          "limitations": "只用于重放和核对。与新版本可能重叠，不累计。",
+          "timed": 61,
+          "dated": 0,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "wisc.edu",
+      "name": "威斯康星大学麦迪逊分校",
+      "system": "semester",
+      "first": "2026-09-02",
+      "last": "2026-12-09",
+      "calendar_source": "https://secfac.wisc.edu/academic-calendar/",
+      "calendar_end_source": "https://secfac.wisc.edu/academic-calendar/",
+      "weekly_templates": 96,
+      "sample_intervals": 2,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 361,
+      "conflict_cards": 2,
+      "travel_cards": 2,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "11:00",
+          "end": "11:50",
+          "scope": "LITTRANS 201 Lecture 001",
+          "source": "https://gns.wisc.edu/literature-in-translation-courses-fall-2026/"
+        },
+        {
+          "days": "TR",
+          "start": "13:00",
+          "end": "14:15",
+          "scope": "LITTRANS 215 Lecture 001",
+          "source": "https://gns.wisc.edu/literature-in-translation-courses-fall-2026/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-wisc",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 2,
+          "source_example": "https://gns.wisc.edu/literature-in-translation-courses-fall-2026/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 2,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "wustl.edu",
+      "name": "圣路易斯华盛顿大学",
+      "system": "semester",
+      "first": "2026-08-24",
+      "last": "2026-12-07",
+      "calendar_source": "https://registrar.washu.edu/calendars-exams/academic-calendar/",
+      "calendar_end_source": "https://registrar.washu.edu/calendars-exams/academic-calendar/",
+      "weekly_templates": 113,
+      "sample_intervals": 4,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 1,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "MWF",
+          "start": "13:00",
+          "end": "13:50",
+          "scope": "ANTHRO 1510 人类演化导论，三次短课。",
+          "source": "https://anthropology.washu.edu/undergraduate-course-offerings"
+        },
+        {
+          "days": "TR",
+          "start": "10:00",
+          "end": "11:20",
+          "scope": "ANTHRO 1141 医学与社会入门研讨课。",
+          "source": "https://anthropology.washu.edu/undergraduate-course-offerings"
+        },
+        {
+          "days": "MW",
+          "start": "08:30",
+          "end": "09:50",
+          "scope": "ANTHRO 1150 人类学导论课程。",
+          "source": "https://anthropology.washu.edu/undergraduate-course-offerings"
+        },
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "17:20",
+          "scope": "ANTHRO 1811 动植物园研究与保护，每周一次长课。",
+          "source": "https://anthropology.washu.edu/undergraduate-course-offerings"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-wustl",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://anthropology.washu.edu/undergraduate-course-offerings",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    },
+    {
+      "school_id": "yale.edu",
+      "name": "耶鲁大学",
+      "system": "semester",
+      "first": "2026-09-02",
+      "last": "2026-12-11",
+      "calendar_source": "https://college.yale.edu/academics/academic-calendar",
+      "calendar_end_source": "https://college.yale.edu/academics/academic-calendar",
+      "weekly_templates": 121,
+      "sample_intervals": 4,
+      "observed_scopes": 0,
+      "nominal_rooms_in_first_inventory": 2,
+      "conflict_cards": 1,
+      "travel_cards": 0,
+      "official_all_ug_section_count": null,
+      "actual_seat_availability": null,
+      "samples": [
+        {
+          "days": "TR",
+          "start": "09:00",
+          "end": "10:15",
+          "scope": "ECON 2125a 微观经济理论，课程目录列出的上课时段",
+          "source": "https://catalog.yale.edu/ycps/courses/econ/"
+        },
+        {
+          "days": "MW",
+          "start": "14:35",
+          "end": "15:50",
+          "scope": "ECON 2224a 劳动经济学",
+          "source": "https://catalog.yale.edu/ycps/courses/econ/"
+        },
+        {
+          "days": "MW",
+          "start": "13:05",
+          "end": "14:20",
+          "scope": "ECON 2244a 人工智能与创新经济学",
+          "source": "https://catalog.yale.edu/ycps/courses/econ/"
+        },
+        {
+          "days": "T",
+          "start": "09:25",
+          "end": "11:20",
+          "scope": "ECON 2285a 兼 GLBL 3237a，单次长课",
+          "source": "https://catalog.yale.edu/ycps/courses/econ/"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "example-yale",
+          "extent": "example",
+          "scope": "原始周内时刻示例",
+          "unit": "示例时段",
+          "records": 4,
+          "source_example": "https://catalog.yale.edu/ycps/courses/econ/",
+          "guide": "university/policies/README.md",
+          "limitations": "仅为公开局部示例，若与其他来源重合不得合计。",
+          "timed": 4,
+          "dated": null,
+          "ug_timed": null,
+          "ug_dated": null,
+          "room_reference": null,
+          "class_limit": null,
+          "dated_limit": null,
+          "joint_clock_room_limit": null,
+          "links": null,
+          "reservations": null
+        }
+      ]
+    }
+  ],
+  "simulations": [
+    {
+      "school_id": "rice.edu",
+      "term": "2026-fall",
+      "scope": "有条件的双课联选与预留假设",
+      "registry_id": "linked-public-v1",
+      "evidence_type": "public_simulation",
+      "guide": "university/hybrid/README.md",
+      "actual_enrollment_outcome": null
+    },
+    {
+      "school_id": "gatech.edu",
+      "term": "2026-fall",
+      "scope": "两个 MATH 课号与 Studio 子集",
+      "registry_id": "linked-public-v1",
+      "evidence_type": "public_simulation",
+      "guide": "university/hybrid/README.md",
+      "actual_enrollment_outcome": null
+    },
+    {
+      "school_id": "illinois.edu",
+      "term": "2026-fall",
+      "scope": "第三学期示例篮子与模拟请求",
+      "registry_id": "illinois-sample-t3-v1",
+      "evidence_type": "public_simulation",
+      "guide": "university/illinois/README.md",
+      "actual_enrollment_outcome": null
+    }
+  ]
+}

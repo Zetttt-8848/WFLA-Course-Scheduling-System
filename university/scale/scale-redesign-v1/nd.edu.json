@@ -1,0 +1,1727 @@
+{
+  "digest": "5576df22b53894cd9698d45d275653b92abf404005d0458c1a0adb13d8035ede",
+  "arms": {
+    "room_floor": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "nd.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "split": "development",
+          "source_hash": "496aeadcf34438105797e63fb61a2db143ee820f6df49aafa93ee4008cea3b3b",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 8880,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "53891cd93782be8d37a90f74bc90d6a6c6aafb78cefe28179df669c1222ef994",
+          "demand_hash": "d413a7fb73dbbd9eaa6099f9b2051e3a3f13e102e48a90a90dd4f4434963c03a",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 14,
+          "added_seats": 672,
+          "delay": 0
+        },
+        "reference_hash": "557e113d19664c7da47f75bea774293cba2a6b4240640c355c34846fc3bee320"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 90,
+          "route_vars": 58,
+          "sections": 20,
+          "compile_s": 0.020099999994272366,
+          "search_s": 0.0448485,
+          "conflicts": 79,
+          "branches": 1157,
+          "K": 8448,
+          "preferred": 7930,
+          "objective": 2665304665198,
+          "objective_upper": 2665304665198.0
+        },
+        "timing": {
+          "prepare_s": 0.12827760000072885,
+          "solve_decode_s": 0.11296000001311768,
+          "audit_s": 0.1865160999877844,
+          "total_s": 0.42775370000163093,
+          "peak_mib": 159.98046875
+        },
+        "started_utc": "2026-12-20T10:05:24.301262+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 43,
+            "core-all-1": 43,
+            "lecture-0-0": 22,
+            "lecture-0-1": 22,
+            "lecture-1-0": 21,
+            "lecture-1-1": 22,
+            "lecture-2-0": 21,
+            "lecture-2-1": 21,
+            "lecture-3-0": 22,
+            "lecture-3-1": 21,
+            "elective-all-0": 85,
+            "elective-all-1": 85,
+            "lab-0-0": 45,
+            "lab-0-1": 45,
+            "lab-1-0": 43,
+            "lab-1-1": 45,
+            "lab-2-0": 43,
+            "lab-2-1": 43,
+            "lab-3-0": 45,
+            "lab-3-1": 43
+          },
+          "routes": [
+            [
+              739,
+              0
+            ],
+            [
+              163
+            ],
+            [
+              14,
+              712
+            ],
+            [
+              63
+            ],
+            [
+              11,
+              663
+            ],
+            [
+              155
+            ],
+            [
+              745,
+              0
+            ],
+            [],
+            [
+              749,
+              0
+            ],
+            [
+              760,
+              0
+            ],
+            [
+              72
+            ],
+            [
+              189
+            ],
+            [
+              0,
+              745
+            ],
+            [
+              0,
+              652
+            ],
+            [
+              83
+            ],
+            [
+              16
+            ],
+            [
+              15
+            ],
+            [
+              170
+            ],
+            [
+              162
+            ],
+            [
+              164
+            ],
+            [
+              53
+            ],
+            [
+              160
+            ],
+            [
+              14
+            ],
+            [
+              27
+            ],
+            [],
+            [
+              157
+            ],
+            [
+              104
+            ],
+            [
+              53
+            ],
+            [],
+            [
+              33
+            ],
+            [
+              105
+            ],
+            [
+              29
+            ],
+            [],
+            [],
+            [],
+            [
+              93
+            ],
+            [
+              5
+            ],
+            [],
+            [
+              33
+            ],
+            [
+              66
+            ],
+            [
+              53
+            ],
+            [],
+            [
+              101
+            ],
+            [
+              68
+            ],
+            [
+              16
+            ],
+            [],
+            [],
+            [],
+            [
+              19
+            ],
+            [
+              0,
+              40
+            ],
+            [
+              69
+            ],
+            [
+              23
+            ],
+            [
+              16,
+              0
+            ],
+            [],
+            [
+              18
+            ],
+            [
+              19
+            ],
+            [],
+            [
+              17
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              5,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              10
+            ],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "2e78d32b40be0e51e10b686d3aee0993b8743dcb04203e85c51f23dd708f210d",
+        "audit_hash": "084a684a94b8fd2206634d9b0655ae3ffbfa6b3af18d993c574b81196e057f28",
+        "summary": {
+          "school_id": "nd.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "evidence_type": "synthetic",
+          "N": 8880,
+          "K": 8448,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 67,
+            "assigned_demand_labels": 67,
+            "synthetic_memberships": 9409,
+            "double_major": 529,
+            "strata": {
+              "first_time": {
+                "observed_2024": 2082,
+                "synthetic": 2082,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 203,
+                "synthetic": 203,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 6533,
+                "synthetic": 6533,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 62,
+                "synthetic": 62,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 8436,
+            "room_lab_seats_upper": 8448,
+            "K_upper": 8448,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.42775370000163093,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 780,
+          "teachers": 390,
+          "rooms": 305,
+          "shared_teachers": 390,
+          "shared_rooms": 305,
+          "groups_below": 182,
+          "worst": {
+            "group": [
+              "progress",
+              "co-op"
+            ],
+            "N": 415,
+            "K": 312,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 50,
+              "prerequisite": 3,
+              "no_time_compatible_bundle": 50
+            }
+          },
+          "counts": {
+            "primary": 7930,
+            "compatible_not_selected": 147,
+            "prerequisite": 34,
+            "alternative": 518,
+            "no_time_compatible_bundle": 251
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 7930,
+          "alternatives": 518,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 14,
+            "added_seats": 672,
+            "delay": 0,
+            "K_before": 7776,
+            "eligible_upper": 8846,
+            "groups_before": 380,
+            "lab_floor": 14,
+            "primary_before": 7776,
+            "sections_before": 718,
+            "rooms_before": 281,
+            "teachers_before": 359,
+            "original_ledger_hash": "97b3fcdf7757e4344e11802bee59d57f9d059f0e2694c4c04b6b971d709675fb",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 672,
+            "groups_improved": 366,
+            "groups_rescued": 198,
+            "sharp_minimum_rooms": true,
+            "group_hash": "96ae6c5c5e13dd4108555a7640f4bb99c93855b49f5c3c3dca34efb49d39e862"
+          }
+        }
+      }
+    },
+    "one_short": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "nd.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "split": "development",
+          "source_hash": "496aeadcf34438105797e63fb61a2db143ee820f6df49aafa93ee4008cea3b3b",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 8880,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "23733e370ba482ce16bd8e1ada57b2674354cfc793c6b531b0eeb7725a1af87c",
+          "demand_hash": "d413a7fb73dbbd9eaa6099f9b2051e3a3f13e102e48a90a90dd4f4434963c03a",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 13,
+          "added_seats": 624,
+          "delay": 0
+        },
+        "reference_hash": "557e113d19664c7da47f75bea774293cba2a6b4240640c355c34846fc3bee320"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 90,
+          "route_vars": 58,
+          "sections": 20,
+          "compile_s": 0.017764000003808178,
+          "search_s": 0.0409595,
+          "conflicts": 67,
+          "branches": 1129,
+          "K": 8400,
+          "preferred": 7944,
+          "objective": 2650162986450,
+          "objective_upper": 2650162986450.0
+        },
+        "timing": {
+          "prepare_s": 0.12373419999494217,
+          "solve_decode_s": 0.10697470000013709,
+          "audit_s": 0.17854880000231788,
+          "total_s": 0.40925769999739714,
+          "peak_mib": 159.98046875
+        },
+        "started_utc": "2026-12-20T10:05:25.122008+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 42,
+            "core-all-1": 42,
+            "lecture-0-0": 22,
+            "lecture-0-1": 23,
+            "lecture-1-0": 21,
+            "lecture-1-1": 22,
+            "lecture-2-0": 21,
+            "lecture-2-1": 21,
+            "lecture-3-0": 22,
+            "lecture-3-1": 20,
+            "elective-all-0": 84,
+            "elective-all-1": 84,
+            "lab-0-0": 44,
+            "lab-0-1": 46,
+            "lab-1-0": 43,
+            "lab-1-1": 45,
+            "lab-2-0": 43,
+            "lab-2-1": 43,
+            "lab-3-0": 45,
+            "lab-3-1": 41
+          },
+          "routes": [
+            [
+              739,
+              0
+            ],
+            [
+              163
+            ],
+            [
+              0,
+              726
+            ],
+            [
+              73
+            ],
+            [
+              11,
+              663
+            ],
+            [
+              155
+            ],
+            [
+              745,
+              0
+            ],
+            [],
+            [
+              749,
+              0
+            ],
+            [
+              760,
+              0
+            ],
+            [
+              72
+            ],
+            [
+              189
+            ],
+            [
+              0,
+              745
+            ],
+            [
+              0,
+              652
+            ],
+            [
+              35
+            ],
+            [
+              16
+            ],
+            [
+              15
+            ],
+            [
+              170
+            ],
+            [
+              162
+            ],
+            [
+              164
+            ],
+            [
+              53
+            ],
+            [
+              160
+            ],
+            [
+              14
+            ],
+            [
+              27
+            ],
+            [],
+            [
+              157
+            ],
+            [
+              104
+            ],
+            [
+              53
+            ],
+            [],
+            [
+              33
+            ],
+            [
+              105
+            ],
+            [
+              29
+            ],
+            [],
+            [],
+            [],
+            [
+              93
+            ],
+            [
+              5
+            ],
+            [],
+            [
+              33
+            ],
+            [
+              66
+            ],
+            [
+              43
+            ],
+            [],
+            [
+              101
+            ],
+            [
+              68
+            ],
+            [
+              16
+            ],
+            [],
+            [],
+            [],
+            [
+              19
+            ],
+            [
+              0,
+              40
+            ],
+            [
+              69
+            ],
+            [
+              23
+            ],
+            [
+              16,
+              0
+            ],
+            [],
+            [
+              18
+            ],
+            [
+              19
+            ],
+            [],
+            [
+              17
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              5,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              10
+            ],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "090ccd32052b4f9c604be9a1646ac48c7fad67c2265c1cee6cd164fcba5de617",
+        "audit_hash": "9d9a53ede913c676f9bfc1eaa2aadf009fc50093bc2d7413307b9ed9d0deacf7",
+        "summary": {
+          "school_id": "nd.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "evidence_type": "synthetic",
+          "N": 8880,
+          "K": 8400,
+          "threshold_met": false,
+          "pass_95": null,
+          "status": "below_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 67,
+            "assigned_demand_labels": 67,
+            "synthetic_memberships": 9409,
+            "double_major": 529,
+            "strata": {
+              "first_time": {
+                "observed_2024": 2082,
+                "synthetic": 2082,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 203,
+                "synthetic": 203,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 6533,
+                "synthetic": 6533,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 62,
+                "synthetic": 62,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 8436,
+            "room_lab_seats_upper": 8400,
+            "K_upper": 8400,
+            "below_95_proved_by_rooms": true,
+            "minimum_additional_lab_seats_lower_bound": 36,
+            "minimum_additional_lab_sections_lower_bound": 2,
+            "minimum_additional_lab_rooms_lower_bound": 1
+          },
+          "runtime_s": 0.40925769999739714,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 774,
+          "teachers": 387,
+          "rooms": 303,
+          "shared_teachers": 387,
+          "shared_rooms": 303,
+          "groups_below": 224,
+          "worst": {
+            "group": [
+              "progress",
+              "co-op"
+            ],
+            "N": 415,
+            "K": 299,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 63,
+              "prerequisite": 3,
+              "no_time_compatible_bundle": 50
+            }
+          },
+          "counts": {
+            "primary": 7944,
+            "compatible_not_selected": 195,
+            "prerequisite": 34,
+            "alternative": 456,
+            "no_time_compatible_bundle": 251
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 7944,
+          "alternatives": 456,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 13,
+            "added_seats": 624,
+            "delay": 0,
+            "K_before": 7776,
+            "eligible_upper": 8846,
+            "groups_before": 380,
+            "lab_floor": 14,
+            "primary_before": 7776,
+            "sections_before": 718,
+            "rooms_before": 281,
+            "teachers_before": 359,
+            "original_ledger_hash": "97b3fcdf7757e4344e11802bee59d57f9d059f0e2694c4c04b6b971d709675fb",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 624,
+            "groups_improved": 358,
+            "groups_rescued": 156,
+            "sharp_minimum_rooms": false,
+            "group_hash": "c5f35f2a5f6419c6864927193d23df99407b7ee4c611fe997dd1c5693056e111"
+          }
+        }
+      }
+    },
+    "delay": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "nd.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "split": "development",
+          "source_hash": "496aeadcf34438105797e63fb61a2db143ee820f6df49aafa93ee4008cea3b3b",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 8880,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "0aed78bd3a10310a3160012d791a452ec7d599da6141ad4d51751ef28c4e9026",
+          "demand_hash": "d413a7fb73dbbd9eaa6099f9b2051e3a3f13e102e48a90a90dd4f4434963c03a",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "normal",
+          "added_rooms": 0,
+          "added_seats": 0,
+          "delay": 10
+        },
+        "reference_hash": "6ca1b04026bb28c1dd18db493f207ede82f3f3cfec1b00ffefe281c8a76e06c8"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 83,
+          "route_vars": 96,
+          "sections": 20,
+          "compile_s": 0.02059450000524521,
+          "search_s": 0.053425600000000004,
+          "conflicts": 100,
+          "branches": 1245,
+          "K": 8734,
+          "preferred": 8734,
+          "objective": 2755555356342,
+          "objective_upper": 2755555356342.0
+        },
+        "timing": {
+          "prepare_s": 0.11739949999901,
+          "solve_decode_s": 0.11687769999844022,
+          "audit_s": 0.1751693999976851,
+          "total_s": 0.40944659999513533,
+          "peak_mib": 159.98046875
+        },
+        "started_utc": "2026-12-20T10:05:25.929509+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 43,
+            "core-all-1": 45,
+            "lecture-0-0": 33,
+            "lecture-0-1": 12,
+            "lecture-1-0": 17,
+            "lecture-1-1": 27,
+            "lecture-2-0": 33,
+            "lecture-2-1": 11,
+            "lecture-3-0": 4,
+            "lecture-3-1": 40,
+            "elective-all-0": 86,
+            "elective-all-1": 90,
+            "lab-0-0": 68,
+            "lab-0-1": 25,
+            "lab-1-0": 35,
+            "lab-1-1": 56,
+            "lab-2-0": 68,
+            "lab-2-1": 23,
+            "lab-3-0": 7,
+            "lab-3-1": 83
+          },
+          "routes": [
+            [
+              0,
+              5,
+              0,
+              750
+            ],
+            [
+              0,
+              163
+            ],
+            [
+              726,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              89
+            ],
+            [
+              0,
+              0,
+              674,
+              0
+            ],
+            [
+              0,
+              155
+            ],
+            [
+              0,
+              745,
+              0,
+              0
+            ],
+            [],
+            [
+              0,
+              747,
+              0,
+              7
+            ],
+            [
+              0,
+              0,
+              0,
+              760
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              189
+            ],
+            [
+              745,
+              0,
+              0,
+              0
+            ],
+            [
+              687,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              102
+            ],
+            [
+              16
+            ],
+            [
+              0,
+              101
+            ],
+            [
+              0,
+              170
+            ],
+            [
+              0,
+              162
+            ],
+            [
+              0,
+              164
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              0,
+              160
+            ],
+            [
+              14
+            ],
+            [
+              0,
+              60
+            ],
+            [],
+            [
+              0,
+              157
+            ],
+            [
+              0,
+              104
+            ],
+            [
+              62,
+              0
+            ],
+            [
+              13
+            ],
+            [
+              101,
+              0
+            ],
+            [
+              105,
+              0
+            ],
+            [
+              0,
+              48
+            ],
+            [
+              29
+            ],
+            [
+              16
+            ],
+            [],
+            [
+              98,
+              0
+            ],
+            [
+              29
+            ],
+            [
+              0,
+              66
+            ],
+            [
+              53,
+              0
+            ],
+            [
+              17
+            ],
+            [
+              101,
+              0
+            ],
+            [
+              16
+            ],
+            [],
+            [],
+            [
+              12
+            ],
+            [
+              69,
+              0
+            ],
+            [
+              23
+            ],
+            [],
+            [
+              18
+            ],
+            [
+              19
+            ],
+            [],
+            [
+              17
+            ],
+            [],
+            [],
+            [
+              11
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              12
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              10
+            ],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "c46169294dacb5e6e5a3a2dca6264d3261a806d93fbd04f88451ccbea89007e6",
+        "audit_hash": "236d70defdafead0c537e9c2bea3a1347e73367c1419da70b3d5deeccc588c3c",
+        "summary": {
+          "school_id": "nd.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "evidence_type": "synthetic",
+          "N": 8880,
+          "K": 8734,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 67,
+            "assigned_demand_labels": 67,
+            "synthetic_memberships": 9409,
+            "double_major": 529,
+            "strata": {
+              "first_time": {
+                "observed_2024": 2082,
+                "synthetic": 2082,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 203,
+                "synthetic": 203,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 6533,
+                "synthetic": 6533,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 62,
+                "synthetic": 62,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 8436,
+            "room_lab_seats_upper": 9312,
+            "K_upper": 8880,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.40944659999513533,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 806,
+          "teachers": 412,
+          "rooms": 322,
+          "shared_teachers": 412,
+          "shared_rooms": 322,
+          "groups_below": 32,
+          "worst": {
+            "group": [
+              "major_year",
+              "synthetic/undeclared",
+              "5"
+            ],
+            "N": 6,
+            "K": 5,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 1
+            }
+          },
+          "counts": {
+            "primary": 8734,
+            "prerequisite": 34,
+            "no_time_compatible_bundle": 112
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 8734,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "normal",
+            "added_rooms": 0,
+            "added_seats": 0,
+            "delay": 10,
+            "K_before": 8595,
+            "eligible_upper": 8846,
+            "groups_before": 90,
+            "lab_floor": 0,
+            "primary_before": 7955,
+            "sections_before": 798,
+            "rooms_before": 318,
+            "teachers_before": 406,
+            "original_ledger_hash": "2c0bd9d55e4c3ec0b859c2f100f80aa68b2eab5ee3778910690b6f628bc38698",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 139,
+            "groups_improved": 187,
+            "groups_rescued": 58,
+            "sharp_minimum_rooms": false,
+            "group_hash": "b5017399ea5457ba2fbbabc3749a230b32a39ad65187e76813fc59d9eec560c2"
+          }
+        }
+      }
+    },
+    "combined": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "nd.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "split": "development",
+          "source_hash": "496aeadcf34438105797e63fb61a2db143ee820f6df49aafa93ee4008cea3b3b",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 8880,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "3e77a47140a487c7f444c974bf0ec8580e8b1052ea78e096ad4ef9921046d614",
+          "demand_hash": "d413a7fb73dbbd9eaa6099f9b2051e3a3f13e102e48a90a90dd4f4434963c03a",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 14,
+          "added_seats": 672,
+          "delay": 10
+        },
+        "reference_hash": "557e113d19664c7da47f75bea774293cba2a6b4240640c355c34846fc3bee320"
+      },
+      "result": {
+        "log": {
+          "status": "FEASIBLE",
+          "groups": 90,
+          "route_vars": 116,
+          "sections": 20,
+          "compile_s": 0.01607749999675434,
+          "search_s": 15.0065553,
+          "conflicts": 61017,
+          "branches": 183160,
+          "K": 8448,
+          "preferred": 8448,
+          "objective": 2665323065078,
+          "objective_upper": 2665323065080.0
+        },
+        "timing": {
+          "prepare_s": 0.1163490000035381,
+          "solve_decode_s": 15.066743899995345,
+          "audit_s": 0.197775200009346,
+          "total_s": 15.380868100008229,
+          "peak_mib": 159.98046875
+        },
+        "started_utc": "2026-12-20T10:05:26.717957+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 43,
+            "core-all-1": 43,
+            "lecture-0-0": 40,
+            "lecture-0-1": 4,
+            "lecture-1-0": 16,
+            "lecture-1-1": 26,
+            "lecture-2-0": 16,
+            "lecture-2-1": 26,
+            "lecture-3-0": 14,
+            "lecture-3-1": 29,
+            "elective-all-0": 82,
+            "elective-all-1": 87,
+            "lab-0-0": 83,
+            "lab-0-1": 8,
+            "lab-1-0": 32,
+            "lab-1-1": 54,
+            "lab-2-0": 33,
+            "lab-2-1": 54,
+            "lab-3-0": 28,
+            "lab-3-1": 60
+          },
+          "routes": [
+            [
+              0,
+              0,
+              0,
+              739
+            ],
+            [
+              110,
+              53
+            ],
+            [
+              726,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              89
+            ],
+            [
+              418,
+              0,
+              256,
+              0
+            ],
+            [
+              5,
+              150
+            ],
+            [
+              0,
+              0,
+              0,
+              745
+            ],
+            [],
+            [
+              0,
+              749,
+              0,
+              0
+            ],
+            [
+              0,
+              685,
+              0,
+              75
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              189,
+              0
+            ],
+            [
+              739,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              652,
+              0
+            ],
+            [
+              0,
+              102
+            ],
+            [
+              16
+            ],
+            [
+              0,
+              101
+            ],
+            [
+              170,
+              0
+            ],
+            [
+              0,
+              162
+            ],
+            [
+              0,
+              164
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              155
+            ],
+            [
+              14
+            ],
+            [
+              0,
+              27
+            ],
+            [],
+            [
+              0,
+              157
+            ],
+            [
+              0,
+              104
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              13
+            ],
+            [
+              33,
+              0
+            ],
+            [
+              105,
+              0
+            ],
+            [
+              0,
+              29
+            ],
+            [
+              29
+            ],
+            [
+              0
+            ],
+            [],
+            [
+              93,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              66
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              17
+            ],
+            [
+              101,
+              0
+            ],
+            [
+              68,
+              0
+            ],
+            [
+              16
+            ],
+            [],
+            [],
+            [
+              11
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              35,
+              0,
+              0,
+              0
+            ],
+            [
+              62,
+              0
+            ],
+            [
+              23
+            ],
+            [
+              0,
+              0,
+              0,
+              4
+            ],
+            [],
+            [
+              0
+            ],
+            [
+              19
+            ],
+            [],
+            [
+              17
+            ],
+            [],
+            [],
+            [
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              0,
+              2,
+              0,
+              3
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              10
+            ],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "51e8a1d627b70eae788bd88d18948631ce031830a7c8517f0c17f486b637e8d3",
+        "audit_hash": "9901348d3b7bba6b2bce3f99aeb50c6d5f1aae4a3a66d00290f0093989ef542b",
+        "summary": {
+          "school_id": "nd.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "evidence_type": "synthetic",
+          "N": 8880,
+          "K": 8448,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 67,
+            "assigned_demand_labels": 67,
+            "synthetic_memberships": 9409,
+            "double_major": 529,
+            "strata": {
+              "first_time": {
+                "observed_2024": 2082,
+                "synthetic": 2082,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 203,
+                "synthetic": 203,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 6533,
+                "synthetic": 6533,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 62,
+                "synthetic": 62,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "FEASIBLE",
+          "bounds": {
+            "target": 8436,
+            "room_lab_seats_upper": 8448,
+            "K_upper": 8448,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 15.380868100008229,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 778,
+          "teachers": 392,
+          "rooms": 306,
+          "shared_teachers": 392,
+          "shared_rooms": 306,
+          "groups_below": 183,
+          "worst": {
+            "group": [
+              "major_year",
+              "nd.edu/p/c551db52a5c77ae0ba60",
+              "5"
+            ],
+            "N": 9,
+            "K": 6,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 2,
+              "no_time_compatible_bundle": 1
+            }
+          },
+          "counts": {
+            "primary": 8448,
+            "prerequisite": 34,
+            "compatible_not_selected": 286,
+            "no_time_compatible_bundle": 112
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 8448,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 14,
+            "added_seats": 672,
+            "delay": 10,
+            "K_before": 7776,
+            "eligible_upper": 8846,
+            "groups_before": 380,
+            "lab_floor": 14,
+            "primary_before": 7776,
+            "sections_before": 718,
+            "rooms_before": 281,
+            "teachers_before": 359,
+            "original_ledger_hash": "97b3fcdf7757e4344e11802bee59d57f9d059f0e2694c4c04b6b971d709675fb",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 672,
+            "groups_improved": 362,
+            "groups_rescued": 197,
+            "sharp_minimum_rooms": true,
+            "group_hash": "7e5916a972939c6f03c99407f7218ab7c75ad9c6628a68687e7ba44c8ca5cd63"
+          }
+        }
+      }
+    }
+  }
+}

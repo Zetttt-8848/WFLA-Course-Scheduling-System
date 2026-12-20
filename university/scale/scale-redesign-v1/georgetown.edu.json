@@ -1,0 +1,1709 @@
+{
+  "digest": "1952ed9f6a7cacc4f521df0c0a2ea7f06e1099e10b5edc5d4ad4353fdbbcbbc9",
+  "arms": {
+    "room_floor": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "georgetown.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "split": "development",
+          "source_hash": "fd03787ed586de97b38a2a4fe9f0d558e158c663465a2574eb7ebaf716881926",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7833,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "4287594cfc90a4cd2e0af8c3f051e194af8c79be33f8b2dd71724da6f8cfd0f9",
+          "demand_hash": "a78b436758e14ab2104b1a98f5c8e8847ecd7c259e2d2cbd0a1a77beafd8f34c",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 13,
+          "added_seats": 624,
+          "delay": 0
+        },
+        "reference_hash": "4df055d9a6de8dd7a296872b068548bc1e626eb773cb83df2d2302e6e704f7ee"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 85,
+          "route_vars": 59,
+          "sections": 20,
+          "compile_s": 0.01892220000445377,
+          "search_s": 0.0318494,
+          "conflicts": 42,
+          "branches": 1237,
+          "K": 7488,
+          "preferred": 7017,
+          "objective": 1838244725306,
+          "objective_upper": 1838244725306.0
+        },
+        "timing": {
+          "prepare_s": 0.10570149999693967,
+          "solve_decode_s": 0.0877528999990318,
+          "audit_s": 0.15046289999736473,
+          "total_s": 0.3439172999933362,
+          "peak_mib": 159.98046875
+        },
+        "started_utc": "2026-12-20T10:06:00.697002+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 38,
+            "core-all-1": 38,
+            "lecture-0-0": 20,
+            "lecture-0-1": 20,
+            "lecture-1-0": 19,
+            "lecture-1-1": 18,
+            "lecture-2-0": 19,
+            "lecture-2-1": 19,
+            "lecture-3-0": 19,
+            "lecture-3-1": 19,
+            "elective-all-0": 75,
+            "elective-all-1": 75,
+            "lab-0-0": 40,
+            "lab-0-1": 41,
+            "lab-1-0": 39,
+            "lab-1-1": 37,
+            "lab-2-0": 38,
+            "lab-2-1": 39,
+            "lab-3-0": 39,
+            "lab-3-1": 39
+          },
+          "routes": [
+            [
+              58
+            ],
+            [
+              651,
+              0
+            ],
+            [
+              0,
+              665
+            ],
+            [
+              640,
+              0
+            ],
+            [
+              3,
+              591
+            ],
+            [
+              641,
+              0
+            ],
+            [
+              85
+            ],
+            [
+              7,
+              619
+            ],
+            [
+              675,
+              0
+            ],
+            [
+              88
+            ],
+            [],
+            [
+              70
+            ],
+            [
+              139
+            ],
+            [
+              21
+            ],
+            [
+              10,
+              632
+            ],
+            [
+              151
+            ],
+            [
+              168
+            ],
+            [
+              45
+            ],
+            [
+              86
+            ],
+            [
+              129
+            ],
+            [
+              46
+            ],
+            [
+              74
+            ],
+            [
+              150
+            ],
+            [
+              11
+            ],
+            [
+              20
+            ],
+            [
+              150
+            ],
+            [
+              46
+            ],
+            [
+              31
+            ],
+            [
+              76
+            ],
+            [
+              16
+            ],
+            [],
+            [
+              110
+            ],
+            [
+              151
+            ],
+            [
+              21
+            ],
+            [
+              24
+            ],
+            [],
+            [
+              11
+            ],
+            [
+              59
+            ],
+            [],
+            [
+              60
+            ],
+            [
+              16
+            ],
+            [],
+            [],
+            [],
+            [
+              50
+            ],
+            [
+              0,
+              25
+            ],
+            [
+              54
+            ],
+            [],
+            [],
+            [
+              19,
+              2
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              22
+            ],
+            [
+              13
+            ],
+            [
+              25
+            ],
+            [
+              11
+            ],
+            [],
+            [
+              5
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              9,
+              0
+            ],
+            [],
+            [
+              7
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "04d712e2fa1d4b9a86353a4f1a3b8048020d459f7143c57e3131fe021de150fe",
+        "audit_hash": "a81da84b22571dbec5dcb256a6866c017b1b27e98039f0447e7375bb28a9907f",
+        "summary": {
+          "school_id": "georgetown.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "evidence_type": "synthetic",
+          "N": 7833,
+          "K": 7488,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 67,
+            "assigned_demand_labels": 67,
+            "synthetic_memberships": 8320,
+            "double_major": 487,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1575,
+                "synthetic": 1575,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 84,
+                "synthetic": 84,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5910,
+                "synthetic": 5910,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 264,
+                "synthetic": 264,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 7442,
+            "room_lab_seats_upper": 7488,
+            "K_upper": 7488,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.3439172999933362,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 691,
+          "teachers": 346,
+          "rooms": 271,
+          "shared_teachers": 346,
+          "shared_rooms": 271,
+          "groups_below": 140,
+          "worst": {
+            "group": [
+              "major_year",
+              "georgetown.edu/p/db693ef873f5adbee696",
+              "5"
+            ],
+            "N": 6,
+            "K": 4,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 2
+            }
+          },
+          "counts": {
+            "alternative": 471,
+            "primary": 7017,
+            "no_time_compatible_bundle": 192,
+            "compatible_not_selected": 126,
+            "prerequisite": 27
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 7017,
+          "alternatives": 471,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 13,
+            "added_seats": 624,
+            "delay": 0,
+            "K_before": 6864,
+            "eligible_upper": 7806,
+            "groups_before": 366,
+            "lab_floor": 13,
+            "primary_before": 6864,
+            "sections_before": 634,
+            "rooms_before": 248,
+            "teachers_before": 317,
+            "original_ledger_hash": "781ffb68627c228f8788dfefb4040ab92541faad1728b1edc985f4757d8aa766",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 624,
+            "groups_improved": 367,
+            "groups_rescued": 226,
+            "sharp_minimum_rooms": true,
+            "group_hash": "ca9492565c9d8bdb7e84ec684bdf7ffcbbfcb70b635dd79d9025aa25ae8d832c"
+          }
+        }
+      }
+    },
+    "one_short": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "georgetown.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "split": "development",
+          "source_hash": "fd03787ed586de97b38a2a4fe9f0d558e158c663465a2574eb7ebaf716881926",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7833,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "7363e00aab2acc9d46836f49af83c6308b853eb85504d15c21e1553bd433f1f9",
+          "demand_hash": "a78b436758e14ab2104b1a98f5c8e8847ecd7c259e2d2cbd0a1a77beafd8f34c",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 12,
+          "added_seats": 576,
+          "delay": 0
+        },
+        "reference_hash": "4df055d9a6de8dd7a296872b068548bc1e626eb773cb83df2d2302e6e704f7ee"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 85,
+          "route_vars": 59,
+          "sections": 20,
+          "compile_s": 0.015924499995890073,
+          "search_s": 0.1351183,
+          "conflicts": 641,
+          "branches": 3945,
+          "K": 7440,
+          "preferred": 7036,
+          "objective": 1826463109980,
+          "objective_upper": 1826463109980.0
+        },
+        "timing": {
+          "prepare_s": 0.10534200000984129,
+          "solve_decode_s": 0.19428999999945518,
+          "audit_s": 0.15547589999914635,
+          "total_s": 0.4551079000084428,
+          "peak_mib": 159.98046875
+        },
+        "started_utc": "2026-12-20T10:06:01.399817+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 38,
+            "core-all-1": 38,
+            "lecture-0-0": 19,
+            "lecture-0-1": 20,
+            "lecture-1-0": 19,
+            "lecture-1-1": 19,
+            "lecture-2-0": 19,
+            "lecture-2-1": 18,
+            "lecture-3-0": 19,
+            "lecture-3-1": 19,
+            "elective-all-0": 75,
+            "elective-all-1": 75,
+            "lab-0-0": 39,
+            "lab-0-1": 40,
+            "lab-1-0": 39,
+            "lab-1-1": 39,
+            "lab-2-0": 38,
+            "lab-2-1": 37,
+            "lab-3-0": 39,
+            "lab-3-1": 39
+          },
+          "routes": [
+            [
+              10
+            ],
+            [
+              651,
+              0
+            ],
+            [
+              0,
+              665
+            ],
+            [
+              640,
+              0
+            ],
+            [
+              0,
+              594
+            ],
+            [
+              641,
+              0
+            ],
+            [
+              85
+            ],
+            [
+              7,
+              619
+            ],
+            [
+              675,
+              0
+            ],
+            [
+              88
+            ],
+            [],
+            [
+              27
+            ],
+            [
+              139
+            ],
+            [
+              21
+            ],
+            [
+              10,
+              632
+            ],
+            [
+              151
+            ],
+            [
+              168
+            ],
+            [
+              45
+            ],
+            [
+              86
+            ],
+            [
+              129
+            ],
+            [
+              46
+            ],
+            [
+              74
+            ],
+            [
+              150
+            ],
+            [
+              59
+            ],
+            [
+              20
+            ],
+            [
+              150
+            ],
+            [
+              41
+            ],
+            [
+              31
+            ],
+            [
+              76
+            ],
+            [
+              16
+            ],
+            [],
+            [
+              110
+            ],
+            [
+              151
+            ],
+            [
+              21
+            ],
+            [
+              24
+            ],
+            [],
+            [
+              11
+            ],
+            [
+              59
+            ],
+            [],
+            [
+              60
+            ],
+            [
+              16
+            ],
+            [],
+            [],
+            [],
+            [
+              50
+            ],
+            [
+              3,
+              22
+            ],
+            [
+              54
+            ],
+            [],
+            [],
+            [
+              0,
+              21
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              22
+            ],
+            [
+              13
+            ],
+            [
+              25
+            ],
+            [
+              11
+            ],
+            [],
+            [
+              5
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              9,
+              0
+            ],
+            [],
+            [
+              7
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "cc95d4b92bb83e3ab822da20938860f3ad1c23cd5d5c01ca1b020f2ca0546b80",
+        "audit_hash": "dd891c0759ea0e9204838fd523291ed6b2b1c8ecc641e509873b3524647ee099",
+        "summary": {
+          "school_id": "georgetown.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "evidence_type": "synthetic",
+          "N": 7833,
+          "K": 7440,
+          "threshold_met": false,
+          "pass_95": null,
+          "status": "below_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 67,
+            "assigned_demand_labels": 67,
+            "synthetic_memberships": 8320,
+            "double_major": 487,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1575,
+                "synthetic": 1575,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 84,
+                "synthetic": 84,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5910,
+                "synthetic": 5910,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 264,
+                "synthetic": 264,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 7442,
+            "room_lab_seats_upper": 7440,
+            "K_upper": 7440,
+            "below_95_proved_by_rooms": true,
+            "minimum_additional_lab_seats_lower_bound": 2,
+            "minimum_additional_lab_sections_lower_bound": 1,
+            "minimum_additional_lab_rooms_lower_bound": 1
+          },
+          "runtime_s": 0.4551079000084428,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 688,
+          "teachers": 344,
+          "rooms": 269,
+          "shared_teachers": 344,
+          "shared_rooms": 269,
+          "groups_below": 169,
+          "worst": {
+            "group": [
+              "major_year",
+              "georgetown.edu/p/db693ef873f5adbee696",
+              "5"
+            ],
+            "N": 6,
+            "K": 4,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 2
+            }
+          },
+          "counts": {
+            "compatible_not_selected": 174,
+            "primary": 7036,
+            "no_time_compatible_bundle": 192,
+            "alternative": 404,
+            "prerequisite": 27
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 7036,
+          "alternatives": 404,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 12,
+            "added_seats": 576,
+            "delay": 0,
+            "K_before": 6864,
+            "eligible_upper": 7806,
+            "groups_before": 366,
+            "lab_floor": 13,
+            "primary_before": 6864,
+            "sections_before": 634,
+            "rooms_before": 248,
+            "teachers_before": 317,
+            "original_ledger_hash": "781ffb68627c228f8788dfefb4040ab92541faad1728b1edc985f4757d8aa766",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 576,
+            "groups_improved": 361,
+            "groups_rescued": 197,
+            "sharp_minimum_rooms": false,
+            "group_hash": "f7f835396748dda1250b5a6d3899ca228caba663a370d426b5ae371974f48c97"
+          }
+        }
+      }
+    },
+    "delay": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "georgetown.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "split": "development",
+          "source_hash": "fd03787ed586de97b38a2a4fe9f0d558e158c663465a2574eb7ebaf716881926",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7833,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "47c345c3e27f9b63ca5ad0355bc575d8de15fe47ffd70d139bcda039b32abea0",
+          "demand_hash": "a78b436758e14ab2104b1a98f5c8e8847ecd7c259e2d2cbd0a1a77beafd8f34c",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "normal",
+          "added_rooms": 0,
+          "added_seats": 0,
+          "delay": 10
+        },
+        "reference_hash": "816e14fab2ff41cbd5dc951aeaed50759dbf1eeaf6e3b2cc60b3184f5206cbed"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 77,
+          "route_vars": 96,
+          "sections": 20,
+          "compile_s": 0.01985340000828728,
+          "search_s": 0.09808960000000001,
+          "conflicts": 201,
+          "branches": 3446,
+          "K": 7718,
+          "preferred": 7718,
+          "objective": 1894723115777,
+          "objective_upper": 1894723115777.0
+        },
+        "timing": {
+          "prepare_s": 0.11452719999942929,
+          "solve_decode_s": 0.1574659000034444,
+          "audit_s": 0.14926049999485258,
+          "total_s": 0.42125359999772627,
+          "peak_mib": 159.98046875
+        },
+        "started_utc": "2026-12-20T10:06:02.267717+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 41,
+            "core-all-1": 37,
+            "lecture-0-0": 16,
+            "lecture-0-1": 24,
+            "lecture-1-0": 27,
+            "lecture-1-1": 12,
+            "lecture-2-0": 9,
+            "lecture-2-1": 29,
+            "lecture-3-0": 30,
+            "lecture-3-1": 9,
+            "elective-all-0": 77,
+            "elective-all-1": 78,
+            "lab-0-0": 34,
+            "lab-0-1": 50,
+            "lab-1-0": 55,
+            "lab-1-1": 25,
+            "lab-2-0": 19,
+            "lab-2-1": 61,
+            "lab-3-0": 61,
+            "lab-3-1": 19
+          },
+          "routes": [
+            [
+              0,
+              85
+            ],
+            [
+              0,
+              660,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              686,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              620
+            ],
+            [
+              619,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              641,
+              0,
+              0
+            ],
+            [
+              85,
+              0
+            ],
+            [
+              1,
+              0,
+              625,
+              0
+            ],
+            [
+              0,
+              670,
+              0,
+              5
+            ],
+            [
+              88,
+              0
+            ],
+            [
+              19
+            ],
+            [
+              0,
+              93
+            ],
+            [
+              51,
+              88
+            ],
+            [
+              21
+            ],
+            [
+              246,
+              0,
+              396,
+              0
+            ],
+            [
+              0,
+              151
+            ],
+            [
+              168,
+              0
+            ],
+            [
+              0,
+              45
+            ],
+            [
+              86,
+              0
+            ],
+            [
+              153,
+              0
+            ],
+            [
+              0,
+              46
+            ],
+            [
+              0,
+              94
+            ],
+            [
+              0,
+              150
+            ],
+            [
+              0,
+              67
+            ],
+            [
+              20
+            ],
+            [
+              150,
+              0
+            ],
+            [
+              46,
+              0
+            ],
+            [
+              0,
+              47
+            ],
+            [
+              76,
+              0
+            ],
+            [
+              24
+            ],
+            [
+              132,
+              0
+            ],
+            [
+              0,
+              151
+            ],
+            [
+              21
+            ],
+            [],
+            [
+              11
+            ],
+            [
+              59,
+              0
+            ],
+            [
+              12
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              16
+            ],
+            [
+              8
+            ],
+            [],
+            [],
+            [
+              0,
+              50
+            ],
+            [
+              54,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              7
+            ],
+            [
+              20
+            ],
+            [
+              25
+            ],
+            [
+              16
+            ],
+            [],
+            [
+              11
+            ],
+            [],
+            [],
+            [
+              10
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              13
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "fc74adc7c8560caa8b9b685e01ff4da7ab3603cd40dcf9795d6484e5087b4851",
+        "audit_hash": "a84af38b2ec2bb1598c2abdb2825d5b9652f4533b0c461197c6a84e6e527093e",
+        "summary": {
+          "school_id": "georgetown.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "evidence_type": "synthetic",
+          "N": 7833,
+          "K": 7718,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 67,
+            "assigned_demand_labels": 67,
+            "synthetic_memberships": 8320,
+            "double_major": 487,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1575,
+                "synthetic": 1575,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 84,
+                "synthetic": 84,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5910,
+                "synthetic": 5910,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 264,
+                "synthetic": 264,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 7442,
+            "room_lab_seats_upper": 8256,
+            "K_upper": 7833,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.42125359999772627,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 713,
+          "teachers": 370,
+          "rooms": 292,
+          "shared_teachers": 370,
+          "shared_rooms": 292,
+          "groups_below": 21,
+          "worst": {
+            "group": [
+              "major_year",
+              "georgetown.edu/p/044b54c0bd269eac3c87",
+              "5"
+            ],
+            "N": 6,
+            "K": 5,
+            "threshold_met": false,
+            "reasons": {
+              "prerequisite": 1
+            }
+          },
+          "counts": {
+            "primary": 7718,
+            "no_time_compatible_bundle": 88,
+            "prerequisite": 27
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 7718,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "normal",
+            "added_rooms": 0,
+            "added_seats": 0,
+            "delay": 10,
+            "K_before": 7614,
+            "eligible_upper": 7806,
+            "groups_before": 72,
+            "lab_floor": 0,
+            "primary_before": 7056,
+            "sections_before": 709,
+            "rooms_before": 285,
+            "teachers_before": 364,
+            "original_ledger_hash": "81b19f43e289fabc9d9a8289ce1ca5d04fea631dfca31a73179c3671aa7fa18c",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 104,
+            "groups_improved": 157,
+            "groups_rescued": 51,
+            "sharp_minimum_rooms": false,
+            "group_hash": "3f7c58ae648e477cba9036f3eb864f940fb9342ccd6e764df0533aadbfea30b4"
+          }
+        }
+      }
+    },
+    "combined": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "georgetown.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "split": "development",
+          "source_hash": "fd03787ed586de97b38a2a4fe9f0d558e158c663465a2574eb7ebaf716881926",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7833,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "9431c1f8a0f5b5a24464d034e2e10192b3543ed7a08d54085d6cc50d08c8d456",
+          "demand_hash": "a78b436758e14ab2104b1a98f5c8e8847ecd7c259e2d2cbd0a1a77beafd8f34c",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 13,
+          "added_seats": 624,
+          "delay": 10
+        },
+        "reference_hash": "4df055d9a6de8dd7a296872b068548bc1e626eb773cb83df2d2302e6e704f7ee"
+      },
+      "result": {
+        "log": {
+          "status": "FEASIBLE",
+          "groups": 85,
+          "route_vars": 116,
+          "sections": 20,
+          "compile_s": 0.01652499999909196,
+          "search_s": 15.005082000000002,
+          "conflicts": 80065,
+          "branches": 259618,
+          "K": 7488,
+          "preferred": 7488,
+          "objective": 1838259483148,
+          "objective_upper": 1838259483152.0
+        },
+        "timing": {
+          "prepare_s": 0.11640420000185259,
+          "solve_decode_s": 15.069871999992756,
+          "audit_s": 0.15510679999715649,
+          "total_s": 15.341382999991765,
+          "peak_mib": 159.98046875
+        },
+        "started_utc": "2026-12-20T10:06:03.038109+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 38,
+            "core-all-1": 38,
+            "lecture-0-0": 22,
+            "lecture-0-1": 18,
+            "lecture-1-0": 19,
+            "lecture-1-1": 20,
+            "lecture-2-0": 34,
+            "lecture-2-1": 5,
+            "lecture-3-0": 2,
+            "lecture-3-1": 34,
+            "elective-all-0": 74,
+            "elective-all-1": 76,
+            "lab-0-0": 44,
+            "lab-0-1": 37,
+            "lab-1-0": 38,
+            "lab-1-1": 41,
+            "lab-2-0": 70,
+            "lab-2-1": 9,
+            "lab-3-0": 4,
+            "lab-3-1": 69
+          },
+          "routes": [
+            [
+              0,
+              82
+            ],
+            [
+              0,
+              0,
+              0,
+              651
+            ],
+            [
+              665,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              640,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              594,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              641
+            ],
+            [
+              85,
+              0
+            ],
+            [
+              626,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              314,
+              0,
+              361
+            ],
+            [
+              88,
+              0
+            ],
+            [
+              19
+            ],
+            [
+              0,
+              90
+            ],
+            [
+              0,
+              139
+            ],
+            [
+              21
+            ],
+            [
+              509,
+              0,
+              133,
+              0
+            ],
+            [
+              0,
+              151
+            ],
+            [
+              168,
+              0
+            ],
+            [
+              0,
+              45
+            ],
+            [
+              86,
+              0
+            ],
+            [
+              129,
+              0
+            ],
+            [
+              0,
+              46
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              150
+            ],
+            [
+              0,
+              67
+            ],
+            [
+              20
+            ],
+            [
+              135,
+              15
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              31
+            ],
+            [
+              76,
+              0
+            ],
+            [
+              0,
+              16
+            ],
+            [
+              24
+            ],
+            [
+              109,
+              1
+            ],
+            [
+              0,
+              151
+            ],
+            [
+              21
+            ],
+            [
+              24,
+              0
+            ],
+            [],
+            [
+              11
+            ],
+            [
+              59,
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              16
+            ],
+            [
+              8
+            ],
+            [],
+            [],
+            [
+              0,
+              50
+            ],
+            [
+              25,
+              0,
+              0,
+              0
+            ],
+            [
+              54,
+              0
+            ],
+            [],
+            [],
+            [
+              0,
+              0,
+              21,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              7
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              13
+            ],
+            [
+              25
+            ],
+            [
+              11
+            ],
+            [],
+            [
+              5
+            ],
+            [
+              11
+            ],
+            [],
+            [],
+            [
+              10
+            ],
+            [],
+            [
+              0,
+              9,
+              0,
+              0
+            ],
+            [],
+            [
+              7
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              13
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "4a5e53632e98b9428b908c6cbdf05212cc37f7b6409d5f97bfe61f8dbadb7ca1",
+        "audit_hash": "6d0f067283255969b7ee3a0b4a84e92a755553cca2fbb0e285e1f988c2df2b8a",
+        "summary": {
+          "school_id": "georgetown.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "evidence_type": "synthetic",
+          "N": 7833,
+          "K": 7488,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 67,
+            "assigned_demand_labels": 67,
+            "synthetic_memberships": 8320,
+            "double_major": 487,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1575,
+                "synthetic": 1575,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 84,
+                "synthetic": 84,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5910,
+                "synthetic": 5910,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 264,
+                "synthetic": 264,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "FEASIBLE",
+          "bounds": {
+            "target": 7442,
+            "room_lab_seats_upper": 7488,
+            "K_upper": 7488,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 15.341382999991765,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 692,
+          "teachers": 347,
+          "rooms": 271,
+          "shared_teachers": 347,
+          "shared_rooms": 271,
+          "groups_below": 135,
+          "worst": {
+            "group": [
+              "major_year",
+              "georgetown.edu/p/26b1aa98a86c6a1d09cd",
+              "5"
+            ],
+            "N": 7,
+            "K": 5,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 1,
+              "no_time_compatible_bundle": 1
+            }
+          },
+          "counts": {
+            "primary": 7488,
+            "compatible_not_selected": 230,
+            "no_time_compatible_bundle": 88,
+            "prerequisite": 27
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 7488,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 13,
+            "added_seats": 624,
+            "delay": 10,
+            "K_before": 6864,
+            "eligible_upper": 7806,
+            "groups_before": 366,
+            "lab_floor": 13,
+            "primary_before": 6864,
+            "sections_before": 634,
+            "rooms_before": 248,
+            "teachers_before": 317,
+            "original_ledger_hash": "781ffb68627c228f8788dfefb4040ab92541faad1728b1edc985f4757d8aa766",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 624,
+            "groups_improved": 366,
+            "groups_rescued": 231,
+            "sharp_minimum_rooms": true,
+            "group_hash": "9cbfc2e46d1541b010928e79b1c224c26d9f8cbd0fb1f89f85c15639c54b159b"
+          }
+        }
+      }
+    }
+  }
+}

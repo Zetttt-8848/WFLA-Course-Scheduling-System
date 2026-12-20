@@ -1,0 +1,1725 @@
+{
+  "digest": "88e10060b767f559d67dc091a2e9f3aece2747356eb0d1d82ac65cbf14666564",
+  "arms": {
+    "room_floor": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "wustl.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "split": "development",
+          "source_hash": "00f064da2bace0a097491b2b7025f8f63607f6f93f4d8ad2e359062e3a53ac6f",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 8220,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "b2fc47eb9ba55ab08738226b6f96231f0e4e637ac8923f6660feec3fc7a60751",
+          "demand_hash": "331c381a2c4161c43ed990f5832a916eb8a995e91cc7e00df8912f0394136bf0",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 13,
+          "added_seats": 624,
+          "delay": 0
+        },
+        "reference_hash": "34682de0c5cb6734b78a8332eb165bb5f58813fa836be3075752a337c10d08ea"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 90,
+          "route_vars": 58,
+          "sections": 20,
+          "compile_s": 0.018482600004062988,
+          "search_s": 0.2968542,
+          "conflicts": 1282,
+          "branches": 11514,
+          "K": 7824,
+          "preferred": 7227,
+          "objective": 2115179850887,
+          "objective_upper": 2115179850887.0
+        },
+        "timing": {
+          "prepare_s": 0.10991489999287296,
+          "solve_decode_s": 0.34963739999511745,
+          "audit_s": 0.16038690001005307,
+          "total_s": 0.6199391999980435,
+          "peak_mib": 131.84765625
+        },
+        "started_utc": "2026-12-20T10:04:03.093110+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 40,
+            "core-all-1": 40,
+            "lecture-0-0": 20,
+            "lecture-0-1": 20,
+            "lecture-1-0": 20,
+            "lecture-1-1": 21,
+            "lecture-2-0": 20,
+            "lecture-2-1": 20,
+            "lecture-3-0": 20,
+            "lecture-3-1": 19,
+            "elective-all-0": 79,
+            "elective-all-1": 79,
+            "lab-0-0": 41,
+            "lab-0-1": 41,
+            "lab-1-0": 40,
+            "lab-1-1": 42,
+            "lab-2-0": 41,
+            "lab-2-1": 41,
+            "lab-3-0": 41,
+            "lab-3-1": 39
+          },
+          "routes": [
+            [
+              638,
+              0
+            ],
+            [
+              21
+            ],
+            [
+              0,
+              676
+            ],
+            [
+              668,
+              0
+            ],
+            [
+              165
+            ],
+            [
+              688,
+              0
+            ],
+            [
+              54,
+              646
+            ],
+            [
+              39,
+              617
+            ],
+            [
+              676,
+              0
+            ],
+            [],
+            [
+              15
+            ],
+            [
+              168
+            ],
+            [
+              71
+            ],
+            [
+              43
+            ],
+            [
+              148
+            ],
+            [],
+            [
+              64
+            ],
+            [
+              51
+            ],
+            [
+              12
+            ],
+            [
+              163
+            ],
+            [
+              88
+            ],
+            [
+              146
+            ],
+            [
+              45,
+              595
+            ],
+            [
+              74
+            ],
+            [
+              85
+            ],
+            [
+              179
+            ],
+            [
+              146
+            ],
+            [
+              67
+            ],
+            [],
+            [],
+            [
+              0,
+              13
+            ],
+            [
+              143
+            ],
+            [],
+            [
+              57
+            ],
+            [],
+            [
+              13
+            ],
+            [
+              102
+            ],
+            [],
+            [
+              80
+            ],
+            [
+              8
+            ],
+            [
+              51
+            ],
+            [],
+            [
+              42
+            ],
+            [],
+            [
+              25
+            ],
+            [],
+            [
+              71
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              24
+            ],
+            [],
+            [
+              38
+            ],
+            [
+              13
+            ],
+            [],
+            [
+              12
+            ],
+            [],
+            [],
+            [
+              10
+            ],
+            [
+              24
+            ],
+            [
+              15
+            ],
+            [
+              0,
+              8
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              12
+            ],
+            [],
+            [],
+            [],
+            [
+              11
+            ],
+            [],
+            [
+              4
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "03c43904c54503f219e408d7e5be524d58bcb517b2afe5c1df93a987bb36f559",
+        "audit_hash": "1ed0c25f637b63c4c6a389ccbec0199626368e7f4dfa0c42ced6f5b28557a129",
+        "summary": {
+          "school_id": "wustl.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "evidence_type": "synthetic",
+          "N": 8220,
+          "K": 7824,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 118,
+            "assigned_demand_labels": 118,
+            "synthetic_memberships": 8745,
+            "double_major": 525,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1847,
+                "synthetic": 1847,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 167,
+                "synthetic": 167,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5843,
+                "synthetic": 5843,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 363,
+                "synthetic": 363,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 7809,
+            "room_lab_seats_upper": 7824,
+            "K_upper": 7824,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.6199391999980435,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 724,
+          "teachers": 362,
+          "rooms": 283,
+          "shared_teachers": 362,
+          "shared_rooms": 283,
+          "groups_below": 342,
+          "worst": {
+            "group": [
+              "major_year",
+              "wustl.edu/p/90764148308edeb4fc64",
+              "5"
+            ],
+            "N": 4,
+            "K": 2,
+            "threshold_met": false,
+            "reasons": {
+              "prerequisite": 2
+            }
+          },
+          "counts": {
+            "primary": 7227,
+            "no_time_compatible_bundle": 224,
+            "alternative": 597,
+            "compatible_not_selected": 130,
+            "prerequisite": 42
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 7227,
+          "alternatives": 597,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 13,
+            "added_seats": 624,
+            "delay": 0,
+            "K_before": 7200,
+            "eligible_upper": 8178,
+            "groups_before": 606,
+            "lab_floor": 13,
+            "primary_before": 7150,
+            "sections_before": 662,
+            "rooms_before": 259,
+            "teachers_before": 331,
+            "original_ledger_hash": "a44ce78d7c9a29831f3cc0d35c297fa1b9b4bd96e27cb383f96faf6a15903dbf",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 624,
+            "groups_improved": 521,
+            "groups_rescued": 264,
+            "sharp_minimum_rooms": true,
+            "group_hash": "3935052488ca2c9f35010486a3f117972602a3931bd94abf3c86963d5aa4b960"
+          }
+        }
+      }
+    },
+    "one_short": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "wustl.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "split": "development",
+          "source_hash": "00f064da2bace0a097491b2b7025f8f63607f6f93f4d8ad2e359062e3a53ac6f",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 8220,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "19f51ec01fb9d48621906b9208332ebfd0fbc79ca5e71953b9d4ef931dc5b4d8",
+          "demand_hash": "331c381a2c4161c43ed990f5832a916eb8a995e91cc7e00df8912f0394136bf0",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 12,
+          "added_seats": 576,
+          "delay": 0
+        },
+        "reference_hash": "34682de0c5cb6734b78a8332eb165bb5f58813fa836be3075752a337c10d08ea"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 90,
+          "route_vars": 58,
+          "sections": 20,
+          "compile_s": 0.01721380000526551,
+          "search_s": 0.09316630000000001,
+          "conflicts": 227,
+          "branches": 3796,
+          "K": 7776,
+          "preferred": 7251,
+          "objective": 2102205534391,
+          "objective_upper": 2102205534391.0
+        },
+        "timing": {
+          "prepare_s": 0.10962580000341404,
+          "solve_decode_s": 0.14825489999202546,
+          "audit_s": 0.15197830001125112,
+          "total_s": 0.4098590000066906,
+          "peak_mib": 131.84765625
+        },
+        "started_utc": "2026-12-20T10:04:04.072162+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 39,
+            "core-all-1": 39,
+            "lecture-0-0": 20,
+            "lecture-0-1": 20,
+            "lecture-1-0": 20,
+            "lecture-1-1": 20,
+            "lecture-2-0": 20,
+            "lecture-2-1": 19,
+            "lecture-3-0": 19,
+            "lecture-3-1": 20,
+            "elective-all-0": 78,
+            "elective-all-1": 78,
+            "lab-0-0": 41,
+            "lab-0-1": 41,
+            "lab-1-0": 41,
+            "lab-1-1": 41,
+            "lab-2-0": 41,
+            "lab-2-1": 39,
+            "lab-3-0": 39,
+            "lab-3-1": 41
+          },
+          "routes": [
+            [
+              638,
+              0
+            ],
+            [
+              21
+            ],
+            [
+              24,
+              652
+            ],
+            [
+              668,
+              0
+            ],
+            [
+              165
+            ],
+            [
+              688,
+              0
+            ],
+            [
+              6,
+              694
+            ],
+            [
+              26,
+              630
+            ],
+            [
+              676,
+              0
+            ],
+            [],
+            [
+              15
+            ],
+            [
+              168
+            ],
+            [
+              71
+            ],
+            [
+              43
+            ],
+            [
+              148
+            ],
+            [],
+            [
+              64
+            ],
+            [
+              51
+            ],
+            [
+              12
+            ],
+            [
+              163
+            ],
+            [
+              88
+            ],
+            [
+              146
+            ],
+            [
+              37,
+              603
+            ],
+            [
+              74
+            ],
+            [
+              37
+            ],
+            [
+              179
+            ],
+            [
+              146
+            ],
+            [
+              67
+            ],
+            [],
+            [],
+            [
+              13,
+              0
+            ],
+            [
+              143
+            ],
+            [],
+            [
+              57
+            ],
+            [],
+            [
+              13
+            ],
+            [
+              102
+            ],
+            [],
+            [
+              80
+            ],
+            [
+              8
+            ],
+            [
+              51
+            ],
+            [],
+            [
+              42
+            ],
+            [],
+            [
+              25
+            ],
+            [],
+            [
+              71
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              24
+            ],
+            [],
+            [
+              38
+            ],
+            [
+              13
+            ],
+            [],
+            [
+              12
+            ],
+            [],
+            [],
+            [
+              10
+            ],
+            [
+              24
+            ],
+            [
+              15
+            ],
+            [
+              8,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              12
+            ],
+            [],
+            [],
+            [],
+            [
+              11
+            ],
+            [],
+            [
+              4
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "3b7386e726ab6d0da395dc82b4eef7919c2f57bd21542a7b4a224f3effcf1bd4",
+        "audit_hash": "4b85d453438d08bca0918856807f32ad2bfc7df2a674ca0fa635648075fe0484",
+        "summary": {
+          "school_id": "wustl.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "evidence_type": "synthetic",
+          "N": 8220,
+          "K": 7776,
+          "threshold_met": false,
+          "pass_95": null,
+          "status": "below_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 118,
+            "assigned_demand_labels": 118,
+            "synthetic_memberships": 8745,
+            "double_major": 525,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1847,
+                "synthetic": 1847,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 167,
+                "synthetic": 167,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5843,
+                "synthetic": 5843,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 363,
+                "synthetic": 363,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 7809,
+            "room_lab_seats_upper": 7776,
+            "K_upper": 7776,
+            "below_95_proved_by_rooms": true,
+            "minimum_additional_lab_seats_lower_bound": 33,
+            "minimum_additional_lab_sections_lower_bound": 2,
+            "minimum_additional_lab_rooms_lower_bound": 1
+          },
+          "runtime_s": 0.4098590000066906,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 716,
+          "teachers": 358,
+          "rooms": 280,
+          "shared_teachers": 358,
+          "shared_rooms": 280,
+          "groups_below": 397,
+          "worst": {
+            "group": [
+              "major_year",
+              "wustl.edu/p/90764148308edeb4fc64",
+              "5"
+            ],
+            "N": 4,
+            "K": 2,
+            "threshold_met": false,
+            "reasons": {
+              "prerequisite": 2
+            }
+          },
+          "counts": {
+            "primary": 7251,
+            "no_time_compatible_bundle": 224,
+            "alternative": 525,
+            "compatible_not_selected": 178,
+            "prerequisite": 42
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 7251,
+          "alternatives": 525,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 12,
+            "added_seats": 576,
+            "delay": 0,
+            "K_before": 7200,
+            "eligible_upper": 8178,
+            "groups_before": 606,
+            "lab_floor": 13,
+            "primary_before": 7150,
+            "sections_before": 662,
+            "rooms_before": 259,
+            "teachers_before": 331,
+            "original_ledger_hash": "a44ce78d7c9a29831f3cc0d35c297fa1b9b4bd96e27cb383f96faf6a15903dbf",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 576,
+            "groups_improved": 506,
+            "groups_rescued": 209,
+            "sharp_minimum_rooms": false,
+            "group_hash": "65b4d9492140f5106c00717538021ffa212a47cb627caaba346a4211f03b6234"
+          }
+        }
+      }
+    },
+    "delay": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "wustl.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "split": "development",
+          "source_hash": "00f064da2bace0a097491b2b7025f8f63607f6f93f4d8ad2e359062e3a53ac6f",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 8220,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "2a3cd3ad1f265197e096cf9af441d9d863108c64ca448663e050cfc3be88ad3e",
+          "demand_hash": "331c381a2c4161c43ed990f5832a916eb8a995e91cc7e00df8912f0394136bf0",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "normal",
+          "added_rooms": 0,
+          "added_seats": 0,
+          "delay": 10
+        },
+        "reference_hash": "42bc1386a95184b1886a87d541f7db9c23bbc0d7293bebe8ad16213c2c04b60a"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 82,
+          "route_vars": 96,
+          "sections": 20,
+          "compile_s": 0.01607490000606049,
+          "search_s": 0.051126300000000006,
+          "conflicts": 107,
+          "branches": 2350,
+          "K": 8092,
+          "preferred": 8092,
+          "objective": 2187652632797,
+          "objective_upper": 2187652632797.0
+        },
+        "timing": {
+          "prepare_s": 0.11524320000899024,
+          "solve_decode_s": 0.10680799999681767,
+          "audit_s": 0.17636369999672752,
+          "total_s": 0.39841490000253543,
+          "peak_mib": 131.84765625
+        },
+        "started_utc": "2026-12-20T10:04:04.821353+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 43,
+            "core-all-1": 38,
+            "lecture-0-0": 23,
+            "lecture-0-1": 18,
+            "lecture-1-0": 19,
+            "lecture-1-1": 22,
+            "lecture-2-0": 16,
+            "lecture-2-1": 25,
+            "lecture-3-0": 29,
+            "lecture-3-1": 12,
+            "elective-all-0": 82,
+            "elective-all-1": 81,
+            "lab-0-0": 47,
+            "lab-0-1": 37,
+            "lab-1-0": 39,
+            "lab-1-1": 46,
+            "lab-2-0": 33,
+            "lab-2-1": 51,
+            "lab-3-0": 61,
+            "lab-3-1": 25
+          },
+          "routes": [
+            [
+              0,
+              632,
+              0,
+              6
+            ],
+            [
+              21
+            ],
+            [
+              106,
+              0,
+              570,
+              0
+            ],
+            [
+              0,
+              668,
+              0,
+              0
+            ],
+            [
+              0,
+              165
+            ],
+            [
+              0,
+              688,
+              0,
+              0
+            ],
+            [
+              358,
+              0,
+              342,
+              0
+            ],
+            [
+              1,
+              0,
+              668,
+              0
+            ],
+            [
+              0,
+              676,
+              0,
+              0
+            ],
+            [],
+            [
+              15
+            ],
+            [
+              168,
+              0
+            ],
+            [
+              109,
+              0
+            ],
+            [
+              0,
+              43
+            ],
+            [
+              148,
+              0
+            ],
+            [
+              18
+            ],
+            [
+              0,
+              76
+            ],
+            [
+              55,
+              0
+            ],
+            [
+              0,
+              105
+            ],
+            [
+              0,
+              163
+            ],
+            [
+              88,
+              0
+            ],
+            [
+              146,
+              0
+            ],
+            [
+              4,
+              0,
+              644,
+              0
+            ],
+            [
+              0,
+              87
+            ],
+            [
+              0,
+              97
+            ],
+            [
+              0,
+              179
+            ],
+            [
+              146,
+              0
+            ],
+            [
+              0,
+              67
+            ],
+            [],
+            [],
+            [
+              0,
+              143
+            ],
+            [],
+            [
+              67,
+              0
+            ],
+            [],
+            [
+              13
+            ],
+            [
+              102,
+              0
+            ],
+            [
+              37
+            ],
+            [
+              80,
+              0
+            ],
+            [
+              23
+            ],
+            [
+              0,
+              51
+            ],
+            [],
+            [
+              53,
+              0
+            ],
+            [],
+            [
+              49,
+              0
+            ],
+            [
+              14
+            ],
+            [
+              0,
+              71
+            ],
+            [],
+            [],
+            [],
+            [
+              12
+            ],
+            [
+              24
+            ],
+            [],
+            [
+              13
+            ],
+            [
+              21
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              17
+            ],
+            [
+              12
+            ],
+            [
+              6
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "6ca234b818e8e9ddf9fd0b72188743e14f41beba7de872b5cc0323d9ada53519",
+        "audit_hash": "795f7ed9e8740e4b7f6df9b903590ac12406b6853ae9853cf0a65b23e7e46184",
+        "summary": {
+          "school_id": "wustl.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "evidence_type": "synthetic",
+          "N": 8220,
+          "K": 8092,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 118,
+            "assigned_demand_labels": 118,
+            "synthetic_memberships": 8745,
+            "double_major": 525,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1847,
+                "synthetic": 1847,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 167,
+                "synthetic": 167,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5843,
+                "synthetic": 5843,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 363,
+                "synthetic": 363,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 7809,
+            "room_lab_seats_upper": 8640,
+            "K_upper": 8220,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.39841490000253543,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 747,
+          "teachers": 392,
+          "rooms": 310,
+          "shared_teachers": 392,
+          "shared_rooms": 310,
+          "groups_below": 121,
+          "worst": {
+            "group": [
+              "major_year",
+              "wustl.edu/p/90764148308edeb4fc64",
+              "5"
+            ],
+            "N": 4,
+            "K": 2,
+            "threshold_met": false,
+            "reasons": {
+              "prerequisite": 2
+            }
+          },
+          "counts": {
+            "primary": 8092,
+            "no_time_compatible_bundle": 86,
+            "prerequisite": 42
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 8092,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "normal",
+            "added_rooms": 0,
+            "added_seats": 0,
+            "delay": 10,
+            "K_before": 7954,
+            "eligible_upper": 8178,
+            "groups_before": 235,
+            "lab_floor": 0,
+            "primary_before": 7365,
+            "sections_before": 738,
+            "rooms_before": 304,
+            "teachers_before": 388,
+            "original_ledger_hash": "55fb9c94e002d80059ca7c9ade495bafade4bdb0050e9d80c1afb58ac66f1dc0",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 138,
+            "groups_improved": 235,
+            "groups_rescued": 114,
+            "sharp_minimum_rooms": false,
+            "group_hash": "7e73d30ac14d34af21da2f3ec1b909177e4c1c371fb10a2b7769a2ffd9c6fbd4"
+          }
+        }
+      }
+    },
+    "combined": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "wustl.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "split": "development",
+          "source_hash": "00f064da2bace0a097491b2b7025f8f63607f6f93f4d8ad2e359062e3a53ac6f",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 8220,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "7a6612a9e97990c73f1474947f034fe909adf33eddc078f19a30885cf4e33d50",
+          "demand_hash": "331c381a2c4161c43ed990f5832a916eb8a995e91cc7e00df8912f0394136bf0",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 13,
+          "added_seats": 624,
+          "delay": 10
+        },
+        "reference_hash": "34682de0c5cb6734b78a8332eb165bb5f58813fa836be3075752a337c10d08ea"
+      },
+      "result": {
+        "log": {
+          "status": "FEASIBLE",
+          "groups": 90,
+          "route_vars": 115,
+          "sections": 20,
+          "compile_s": 0.022280099990894087,
+          "search_s": 15.004946700000001,
+          "conflicts": 51770,
+          "branches": 327042,
+          "K": 7824,
+          "preferred": 7824,
+          "objective": 2115199480846,
+          "objective_upper": 2115199480849.0
+        },
+        "timing": {
+          "prepare_s": 0.11493259998678695,
+          "solve_decode_s": 15.064519800012931,
+          "audit_s": 0.16907309999805875,
+          "total_s": 15.348525499997777,
+          "peak_mib": 131.84765625
+        },
+        "started_utc": "2026-12-20T10:04:05.586339+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 40,
+            "core-all-1": 40,
+            "lecture-0-0": 30,
+            "lecture-0-1": 9,
+            "lecture-1-0": 36,
+            "lecture-1-1": 4,
+            "lecture-2-0": 2,
+            "lecture-2-1": 37,
+            "lecture-3-0": 11,
+            "lecture-3-1": 30,
+            "elective-all-0": 80,
+            "elective-all-1": 77,
+            "lab-0-0": 62,
+            "lab-0-1": 17,
+            "lab-1-0": 75,
+            "lab-1-1": 7,
+            "lab-2-0": 4,
+            "lab-2-1": 77,
+            "lab-3-0": 22,
+            "lab-3-1": 62
+          },
+          "routes": [
+            [
+              0,
+              0,
+              0,
+              638
+            ],
+            [
+              21
+            ],
+            [
+              676,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              668,
+              0,
+              0
+            ],
+            [
+              165,
+              0
+            ],
+            [
+              0,
+              688,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              700,
+              0
+            ],
+            [
+              656,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              406,
+              0,
+              270
+            ],
+            [],
+            [
+              15
+            ],
+            [
+              18,
+              150
+            ],
+            [
+              71,
+              0
+            ],
+            [
+              0,
+              43
+            ],
+            [
+              0,
+              144
+            ],
+            [
+              18
+            ],
+            [
+              0,
+              73
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              97
+            ],
+            [
+              1,
+              162
+            ],
+            [
+              88,
+              0
+            ],
+            [
+              0,
+              146
+            ],
+            [
+              0,
+              0,
+              640,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              97
+            ],
+            [
+              0,
+              179
+            ],
+            [
+              0,
+              146
+            ],
+            [
+              0,
+              67
+            ],
+            [],
+            [],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              143,
+              0
+            ],
+            [],
+            [
+              53,
+              0
+            ],
+            [],
+            [
+              13
+            ],
+            [
+              102,
+              0
+            ],
+            [
+              0
+            ],
+            [
+              80,
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              51
+            ],
+            [],
+            [
+              42,
+              0
+            ],
+            [],
+            [
+              25,
+              0
+            ],
+            [
+              14
+            ],
+            [
+              0,
+              71
+            ],
+            [],
+            [],
+            [],
+            [
+              8
+            ],
+            [
+              24
+            ],
+            [],
+            [
+              21,
+              0
+            ],
+            [
+              13
+            ],
+            [
+              0
+            ],
+            [
+              12
+            ],
+            [
+              0
+            ],
+            [],
+            [
+              10,
+              0
+            ],
+            [
+              23,
+              0
+            ],
+            [
+              15
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              15
+            ],
+            [
+              12
+            ],
+            [
+              6
+            ],
+            [],
+            [],
+            [
+              11,
+              0
+            ],
+            [],
+            [
+              4,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "e8a3625064aa9a49cc9d3c1cc985ef379715675aed692104e8187a91bcbbd050",
+        "audit_hash": "f8b0a7a25cc64a8e594d6177e7ee664c2246db793fdd7ecf62d794a4d5253929",
+        "summary": {
+          "school_id": "wustl.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "evidence_type": "synthetic",
+          "N": 8220,
+          "K": 7824,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "development",
+            "modeled_labels": 118,
+            "assigned_demand_labels": 118,
+            "synthetic_memberships": 8745,
+            "double_major": 525,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1847,
+                "synthetic": 1847,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 167,
+                "synthetic": 167,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5843,
+                "synthetic": 5843,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 363,
+                "synthetic": 363,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "FEASIBLE",
+          "bounds": {
+            "target": 7809,
+            "room_lab_seats_upper": 7824,
+            "K_upper": 7824,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 15.348525499997777,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 722,
+          "teachers": 363,
+          "rooms": 283,
+          "shared_teachers": 363,
+          "shared_rooms": 283,
+          "groups_below": 355,
+          "worst": {
+            "group": [
+              "major_year",
+              "wustl.edu/p/17b5b92e0e5987a4f18c",
+              "5"
+            ],
+            "N": 4,
+            "K": 2,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 2
+            }
+          },
+          "counts": {
+            "primary": 7824,
+            "no_time_compatible_bundle": 86,
+            "compatible_not_selected": 268,
+            "prerequisite": 42
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 7824,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 13,
+            "added_seats": 624,
+            "delay": 10,
+            "K_before": 7200,
+            "eligible_upper": 8178,
+            "groups_before": 606,
+            "lab_floor": 13,
+            "primary_before": 7150,
+            "sections_before": 662,
+            "rooms_before": 259,
+            "teachers_before": 331,
+            "original_ledger_hash": "a44ce78d7c9a29831f3cc0d35c297fa1b9b4bd96e27cb383f96faf6a15903dbf",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 624,
+            "groups_improved": 523,
+            "groups_rescued": 251,
+            "sharp_minimum_rooms": true,
+            "group_hash": "9d575eb329c0a30bf7d8c5c7ac245eacad079a92d9c2f825e18e5e727463c0e4"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1744 @@
+{
+  "digest": "34371429cca01e0ea3d1b82e310090dd9f5efe0635bf844b8c9aa82c9a355317",
+  "arms": {
+    "room_floor": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "tufts.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "split": "transfer",
+          "source_hash": "3391fb7474345556ee8e4bdb84f76c806451aa59cea70c5fbe6f00152db2d8a6",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7126,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "6861aa30e349eb3a3ea65acd65d9a2b68ab9f587c22c04b05767ceaaac94d2bd",
+          "demand_hash": "39884497987e2895e456fd3dbac0e12e7ea6799d39fedac07d717acaa3b0fd0c",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 12,
+          "added_seats": 576,
+          "delay": 0
+        },
+        "reference_hash": "216caa0c6a4c85d5f3ea2e91c7a32355ffea8d9937918754991d8f564c7d407a"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 91,
+          "route_vars": 61,
+          "sections": 20,
+          "compile_s": 0.019236799998907372,
+          "search_s": 0.217673,
+          "conflicts": 412,
+          "branches": 8036,
+          "K": 6816,
+          "preferred": 6263,
+          "objective": 1384883926345,
+          "objective_upper": 1384883926345.0
+        },
+        "timing": {
+          "prepare_s": 0.11829830000351649,
+          "solve_decode_s": 0.27519919999758713,
+          "audit_s": 0.15184099999896716,
+          "total_s": 0.5453385000000708,
+          "peak_mib": 169.10546875
+        },
+        "started_utc": "2026-12-20T10:09:26.274782+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 35,
+            "core-all-1": 35,
+            "lecture-0-0": 17,
+            "lecture-0-1": 17,
+            "lecture-1-0": 17,
+            "lecture-1-1": 17,
+            "lecture-2-0": 18,
+            "lecture-2-1": 17,
+            "lecture-3-0": 17,
+            "lecture-3-1": 18,
+            "elective-all-0": 69,
+            "elective-all-1": 69,
+            "lab-0-0": 35,
+            "lab-0-1": 35,
+            "lab-1-0": 35,
+            "lab-1-1": 35,
+            "lab-2-0": 37,
+            "lab-2-1": 35,
+            "lab-3-0": 35,
+            "lab-3-1": 37
+          },
+          "routes": [
+            [
+              577,
+              0
+            ],
+            [
+              73
+            ],
+            [
+              53
+            ],
+            [
+              131
+            ],
+            [
+              598,
+              0
+            ],
+            [
+              52
+            ],
+            [
+              4,
+              566
+            ],
+            [
+              599,
+              0
+            ],
+            [
+              127
+            ],
+            [
+              36,
+              564
+            ],
+            [
+              2,
+              450
+            ],
+            [
+              143
+            ],
+            [
+              553,
+              0
+            ],
+            [
+              40,
+              538
+            ],
+            [
+              88
+            ],
+            [
+              121
+            ],
+            [
+              56,
+              81
+            ],
+            [
+              21
+            ],
+            [
+              141
+            ],
+            [
+              142
+            ],
+            [
+              14
+            ],
+            [
+              128
+            ],
+            [
+              77
+            ],
+            [
+              61
+            ],
+            [
+              46
+            ],
+            [
+              124
+            ],
+            [
+              16
+            ],
+            [
+              78
+            ],
+            [],
+            [
+              51
+            ],
+            [
+              14
+            ],
+            [
+              10
+            ],
+            [],
+            [
+              49
+            ],
+            [
+              52
+            ],
+            [
+              38
+            ],
+            [],
+            [
+              65
+            ],
+            [
+              36
+            ],
+            [],
+            [],
+            [
+              62
+            ],
+            [
+              22
+            ],
+            [
+              1,
+              20
+            ],
+            [],
+            [
+              14
+            ],
+            [
+              1
+            ],
+            [],
+            [
+              9
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              7
+            ],
+            [],
+            [
+              7
+            ],
+            [
+              19
+            ],
+            [],
+            [],
+            [
+              20
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              9
+            ],
+            [],
+            [],
+            [
+              0,
+              8
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              2,
+              0
+            ],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "74802a83f77f1cc2f0150165e9dd95ce45528b4a6d332a45be91b0dc4ad9bf0b",
+        "audit_hash": "a572f9a7754305330fe45ea172ba24f4f44966d70b980eacf7eb8d95a3bbdf5c",
+        "summary": {
+          "school_id": "tufts.edu",
+          "term": "2026-fall",
+          "scenario_id": "room_floor",
+          "evidence_type": "synthetic",
+          "N": 7126,
+          "K": 6816,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "transfer",
+            "modeled_labels": 83,
+            "assigned_demand_labels": 83,
+            "synthetic_memberships": 7539,
+            "double_major": 413,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1799,
+                "synthetic": 1799,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 124,
+                "synthetic": 124,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5138,
+                "synthetic": 5138,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 65,
+                "synthetic": 65,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 6770,
+            "room_lab_seats_upper": 6816,
+            "K_upper": 6816,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.5453385000000708,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 630,
+          "teachers": 315,
+          "rooms": 246,
+          "shared_teachers": 315,
+          "shared_rooms": 246,
+          "groups_below": 157,
+          "worst": {
+            "group": [
+              "major_year",
+              "tufts.edu/p/48e413b2c6478f230979",
+              "4"
+            ],
+            "N": 19,
+            "K": 14,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 5
+            }
+          },
+          "counts": {
+            "primary": 6263,
+            "alternative": 553,
+            "no_time_compatible_bundle": 215,
+            "compatible_not_selected": 54,
+            "prerequisite": 41
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 6263,
+          "alternatives": 553,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 12,
+            "added_seats": 576,
+            "delay": 0,
+            "K_before": 6240,
+            "eligible_upper": 7085,
+            "groups_before": 420,
+            "lab_floor": 12,
+            "primary_before": 6213,
+            "sections_before": 577,
+            "rooms_before": 226,
+            "teachers_before": 289,
+            "original_ledger_hash": "4d33fb99eea89d86e39a28d7a459ac906264011cc87c4150fdcc72cb1cef65bf",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 576,
+            "groups_improved": 419,
+            "groups_rescued": 263,
+            "sharp_minimum_rooms": true,
+            "group_hash": "74f84355093dd528e89af8a81c23eb396ae55396913df829a601a817c3f02218"
+          }
+        }
+      }
+    },
+    "one_short": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "tufts.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "split": "transfer",
+          "source_hash": "3391fb7474345556ee8e4bdb84f76c806451aa59cea70c5fbe6f00152db2d8a6",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7126,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "2db377a3836c3159f097f7469004efdbbd8f01a8f0a929ade411e55238ca6879",
+          "demand_hash": "39884497987e2895e456fd3dbac0e12e7ea6799d39fedac07d717acaa3b0fd0c",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 11,
+          "added_seats": 528,
+          "delay": 0
+        },
+        "reference_hash": "216caa0c6a4c85d5f3ea2e91c7a32355ffea8d9937918754991d8f564c7d407a"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 91,
+          "route_vars": 61,
+          "sections": 20,
+          "compile_s": 0.015657399999327026,
+          "search_s": 0.10541750000000001,
+          "conflicts": 195,
+          "branches": 4438,
+          "K": 6768,
+          "preferred": 6287,
+          "objective": 1375133163991,
+          "objective_upper": 1375133163991.0
+        },
+        "timing": {
+          "prepare_s": 0.10343119999743067,
+          "solve_decode_s": 0.15783290000399575,
+          "audit_s": 0.15730710000207182,
+          "total_s": 0.41857120000349823,
+          "peak_mib": 169.10546875
+        },
+        "started_utc": "2026-12-20T10:09:27.182414+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 34,
+            "core-all-1": 34,
+            "lecture-0-0": 17,
+            "lecture-0-1": 17,
+            "lecture-1-0": 18,
+            "lecture-1-1": 16,
+            "lecture-2-0": 17,
+            "lecture-2-1": 18,
+            "lecture-3-0": 17,
+            "lecture-3-1": 18,
+            "elective-all-0": 68,
+            "elective-all-1": 68,
+            "lab-0-0": 35,
+            "lab-0-1": 35,
+            "lab-1-0": 37,
+            "lab-1-1": 32,
+            "lab-2-0": 35,
+            "lab-2-1": 37,
+            "lab-3-0": 34,
+            "lab-3-1": 37
+          },
+          "routes": [
+            [
+              577,
+              0
+            ],
+            [
+              73
+            ],
+            [
+              53
+            ],
+            [
+              131
+            ],
+            [
+              598,
+              0
+            ],
+            [
+              52
+            ],
+            [
+              4,
+              566
+            ],
+            [
+              599,
+              0
+            ],
+            [
+              127
+            ],
+            [
+              4,
+              596
+            ],
+            [
+              10,
+              442
+            ],
+            [
+              143
+            ],
+            [
+              553,
+              0
+            ],
+            [
+              89,
+              489
+            ],
+            [
+              88
+            ],
+            [
+              121
+            ],
+            [
+              0,
+              137
+            ],
+            [
+              21
+            ],
+            [
+              141
+            ],
+            [
+              142
+            ],
+            [
+              14
+            ],
+            [
+              128
+            ],
+            [
+              77
+            ],
+            [
+              37
+            ],
+            [
+              46
+            ],
+            [
+              124
+            ],
+            [
+              16
+            ],
+            [
+              78
+            ],
+            [],
+            [
+              51
+            ],
+            [
+              14
+            ],
+            [
+              10
+            ],
+            [],
+            [
+              49
+            ],
+            [
+              52
+            ],
+            [
+              38
+            ],
+            [],
+            [
+              65
+            ],
+            [
+              36
+            ],
+            [],
+            [],
+            [
+              38
+            ],
+            [
+              22
+            ],
+            [
+              0,
+              21
+            ],
+            [],
+            [
+              14
+            ],
+            [
+              1
+            ],
+            [],
+            [
+              9
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              7
+            ],
+            [],
+            [
+              7
+            ],
+            [
+              19
+            ],
+            [],
+            [],
+            [
+              20
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              9
+            ],
+            [],
+            [],
+            [
+              8,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              2,
+              0
+            ],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "744415e3b02827cac4cb2907af5450274a590f560fc67228062400cc70bc8461",
+        "audit_hash": "37669624ded0bbf12b02353f909395ea1373b231da69e68e535ea76af4ac3d62",
+        "summary": {
+          "school_id": "tufts.edu",
+          "term": "2026-fall",
+          "scenario_id": "one_short",
+          "evidence_type": "synthetic",
+          "N": 7126,
+          "K": 6768,
+          "threshold_met": false,
+          "pass_95": null,
+          "status": "below_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "transfer",
+            "modeled_labels": 83,
+            "assigned_demand_labels": 83,
+            "synthetic_memberships": 7539,
+            "double_major": 413,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1799,
+                "synthetic": 1799,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 124,
+                "synthetic": 124,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5138,
+                "synthetic": 5138,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 65,
+                "synthetic": 65,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 6770,
+            "room_lab_seats_upper": 6768,
+            "K_upper": 6768,
+            "below_95_proved_by_rooms": true,
+            "minimum_additional_lab_seats_lower_bound": 2,
+            "minimum_additional_lab_sections_lower_bound": 1,
+            "minimum_additional_lab_rooms_lower_bound": 1
+          },
+          "runtime_s": 0.41857120000349823,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 624,
+          "teachers": 312,
+          "rooms": 244,
+          "shared_teachers": 312,
+          "shared_rooms": 244,
+          "groups_below": 201,
+          "worst": {
+            "group": [
+              "major_year",
+              "tufts.edu/p/8a39ab6f201ac8a88ca2",
+              "5"
+            ],
+            "N": 5,
+            "K": 3,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 2
+            }
+          },
+          "counts": {
+            "primary": 6287,
+            "alternative": 481,
+            "no_time_compatible_bundle": 215,
+            "compatible_not_selected": 102,
+            "prerequisite": 41
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 6287,
+          "alternatives": 481,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 11,
+            "added_seats": 528,
+            "delay": 0,
+            "K_before": 6240,
+            "eligible_upper": 7085,
+            "groups_before": 420,
+            "lab_floor": 12,
+            "primary_before": 6213,
+            "sections_before": 577,
+            "rooms_before": 226,
+            "teachers_before": 289,
+            "original_ledger_hash": "4d33fb99eea89d86e39a28d7a459ac906264011cc87c4150fdcc72cb1cef65bf",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 528,
+            "groups_improved": 407,
+            "groups_rescued": 219,
+            "sharp_minimum_rooms": false,
+            "group_hash": "0afec4a40fb6bfed7041c5863ea489cd188c45eb049aa3a7cd7eacdbe041fb43"
+          }
+        }
+      }
+    },
+    "delay": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "tufts.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "split": "transfer",
+          "source_hash": "3391fb7474345556ee8e4bdb84f76c806451aa59cea70c5fbe6f00152db2d8a6",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7126,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "38024606e09cdfe6b8907eb9f0edeaec4026d82a163c90b97766706166b17137",
+          "demand_hash": "39884497987e2895e456fd3dbac0e12e7ea6799d39fedac07d717acaa3b0fd0c",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "normal",
+          "added_rooms": 0,
+          "added_seats": 0,
+          "delay": 10
+        },
+        "reference_hash": "ccc28fc19e306f4e93ac6a35c577f5915efbc050ddd14c10dac3f7e0d1c80548"
+      },
+      "result": {
+        "log": {
+          "status": "OPTIMAL",
+          "groups": 82,
+          "route_vars": 96,
+          "sections": 20,
+          "compile_s": 0.018367299999226816,
+          "search_s": 0.19563080000000002,
+          "conflicts": 727,
+          "branches": 9293,
+          "K": 7008,
+          "preferred": 7008,
+          "objective": 1423910948473,
+          "objective_upper": 1423910948473.0
+        },
+        "timing": {
+          "prepare_s": 0.10548870000638999,
+          "solve_decode_s": 0.2564187999960268,
+          "audit_s": 0.1522086000040872,
+          "total_s": 0.514116100006504,
+          "peak_mib": 169.10546875
+        },
+        "started_utc": "2026-12-20T10:09:27.965350+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 35,
+            "core-all-1": 36,
+            "lecture-0-0": 26,
+            "lecture-0-1": 9,
+            "lecture-1-0": 3,
+            "lecture-1-1": 32,
+            "lecture-2-0": 10,
+            "lecture-2-1": 26,
+            "lecture-3-0": 30,
+            "lecture-3-1": 6,
+            "elective-all-0": 71,
+            "elective-all-1": 70,
+            "lab-0-0": 54,
+            "lab-0-1": 19,
+            "lab-1-0": 6,
+            "lab-1-1": 66,
+            "lab-2-0": 20,
+            "lab-2-1": 54,
+            "lab-3-0": 62,
+            "lab-3-1": 12
+          },
+          "routes": [
+            [
+              0,
+              567,
+              0,
+              10
+            ],
+            [
+              73,
+              0
+            ],
+            [
+              53,
+              0
+            ],
+            [
+              24,
+              107
+            ],
+            [
+              0,
+              189,
+              0,
+              409
+            ],
+            [
+              0,
+              76
+            ],
+            [
+              568,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              599,
+              0,
+              0
+            ],
+            [
+              20,
+              107
+            ],
+            [
+              608,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              589,
+              0
+            ],
+            [
+              0,
+              143
+            ],
+            [
+              0,
+              0,
+              0,
+              555
+            ],
+            [
+              0,
+              0,
+              599,
+              0
+            ],
+            [
+              88,
+              0
+            ],
+            [
+              0,
+              121
+            ],
+            [
+              21
+            ],
+            [
+              141,
+              0
+            ],
+            [
+              142,
+              0
+            ],
+            [
+              14
+            ],
+            [
+              34,
+              94
+            ],
+            [
+              77,
+              0
+            ],
+            [
+              0,
+              73
+            ],
+            [
+              0,
+              46
+            ],
+            [
+              56,
+              68
+            ],
+            [
+              23
+            ],
+            [
+              92,
+              0
+            ],
+            [
+              27
+            ],
+            [
+              0,
+              51
+            ],
+            [
+              10
+            ],
+            [
+              27
+            ],
+            [
+              0,
+              49
+            ],
+            [
+              0,
+              52
+            ],
+            [
+              45,
+              0
+            ],
+            [],
+            [
+              0,
+              73
+            ],
+            [
+              37,
+              0
+            ],
+            [],
+            [],
+            [
+              0,
+              72
+            ],
+            [
+              22
+            ],
+            [],
+            [
+              14
+            ],
+            [
+              7
+            ],
+            [
+              9
+            ],
+            [],
+            [
+              25
+            ],
+            [
+              13
+            ],
+            [
+              15
+            ],
+            [],
+            [
+              39,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              11
+            ],
+            [
+              13
+            ],
+            [],
+            [
+              9
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "328afb7d63cda2c3d10b101807bac70cf8c963a447d90df2ece52673c129a606",
+        "audit_hash": "a99aa9bd3eec4fc369c39463c1e212e0b4f2a9ee9343b8123166baa06e813001",
+        "summary": {
+          "school_id": "tufts.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "evidence_type": "synthetic",
+          "N": 7126,
+          "K": 7008,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "transfer",
+            "modeled_labels": 83,
+            "assigned_demand_labels": 83,
+            "synthetic_memberships": 7539,
+            "double_major": 413,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1799,
+                "synthetic": 1799,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 124,
+                "synthetic": 124,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5138,
+                "synthetic": 5138,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 65,
+                "synthetic": 65,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 6770,
+            "room_lab_seats_upper": 7488,
+            "K_upper": 7126,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 0.514116100006504,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 647,
+          "teachers": 331,
+          "rooms": 260,
+          "shared_teachers": 331,
+          "shared_rooms": 260,
+          "groups_below": 47,
+          "worst": {
+            "group": [
+              "major_year",
+              "tufts.edu/p/07e2de07c6d146850c75",
+              "5"
+            ],
+            "N": 5,
+            "K": 4,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 1
+            }
+          },
+          "counts": {
+            "primary": 7008,
+            "no_time_compatible_bundle": 77,
+            "prerequisite": 41
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 7008,
+          "alternatives": 0,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "normal",
+            "added_rooms": 0,
+            "added_seats": 0,
+            "delay": 10,
+            "K_before": 6870,
+            "eligible_upper": 7085,
+            "groups_before": 120,
+            "lab_floor": 0,
+            "primary_before": 6402,
+            "sections_before": 640,
+            "rooms_before": 263,
+            "teachers_before": 336,
+            "original_ledger_hash": "be76ec51d4ab5fbd4189035cfa249270363f87f2f051070d8a1c84cfd7ef0e05",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 138,
+            "groups_improved": 213,
+            "groups_rescued": 73,
+            "sharp_minimum_rooms": false,
+            "group_hash": "02155d753e8ce1ccffeb0d16a332102efff3ca6a7cc2412ba0ca1811af8381ea"
+          }
+        }
+      }
+    },
+    "combined": {
+      "registration": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "7a381a8e614b2a3afec2979aa5275d313f2454bf0f493aa8ae9c5fa268aa6874",
+          "commit": "b9dd6b1f3d8159644abfe7ab76843169f8f1a393",
+          "dirty": false
+        },
+        "manifest": {
+          "schema": "scale-roster-v1",
+          "evidence_type": "synthetic",
+          "school_id": "tufts.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "split": "transfer",
+          "source_hash": "3391fb7474345556ee8e4bdb84f76c806451aa59cea70c5fbe6f00152db2d8a6",
+          "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+          "N": 7126,
+          "K": null,
+          "actual_N": null,
+          "pass_95": null,
+          "input_hash": "484538aecfebade343e5358a346c49f843fddcb4d0c385291c0faf26956b4760",
+          "demand_hash": "39884497987e2895e456fd3dbac0e12e7ea6799d39fedac07d717acaa3b0fd0c",
+          "limits": {
+            "search_seconds": 15,
+            "total_seconds": 45,
+            "memory_mib": 768,
+            "workers": 1
+          },
+          "seed": 260921
+        },
+        "control": {
+          "study": "scale-redesign-v1",
+          "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+          "source": "lab_tight",
+          "added_rooms": 12,
+          "added_seats": 576,
+          "delay": 10
+        },
+        "reference_hash": "216caa0c6a4c85d5f3ea2e91c7a32355ffea8d9937918754991d8f564c7d407a"
+      },
+      "result": {
+        "log": {
+          "status": "FEASIBLE",
+          "groups": 91,
+          "route_vars": 121,
+          "sections": 20,
+          "compile_s": 0.02194930000405293,
+          "search_s": 15.045781700000001,
+          "conflicts": 49813,
+          "branches": 207156,
+          "K": 6816,
+          "preferred": 6810,
+          "objective": 1384899518578,
+          "objective_upper": 1384899689613.0
+        },
+        "timing": {
+          "prepare_s": 0.10315840000112075,
+          "solve_decode_s": 15.1055680999998,
+          "audit_s": 0.10908619999827351,
+          "total_s": 15.317812699999195,
+          "peak_mib": 169.10546875
+        },
+        "started_utc": "2026-12-20T10:09:28.782002+00:00",
+        "certificate": {
+          "pools": {
+            "core-all-0": 35,
+            "core-all-1": 35,
+            "lecture-0-0": 19,
+            "lecture-0-1": 17,
+            "lecture-1-0": 16,
+            "lecture-1-1": 18,
+            "lecture-2-0": 14,
+            "lecture-2-1": 21,
+            "lecture-3-0": 21,
+            "lecture-3-1": 14,
+            "elective-all-0": 70,
+            "elective-all-1": 68,
+            "lab-0-0": 38,
+            "lab-0-1": 34,
+            "lab-1-0": 32,
+            "lab-1-1": 36,
+            "lab-2-0": 29,
+            "lab-2-1": 43,
+            "lab-3-0": 43,
+            "lab-3-1": 29
+          },
+          "routes": [
+            [
+              0,
+              49,
+              0,
+              528
+            ],
+            [
+              73,
+              0
+            ],
+            [
+              53,
+              0
+            ],
+            [
+              93,
+              38
+            ],
+            [
+              0,
+              528,
+              0,
+              70
+            ],
+            [
+              0,
+              76
+            ],
+            [
+              551,
+              0,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              599
+            ],
+            [
+              127,
+              0
+            ],
+            [
+              600,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              452,
+              0
+            ],
+            [
+              143,
+              0
+            ],
+            [
+              0,
+              553,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              578,
+              0
+            ],
+            [
+              88,
+              0
+            ],
+            [
+              0,
+              121
+            ],
+            [
+              91,
+              0,
+              44,
+              0
+            ],
+            [
+              21
+            ],
+            [
+              141,
+              0
+            ],
+            [
+              0,
+              142
+            ],
+            [
+              14
+            ],
+            [
+              0,
+              128
+            ],
+            [
+              77,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              0,
+              46
+            ],
+            [
+              124,
+              0
+            ],
+            [
+              16
+            ],
+            [
+              78,
+              0
+            ],
+            [
+              21
+            ],
+            [
+              0,
+              51
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              10
+            ],
+            [
+              27
+            ],
+            [
+              0,
+              49
+            ],
+            [
+              0,
+              52
+            ],
+            [
+              0,
+              0
+            ],
+            [],
+            [
+              0,
+              73
+            ],
+            [
+              36,
+              0
+            ],
+            [],
+            [],
+            [
+              0,
+              69
+            ],
+            [
+              22
+            ],
+            [
+              0,
+              0,
+              21,
+              0
+            ],
+            [],
+            [
+              14
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              7
+            ],
+            [
+              9
+            ],
+            [],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              7
+            ],
+            [],
+            [
+              7,
+              0
+            ],
+            [
+              19,
+              0
+            ],
+            [],
+            [],
+            [
+              17,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              11
+            ],
+            [
+              13
+            ],
+            [],
+            [
+              9
+            ],
+            [],
+            [],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "plan_hash": "c7dec297bf5b3b98f3411518332ffa736f0a226efcb006c60f943d317f4e4b4b",
+        "audit_hash": "00c0cc92027f44f0d4eeb1d0cef6efa2a27427eeffdd58874648d5edd40d81d7",
+        "summary": {
+          "school_id": "tufts.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "evidence_type": "synthetic",
+          "N": 7126,
+          "K": 6816,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "transfer",
+            "modeled_labels": 83,
+            "assigned_demand_labels": 83,
+            "synthetic_memberships": 7539,
+            "double_major": 413,
+            "strata": {
+              "first_time": {
+                "observed_2024": 1799,
+                "synthetic": 1799,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 124,
+                "synthetic": 124,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 5138,
+                "synthetic": 5138,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 65,
+                "synthetic": 65,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "FEASIBLE",
+          "bounds": {
+            "target": 6770,
+            "room_lab_seats_upper": 6816,
+            "K_upper": 6816,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 15.317812699999195,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 632,
+          "teachers": 317,
+          "rooms": 247,
+          "shared_teachers": 317,
+          "shared_rooms": 247,
+          "groups_below": 162,
+          "worst": {
+            "group": [
+              "major_year",
+              "tufts.edu/p/b0b4110971e52ba9c563",
+              "5"
+            ],
+            "N": 4,
+            "K": 3,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 1
+            }
+          },
+          "counts": {
+            "primary": 6810,
+            "alternative": 6,
+            "compatible_not_selected": 192,
+            "no_time_compatible_bundle": 77,
+            "prerequisite": 41
+          },
+          "student_load_p95": 210,
+          "instructor_load_p95": 90,
+          "preferred": 6810,
+          "alternatives": 6,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 12,
+            "added_seats": 576,
+            "delay": 10,
+            "K_before": 6240,
+            "eligible_upper": 7085,
+            "groups_before": 420,
+            "lab_floor": 12,
+            "primary_before": 6213,
+            "sections_before": 577,
+            "rooms_before": 226,
+            "teachers_before": 289,
+            "original_ledger_hash": "4d33fb99eea89d86e39a28d7a459ac906264011cc87c4150fdcc72cb1cef65bf",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 576,
+            "groups_improved": 411,
+            "groups_rescued": 258,
+            "sharp_minimum_rooms": true,
+            "group_hash": "03641719e7cdc1b011dba62de56d4122804ebf0923e72dc5b5dfb167359f9ef4"
+          }
+        }
+      }
+    }
+  }
+}

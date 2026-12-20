@@ -31,6 +31,9 @@ from .census.faculty_detail import progress_rows as faculty_sources
 from .policies.conflict_rules import records as conflict_cards
 from .policies.berkeley import summarize as berkeley_summary
 from .policies.quarter import summarize as quarter_summary
+from .policies.northwestern import summarize as northwestern_summary
+from .policies.evidence_index import progress_rows as offering_index
+from .catalogs.pathways.combined.coverage import progress_rows as linked_curricula
 from .trials.readiness import progress_rows as preparedness
 
 BASE = Path(__file__).resolve().parent
@@ -150,6 +153,14 @@ def records():
     for raw in timed_evidence():
         yield row(**raw)
     for raw in travel_evidence():
+        yield row(**raw)
+    yield row(school_id="northwestern.edu",term="2026-fall",scenario_id="department_program_links",
+              run_id="northwestern-5040-v1",evidence_type="real_partial",coverage=northwestern_summary(),
+              status="reference_only",blocker="incomplete_clock_and_eligibility",
+              artifact_path="university/policies/NORTHWESTERN.md")
+    for raw in offering_index():
+        yield row(**raw)
+    for raw in linked_curricula():
         yield row(**raw)
     rice=rice_summary()
     yield row(school_id=rice["school_id"],term=rice["term"],scenario_id="public_mixed_offerings",
