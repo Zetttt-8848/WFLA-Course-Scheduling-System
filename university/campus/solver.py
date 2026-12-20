@@ -244,12 +244,14 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
     cost_people=0
     student_peak=model.new_int_var(0,14400,"student maximum") if balanced else None
     routes_total=0
+    potential=defaultdict(list)
     for members in inst.groups(expand=expand,preserve=preserve,affected=affected,match_before=inst.match_before):
         uid=members[0]
         person=inst.people[uid]
         size=len(members)
         paths=[]
         good=[]
+        offers=[]
         for route in inst.routes(uid,must_complete=uid in preserve,partial=partial):
             routes_total+=1
             if routes_total>max_routes:
@@ -260,6 +262,13 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
                 usage[x.sec].append((person.get("tags",[]),v))
             if route.complete:
                 good.append(v)
+                if inst.readiness:
+                    offer=model.new_bool_var("prospective full package")
+                    for x in route.choices:
+                        model.add(offer<=opened[x.key])
+                        potential[x.sec].append((person.get("tags",[]),offer))
+                    inst.offers.append((uid,offer,route))
+                    offers.append(offer)
             if balanced and route.choices:
                 peak,cost=_student_cost(person,route)
                 if peak:
@@ -278,6 +287,8 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
             paths.append((v,route))
         if inst.match_before:
             reassignments.extend(matching_costs(model,members,paths,inst.before["assignments"]))
+        if offers:
+            model.add(sum(offers)<=1)
         model.add(sum(v for v,r in paths)==size)
         served=sum(good)
         grouped.append((members,paths))
@@ -291,6 +302,11 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
                 floor_counts[key].append((size,served))
         cost_people+=size
     _seats(model,inst,opened,usage)
+    if inst.readiness:
+        # The original N alone must satisfy minimum sizes, reservations and
+        # shared ceilings. A second ledger checks simultaneous spare seats.
+        extended=defaultdict(list,{sid:usage[sid]+potential[sid] for sid in inst.sections})
+        _seats(model,inst,opened,extended)
     if retain:
         model.add(sum(complete)<=_forced_capacity_bound(inst))
     stages.append(("full_students",-sum(complete)))
@@ -298,6 +314,8 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
         stages.append(("graduating",-sum(graduating)))
     if obligatory:
         stages.append(("mandatory_units",-sum(obligatory)))
+    if inst.readiness:
+        stages.append(("spare_full_baskets",-sum(v for u,v,r in inst.offers)))
     if affected_complete:
         stages.append(("recovered",-sum(affected_complete)))
     if inst.before:
@@ -356,6 +374,12 @@ def _decode(inst,solver,opened,grouped):
     return {"input_hash":digest(inst.raw),"open":selected,"assignments":assignments}
 
 
+def _prospects(inst,engine):
+    if not inst.readiness:
+        return {}
+    return {"spare":{u:r.allocation for u,v,r in inst.offers if engine.value(v)}}
+
+
 class _Incumbents(cp_model.CpSolverSolutionCallback):
     """Keep whole, time-stamped, independently auditable plans during search."""
     def __init__(self,inst,opened,grouped,log,start,deadline):
@@ -369,18 +393,19 @@ class _Incumbents(cp_model.CpSolverSolutionCallback):
             self.stop_search()
             return
         p=_decode(self.inst,self,self.opened,self.grouped)
+        extra=_prospects(self.inst,self)
         now=monotonic()
         if now>self.deadline:
             self.stop_search()
             return
         self.count+=1
-        self.log.update(plan=p,candidate_s=now-self.start,status="FEASIBLE")
+        self.log.update(plan=p,candidate_s=now-self.start,status="FEASIBLE",**extra)
 
 
 def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
           before=None,fixed=None,locked_people=(),preserve=(),affected=(),
           weights=(1,1),expand=False,max_routes=120000,partial=True,change_ceiling=None,
-          retain=False,match_before=False):
+          retain=False,match_before=False,readiness=False):
     """Return one complete witness and a log. A timeout is not an infeasibility claim."""
     start=monotonic()
     deadline=start+seconds
@@ -398,6 +423,10 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         if before is None or mode not in ("coverage","balanced"):
             raise Invalid("Matching requires a previous allocation and a joint mode")
         log["package_matching"]=True
+    if readiness:
+        if before is not None or mode!="balanced" or affected or expand or doc.get("history"):
+            raise Invalid("Readiness requires a new balanced schedule without frozen incident history")
+        log["readiness"]=True
     if tuple(weights) not in ((1,1),(2,1),(1,2)):
         raise Invalid("Unregistered or nonpositive comfort weights")
     if mode=="decomposed":
@@ -414,6 +443,8 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
     try:
         inst=Instance(doc,before=before,fixed=fixed,locked_people=locked_people,deadline=deadline)
         inst.match_before=match_before
+        inst.readiness=readiness
+        inst.offers=[]
         if ((set(preserve)|set(affected)|set(locked_people))-inst.people.keys() or
                 set(fixed or {})-inst.sections.keys() or locked_people and not before):
             raise Invalid("Unknown or invalid repair scope")
@@ -454,10 +485,11 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
                 break
             phase.update(value=engine.value(objective),bound=engine.best_objective_bound)
             plan=_decode(inst,engine,opened,grouped)
+            extra=_prospects(inst,engine)
             elapsed=monotonic()-start
             if elapsed>seconds:
                 raise TimeoutError("decode exceeded budget")
-            log.update(plan=plan,candidate_s=elapsed,status="FEASIBLE")
+            log.update(plan=plan,candidate_s=elapsed,status="FEASIBLE",**extra)
             if status!=cp_model.OPTIMAL:
                 break
             model.add(objective==phase["value"])
@@ -467,6 +499,8 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
             for _,paths in grouped:
                 for v,_ in paths:
                     model.add_hint(v,engine.value(v))
+            for u,v,r in inst.offers:
+                model.add_hint(v,engine.value(v))
         else:
             log.update(status="OPTIMAL",complete_search=True)
     except TimeoutError as exc:

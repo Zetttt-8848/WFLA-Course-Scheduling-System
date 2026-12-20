@@ -30,6 +30,8 @@ from .scale.intervene import progress_rows as redesign_scale
 from .census.faculty_detail import progress_rows as faculty_sources
 from .policies.conflict_rules import records as conflict_cards
 from .policies.berkeley import summarize as berkeley_summary
+from .policies.quarter import summarize as quarter_summary
+from .trials.readiness import progress_rows as preparedness
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -51,6 +53,16 @@ def historic():
 
 
 def supplements():
+    for key in ("ucla.edu","dartmouth.edu"):
+        yield row(school_id=key,term="2026-fall",scenario_id="quarter_offerings",run_id="quarter-20261220",
+                  evidence_type="real_partial",coverage=quarter_summary(key),status="reference_only",
+                  blocker="unknown_section_dates_and_individual_eligibility",artifact_path="university/policies/QUARTER.md")
+    source=BASE/"catalogs"/"pathways"/"samueli"/"data"/"coverage.json"
+    eng=json.loads(source.read_text("utf-8"))
+    yield row(school_id=eng["school_id"],term=eng["offering_cycle"],
+              scenario_id="curriculum_tentative_check",run_id=eng["schema"],evidence_type="real_partial",
+              coverage={k:v for k,v in eng.items() if type(v) is int},status="reference_only",
+              blocker="sample_plans_and_tentative_offerings_only",artifact_path=source.relative_to(BASE.parent).as_posix())
     boston=BASE/"catalogs"/"pathways"/"boston"/"data"/"coverage.json"
     catalog=json.loads(boston.read_text("utf-8"))
     yield row(school_id=catalog["school_id"],term=catalog["catalog_heading"],
@@ -179,6 +191,8 @@ def records():
     for raw in redesign_scale():
         yield row(**raw)
     for raw in faculty_sources():
+        yield row(**raw)
+    for raw in preparedness():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():

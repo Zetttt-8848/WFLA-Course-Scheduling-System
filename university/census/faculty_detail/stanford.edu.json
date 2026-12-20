@@ -1,0 +1,253 @@
+{
+  "school_id": "stanford.edu",
+  "methodology": {
+    "school": "https://irds.stanford.edu/data-findings/professoriate-faculty-school",
+    "tenure": "https://irds.stanford.edu/data-findings/professoriate-faculty-tenure-status"
+  },
+  "unit": "Professoriate headcount, September 1, primary appointment",
+  "sources": {
+    "school": {
+      "url": "https://tableau.stanford.edu/t/IRDS/views/Faculty/ProfessoriateFacultybySchool.pdf?:showVizHome=no",
+      "accessed_utc": "2026-12-20",
+      "bytes": 206073,
+      "observed_sha256": "aa2c67e29a4a1ce1d82043b63dcf318363d91dc9422d7334e58c662effeb2b70",
+      "selected_sha256": "95d7c01e24a162c31b9456ef411bb04ca4af2e5b3da76d1d72f069487361cde0"
+    },
+    "tenure": {
+      "url": "https://tableau.stanford.edu/t/IRDS/views/Faculty/ProfessoriateFacultybyTenureStatus.pdf?:showVizHome=no",
+      "accessed_utc": "2026-12-20",
+      "bytes": 182683,
+      "observed_sha256": "368aff8114e2dc9b88afa6e790d1df38d1dc42b6f9128e5d802b2694e3d44010",
+      "selected_sha256": "eb4f3b5c163e3e0d14e2d87a2697d45b1911b6456433c9a73123941aa2c16949"
+    }
+  },
+  "columns": {
+    "school": [
+      "Earth",
+      "Sustainability",
+      "Engineering",
+      "Business",
+      "Education",
+      "Law",
+      "Humanities & Sciences",
+      "Medicine",
+      "Other",
+      "Total"
+    ],
+    "tenure": [
+      "Tenure Line, Tenured",
+      "Tenure Line, Not Tenured",
+      "Other",
+      "University Medical Line",
+      "Total"
+    ]
+  },
+  "facts": {
+    "school": {
+      "2016-17": [
+        58,
+        null,
+        257,
+        123,
+        59,
+        64,
+        581,
+        1004,
+        54,
+        2180
+      ],
+      "2017-18": [
+        59,
+        null,
+        261,
+        124,
+        59,
+        63,
+        578,
+        1045,
+        55,
+        2219
+      ],
+      "2018-19": [
+        59,
+        null,
+        263,
+        123,
+        51,
+        66,
+        575,
+        1073,
+        55,
+        2240
+      ],
+      "2019-20": [
+        64,
+        null,
+        267,
+        124,
+        54,
+        64,
+        588,
+        1086,
+        51,
+        2275
+      ],
+      "2020-21": [
+        65,
+        null,
+        274,
+        119,
+        55,
+        64,
+        583,
+        1089,
+        54,
+        2279
+      ],
+      "2021-22": [
+        65,
+        null,
+        268,
+        118,
+        56,
+        62,
+        575,
+        1116,
+        52,
+        2287
+      ],
+      "2022-23": [
+        null,
+        105,
+        276,
+        120,
+        55,
+        61,
+        563,
+        1129,
+        54,
+        2304
+      ],
+      "2023-24": [
+        null,
+        106,
+        268,
+        129,
+        58,
+        63,
+        561,
+        1144,
+        53,
+        2323
+      ],
+      "2024-25": [
+        null,
+        108,
+        270,
+        126,
+        60,
+        65,
+        558,
+        1159,
+        58,
+        2345
+      ],
+      "2025-26": [
+        null,
+        116,
+        274,
+        125,
+        61,
+        68,
+        563,
+        1188,
+        65,
+        2402
+      ]
+    },
+    "tenure": {
+      "2016-17": [
+        1175,
+        339,
+        148,
+        518,
+        2180
+      ],
+      "2017-18": [
+        1182,
+        342,
+        147,
+        548,
+        2219
+      ],
+      "2018-19": [
+        1189,
+        349,
+        147,
+        555,
+        2240
+      ],
+      "2019-20": [
+        1201,
+        354,
+        149,
+        571,
+        2275
+      ],
+      "2020-21": [
+        1225,
+        336,
+        151,
+        567,
+        2279
+      ],
+      "2021-22": [
+        1236,
+        316,
+        141,
+        594,
+        2287
+      ],
+      "2022-23": [
+        1250,
+        315,
+        143,
+        596,
+        2304
+      ],
+      "2023-24": [
+        1258,
+        320,
+        152,
+        593,
+        2323
+      ],
+      "2024-25": [
+        1263,
+        321,
+        154,
+        607,
+        2345
+      ],
+      "2025-26": [
+        1269,
+        357,
+        155,
+        621,
+        2402
+      ]
+    }
+  },
+  "school_sum_minus_distinct": {
+    "2016-17": 20,
+    "2017-18": 25,
+    "2018-19": 25,
+    "2019-20": 23,
+    "2020-21": 24,
+    "2021-22": 25,
+    "2022-23": 59,
+    "2023-24": 59,
+    "2024-25": 59,
+    "2025-26": 58
+  }
+}

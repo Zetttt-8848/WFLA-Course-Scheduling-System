@@ -99,3 +99,24 @@ python -B -m university.census.faculty_detail.mit <folder>
 [yale.edu.json](yale.edu.json) 中 facts 的 W054-CSV 有 723 个原始数值，W055-CSV 有 313 个。每行前 3 项为学院、分部、明细，空字符串保留该级未细分状态。后七项按 columns 对应 Ladder 的 Tenured、Term、Continuing，Non-Ladder 和 Visiting 各自的 Instructional、Research。未出现该类组合时保留 null。W054-PDF 依次列三个大类和总计。W055-PDF 在上述七列中每个大类后插入小计，末项为全校合计。reconciliation 给出共同分组和复核结果。W054 将工程各单位合到学院，FAS 跨学科分部拆回三个中心或单位，其中 Yale College 对应 W055 的 Other Yale College。两表按 24 个共同分组逐列核对，另核对两份 PDF 的各项合计。没有把上级小计再叠加到明细。
 
 两表按主要任职所在单位计人头，含全职、兼职、主要任职是教师的行政人员、校方列明的非雇员。完全联合任职只计一处。分子生物物理学与生物化学归入 FAS。2025–26 修订排除无薪休假，此前年度未追溯调整。Ladder 内含部分专业学院的非终身轨岗位。Instructional 包含荣休等，不提供实际授课记录。2026–27 计算机科学七列可见人数和为 54，其中 Non-Ladder Instructional 为 11。经济学相应为 76 和 21。两者都不能转作本科教学容量。
+
+
+## Boston University
+
+[校方 ASIR Fact Sheet](https://www.bu.edu/asir/bu-facts/fact-sheet/) 的 [2024–25 版](https://www.bu.edu/asir/files/2025/07/G3b-Fact-Sheet-FY2025.pdf)与 [2025–26 版](https://www.bu.edu/asir/files/2026/06/G3b-Fact-Sheet-FY2026.pdf) 分别采用 2024、2025 年 11 月末的薪酬档案。第 1 页学院表给出 Instructional and Research Faculty，排除海外教师。第 2 页 A、B 表分校区提供教职人员与全职教师职级。Medical Campus 另注排除 extramural faculty。雇佣时间比例折算的 FTE 含研究岗位。未提供本科实际教学 FTE。
+
+| 统计月 | 全职 | 兼职 | 合计 | 公布 FTE | 学院 FTE 和减公布值 | 校区 FTE 和减公布值 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2024-11 | 3,412 | 1,122 | 4,534 | 3,842 | +2 | 0 |
+| 2025-11 | 3,434 | 978 | 4,412 | 3,793 | 0 | +1 |
+
+[bu.edu.json](bu.edu.json) 以 by_school_columns 标明 by_school 列次，18 个有值单位另保留 BUA、CELOP、XRG 三个全空单位及 TOTAL。去除单位缩写后的脚注字母。CAS 包含原 GRS，CDS 包含 Bioinformatics，OTHER 含 KHC 等小单位。by_campus 及 full_time_by_rank 均按 campus_columns 列出，后一表的五类职级只对照全职人数。2025 年 11 月 CDS 的全职 24 人、兼职 14 人、合计 38 人、27 FTE。两页教师人数合计与全兼职分项一致，学校标明 FTE 总数受舍入影响，均保留原差额。重读两页按原列位置提取，命令为 `python -B -m university.census.faculty_detail replay bu.edu`，需要 PyMuPDF。
+
+
+## Stanford
+
+IR&DS [按学院统计](https://irds.stanford.edu/data-findings/professoriate-faculty-school) 和 [按任职类型统计](https://irds.stanford.edu/data-findings/professoriate-faculty-tenure-status) 的两张表均为每年 9 月 1 日主要任职口径，覆盖 2016–17 至 2025–26 学年。Professoriate 包括终身轨、其他非终身轨、大学医疗系列及指定中心部分 Fellow 等。含休假者，排除荣休。全校数不代表本科开课人数。
+
+[stanford.edu.json](stanford.edu.json) 中 facts.school 与 facts.tenure 各按同名 columns 列次，末列均为去重全校人数，逐年与四个任职类型之和核对。Earth 与 Sustainability 分列，前者从 2022–23 起空白，后者此前为空白。土木与环境工程在工程及可持续发展、Bioengineering 在工程及医学两方计入。school_sum_minus_distinct 逐年保留可见单位分项和减全校人数，依次为 20、25、25、23、24、25、59、59、59、58。2025–26 年单位合计 2,460 项，去重为 2,402 人。不能将差额再全数分配到某个交叉部门。没有按学院 × 任职类型的联合分布。
+
+运行 `python -B -m university.census.faculty_detail replay stanford.edu`（需要 PyMuPDF）。直接重读校方两张 Tableau PDF 内的印刷数字表，并核对年度、坐标、表头及合计。
