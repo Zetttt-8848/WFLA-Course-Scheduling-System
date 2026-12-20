@@ -61,6 +61,9 @@ from .catalogs.pathways.viterbi import records as viterbi
 from .catalogs.pathways.viterbi26 import records as viterbi26
 from .catalogs.pathways.vanderbilt import records as vanderbilt
 from .policies import usc_dialogs
+from .policies import usc_focus
+from .catalogs.pathways.viterbi26 import fall as usc_crosswalk
+from .census.faculty_detail.extension import wisconsin_figs, wisconsin_history
 from .catalogs.pathways.union import coverage as cumulative
 from .policies import emory,usc
 from .policies import usc_cases
@@ -278,9 +281,12 @@ def records():
                    reserve, wharton, mit_ocw, course_cases, unc_activity, evidence_union, unc_supervision,
                    callup, northwestern_enrollment, cornell_cohort, emory_degrees, expanded_degrees,
                    san_diego, usc_campus, brown_overlap, irvine_ease, tassels, viterbi26,
-                   vanderbilt, usc_dialogs, reach3_degrees):
+                   vanderbilt, usc_dialogs, reach3_degrees, usc_focus, usc_crosswalk,
+                   wisconsin_figs, wisconsin_history):
         for raw in module.progress_rows():
             yield row(**raw)
+    for raw in usc_dialogs.progress_rows("core"):
+        yield row(**dict(raw,artifact_path="university/policies/USC_CORE.md"))
     for raw in evidence_union.progress_rows("campus"):
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.

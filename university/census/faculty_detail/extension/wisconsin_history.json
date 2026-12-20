@@ -1,0 +1,83 @@
+{
+  "school_id": "wisc.edu",
+  "program": "First-Year Interest Groups",
+  "unit": "Reported cohort participating in a shared three-course package. Not full section or course enrollment.",
+  "population": "UW–Madison first-year students in the reported group. Other students in linked classes not covered.",
+  "status": "University news accounts, not a registrar extract. Pair and triple counts are implied by reported same-group participation. Not independent measurements.",
+  "not_observed": [
+    "individual registrations",
+    "census-date enrollment",
+    "withdrawals",
+    "exceptions",
+    "unserved demand",
+    "auditors and graduate students in linked classes",
+    "capacity",
+    "actual workload minutes",
+    "Fall 2026 group headcounts"
+  ],
+  "facts": {
+    "Fall 2020": {
+      "population": 15,
+      "basis": "reported_group_enrollment",
+      "term_basis": "publication date and text",
+      "labels": [
+        "Land Education",
+        "First Semester Ojibwe",
+        "Principles of Environmental Science"
+      ],
+      "codes": [
+        "Educational Policy Studies 150",
+        "American Indian Studies 301",
+        "Environmental Studies 126"
+      ],
+      "main_weekly_meetings": 2,
+      "main_teaching_roles": 2
+    },
+    "Fall 2024": {
+      "population": 20,
+      "basis": "reported_completion",
+      "term_basis": "group caption",
+      "labels": [
+        "Language and the Human Experience",
+        "Biological Anthropology",
+        "Linguistics"
+      ],
+      "codes": [
+        null,
+        null,
+        null
+      ],
+      "main_weekly_meetings": null,
+      "main_teaching_roles": null
+    }
+  },
+  "controls": {
+    "Fall 2020": {
+      "implied_group_course_occurrences": 45,
+      "implied_group_pair_occurrences": 45,
+      "all_students_taking_each_course": null,
+      "all_students_sharing_all_three": null
+    },
+    "Fall 2024": {
+      "implied_group_course_occurrences": 60,
+      "implied_group_pair_occurrences": 60,
+      "all_students_taking_each_course": null,
+      "all_students_sharing_all_three": null
+    }
+  },
+  "sources": {
+    "Fall 2020": {
+      "url": "https://news.wisc.edu/native-november-in-new-first-year-interest-group-students-connect-with-the-land-through-indigenous-lens/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 253748,
+      "observed_sha256": "0fd193e03be9b63bf03024a764b4b1a6c8cd79df634bb68ec496939cd902a1e6",
+      "selected_sha256": "65ff2d16dfb5aa065fcce8613eb913fb2b5394ccba32705f6db39be788fb3ec4"
+    },
+    "Fall 2024": {
+      "url": "https://psych.wisc.edu/news/first-year-students-explore-language-learning-through-small-seminar-in-psychology/",
+      "accessed_utc": "2026-12-20",
+      "observed_sha256": null,
+      "selected_sha256": "d7dc8140c407b824dc747c7c9feef67cc7acd7478111281efe1af94d12967b32"
+    }
+  }
+}

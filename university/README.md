@@ -92,3 +92,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [USC Viterbi 2026 年分表](catalogs/pathways/viterbi26/README.md)逐格转录 33 张本科培养图，并把与旧版可对照的 991 个位置、35 项规则线索和待核差异整理到同一工作簿。
 
 [Vanderbilt 文理学院](catalogs/pathways/vanderbilt/README.md)将 46 个专业与 58 份制度和方向资料逐项对应，保留旧版 AXLE 样图。[USC 逐班校历](policies/USC_DIALOGS.md)已核对首批六门 CSCI 的 47 个班号，实际出勤和联选限制仍待核。
+
+[USC 秋季课程交叉核对](catalogs/pathways/viterbi26/FALL.md)逐项核查 902 次课号引用，独立检查两个版本 218 个秋季栏。另见[组件和集中期末](policies/USC_FOCUS.md)、[第二批逐班校历](policies/USC_CORE.md)。[Wisconsin 66 组首年方案](census/faculty_detail/extension/wisconsin_figs.md)与[两组历史报道](census/faculty_detail/extension/wisconsin_history.md)分开记录。

@@ -1,0 +1,126 @@
+{
+  "version": "usc-20263-chart-join-v1",
+  "school_id": "usc.edu",
+  "term": "2026-fall",
+  "links": [
+    "https://arr.usc.edu/registration-services/",
+    "https://academicprograms.usc.edu/wp-content/uploads/2025/08/AEA-Navigation-Guides-Course-Types.pdf",
+    "https://ask.usc.edu/s/article/000002229"
+  ],
+  "sha256": {
+    "cells": "dd11a824aec82721597cd382c0960462bb332569b527e0a3e67208885f075b6c",
+    "labels": "05700544946c9d5b9174b0339157371463d72e20ba65ad953884f060161e5fc5",
+    "terms": "fa4609b15b2cd6b04697c560c8f744c8388c58dfe9d4904079a2e5c5d422e7c5"
+  },
+  "comparisons": {
+    "2025-26-handbook": {
+      "directory_ids": 26,
+      "grids": 32,
+      "fall_columns": 109,
+      "fall_cells": 547,
+      "closed_label_cells": 377,
+      "references": 455,
+      "unique_labels": 153,
+      "potential_panels": 123,
+      "match_method": {
+        "exact": 315,
+        "lab_candidate": 111,
+        "case": 3,
+        "no_matching_panel": 26
+      },
+      "unit_comparison": {
+        "exact": 424,
+        "no_match": 26,
+        "disjoint": 5
+      },
+      "gap_screen": {
+        "0": {
+          "outcomes": {
+            "unresolved_rows": 48,
+            "weekly_witness": 56,
+            "no_weekly_combination": 3,
+            "no_closed_label_rows": 2
+          },
+          "has_conflict_subset": 5,
+          "witness_without_outside_rows": 5
+        },
+        "15": {
+          "outcomes": {
+            "unresolved_rows": 54,
+            "weekly_witness": 30,
+            "no_weekly_combination": 23,
+            "no_closed_label_rows": 2
+          },
+          "has_conflict_subset": 32,
+          "witness_without_outside_rows": 0
+        }
+      },
+      "candidate_status": {
+        "time_candidate": 366,
+        "unresolved_time": 57,
+        "no_matching_panel": 26,
+        "units_disjoint": 5,
+        "mixed_structure": 1
+      },
+      "verified_seat_count": null,
+      "N": null,
+      "K": null,
+      "pass_95": null
+    },
+    "2026-06-sheets": {
+      "directory_ids": 24,
+      "grids": 33,
+      "fall_columns": 109,
+      "fall_cells": 547,
+      "closed_label_cells": 367,
+      "references": 447,
+      "unique_labels": 150,
+      "potential_panels": 122,
+      "match_method": {
+        "exact": 319,
+        "lab_candidate": 99,
+        "no_matching_panel": 25,
+        "case": 4
+      },
+      "unit_comparison": {
+        "exact": 416,
+        "no_match": 25,
+        "range_overlap": 4,
+        "disjoint": 2
+      },
+      "gap_screen": {
+        "0": {
+          "outcomes": {
+            "unresolved_rows": 52,
+            "weekly_witness": 52,
+            "no_weekly_combination": 2,
+            "no_closed_label_rows": 3
+          },
+          "has_conflict_subset": 7,
+          "witness_without_outside_rows": 3
+        },
+        "15": {
+          "outcomes": {
+            "unresolved_rows": 55,
+            "weekly_witness": 29,
+            "no_weekly_combination": 22,
+            "no_closed_label_rows": 3
+          },
+          "has_conflict_subset": 32,
+          "witness_without_outside_rows": 0
+        }
+      },
+      "candidate_status": {
+        "time_candidate": 353,
+        "unresolved_time": 66,
+        "no_matching_panel": 25,
+        "mixed_structure": 1,
+        "units_disjoint": 2
+      },
+      "verified_seat_count": null,
+      "N": null,
+      "K": null,
+      "pass_95": null
+    }
+  }
+}
