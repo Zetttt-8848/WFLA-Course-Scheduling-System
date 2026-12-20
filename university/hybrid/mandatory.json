@@ -1,0 +1,11 @@
+{
+  "id": "illinois-requests-v3",
+  "evidence_type": "public_simulation",
+  "phase": "development, exposed six-setting panel",
+  "prior": "illinois-matched-v2",
+  "scope": "All six original Illinois scenarios x both original strategies, same published input, 120s, 1152 MiB, one worker, original seed and route budget. Preserve all previous failures.",
+  "eligibility": "The independently valid published timetable under exactly the same input is the initial incumbent. Every previously complete person must remain complete. Each original mandatory request, even for partly served people, must retain at least its own prior number of allocated entries. No unrelated compulsory request may compensate for a loss.",
+  "goal": "Maximize K, graduating coverage, delivered mandatory units, minimize modified sections then changed packages, then the original remaining priorities. No new facilities or extra time.",
+  "proof": "Where K, graduating count and required units reach analytical upper bounds and all baseline constraints are verified, zero section and student changes proves no lexicographic improvement is possible. Else branch on admissible choices with per-request minima and the published incumbent. Discard no unit.",
+  "report": "Verify each old and new allocation separately. Record K, retained previously complete, mandatory units, per-person per-request losses, differences, resource usage, status, threshold, group outcomes and both full and paired staff and student measures. Record if stability sacrifices attainable coverage."
+}

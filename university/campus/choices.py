@@ -117,6 +117,7 @@ class Instance:
         self.by_section=defaultdict(list)
         self.excluded=defaultdict(list)
         self.before=before
+        self.mandatory_minimum={}
         self.fixed=fixed or {}
         self.locked_people=locked_people or set()
         self.deadline=deadline
@@ -204,8 +205,11 @@ class Instance:
             # other members change cost can be modeled with package counts.
             if match_before and uid not in self.locked_people:
                 previous=None
-            key=uid if expand else digest([{k:v for k,v in p.items() if k!="id"},
-                                           previous,uid in self.locked_people,uid in preserve,uid in affected])
+            descriptor=[{k:v for k,v in p.items() if k!="id"},
+                        previous,uid in self.locked_people,uid in preserve,uid in affected]
+            if self.mandatory_minimum:
+                descriptor.append(self.mandatory_minimum[uid])
+            key=uid if expand else digest(descriptor)
             groups[key].append(uid)
         return list(groups.values())
 
@@ -271,7 +275,8 @@ class Instance:
             r=reqs[i]
             need=r.get("count",1)
             primary=set(r.get("primary",r["courses"][:need]))
-            for size in range(need,need-1 if hard else -1,-1):
+            minimum=need if hard else self.mandatory_minimum.get(uid,{}).get(r["id"],0)
+            for size in range(need,minimum-1,-1):
                 for subset in combinations(r["courses"],size):
                     physical=[self.alias[v] for v in subset]
                     if len(set(physical))!=len(physical) or set(physical)&seen:

@@ -145,7 +145,7 @@ def optimize(state,options):
     m=freeze(d,variant="interactive")
     b=execute(d,mode="balanced" if ready else mode,variant="interactive",manifest=m,
               weights=tuple(weights),preserve=guarded,before=prior,match_before=bool(prior),
-              retain=True,readiness=ready)
+              retain=True,readiness=ready,carry_mandatory=bool(prior))
     raw=b["solver"]
     label=mode if mode not in ("balanced","readiness") else f"{mode}-{weights[0]}-{weights[1]}"
     if not raw.get("plan") or not b.get("audit") or not b["audit"]["valid"]:

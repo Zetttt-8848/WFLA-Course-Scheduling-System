@@ -58,7 +58,7 @@ export function solve(){
     ${field('排课策略','solve-mode',options(variants,'balanced'))}
     <div id="weight-box">${field('均衡权重 · 学生 / 教师','weights',options({equal:'1 / 1 · 同等权重',student:'2 / 1 · 倾向学生',teacher:'1 / 2 · 倾向教师'},'equal'))}</div>
     <div id="keep-box" ${d.stats?.valid?'':'hidden'}><label class="check"><input type="checkbox" id="protect" ${d.stats?.valid?'checked':''}>保护当前完整获配者</label>
-      <small>保持完整获配，允许更换班次。原部分获配者的必修变化另行核对。</small></div>
+      <small id="keep-note"></small></div>
     <div id="solve-explain" class="notice neutral"></div>
     <p class="sub">交互求解预算为 20 秒、单线程和 768 MiB。无新方案时保留当前课表。达到时间或内存限制的结果会单列。</p>
     <div class="row end">${btn('solve',icon('play')+'开始求解','primary')}</div></div>`)
@@ -68,6 +68,8 @@ export function updateMode(){
   const mode=$('#solve-mode').value
   $('#weight-box').hidden=!['balanced','readiness'].includes(mode)
   $('#keep-box').hidden=!view.d.stats?.valid||!['coverage','balanced','readiness'].includes(mode)
+  $('#keep-note').textContent=mode==='readiness'?'机动余量模式仅保留原完整者。必修得失按人另查。':
+    '同时保护每位学生各项必修的既有获配数量。服务目标相同时，减少班次和个人变化优先于舒适度。'
   $('#solve-explain').textContent={
     balanced:'在硬约束、完整获配、必修等服务目标基础上优化高负荷集聚。分别比较共同人群与全体师生。',
     coverage:'在许可组合内联合确定开班、教师、时段、教室和人员分配，以完整获配为首要目标。',

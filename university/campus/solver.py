@@ -309,6 +309,8 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
         _seats(model,inst,opened,extended)
     if retain:
         model.add(sum(complete)<=_forced_capacity_bound(inst))
+    if inst.mandatory_minimum:
+        model.add(sum(obligatory)<=inst.mandatory_upper)
     stages.append(("full_students",-sum(complete)))
     if graduating:
         stages.append(("graduating",-sum(graduating)))
@@ -405,7 +407,7 @@ class _Incumbents(cp_model.CpSolverSolutionCallback):
 def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
           before=None,fixed=None,locked_people=(),preserve=(),affected=(),
           weights=(1,1),expand=False,max_routes=120000,partial=True,change_ceiling=None,
-          retain=False,match_before=False,readiness=False):
+          retain=False,match_before=False,readiness=False,carry_mandatory=False):
     """Return one complete witness and a log. A timeout is not an infeasibility claim."""
     start=monotonic()
     deadline=start+seconds
@@ -413,6 +415,26 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
              weights=list(weights),stages=[],candidate_s=None,plan=None,complete_search=False)
     if mode not in ("coverage","balanced","published","decomposed","supply"):
         raise Invalid("Unknown optimization mode")
+    minimums={}
+    if carry_mandatory:
+        if (not before or mode not in ("balanced","coverage") or not retain or not match_before or
+                change_ceiling is not None or affected or fixed or locked_people or readiness or not partial
+                or doc.get("history") or doc.get("incident") or
+                tuple(weights) not in ((1,1),(2,1),(1,2))):
+            raise Invalid("Per-request retention requires an unchanged, audited normal baseline and joint model")
+        from .retention import inspect
+        proof,incumbents,minimums=inspect(doc,before)
+        if set(preserve)-incumbents:
+            raise Invalid("Additional protections not verified in baseline")
+        preserve=incumbents
+        log.update(continuation=proof,retain_incumbents=True,package_matching=True)
+        elapsed=monotonic()-start
+        if elapsed<=seconds:
+            log.update(plan=before,candidate_s=elapsed,status="FEASIBLE",initial_witness=True)
+            if proof["zero_edit_optimum"]:
+                log.update(status="OPTIMAL",scope="restricted",complete_search=True,runtime_s=monotonic()-start,
+                           proof_type="seats_and_zero_edits")
+                return log
     if change_ceiling is not None:
         if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","balanced"):
             raise Invalid("An incident with a verified starting timetable and integer edit limit is required")
@@ -442,6 +464,9 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         fixed={s["id"]:doc["published"].get(s["id"]) for s in doc["sections"]}
     try:
         inst=Instance(doc,before=before,fixed=fixed,locked_people=locked_people,deadline=deadline)
+        if carry_mandatory:
+            inst.mandatory_minimum=minimums
+            inst.mandatory_upper=proof["mandatory_upper"]
         inst.match_before=match_before
         inst.readiness=readiness
         inst.offers=[]
@@ -505,6 +530,12 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
             log.update(status="OPTIMAL",complete_search=True)
     except TimeoutError as exc:
         log.update(status="FEASIBLE" if log["plan"] is not None else "UNKNOWN",limit_reason=str(exc))
+    if carry_mandatory and log["plan"]:
+        if any(len(log["plan"]["assignments"][uid].get(key,()))<v
+               for uid,items in minimums.items() for key,v in items.items()):
+            raise Invalid("Mandatory request units were lost during continuation")
+        log["unchanged_witness"]=log["plan"]==before
     log["runtime_s"]=monotonic()-start
-    log["scope"]="restricted" if mode in ("decomposed","published","supply") or fixed or locked_people or preserve or not partial else "joint"
+    restricted=mode in ("decomposed","published","supply") or fixed or locked_people or preserve or not partial or carry_mandatory
+    log["scope"]="restricted" if restricted else "joint"
     return log

@@ -12,9 +12,10 @@ from ..reports import export_book
 DESIGN=read(ROOT/"continuity.json")
 ID=DESIGN["id"]
 REDESIGN=read(ROOT/"matched.json")
+STRICT=read(ROOT/"mandatory.json")
 
 
-def inputs(name,matched=False):
+def inputs(name,matched=False,strict=False):
     require(DESIGN["scenarios"]==_illinois_names() and name in DESIGN["scenarios"],"Wrong study")
     original=read(EVIDENCE/(DESIGN["school_id"]+"-"+name+".json"))
     obj=original["experiment"]
@@ -29,14 +30,19 @@ def inputs(name,matched=False):
     seal=dict(study=ID,scenario=name,source_hash=original["checksum"],
               manifest_hash=digest(ref["manifest"]),design_hash=digest(DESIGN),
               baseline_hash=digest(ref["plan"]),protected_hash=digest(protected),protected=len(protected))
-    if matched:
+    if matched or strict:
         require(REDESIGN["original_design"]==ID,"Incompatible study")
         seal.update(study=REDESIGN["id"],redesign_hash=digest(REDESIGN))
+    if strict:
+        from ..campus.retention import guaranteed
+        require(STRICT["prior"]==REDESIGN["id"],"Wrong continuation design")
+        seal.update(study=STRICT["id"],guard_design=digest(STRICT),
+                    floors_hash=digest(guaranteed(ref["doc"],ref["plan"])))
     return ref,free,protected,seal
 
 
-def run(name,folder,matched=False):
-    ref,free,protected,seal=inputs(name,matched)
+def run(name,folder,matched=False,strict=False):
+    ref,free,protected,seal=inputs(name,matched,strict)
     env=environment()
     require(env["commit"] and env["dirty"] is False,"Use a clean checkout")
     root=Path(folder)/name
@@ -46,7 +52,7 @@ def run(name,folder,matched=False):
         if not target.exists():
             bundle=execute(ref["doc"],variant=DESIGN["variant"],manifest=ref["manifest"],mode=mode,
                            retain=True,before=ref["plan"],preserve=protected,weights=tuple(DESIGN["weights"]),
-                           match_before=matched)
+                           match_before=matched or strict,carry_mandatory=strict)
             save(target,compact(bundle))
         w=read(target)
         replay(ref["doc"],ref["manifest"],w)
@@ -58,7 +64,9 @@ def assess(ref,free,protected,seal,label,w):
     m=ref["manifest"]
     d=ref["doc"]
     log=w["log"]
-    require(log.get("package_matching",False)==(seal["study"]==REDESIGN["id"]),"Wrong matching mode")
+    strict=seal["study"]==STRICT["id"]
+    require(log.get("package_matching",False)==(strict or seal["study"]==REDESIGN["id"]),"Wrong matching mode")
+    require(("continuation" in log)==strict,"Missing mandatory protection")
     require(log["mode"]==DESIGN["arms"][label] and log["weights"]==DESIGN["weights"] and
             log.get("retain_incumbents") and log["scope"]=="restricted" and
             all(log[k]==v for k,v in m["limits"].items()),"Drift in method or budget")
@@ -88,14 +96,29 @@ def assess(ref,free,protected,seal,label,w):
                       section_changes=changes,assignment_changes=assignments,
                       mandatory_losses=len(v["mandatory_losses"]),no_loss_guard=v["no_loss_guard"],
                       both_primary_improved=v["both_primary_improved"],comparisons_digest=digest(details))
+    if strict:
+        from ..campus.retention import inspect,loss
+        proof,existing,minima=inspect(d,baseline)
+        require(proof==log["continuation"] and digest(minima)==seal["floors_hash"] and
+                existing==set(protected),"Unverified request-level protection")
+        values.update(upper_proof=proof,reference_mandatory=ref["audit"]["required_met"])
+        if valid:
+            require(not loss(d,baseline,plan) and not v["mandatory_losses"] and
+                    a["required_met"]<=proof["mandatory_upper"] and a["K"]<=proof["K_upper"],
+                    "Previously delivered requirement lost or inconsistent bound")
+            if proof["zero_edit_optimum"]:
+                require(plan==baseline and log.get("proof_type")=="seats_and_zero_edits" and
+                        log["status"]=="OPTIMAL","Unverified stability certificate")
+            values.update(current_mandatory=a["required_met"],lost_request_units=0,
+                          identical_to_baseline=plan==baseline)
     path="university/hybrid/"+seal["study"]+"/"+seal["scenario"]+".json"
     r=line(d,w,seal["study"]+"-"+label,path,loads=load,extra=values)
     r["blocker"]="subset_only_hypothetical_rosters_and_supply"
     return r,details,a,load
 
 
-def verify(name,source=None,matched=False):
-    args=inputs(name,matched)
+def verify(name,source=None,matched=False,strict=False):
+    args=inputs(name,matched,strict)
     seal=args[-1]
     dest=ROOT/seal["study"]
     if source:
@@ -122,7 +145,7 @@ def verify(name,source=None,matched=False):
 
 
 def progress_rows():
-    for study,name in ((s,n) for s in (ID,REDESIGN["id"]) for n in DESIGN["scenarios"]):
+    for study,name in ((s,n) for s in (ID,REDESIGN["id"],STRICT["id"]) for n in DESIGN["scenarios"]):
         f=ROOT/study/(name+".json")
         if not f.exists():
             continue
@@ -135,7 +158,7 @@ def progress_rows():
             yield r
 
 
-def report(path,matched=False):
+def report(path,matched=False,strict=False):
     cols=["情景","保护方案"]
     totals=[cols+["N","K","初始 K","自由 K","无保护下原完整者失配","保护下原完整者失配",
                   "新增完整","原必修数下降","变更班次","换班或换课人数","硬违规","无退化检查",
@@ -143,10 +166,17 @@ def report(path,matched=False):
     groups=[cols+["维度","分组","K","N","组内算术线"]]
     pairs=[cols+["参照","对象","共同人数","指标","原均值","新均值","原 P95","新 P95",
                  "差值中位数","P90","P95","恶化人数","改善人数"]]
+    ledger=[cols+["原必修获配","新必修获配","必修上界","丢失必修项","完整获配上界","零变更证明","与原表一致",
+                  "必修瓶颈与最少缺额"]]
     for name in DESIGN["scenarios"]:
-        for r,details,a,load in verify(name,matched=matched):
+        for r,details,a,load in verify(name,matched=matched,strict=strict):
             v=r["coverage"]
             label=[name,v["method"]]
+            if strict:
+                q=v["upper_proof"]
+                ledger.append(label+[v["reference_mandatory"],v.get("current_mandatory"),q["mandatory_upper"],
+                  v.get("lost_request_units"),q["K_upper"],q["zero_edit_optimum"],v.get("identical_to_baseline"),
+                  ", ".join(x["course"]+" "+str(x["mandatory_deficit"]) for x in q["cuts"])])
             totals.append(label+[r["N"],r["K"],v["reference"],v["free_K"],v["free_lost"],v.get("lost"),
                 v.get("newly_complete"),v.get("mandatory_losses"),v.get("section_changes"),
                 v.get("assignment_changes"),r["hard_violations"],v.get("no_loss_guard"),
@@ -167,7 +197,10 @@ def report(path,matched=False):
            ["自由","同组 coverage，无逐人保护。不同方案独立核验。"],
            ["变动","换班或换课按分配记录不同的人数计。原班改时另计班次。"],
            ["舒适","只统计共同人群的配对差。判断双方提升时另需全体指标与无退化保护。"]]
-    export_book(path,{"范围":notes,"对照":totals,"分组":groups,"负荷":pairs})
+    sheets={"范围":notes,"对照":totals,"分组":groups,"负荷":pairs}
+    if strict:
+        sheets["必修保护"]=ledger
+    export_book(path,sheets)
     print("Arms",len(totals)-1,"groups",len(groups)-1,"contrasts",len(pairs)-1)
 
 
@@ -175,18 +208,22 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("op",choices=("run","release","verify","report"))
     cli.add_argument("--out",type=Path)
-    cli.add_argument("--matched",action="store_true")
+    variant=cli.add_mutually_exclusive_group()
+    variant.add_argument("--matched",action="store_true")
+    variant.add_argument("--strict",action="store_true")
     args=cli.parse_args()
     if args.op=="report":
         name="illinois-matched.xlsx" if args.matched else "illinois-continuity.xlsx"
-        report(args.out or Path("output/research")/name,args.matched)
+        if args.strict:
+            name="illinois-requests.xlsx"
+        report(args.out or Path("output/research")/name,args.matched,args.strict)
     else:
         if args.op!="verify" and not args.out:
             cli.error("Specify output folder")
         for name in DESIGN["scenarios"]:
             if args.op=="run":
-                run(name,args.out,args.matched)
+                run(name,args.out,args.matched,args.strict)
             else:
-                for r,_,_,_ in verify(name,args.out if args.op=="release" else None,args.matched):
+                for r,_,_,_ in verify(name,args.out if args.op=="release" else None,args.matched,args.strict):
                     v=r["coverage"]
                     print(name,v["method"],r["K"],"lost",v.get("lost"),"changes",v.get("section_changes"))
