@@ -5,6 +5,7 @@ from pathlib import Path
 from .baseline.replay import population
 from .policies import progress_rows as calendars
 from .campus.protocol import scenarios, SPEC
+from .inventory import progress_rows as populations
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -28,6 +29,8 @@ def historic():
 def records():
     yield from historic()
     for raw in calendars():
+        yield row(**raw)
+    for raw in populations():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():

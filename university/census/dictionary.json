@@ -1,0 +1,648 @@
+{
+  "source": "sources.json",
+  "join": "school_id → crosswalk.json → UNITID",
+  "institution": {
+    "students_total": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "ENRTOT",
+      "label": "在读合计",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "students_full_time": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "ENRFT",
+      "label": "全日制合计",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "students_part_time": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "ENRPT",
+      "label": "非全日制合计",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "undergraduates": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFUG",
+      "label": "本科合计",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "undergraduates_full_time": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFUGFT",
+      "label": "全日制本科",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "undergraduates_part_time": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFUGPT",
+      "label": "非全日制本科",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "graduates": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFGRAD",
+      "label": "研究生合计",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "graduates_full_time": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFGRADFT",
+      "label": "全日制研究生",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "graduates_part_time": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFGRADPT",
+      "label": "非全日制研究生",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "first_time": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFUG1ST",
+      "label": "本科攻读学位或证书，首次入学",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "transfer_in": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFUGTRN",
+      "label": "本科攻读学位或证书，转入",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "continuing": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFUGCNT",
+      "label": "本科攻读学位或证书，续读",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "non_seeking": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "EFUGNDG",
+      "label": "本科非学位或证书生",
+      "unit": "headcount",
+      "selector": null,
+      "flag": null
+    },
+    "students_fte": {
+      "table": "DRVEF2024",
+      "code": null,
+      "column": "FTE",
+      "label": "全校秋季学生当量",
+      "unit": "FTE",
+      "selector": null,
+      "flag": null
+    },
+    "seeking": {
+      "table": "EF2024A",
+      "code": 3,
+      "column": "EFTOTLT",
+      "label": "本科攻读学位或证书",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "distance_only": {
+      "table": "EF2024A_DIST",
+      "code": 2,
+      "column": "EFDEEXC",
+      "label": "本科只修远程课",
+      "unit": "headcount",
+      "selector": "EFDELEV",
+      "flag": "XEFDEEXC"
+    },
+    "distance_some": {
+      "table": "EF2024A_DIST",
+      "code": 2,
+      "column": "EFDESOM",
+      "label": "本科部分修远程课",
+      "unit": "headcount",
+      "selector": "EFDELEV",
+      "flag": "XEFDESOM"
+    },
+    "distance_none": {
+      "table": "EF2024A_DIST",
+      "code": 2,
+      "column": "EFDENON",
+      "label": "本科无远程课",
+      "unit": "headcount",
+      "selector": "EFDELEV",
+      "flag": "XEFDENON"
+    },
+    "instructional_total": {
+      "table": "S2024_OC",
+      "code": 1210,
+      "column": "HRTOTLT",
+      "label": "教学人员合计",
+      "unit": "headcount",
+      "selector": "STAFFCAT",
+      "flag": "XHRTOTLT"
+    },
+    "instructional_full_time": {
+      "table": "S2024_OC",
+      "code": 2210,
+      "column": "HRTOTLT",
+      "label": "全职教学人员",
+      "unit": "headcount",
+      "selector": "STAFFCAT",
+      "flag": "XHRTOTLT"
+    },
+    "instructional_part_time": {
+      "table": "S2024_OC",
+      "code": 3210,
+      "column": "HRTOTLT",
+      "label": "兼职教学人员",
+      "unit": "headcount",
+      "selector": "STAFFCAT",
+      "flag": "XHRTOTLT"
+    },
+    "graduate_assistants": {
+      "table": "S2024_OC",
+      "code": 4400,
+      "column": "HRTOTLT",
+      "label": "研究生助理合计",
+      "unit": "headcount",
+      "selector": "STAFFCAT",
+      "flag": "XHRTOTLT"
+    },
+    "teaching_assistants": {
+      "table": "S2024_OC",
+      "code": 4410,
+      "column": "HRTOTLT",
+      "label": "研究生教学助理",
+      "unit": "headcount",
+      "selector": "STAFFCAT",
+      "flag": "XHRTOTLT"
+    },
+    "research_assistants": {
+      "table": "S2024_OC",
+      "code": 4420,
+      "column": "HRTOTLT",
+      "label": "研究生研究助理",
+      "unit": "headcount",
+      "selector": "STAFFCAT",
+      "flag": "XHRTOTLT"
+    },
+    "other_assistants": {
+      "table": "S2024_OC",
+      "code": 4490,
+      "column": "HRTOTLT",
+      "label": "其他研究生助理",
+      "unit": "headcount",
+      "selector": "STAFFCAT",
+      "flag": "XHRTOTLT"
+    },
+    "instructional_fte": {
+      "table": "DRVHR2024",
+      "code": null,
+      "column": "SFTEINST",
+      "label": "教学人员当量",
+      "unit": "FTE",
+      "selector": null,
+      "flag": null
+    },
+    "all_ranks": {
+      "table": "S2024_SIS",
+      "code": 0,
+      "column": "SISTOTL",
+      "label": "全职教学人员 · 全部职级",
+      "unit": "headcount",
+      "selector": "FACSTAT",
+      "flag": "XSISTOTL"
+    },
+    "professors": {
+      "table": "S2024_SIS",
+      "code": 0,
+      "column": "SISPROF",
+      "label": "全职教学人员 · 教授",
+      "unit": "headcount",
+      "selector": "FACSTAT",
+      "flag": "XSISPROF"
+    },
+    "associate_professors": {
+      "table": "S2024_SIS",
+      "code": 0,
+      "column": "SISASCP",
+      "label": "全职教学人员 · 副教授",
+      "unit": "headcount",
+      "selector": "FACSTAT",
+      "flag": "XSISASCP"
+    },
+    "assistant_professors": {
+      "table": "S2024_SIS",
+      "code": 0,
+      "column": "SISASTP",
+      "label": "全职教学人员 · 助理教授",
+      "unit": "headcount",
+      "selector": "FACSTAT",
+      "flag": "XSISASTP"
+    },
+    "instructors": {
+      "table": "S2024_SIS",
+      "code": 0,
+      "column": "SISINST",
+      "label": "全职教学人员 · Instructor",
+      "unit": "headcount",
+      "selector": "FACSTAT",
+      "flag": "XSISINST"
+    },
+    "lecturers": {
+      "table": "S2024_SIS",
+      "code": 0,
+      "column": "SISLECT",
+      "label": "全职教学人员 · Lecturer",
+      "unit": "headcount",
+      "selector": "FACSTAT",
+      "flag": "XSISLECT"
+    },
+    "no_academic_rank": {
+      "table": "S2024_SIS",
+      "code": 0,
+      "column": "SISNORK",
+      "label": "全职教学人员 · 无学术职级",
+      "unit": "headcount",
+      "selector": "FACSTAT",
+      "flag": "XSISNORK"
+    },
+    "instructional_nonmedical": {
+      "table": "EAP2024",
+      "code": 21000,
+      "column": "EAPTYP",
+      "label": "非医学院教学人员",
+      "unit": "headcount",
+      "selector": "EAPCAT",
+      "flag": "XEAPTYP"
+    },
+    "instructional_medical": {
+      "table": "EAP2024",
+      "code": 21000,
+      "column": "EAPMED",
+      "label": "医学院教学人员",
+      "unit": "headcount",
+      "selector": "EAPCAT",
+      "flag": "XEAPMED"
+    },
+    "primarily_instruction": {
+      "table": "EAP2024",
+      "code": 21100,
+      "column": "EAPTOT",
+      "label": "以教学为主",
+      "unit": "headcount",
+      "selector": "EAPCAT",
+      "flag": "XEAPTOT"
+    },
+    "combined_instruction": {
+      "table": "EAP2024",
+      "code": 21500,
+      "column": "EAPTOT",
+      "label": "教学兼研究或公共服务",
+      "unit": "headcount",
+      "selector": "EAPCAT",
+      "flag": "XEAPTOT"
+    }
+  },
+  "controls": {
+    "students_total": {
+      "table": "EF2024A",
+      "code": 1,
+      "column": "EFTOTLT",
+      "label": "在读合计",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "students_full_time": {
+      "table": "EF2024A",
+      "code": 21,
+      "column": "EFTOTLT",
+      "label": "全日制合计",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "students_part_time": {
+      "table": "EF2024A",
+      "code": 41,
+      "column": "EFTOTLT",
+      "label": "非全日制合计",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "undergraduates": {
+      "table": "EF2024A",
+      "code": 2,
+      "column": "EFTOTLT",
+      "label": "本科合计",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "undergraduates_full_time": {
+      "table": "EF2024A",
+      "code": 22,
+      "column": "EFTOTLT",
+      "label": "全日制本科",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "undergraduates_part_time": {
+      "table": "EF2024A",
+      "code": 42,
+      "column": "EFTOTLT",
+      "label": "非全日制本科",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "graduates": {
+      "table": "EF2024A",
+      "code": 12,
+      "column": "EFTOTLT",
+      "label": "研究生合计",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "graduates_full_time": {
+      "table": "EF2024A",
+      "code": 32,
+      "column": "EFTOTLT",
+      "label": "全日制研究生",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "graduates_part_time": {
+      "table": "EF2024A",
+      "code": 52,
+      "column": "EFTOTLT",
+      "label": "非全日制研究生",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "first_time": {
+      "table": "EF2024A",
+      "code": 4,
+      "column": "EFTOTLT",
+      "label": "本科攻读学位或证书，首次入学",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "transfer_in": {
+      "table": "EF2024A",
+      "code": 19,
+      "column": "EFTOTLT",
+      "label": "本科攻读学位或证书，转入",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "continuing": {
+      "table": "EF2024A",
+      "code": 20,
+      "column": "EFTOTLT",
+      "label": "本科攻读学位或证书，续读",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "non_seeking": {
+      "table": "EF2024A",
+      "code": 11,
+      "column": "EFTOTLT",
+      "label": "本科非学位或证书生",
+      "unit": "headcount",
+      "selector": "EFALEVEL",
+      "flag": "XEFTOTLT"
+    },
+    "distance_total": {
+      "table": "EF2024A_DIST",
+      "code": 2,
+      "column": "EFDETOT",
+      "label": "按远程课填报的本科总人数",
+      "unit": "headcount",
+      "selector": "EFDELEV",
+      "flag": "XEFDETOT"
+    },
+    "instructional_total": {
+      "table": "EAP2024",
+      "code": 21000,
+      "column": "EAPTOT",
+      "label": "教学人员合计",
+      "unit": "headcount",
+      "selector": "EAPCAT",
+      "flag": "XEAPTOT"
+    },
+    "instructional_full_time": {
+      "table": "EAP2024",
+      "code": 21000,
+      "column": "EAPFT",
+      "label": "全职教学人员",
+      "unit": "headcount",
+      "selector": "EAPCAT",
+      "flag": "XEAPFT"
+    },
+    "instructional_part_time": {
+      "table": "EAP2024",
+      "code": 21000,
+      "column": "EAPPT",
+      "label": "兼职教学人员",
+      "unit": "headcount",
+      "selector": "EAPCAT",
+      "flag": "XEAPPT"
+    },
+    "teaching_assistants": {
+      "table": "EAP2024",
+      "code": 41000,
+      "column": "EAPTOT",
+      "label": "研究生教学助理",
+      "unit": "headcount",
+      "selector": "EAPCAT",
+      "flag": "XEAPTOT"
+    }
+  },
+  "identity": {
+    "table": "HD2024",
+    "columns": [
+      "UNITID",
+      "INSTNM",
+      "STABBR",
+      "CITY",
+      "WEBADDR",
+      "RPTMTH",
+      "UGOFFER",
+      "ICLEVEL"
+    ]
+  },
+  "flags": {
+    "table": "FLAGS2024",
+    "columns": [
+      "STAT_EF",
+      "PRCH_EF",
+      "IDX_EF",
+      "IMP_EF",
+      "STAT_HR",
+      "PRCH_HR",
+      "IDX_HR",
+      "IMP_HR",
+      "PTA99_EF",
+      "PTACIPEF"
+    ]
+  },
+  "field_counts": {
+    "table": "EF2024CP",
+    "selector": "EFCIPLEV = 100 × group + suffix",
+    "column": "EFTOTLT",
+    "flag": "XEFTOTLT",
+    "unit": "field_enrollments",
+    "groups": {
+      "1": {
+        "cipcode": "13.0000",
+        "label": "Education"
+      },
+      "2": {
+        "cipcode": "14.0000",
+        "label": "Engineering"
+      },
+      "3": {
+        "cipcode": "26.0000",
+        "label": "Biological Sciences/Life Sciences"
+      },
+      "4": {
+        "cipcode": "27.0000",
+        "label": "Mathematics"
+      },
+      "5": {
+        "cipcode": "40.0000",
+        "label": "Physical Sciences"
+      },
+      "6": {
+        "cipcode": "52.0000",
+        "label": "Business Management and Administrative Services"
+      }
+    },
+    "measures": {
+      "undergraduates": {
+        "suffix": 2,
+        "label": "本科合计"
+      },
+      "full_time": {
+        "suffix": 22,
+        "label": "全日制本科"
+      },
+      "part_time": {
+        "suffix": 42,
+        "label": "非全日制本科"
+      },
+      "seeking": {
+        "suffix": 3,
+        "label": "攻读学位或证书"
+      },
+      "first_time": {
+        "suffix": 4,
+        "label": "攻读学位或证书，首次入学"
+      },
+      "transfer_in": {
+        "suffix": 19,
+        "label": "攻读学位或证书，转入"
+      },
+      "continuing": {
+        "suffix": 20,
+        "label": "攻读学位或证书，续读"
+      },
+      "non_seeking": {
+        "suffix": 11,
+        "label": "非学位或证书生"
+      }
+    }
+  },
+  "rank_counts": {
+    "table": "S2024_SIS",
+    "selector": "FACSTAT",
+    "unit": "headcount",
+    "groups": {
+      "0": "全部全职教学人员",
+      "10": "有 faculty 身份",
+      "20": "有 faculty 身份且已获终身教职",
+      "30": "有 faculty 身份且在终身教职轨道",
+      "40": "有 faculty 身份且不在终身教职轨道或无此制度",
+      "50": "无 faculty 身份"
+    },
+    "measures": {
+      "all_ranks": {
+        "column": "SISTOTL",
+        "label": "全部职级",
+        "flag": "XSISTOTL"
+      },
+      "professors": {
+        "column": "SISPROF",
+        "label": "教授",
+        "flag": "XSISPROF"
+      },
+      "associate_professors": {
+        "column": "SISASCP",
+        "label": "副教授",
+        "flag": "XSISASCP"
+      },
+      "assistant_professors": {
+        "column": "SISASTP",
+        "label": "助理教授",
+        "flag": "XSISASTP"
+      },
+      "instructors": {
+        "column": "SISINST",
+        "label": "Instructor",
+        "flag": "XSISINST"
+      },
+      "lecturers": {
+        "column": "SISLECT",
+        "label": "Lecturer",
+        "flag": "XSISLECT"
+      },
+      "no_academic_rank": {
+        "column": "SISNORK",
+        "label": "无学术职级",
+        "flag": "XSISNORK"
+      }
+    }
+  }
+}
