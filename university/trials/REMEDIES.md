@@ -37,3 +37,16 @@ python -m university.trials.remedies verify
 新版有 16 次原本可提供部分服务却未及时输出课表，均标 UNKNOWN。15 次 CP-SAT 找到了候选但未在内部搜索截止前完成解码，另 1 次没有建立可计分候选。不能因为达标总次数多了一次而忽略这些损失。失败案例仍保留在相应学校的 records 和日志里。下一轮使用独立[改进登记](capture.json)。
 
 Illinois 换入按最大容量和编号规则选中的 Forum 后，增加 0、49、50、56 席的完整获配人数依次为 72、96、96、96。第四组实验在 East 15:15 结束，West 的 Forum 15:30 开课，间隔 15 分钟，原假设跨区要求 18 分钟。50 席是必要下界，没有保证充分。另行[比较其他教室与时段](locations.json)，原有成绩不变。
+
+## 保留限时内的完整候选
+
+第二轮用 OR-Tools [CP-SAT 回调](https://github.com/google/or-tools/blob/v9.15/examples/notebook/sat/solve_and_print_intermediate_solutions_sample_sat.ipynb)在每个新解上解码所有班次和所有学生，只有在预算内完成解码才替换当前候选。给解码另外预留最多 0.18 秒，仍受原时限约束。同时加入冗余人数上界。若两个课程的必需学生集合不相交，两个课程的席位缺额才能相加。多人跨列申请按实际课程去重。编译、解码、独立核验和影响统计计时方式与第一轮相同。
+
+~~~sh
+python -m university.trials.remedies run --retain --out output/repeat-capture
+python -m university.trials.remedies verify --retain
+python -m university.trials.locations run --out output/repeat-rooms
+python -m university.trials.locations verify
+~~~
+
+重跑使用新建输出目录。verify 针对归档的参考结果。教室比较中放不下相应人数的组合标为物理容量不足，不产生课表。Core-A 的时间比较使用原候选时段集合，并保留各时段原有长度。因此它评估改用现有教学块的后果，不能归因于开始时刻单一因素。

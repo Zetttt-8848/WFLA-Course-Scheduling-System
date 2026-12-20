@@ -193,8 +193,38 @@ def _quality_groups(person):
             *(("major",m) for m in majors),*(("major_year",m,year) for m in majors)]
 
 
+def _forced_capacity_bound(inst):
+    """Disjoint deficient groups: each short seat excludes a different completion.
+
+    The bound only relaxes constraints. Within each physical section take its
+    largest remaining option. Across compulsory components take the smallest
+    total. A student may witness at most one deficit, even across aliases.
+    """
+    forced=defaultdict(set)
+    for uid,p in inst.people.items():
+        for req in p.get("requests",[]):
+            if len(req["courses"])==req.get("count",1):
+                for code in req["courses"]:
+                    forced[inst.alias[code]].add(uid)
+    upper=defaultdict(int)
+    for sid,s in inst.sections.items():
+        upper[s["course"],s["component"]]+=max((x.seats for x in inst.by_section[sid]),default=0)
+    deficient=[]
+    for course,ids in forced.items():
+        seats=min(upper[course,x] for x in inst.courses[course]["components"])
+        if len(ids)>seats:
+            deficient.append((len(ids)-seats,course))
+    used=set()
+    gap=0
+    for short,course in sorted(deficient,reverse=True):
+        if used.isdisjoint(forced[course]):
+            gap+=short
+            used.update(forced[course])
+    return len(inst.people)-gap
+
+
 def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
-             max_routes,affected,partial,change_ceiling=None):
+             max_routes,affected,partial,change_ceiling=None,retain=False):
     faculty=_resource_constraints(model,inst,opened)
     stages=[]
     if staff_only:
@@ -258,6 +288,8 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
                 floor_counts[key].append((size,served))
         cost_people+=size
     _seats(model,inst,opened,usage)
+    if retain:
+        model.add(sum(complete)<=_forced_capacity_bound(inst))
     stages.append(("full_students",-sum(complete)))
     if graduating:
         stages.append(("graduating",-sum(graduating)))
@@ -317,9 +349,31 @@ def _decode(inst,solver,opened,grouped):
     return {"input_hash":digest(inst.raw),"open":selected,"assignments":assignments}
 
 
+class _Incumbents(cp_model.CpSolverSolutionCallback):
+    """Keep whole, time-stamped, independently auditable plans during search."""
+    def __init__(self,inst,opened,grouped,log,start,deadline):
+        super().__init__()
+        self.inst,self.opened,self.grouped=inst,opened,grouped
+        self.log,self.start,self.deadline=log,start,deadline
+        self.count=0
+
+    def on_solution_callback(self):
+        if monotonic()>=self.deadline:
+            self.stop_search()
+            return
+        p=_decode(self.inst,self,self.opened,self.grouped)
+        now=monotonic()
+        if now>self.deadline:
+            self.stop_search()
+            return
+        self.count+=1
+        self.log.update(plan=p,candidate_s=now-self.start,status="FEASIBLE")
+
+
 def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
           before=None,fixed=None,locked_people=(),preserve=(),affected=(),
-          weights=(1,1),expand=False,max_routes=120000,partial=True,change_ceiling=None):
+          weights=(1,1),expand=False,max_routes=120000,partial=True,change_ceiling=None,
+          retain=False):
     """Return one complete witness and a log. A timeout is not an infeasibility claim."""
     start=monotonic()
     deadline=start+seconds
@@ -331,6 +385,8 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","balanced"):
             raise Invalid("An incident with a verified starting timetable and integer edit limit is required")
         log.update(change_ceiling=change_ceiling)
+    if retain:
+        log["retain_incumbents"]=True
     if tuple(weights) not in ((1,1),(2,1),(1,2)):
         raise Invalid("Unregistered or nonpositive comfort weights")
     if mode=="decomposed":
@@ -355,7 +411,7 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         stages,grouped,num=_compile(inst,model,opened,balanced=mode=="balanced",weights=weights,
                                     preserve=set(preserve),expand=expand,staff_only=mode=="supply",
                                     max_routes=max_routes,affected=set(affected),partial=partial,
-                                    change_ceiling=change_ceiling)
+                                    change_ceiling=change_ceiling,retain=retain)
         log.update(groups=len(grouped),routes=num,options=len(opened),build_s=monotonic()-start)
         for label,objective in stages:
             inst.check_time()
@@ -363,14 +419,18 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
                 continue
             model.minimize(objective)
             engine=cp_model.CpSolver()
-            engine.parameters.max_time_in_seconds=max(.001,deadline-monotonic())
+            margin=min(.18,seconds*.02) if retain else 0
+            engine.parameters.max_time_in_seconds=max(.001,deadline-monotonic()-margin)
             engine.parameters.num_search_workers=workers
             engine.parameters.random_seed=seed
             engine.parameters.max_memory_in_mb=memory_mib
-            status=engine.solve(model)
+            monitor=_Incumbents(inst,opened,grouped,log,start,deadline) if retain else None
+            status=engine.solve(model,monitor) if monitor is not None else engine.solve(model)
             label_status=engine.status_name(status)
             phase=dict(name=label,status=label_status,seconds=engine.wall_time,
                        branches=engine.num_branches,conflicts=engine.num_conflicts)
+            if monitor is not None:
+                phase.update(saved=monitor.count)
             log["stages"].append(phase)
             if status==cp_model.MODEL_INVALID:
                 raise Invalid(model.validate() or engine.response_stats())

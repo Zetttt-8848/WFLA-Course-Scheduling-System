@@ -18,6 +18,8 @@ from .cuts import Relaxation
 DESIGN=read(Path(__file__).with_name("remeasure.json"))
 TAG=DESIGN["id"]
 RELEASE=Path(__file__).parent/"evidence"/TAG
+CAPTURE=read(Path(__file__).with_name("capture.json"))
+RETAINED=RELEASE.parent/CAPTURE["id"]
 
 
 def registered():
@@ -60,7 +62,7 @@ def enlarged(d,additional):
     return result
 
 
-def run(key,out):
+def run(key,out,*,retain=False):
     require(key in schools("development"),"No transfer data")
     d=generate(key)
     m=freeze(d)
@@ -71,8 +73,9 @@ def run(key,out):
     require(env["commit"] and env["dirty"] is False,"Use the frozen clean development checkout")
     folder=Path(out)/key
     folder.mkdir(exist_ok=True,parents=True)
-    additions=list(increments(d))
-    save_once(folder/"register.json",dict(school=key,environment=env,design=DESIGN,initial=digest(p),
+    additions=[] if retain else list(increments(d))
+    design=CAPTURE if retain else DESIGN
+    save_once(folder/"register.json",dict(school=key,environment=env,design=design,initial=digest(p),
                 manifest_hash=digest(m),increments=additions,events=incidents()))
     for extra in additions:
         case=enlarged(d,extra)
@@ -89,7 +92,7 @@ def run(key,out):
         path=folder/(name+".json")
         if path.exists():
             continue
-        r=repair(d,p,event,strategies=["global"],service_first=True)
+        r=repair(d,p,event,strategies=["global"],service_first=True,retain=retain)
         require(digest(r["impact"])==before["impact_hash"],"Victim list drift")
         new=r["methods"]["global"]
         stats=new["change"]
@@ -105,21 +108,23 @@ def collect(key,out):
                 variants={str(n):read(base/f"alternate_hall_plus_{n}.json") for n in meta["increments"]})
 
 
-def recheck(key,obj):
+def recheck(key,obj,*,retain=False):
     require(key in schools("development"),"Reserved data cannot be used here")
     meta=obj["meta"]
     d=generate(key)
     m=freeze(d)
     v1,rows=stored(key)
     p,a=replay(d,m,v1["normal"][BASE])
-    require(meta["school"]==key and meta["initial"]==digest(p) and meta["design"]==DESIGN and
+    design=CAPTURE if retain else DESIGN
+    require(meta["school"]==key and meta["initial"]==digest(p) and meta["design"]==design and
             meta["manifest_hash"]==digest(m) and meta["events"]==incidents() and
-            meta["increments"]==list(increments(d)) and meta["environment"]["dirty"] is False,
+            meta["increments"]==([] if retain else list(increments(d))) and meta["environment"]["dirty"] is False,
             "Registration drift")
     require(set(obj["variants"])==set(map(str,meta["increments"])) and
             set(obj["events"])==set(incidents()),"Incomplete panel")
     old=measure(d,a)
-    source=f"university/trials/evidence/{TAG}/{key}.json"
+    source=f"university/trials/evidence/{design['id']}/{key}.json"
+    first=read(RELEASE/(key+".json"))["rows"] if retain else None
     for extra in meta["increments"]:
         case=enlarged(d,extra)
         frozen=freeze(case)
@@ -147,6 +152,7 @@ def recheck(key,obj):
         plan,a2=replay(live,freeze(live),cert,affected=x["affected"])
         cap=round(100*_limits(e)["max_changed_share"])*len(p["open"])//100
         log=cert["log"]
+        require(log.get("retain_incumbents",False) is retain,"Incumbent capture setting changed")
         require(log["change_ceiling"]==cap and log["mode"]=="coverage" and
                 0<=w["detection_s"]<=w["recovery_s"] and
                 w["recovery_s"]+1e-5>=w["detection_s"]+cert["audit_s"]+log["runtime_s"],"Budget error")
@@ -160,23 +166,27 @@ def recheck(key,obj):
         fields.update(previous_K=prev["K"],previous_met=prev["coverage"]["combined_threshold"],
             previous_edits=prev["coverage"]["changed_sections"],ceiling=cap,required=e["level"]!="extreme",
             groups_hash=digest(a2["groups"]) if a2 and a2["valid"] else None)
-        result=line(live,cert,TAG+"-coordinated",source,loads=measure(live,a2) if a2 and a2["valid"] else None,
+        if retain:
+            prev_retest=next(r for r in first if r["scenario_id"]==name)
+            fields.update(first_retest_K=prev_retest["K"],first_retest_met=prev_retest["coverage"]["combined_threshold"],
+                          saved=sum(q.get("saved",0) for q in log["stages"]))
+        result=line(live,cert,design["id"]+"-coordinated",source,loads=measure(live,a2) if a2 and a2["valid"] else None,
                     changes=delta,extra=fields)
         if not delta["combined_threshold"] and result["status"]=="observed_only":
             result.update(status="recovery_failed",blocker="change_or_victim_or_time")
         yield result
 
 
-def release(key,out,folder=RELEASE):
+def release(key,out,folder=RELEASE,*,retain=False):
     obj=collect(key,out)
-    rows=list(recheck(key,obj))
+    rows=list(recheck(key,obj,retain=retain))
     save_once(Path(folder)/(key+".json"),dict(case=obj,rows=rows,digest=digest([obj,rows])))
     print(key,len(rows),flush=True)
 
 
 def progress_rows(folder=RELEASE):
     yield from registered()
-    for path in sorted(Path(folder).glob("*.edu.json")):
+    for path in sorted(Path(folder).glob("*.edu.json"))+sorted(RETAINED.glob("*.edu.json")):
         stored_case=read(path)
         rows=stored_case["rows"]
         require(digest([stored_case["case"],rows])==stored_case["digest"],"Tampered remediation")
@@ -192,21 +202,23 @@ def main():
     cli.add_argument("--partition",type=int,default=0)
     cli.add_argument("--parts",type=int,default=1)
     cli.add_argument("--school",action="append")
+    cli.add_argument("--retain",action="store_true")
     cfg=cli.parse_args()
     keys=schools("development")
     if (not 0<=cfg.partition<cfg.parts or set(cfg.school or ())-set(keys)
             or cfg.out is None and cfg.action!="verify"):
         cli.error("Check output directory, split and school")
+    release_dir=RETAINED if cfg.retain else RELEASE
     for i,key in enumerate(keys):
         if i%cfg.parts!=cfg.partition or cfg.school and key not in cfg.school:
             continue
         if cfg.action=="run":
-            run(key,cfg.out)
+            run(key,cfg.out,retain=cfg.retain)
         elif cfg.action=="release":
-            release(key,cfg.out)
+            release(key,cfg.out,release_dir,retain=cfg.retain)
         else:
-            observed=read(RELEASE/(key+".json"))
-            require(observed["rows"]==list(recheck(key,observed["case"])),"Results differ")
+            observed=read(release_dir/(key+".json"))
+            require(observed["rows"]==list(recheck(key,observed["case"],retain=cfg.retain)),"Results differ")
             print(key,len(observed["rows"]),flush=True)
 
 

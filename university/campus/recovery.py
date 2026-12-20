@@ -120,7 +120,8 @@ def _limits(event):
     return SPEC["levels"].get(event["level"],dict(recovery_seconds=20,max_changed_share=1))
 
 
-def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage",service_first=False):
+def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage",service_first=False,
+           retain=False):
     """The three methods all start from the same plan and receive their own fixed budget."""
     start=monotonic()
     context=impact(doc,plan,event)
@@ -155,7 +156,7 @@ def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage
                 ceiling=(round(100*limits["max_changed_share"])*len(plan["open"]))//100
             b=execute(changed,mode=mode,variant=variant,manifest=manifest,before=plan,
                       affected=context["affected"],locked_people=locked,fixed=fixed,
-                      preserve=context["intact"],seconds_left=budget,change_ceiling=ceiling)
+                      preserve=context["intact"],seconds_left=budget,change_ceiling=ceiling,retain=retain)
         elapsed=monotonic()-clock+shared_time
         b["change"]=changes(context,event,b,old_loads,limits,elapsed)
         if service_first:

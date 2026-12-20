@@ -21,6 +21,8 @@ from .policies.rice_cases import summarize as rice_details
 from .trials.remedies import progress_rows as posthoc
 from .policies.atlanta import summarize as atlanta_summary
 from .policies.rice_reservations import meetings as rice_reservations
+from .policies.enrollment import summarize as eligibility_summary
+from .trials.locations import progress_rows as location_results
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -42,6 +44,11 @@ def historic():
 
 
 def supplements():
+    for f in sorted((BASE/"policies"/"enrollment-fall").glob("*.edu.json")):
+        yield row(school_id=f.stem,term="2026-fall",scenario_id="published_eligibility",
+                  evidence_type="real_partial",coverage=eligibility_summary(f.stem),run_id="access-fall-v1",
+                  status="reference_only",blocker="no_individual_authorization",
+                  artifact_path=f.relative_to(BASE.parent).as_posix())
     for src in sorted((BASE/"catalogs"/"pathways"/"data").glob("*/coverage.json")):
         x=json.loads(src.read_text("utf-8"))
         yield row(school_id=x["school_id"],term=x["term"] or "undated",scenario_id="native_programs",
@@ -114,6 +121,8 @@ def records():
     for raw in diagnostics():
         yield row(**raw)
     for raw in posthoc():
+        yield row(**raw)
+    for raw in location_results():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():
