@@ -1,0 +1,1588 @@
+{
+  "degree": "BS in Economics",
+  "basis": "single_degree",
+  "pre_fall_2017_excluded": true,
+  "exclude_special_and_coordinated_programs": true,
+  "minimum_cu": 37,
+  "standard_semester_cu": [
+    4,
+    5
+  ],
+  "declaration": {
+    "source": "index",
+    "min": 1,
+    "max": 2,
+    "first_eligible_semester": 4,
+    "after_majority_of_fundamentals": true,
+    "required_at_penn": true,
+    "pass_fail_allowed": false,
+    "minimum_concentration_gpa": 2.5,
+    "course_reuse_across_concentrations": false,
+    "secondary_breadth_overlap_course_max": 1
+  },
+  "econ": {
+    "course": "BEPP 1000",
+    "year": 1,
+    "season": "fall",
+    "grade_required": true,
+    "ap_waivers_needed": [
+      "ECON 0100",
+      "ECON 0200"
+    ],
+    "if_only_one_waiver": {
+      "ECON 0100": [
+        "ECON 0200",
+        "ECON 0110"
+      ],
+      "ECON 0200": [
+        "ECON 0100",
+        "ECON 0110"
+      ]
+    }
+  },
+  "math": {
+    "one_of": [
+      "MATH 1070",
+      "MATH 1400"
+    ],
+    "no_longer_offered": [
+      "MATH 1100"
+    ],
+    "grade_required": true,
+    "ib_math_aa_hl_7_waives_pre_only": "MATH 1400",
+    "ap_statistics_5_satisfies": "STAT 1010"
+  },
+  "fundamentals": {
+    "published_count": 11,
+    "all_of": [
+      "ACCT 1010",
+      "ACCT 1020",
+      "FNCE 1000",
+      "FNCE 1010",
+      "MGMT 1010",
+      "MKTG 1010",
+      "OIDD 1010"
+    ],
+    "one_of": [
+      [
+        "BEPP 2500",
+        "ECON 2100"
+      ],
+      [
+        "LGST 1000",
+        "LGST 1010"
+      ]
+    ],
+    "statistics_paths": [
+      [
+        "STAT 1010",
+        "STAT 1020"
+      ],
+      [
+        "STAT 4300",
+        "STAT 4310"
+      ],
+      [
+        "ESE 3010",
+        "ESE 4020"
+      ]
+    ],
+    "standard_statistics_pre_one_of": [
+      "MATH 1400",
+      "MATH 1070"
+    ],
+    "incompatible_credit": [
+      [
+        "BEPP 2500",
+        "ECON 2100"
+      ],
+      [
+        "FNCE 1010",
+        "ECON 2200"
+      ],
+      [
+        "STAT 1010",
+        "STAT 1110"
+      ]
+    ],
+    "after_econ_2200": {
+      "substitution": "upper_level_finance_elective",
+      "cannot_count_for_finance_concentration": true
+    },
+    "first_semester_prohibited": [
+      "BEPP 2500",
+      "ECON 2100"
+    ],
+    "from_year_2": [
+      "FNCE 1000",
+      "FNCE 1010"
+    ],
+    "from_first_spring": [
+      "OIDD 1010"
+    ],
+    "recommend_after_first_semester": [
+      "MKTG 1010"
+    ],
+    "fall_scarcity": [
+      "MGMT 1010",
+      "MKTG 1010"
+    ]
+  },
+  "mgmt_policy": {
+    "course": "MGMT 1010",
+    "rising_senior_registration_priority_advised": 1,
+    "senior_restriction_lifts_weeks_before_semester": 1,
+    "rising_junior_registration_year_advised": 3
+  },
+  "writing": {
+    "critical_writing_seminars": 1
+  },
+  "leadership": {
+    "WH 1010": 0.5,
+    "WH 2010": 0.5,
+    "MGMT 3010": 0.5
+  },
+  "senior": {
+    "source": "senior",
+    "common_pre": [
+      "WH 1010",
+      "WH 2010",
+      "MGMT 3010"
+    ],
+    "additional_pre_from_fall_2027": "all_business_fundamentals",
+    "cu_for_requirement": 0.5,
+    "grade_required": true,
+    "options": [
+      {
+        "n": 14,
+        "labels": [
+          "BEPP 4010"
+        ],
+        "season": "fall",
+        "cu": 0.5,
+        "additional_pre_all_of_any": [
+          [
+            "BEPP 2500"
+          ]
+        ]
+      },
+      {
+        "n": 15,
+        "labels": [
+          "FNCE 4010"
+        ],
+        "season": "fall",
+        "cu": 1.0,
+        "additional_pre_all_of_any": [
+          [
+            "FNCE 1000",
+            "FNCE 1008"
+          ],
+          [
+            "FNCE 1010",
+            "FNCE 1018"
+          ]
+        ]
+      },
+      {
+        "n": 16,
+        "labels": [
+          "FNCE 4020"
+        ],
+        "season": "fall",
+        "cu": 1.0,
+        "additional_pre_all_of_any": [
+          [
+            "FNCE 1000",
+            "FNCE 1008"
+          ],
+          [
+            "FNCE 1010",
+            "FNCE 1018"
+          ]
+        ]
+      },
+      {
+        "n": 17,
+        "labels": [
+          "LGST 4010"
+        ],
+        "season": "fall",
+        "cu": 0.5,
+        "additional_pre_all_of_any": [
+          [
+            "LGST 1000",
+            "LGST 1008",
+            "LGST 1010",
+            "LGST 1018"
+          ]
+        ],
+        "not_offered": [
+          "Fall 2026"
+        ]
+      },
+      {
+        "n": 18,
+        "labels": [
+          "MGMT 4010"
+        ],
+        "season": "fall",
+        "cu": 0.5
+      },
+      {
+        "n": 19,
+        "labels": [
+          "OIDD 3800"
+        ],
+        "season": "fall",
+        "cu": 0.5,
+        "additional_pre_all_of_any": [
+          [
+            "OIDD 1010"
+          ]
+        ]
+      },
+      {
+        "n": 20,
+        "labels": [
+          "WH 2991",
+          "WH 3991"
+        ],
+        "season": "fall",
+        "thesis_second_semester_only": true
+      },
+      {
+        "n": 22,
+        "labels": [
+          "MGMT 4020"
+        ],
+        "season": "spring",
+        "cu": 0.5
+      },
+      {
+        "n": 23,
+        "labels": [
+          "MKTG 4010"
+        ],
+        "season": "spring",
+        "cu": 0.5,
+        "additional_pre_all_of_any": [
+          [
+            "MKTG 1010",
+            "MKTG 1018"
+          ]
+        ]
+      },
+      {
+        "n": 24,
+        "labels": [
+          "STAT 4010"
+        ],
+        "season": "spring",
+        "cu": 0.5,
+        "eligibility_one_of": [
+          "STAT concentrator",
+          "BUAN concentrator",
+          "DATS minor"
+        ]
+      },
+      {
+        "n": 25,
+        "labels": [
+          "STAT 4020"
+        ],
+        "season": "spring",
+        "cu": 0.5,
+        "additional_pre_all_of_any": [
+          [
+            "STAT 1010",
+            "STAT 1018",
+            "STAT 1020",
+            "STAT 1028",
+            "STAT 4300",
+            "STAT 4310"
+          ],
+          [
+            "STAT 4050",
+            "STAT 4700",
+            "STAT 4710"
+          ]
+        ]
+      },
+      {
+        "n": 26,
+        "labels": [
+          "WH 2991",
+          "WH 3991"
+        ],
+        "season": "spring",
+        "thesis_second_semester_only": true
+      }
+    ],
+    "no_longer_fulfills_from_fall_2026": [
+      "MGMT 3880"
+    ]
+  },
+  "gebs": {
+    "source": "gebs",
+    "cu": 1,
+    "undergraduate_level": true,
+    "letter_grade": true,
+    "no_double_count": true,
+    "recommended_from_year": 2,
+    "menu": [
+      {
+        "n": 5,
+        "labels": [
+          "BEPP 2030"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 6,
+        "labels": [
+          "BEPP 2330"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 7,
+        "labels": [
+          "FNCE 2190"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 8,
+        "labels": [
+          "FNCE 2310"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 9,
+        "labels": [
+          "FNCE 2320"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 10,
+        "labels": [
+          "HCMG 2040"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 11,
+        "labels": [
+          "LGST 2190"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 12,
+        "labels": [
+          "LGST 2200"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 13,
+        "labels": [
+          "MGMT 1110"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 14,
+        "labels": [
+          "MGMT 2150"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null,
+        "prior_to_spring_2027": "MGMT 2090"
+      },
+      {
+        "n": 15,
+        "labels": [
+          "REAL 2050"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 16,
+        "labels": [
+          "REAL 2360"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      }
+    ]
+  },
+  "tia": {
+    "source": "tia",
+    "cu": 1,
+    "undergraduate_level": true,
+    "letter_grade": true,
+    "no_double_count": true,
+    "recommended_from_year": 2,
+    "menu": [
+      {
+        "n": 9,
+        "labels": [
+          "ACCT 2420"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 10,
+        "labels": [
+          "ACCT 2700"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 11,
+        "labels": [
+          "BEPP 2070"
+        ],
+        "no_longer_offered": true,
+        "cu_if_marked": null
+      },
+      {
+        "n": 12,
+        "labels": [
+          "BEPP 2800"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 13,
+        "labels": [
+          "BEPP 2840"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 14,
+        "labels": [
+          "HCMG 3910"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 15,
+        "labels": [
+          "LGST 2220"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 16,
+        "labels": [
+          "LGST 2420"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 17,
+        "labels": [
+          "MGMT 2140"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 18,
+        "labels": [
+          "MGMT 2430"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 19,
+        "labels": [
+          "MGMT 2670"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 20,
+        "labels": [
+          "MKTG 2270"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 21,
+        "labels": [
+          "MKTG 2700"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 22,
+        "labels": [
+          "MGMT 2930",
+          "OIDD 2930"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 23,
+        "labels": [
+          "MKTG 2520"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 24,
+        "labels": [
+          "MKTG 4760"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 25,
+        "labels": [
+          "OIDD 2010"
+        ],
+        "no_longer_offered": true,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 26,
+        "labels": [
+          "OIDD 2010"
+        ],
+        "no_longer_offered": true,
+        "cu_if_marked": null
+      },
+      {
+        "n": 27,
+        "labels": [
+          "OIDD 2150"
+        ],
+        "no_longer_offered": true,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 28,
+        "labels": [
+          "OIDD 2450"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 29,
+        "labels": [
+          "REAL 3700"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 30,
+        "labels": [
+          "REAL 3750"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 31,
+        "labels": [
+          "STAT 4050"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 32,
+        "labels": [
+          "STAT 4220"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": 0.5
+      },
+      {
+        "n": 33,
+        "labels": [
+          "STAT 4770",
+          "OIDD 4770"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      },
+      {
+        "n": 34,
+        "labels": [
+          "WH 1500",
+          "WH 1508"
+        ],
+        "no_longer_offered": false,
+        "cu_if_marked": null
+      }
+    ]
+  },
+  "breadth_cu": 3,
+  "concentration_cu": 4,
+  "language_competency": true,
+  "las": {
+    "cu": 7,
+    "cu_min": {
+      "H": 1,
+      "NSME": 1,
+      "SS": 1
+    }
+  },
+  "electives_cu": 5,
+  "citations": {
+    "curriculum": [
+      [
+        4,
+        [
+          "BEPP 1000"
+        ]
+      ],
+      [
+        5,
+        [
+          "MATH 1070",
+          "MATH 1400",
+          "MATH 1100"
+        ]
+      ],
+      [
+        8,
+        [
+          "WH 1010",
+          "WH 2010",
+          "MGMT 3010"
+        ]
+      ],
+      [
+        9,
+        [
+          "ACCT 1010",
+          "BEPP 2500",
+          "STAT 1010",
+          "FNCE 1000",
+          "LGST 1000",
+          "MGMT 1010",
+          "MKTG 1010"
+        ]
+      ],
+      [
+        19,
+        [
+          "FNCE 1000"
+        ]
+      ]
+    ],
+    "sample": [
+      [
+        6,
+        [
+          "BEPP 1000"
+        ]
+      ],
+      [
+        7,
+        [
+          "BEPP 1000"
+        ]
+      ],
+      [
+        9,
+        [
+          "BEPP 1000",
+          "ECON 0100",
+          "ECON 0200"
+        ]
+      ],
+      [
+        10,
+        [
+          "ECON 0100",
+          "ECON 0200",
+          "ECON 0110"
+        ]
+      ],
+      [
+        11,
+        [
+          "ECON 0200",
+          "ECON 0100",
+          "ECON 0110"
+        ]
+      ],
+      [
+        14,
+        [
+          "MATH 1300",
+          "MATH 1400",
+          "MATH 1070",
+          "STAT 1010",
+          "STAT 4300",
+          "STAT 1020",
+          "STAT 4310"
+        ]
+      ],
+      [
+        15,
+        [
+          "LGST 1000"
+        ]
+      ],
+      [
+        23,
+        [
+          "MATH 1400",
+          "MATH 1070",
+          "STAT 1010",
+          "STAT 4300",
+          "STAT 1020",
+          "STAT 4310"
+        ]
+      ],
+      [
+        26,
+        [
+          "BEPP 2500"
+        ]
+      ],
+      [
+        27,
+        [
+          "LGST 1000",
+          "LGST 1010"
+        ]
+      ],
+      [
+        28,
+        [
+          "MGMT 1010"
+        ]
+      ],
+      [
+        29,
+        [
+          "MKTG 1010"
+        ]
+      ],
+      [
+        30,
+        [
+          "OIDD 1010"
+        ]
+      ],
+      [
+        31,
+        [
+          "BEPP 2500"
+        ]
+      ],
+      [
+        52,
+        [
+          "MGMT 3010"
+        ]
+      ]
+    ],
+    "econ": [
+      [
+        1,
+        [
+          "BEPP 1000"
+        ]
+      ],
+      [
+        3,
+        [
+          "BEPP 1000"
+        ]
+      ],
+      [
+        5,
+        [
+          "BEPP 1000",
+          "ECON 0100",
+          "ECON 0200"
+        ]
+      ],
+      [
+        6,
+        [
+          "ECON 0100",
+          "ECON 0200",
+          "ECON 0110"
+        ]
+      ],
+      [
+        7,
+        [
+          "ECON 0200",
+          "ECON 0100",
+          "ECON 0110"
+        ]
+      ],
+      [
+        9,
+        [
+          "BEPP 1000",
+          "ECON 0100",
+          "ECON 0200"
+        ]
+      ]
+    ],
+    "math": [
+      [
+        2,
+        [
+          "MATH 1070",
+          "MATH 1400",
+          "MATH 1300"
+        ]
+      ],
+      [
+        3,
+        [
+          "MATH 1070",
+          "MATH 1400"
+        ]
+      ],
+      [
+        4,
+        [
+          "MATH 1070"
+        ]
+      ],
+      [
+        5,
+        [
+          "MATH 1070"
+        ]
+      ],
+      [
+        6,
+        [
+          "MATH 1070"
+        ]
+      ],
+      [
+        7,
+        [
+          "MATH 1400"
+        ]
+      ],
+      [
+        8,
+        [
+          "MATH 1400"
+        ]
+      ],
+      [
+        9,
+        [
+          "MATH 1400",
+          "MATH 1410"
+        ]
+      ],
+      [
+        10,
+        [
+          "MATH 1400"
+        ]
+      ],
+      [
+        11,
+        [
+          "MATH 1100"
+        ]
+      ],
+      [
+        12,
+        [
+          "MATH 1300",
+          "MATH 1400",
+          "MATH 1410"
+        ]
+      ],
+      [
+        13,
+        [
+          "MATH 1100",
+          "MATH 1400",
+          "MATH 1300"
+        ]
+      ],
+      [
+        14,
+        [
+          "MATH 0110"
+        ]
+      ],
+      [
+        16,
+        [
+          "MATH 1400",
+          "MATH 1070"
+        ]
+      ],
+      [
+        17,
+        [
+          "MATH 1400",
+          "MATH 1070"
+        ]
+      ],
+      [
+        18,
+        [
+          "MATH 1400",
+          "MATH 1070",
+          "STAT 1010"
+        ]
+      ],
+      [
+        19,
+        [
+          "MATH 1400",
+          "MATH 1070",
+          "STAT 1020"
+        ]
+      ],
+      [
+        20,
+        [
+          "MATH 1410",
+          "STAT 4300",
+          "MATH 1400",
+          "MATH 1070"
+        ]
+      ],
+      [
+        22,
+        [
+          "STAT 1010"
+        ]
+      ]
+    ],
+    "writing": [
+      [
+        2,
+        [
+          "WRIT 0110"
+        ]
+      ]
+    ],
+    "leadership": [
+      [
+        4,
+        [
+          "WH 1010"
+        ]
+      ],
+      [
+        8,
+        [
+          "WH 1010"
+        ]
+      ],
+      [
+        10,
+        [
+          "WH 2010"
+        ]
+      ],
+      [
+        11,
+        [
+          "WH 2010"
+        ]
+      ],
+      [
+        14,
+        [
+          "MGMT 3010"
+        ]
+      ]
+    ],
+    "senior": [
+      [
+        12,
+        [
+          "WH 1010",
+          "WH 2010",
+          "MGMT 3010"
+        ]
+      ],
+      [
+        14,
+        [
+          "BEPP 4010",
+          "BEPP 2500"
+        ]
+      ],
+      [
+        15,
+        [
+          "FNCE 4010",
+          "FNCE 1000",
+          "FNCE 1008",
+          "FNCE 1010",
+          "FNCE 1018"
+        ]
+      ],
+      [
+        16,
+        [
+          "FNCE 4020",
+          "FNCE 1000",
+          "FNCE 1008",
+          "FNCE 1010",
+          "FNCE 1018"
+        ]
+      ],
+      [
+        17,
+        [
+          "LGST 4010",
+          "LGST 1000",
+          "LGST 1008",
+          "LGST 1010",
+          "LGST 1018"
+        ]
+      ],
+      [
+        18,
+        [
+          "MGMT 4010"
+        ]
+      ],
+      [
+        19,
+        [
+          "OIDD 3800",
+          "OIDD 1010"
+        ]
+      ],
+      [
+        20,
+        [
+          "WH 2991",
+          "WH 3991"
+        ]
+      ],
+      [
+        22,
+        [
+          "MGMT 4020"
+        ]
+      ],
+      [
+        23,
+        [
+          "MKTG 4010",
+          "MKTG 1010",
+          "MKTG 1018"
+        ]
+      ],
+      [
+        24,
+        [
+          "STAT 4010"
+        ]
+      ],
+      [
+        25,
+        [
+          "STAT 4020",
+          "STAT 1010",
+          "STAT 1018",
+          "STAT 1020",
+          "STAT 1028",
+          "STAT 4300",
+          "STAT 4310",
+          "STAT 4050",
+          "STAT 4700",
+          "STAT 4710"
+        ]
+      ],
+      [
+        26,
+        [
+          "WH 2991",
+          "WH 3991"
+        ]
+      ],
+      [
+        28,
+        [
+          "LSMP 4210"
+        ]
+      ],
+      [
+        29,
+        [
+          "MGMT 4090"
+        ]
+      ],
+      [
+        30,
+        [
+          "NURS 4000"
+        ]
+      ],
+      [
+        33,
+        [
+          "MGMT 3880"
+        ]
+      ]
+    ],
+    "fundamentals": [
+      [
+        3,
+        [
+          "STAT 1018",
+          "LGST 1008"
+        ]
+      ],
+      [
+        12,
+        [
+          "BEPP 2500"
+        ]
+      ],
+      [
+        14,
+        [
+          "BEPP 2500",
+          "ECON 2100"
+        ]
+      ],
+      [
+        15,
+        [
+          "ECON 2100",
+          "BEPP 2500"
+        ]
+      ],
+      [
+        16,
+        [
+          "BEPP 2500",
+          "ECON 2100"
+        ]
+      ],
+      [
+        18,
+        [
+          "FNCE 1000"
+        ]
+      ],
+      [
+        20,
+        [
+          "FNCE 1010"
+        ]
+      ],
+      [
+        21,
+        [
+          "FNCE 1010",
+          "ECON 2200"
+        ]
+      ],
+      [
+        28,
+        [
+          "MGMT 1010"
+        ]
+      ],
+      [
+        30,
+        [
+          "MKTG 1010"
+        ]
+      ],
+      [
+        31,
+        [
+          "MKTG 1010"
+        ]
+      ],
+      [
+        33,
+        [
+          "OIDD 1010"
+        ]
+      ],
+      [
+        36,
+        [
+          "MATH 1400",
+          "MATH 1070",
+          "STAT 1010",
+          "STAT 1110",
+          "STAT 1020"
+        ]
+      ],
+      [
+        37,
+        [
+          "STAT 4300",
+          "ESE 3010"
+        ]
+      ],
+      [
+        38,
+        [
+          "MATH 1410"
+        ]
+      ],
+      [
+        42,
+        [
+          "STAT 1010",
+          "STAT 1110",
+          "STAT 1120"
+        ]
+      ],
+      [
+        43,
+        [
+          "ESE 3010",
+          "ESE 4020"
+        ]
+      ]
+    ],
+    "gebs": [
+      [
+        5,
+        [
+          "BEPP 2030"
+        ]
+      ],
+      [
+        6,
+        [
+          "BEPP 2330"
+        ]
+      ],
+      [
+        7,
+        [
+          "FNCE 2190"
+        ]
+      ],
+      [
+        8,
+        [
+          "FNCE 2310"
+        ]
+      ],
+      [
+        9,
+        [
+          "FNCE 2320"
+        ]
+      ],
+      [
+        10,
+        [
+          "HCMG 2040"
+        ]
+      ],
+      [
+        11,
+        [
+          "LGST 2190"
+        ]
+      ],
+      [
+        12,
+        [
+          "LGST 2200"
+        ]
+      ],
+      [
+        13,
+        [
+          "MGMT 1110"
+        ]
+      ],
+      [
+        14,
+        [
+          "MGMT 2150"
+        ]
+      ],
+      [
+        15,
+        [
+          "REAL 2050"
+        ]
+      ],
+      [
+        16,
+        [
+          "REAL 2360"
+        ]
+      ],
+      [
+        17,
+        [
+          "FNCE 1000",
+          "MGMT 2090"
+        ]
+      ]
+    ],
+    "tia": [
+      [
+        9,
+        [
+          "ACCT 2420"
+        ]
+      ],
+      [
+        10,
+        [
+          "ACCT 2700"
+        ]
+      ],
+      [
+        11,
+        [
+          "BEPP 2070"
+        ]
+      ],
+      [
+        12,
+        [
+          "BEPP 2800"
+        ]
+      ],
+      [
+        13,
+        [
+          "BEPP 2840"
+        ]
+      ],
+      [
+        14,
+        [
+          "HCMG 3910"
+        ]
+      ],
+      [
+        15,
+        [
+          "LGST 2220"
+        ]
+      ],
+      [
+        16,
+        [
+          "LGST 2420"
+        ]
+      ],
+      [
+        17,
+        [
+          "MGMT 2140"
+        ]
+      ],
+      [
+        18,
+        [
+          "MGMT 2430"
+        ]
+      ],
+      [
+        19,
+        [
+          "MGMT 2670"
+        ]
+      ],
+      [
+        20,
+        [
+          "MKTG 2270"
+        ]
+      ],
+      [
+        21,
+        [
+          "MKTG 2700"
+        ]
+      ],
+      [
+        22,
+        [
+          "MGMT 2930",
+          "OIDD 2930"
+        ]
+      ],
+      [
+        23,
+        [
+          "MKTG 2520",
+          "MKTG 3520"
+        ]
+      ],
+      [
+        24,
+        [
+          "MKTG 4760"
+        ]
+      ],
+      [
+        25,
+        [
+          "OIDD 2010"
+        ]
+      ],
+      [
+        26,
+        [
+          "OIDD 2010"
+        ]
+      ],
+      [
+        27,
+        [
+          "OIDD 2150"
+        ]
+      ],
+      [
+        28,
+        [
+          "OIDD 2450"
+        ]
+      ],
+      [
+        29,
+        [
+          "REAL 3700"
+        ]
+      ],
+      [
+        30,
+        [
+          "REAL 3750"
+        ]
+      ],
+      [
+        31,
+        [
+          "STAT 4050"
+        ]
+      ],
+      [
+        32,
+        [
+          "STAT 4220"
+        ]
+      ],
+      [
+        33,
+        [
+          "STAT 4770",
+          "OIDD 4770"
+        ]
+      ],
+      [
+        34,
+        [
+          "WH 1500",
+          "WH 1508"
+        ]
+      ],
+      [
+        35,
+        [
+          "FNCE 1000"
+        ]
+      ]
+    ],
+    "breadth": [
+      [
+        4,
+        [
+          "WH 1508",
+          "WH 1500",
+          "HCMG 1010",
+          "MGMT 1110",
+          "MGMT 1170",
+          "MGMT 1980",
+          "OIDD 1050"
+        ]
+      ],
+      [
+        16,
+        [
+          "LGST 1000",
+          "LGST 1010"
+        ]
+      ]
+    ],
+    "language": [],
+    "las": [],
+    "electives": [],
+    "mgmt_policy": [
+      [
+        1,
+        [
+          "MGMT 1010"
+        ]
+      ],
+      [
+        4,
+        [
+          "MGMT 1010"
+        ]
+      ],
+      [
+        5,
+        [
+          "MGMT 1010"
+        ]
+      ],
+      [
+        23,
+        [
+          "MGMT 2950"
+        ]
+      ]
+    ]
+  }
+}
