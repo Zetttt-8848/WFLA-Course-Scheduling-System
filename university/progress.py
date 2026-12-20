@@ -71,6 +71,9 @@ from .catalogs.pathways.wharton import records as wharton
 from .census.faculty_detail.extension import mit_ocw
 from .census.faculty_detail.extension import unc_activity
 from .policies import course_cases
+from .policies import evidence_union
+from .census.faculty_detail.extension import unc_supervision
+from .trials import callup
 from .census.faculty_detail.extension import brown as brown_enrollment
 from .census.faculty_detail.extension import brown_progression,jhu_i3
 from .census.faculty_detail.extension import illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas, penn
@@ -259,7 +262,8 @@ def records():
                    michigan_classes, department_plans, class_statistics, intake, expansion,
                    viterbi, cumulative, emory, brown_enrollment, brown_progression, jhu_i3, usc,
                    usc_cases, usc_census, grainger, term_tables, e12, michigan_pair, wharton_sections,
-                   reserve, wharton, mit_ocw, course_cases, unc_activity):
+                   reserve, wharton, mit_ocw, course_cases, unc_activity, evidence_union, unc_supervision,
+                   callup):
         for raw in module.progress_rows():
             yield row(**raw)
     # The target population is a research question, never a synthetic denominator.

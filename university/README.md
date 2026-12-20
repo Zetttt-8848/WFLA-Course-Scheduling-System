@@ -24,6 +24,8 @@
 
 另有[七校有日期的考核与组件](policies/COURSE_CASES.md)及 [UNC 两年院系授课活动](census/faculty_detail/extension/unc_activity.md)。UNC 的全层次授课人员包括助教等多个角色，另列须交工作计划的教师人数。
 
+[各校开课证据合并索引](policies/EVIDENCE_UNION.md)在同校、同季、同标识下合并可比班次，并保留原始来源分母。UNC 的[本科研究与实践指导](census/faculty_detail/extension/unc_supervision.md)另列，不能当作全体本科授课人数。
+
 ## 原有单人本科排课时间检查
 
 新开发分支保留旧版四年样本。新增的[逐学期观测](catalogs/plans/README.md)独立采集。用 `python -m university.pathways` 生成学期和年级工作簿。规划表没有说明年级时保留空白。MIT 的 6-4 在工程学院和计算学院两次链接同一张学位图。原目录保留两条，路径模型按一个项目、两个学院计。UCLA 的 0452 区分 BA 和 BS，0453 对应不同学院，均保留。

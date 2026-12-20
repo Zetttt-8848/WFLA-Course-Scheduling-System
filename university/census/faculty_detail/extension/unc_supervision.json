@@ -1,0 +1,8281 @@
+{
+  "school_id": "unc.edu",
+  "packet_pages": {
+    "2024-25": {
+      "table5": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "teaching": [
+        30,
+        31,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        52,
+        53,
+        54,
+        57,
+        58
+      ]
+    },
+    "2025-26": {
+      "table5": [
+        47,
+        48,
+        49,
+        50
+      ],
+      "teaching": [
+        52,
+        53,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        73,
+        74,
+        75,
+        76
+      ]
+    }
+  },
+  "scope": "Selected Section 6 Teaching Metrics and Table 5 in UNC-Chapel Hill annual workload reports.",
+  "ug_supervision": "Faculty teaching or supervising undergraduate research, creative work, practica or theses.",
+  "teaching_columns": [
+    "unit_faculty",
+    "ug_supervision",
+    "ug_pct",
+    "masters_chair",
+    "masters_pct",
+    "doctoral_chair",
+    "doctoral_pct",
+    "graduate_teaching_trainees",
+    "graduate_research_trainees"
+  ],
+  "table5_columns": [
+    "workplans",
+    "teaching",
+    "research_creative",
+    "service",
+    "clinical",
+    "published_total"
+  ],
+  "within_unit_only": "A faculty member can appear in multiple activities. Administrative unit rows overlap totals.",
+  "percent": "Published integer percentages retained, even on zero denominators. No inferred numerator.",
+  "missing": "Blank numeric column in the published table, not a zero. No reconciliation by imputation.",
+  "not_observed": [
+    "distinct campus-wide faculty teaching any undergraduate classes",
+    "university counts of undergraduate students supervised by these faculty",
+    "current instructor availability or teaching schedules"
+  ],
+  "sources": {
+    "2024-25": {
+      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/2025/09/September-24-2025-University-Affairs-Committee-Meeting-Book-PUBLIC_rev-092325.pdf",
+      "accessed_utc": "2026-12-20",
+      "bytes": 11375862,
+      "observed_sha256": "27e1d2da2fd687efe61a3fb9889f09de6d251647eb7baf50126c0bc572b0cb6e",
+      "selected_sha256": "2210ed2e8e828fa01061da1df09b6bf05c59efc183601f20a78663ee2f405e67"
+    },
+    "2025-26": {
+      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/2026/09/September-23-2026-University-Affairs-Committee-Meeting-Book-PUBLIC-09.21.2026.pdf",
+      "accessed_utc": "2026-12-20",
+      "bytes": 4801644,
+      "observed_sha256": "5d1ff05d434a064cc6d2072009b6895ec7f5518f18bbfa308dc2c6e09d222274",
+      "selected_sha256": "db918dbdb5c49924cba5052133e58a8b8a3d9c96e0f4a9389613b4befd044e06"
+    }
+  },
+  "facts": {
+    "2024-25": {
+      "table5": [
+        {
+          "page": 25,
+          "printed_label": "Arts and Sciences Fine Arts Art & Art History",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Art & Art History"
+          ],
+          "aggregate": false,
+          "values": [
+            17,
+            49,
+            34,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Dramatic Art",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Dramatic Art"
+          ],
+          "aggregate": false,
+          "values": [
+            19,
+            48,
+            27,
+            25,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Music",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Music"
+          ],
+          "aggregate": false,
+          "values": [
+            26,
+            42,
+            32,
+            27,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          "aggregate": true,
+          "values": [
+            62,
+            46,
+            31,
+            24,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Humanities American Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "American Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            13,
+            46,
+            36,
+            18,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Classics",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Classics"
+          ],
+          "aggregate": false,
+          "values": [
+            11,
+            57,
+            29,
+            14,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Communication Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Communication Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            25,
+            51,
+            28,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "English & Comp Literature",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "English & Comp Literature"
+          ],
+          "aggregate": false,
+          "values": [
+            69,
+            58,
+            20,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Germanic & Slavic Lang Lit",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Germanic & Slavic Lang Lit"
+          ],
+          "aggregate": false,
+          "values": [
+            14,
+            66,
+            19,
+            15,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Linguistics",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Linguistics"
+          ],
+          "aggregate": false,
+          "values": [
+            9,
+            51,
+            29,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Philosophy",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Philosophy"
+          ],
+          "aggregate": false,
+          "values": [
+            23,
+            48,
+            30,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Religious Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Religious Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            20,
+            56,
+            30,
+            15,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Romance Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Romance Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            49,
+            69,
+            12,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Womens & Gender Stds",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Womens & Gender Stds"
+          ],
+          "aggregate": false,
+          "values": [
+            6,
+            32,
+            45,
+            23,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          "aggregate": true,
+          "values": [
+            239,
+            57,
+            23,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Natural Science & Math Applied Physical Sciences",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Applied Physical Sciences"
+          ],
+          "aggregate": false,
+          "values": [
+            10,
+            39,
+            39,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Biology",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Biology"
+          ],
+          "aggregate": false,
+          "values": [
+            51,
+            43,
+            35,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Biomed. Engineering-UG",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Biomed. Engineering-UG"
+          ],
+          "aggregate": false,
+          "values": [
+            9,
+            57,
+            14,
+            29,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Chemistry",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Chemistry"
+          ],
+          "aggregate": false,
+          "values": [
+            47,
+            49,
+            31,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Computer Science",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Computer Science"
+          ],
+          "aggregate": false,
+          "values": [
+            29,
+            65,
+            18,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Earth Marine Environ. Sci",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Earth Marine Environ. Sci"
+          ],
+          "aggregate": false,
+          "values": [
+            33,
+            52,
+            32,
+            16,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Environ., Ecol & Energy",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Environ., Ecol & Energy"
+          ],
+          "aggregate": false,
+          "values": [
+            3,
+            76,
+            0,
+            24,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Exercise & Sport Science",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Exercise & Sport Science"
+          ],
+          "aggregate": false,
+          "values": [
+            30,
+            58,
+            25,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Mathematics",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Mathematics"
+          ],
+          "aggregate": false,
+          "values": [
+            38,
+            52,
+            30,
+            18,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Physics & Astronomy",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Physics & Astronomy"
+          ],
+          "aggregate": false,
+          "values": [
+            32,
+            47,
+            30,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Psychology",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Psychology"
+          ],
+          "aggregate": false,
+          "values": [
+            53,
+            48,
+            32,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Statistics & Oper Res",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Statistics & Oper Res"
+          ],
+          "aggregate": false,
+          "values": [
+            31,
+            49,
+            31,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "VC Research",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "VC Research"
+          ],
+          "aggregate": false,
+          "values": [
+            5,
+            32,
+            47,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 25,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math"
+          ],
+          "aggregate": true,
+          "values": [
+            371,
+            50,
+            30,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Social Sciences Afric. Afri-Amer & Diaspora",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Afric. Afri-Amer & Diaspora"
+          ],
+          "aggregate": false,
+          "values": [
+            17,
+            44,
+            34,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Anthropology",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Anthropology"
+          ],
+          "aggregate": false,
+          "values": [
+            27,
+            62,
+            23,
+            15,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Asian & Mid East Stud.",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Asian & Mid East Stud."
+          ],
+          "aggregate": false,
+          "values": [
+            31,
+            65,
+            17,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "City & Regional Planning",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "City & Regional Planning"
+          ],
+          "aggregate": false,
+          "values": [
+            16,
+            41,
+            37,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Economics",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Economics"
+          ],
+          "aggregate": false,
+          "values": [
+            34,
+            50,
+            32,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Geography",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Geography"
+          ],
+          "aggregate": false,
+          "values": [
+            21,
+            50,
+            32,
+            18,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Global Studies",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Global Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            3,
+            65,
+            0,
+            35,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "History",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "History"
+          ],
+          "aggregate": false,
+          "values": [
+            39,
+            54,
+            28,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Peace War & Defense",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Peace War & Defense"
+          ],
+          "aggregate": false,
+          "values": [
+            1,
+            69,
+            0,
+            31,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Political Science",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Political Science"
+          ],
+          "aggregate": false,
+          "values": [
+            36,
+            54,
+            30,
+            16,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Public Policy",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Public Policy"
+          ],
+          "aggregate": false,
+          "values": [
+            19,
+            46,
+            34,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Sociology",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Sociology"
+          ],
+          "aggregate": false,
+          "values": [
+            24,
+            41,
+            38,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          "aggregate": true,
+          "values": [
+            268,
+            52,
+            29,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Arts & Sciences Total",
+          "path": [
+            "Arts & Sciences"
+          ],
+          "aggregate": true,
+          "values": [
+            940,
+            52,
+            28,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Business",
+          "path": [
+            "Business"
+          ],
+          "aggregate": false,
+          "values": [
+            107,
+            51,
+            38,
+            10,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Civic Life & Leadership",
+          "path": [
+            "Civic Life & Leadership"
+          ],
+          "aggregate": false,
+          "values": [
+            5,
+            23,
+            37,
+            41,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Data Sci & Society",
+          "path": [
+            "Data Sci & Society"
+          ],
+          "aggregate": false,
+          "values": [
+            8,
+            34,
+            46,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Dentistry",
+          "path": [
+            "Dentistry"
+          ],
+          "aggregate": false,
+          "values": [
+            82,
+            17,
+            21,
+            24,
+            38,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Education",
+          "path": [
+            "Education"
+          ],
+          "aggregate": false,
+          "values": [
+            46,
+            52,
+            26,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Government",
+          "path": [
+            "Government"
+          ],
+          "aggregate": false,
+          "values": [
+            36,
+            41,
+            32,
+            27,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Info and Libr Sci",
+          "path": [
+            "Info and Libr Sci"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            52,
+            29,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Journalism & Media",
+          "path": [
+            "Journalism & Media"
+          ],
+          "aggregate": false,
+          "values": [
+            46,
+            60,
+            19,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Law",
+          "path": [
+            "Law"
+          ],
+          "aggregate": false,
+          "values": [
+            53,
+            40,
+            21,
+            38,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Medicine Basic Sciences Biochem & Biophysics",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Biochem & Biophysics"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            19,
+            63,
+            18,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Biomedical Engineering",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Biomedical Engineering"
+          ],
+          "aggregate": false,
+          "values": [
+            7,
+            39,
+            61,
+            0,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Cell Biology & Physiology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Cell Biology & Physiology"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            11,
+            83,
+            6,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 26,
+          "printed_label": "Genetics",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Genetics"
+          ],
+          "aggregate": false,
+          "values": [
+            46,
+            10,
+            76,
+            12,
+            1,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Microbiology & Immun.",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Microbiology & Immun."
+          ],
+          "aggregate": false,
+          "values": [
+            24,
+            21,
+            75,
+            4,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Pharmacology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Pharmacology"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            7,
+            83,
+            10,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Social Medicine",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Social Medicine"
+          ],
+          "aggregate": false,
+          "values": [
+            11,
+            6,
+            70,
+            19,
+            5,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Division Total",
+          "path": [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          "aggregate": true,
+          "values": [
+            172,
+            14,
+            75,
+            11,
+            1,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Clinical Anesthesiology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Anesthesiology"
+          ],
+          "aggregate": false,
+          "values": [
+            79,
+            0,
+            6,
+            4,
+            90,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Dermatology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Dermatology"
+          ],
+          "aggregate": false,
+          "values": [
+            11,
+            0,
+            15,
+            8,
+            77,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Emergency Medicine",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Emergency Medicine"
+          ],
+          "aggregate": false,
+          "values": [
+            6,
+            1,
+            51,
+            22,
+            26,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Family Medicine",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Family Medicine"
+          ],
+          "aggregate": false,
+          "values": [
+            9,
+            2,
+            58,
+            17,
+            23,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Medicine - Dept of",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Medicine - Dept of"
+          ],
+          "aggregate": false,
+          "values": [
+            295,
+            3,
+            30,
+            8,
+            60,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Neurology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Neurology"
+          ],
+          "aggregate": false,
+          "values": [
+            48,
+            0,
+            21,
+            5,
+            74,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Neurosurgery",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Neurosurgery"
+          ],
+          "aggregate": false,
+          "values": [
+            8,
+            0,
+            13,
+            18,
+            69,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Obstetrics Gynecology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Obstetrics Gynecology"
+          ],
+          "aggregate": false,
+          "values": [
+            60,
+            1,
+            23,
+            12,
+            64,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Ophthalmology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Ophthalmology"
+          ],
+          "aggregate": false,
+          "values": [
+            10,
+            0,
+            32,
+            7,
+            61,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Orthopaedics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Orthopaedics"
+          ],
+          "aggregate": false,
+          "values": [
+            19,
+            1,
+            13,
+            0,
+            85,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Orthotics & Prosthetics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Orthotics & Prosthetics"
+          ],
+          "aggregate": false,
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            100,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Otolaryngology (Ent)",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Otolaryngology (Ent)"
+          ],
+          "aggregate": false,
+          "values": [
+            18,
+            2,
+            32,
+            7,
+            58,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Pathology Lab Med",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Pathology Lab Med"
+          ],
+          "aggregate": false,
+          "values": [
+            89,
+            4,
+            37,
+            7,
+            52,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Pediatrics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Pediatrics"
+          ],
+          "aggregate": false,
+          "values": [
+            175,
+            1,
+            34,
+            7,
+            57,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Physical Medicine Rehab",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Physical Medicine Rehab"
+          ],
+          "aggregate": false,
+          "values": [
+            20,
+            2,
+            11,
+            11,
+            77,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Psychiatry",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Psychiatry"
+          ],
+          "aggregate": false,
+          "values": [
+            102,
+            2,
+            31,
+            17,
+            50,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Radiation Oncology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Radiation Oncology"
+          ],
+          "aggregate": false,
+          "values": [
+            10,
+            9,
+            23,
+            19,
+            50,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Radiology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Radiology"
+          ],
+          "aggregate": false,
+          "values": [
+            23,
+            21,
+            40,
+            7,
+            32,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Surgery",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Surgery"
+          ],
+          "aggregate": false,
+          "values": [
+            21,
+            0,
+            23,
+            8,
+            69,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Urology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Urology"
+          ],
+          "aggregate": false,
+          "values": [
+            11,
+            0,
+            18,
+            8,
+            74,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Division Total",
+          "path": [
+            "Medicine",
+            "Clinical"
+          ],
+          "aggregate": true,
+          "values": [
+            1015,
+            2,
+            28,
+            9,
+            61,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Health Sciences",
+          "path": [
+            "Medicine",
+            "Health Sciences"
+          ],
+          "aggregate": false,
+          "values": [
+            62,
+            36,
+            29,
+            17,
+            19,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Medicine Total",
+          "path": [
+            "Medicine"
+          ],
+          "aggregate": true,
+          "values": [
+            1249,
+            5,
+            34,
+            9,
+            51,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Nursing",
+          "path": [
+            "Nursing"
+          ],
+          "aggregate": false,
+          "values": [
+            70,
+            25,
+            47,
+            24,
+            4,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Pharmacy",
+          "path": [
+            "Pharmacy"
+          ],
+          "aggregate": false,
+          "values": [
+            78,
+            18,
+            53,
+            28,
+            1,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Public Health Biostatistics",
+          "path": [
+            "Public Health",
+            "Biostatistics"
+          ],
+          "aggregate": false,
+          "values": [
+            29,
+            32,
+            61,
+            7,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Environ Sciences & Engin",
+          "path": [
+            "Public Health",
+            "Environ Sciences & Engin"
+          ],
+          "aggregate": false,
+          "values": [
+            22,
+            73,
+            20,
+            7,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 27,
+          "printed_label": "Epidemiology",
+          "path": [
+            "Public Health",
+            "Epidemiology"
+          ],
+          "aggregate": false,
+          "values": [
+            53,
+            21,
+            67,
+            11,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "Health Behavior",
+          "path": [
+            "Public Health",
+            "Health Behavior"
+          ],
+          "aggregate": false,
+          "values": [
+            20,
+            36,
+            48,
+            16,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "Health Policy & Mgmt",
+          "path": [
+            "Public Health",
+            "Health Policy & Mgmt"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            32,
+            50,
+            18,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "Maternal & Child Health",
+          "path": [
+            "Public Health",
+            "Maternal & Child Health"
+          ],
+          "aggregate": false,
+          "values": [
+            10,
+            30,
+            56,
+            15,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "Nutrition",
+          "path": [
+            "Public Health",
+            "Nutrition"
+          ],
+          "aggregate": false,
+          "values": [
+            33,
+            36,
+            53,
+            11,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "PH Leadership & Practice",
+          "path": [
+            "Public Health",
+            "PH Leadership & Practice"
+          ],
+          "aggregate": false,
+          "values": [
+            13,
+            46,
+            28,
+            26,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "Sch of Public Health",
+          "path": [
+            "Public Health",
+            "Sch of Public Health"
+          ],
+          "aggregate": false,
+          "values": [
+            1,
+            29,
+            0,
+            71,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "Public Health Total",
+          "path": [
+            "Public Health"
+          ],
+          "aggregate": true,
+          "values": [
+            209,
+            36,
+            52,
+            13,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "Social Work",
+          "path": [
+            "Social Work"
+          ],
+          "aggregate": false,
+          "values": [
+            40,
+            23,
+            35,
+            42,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 28,
+          "printed_label": "University Total",
+          "path": [],
+          "aggregate": true,
+          "values": [
+            2997,
+            28,
+            34,
+            16,
+            22,
+            100
+          ]
+        }
+      ],
+      "section6_population_text": 2997,
+      "teaching": [
+        {
+          "page": 30,
+          "printed_label": "Art & Art History",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Art & Art History"
+          ],
+          "values": [
+            17,
+            10,
+            59,
+            8,
+            47,
+            6,
+            35,
+            18,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Dramatic Art",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Dramatic Art"
+          ],
+          "values": [
+            19,
+            12,
+            63,
+            1,
+            5,
+            0,
+            0,
+            14,
+            3
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Music",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Music"
+          ],
+          "values": [
+            26,
+            15,
+            58,
+            4,
+            15,
+            7,
+            27,
+            16,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          "values": [
+            62,
+            37,
+            60,
+            13,
+            21,
+            13,
+            21,
+            48,
+            5
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 30,
+          "printed_label": "American Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "American Studies"
+          ],
+          "values": [
+            13,
+            6,
+            46,
+            3,
+            23,
+            8,
+            62,
+            17,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Classics",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Classics"
+          ],
+          "values": [
+            11,
+            5,
+            45,
+            5,
+            45,
+            6,
+            55,
+            22,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Communication Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Communication Studies"
+          ],
+          "values": [
+            25,
+            11,
+            44,
+            0,
+            0,
+            12,
+            48,
+            39,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "English & Comp Literature",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "English & Comp Literature"
+          ],
+          "values": [
+            69,
+            31,
+            45,
+            1,
+            1,
+            25,
+            36,
+            93,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Germanic & Slavic Lang Lit",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Germanic & Slavic Lang Lit"
+          ],
+          "values": [
+            14,
+            9,
+            64,
+            3,
+            21,
+            7,
+            50,
+            12,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Linguistics",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Linguistics"
+          ],
+          "values": [
+            9,
+            5,
+            56,
+            4,
+            44,
+            1,
+            11,
+            4,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Philosophy",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Philosophy"
+          ],
+          "values": [
+            23,
+            7,
+            30,
+            5,
+            22,
+            7,
+            30,
+            26,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Religious Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Religious Studies"
+          ],
+          "values": [
+            20,
+            5,
+            25,
+            4,
+            20,
+            10,
+            50,
+            21,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Romance Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Romance Studies"
+          ],
+          "values": [
+            49,
+            13,
+            27,
+            1,
+            2,
+            14,
+            29,
+            58,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Womens & Gender Stds",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Womens & Gender Stds"
+          ],
+          "values": [
+            6,
+            2,
+            33,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          "values": [
+            239,
+            94,
+            39,
+            26,
+            11,
+            90,
+            38,
+            292,
+            1
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 30,
+          "printed_label": "Applied Physical Sciences",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Applied Physical Sciences"
+          ],
+          "values": [
+            10,
+            7,
+            70,
+            0,
+            0,
+            7,
+            70,
+            1,
+            18
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Biology",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Biology"
+          ],
+          "values": [
+            51,
+            48,
+            94,
+            3,
+            6,
+            25,
+            49,
+            38,
+            20
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Biomedical Engineering-UG",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Biomedical Engineering-UG"
+          ],
+          "values": [
+            9,
+            7,
+            78,
+            0,
+            0,
+            2,
+            22,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Chemistry",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Chemistry"
+          ],
+          "values": [
+            47,
+            36,
+            77,
+            28,
+            60,
+            29,
+            62,
+            67,
+            201
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Computer Science",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Computer Science"
+          ],
+          "values": [
+            29,
+            27,
+            93,
+            21,
+            72,
+            17,
+            59,
+            184,
+            100
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 30,
+          "printed_label": "Earth Marine Environment Sci",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Earth Marine Environment Sci"
+          ],
+          "values": [
+            33,
+            16,
+            48,
+            14,
+            42,
+            20,
+            61,
+            12,
+            41
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Environ., Ecology, & Energy",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Environ., Ecology, & Energy"
+          ],
+          "values": [
+            3,
+            3,
+            100,
+            0,
+            0,
+            0,
+            0,
+            11,
+            9
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Exercise & Sport Science",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Exercise & Sport Science"
+          ],
+          "values": [
+            30,
+            21,
+            70,
+            20,
+            67,
+            12,
+            40,
+            52,
+            10
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Mathematics",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Mathematics"
+          ],
+          "values": [
+            38,
+            26,
+            68,
+            8,
+            21,
+            25,
+            66,
+            62,
+            19
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Physics & Astronomy",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Physics & Astronomy"
+          ],
+          "values": [
+            32,
+            22,
+            69,
+            16,
+            50,
+            23,
+            72,
+            39,
+            45
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Psychology",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Psychology"
+          ],
+          "values": [
+            53,
+            39,
+            74,
+            25,
+            47,
+            26,
+            49,
+            66,
+            25
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Statistics & Operations Res",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Statistics & Operations Res"
+          ],
+          "values": [
+            31,
+            16,
+            52,
+            7,
+            23,
+            20,
+            65,
+            31,
+            11
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math"
+          ],
+          "values": [
+            366,
+            268,
+            73,
+            142,
+            39,
+            206,
+            56,
+            563,
+            499
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 31,
+          "printed_label": "African Afrl-Amer & Diaspora",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "African Afrl-Amer & Diaspora"
+          ],
+          "values": [
+            17,
+            7,
+            41,
+            0,
+            0,
+            1,
+            6,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Anthropology",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Anthropology"
+          ],
+          "values": [
+            27,
+            17,
+            63,
+            4,
+            15,
+            13,
+            48,
+            23,
+            5
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Asian & Middle East Studies",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Asian & Middle East Studies"
+          ],
+          "values": [
+            31,
+            11,
+            35,
+            8,
+            26,
+            1,
+            3,
+            8,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "City & Regional Planning",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "City & Regional Planning"
+          ],
+          "values": [
+            16,
+            9,
+            56,
+            11,
+            69,
+            4,
+            25,
+            15,
+            3
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Economics",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Economics"
+          ],
+          "values": [
+            34,
+            14,
+            41,
+            4,
+            12,
+            21,
+            62,
+            82,
+            3
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Geography",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Geography"
+          ],
+          "values": [
+            21,
+            9,
+            43,
+            5,
+            24,
+            13,
+            62,
+            21,
+            7
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Global Studies",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Global Studies"
+          ],
+          "values": [
+            3,
+            1,
+            33,
+            3,
+            100,
+            0,
+            0,
+            5,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "History",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "History"
+          ],
+          "values": [
+            39,
+            11,
+            28,
+            6,
+            15,
+            25,
+            64,
+            62,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Peace War & Defense",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Peace War & Defense"
+          ],
+          "values": [
+            1,
+            1,
+            100,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Political Science",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Political Science"
+          ],
+          "values": [
+            36,
+            24,
+            67,
+            15,
+            42,
+            11,
+            31,
+            53,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Public Policy",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Public Policy"
+          ],
+          "values": [
+            19,
+            15,
+            79,
+            1,
+            5,
+            8,
+            42,
+            23,
+            14
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Sociology",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Sociology"
+          ],
+          "values": [
+            24,
+            8,
+            33,
+            10,
+            42,
+            16,
+            67,
+            30,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          "values": [
+            268,
+            127,
+            47,
+            67,
+            25,
+            113,
+            42,
+            322,
+            32
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 31,
+          "printed_label": "Centers, Institutes & Administration",
+          "path": [
+            "Arts & Sciences",
+            "Centers, Institutes & Administration"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            7
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 31,
+          "printed_label": "GRAND TOTAL",
+          "path": [
+            "Arts & Sciences"
+          ],
+          "values": [
+            935,
+            526,
+            56,
+            248,
+            27,
+            422,
+            45,
+            1247,
+            544
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 36,
+          "printed_label": "Kenan-Flagler Business School",
+          "path": [
+            "Kenan-Flagler Business School"
+          ],
+          "values": [
+            107,
+            11,
+            10,
+            4,
+            4,
+            20,
+            19,
+            0,
+            56
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 37,
+          "printed_label": "Civic Life and Leadership",
+          "path": [
+            "Civic Life and Leadership"
+          ],
+          "values": [
+            5,
+            1,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 38,
+          "printed_label": "Data Science and Society",
+          "path": [
+            "Data Science and Society"
+          ],
+          "values": [
+            8,
+            2,
+            25,
+            1,
+            13,
+            0,
+            0,
+            12,
+            2
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 39,
+          "printed_label": "Dentistry",
+          "path": [
+            "Dentistry"
+          ],
+          "values": [
+            82,
+            3,
+            4,
+            8,
+            10,
+            2,
+            2,
+            71,
+            8
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 40,
+          "printed_label": "Education",
+          "path": [
+            "Education"
+          ],
+          "values": [
+            46,
+            5,
+            11,
+            2,
+            4,
+            24,
+            52,
+            30,
+            42
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 41,
+          "printed_label": "Government",
+          "path": [
+            "Government"
+          ],
+          "values": [
+            36,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 42,
+          "printed_label": "Graduate School",
+          "path": [
+            "Graduate School"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 43,
+          "printed_label": "Information and Library Science",
+          "path": [
+            "Information and Library Science"
+          ],
+          "values": [
+            28,
+            10,
+            36,
+            21,
+            75,
+            10,
+            36,
+            6,
+            32
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 44,
+          "printed_label": "Journalism and Media",
+          "path": [
+            "Journalism and Media"
+          ],
+          "values": [
+            46,
+            26,
+            57,
+            18,
+            39,
+            10,
+            22,
+            3,
+            13
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 45,
+          "printed_label": "Law",
+          "path": [
+            "Law"
+          ],
+          "values": [
+            53,
+            7,
+            13,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Biochemistry & Biophysics",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Biochemistry & Biophysics"
+          ],
+          "values": [
+            28,
+            1,
+            4,
+            1,
+            4,
+            12,
+            43,
+            0,
+            45
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Biomedical Engineering",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Biomedical Engineering"
+          ],
+          "values": [
+            7,
+            1,
+            14,
+            1,
+            14,
+            3,
+            43,
+            0,
+            55
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Cell Biology & Physiology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Cell Biology & Physiology"
+          ],
+          "values": [
+            28,
+            1,
+            4,
+            3,
+            11,
+            4,
+            14,
+            0,
+            49
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Genetics",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Genetics"
+          ],
+          "values": [
+            46,
+            1,
+            2,
+            2,
+            4,
+            12,
+            26,
+            0,
+            138
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Microbiology & Immunology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Microbiology & Immunology"
+          ],
+          "values": [
+            24,
+            0,
+            0,
+            2,
+            8,
+            12,
+            50,
+            0,
+            55
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Pharmacology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Pharmacology"
+          ],
+          "values": [
+            28,
+            2,
+            7,
+            1,
+            4,
+            5,
+            18,
+            0,
+            70
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Social Medicine",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Social Medicine"
+          ],
+          "values": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            1,
+            9,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Division Total",
+          "path": [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          "values": [
+            172,
+            6,
+            3,
+            10,
+            6,
+            49,
+            28,
+            0,
+            412
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 46,
+          "printed_label": "Health Sciences",
+          "path": [
+            "Medicine",
+            "Health Sciences"
+          ],
+          "values": [
+            62,
+            1,
+            2,
+            8,
+            13,
+            11,
+            18,
+            13,
+            10
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Anesthesiology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Anesthesiology"
+          ],
+          "values": [
+            79,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Dermatology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Dermatology"
+          ],
+          "values": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Emergency Medicine",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Emergency Medicine"
+          ],
+          "values": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            1,
+            17,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Family Medicine",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Family Medicine"
+          ],
+          "values": [
+            9,
+            0,
+            0,
+            0,
+            0,
+            1,
+            11,
+            0,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Medicine - Dept of",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Medicine - Dept of"
+          ],
+          "values": [
+            295,
+            3,
+            1,
+            5,
+            2,
+            15,
+            5,
+            0,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Neurology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Neurology"
+          ],
+          "values": [
+            48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Neurosurgery",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Neurosurgery"
+          ],
+          "values": [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Obstetrics Gynecology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Obstetrics Gynecology"
+          ],
+          "values": [
+            60,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            0,
+            3
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Ophthalmology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Ophthalmology"
+          ],
+          "values": [
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Orthopaedics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Orthopaedics"
+          ],
+          "values": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Orthotics & Prosthetics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Orthotics & Prosthetics"
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Otolaryngology (Ent)",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Otolaryngology (Ent)"
+          ],
+          "values": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            1,
+            6,
+            1,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 46,
+          "printed_label": "Pathology Lab Med",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Pathology Lab Med"
+          ],
+          "values": [
+            89,
+            2,
+            2,
+            0,
+            0,
+            7,
+            8,
+            0,
+            33
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Pediatrics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Pediatrics"
+          ],
+          "values": [
+            175,
+            1,
+            1,
+            1,
+            1,
+            4,
+            2,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Physical Medicine Rehab",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Physical Medicine Rehab"
+          ],
+          "values": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Psychiatry",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Psychiatry"
+          ],
+          "values": [
+            102,
+            8,
+            8,
+            3,
+            3,
+            2,
+            2,
+            0,
+            21
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Radiation Oncology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Radiation Oncology"
+          ],
+          "values": [
+            10,
+            0,
+            0,
+            0,
+            0,
+            2,
+            20,
+            4,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Radiology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Radiology"
+          ],
+          "values": [
+            23,
+            2,
+            9,
+            1,
+            4,
+            4,
+            17,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Surgery",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Surgery"
+          ],
+          "values": [
+            21,
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Toxicology Curriculum",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Toxicology Curriculum"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Urology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Urology"
+          ],
+          "values": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "Division Total",
+          "path": [
+            "Medicine",
+            "Clinical"
+          ],
+          "values": [
+            1015,
+            17,
+            2,
+            12,
+            1,
+            38,
+            4,
+            5,
+            83
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 47,
+          "printed_label": "Centers, Institutes & Administration",
+          "path": [
+            "Medicine",
+            "Centers, Institutes & Administration"
+          ],
+          "values": [
+            62,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            159
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 47,
+          "printed_label": "GRAND TOTAL",
+          "path": [
+            "Medicine"
+          ],
+          "values": [
+            1311,
+            24,
+            2,
+            30,
+            2,
+            98,
+            7,
+            18,
+            664
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 52,
+          "printed_label": "Nursing",
+          "path": [
+            "Nursing"
+          ],
+          "values": [
+            70,
+            5,
+            7,
+            24,
+            34,
+            33,
+            47,
+            23,
+            4
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Pharmacy",
+          "path": [
+            "Pharmacy"
+          ],
+          "values": [
+            78,
+            4,
+            5,
+            6,
+            8,
+            30,
+            38,
+            51,
+            104
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "Biostatistics",
+          "path": [
+            "Public Health",
+            "Departments",
+            "Biostatistics"
+          ],
+          "values": [
+            29,
+            8,
+            28,
+            2,
+            7,
+            21,
+            72,
+            5,
+            101
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "Environ Sciences Engineering",
+          "path": [
+            "Public Health",
+            "Departments",
+            "Environ Sciences Engineering"
+          ],
+          "values": [
+            22,
+            10,
+            45,
+            12,
+            55,
+            14,
+            64,
+            5,
+            55
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "Epidemiology",
+          "path": [
+            "Public Health",
+            "Departments",
+            "Epidemiology"
+          ],
+          "values": [
+            53,
+            1,
+            2,
+            5,
+            9,
+            34,
+            64,
+            12,
+            121
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "Health Behavior",
+          "path": [
+            "Public Health",
+            "Departments",
+            "Health Behavior"
+          ],
+          "values": [
+            20,
+            0,
+            0,
+            7,
+            35,
+            13,
+            65,
+            6,
+            33
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "Health Policy & Management",
+          "path": [
+            "Public Health",
+            "Departments",
+            "Health Policy & Management"
+          ],
+          "values": [
+            28,
+            6,
+            21,
+            5,
+            18,
+            18,
+            64,
+            26,
+            35
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "Maternal & Child Health",
+          "path": [
+            "Public Health",
+            "Departments",
+            "Maternal & Child Health"
+          ],
+          "values": [
+            10,
+            0,
+            0,
+            9,
+            90,
+            6,
+            60,
+            1,
+            17
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "Nutrition",
+          "path": [
+            "Public Health",
+            "Departments",
+            "Nutrition"
+          ],
+          "values": [
+            33,
+            22,
+            67,
+            3,
+            9,
+            15,
+            45,
+            8,
+            31
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "PH Leadership & Practice",
+          "path": [
+            "Public Health",
+            "Departments",
+            "PH Leadership & Practice"
+          ],
+          "values": [
+            13,
+            2,
+            15,
+            7,
+            54,
+            1,
+            8,
+            9,
+            2
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "School of Public Health",
+          "path": [
+            "Public Health",
+            "Departments",
+            "School of Public Health"
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            4
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "Total",
+          "path": [
+            "Public Health",
+            "Departments"
+          ],
+          "values": [
+            209,
+            49,
+            23,
+            50,
+            24,
+            122,
+            58,
+            96,
+            399
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 54,
+          "printed_label": "Centers, Institutes & Administration",
+          "path": [
+            "Public Health",
+            "Centers, Institutes & Administration"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 54,
+          "printed_label": "GRAND TOTAL",
+          "path": [
+            "Public Health"
+          ],
+          "values": [
+            209,
+            49,
+            23,
+            50,
+            24,
+            122,
+            58,
+            96,
+            399
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 57,
+          "printed_label": "Social Work",
+          "path": [
+            "Social Work"
+          ],
+          "values": [
+            40,
+            0,
+            0,
+            0,
+            0,
+            11,
+            28,
+            11,
+            59
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 58,
+          "printed_label": "VC Research",
+          "path": [
+            "VC Research"
+          ],
+          "values": [
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            20,
+            0,
+            0
+          ],
+          "aggregate": false
+        }
+      ]
+    },
+    "2025-26": {
+      "table5": [
+        {
+          "page": 47,
+          "printed_label": "Arts and Sciences Fine Arts Art & Art History",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Art & Art History"
+          ],
+          "aggregate": false,
+          "values": [
+            21,
+            43,
+            36,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Dramatic Art",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Dramatic Art"
+          ],
+          "aggregate": false,
+          "values": [
+            21,
+            50,
+            27,
+            23,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Music",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Music"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            41,
+            30,
+            29,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          "aggregate": true,
+          "values": [
+            70,
+            44,
+            31,
+            25,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Humanities American Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "American Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            14,
+            48,
+            35,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Classics",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Classics"
+          ],
+          "aggregate": false,
+          "values": [
+            12,
+            56,
+            29,
+            15,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Communication Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Communication Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            47,
+            31,
+            23,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "English & Comp Literature",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "English & Comp Literature"
+          ],
+          "aggregate": false,
+          "values": [
+            71,
+            55,
+            21,
+            24,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Germanic & Slavic Lang Lit",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Germanic & Slavic Lang Lit"
+          ],
+          "aggregate": false,
+          "values": [
+            17,
+            62,
+            22,
+            16,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Linguistics",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Linguistics"
+          ],
+          "aggregate": false,
+          "values": [
+            9,
+            46,
+            36,
+            18,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Philosophy",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Philosophy"
+          ],
+          "aggregate": false,
+          "values": [
+            25,
+            55,
+            25,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Religious Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Religious Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            20,
+            55,
+            30,
+            15,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Romance Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Romance Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            49,
+            66,
+            12,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Womens & Gender Stds",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Womens & Gender Stds"
+          ],
+          "aggregate": false,
+          "values": [
+            7,
+            43,
+            34,
+            23,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          "aggregate": true,
+          "values": [
+            252,
+            56,
+            23,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Natural Science & Math Applied Physical Sciences",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Applied Physical Sciences"
+          ],
+          "aggregate": false,
+          "values": [
+            12,
+            34,
+            41,
+            24,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Biology",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Biology"
+          ],
+          "aggregate": false,
+          "values": [
+            53,
+            44,
+            34,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Biomed. Engineering-UG",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Biomed. Engineering-UG"
+          ],
+          "aggregate": false,
+          "values": [
+            9,
+            64,
+            10,
+            27,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Chemistry",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Chemistry"
+          ],
+          "aggregate": false,
+          "values": [
+            50,
+            50,
+            31,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Computer Science",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Computer Science"
+          ],
+          "aggregate": false,
+          "values": [
+            34,
+            61,
+            20,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Earth Marine Environ. Sci",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Earth Marine Environ. Sci"
+          ],
+          "aggregate": false,
+          "values": [
+            30,
+            53,
+            30,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Environ., Ecol & Energy",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Environ., Ecol & Energy"
+          ],
+          "aggregate": false,
+          "values": [
+            5,
+            76,
+            0,
+            24,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Exercise & Sport Science",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Exercise & Sport Science"
+          ],
+          "aggregate": false,
+          "values": [
+            33,
+            53,
+            27,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 47,
+          "printed_label": "Mathematics",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Mathematics"
+          ],
+          "aggregate": false,
+          "values": [
+            37,
+            53,
+            30,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Physics & Astronomy",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Physics & Astronomy"
+          ],
+          "aggregate": false,
+          "values": [
+            34,
+            48,
+            29,
+            23,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Psychology",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Psychology"
+          ],
+          "aggregate": false,
+          "values": [
+            55,
+            46,
+            31,
+            21,
+            3,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Statistics & Oper Res",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Statistics & Oper Res"
+          ],
+          "aggregate": false,
+          "values": [
+            33,
+            52,
+            28,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "VC Research",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "VC Research"
+          ],
+          "aggregate": false,
+          "values": [
+            5,
+            35,
+            44,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math"
+          ],
+          "aggregate": true,
+          "values": [
+            390,
+            50,
+            29,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Social Sciences Afri. Afri-Amer & Diaspora",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Afri. Afri-Amer & Diaspora"
+          ],
+          "aggregate": false,
+          "values": [
+            17,
+            43,
+            33,
+            23,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Anthropology",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Anthropology"
+          ],
+          "aggregate": false,
+          "values": [
+            25,
+            54,
+            27,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Asian & Mid East Stud.",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Asian & Mid East Stud."
+          ],
+          "aggregate": false,
+          "values": [
+            33,
+            67,
+            14,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "City & Regional Planning",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "City & Regional Planning"
+          ],
+          "aggregate": false,
+          "values": [
+            17,
+            47,
+            32,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Economics",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Economics"
+          ],
+          "aggregate": false,
+          "values": [
+            41,
+            49,
+            31,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Geography",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Geography"
+          ],
+          "aggregate": false,
+          "values": [
+            26,
+            53,
+            30,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Global Studies",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Global Studies"
+          ],
+          "aggregate": false,
+          "values": [
+            3,
+            93,
+            0,
+            7,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "History",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "History"
+          ],
+          "aggregate": false,
+          "values": [
+            41,
+            54,
+            30,
+            16,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Peace War & Defense",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Peace War & Defense"
+          ],
+          "aggregate": false,
+          "values": [
+            1,
+            69,
+            0,
+            31,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Political Science",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Political Science"
+          ],
+          "aggregate": false,
+          "values": [
+            40,
+            51,
+            31,
+            18,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Public Policy",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Public Policy"
+          ],
+          "aggregate": false,
+          "values": [
+            24,
+            54,
+            30,
+            15,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Sociology",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Sociology"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            43,
+            37,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          "aggregate": true,
+          "values": [
+            296,
+            53,
+            29,
+            19,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Arts & Sciences Total",
+          "path": [
+            "Arts & Sciences"
+          ],
+          "aggregate": true,
+          "values": [
+            1008,
+            52,
+            28,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Business",
+          "path": [
+            "Business"
+          ],
+          "aggregate": false,
+          "values": [
+            110,
+            51,
+            38,
+            10,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Civic Life & Leadership",
+          "path": [
+            "Civic Life & Leadership"
+          ],
+          "aggregate": false,
+          "values": [
+            10,
+            29,
+            36,
+            35,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Data Sci & Society",
+          "path": [
+            "Data Sci & Society"
+          ],
+          "aggregate": false,
+          "values": [
+            12,
+            39,
+            45,
+            17,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Dentistry",
+          "path": [
+            "Dentistry"
+          ],
+          "aggregate": false,
+          "values": [
+            88,
+            19,
+            21,
+            23,
+            37,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Education",
+          "path": [
+            "Education"
+          ],
+          "aggregate": false,
+          "values": [
+            51,
+            52,
+            24,
+            24,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Government",
+          "path": [
+            "Government"
+          ],
+          "aggregate": false,
+          "values": [
+            36,
+            41,
+            32,
+            27,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Info and Libr Sci",
+          "path": [
+            "Info and Libr Sci"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            48,
+            30,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Journalism & Media",
+          "path": [
+            "Journalism & Media"
+          ],
+          "aggregate": false,
+          "values": [
+            51,
+            61,
+            18,
+            21,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 48,
+          "printed_label": "Law",
+          "path": [
+            "Law"
+          ],
+          "aggregate": false,
+          "values": [
+            56,
+            37,
+            21,
+            42,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Medicine Basic Sciences Biochem. & Biophysics",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Biochem. & Biophysics"
+          ],
+          "aggregate": false,
+          "values": [
+            30,
+            20,
+            69,
+            11,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Biomedical Engineering",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Biomedical Engineering"
+          ],
+          "aggregate": false,
+          "values": [
+            10,
+            52,
+            48,
+            0,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Cell Biology & Physiology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Cell Biology & Physiology"
+          ],
+          "aggregate": false,
+          "values": [
+            26,
+            11,
+            83,
+            6,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Genetics",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Genetics"
+          ],
+          "aggregate": false,
+          "values": [
+            46,
+            9,
+            79,
+            11,
+            1,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Microbiology & Immun.",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Microbiology & Immun."
+          ],
+          "aggregate": false,
+          "values": [
+            26,
+            15,
+            81,
+            4,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Pharmacology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Pharmacology"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            7,
+            83,
+            10,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Social Medicine",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Social Medicine"
+          ],
+          "aggregate": false,
+          "values": [
+            10,
+            6,
+            71,
+            18,
+            5,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Division Total",
+          "path": [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          "aggregate": true,
+          "values": [
+            176,
+            14,
+            76,
+            9,
+            1,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Clinical Anesthesiology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Anesthesiology"
+          ],
+          "aggregate": false,
+          "values": [
+            79,
+            0,
+            6,
+            4,
+            90,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Dermatology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Dermatology"
+          ],
+          "aggregate": false,
+          "values": [
+            14,
+            0,
+            12,
+            7,
+            81,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Emergency Medicine",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Emergency Medicine"
+          ],
+          "aggregate": false,
+          "values": [
+            6,
+            0,
+            52,
+            22,
+            26,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Family Medicine",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Family Medicine"
+          ],
+          "aggregate": false,
+          "values": [
+            9,
+            2,
+            57,
+            17,
+            23,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Medicine - Dept of",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Medicine - Dept of"
+          ],
+          "aggregate": false,
+          "values": [
+            309,
+            2,
+            30,
+            7,
+            61,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Neurology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Neurology"
+          ],
+          "aggregate": false,
+          "values": [
+            52,
+            0,
+            20,
+            4,
+            75,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Neurosurgery",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Neurosurgery"
+          ],
+          "aggregate": false,
+          "values": [
+            9,
+            0,
+            11,
+            16,
+            73,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Obstetrics Gynecology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Obstetrics Gynecology"
+          ],
+          "aggregate": false,
+          "values": [
+            77,
+            1,
+            26,
+            9,
+            64,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Ophthalmology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Ophthalmology"
+          ],
+          "aggregate": false,
+          "values": [
+            11,
+            0,
+            29,
+            6,
+            65,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Orthopaedics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Orthopaedics"
+          ],
+          "aggregate": false,
+          "values": [
+            26,
+            3,
+            9,
+            0,
+            88,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Orthotics & Prosthetics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Orthotics & Prosthetics"
+          ],
+          "aggregate": false,
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            100,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Otolaryngology (Ent)",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Otolaryngology (Ent)"
+          ],
+          "aggregate": false,
+          "values": [
+            19,
+            2,
+            33,
+            6,
+            58,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Pathology Lab Med",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Pathology Lab Med"
+          ],
+          "aggregate": false,
+          "values": [
+            89,
+            3,
+            41,
+            6,
+            50,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Pediatrics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Pediatrics"
+          ],
+          "aggregate": false,
+          "values": [
+            185,
+            2,
+            35,
+            7,
+            57,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Physical Medicine Rehab",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Physical Medicine Rehab"
+          ],
+          "aggregate": false,
+          "values": [
+            20,
+            2,
+            11,
+            11,
+            77,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Psychiatry",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Psychiatry"
+          ],
+          "aggregate": false,
+          "values": [
+            101,
+            2,
+            31,
+            16,
+            50,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Radiation Oncology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Radiation Oncology"
+          ],
+          "aggregate": false,
+          "values": [
+            11,
+            4,
+            26,
+            23,
+            47,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Radiology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Radiology"
+          ],
+          "aggregate": false,
+          "values": [
+            20,
+            23,
+            46,
+            8,
+            23,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Surgery",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Surgery"
+          ],
+          "aggregate": false,
+          "values": [
+            24,
+            0,
+            24,
+            7,
+            69,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Urology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Urology"
+          ],
+          "aggregate": false,
+          "values": [
+            10,
+            0,
+            20,
+            9,
+            71,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Division Total",
+          "path": [
+            "Medicine",
+            "Clinical"
+          ],
+          "aggregate": true,
+          "values": [
+            1072,
+            2,
+            28,
+            8,
+            62,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Health Sciences",
+          "path": [
+            "Medicine",
+            "Health Sciences"
+          ],
+          "aggregate": false,
+          "values": [
+            61,
+            38,
+            28,
+            15,
+            19,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Medicine Total",
+          "path": [
+            "Medicine"
+          ],
+          "aggregate": true,
+          "values": [
+            1309,
+            5,
+            35,
+            8,
+            51,
+            100
+          ]
+        },
+        {
+          "page": 49,
+          "printed_label": "Nursing",
+          "path": [
+            "Nursing"
+          ],
+          "aggregate": false,
+          "values": [
+            69,
+            28,
+            48,
+            20,
+            3,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Pharmacy",
+          "path": [
+            "Pharmacy"
+          ],
+          "aggregate": false,
+          "values": [
+            79,
+            18,
+            52,
+            28,
+            1,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Public Health Biostatistics",
+          "path": [
+            "Public Health",
+            "Biostatistics"
+          ],
+          "aggregate": false,
+          "values": [
+            28,
+            35,
+            59,
+            7,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Environ Sciences & Engin",
+          "path": [
+            "Public Health",
+            "Environ Sciences & Engin"
+          ],
+          "aggregate": false,
+          "values": [
+            22,
+            71,
+            21,
+            8,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Epidemiology",
+          "path": [
+            "Public Health",
+            "Epidemiology"
+          ],
+          "aggregate": false,
+          "values": [
+            50,
+            24,
+            64,
+            12,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Health Behavior",
+          "path": [
+            "Public Health",
+            "Health Behavior"
+          ],
+          "aggregate": false,
+          "values": [
+            20,
+            38,
+            47,
+            15,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Health Policy & Mgmt",
+          "path": [
+            "Public Health",
+            "Health Policy & Mgmt"
+          ],
+          "aggregate": false,
+          "values": [
+            27,
+            39,
+            45,
+            16,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Maternal & Child Health",
+          "path": [
+            "Public Health",
+            "Maternal & Child Health"
+          ],
+          "aggregate": false,
+          "values": [
+            9,
+            37,
+            51,
+            12,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Nutrition",
+          "path": [
+            "Public Health",
+            "Nutrition"
+          ],
+          "aggregate": false,
+          "values": [
+            32,
+            43,
+            48,
+            10,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "PH Leadership & Practice",
+          "path": [
+            "Public Health",
+            "PH Leadership & Practice"
+          ],
+          "aggregate": false,
+          "values": [
+            14,
+            51,
+            26,
+            22,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Sch of Public Health",
+          "path": [
+            "Public Health",
+            "Sch of Public Health"
+          ],
+          "aggregate": false,
+          "values": [
+            1,
+            64,
+            0,
+            36,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Public Health Total",
+          "path": [
+            "Public Health"
+          ],
+          "aggregate": true,
+          "values": [
+            203,
+            40,
+            48,
+            12,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "Social Work",
+          "path": [
+            "Social Work"
+          ],
+          "aggregate": false,
+          "values": [
+            43,
+            26,
+            30,
+            44,
+            0,
+            100
+          ]
+        },
+        {
+          "page": 50,
+          "printed_label": "University Total",
+          "path": [],
+          "aggregate": true,
+          "values": [
+            3157,
+            28,
+            33,
+            16,
+            22,
+            100
+          ]
+        }
+      ],
+      "section6_population_text": 2955,
+      "teaching": [
+        {
+          "page": 52,
+          "printed_label": "Art & Art History",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Art & Art History"
+          ],
+          "values": [
+            21,
+            10,
+            48,
+            5,
+            24,
+            5,
+            24,
+            17,
+            3
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Dramatic Art",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Dramatic Art"
+          ],
+          "values": [
+            21,
+            5,
+            24,
+            3,
+            14,
+            0,
+            0,
+            22,
+            3
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Music",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Music"
+          ],
+          "values": [
+            28,
+            22,
+            79,
+            3,
+            11,
+            6,
+            21,
+            20,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          "values": [
+            70,
+            37,
+            53,
+            11,
+            16,
+            11,
+            16,
+            59,
+            7
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 52,
+          "printed_label": "American Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "American Studies"
+          ],
+          "values": [
+            14,
+            5,
+            36,
+            3,
+            21,
+            10,
+            71,
+            18,
+            2
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Classics",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Classics"
+          ],
+          "values": [
+            12,
+            3,
+            25,
+            1,
+            8,
+            7,
+            58,
+            27,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Communication Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Communication Studies"
+          ],
+          "values": [
+            28,
+            10,
+            36,
+            1,
+            4,
+            10,
+            36,
+            36,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "English & Comp Literature",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "English & Comp Literature"
+          ],
+          "values": [
+            71,
+            26,
+            37,
+            2,
+            3,
+            26,
+            37,
+            91,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Germanic & Slavic Lang Lit",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Germanic & Slavic Lang Lit"
+          ],
+          "values": [
+            17,
+            8,
+            47,
+            4,
+            24,
+            5,
+            29,
+            9,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Linguistics",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Linguistics"
+          ],
+          "values": [
+            9,
+            2,
+            22,
+            7,
+            78,
+            1,
+            11,
+            7,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Philosophy",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Philosophy"
+          ],
+          "values": [
+            25,
+            7,
+            28,
+            4,
+            16,
+            8,
+            32,
+            32,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Religious Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Religious Studies"
+          ],
+          "values": [
+            20,
+            5,
+            25,
+            3,
+            15,
+            11,
+            55,
+            28,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Romance Studies",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Romance Studies"
+          ],
+          "values": [
+            49,
+            17,
+            35,
+            4,
+            8,
+            13,
+            27,
+            58,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Womens & Gender Stds",
+          "path": [
+            "Arts & Sciences",
+            "Humanities",
+            "Womens & Gender Stds"
+          ],
+          "values": [
+            7,
+            4,
+            57,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          "values": [
+            252,
+            87,
+            35,
+            29,
+            12,
+            91,
+            36,
+            308,
+            5
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 52,
+          "printed_label": "Applied Physical Sciences",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Applied Physical Sciences"
+          ],
+          "values": [
+            12,
+            7,
+            58,
+            2,
+            17,
+            7,
+            58,
+            3,
+            27
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Biology",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Biology"
+          ],
+          "values": [
+            53,
+            50,
+            94,
+            1,
+            2,
+            23,
+            43,
+            51,
+            44
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Biomedical Engineering-UG",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Biomedical Engineering-UG"
+          ],
+          "values": [
+            9,
+            9,
+            100,
+            0,
+            0,
+            3,
+            33,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Chemistry",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Chemistry"
+          ],
+          "values": [
+            50,
+            38,
+            76,
+            29,
+            58,
+            31,
+            62,
+            60,
+            230
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Computer Science",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Computer Science"
+          ],
+          "values": [
+            34,
+            23,
+            68,
+            23,
+            68,
+            18,
+            53,
+            67,
+            120
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 52,
+          "printed_label": "Earth Marine Environment Sci",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Earth Marine Environment Sci"
+          ],
+          "values": [
+            35,
+            23,
+            66,
+            13,
+            37,
+            20,
+            57,
+            20,
+            61
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Environ., Ecology, & Energy",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Environ., Ecology, & Energy"
+          ],
+          "values": [
+            5,
+            5,
+            100,
+            0,
+            0,
+            0,
+            0,
+            11,
+            10
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Exercise & Sport Science",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Exercise & Sport Science"
+          ],
+          "values": [
+            33,
+            17,
+            52,
+            20,
+            61,
+            9,
+            27,
+            56,
+            12
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Mathematics",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Mathematics"
+          ],
+          "values": [
+            37,
+            16,
+            43,
+            6,
+            16,
+            26,
+            70,
+            52,
+            25
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Physics & Astronomy",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Physics & Astronomy"
+          ],
+          "values": [
+            34,
+            21,
+            62,
+            17,
+            50,
+            24,
+            71,
+            43,
+            66
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Psychology",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Psychology"
+          ],
+          "values": [
+            55,
+            33,
+            60,
+            21,
+            38,
+            31,
+            56,
+            73,
+            40
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Statistics & Operations Res",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math",
+            "Statistics & Operations Res"
+          ],
+          "values": [
+            33,
+            8,
+            24,
+            14,
+            42,
+            26,
+            79,
+            61,
+            28
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math"
+          ],
+          "values": [
+            390,
+            250,
+            64,
+            147,
+            38,
+            218,
+            56,
+            497,
+            663
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 53,
+          "printed_label": "African Afri-Amer & Diaspora",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "African Afri-Amer & Diaspora"
+          ],
+          "values": [
+            17,
+            1,
+            6,
+            0,
+            0,
+            1,
+            6,
+            3,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Anthropology",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Anthropology"
+          ],
+          "values": [
+            25,
+            10,
+            40,
+            3,
+            12,
+            16,
+            64,
+            31,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Asian & Middle East Studies",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Asian & Middle East Studies"
+          ],
+          "values": [
+            33,
+            5,
+            15,
+            6,
+            18,
+            1,
+            3,
+            8,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "City & Regional Planning",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "City & Regional Planning"
+          ],
+          "values": [
+            17,
+            4,
+            24,
+            14,
+            82,
+            5,
+            29,
+            16,
+            6
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Economics",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Economics"
+          ],
+          "values": [
+            41,
+            14,
+            34,
+            5,
+            12,
+            19,
+            46,
+            86,
+            5
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Geography",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Geography"
+          ],
+          "values": [
+            26,
+            12,
+            46,
+            5,
+            19,
+            13,
+            50,
+            29,
+            8
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Global Studies",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Global Studies"
+          ],
+          "values": [
+            3,
+            3,
+            100,
+            2,
+            67,
+            0,
+            0,
+            6,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "History",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "History"
+          ],
+          "values": [
+            41,
+            17,
+            41,
+            5,
+            12,
+            24,
+            59,
+            70,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Peace War & Defense",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Peace War & Defense"
+          ],
+          "values": [
+            1,
+            1,
+            100,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Political Science",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Political Science"
+          ],
+          "values": [
+            40,
+            29,
+            73,
+            19,
+            48,
+            12,
+            30,
+            45,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Public Policy",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Public Policy"
+          ],
+          "values": [
+            24,
+            12,
+            50,
+            0,
+            0,
+            10,
+            42,
+            26,
+            17
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Sociology",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Sociology"
+          ],
+          "values": [
+            28,
+            8,
+            29,
+            15,
+            54,
+            15,
+            54,
+            60,
+            5
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "Division Total",
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          "values": [
+            296,
+            116,
+            39,
+            74,
+            25,
+            116,
+            39,
+            381,
+            43
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 53,
+          "printed_label": "Centers, Institutes & Administration",
+          "path": [
+            "Arts & Sciences",
+            "Centers, Institutes & Administration"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            45,
+            9
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 53,
+          "printed_label": "GRAND TOTAL",
+          "path": [
+            "Arts & Sciences"
+          ],
+          "values": [
+            1008,
+            490,
+            49,
+            261,
+            26,
+            436,
+            43,
+            1290,
+            727
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 58,
+          "printed_label": "Kenan-Flagler Business School",
+          "path": [
+            "Kenan-Flagler Business School"
+          ],
+          "values": [
+            110,
+            6,
+            5,
+            6,
+            5,
+            16,
+            15,
+            0,
+            59
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 59,
+          "printed_label": "Civic Life and Leadership",
+          "path": [
+            "Civic Life and Leadership"
+          ],
+          "values": [
+            10,
+            2,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 60,
+          "printed_label": "Data Science and Society",
+          "path": [
+            "Data Science and Society"
+          ],
+          "values": [
+            12,
+            6,
+            50,
+            5,
+            42,
+            0,
+            0,
+            32,
+            8
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 61,
+          "printed_label": "Dentistry",
+          "path": [
+            "Dentistry"
+          ],
+          "values": [
+            88,
+            3,
+            3,
+            0,
+            0,
+            2,
+            2,
+            75,
+            10
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 62,
+          "printed_label": "Education",
+          "path": [
+            "Education"
+          ],
+          "values": [
+            51,
+            13,
+            25,
+            2,
+            4,
+            23,
+            45,
+            40,
+            40
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 63,
+          "printed_label": "Government",
+          "path": [
+            "Government"
+          ],
+          "values": [
+            40,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            19
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 64,
+          "printed_label": "Information and Library Science",
+          "path": [
+            "Information and Library Science"
+          ],
+          "values": [
+            28,
+            13,
+            46,
+            20,
+            71,
+            9,
+            32,
+            8,
+            38
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 65,
+          "printed_label": "Journalism and Media",
+          "path": [
+            "Journalism and Media"
+          ],
+          "values": [
+            51,
+            30,
+            59,
+            19,
+            37,
+            10,
+            20,
+            9,
+            16
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 66,
+          "printed_label": "Law",
+          "path": [
+            "Law"
+          ],
+          "values": [
+            56,
+            9,
+            16,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Biochemistry & Biophysics",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Biochemistry & Biophysics"
+          ],
+          "values": [
+            30,
+            2,
+            7,
+            3,
+            10,
+            16,
+            53,
+            0,
+            47
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Biomedical Engineering",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Biomedical Engineering"
+          ],
+          "values": [
+            10,
+            5,
+            50,
+            0,
+            0,
+            7,
+            70,
+            1,
+            72
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Cell Biology & Physiology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Cell Biology & Physiology"
+          ],
+          "values": [
+            26,
+            2,
+            8,
+            2,
+            8,
+            3,
+            12,
+            0,
+            61
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Genetics",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Genetics"
+          ],
+          "values": [
+            46,
+            4,
+            9,
+            2,
+            4,
+            13,
+            28,
+            0,
+            150
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Microbiology & Immunology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Microbiology & Immunology"
+          ],
+          "values": [
+            26,
+            0,
+            0,
+            1,
+            4,
+            11,
+            42,
+            0,
+            76
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Pharmacology",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Pharmacology"
+          ],
+          "values": [
+            28,
+            3,
+            11,
+            4,
+            14,
+            5,
+            18,
+            2,
+            83
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Social Medicine",
+          "path": [
+            "Medicine",
+            "Basic Sciences",
+            "Social Medicine"
+          ],
+          "values": [
+            10,
+            0,
+            0,
+            1,
+            10,
+            2,
+            20,
+            0,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Division Total",
+          "path": [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          "values": [
+            176,
+            16,
+            9,
+            13,
+            7,
+            57,
+            32,
+            3,
+            489
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 67,
+          "printed_label": "Health Sciences",
+          "path": [
+            "Medicine",
+            "Health Sciences"
+          ],
+          "values": [
+            61,
+            4,
+            7,
+            9,
+            15,
+            12,
+            20,
+            2,
+            15
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Anesthesiology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Anesthesiology"
+          ],
+          "values": [
+            79,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Dermatology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Dermatology"
+          ],
+          "values": [
+            14,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Emergency Medicine",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Emergency Medicine"
+          ],
+          "values": [
+            6,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Family Medicine",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Family Medicine"
+          ],
+          "values": [
+            9,
+            null,
+            null,
+            0,
+            0,
+            1,
+            11,
+            null,
+            1
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Medicine - Dept of",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Medicine - Dept of"
+          ],
+          "values": [
+            309,
+            null,
+            null,
+            3,
+            1,
+            15,
+            5,
+            null,
+            5
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Neurology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Neurology"
+          ],
+          "values": [
+            52,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            null,
+            2
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Neurosurgery",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Neurosurgery"
+          ],
+          "values": [
+            9,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Obstetrics Gynecology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Obstetrics Gynecology"
+          ],
+          "values": [
+            77,
+            null,
+            null,
+            0,
+            0,
+            1,
+            1,
+            null,
+            2
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Ophthalmology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Ophthalmology"
+          ],
+          "values": [
+            11,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Orthopaedics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Orthopaedics"
+          ],
+          "values": [
+            26,
+            null,
+            null,
+            0,
+            0,
+            1,
+            4,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Orthotics & Prosthetics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Orthotics & Prosthetics"
+          ],
+          "values": [
+            1,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Otolaryngology (Ent)",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Otolaryngology (Ent)"
+          ],
+          "values": [
+            19,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            null,
+            3
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 67,
+          "printed_label": "Pathology Lab Med",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Pathology Lab Med"
+          ],
+          "values": [
+            89,
+            null,
+            null,
+            1,
+            1,
+            4,
+            4,
+            null,
+            37
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "Pediatrics",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Pediatrics"
+          ],
+          "values": [
+            185,
+            1,
+            1,
+            1,
+            1,
+            6,
+            3,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "Physical Medicine Rehab",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Physical Medicine Rehab"
+          ],
+          "values": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "Psychiatry",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Psychiatry"
+          ],
+          "values": [
+            101,
+            8,
+            8,
+            2,
+            2,
+            2,
+            2,
+            null,
+            9
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "Radiation Oncology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Radiation Oncology"
+          ],
+          "values": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "Radiology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Radiology"
+          ],
+          "values": [
+            20,
+            1,
+            5,
+            1,
+            5,
+            7,
+            35,
+            null,
+            2
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "Surgery",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Surgery"
+          ],
+          "values": [
+            24,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "Urology",
+          "path": [
+            "Medicine",
+            "Clinical",
+            "Urology"
+          ],
+          "values": [
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "Division Total",
+          "path": [
+            "Medicine",
+            "Clinical"
+          ],
+          "values": [
+            1072,
+            16,
+            1,
+            9,
+            1,
+            37,
+            3,
+            null,
+            61
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 68,
+          "printed_label": "Centers, Institutes & Administration",
+          "path": [
+            "Medicine",
+            "Centers, Institutes & Administration"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            13,
+            142
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 68,
+          "printed_label": "GRAND TOTAL",
+          "path": [
+            "Medicine"
+          ],
+          "values": [
+            1309,
+            36,
+            3,
+            31,
+            2,
+            106,
+            8,
+            19,
+            707
+          ],
+          "aggregate": true
+        },
+        {
+          "page": 73,
+          "printed_label": "Nursing",
+          "path": [
+            "Nursing"
+          ],
+          "values": [
+            69,
+            21,
+            30,
+            30,
+            43,
+            45,
+            65,
+            20,
+            6
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 74,
+          "printed_label": "Pharmacy",
+          "path": [
+            "Pharmacy"
+          ],
+          "values": [
+            79,
+            6,
+            8,
+            2,
+            3,
+            36,
+            46,
+            59,
+            116
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 75,
+          "printed_label": "Public Health",
+          "path": [
+            "Public Health"
+          ],
+          "values": [
+            203,
+            52,
+            26,
+            58,
+            29,
+            120,
+            59,
+            128,
+            442
+          ],
+          "aggregate": false
+        },
+        {
+          "page": 76,
+          "printed_label": "Social Work",
+          "path": [
+            "Social Work"
+          ],
+          "values": [
+            43,
+            null,
+            null,
+            null,
+            null,
+            14,
+            33,
+            null,
+            59
+          ],
+          "aggregate": false
+        }
+      ]
+    }
+  },
+  "controls": {
+    "2024-25": {
+      "ratio_discrepancies": [],
+      "no_ratio_base": [
+        [
+          "Arts & Sciences",
+          "Centers, Institutes & Administration"
+        ],
+        [
+          "Graduate School"
+        ],
+        [
+          "Medicine",
+          "Clinical",
+          "Toxicology Curriculum"
+        ],
+        [
+          "Public Health",
+          "Centers, Institutes & Administration"
+        ]
+      ],
+      "aggregate_checks": [
+        {
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          "children": 3,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          "children": 10,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math"
+          ],
+          "children": 12,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          "children": 12,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Arts & Sciences"
+          ],
+          "children": 5,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          "children": 7,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Medicine",
+            "Clinical"
+          ],
+          "children": 21,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Medicine"
+          ],
+          "children": 4,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Public Health",
+            "Departments"
+          ],
+          "children": 9,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Public Health"
+          ],
+          "children": 2,
+          "exceptions": {}
+        }
+      ],
+      "teaching_units": 17,
+      "section6_faculty_row_sum": 3059,
+      "faculty_rows_minus_section6_intro": 62,
+      "faculty_rows_minus_table5": 62,
+      "ug_supervision_sum_visible_top_rows": 674,
+      "ug_missing_top_rows": [],
+      "ug_missing_leaf_rows": 0,
+      "table5_percentage_sum_minus_100": [
+        [
+          [
+            "Arts & Sciences",
+            "Fine Arts",
+            "Music"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Humanities",
+            "English & Comp Literature"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Humanities",
+            "Linguistics"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Humanities",
+            "Philosophy"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Humanities",
+            "Religious Studies"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Chemistry"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Physics & Astronomy"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Psychology"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Statistics & Oper Res"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Asian & Mid East Stud."
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Economics"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Social Sciences",
+            "History"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Sociology"
+          ],
+          1
+        ],
+        [
+          [
+            "Business"
+          ],
+          -1
+        ],
+        [
+          [
+            "Civic Life & Leadership"
+          ],
+          1
+        ],
+        [
+          [
+            "Law"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine",
+            "Basic Sciences",
+            "Genetics"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Medicine - Dept of"
+          ],
+          1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Orthopaedics"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Otolaryngology (Ent)"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Pediatrics"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Physical Medicine Rehab"
+          ],
+          1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Radiation Oncology"
+          ],
+          1
+        ],
+        [
+          [
+            "Medicine",
+            "Health Sciences"
+          ],
+          1
+        ],
+        [
+          [
+            "Medicine"
+          ],
+          -1
+        ],
+        [
+          [
+            "Public Health",
+            "Epidemiology"
+          ],
+          -1
+        ],
+        [
+          [
+            "Public Health",
+            "Maternal & Child Health"
+          ],
+          1
+        ],
+        [
+          [
+            "Public Health"
+          ],
+          1
+        ]
+      ],
+      "table3_vs_table5": [
+        {
+          "path": [
+            "Data Sci & Society"
+          ],
+          "table3": [
+            8,
+            19,
+            55,
+            26,
+            0,
+            100
+          ],
+          "table5": [
+            8,
+            34,
+            46,
+            20,
+            0,
+            100
+          ]
+        },
+        {
+          "path": [
+            "Dentistry"
+          ],
+          "table3": [
+            82,
+            17,
+            21,
+            24,
+            35,
+            100
+          ],
+          "table5": [
+            82,
+            17,
+            21,
+            24,
+            38,
+            100
+          ]
+        }
+      ],
+      "table5_aggregates": [
+        {
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          "child_count": 3,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          "child_count": 10,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math"
+          ],
+          "child_count": 13,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          "child_count": 12,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Arts & Sciences"
+          ],
+          "child_count": 4,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          "child_count": 7,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Medicine",
+            "Clinical"
+          ],
+          "child_count": 20,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Medicine"
+          ],
+          "child_count": 3,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Public Health"
+          ],
+          "child_count": 9,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [],
+          "child_count": 15,
+          "sum_minus_printed": 0
+        }
+      ]
+    },
+    "2025-26": {
+      "ratio_discrepancies": [],
+      "no_ratio_base": [
+        [
+          "Arts & Sciences",
+          "Centers, Institutes & Administration"
+        ],
+        [
+          "Medicine",
+          "Centers, Institutes & Administration"
+        ]
+      ],
+      "aggregate_checks": [
+        {
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          "children": 3,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          "children": 10,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Natural Sciences & Math"
+          ],
+          "children": 12,
+          "exceptions": {
+            "masters_chair": {
+              "missing_children": 0,
+              "visible_sum_minus_published": -1
+            }
+          }
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          "children": 12,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Arts & Sciences"
+          ],
+          "children": 5,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          "children": 7,
+          "exceptions": {}
+        },
+        {
+          "path": [
+            "Medicine",
+            "Clinical"
+          ],
+          "children": 20,
+          "exceptions": {
+            "ug_supervision": {
+              "missing_children": 13,
+              "visible_sum_minus_published": -6
+            },
+            "graduate_teaching_trainees": {
+              "missing_children": 20,
+              "visible_sum_minus_published": null
+            }
+          }
+        },
+        {
+          "path": [
+            "Medicine"
+          ],
+          "children": 4,
+          "exceptions": {
+            "graduate_teaching_trainees": {
+              "missing_children": 1,
+              "visible_sum_minus_published": -1
+            }
+          }
+        }
+      ],
+      "teaching_units": 15,
+      "section6_faculty_row_sum": 3157,
+      "faculty_rows_minus_section6_intro": 202,
+      "faculty_rows_minus_table5": 0,
+      "ug_supervision_sum_visible_top_rows": 688,
+      "ug_missing_top_rows": [
+        "Social Work"
+      ],
+      "ug_missing_leaf_rows": 14,
+      "table5_percentage_sum_minus_100": [
+        [
+          [
+            "Arts & Sciences",
+            "Humanities",
+            "Communication Studies"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Humanities",
+            "Philosophy"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Applied Physical Sciences"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Biomed. Engineering-UG"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Natural Science & Math",
+            "Psychology"
+          ],
+          1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Natural Science & Math"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Afri. Afri-Amer & Diaspora"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Social Sciences",
+            "Public Policy"
+          ],
+          -1
+        ],
+        [
+          [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          1
+        ],
+        [
+          [
+            "Business"
+          ],
+          -1
+        ],
+        [
+          [
+            "Data Sci & Society"
+          ],
+          1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Family Medicine"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Neurology"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Otolaryngology (Ent)"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Pediatrics"
+          ],
+          1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Physical Medicine Rehab"
+          ],
+          1
+        ],
+        [
+          [
+            "Medicine",
+            "Clinical",
+            "Psychiatry"
+          ],
+          -1
+        ],
+        [
+          [
+            "Medicine"
+          ],
+          -1
+        ],
+        [
+          [
+            "Nursing"
+          ],
+          -1
+        ],
+        [
+          [
+            "Pharmacy"
+          ],
+          -1
+        ],
+        [
+          [
+            "Public Health",
+            "Biostatistics"
+          ],
+          1
+        ],
+        [
+          [
+            "Public Health",
+            "Nutrition"
+          ],
+          1
+        ],
+        [
+          [
+            "Public Health",
+            "PH Leadership & Practice"
+          ],
+          -1
+        ],
+        [
+          [],
+          -1
+        ]
+      ],
+      "table3_vs_table5": [
+        {
+          "path": [
+            "Government"
+          ],
+          "table3": [
+            40,
+            18,
+            33,
+            49,
+            0,
+            100
+          ],
+          "table5": [
+            36,
+            41,
+            32,
+            27,
+            0,
+            100
+          ]
+        },
+        {
+          "path": [],
+          "table3": [
+            3157,
+            29,
+            33,
+            16,
+            22,
+            100
+          ],
+          "table5": [
+            3157,
+            28,
+            33,
+            16,
+            22,
+            100
+          ]
+        }
+      ],
+      "table5_aggregates": [
+        {
+          "path": [
+            "Arts & Sciences",
+            "Fine Arts"
+          ],
+          "child_count": 3,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Humanities"
+          ],
+          "child_count": 10,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Natural Science & Math"
+          ],
+          "child_count": 13,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Arts & Sciences",
+            "Social Sciences"
+          ],
+          "child_count": 12,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Arts & Sciences"
+          ],
+          "child_count": 4,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Medicine",
+            "Basic Sciences"
+          ],
+          "child_count": 7,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Medicine",
+            "Clinical"
+          ],
+          "child_count": 20,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Medicine"
+          ],
+          "child_count": 3,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [
+            "Public Health"
+          ],
+          "child_count": 9,
+          "sum_minus_printed": 0
+        },
+        {
+          "path": [],
+          "child_count": 15,
+          "sum_minus_printed": -4
+        }
+      ]
+    }
+  }
+}

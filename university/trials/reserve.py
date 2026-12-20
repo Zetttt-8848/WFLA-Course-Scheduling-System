@@ -76,7 +76,7 @@ def incident(d,plan,old,variant_name,source_event):
     return seal,e
 
 
-def respond(d,plan,tickets,e,variant_name,max_edits):
+def respond(d,plan,tickets,e,variant_name,max_edits,*,reactivate_from=None):
     """Use a verified slot when it covers the entire group. Otherwise solve once."""
     start=monotonic()
     timestamp=datetime.now(timezone.utc).isoformat()
@@ -88,11 +88,17 @@ def respond(d,plan,tickets,e,variant_name,max_edits):
     direct=fits(d,e["new_students"],tickets)
     detected=monotonic()-start
     if direct:
-        new=activate(plan,e["new_students"],tickets,live)
+        if reactivate_from is not None:
+            from .callable import dispatch
+            new=dispatch(plan,reactivate_from,e["new_students"],tickets,live)
+        else:
+            new=activate(plan,e["new_students"],tickets,live)
         t=monotonic()-start
         raw=dict(mode="assign_slots",seed=f["seed"],**f["limits"],status="ALLOCATED",plan=new,
                  candidate_s=t,runtime_s=t,stages=[],peak_mib=peak_mib())
         raw["seconds"]=min(raw["seconds"],limits["recovery_seconds"])
+        if reactivate_from is not None:
+            raw.update(mode="activate_slots",activated=sorted(new["open"].keys()-plan["open"].keys()))
         audit_start=monotonic()
         a,s=signpost(live,f,raw,affected=x["affected"])
         b=dict(manifest=f,solver=raw,audit=a,summary=s,started_utc=timestamp,audit_s=monotonic()-audit_start)
