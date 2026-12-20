@@ -81,6 +81,7 @@ from .census.faculty_detail.extension import northwestern as northwestern_enroll
 from .census.faculty_detail.extension import cornell_cohort
 from .catalogs.pathways.emory import records as emory_degrees
 from .catalogs.pathways.expanded import coverage as expanded_degrees
+from .catalogs.pathways.reach3 import coverage as reach3_degrees
 from .policies import san_diego
 from .policies import usc_campus
 from .census.faculty_detail.extension import brown_overlap
@@ -277,7 +278,7 @@ def records():
                    reserve, wharton, mit_ocw, course_cases, unc_activity, evidence_union, unc_supervision,
                    callup, northwestern_enrollment, cornell_cohort, emory_degrees, expanded_degrees,
                    san_diego, usc_campus, brown_overlap, irvine_ease, tassels, viterbi26,
-                   vanderbilt, usc_dialogs):
+                   vanderbilt, usc_dialogs, reach3_degrees):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in evidence_union.progress_rows("campus"):

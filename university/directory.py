@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .baseline.replay import population
 from .catalogs.model import BASE, read_json,read_rows,packed
-from .catalogs.pathways.expanded import coverage as reach
+from .catalogs.pathways.reach3 import coverage as reach
 from .census.faculty_detail.extension.i3_latest import latest
 from .reports import export_book
 
@@ -84,6 +84,7 @@ def flags(record):
 
 def sheets(schools):
     opening=[["本科专业和供给证据","口径与用法"],
+             ["累计版本",reach.VERSION],
              ["范围","按 2027 版 National Universities 名次 ≤ 40 含并列的暂定名单。名次全表仍为二手交叉核对。"],
              ["核对顺序","选校后用专业 ID 对照目录和证据表。证据按 ID 去重，一本手册可支持不同路线。"],
              ["关联","广义关联包括项目网页、转入规则和表单索引。具名课单与培养样表独立计，不能相加。"],

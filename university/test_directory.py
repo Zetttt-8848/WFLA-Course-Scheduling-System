@@ -32,3 +32,11 @@ def test_report_keeps_unknown_supply_and_outcomes_distinct_from_zero():
     year=s[0].index("同表四年课号")
     assert set(r[year] for r in s[1:])=={True,False,None}
     assert by_school()["jhu.edu"]["band"]["fall_year"]==2022
+
+
+def test_single_panel_coverage_does_not_join_ai_specialty_fragments():
+    courses=by_school()["usc.edu"]["programs"]
+    ai,=[p for p in courses if p["name"]=="Artificial Intelligence (BS)"]
+    assert flags(ai)[-3:]==[True,True,False]
+    assert any("AI_Curriculum" in url for url in ai["urls"])
+    assert sheets(by_school())["阅读说明"][1][1]==reach.VERSION

@@ -6,7 +6,7 @@
 
 可复核数据入口包括[首批课表证据索引](policies/EVIDENCE_INDEX.md)、[专业关联](catalogs/pathways/combined/README.md)、[工程届别](catalogs/pathways/engineering/README.md)、[跨校与实习](catalogs/pathways/transitions/README.md)、[师生交叉统计](census/faculty_detail/extension/cross_report.md)。[原排课和仿真对照](hybrid/README.md)、[逐校应急试验](trials/README.md)、[人数规模与额外预算](scale/README.md)均保留对应的失败记录。
 
-[逐项专业对账](catalogs/pathways/expanded/README.md)含 41 校的来源和缺口。对 4,332 条目录记录，2,988 条有关联资料，354 条能在同一份示例中定位四年的明确课号。可运行 `python -m university.catalogs.pathways.expanded.coverage --deep`。另见 [USC 工程样表](catalogs/pathways/viterbi/README.md)与 [Emory NBB 秋季班次](policies/EMORY.md)。
+[逐项专业对账](catalogs/pathways/reach3/README.md)含 41 校的来源和缺口。对 4,332 条目录记录，3,071 条有关联资料，365 条能在同一份示例中定位四年的明确课号。可运行 `python -m university.catalogs.pathways.reach3.coverage --deep`。保留[前一版](catalogs/pathways/expanded/README.md)。另见 [USC 工程样表](catalogs/pathways/viterbi/README.md)与 [Emory NBB 秋季班次](policies/EMORY.md)。
 
 [USC 秋季项目索引](policies/USC_CAMPUS.md)核对了全部 244 个学院与项目组合。保留[首批 19 项](policies/USC.md)与另 200 个有班项目，25 个明确暂无开课。9,630 个不同班号中有 7,220 个时刻齐全，4,578 个同时有本科号段。地点需登录，跨列、保留与班额仍需核对。可用 `python -m university.policies.evidence_union --edition campus --check --xlsx output/research/section-union-campus.xlsx` 导出 41 所学校的主参考和全部 94 组来源。另见[Brown 两种课程口径间的分母差异](census/faculty_detail/extension/brown_overlap.md)。
 
