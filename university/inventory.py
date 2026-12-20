@@ -1,5 +1,6 @@
 """Generate the coverage and evidence-gap ledger from versioned component records."""
 from collections import defaultdict
+from functools import lru_cache
 import argparse
 import json
 from pathlib import Path
@@ -7,9 +8,15 @@ from pathlib import Path
 from .baseline.replay import population, payload, write
 from .policies import load_profiles, coverage
 from .policies.replay import check_snapshot
+from .policies import offerings
 from .reports import export_book
 
 ROOT = Path(__file__).parent
+
+
+@lru_cache(maxsize=1)
+def public_snapshots():
+    return {k:offerings.summarize(k) for k in offerings.school_ids()}
 
 
 def data(path):
@@ -37,6 +44,7 @@ def inventory():
         stats,review=census[key],checks[key]
         profile=profiles[key]
         cal=coverage(profile)
+        public=public_snapshots().get(key,{})
         row=dict(school_id=key, rank=school["rank"], name=school["en"], unitid=stats["unitid"],
                  calendar=profile["system"], term=profile["term"], population_year=stats["enrollment_year"],
                  undergraduates=stats["undergraduates"], instructional_fte=stats["instructional_fte"],
@@ -45,12 +53,22 @@ def inventory():
                  official_programs=None, verified_programs=None, modeled_programs=None, tested_programs=None,
                  bounds=cal["calendar_bounds"], template_slots=cal["template_slots"],
                  section_examples=cal["observed_rows"], batch_sections=len(meeting_keys[school["id"]]) or None,
+                 public_room_records=public.get("room_records"),
+                 public_all_levels_section_keys=public.get("section_keys"),
+                 explicit_ug_credit_courses=public.get("explicit_ug_credit_courses"),
+                 public_dated_room_match=public.get("complete_dated_room_sections"),
                  official_sections=cal["official_all_sections"],student_requests=None,
                  qualified_staff_hours=None, certified_rooms=None, official_pass=None)
         yield row
 
 
 def progress_rows():
+    for school,record in public_snapshots().items():
+        yield dict(school_id=school,term=record["term"],scenario_id="public_times_and_rooms",
+                   run_id="snapshot-1",evidence_type="real_partial",
+                   coverage={k:v for k,v in record.items() if k not in ("school_id","term")},
+                   status="reference_only",blocker="mixed_teaching_levels_and_unverified_eligibility",
+                   artifact_path="university/policies/public/"+school+"/index.json")
     for school,record in keyed("census/discovery.json").items():
         yield dict(school_id=school,term="multiple-periods",scenario_id="source_review",
                    run_id="campus-entry-points-1",evidence_type="real_partial",
@@ -164,6 +182,7 @@ def report(folder):
     export_book(folder / "coverage.xlsx",{
         "学校覆盖矩阵":as_table(rows),
         "旧样本校历核对":as_table(check_snapshot()[0]),
+        "公开时段与教室":as_table(list(public_snapshots().values())),
         "证据缺口":as_table(gaps),
         "IPEDS 报告单位":as_table(data("census/institutions.json")),
         "大类人数":as_table(data("census/field_counts.json")),
@@ -173,6 +192,7 @@ def report(folder):
         "原始统计来源":refs,"IPEDS 字段":fields,
         "口径说明":[["用途","口径"],
             ["基线","2027 National Universities 按名次及并列规则选择。政策覆盖为 2026 秋。"],
+            ["公开课表","原始数据可能混合本科及研究生班次。只把有明确本科证据的记录用于本科分析，教学楼匹配不代表有名额。"],
             ["IPEDS","2024 秋在读人数，2024 年 11 月 1 日人事统计。不同学期和报告单位不能直接替代校区数据。"],
             ["空白","未核实或不适用。专题样本和学校目录总数分别记录。"],
             ["大类","同一人可能归入多个大类。Duke 52.0000 转入原表数高于全校转入，保留原值，暂不用于校准。"],

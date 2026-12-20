@@ -139,6 +139,18 @@ def _validate(doc):
         check(number(s["intensity"],1,10) and token(s["intensity_source"]),"Specify load and provenance")
         for n in ("min_size","occupied","prep_minutes","grading_minutes","homework_minutes"):
             check(number(s.get(n,0)),"Negative or invalid workload/capacity")
+        workload=("prep_minutes","grading_minutes","homework_minutes")
+        if any(k in s for k in workload):
+            check(token(s.get("workload_source")),"Specify workload provenance")
+        if "prep_key" in s:check(token(s["prep_key"]),"Invalid preparation key")
+        for w in s.get("dated_work",[]):
+            check(first<=day(w["date"])<=last and token(w.get("source")) and
+                  any(k in w for k in workload),"A dated workload needs an in-term date and a source")
+            check(all(number(w.get(k,0)) for k in workload),"Invalid dated workload")
+        for k in workload:
+            if k in s:
+                check(sum(w.get(k,0) for w in s.get("dated_work",[]))<=s[k],
+                      "Dated work exceeds term total")
         check(tokens(s.get("features",[])),"Unknown feature")
         check(isinstance(s.get("reserves",{}),dict) and all(token(k) and number(v,1)
               for k,v in s.get("reserves",{}).items()),"Bad seat reserves")

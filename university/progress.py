@@ -7,6 +7,7 @@ from .policies import progress_rows as calendars
 from .campus.protocol import scenarios, SPEC
 from .inventory import progress_rows as populations
 from .campus.proofs import progress_rows as counterexamples
+from .campus.comparison import progress_rows as load_contrasts
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -34,6 +35,8 @@ def records():
     for raw in populations():
         yield row(**raw)
     for raw in counterexamples():
+        yield row(**raw)
+    for raw in load_contrasts():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():
