@@ -8,6 +8,8 @@
 
 最新的[逐项专业对账](catalogs/pathways/union/README.md)含 41 校的来源和缺口。对 4,332 条目录记录，2,869 条有关联资料，338 条能在同一份示例中定位四年的明确课号。可运行 `python -m university.catalogs.pathways.union.coverage --deep`。另见 [USC 工程样表](catalogs/pathways/viterbi/README.md)与 [Emory NBB 秋季班次](policies/EMORY.md)。
 
+[USC 注册处首批快照](policies/USC.md)在全部项目索引中取工程与三个关联项目，共 1,436 个不重复班号。1,236 个有完整钟点。链接批次包含不同层次的课程，不能直接把公开分母视作可用本科席位。
+
 [班量与修课工作簿](census/faculty_detail/extension/course_report.md)用 `python -m university.census.faculty_detail.extension.course_report` 生成。每校取可核主班规模七档的最新一份年表。38 校为 2025 秋，2 校为 2024 秋，Johns Hopkins 为 2022 秋。同年附属班资料有 31 校完整。分档反映已上课班级的规模，推不出可开班师资、教室上限或现有余座。
 
 联合排课入口、校历与批次数据见 [campus](campus/README.md)、[policies](policies/README.md)、[census](census/README.md)。[正式验收规则](campus/PROTOCOL.md)单独冻结。整校真实需求、教师可用量和教室资源不完整，**真实全校结果尚无法验证**。运行 `python -m university.inventory` 生成可筛选的统计表，`python -m university.progress --check` 复核同一份[进度表](progress.jsonl)。

@@ -58,7 +58,7 @@ from .trials import intake
 from .trials import expansion
 from .catalogs.pathways.viterbi import records as viterbi
 from .catalogs.pathways.union import coverage as cumulative
-from .policies import emory
+from .policies import emory,usc
 from .census.faculty_detail.extension import brown as brown_enrollment
 from .census.faculty_detail.extension import brown_progression,jhu_i3
 from .census.faculty_detail.extension import illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas, penn
@@ -245,7 +245,7 @@ def records():
     for module in (illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas, penn, ucla_profile, departments,
                    dartmouth, brown, chicago, georgetown, scale_balance, boston, dplan, mit_classes, michigan,
                    michigan_classes, department_plans, class_statistics, intake, expansion,
-                   viterbi, cumulative, emory, brown_enrollment, brown_progression, jhu_i3):
+                   viterbi, cumulative, emory, brown_enrollment, brown_progression, jhu_i3, usc):
         for raw in module.progress_rows():
             yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
