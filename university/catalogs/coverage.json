@@ -1,0 +1,1579 @@
+[
+  {
+    "school_id": "mit.edu",
+    "scope": "MIT Undergraduate Degree Charts 按课程代码合并同一学位图在多个学院的列项。",
+    "program_file": "programs/mit.edu.jsonl",
+    "term": null,
+    "gaps": "交叉项目未列归属学院。MIT Facts 报 56 个本科主修，图表含仅限第二专业的 STS，二者不可直接相除。",
+    "status": "directory_only",
+    "official_total": 56,
+    "official_measure": "本科主修",
+    "official_locator": "mit.edu/facts#Undergraduate majors",
+    "comparable": false,
+    "verified_programs": 55,
+    "listed_units": 6,
+    "distinct_titles": 55,
+    "mapped_programs": 49,
+    "multiple_unit_links": 2,
+    "context_listings": 1,
+    "kinds": {
+      "major": 55,
+      "secondary": 1
+    },
+    "unit_kinds": {
+      "school": 6
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "mit.edu/facts",
+      "mit.edu/mit"
+    ]
+  },
+  {
+    "school_id": "princeton.edu",
+    "scope": "Undergraduate Announcement 两份 Departmental Majors 清单按 A.B.、B.S.E. 分列。",
+    "program_file": "programs/princeton.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "Computer Science 同时见于两种学位，38 条学位记录合并为 37 个名称。B.S.E. 按工程学院名单匹配，A.B. 未系统匹配。",
+    "status": "directory_only",
+    "official_total": 37,
+    "official_measure": "学校公布的不同主修名称",
+    "official_locator": "princeton.edu/facts#37 majors",
+    "comparable": false,
+    "verified_programs": 38,
+    "listed_units": 7,
+    "distinct_titles": 37,
+    "mapped_programs": 6,
+    "multiple_unit_links": 6,
+    "context_listings": 0,
+    "kinds": {
+      "major": 38
+    },
+    "unit_kinds": {
+      "school": 1,
+      "subject": 6
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "princeton.edu/facts",
+      "princeton.edu/princeton-units",
+      "princeton.edu/ab",
+      "princeton.edu/bse"
+    ]
+  },
+  {
+    "school_id": "harvard.edu",
+    "scope": "Harvard College Concentrations 每张卡一项，保留学术分区和可选学位。",
+    "program_file": "programs/harvard.edu.jsonl",
+    "term": null,
+    "gaps": "一张卡可列两个学位或多个学术分区。联合与 special concentration 的个性化组合不另计。",
+    "status": "directory_only",
+    "official_total": 50,
+    "official_measure": "未筛选的 Concentrations 卡片",
+    "official_locator": "harvard.edu/harvard#Results Based on Your Selection",
+    "comparable": true,
+    "verified_programs": 50,
+    "listed_units": 4,
+    "distinct_titles": 50,
+    "mapped_programs": 50,
+    "multiple_unit_links": 1,
+    "context_listings": 0,
+    "kinds": {
+      "concentration": 50
+    },
+    "unit_kinds": {
+      "division": 4
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "harvard.edu/harvard"
+    ]
+  },
+  {
+    "school_id": "yale.edu",
+    "scope": "Yale College 的 Majors，每行保留列出的 B.A. 和 B.S. 选择。",
+    "program_file": "programs/yale.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "仅第二专业选项另列。Subjects of Instruction 目录的学科标签未必对应独立系。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 81,
+    "listed_units": 113,
+    "distinct_titles": 81,
+    "mapped_programs": 81,
+    "multiple_unit_links": 0,
+    "context_listings": 1,
+    "kinds": {
+      "major": 81,
+      "secondary": 1
+    },
+    "unit_kinds": {
+      "subject": 113
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "yale.edu/yale-subjects",
+      "yale.edu/yale"
+    ]
+  },
+  {
+    "school_id": "caltech.edu",
+    "scope": "Caltech 2026–27 毕业要求中逐项列出的本科 Option。",
+    "program_file": "programs/caltech.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "六个学术分区单列，未据项目名称推断隶属。招生网页对 Environmental Science and Engineering 另列方向，目录按 Option 编码计。",
+    "status": "directory_only",
+    "official_total": 26,
+    "official_measure": "学校公布的本科 options",
+    "official_locator": "caltech.edu/facts#undergraduate options",
+    "comparable": true,
+    "verified_programs": 26,
+    "listed_units": 6,
+    "distinct_titles": 26,
+    "mapped_programs": 0,
+    "multiple_unit_links": 0,
+    "context_listings": 6,
+    "kinds": {
+      "major": 26,
+      "minor": 6
+    },
+    "unit_kinds": {
+      "division": 6
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "caltech.edu/facts",
+      "caltech.edu/caltech-divisions",
+      "caltech.edu/caltech"
+    ]
+  },
+  {
+    "school_id": "stanford.edu",
+    "scope": "Stanford Bulletin 站点地图中本科 Bachelor 子页，页面标题确认 Major。",
+    "program_file": "programs/stanford.edu.jsonl",
+    "term": null,
+    "gaps": "范围限公开学位路由。站点地图可能遗漏动态项目、旧届名称和定制分支。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 67,
+    "listed_units": 3,
+    "distinct_titles": 63,
+    "mapped_programs": 67,
+    "multiple_unit_links": 0,
+    "context_listings": 0,
+    "kinds": {
+      "major": 67
+    },
+    "unit_kinds": {
+      "school": 3
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "stanford.edu/sitemap",
+      "stanford.edu/aeronautics-and-astronautics/bachelor-of-science",
+      "stanford.edu/african-and-african-american-studies/bachelor-of-arts",
+      "stanford.edu/chemical-engineering/bachelor-of-science",
+      "stanford.edu/chemistry/bachelor-of-science",
+      "stanford.edu/chicana-o-latina-o-studies/bachelor-of-arts",
+      "stanford.edu/civil-engineering/bachelor-of-science",
+      "stanford.edu/classics/bachelor-of-arts",
+      "stanford.edu/communication/bachelor-of-arts",
+      "stanford.edu/comparative-literature/bachelor-of-arts",
+      "stanford.edu/comparative-studies-in-race-and-ethnicity/bachelor-of-arts",
+      "stanford.edu/computer-science/bachelor-of-science",
+      "stanford.edu/data-science/bachelor-of-arts",
+      "stanford.edu/american-studies/bachelor-of-arts",
+      "stanford.edu/data-science/bachelor-of-science",
+      "stanford.edu/design/bachelor-of-science",
+      "stanford.edu/earth-systems/bachelor-of-science",
+      "stanford.edu/earth-and-planetary-sciences/bachelor-of-science",
+      "stanford.edu/east-asian-studies/bachelor-of-arts",
+      "stanford.edu/economics/bachelor-of-science",
+      "stanford.edu/economics/bachelor-of-arts",
+      "stanford.edu/electrical-engineering/bachelor-of-science",
+      "stanford.edu/energy-science-and-engineering/bachelor-of-science",
+      "stanford.edu/engineering/bachelor-of-science",
+      "stanford.edu/anthropology/bachelor-of-arts",
+      "stanford.edu/english/bachelor-of-arts",
+      "stanford.edu/environmental-systems-engineering/bachelor-of-science",
+      "stanford.edu/feminist-gender-and-sexuality-studies/bachelor-of-arts",
+      "stanford.edu/film-and-media-studies/bachelor-of-arts",
+      "stanford.edu/french/bachelor-of-arts",
+      "stanford.edu/geophysics/bachelor-of-science",
+      "stanford.edu/german-studies/bachelor-of-arts",
+      "stanford.edu/history/bachelor-of-arts",
+      "stanford.edu/human-biology/bachelor-of-science",
+      "stanford.edu/human-biology/bachelor-of-arts",
+      "stanford.edu/archaeology/bachelor-of-arts",
+      "stanford.edu/iberian-and-latin-american-cultures/bachelor-of-arts",
+      "stanford.edu/individually-designed-major-in-engineering/bachelor-of-science",
+      "stanford.edu/international-relations/bachelor-of-arts",
+      "stanford.edu/italian/bachelor-of-arts",
+      "stanford.edu/jewish-studies/bachelor-of-arts",
+      "stanford.edu/linguistics/bachelor-of-arts",
+      "stanford.edu/management-science-and-engineering/bachelor-of-science",
+      "stanford.edu/materials-science-and-engineering/bachelor-of-science",
+      "stanford.edu/mathematics/bachelor-of-science",
+      "stanford.edu/mechanical-engineering/bachelor-of-science",
+      "stanford.edu/art-history/bachelor-of-arts",
+      "stanford.edu/music/bachelor-of-arts",
+      "stanford.edu/native-american-studies/bachelor-of-arts",
+      "stanford.edu/philosophy/bachelor-of-arts",
+      "stanford.edu/philosophy-and-religious-studies/bachelor-of-arts",
+      "stanford.edu/physics/bachelor-of-science",
+      "stanford.edu/political-science/bachelor-of-arts",
+      "stanford.edu/psychology/bachelor-of-arts",
+      "stanford.edu/public-policy/bachelor-of-arts",
+      "stanford.edu/religious-studies/bachelor-of-arts",
+      "stanford.edu/science-technology-and-society/bachelor-of-arts",
+      "stanford.edu/art-practice/bachelor-of-arts",
+      "stanford.edu/science-technology-and-society/bachelor-of-science",
+      "stanford.edu/slavic-languages-and-literatures/bachelor-of-arts",
+      "stanford.edu/sociology/bachelor-of-arts",
+      "stanford.edu/spanish/bachelor-of-arts",
+      "stanford.edu/symbolic-systems/bachelor-of-science",
+      "stanford.edu/theater-and-performance-studies/bachelor-of-arts",
+      "stanford.edu/urban-studies/bachelor-of-arts",
+      "stanford.edu/asian-american-studies/bachelor-of-arts",
+      "stanford.edu/bioengineering/bachelor-of-science",
+      "stanford.edu/biology/bachelor-of-science"
+    ]
+  },
+  {
+    "school_id": "upenn.edu",
+    "scope": "Penn 本科目录按项目与学位方向组合计，补充四学院链接和跨学院联合项目。",
+    "program_file": "programs/upenn.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "同一主修可按不同方向产生多条记录。辅修、非学位证书另列，毕业后预备项目排除。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 212,
+    "listed_units": 4,
+    "distinct_titles": 212,
+    "mapped_programs": 197,
+    "multiple_unit_links": 5,
+    "context_listings": 115,
+    "kinds": {
+      "certificate": 14,
+      "degree": 74,
+      "degree_track": 128,
+      "joint": 10,
+      "minor": 101
+    },
+    "unit_kinds": {
+      "school": 4
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "upenn.edu/arts-sciences/majors",
+      "upenn.edu/engineering-applied-science/majors",
+      "upenn.edu/nursing/majors",
+      "upenn.edu/wharton/concentrations",
+      "upenn.edu/interdisciplinary/coordinated-dual-degree",
+      "upenn.edu/interdisciplinary/coordinated-submatriculation-programs",
+      "upenn.edu/penn"
+    ]
+  },
+  {
+    "school_id": "duke.edu",
+    "scope": "Duke Admissions 按招生卡片计，B.A. 与 B.S. 并列时仍保留一张卡。",
+    "program_file": "programs/duke.edu.jsonl",
+    "term": null,
+    "gaps": "跨系项目母项与指定组合可同时出现。Trinity 的同名学科匹配不能代表全部学院。",
+    "status": "directory_only",
+    "official_total": 69,
+    "official_measure": "招生页声明的 majors",
+    "official_locator": "duke.edu/duke#Duke University offers",
+    "comparable": false,
+    "verified_programs": 56,
+    "listed_units": 57,
+    "distinct_titles": 56,
+    "mapped_programs": 42,
+    "multiple_unit_links": 42,
+    "context_listings": 50,
+    "kinds": {
+      "certificate": 23,
+      "joint": 5,
+      "major": 51,
+      "minor": 26,
+      "secondary": 1
+    },
+    "unit_kinds": {
+      "school": 1,
+      "subject": 56
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "duke.edu/duke-subjects",
+      "duke.edu/duke"
+    ]
+  },
+  {
+    "school_id": "jhu.edu",
+    "scope": "JHU Academic Catalogue 以 Bachelor’s 标签筛选，含 Peabody 和本硕衔接项目。",
+    "program_file": "programs/jhu.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "不拆解各项目的内部方向。学术单位保留校方公布的授课形式限定。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 89,
+    "listed_units": 4,
+    "distinct_titles": 89,
+    "mapped_programs": 89,
+    "multiple_unit_links": 1,
+    "context_listings": 0,
+    "kinds": {
+      "degree": 77,
+      "joint": 12
+    },
+    "unit_kinds": {
+      "school": 4
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "jhu.edu/jhu"
+    ]
+  },
+  {
+    "school_id": "northwestern.edu",
+    "scope": "Northwestern Undergraduate Programs A–Z 中明示 Major、Degree 及本硕联读的条目。",
+    "program_file": "programs/northwestern.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "无等级或项目类型的条目保留待核。Adjunct、second major 和面向特定群体的条目不混入普通主修。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 82,
+    "listed_units": 9,
+    "distinct_titles": 82,
+    "mapped_programs": 82,
+    "multiple_unit_links": 0,
+    "context_listings": 119,
+    "kinds": {
+      "certificate": 11,
+      "degree": 13,
+      "joint": 6,
+      "major": 63,
+      "minor": 75,
+      "secondary": 16,
+      "unresolved": 17
+    },
+    "unit_kinds": {
+      "school": 9
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "northwestern.edu/path-map",
+      "northwestern.edu/northwestern"
+    ]
+  },
+  {
+    "school_id": "uchicago.edu",
+    "scope": "The College 2026–27 List of Majors 中的链接标题。",
+    "program_file": "programs/uchicago.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "该列表与另一校方网页的 69 Majors 计数不同。未拆开合并学科，校方未给出差异对照。",
+    "status": "directory_only",
+    "official_total": 69,
+    "official_measure": "The College 概览中的 majors",
+    "official_locator": "uchicago.edu/facts#Majors & 68 Minors",
+    "comparable": false,
+    "verified_programs": 58,
+    "listed_units": 1,
+    "distinct_titles": 58,
+    "mapped_programs": 58,
+    "multiple_unit_links": 0,
+    "context_listings": 0,
+    "kinds": {
+      "major": 58
+    },
+    "unit_kinds": {
+      "school": 1
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "uchicago.edu/facts",
+      "uchicago.edu/chicago"
+    ]
+  },
+  {
+    "school_id": "columbia.edu",
+    "scope": "GS 主修清单，Columbia College 院系要求标题，以及 Engineering 明示的本科授予项目。",
+    "program_file": "programs/columbia.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "跨学院同名独立计。College 内规范化连接号并合并同名跨系项目，保留标题中的入学届别。特殊设计、未明确列作主修的条目和 4+1 选择未穷尽。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 182,
+    "listed_units": 75,
+    "distinct_titles": 111,
+    "mapped_programs": 182,
+    "multiple_unit_links": 103,
+    "context_listings": 172,
+    "kinds": {
+      "degree": 16,
+      "joint": 4,
+      "major": 162,
+      "minor": 56,
+      "special": 4,
+      "track": 112
+    },
+    "unit_kinds": {
+      "school": 3,
+      "subject": 72
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "columbia.edu/columbia-gs",
+      "columbia.edu/units/columbia-college",
+      "columbia.edu/units/columbia-engineering",
+      "columbia.edu/cc/african-american-studies",
+      "columbia.edu/cc/american-studies",
+      "columbia.edu/cc/chemistry",
+      "columbia.edu/cc/classics",
+      "columbia.edu/cc/cognitive-science",
+      "columbia.edu/cc/comparative-literature-society",
+      "columbia.edu/cc/computer-science",
+      "columbia.edu/cc/creative-writing",
+      "columbia.edu/cc/dance",
+      "columbia.edu/cc/drama-theatre-arts",
+      "columbia.edu/cc/earth-environmental-sciences",
+      "columbia.edu/cc/east-asian-languages-cultures",
+      "columbia.edu/cc/ancient-studies",
+      "columbia.edu/cc/ecology-evolution-environmental-biology",
+      "columbia.edu/cc/economics",
+      "columbia.edu/cc/education",
+      "columbia.edu/cc/english-comparative-literature",
+      "columbia.edu/cc/ethnicity-race-studies",
+      "columbia.edu/cc/film-studies",
+      "columbia.edu/cc/french-romance-philology",
+      "columbia.edu/cc/germanic-languages",
+      "columbia.edu/cc/global-affairs-public-policy",
+      "columbia.edu/cc/history",
+      "columbia.edu/cc/anthropology",
+      "columbia.edu/cc/human-rights",
+      "columbia.edu/cc/italian",
+      "columbia.edu/cc/jazz-studies",
+      "columbia.edu/cc/jewish-studies",
+      "columbia.edu/cc/journalism",
+      "columbia.edu/cc/latin-american-caribbean-studies",
+      "columbia.edu/cc/latin-american-iberian-cultures",
+      "columbia.edu/cc/linguistics",
+      "columbia.edu/cc/mathematics",
+      "columbia.edu/cc/archaeology",
+      "columbia.edu/cc/medieval-renaissance-studies",
+      "columbia.edu/cc/middle-eastern-south-asian-african-studies",
+      "columbia.edu/cc/music",
+      "columbia.edu/cc/philosophy",
+      "columbia.edu/cc/physics",
+      "columbia.edu/cc/political-science",
+      "columbia.edu/cc/psychology",
+      "columbia.edu/cc/public-health",
+      "columbia.edu/cc/regional-studies",
+      "columbia.edu/cc/architecture",
+      "columbia.edu/cc/religion",
+      "columbia.edu/cc/history-philosophy-science",
+      "columbia.edu/cc/slavic-languages",
+      "columbia.edu/cc/sociology",
+      "columbia.edu/cc/statistics",
+      "columbia.edu/cc/sustainable-development",
+      "columbia.edu/cc/urban-studies",
+      "columbia.edu/cc/visual-arts",
+      "columbia.edu/cc/womens-gender-studies",
+      "columbia.edu/cc/art-history-archaeology",
+      "columbia.edu/cc/astronomy",
+      "columbia.edu/cc/biological-sciences",
+      "columbia.edu/cc/business",
+      "columbia.edu/seas/applied-physics-applied-mathematics",
+      "columbia.edu/seas/industrial-engineering-operations-research",
+      "columbia.edu/seas/materials-science-engineering-program",
+      "columbia.edu/seas/mechanical-engineering",
+      "columbia.edu/seas/biomedical-engineering",
+      "columbia.edu/seas/chemical-engineering",
+      "columbia.edu/seas/civil-engineering-engineering-mechanics",
+      "columbia.edu/seas/computer-engineering-program",
+      "columbia.edu/seas/computer-science",
+      "columbia.edu/seas/earth-environmental-engineering",
+      "columbia.edu/seas/electrical-engineering"
+    ]
+  },
+  {
+    "school_id": "dartmouth.edu",
+    "scope": "Dartmouth Degree Finder 分页 0 至 9 的 Bachelor of Arts 与 Bachelor of Engineering。",
+    "program_file": "programs/dartmouth.edu.jsonl",
+    "term": null,
+    "gaps": "网页索引页的更新时间不齐。院系另表列出，名称相同不足以证明隶属。自定或 modified major 的组合未列。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 53,
+    "listed_units": 41,
+    "distinct_titles": 52,
+    "mapped_programs": 0,
+    "multiple_unit_links": 0,
+    "context_listings": 0,
+    "kinds": {
+      "degree": 53
+    },
+    "unit_kinds": {
+      "school": 1,
+      "subject": 40
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "dartmouth.edu/departments",
+      "dartmouth.edu/degrees-0",
+      "dartmouth.edu/degrees-1",
+      "dartmouth.edu/degrees-2",
+      "dartmouth.edu/degrees-3",
+      "dartmouth.edu/degrees-4",
+      "dartmouth.edu/degrees-5",
+      "dartmouth.edu/degrees-6",
+      "dartmouth.edu/degrees-7",
+      "dartmouth.edu/degrees-8",
+      "dartmouth.edu/degrees-9"
+    ]
+  },
+  {
+    "school_id": "cmu.edu",
+    "scope": "CMU Admissions Undergraduate Program Finder 的全体 Major 卡片。",
+    "program_file": "programs/cmu.edu.jsonl",
+    "term": null,
+    "gaps": "Concentration 与 Minor 单列。网页未明确项目对应哪一校区。",
+    "status": "directory_only",
+    "official_total": 156,
+    "official_measure": "Program Finder 显示的全部项目，含辅修与方向",
+    "official_locator": "cmu.edu/cmu#programs displayed",
+    "comparable": false,
+    "verified_programs": 75,
+    "listed_units": 39,
+    "distinct_titles": 75,
+    "mapped_programs": 75,
+    "multiple_unit_links": 62,
+    "context_listings": 81,
+    "kinds": {
+      "major": 75,
+      "minor": 55,
+      "track": 26
+    },
+    "unit_kinds": {
+      "school": 11,
+      "subject": 28
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "cmu.edu/cmu"
+    ]
+  },
+  {
+    "school_id": "cornell.edu",
+    "scope": "Cornell Programs by College/School 中本科授予路径，按链接合并学院交叉列项。",
+    "program_file": "programs/cornell.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "只保留 BA、BS、BAR、BFA 和列入同项的校方代码。校区与招生届别未逐项标注。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 91,
+    "listed_units": 9,
+    "distinct_titles": 91,
+    "mapped_programs": 91,
+    "multiple_unit_links": 6,
+    "context_listings": 136,
+    "kinds": {
+      "degree": 91,
+      "minor": 136
+    },
+    "unit_kinds": {
+      "school": 9
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "cornell.edu/cornell"
+    ]
+  },
+  {
+    "school_id": "brown.edu",
+    "scope": "Brown College Bulletin 的本科 concentrations。以官网项目卡片补学位和联系单位。",
+    "program_file": "programs/brown.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "官网另有证书和历史项目。联系单位只对应项目咨询，不等同于排课主管。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 89,
+    "listed_units": 56,
+    "distinct_titles": 89,
+    "mapped_programs": 80,
+    "multiple_unit_links": 0,
+    "context_listings": 0,
+    "kinds": {
+      "concentration": 89
+    },
+    "unit_kinds": {
+      "subject": 56
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "brown.edu/brown-contacts",
+      "brown.edu/brown"
+    ]
+  },
+  {
+    "school_id": "rice.edu",
+    "scope": "Rice Undergraduate-Level Degree Chart 的学位行，保留学院与项目组。",
+    "program_file": "programs/rice.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "同一学位可以有多个 Major Concentration 路径，不能直接计作独立主修总数。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 116,
+    "listed_units": 84,
+    "distinct_titles": 116,
+    "mapped_programs": 116,
+    "multiple_unit_links": 116,
+    "context_listings": 48,
+    "kinds": {
+      "degree": 87,
+      "degree_track": 29,
+      "minor": 48
+    },
+    "unit_kinds": {
+      "school": 8,
+      "section": 1,
+      "subject": 76
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "rice.edu/rice"
+    ]
+  },
+  {
+    "school_id": "vanderbilt.edu",
+    "scope": "Vanderbilt Arts and Science 学院表，加上 Program Finder 中标注 Bachelor’s 的补充项目。",
+    "program_file": "programs/vanderbilt.edu.jsonl",
+    "term": null,
+    "gaps": "补充项目来自各学院网页共用搜索组件的公开索引。宿主页不足以证明项目隶属。校区、工程和其他学院项目可能不全。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 69,
+    "listed_units": 1,
+    "distinct_titles": 69,
+    "mapped_programs": 46,
+    "multiple_unit_links": 0,
+    "context_listings": 23,
+    "kinds": {
+      "degree": 22,
+      "joint": 1,
+      "major": 46,
+      "minor": 23
+    },
+    "unit_kinds": {
+      "school": 1
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "vanderbilt.edu/majors-minors",
+      "vanderbilt.edu/academics",
+      "vanderbilt.edu/undergraduate-programs",
+      "vanderbilt.edu/undergraduate",
+      "vanderbilt.edu/school-of-engineering"
+    ]
+  },
+  {
+    "school_id": "wustl.edu",
+    "scope": "WashU Undergraduate Bulletin 的 Architecture、Art、Arts & Sciences、Business、Engineering 和 CAPS。",
+    "program_file": "programs/wustl.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "CAPS 只纳入列明学士代码的条目。专业内特长与第二专业另列，不代表每种申请途径均可用。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 118,
+    "listed_units": 6,
+    "distinct_titles": 118,
+    "mapped_programs": 118,
+    "multiple_unit_links": 0,
+    "context_listings": 55,
+    "kinds": {
+      "degree": 49,
+      "major": 69,
+      "secondary": 20,
+      "track": 35
+    },
+    "unit_kinds": {
+      "division": 6
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "wustl.edu/architecture",
+      "wustl.edu/art",
+      "wustl.edu/artsci",
+      "wustl.edu/business",
+      "wustl.edu/engineering",
+      "wustl.edu/caps"
+    ]
+  },
+  {
+    "school_id": "berkeley.edu",
+    "scope": "Berkeley Admissions 七个学院展开列表，保留方向、未申报和 M.E.T. 组合。",
+    "program_file": "programs/berkeley.edu.jsonl",
+    "term": null,
+    "gaps": "嵌套选项一般作为方向。Engineering Science 下具名项目另计。M.E.T. 的文字差异可能留下同项目异名。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 109,
+    "listed_units": 7,
+    "distinct_titles": 107,
+    "mapped_programs": 109,
+    "multiple_unit_links": 6,
+    "context_listings": 80,
+    "kinds": {
+      "joint": 8,
+      "major": 101,
+      "special": 3,
+      "track": 69,
+      "undeclared": 8
+    },
+    "unit_kinds": {
+      "school": 7
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "berkeley.edu/berkeley"
+    ]
+  },
+  {
+    "school_id": "ucla.edu",
+    "scope": "UCLA Registrar 2026 年 6 月更新的 Program Name、Major Code、Department、Division 及 Status。",
+    "program_file": "programs/ucla.edu.jsonl",
+    "term": null,
+    "gaps": "只计 Active 非预专业代码。预专业和标有停办学期的行另列，多个代码可能对应相同学术方向。",
+    "status": "directory_only",
+    "official_total": 141,
+    "official_measure": "学校说明中的 majors，非代码行数",
+    "official_locator": "ucla.edu/ucla#Undergraduates can choose",
+    "comparable": false,
+    "verified_programs": 143,
+    "listed_units": 72,
+    "distinct_titles": 142,
+    "mapped_programs": 143,
+    "multiple_unit_links": 143,
+    "context_listings": 39,
+    "kinds": {
+      "inactive": 13,
+      "major": 143,
+      "premajor": 26
+    },
+    "unit_kinds": {
+      "code": 15,
+      "department": 72
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "ucla.edu/ucla"
+    ]
+  },
+  {
+    "school_id": "nd.edu",
+    "scope": "Notre Dame Academic Programs 下 undergraduate 且标题标明 Major 的条目。",
+    "program_file": "programs/nd.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "Supplementary 和 Second Major 另列。未标明类别的荣誉和商业项目不计入主修。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 67,
+    "listed_units": 6,
+    "distinct_titles": 67,
+    "mapped_programs": 67,
+    "multiple_unit_links": 0,
+    "context_listings": 105,
+    "kinds": {
+      "major": 67,
+      "minor": 78,
+      "secondary": 25,
+      "unresolved": 2
+    },
+    "unit_kinds": {
+      "school": 6
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "nd.edu/path-map",
+      "nd.edu/nd"
+    ]
+  },
+  {
+    "school_id": "emory.edu",
+    "scope": "Emory 招生 Programs 目录累计至第 14 页的 Major 或 Bachelor’s 路径，含部分连读项目。",
+    "program_file": "programs/emory.edu.jsonl",
+    "term": null,
+    "gaps": "不同学位可以共用卡片，副修与单独方向另列。网页未逐项确认 Oxford 到主校区的过渡条件。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 104,
+    "listed_units": 8,
+    "distinct_titles": 104,
+    "mapped_programs": 104,
+    "multiple_unit_links": 97,
+    "context_listings": 30,
+    "kinds": {
+      "degree": 3,
+      "joint": 13,
+      "major": 88,
+      "minor": 19,
+      "track": 11
+    },
+    "unit_kinds": {
+      "school": 8
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "emory.edu/emory"
+    ]
+  },
+  {
+    "school_id": "georgetown.edu",
+    "scope": "Georgetown Undergraduate Schools and Majors 所列六学院、Nursing 和具名联合学位。",
+    "program_file": "programs/georgetown.edu.jsonl",
+    "term": null,
+    "gaps": "招生意向与正式专业可能不同。McDonough 正文称七项，下面列八行，保留原行并记录差异。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 67,
+    "listed_units": 7,
+    "distinct_titles": 67,
+    "mapped_programs": 67,
+    "multiple_unit_links": 4,
+    "context_listings": 0,
+    "kinds": {
+      "degree": 1,
+      "joint": 4,
+      "major": 62
+    },
+    "unit_kinds": {
+      "school": 7
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "georgetown.edu/georgetown"
+    ]
+  },
+  {
+    "school_id": "umich.edu",
+    "scope": "University of Michigan Ann Arbor Admissions 的 Program 和 School/College 索引。",
+    "program_file": "programs/umich.edu.jsonl",
+    "term": null,
+    "gaps": "Sub-major 单独分类。没有年版和课程要求的逐项证据，不外推至 Dearborn、Flint。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 128,
+    "listed_units": 15,
+    "distinct_titles": 126,
+    "mapped_programs": 128,
+    "multiple_unit_links": 0,
+    "context_listings": 28,
+    "kinds": {
+      "major": 128,
+      "track": 28
+    },
+    "unit_kinds": {
+      "school": 15
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "umich.edu/admissions"
+    ]
+  },
+  {
+    "school_id": "virginia.edu",
+    "scope": "Virginia 本科 Majors and Minors 清单中未标为 Minor only 的普通项目。",
+    "program_file": "programs/virginia.edu.jsonl",
+    "term": null,
+    "gaps": "按项目链接所属的学校子域关联校方学校清单，表示网站来源。不能据此断定唯一归属。Scholars Program 另列。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 87,
+    "listed_units": 9,
+    "distinct_titles": 87,
+    "mapped_programs": 72,
+    "multiple_unit_links": 0,
+    "context_listings": 46,
+    "kinds": {
+      "major": 87,
+      "minor": 45,
+      "special": 1
+    },
+    "unit_kinds": {
+      "school": 9
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "virginia.edu/virginia-schools",
+      "virginia.edu/virginia"
+    ]
+  },
+  {
+    "school_id": "unc.edu",
+    "scope": "UNC Chapel Hill 本科 Programs A–Z 中主修及其注明学位的方向，按目录链接匹配院系。",
+    "program_file": "programs/unc.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "排除 D.D.S. 和 Pharm.D.。部分跨系项目未见明示链接。方向不是独立学位总数。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 96,
+    "listed_units": 50,
+    "distinct_titles": 96,
+    "mapped_programs": 83,
+    "multiple_unit_links": 0,
+    "context_listings": 106,
+    "kinds": {
+      "degree_track": 16,
+      "major": 80,
+      "minor": 106
+    },
+    "unit_kinds": {
+      "department": 43,
+      "subject": 7
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "unc.edu/unit/aerospace-studies",
+      "unc.edu/unit/african-american-diaspora-studies",
+      "unc.edu/unit/biostatistics",
+      "unc.edu/unit/chemistry",
+      "unc.edu/unit/city-regional-planning",
+      "unc.edu/unit/civic-life-leadership",
+      "unc.edu/unit/classics",
+      "unc.edu/unit/communication",
+      "unc.edu/unit/computer-science",
+      "unc.edu/unit/dramatic-art",
+      "unc.edu/unit/earth-marine-environment",
+      "unc.edu/unit/economics",
+      "unc.edu/unit/american-studies",
+      "unc.edu/unit/english-comparative-literature",
+      "unc.edu/unit/environment-ecology",
+      "unc.edu/unit/environmental-sciences-engineering",
+      "unc.edu/unit/contemporary-european-studies",
+      "unc.edu/unit/exercise-sport-science",
+      "unc.edu/unit/geography",
+      "unc.edu/unit/germanic-slavic-languages-literatures",
+      "unc.edu/unit/global-studies",
+      "unc.edu/unit/health-behavior",
+      "unc.edu/unit/health-policy-management",
+      "unc.edu/unit/anthropology",
+      "unc.edu/unit/history",
+      "unc.edu/unit/latin-american-studies",
+      "unc.edu/unit/linguistics",
+      "unc.edu/unit/mathematics",
+      "unc.edu/unit/health-sciences",
+      "unc.edu/unit/military-science",
+      "unc.edu/unit/music",
+      "unc.edu/unit/naval-science",
+      "unc.edu/unit/nutrition",
+      "unc.edu/unit/peace-war-defense",
+      "unc.edu/unit/applied-physical-sciences",
+      "unc.edu/unit/philosophy",
+      "unc.edu/unit/physics-astronomy",
+      "unc.edu/unit/political-science",
+      "unc.edu/unit/psychology-neuroscience",
+      "unc.edu/unit/public-policy",
+      "unc.edu/unit/religious-studies",
+      "unc.edu/unit/romance-studies",
+      "unc.edu/unit/sociology",
+      "unc.edu/unit/statistics-operations-research",
+      "unc.edu/unit/womens-gender-studies",
+      "unc.edu/unit/archaeology",
+      "unc.edu/unit/art",
+      "unc.edu/unit/asian-studies",
+      "unc.edu/unit/biology",
+      "unc.edu/unit/biomedical-engineering",
+      "unc.edu/unc"
+    ]
+  },
+  {
+    "school_id": "usc.edu",
+    "scope": "USC Majors & Minors 第 1 至 55 页，以 Bachelor’s Degree 和带本科学位的组合为准。",
+    "program_file": "programs/usc.edu.jsonl",
+    "term": null,
+    "gaps": "排除不含学士代码的 Dual/Joint Degree，包括研究生项目。招生类别与管理院系标签混合。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 207,
+    "listed_units": 77,
+    "distinct_titles": 207,
+    "mapped_programs": 207,
+    "multiple_unit_links": 0,
+    "context_listings": 269,
+    "kinds": {
+      "certificate": 1,
+      "degree": 202,
+      "joint": 5,
+      "minor": 267,
+      "special": 1
+    },
+    "unit_kinds": {
+      "school": 19,
+      "subject": 58
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "usc.edu/listing-1",
+      "usc.edu/listing-10",
+      "usc.edu/listing-11",
+      "usc.edu/listing-12",
+      "usc.edu/listing-13",
+      "usc.edu/listing-14",
+      "usc.edu/listing-15",
+      "usc.edu/listing-16",
+      "usc.edu/listing-17",
+      "usc.edu/listing-18",
+      "usc.edu/listing-19",
+      "usc.edu/listing-2",
+      "usc.edu/listing-20",
+      "usc.edu/listing-21",
+      "usc.edu/listing-22",
+      "usc.edu/listing-23",
+      "usc.edu/listing-24",
+      "usc.edu/listing-25",
+      "usc.edu/listing-26",
+      "usc.edu/listing-27",
+      "usc.edu/listing-28",
+      "usc.edu/listing-29",
+      "usc.edu/listing-3",
+      "usc.edu/listing-30",
+      "usc.edu/listing-31",
+      "usc.edu/listing-32",
+      "usc.edu/listing-33",
+      "usc.edu/listing-34",
+      "usc.edu/listing-35",
+      "usc.edu/listing-36",
+      "usc.edu/listing-37",
+      "usc.edu/listing-38",
+      "usc.edu/listing-39",
+      "usc.edu/listing-4",
+      "usc.edu/listing-40",
+      "usc.edu/listing-41",
+      "usc.edu/listing-42",
+      "usc.edu/listing-43",
+      "usc.edu/listing-44",
+      "usc.edu/listing-45",
+      "usc.edu/listing-46",
+      "usc.edu/listing-47",
+      "usc.edu/listing-48",
+      "usc.edu/listing-49",
+      "usc.edu/listing-5",
+      "usc.edu/listing-50",
+      "usc.edu/listing-51",
+      "usc.edu/listing-52",
+      "usc.edu/listing-53",
+      "usc.edu/listing-54",
+      "usc.edu/listing-55",
+      "usc.edu/listing-6",
+      "usc.edu/listing-7",
+      "usc.edu/listing-8",
+      "usc.edu/listing-9"
+    ]
+  },
+  {
+    "school_id": "gatech.edu",
+    "scope": "Georgia Tech 各学院 Undergraduate Majors and Minors 页面列名的 BS 和 Dual BS。",
+    "program_file": "programs/gatech.edu.jsonl",
+    "term": null,
+    "gaps": "Biotechnology Option 另列。同一跨学院名称只计一次。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 43,
+    "listed_units": 6,
+    "distinct_titles": 43,
+    "mapped_programs": 43,
+    "multiple_unit_links": 1,
+    "context_listings": 5,
+    "kinds": {
+      "joint": 1,
+      "major": 42,
+      "minor": 4,
+      "track": 1
+    },
+    "unit_kinds": {
+      "school": 6
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "gatech.edu/gatech"
+    ]
+  },
+  {
+    "school_id": "ucsd.edu",
+    "scope": "UC San Diego 本科 Degrees Offered 逐行列入 BA、BS 和 BA/MIA、BA/MPP 等联读项。",
+    "program_file": "programs/ucsd.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "含五年项目。标题内的分支和专业选项沿用原粒度，未加入名额、选拔或校区限制。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 165,
+    "listed_units": 31,
+    "distinct_titles": 165,
+    "mapped_programs": 165,
+    "multiple_unit_links": 2,
+    "context_listings": 0,
+    "kinds": {
+      "degree": 160,
+      "joint": 5
+    },
+    "unit_kinds": {
+      "subject": 31
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "ucsd.edu/ucsd"
+    ]
+  },
+  {
+    "school_id": "bc.edu",
+    "scope": "Boston College 招生页面四学院的 Majors 列表和注明的院内选择。",
+    "program_file": "programs/bc.edu.jsonl",
+    "term": null,
+    "gaps": "保留跨学院同名条目和 Carroll 校内分类。未覆盖其他学校与转学路径。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 55,
+    "listed_units": 4,
+    "distinct_titles": 55,
+    "mapped_programs": 55,
+    "multiple_unit_links": 0,
+    "context_listings": 73,
+    "kinds": {
+      "major": 55,
+      "minor": 72,
+      "track": 1
+    },
+    "unit_kinds": {
+      "school": 4
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "bc.edu/bc"
+    ]
+  },
+  {
+    "school_id": "nyu.edu",
+    "scope": "NYU Program Finder 中 undergraduate 路由的学士与本研项目，剔除两个独立海外校园。",
+    "program_file": "programs/nyu.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "Abu Dhabi 和 Shanghai 另列 outside。其余路径不证明实际上课地点，AA 和 AAS 等未计入学士。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 175,
+    "listed_units": 15,
+    "distinct_titles": 174,
+    "mapped_programs": 175,
+    "multiple_unit_links": 0,
+    "context_listings": 255,
+    "kinds": {
+      "degree": 158,
+      "joint": 17,
+      "minor": 146,
+      "outside": 102,
+      "unresolved": 7
+    },
+    "unit_kinds": {
+      "school": 15
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "nyu.edu/path-map",
+      "nyu.edu/nyu"
+    ]
+  },
+  {
+    "school_id": "tufts.edu",
+    "scope": "Tufts 招生卡片，按卡片的学院 Major 标签建立多个归属。",
+    "program_file": "programs/tufts.edu.jsonl",
+    "term": null,
+    "gaps": "同卡片跨院共用名称。仅提供 Minor 的学院不计主修归属。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 83,
+    "listed_units": 3,
+    "distinct_titles": 83,
+    "mapped_programs": 83,
+    "multiple_unit_links": 3,
+    "context_listings": 54,
+    "kinds": {
+      "major": 83,
+      "minor": 54
+    },
+    "unit_kinds": {
+      "school": 3
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "tufts.edu/tufts"
+    ]
+  },
+  {
+    "school_id": "bu.edu",
+    "scope": "Boston University Academics 的学士学位链接及由学士衔接的联合项目。",
+    "program_file": "programs/bu.edu.jsonl",
+    "term": null,
+    "gaps": "同一名称可对应多个授予学位。保留原列表中的学院简称，纯研究生链接排除。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 202,
+    "listed_units": 12,
+    "distinct_titles": 180,
+    "mapped_programs": 199,
+    "multiple_unit_links": 0,
+    "context_listings": 110,
+    "kinds": {
+      "certificate": 6,
+      "degree": 152,
+      "joint": 50,
+      "minor": 104
+    },
+    "unit_kinds": {
+      "school": 12,
+      "section": 1
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "bu.edu/path-map",
+      "bu.edu/bu"
+    ]
+  },
+  {
+    "school_id": "utexas.edu",
+    "scope": "UT Austin Undergraduate Degree Programs 的 Major(s) × Degree(s)，另计双学位与整合学位。",
+    "program_file": "programs/utexas.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "排除无学位字段的标题和 PharmD。联合项目没有按单个院系强行分配。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 144,
+    "listed_units": 14,
+    "distinct_titles": 141,
+    "mapped_programs": 127,
+    "multiple_unit_links": 0,
+    "context_listings": 0,
+    "kinds": {
+      "degree": 127,
+      "joint": 17
+    },
+    "unit_kinds": {
+      "school": 14
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "utexas.edu/texas"
+    ]
+  },
+  {
+    "school_id": "ucdavis.edu",
+    "scope": "UC Davis General Catalog 中标题列出 Bachelor 的项目，按项目链接父路径匹配目录学科。",
+    "program_file": "programs/ucdavis.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "包含 Individual 和本硕项目。学科目录并不等同于具有独立排课权限的院系。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 125,
+    "listed_units": 74,
+    "distinct_titles": 125,
+    "mapped_programs": 125,
+    "multiple_unit_links": 0,
+    "context_listings": 120,
+    "kinds": {
+      "degree": 123,
+      "joint": 2,
+      "minor": 120
+    },
+    "unit_kinds": {
+      "subject": 74
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "ucdavis.edu/davis"
+    ]
+  },
+  {
+    "school_id": "uci.edu",
+    "scope": "UC Irvine Undergraduate Majors and Minors 的字母序清单，按链接首段匹配 Schools and Programs。",
+    "program_file": "programs/uci.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "兴趣索引重复展示的项目不再计数。未申报项目单独列出。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 86,
+    "listed_units": 15,
+    "distinct_titles": 86,
+    "mapped_programs": 86,
+    "multiple_unit_links": 0,
+    "context_listings": 81,
+    "kinds": {
+      "degree": 86,
+      "minor": 80,
+      "undeclared": 1
+    },
+    "unit_kinds": {
+      "school": 15
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "uci.edu/path-map",
+      "uci.edu/irvine"
+    ]
+  },
+  {
+    "school_id": "ufl.edu",
+    "scope": "UF Undergraduate Programs 带 major 标签的卡片和具名 UF Online 学士条目。",
+    "program_file": "programs/ufl.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "同名线上项目与其他授课途径分开。原目录未注明校区时保留空值。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 160,
+    "listed_units": 15,
+    "distinct_titles": 143,
+    "mapped_programs": 159,
+    "multiple_unit_links": 0,
+    "context_listings": 253,
+    "kinds": {
+      "certificate": 84,
+      "degree": 1,
+      "major": 159,
+      "minor": 169
+    },
+    "unit_kinds": {
+      "school": 15
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "ufl.edu/path-map",
+      "ufl.edu/florida"
+    ]
+  },
+  {
+    "school_id": "illinois.edu",
+    "scope": "UIUC Programs Index Undergraduate 列中的学士代码与本硕组合，按 School/College 图例关联。",
+    "program_file": "programs/illinois.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "CONC、Minor、NONE 单列。校方空白学院代码保留空白，多代码不表明不同授予项各自所属学院。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 194,
+    "listed_units": 12,
+    "distinct_titles": 167,
+    "mapped_programs": 193,
+    "multiple_unit_links": 3,
+    "context_listings": 259,
+    "kinds": {
+      "degree": 175,
+      "joint": 19,
+      "minor": 123,
+      "track": 133,
+      "undeclared": 3
+    },
+    "unit_kinds": {
+      "code": 1,
+      "school": 12
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "illinois.edu/illinois"
+    ]
+  },
+  {
+    "school_id": "wisc.edu",
+    "scope": "Wisconsin Madison Undergraduate Guide 的 Majors & Certificates，读取完整列表标题。",
+    "program_file": "programs/wisc.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "BA 和 BS 路径分列。Certificate 单列。学院从同页学校目录的路径匹配。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 223,
+    "listed_units": 9,
+    "distinct_titles": 221,
+    "mapped_programs": 223,
+    "multiple_unit_links": 0,
+    "context_listings": 117,
+    "kinds": {
+      "certificate": 117,
+      "degree": 222,
+      "major": 1
+    },
+    "unit_kinds": {
+      "school": 9
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "wisc.edu/wisconsin"
+    ]
+  },
+  {
+    "school_id": "wfu.edu",
+    "scope": "Wake Forest Programs A–Z 中 undergraduate 路由的具名学士及其学位方向。",
+    "program_file": "programs/wfu.edu.jsonl",
+    "term": "2026–27",
+    "gaps": "无学位代码的语言项目与 Military Science 保留待核。非学位方向、Minor 和证书另列。",
+    "status": "directory_only",
+    "official_total": null,
+    "official_measure": null,
+    "official_locator": null,
+    "comparable": false,
+    "verified_programs": 62,
+    "listed_units": 55,
+    "distinct_titles": 61,
+    "mapped_programs": 62,
+    "multiple_unit_links": 0,
+    "context_listings": 76,
+    "kinds": {
+      "certificate": 5,
+      "degree": 59,
+      "degree_track": 3,
+      "minor": 61,
+      "track": 7,
+      "unresolved": 3
+    },
+    "unit_kinds": {
+      "school": 1,
+      "subject": 54
+    },
+    "modeled_programs": null,
+    "tested_programs": null,
+    "source_ids": [
+      "wfu.edu/path-map",
+      "wfu.edu/wake"
+    ]
+  }
+]

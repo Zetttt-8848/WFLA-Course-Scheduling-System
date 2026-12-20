@@ -10,6 +10,7 @@ from .policies import load_profiles, coverage
 from .policies.replay import check_snapshot
 from .policies import offerings
 from .reports import export_book
+from .catalogs.model import PRIMARY
 
 ROOT = Path(__file__).parent
 
@@ -33,6 +34,8 @@ def keyed(path):
 
 def inventory():
     census=keyed("census/institutions.json")
+    directories=keyed("catalogs/coverage.json")
+    cross={x["school_id"]:x for x in data("census/cds.json")}
     checks=keyed("census/reconciliation.json")
     profiles=load_profiles()
     old=payload()
@@ -42,6 +45,7 @@ def inventory():
     for school in population():
         key=school["domain"]
         stats,review=census[key],checks[key]
+        catalog=directories[key]
         profile=profiles[key]
         cal=coverage(profile)
         public=public_snapshots().get(key,{})
@@ -50,7 +54,11 @@ def inventory():
                  undergraduates=stats["undergraduates"], instructional_fte=stats["instructional_fte"],
                  cip_observed=review["fields_present"], cip_review=review["fields_requiring_review"],
                  paths_sampled=len(school["majors"]), year_complete=sum(all(m["years"]) for m in school["majors"]),
-                 official_programs=None, verified_programs=None, modeled_programs=None, tested_programs=None,
+                 cds_2025_undergraduates=cross.get(key,{}).get("undergraduates"),
+                 official_programs=catalog["official_total"], denominator_comparable=catalog["comparable"],
+                 official_program_measure=catalog["official_measure"],verified_programs=catalog["verified_programs"],
+                 unit_mapped=catalog["mapped_programs"], modeled_programs=catalog["modeled_programs"],
+                 tested_programs=catalog["tested_programs"],catalog_term=catalog["term"],program_gaps=catalog["gaps"],
                  bounds=cal["calendar_bounds"], template_slots=cal["template_slots"],
                  section_examples=cal["observed_rows"], batch_sections=len(meeting_keys[school["id"]]) or None,
                  public_room_records=public.get("room_records"),
@@ -63,6 +71,21 @@ def inventory():
 
 
 def progress_rows():
+    for r in data("catalogs/coverage.json"):
+        yield dict(school_id=r["school_id"],term=r["term"] or "undated",scenario_id="program_inventory",
+                   run_id="directory-v1",evidence_type="real_partial",
+                   coverage={k:r[k] for k in ("official_total","official_measure","comparable",
+                             "verified_programs","mapped_programs","listed_units","modeled_programs","tested_programs")},
+                   status="reference_only",blocker="directory_only_not_enrollment_or_requirements",
+                   artifact_path="university/catalogs/"+r["program_file"])
+    for name in ("cds","uc"):
+        for obs in data("census/"+name+".json"):
+            yield dict(school_id=obs["school_id"],term=str(obs.get("fall_year",2025))+"-fall",
+                       scenario_id="population_statistics",run_id=name+"-crosscheck-v1",
+                       evidence_type="real_partial",coverage={k:v for k,v in obs.items()
+                                      if k not in ("school_id","extracted_utc","campus","fall_year")},
+                       status="reference_only",blocker="not_term_enrollment_requests",
+                       artifact_path="university/census/"+name+".json")
     for school,record in public_snapshots().items():
         yield dict(school_id=school,term=record["term"],scenario_id="public_times_and_rooms",
                    run_id="snapshot-1",evidence_type="real_partial",
@@ -145,9 +168,27 @@ def supplemental():
 
 
 def as_table(rows):
-    cols=list(rows[0])
-    return [cols,*([json.dumps(r[k],ensure_ascii=False) if isinstance(r[k],(list,dict))
-                    else r[k] for k in cols] for r in rows)]
+    cols=list(dict.fromkeys(k for row in rows for k in row))
+    return [cols,*([json.dumps(r[k],ensure_ascii=False) if isinstance(r.get(k),(list,dict))
+                    else r.get(k) for k in cols] for r in rows)]
+
+
+def directory_report(folder):
+    programs=[]
+    def lines(name):
+        return [json.loads(s) for s in (ROOT/"catalogs"/name).read_text("utf8").splitlines()]
+    units=lines("units.jsonl")
+    names={u["unit_id"]:u["name"] for u in units}
+    for r in data("catalogs/coverage.json"):
+        for p in lines(r["program_file"]):
+            programs.append(dict(school_id=p["school_id"],name=p["name"],kind=p["kind"],
+                           scope=r["term"],primary=p["kind"] in PRIMARY,
+                           units=" | ".join(names[key] for key in p["unit_ids"]),**{
+                           k:v for k,v in p.items() if k not in ("school_id","name","kind","identity")}))
+    export_book(Path(folder)/"programs.xlsx",{"逐校目录口径":as_table(data("catalogs/coverage.json")),
+                "主修及学位路径":as_table([p for p in programs if p["primary"]]),
+                "其他目录条目":as_table([p for p in programs if not p["primary"]]),
+                "单位与学科":as_table(units),"来源定位":as_table(data("catalogs/sources.json"))})
 
 
 def report(folder):
@@ -167,6 +208,10 @@ def report(folder):
                 gaps.append(dict(school_id=r["school_id"],field=k,needed=why,status="未核实"))
         if r["bounds"]<2:
             gaps.append(dict(school_id=r["school_id"],field="calendar_end",needed="明确的最后授课日",status="未核实"))
+        if r["official_programs"] is not None and not r["denominator_comparable"]:
+            gaps.append(dict(school_id=r["school_id"],field="program_definition",needed="公布总数与明细统计口径对齐",status="不可直接比较"))
+        if r["program_gaps"]:
+            gaps.append(dict(school_id=r["school_id"],field="program_detail",needed=r["program_gaps"],status="仍有限制"))
         if r["cip_review"]:
             gaps.append(dict(school_id=r["school_id"],field="cip_review",needed="大类口径冲突，排除出校准",status="待复核"))
     write(folder / "gaps.json",gaps)
@@ -187,6 +232,11 @@ def report(folder):
         "IPEDS 报告单位":as_table(data("census/institutions.json")),
         "大类人数":as_table(data("census/field_counts.json")),
         "教学人员职级":as_table(data("census/rank_counts.json")),
+        "Common Data Set":as_table(data("census/cds.json")),
+        "CDS 取值位置":as_table(data("census/cds_sources.json")),
+        "UC 校区在读":as_table(data("census/uc.json")),
+        "UC 跨表核对":as_table(data("census/uc_differences.json")),
+        "UC 校方来源":as_table([dict(key=key,**v) for key,v in data("census/uc_sources.json").items()]),
         **supplemental(),
         "复核":as_table(data("census/reconciliation.json")),
         "原始统计来源":refs,"IPEDS 字段":fields,
@@ -195,6 +245,8 @@ def report(folder):
             ["公开课表","原始数据可能混合本科及研究生班次。只把有明确本科证据的记录用于本科分析，教学楼匹配不代表有名额。"],
             ["IPEDS","2024 秋在读人数，2024 年 11 月 1 日人事统计。不同学期和报告单位不能直接替代校区数据。"],
             ["空白","未核实或不适用。专题样本和学校目录总数分别记录。"],
+            ["目录分母","8 校有明示数值，只有 Harvard 和 Caltech 可与本次目录口径直接比较。条目详见 programs.xlsx。"],
+            ["跨表","CDS 2025–26 和 UC 秋季统计各自保留。校区数值不一致时记录差异，不作合并校准。"],
             ["大类","同一人可能归入多个大类。Duke 52.0000 转入原表数高于全校转入，保留原值，暂不用于校准。"],
             ["教师","职级只统计指定身份的全职教学人员。未推断特定专业教师或实际可授课时数。"],
             ["MIT","一年级仅提供总数。联合专业只列一次。第二专业属于登记数，不增加独立人数。"],
@@ -207,4 +259,6 @@ def report(folder):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out",default="output/research")
-    print("schools, gaps",report(cli.parse_args().out))
+    out=cli.parse_args().out
+    print("schools, gaps",report(out))
+    directory_report(out)
