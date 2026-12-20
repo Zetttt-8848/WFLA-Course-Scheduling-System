@@ -11,10 +11,10 @@ from ..reports import export_book
 
 DESIGN=read(ROOT/"continuity.json")
 ID=DESIGN["id"]
-DEST=ROOT/ID
+REDESIGN=read(ROOT/"matched.json")
 
 
-def inputs(name):
+def inputs(name,matched=False):
     require(DESIGN["scenarios"]==_illinois_names() and name in DESIGN["scenarios"],"Wrong study")
     original=read(EVIDENCE/(DESIGN["school_id"]+"-"+name+".json"))
     obj=original["experiment"]
@@ -29,11 +29,14 @@ def inputs(name):
     seal=dict(study=ID,scenario=name,source_hash=original["checksum"],
               manifest_hash=digest(ref["manifest"]),design_hash=digest(DESIGN),
               baseline_hash=digest(ref["plan"]),protected_hash=digest(protected),protected=len(protected))
+    if matched:
+        require(REDESIGN["original_design"]==ID,"Incompatible study")
+        seal.update(study=REDESIGN["id"],redesign_hash=digest(REDESIGN))
     return ref,free,protected,seal
 
 
-def run(name,folder):
-    ref,free,protected,seal=inputs(name)
+def run(name,folder,matched=False):
+    ref,free,protected,seal=inputs(name,matched)
     env=environment()
     require(env["commit"] and env["dirty"] is False,"Use a clean checkout")
     root=Path(folder)/name
@@ -42,7 +45,8 @@ def run(name,folder):
         target=root/(label+".json")
         if not target.exists():
             bundle=execute(ref["doc"],variant=DESIGN["variant"],manifest=ref["manifest"],mode=mode,
-                           retain=True,before=ref["plan"],preserve=protected,weights=tuple(DESIGN["weights"]))
+                           retain=True,before=ref["plan"],preserve=protected,weights=tuple(DESIGN["weights"]),
+                           match_before=matched)
             save(target,compact(bundle))
         w=read(target)
         replay(ref["doc"],ref["manifest"],w)
@@ -54,6 +58,7 @@ def assess(ref,free,protected,seal,label,w):
     m=ref["manifest"]
     d=ref["doc"]
     log=w["log"]
+    require(log.get("package_matching",False)==(seal["study"]==REDESIGN["id"]),"Wrong matching mode")
     require(log["mode"]==DESIGN["arms"][label] and log["weights"]==DESIGN["weights"] and
             log.get("retain_incumbents") and log["scope"]=="restricted" and
             all(log[k]==v for k,v in m["limits"].items()),"Drift in method or budget")
@@ -76,25 +81,29 @@ def assess(ref,free,protected,seal,label,w):
         changes=sum(baseline["open"].get(s)!=plan["open"].get(s)
                     for s in set(baseline["open"])|set(plan["open"]))
         assignments=sum(baseline["assignments"][u]!=plan["assignments"][u] for u in m["member_ids"])
+        optima={r["name"]:r["value"] for r in log["stages"] if r["status"]=="OPTIMAL" and "value" in r}
+        require(optima.get("student_changes",assignments)==assignments,"Matching cost is not attained")
+        require(optima.get("section_changes",changes)==changes,"Section change count mismatch")
         values.update(lost=len(v["lost"]),newly_complete=a["K"]-len(protected),
                       section_changes=changes,assignment_changes=assignments,
                       mandatory_losses=len(v["mandatory_losses"]),no_loss_guard=v["no_loss_guard"],
                       both_primary_improved=v["both_primary_improved"],comparisons_digest=digest(details))
-    path="university/hybrid/"+ID+"/"+seal["scenario"]+".json"
-    r=line(d,w,ID+"-"+label,path,loads=load,extra=values)
+    path="university/hybrid/"+seal["study"]+"/"+seal["scenario"]+".json"
+    r=line(d,w,seal["study"]+"-"+label,path,loads=load,extra=values)
     r["blocker"]="subset_only_hypothetical_rosters_and_supply"
     return r,details,a,load
 
 
-def verify(name,source=None):
-    args=inputs(name)
+def verify(name,source=None,matched=False):
+    args=inputs(name,matched)
     seal=args[-1]
+    dest=ROOT/seal["study"]
     if source:
         src=Path(source)/name
         packet=read(src/"manifest.json")
         packet["certificates"]={k:read(src/(k+".json")) for k in DESIGN["arms"]}
     else:
-        archived=read(DEST/(name+".json"))
+        archived=read(dest/(name+".json"))
         packet=archived["data"]
         require(archived["digest"]==digest(packet),"Broken archive")
     env=packet["environment"]
@@ -107,25 +116,26 @@ def verify(name,source=None):
         yield result
     if source:
         packet["rows"]=rows
-        save_once(DEST/(name+".json"),dict(data=packet,digest=digest(packet)))
+        save_once(dest/(name+".json"),dict(data=packet,digest=digest(packet)))
     else:
         require(rows==packet["rows"],"Different certificate summaries")
 
 
 def progress_rows():
-    for name in DESIGN["scenarios"]:
-        f=DEST/(name+".json")
+    for study,name in ((s,n) for s in (ID,REDESIGN["id"]) for n in DESIGN["scenarios"]):
+        f=ROOT/study/(name+".json")
         if not f.exists():
             continue
         item=read(f)
         require(item["digest"]==digest(item["data"]),"Invalid continuity file")
+        require(item["data"]["registration"]["study"]==study,"Mixed repair versions")
         for r in item["data"]["rows"]:
             require(r["coverage"]["setting"]==name and r["pass_95"] is None and
                     r["evidence_type"]=="public_simulation","Inconsistent evidence")
             yield r
 
 
-def report(path):
+def report(path,matched=False):
     cols=["情景","保护方案"]
     totals=[cols+["N","K","初始 K","自由 K","无保护下原完整者失配","保护下原完整者失配",
                   "新增完整","原必修数下降","变更班次","换班或换课人数","硬违规","无退化检查",
@@ -134,7 +144,7 @@ def report(path):
     pairs=[cols+["参照","对象","共同人数","指标","原均值","新均值","原 P95","新 P95",
                  "差值中位数","P90","P95","恶化人数","改善人数"]]
     for name in DESIGN["scenarios"]:
-        for r,details,a,load in verify(name):
+        for r,details,a,load in verify(name,matched=matched):
             v=r["coverage"]
             label=[name,v["method"]]
             totals.append(label+[r["N"],r["K"],v["reference"],v["free_K"],v["free_lost"],v.get("lost"),
@@ -165,16 +175,18 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("op",choices=("run","release","verify","report"))
     cli.add_argument("--out",type=Path)
+    cli.add_argument("--matched",action="store_true")
     args=cli.parse_args()
     if args.op=="report":
-        report(args.out or Path("output/research/illinois-continuity.xlsx"))
+        name="illinois-matched.xlsx" if args.matched else "illinois-continuity.xlsx"
+        report(args.out or Path("output/research")/name,args.matched)
     else:
         if args.op!="verify" and not args.out:
             cli.error("Specify output folder")
         for name in DESIGN["scenarios"]:
             if args.op=="run":
-                run(name,args.out)
+                run(name,args.out,args.matched)
             else:
-                for r,_,_,_ in verify(name,args.out if args.op=="release" else None):
+                for r,_,_,_ in verify(name,args.out if args.op=="release" else None,args.matched):
                     v=r["coverage"]
                     print(name,v["method"],r["K"],"lost",v.get("lost"),"changes",v.get("section_changes"))

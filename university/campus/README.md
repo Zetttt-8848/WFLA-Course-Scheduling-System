@@ -43,6 +43,8 @@ python -m university.campus.proofs --new output/research/repeat.json
 
 模型求的是给定授权组合内的最优方案。授权组合不完整时，没有关于校方全部潜在时段或实际学生的结论。详见[评测规则](PROTOCOL.md)。
 
+带有原课表的模型可另选 `match_before=True`。保留锁定个体、不同资格、不同请求和保护状态之间的区分。对其余等价成员，旧课包 h 有 a 个成员，新分配有 b 个同课包名额。最多保留 min(a,b) 人，且按课包一一匹配可同时取得所有这些上界。实现把原有人数减去各包最大匹配数作为换班代价，实际解码先兑现同包名额再分余量。新增请求不计为原有换班。班次本身改时另计。实验用三名原有成员、一名新增成员与三类课包，穷举 2,187 个输入并逐个对照全部 24 个置换。另用八人两班测试固定个体、组容量变化和两种求解模式。
+
 ## 舒适度与个人得失
 
 在根目录执行 `python -m university.campus.comparison --export output/campus/pairs`。按证书重放 15 次合成对照并写入每日明细和共同获配者的成对差值。另用 `--new output/campus/replicate.json` 从头求解。每个案例的输入与资源固定，依次比较原表、覆盖优先和三组预先指定权重。公布的 [运行表](../evidence/load/concentration-v1.json) 中保留未提交源码的内容指纹和基准版本。

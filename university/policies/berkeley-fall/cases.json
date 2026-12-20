@@ -1,0 +1,269 @@
+{
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "source_method": "来自公开 Class Search 的检索索引，检索日显示约五个月前抓取。原网页当前版本未核实。",
+  "source_fields": [
+    "Class #",
+    "Section",
+    "Instruction Mode",
+    "Units",
+    "Current Enrollment / Capacity and Waitlist Max",
+    "Class Notes",
+    "Reserved Seats / labels only",
+    "Credit Restrictions",
+    "Meeting times and locations"
+  ],
+  "limitations": "班次上限、候补上限和预留对象均为历史索引线索。无实时剩余名额。空值表示未查到。预留对象只列部分，未保存细分人数和当前选课人数。",
+  "records": [
+    {
+      "ccn": "29147",
+      "course": "COMPSCI 61A",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/content/2026-fall-compsci-61a-001-lec-001",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "MWF",
+      "start": "12:00",
+      "end": "12:59",
+      "room": "Wheeler 150",
+      "section_max": 1400,
+      "waitlist_max": 500,
+      "conflict": "permitted",
+      "final": "alternate_offered",
+      "recorded": true,
+      "no_credit_after": [
+        "COMPSCI 47A",
+        "COMPSCI 61AS",
+        "COMPSCI W61A"
+      ],
+      "reservation_examples": [
+        "EECS / CS / ECE 本科",
+        "非 EECS 已定专业的工程学生",
+        "CS 新转学生",
+        "需许可的内部项目"
+      ]
+    },
+    {
+      "ccn": "29724",
+      "course": "ELENG 66",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/node/518839",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "MW",
+      "start": "18:30",
+      "end": "19:59",
+      "room": "Pimentel 1",
+      "section_max": 280,
+      "waitlist_max": 150,
+      "required_any": [
+        "MATH 54",
+        "PHYSICS 89"
+      ],
+      "min_grade": "D-",
+      "placeholders": [
+        "999",
+        "999L"
+      ],
+      "assigned_by_staff": true,
+      "reservation_examples": [
+        "已定 CS BA 专业",
+        "工程物理",
+        "工程科学且在校第 3–4 学期",
+        "专业与转学生组合条件，涉及第 1–2、3–4 和 5–6 学期"
+      ],
+      "release": "during_adjustment"
+    },
+    {
+      "ccn": "30514",
+      "course": "COMPSCI 169A",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/node/517472",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "TR",
+      "start": "11:00",
+      "end": "12:29",
+      "room": "The Gateway Building 1220",
+      "section_max": 120,
+      "waitlist_max": 80,
+      "reservation_examples": [
+        "EECS / CS / ECE 本科",
+        "已定专业的非 EECS 工程学生",
+        "需许可的内部项目"
+      ],
+      "no_credit_after": [
+        "COMPSCI 169",
+        "COMPSCI W169A"
+      ]
+    },
+    {
+      "ccn": "29087",
+      "course": "COMPSCI 188",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/content/2026-fall-compsci-188-001-lec-001",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "MW",
+      "start": "14:00",
+      "end": "15:29",
+      "room": "The Gateway Building 1210",
+      "section_max": 252,
+      "waitlist_max": null,
+      "conflict": "permitted",
+      "final": "undecided",
+      "recorded": true,
+      "reservation_examples": [
+        "需许可的内部项目",
+        "Master of Design",
+        "非 EECS 已定专业的工程学生"
+      ],
+      "release": "first_day_of_class"
+    },
+    {
+      "ccn": "28976",
+      "course": "COMPSCI C182",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/content/2026-fall-compsci-c182-001-lec-001",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "TR",
+      "start": "09:30",
+      "end": "10:59",
+      "room": "The Gateway Building 1210",
+      "section_max": 208,
+      "waitlist_max": 200,
+      "conflict": "only_if_no_alternate_needed",
+      "final": "no_alternate",
+      "recording_guaranteed": false,
+      "attendance_may_be_required": [
+        "LEC",
+        "DIS"
+      ],
+      "reservation_examples": [
+        "需许可的内部项目"
+      ]
+    },
+    {
+      "ccn": "30616",
+      "course": "EECS 183",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/content/2026-fall-eecs-183-001-lec-001",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "MW",
+      "start": "15:30",
+      "end": "16:59",
+      "room": "The Gateway Building 1210",
+      "section_max": 100,
+      "waitlist_max": 100,
+      "required_any": [
+        "COMPSCI 182",
+        "COMPSCI 188",
+        "COMPSCI 189"
+      ],
+      "min_grade": "A-",
+      "phase12": [
+        "ECE",
+        "EECS",
+        "CS",
+        "other_coe"
+      ],
+      "release": "during_adjustment",
+      "placeholders": [
+        "999"
+      ],
+      "assigned_by_staff": true,
+      "no_credit_after": [
+        "COMPSCI 288"
+      ],
+      "reservation_examples": [
+        "需许可的内部项目"
+      ],
+      "note": "原文先修项为 CS 182。未将 C182 自动认作等价。"
+    },
+    {
+      "ccn": "29078",
+      "course": "COMPSCI 189",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/node/517557",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "TR",
+      "start": "17:00",
+      "end": "18:29",
+      "room": "Dwinelle 155",
+      "section_max": 481,
+      "waitlist_max": 300,
+      "conflict": "prohibited",
+      "final": "no_alternate",
+      "recorded": true,
+      "reservation_examples": [
+        "需许可的内部项目"
+      ]
+    },
+    {
+      "ccn": "29182",
+      "course": "COMPSCI 289A",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/content/2026-fall-compsci-289a-001-lec-001",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "TR",
+      "start": "17:00",
+      "end": "18:29",
+      "room": "Dwinelle 155",
+      "section_max": 0,
+      "waitlist_max": 100,
+      "conflict": "prohibited",
+      "final": "no_alternate",
+      "recorded": true
+    },
+    {
+      "ccn": "34231",
+      "course": "ELENG 117B",
+      "section": "001",
+      "type": "LEC",
+      "source": "https://classes.berkeley.edu/content/2026-fall-eleng-117b-001-lec-001",
+      "units": 4,
+      "mode": "in_person",
+      "first": "2026-08-26",
+      "last": "2026-12-11",
+      "days": "TR",
+      "start": "15:30",
+      "end": "16:59",
+      "room": "Cory 521",
+      "section_max": 10,
+      "waitlist_max": 5,
+      "required_any": [
+        "ELENG 117"
+      ],
+      "exceptions": "instructor_review"
+    }
+  ]
+}

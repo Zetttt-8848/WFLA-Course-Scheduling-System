@@ -10,6 +10,7 @@ from ortools.sat.python import cp_model
 from .choices import Instance, intersect
 from .protocol import SPEC, digest
 from .schema import Invalid
+from .matching import costs as matching_costs,match as match_assignments
 
 
 def _days(events):
@@ -243,7 +244,7 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
     cost_people=0
     student_peak=model.new_int_var(0,14400,"student maximum") if balanced else None
     routes_total=0
-    for members in inst.groups(expand=expand,preserve=preserve,affected=affected):
+    for members in inst.groups(expand=expand,preserve=preserve,affected=affected,match_before=inst.match_before):
         uid=members[0]
         person=inst.people[uid]
         size=len(members)
@@ -266,7 +267,7 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
                     model.add(v<=size*used)
                     model.add(student_peak>=peak*used)
                 student_cost.append(cost*v)
-            if inst.before:
+            if inst.before and not inst.match_before:
                 old=inst.before["assignments"].get(uid)
                 if old is not None and old!=route.allocation:
                     reassignments.append(v)
@@ -275,6 +276,8 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
             if route.preferred:
                 first.append(route.preferred*v)
             paths.append((v,route))
+        if inst.match_before:
+            reassignments.extend(matching_costs(model,members,paths,inst.before["assignments"]))
         model.add(sum(v for v,r in paths)==size)
         served=sum(good)
         grouped.append((members,paths))
@@ -338,6 +341,10 @@ def _decode(inst,solver,opened,grouped):
     selected={sid:oid for (sid,oid),v in opened.items() if solver.value(v)}
     assignments={}
     for uids,paths in grouped:
+        if inst.match_before:
+            allocations=(route.allocation for v,route in paths for _ in range(solver.value(v)))
+            assignments.update(match_assignments(uids,allocations,inst.before["assignments"]))
+            continue
         offset=0
         for v,route in paths:
             count=solver.value(v)
@@ -373,7 +380,7 @@ class _Incumbents(cp_model.CpSolverSolutionCallback):
 def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
           before=None,fixed=None,locked_people=(),preserve=(),affected=(),
           weights=(1,1),expand=False,max_routes=120000,partial=True,change_ceiling=None,
-          retain=False):
+          retain=False,match_before=False):
     """Return one complete witness and a log. A timeout is not an infeasibility claim."""
     start=monotonic()
     deadline=start+seconds
@@ -387,6 +394,10 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         log.update(change_ceiling=change_ceiling)
     if retain:
         log["retain_incumbents"]=True
+    if match_before:
+        if before is None or mode not in ("coverage","balanced"):
+            raise Invalid("Matching requires a previous allocation and a joint mode")
+        log["package_matching"]=True
     if tuple(weights) not in ((1,1),(2,1),(1,2)):
         raise Invalid("Unregistered or nonpositive comfort weights")
     if mode=="decomposed":
@@ -402,6 +413,7 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         fixed={s["id"]:doc["published"].get(s["id"]) for s in doc["sections"]}
     try:
         inst=Instance(doc,before=before,fixed=fixed,locked_people=locked_people,deadline=deadline)
+        inst.match_before=match_before
         if ((set(preserve)|set(affected)|set(locked_people))-inst.people.keys() or
                 set(fixed or {})-inst.sections.keys() or locked_people and not before):
             raise Invalid("Unknown or invalid repair scope")

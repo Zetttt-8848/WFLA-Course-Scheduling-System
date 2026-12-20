@@ -195,11 +195,15 @@ class Instance:
         self.by_section[sid].append(placement)
         return None
 
-    def groups(self, *, expand=False, preserve=(), affected=()):
+    def groups(self, *, expand=False, preserve=(), affected=(), match_before=False):
         preserve=set(preserve)
         groups=defaultdict(list)
         for uid,p in sorted(self.people.items()):
             previous=self.before["assignments"].get(uid) if self.before else None
+            # An individually locked assignment is part of feasibility. For
+            # other members change cost can be modeled with package counts.
+            if match_before and uid not in self.locked_people:
+                previous=None
             key=uid if expand else digest([{k:v for k,v in p.items() if k!="id"},
                                            previous,uid in self.locked_people,uid in preserve,uid in affected])
             groups[key].append(uid)

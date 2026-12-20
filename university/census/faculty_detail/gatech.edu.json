@@ -1,0 +1,171 @@
+{
+  "school_id": "gatech.edu",
+  "term": "2025-fall",
+  "source": {
+    "url": "https://irp.gatech.edu/disclosures/faculty-demographics",
+    "accessed_utc": "2026-12-20",
+    "bytes": 39520,
+    "observed_sha256": "a4932b8cdcc7f93ae83593de20f3a6e8a5a2c9298f7825fd55c42816da3033eb",
+    "selected_sha256": "483bd4a0c11b48341adfb562a0620ec27e6f5e6232bd5ce6be794ed58d22df36"
+  },
+  "locator": "Faculty Demographics, Fall 2025, tables 1–2 final columns and table 3",
+  "measure": "Academic Faculty, headcount as published",
+  "columns": [
+    "Regents Professor",
+    "Professor",
+    "Associate Professor",
+    "Assistant Professor",
+    "Institute Total"
+  ],
+  "facts": {
+    "faculty": {
+      "College of Computing": 157,
+      "College of Design": 133,
+      "College of Engineering": 528,
+      "College of Lifetime Learning": 31,
+      "College of Sciences": 279,
+      "Ivan Allen College": 231,
+      "Scheller College of Business": 120,
+      "Other Academic Areas": 65,
+      "Institute Total": 1544
+    },
+    "tenured_or_track": {
+      "College of Computing": [
+        2,
+        37,
+        33,
+        43,
+        115
+      ],
+      "College of Design": [
+        null,
+        15,
+        16,
+        19,
+        50
+      ],
+      "College of Engineering": [
+        21,
+        222,
+        85,
+        79,
+        407
+      ],
+      "College of Lifetime Learning": [
+        null,
+        1,
+        null,
+        null,
+        1
+      ],
+      "College of Sciences": [
+        12,
+        114,
+        52,
+        51,
+        229
+      ],
+      "Ivan Allen College": [
+        3,
+        39,
+        52,
+        47,
+        141
+      ],
+      "Scheller College of Business": [
+        3,
+        22,
+        23,
+        21,
+        69
+      ],
+      "Institute Total": [
+        41,
+        450,
+        261,
+        260,
+        1012
+      ]
+    }
+  },
+  "disclosure_minus_factbook": {
+    "faculty": {
+      "College of Computing": 12,
+      "College of Design": 49,
+      "College of Engineering": 17,
+      "College of Lifetime Learning": 8,
+      "College of Sciences": -33,
+      "Ivan Allen College": 36,
+      "Scheller College of Business": 17,
+      "Other Academic Areas": -28,
+      "Institute Total": 78
+    },
+    "tenured_or_track": {
+      "College of Computing": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "College of Design": [
+        null,
+        0,
+        1,
+        0,
+        1
+      ],
+      "College of Engineering": [
+        0,
+        1,
+        3,
+        0,
+        4
+      ],
+      "College of Lifetime Learning": [
+        null,
+        0,
+        null,
+        null,
+        0
+      ],
+      "College of Sciences": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "Ivan Allen College": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Scheller College of Business": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "Institute Total": [
+        0,
+        3,
+        4,
+        2,
+        9
+      ]
+    },
+    "reference": "https://irp.gatech.edu/sites/default/files/FactBook/2025_FactBook_Final.pdf",
+    "pdf_pages": {
+      "by_standing": 11,
+      "by_college": 13,
+      "faculty": 42,
+      "tenure": 43
+    }
+  },
+  "usable_as_calibration_target": false,
+  "limits": "校方两份同季资料不一致。各自内部核对，不混用、不推定修订原因。无本科实际任教人数或工作量。"
+}

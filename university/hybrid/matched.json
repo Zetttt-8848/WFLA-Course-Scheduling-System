@@ -1,0 +1,10 @@
+{
+  "id": "illinois-matched-v2",
+  "evidence_type": "public_simulation",
+  "original_design": "illinois-continuity-v1",
+  "scope": "All six original scenarios and both original methods. Post-hoc engineering after encountering the 120000-route cap. No replacement of failed records.",
+  "limits": "Original stress budget, one worker, same route cap, same seed and no new resources.",
+  "group": "Identical eligibility, requests, major, grade, graduation, preferences, impact and preservation. Keep separate histories when individually locked.",
+  "cost": "For each previous registration package, retain exactly the smaller of prior and current multiplicities. Match those individuals first. Remaining incumbents count as changed. Never count new requests as changed incumbents.",
+  "eligibility": "Membership and eligibility of the protected complete set inherited without change from published. Compare against both original versions at the same N. No selection across attempts."
+}

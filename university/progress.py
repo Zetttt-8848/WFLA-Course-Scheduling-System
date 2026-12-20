@@ -26,7 +26,10 @@ from .trials.locations import progress_rows as location_results
 from .hybrid.run import progress_rows as simulated_public
 from .hybrid.continuity import progress_rows as continuity
 from .scale.runner import progress_rows as nominal_scale
+from .scale.intervene import progress_rows as redesign_scale
+from .census.faculty_detail import progress_rows as faculty_sources
 from .policies.conflict_rules import records as conflict_cards
+from .policies.berkeley import summarize as berkeley_summary
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -48,6 +51,22 @@ def historic():
 
 
 def supplements():
+    boston=BASE/"catalogs"/"pathways"/"boston"/"data"/"coverage.json"
+    catalog=json.loads(boston.read_text("utf-8"))
+    yield row(school_id=catalog["school_id"],term=catalog["catalog_heading"],
+              scenario_id="year_guidance",run_id=catalog["schema"],evidence_type="real_partial",
+              coverage={k:v for k,v in catalog.items() if type(v) is int},status="reference_only",
+              blocker="prior_year_and_school_links",artifact_path=boston.relative_to(BASE.parent).as_posix())
+    yield row(school_id="berkeley.edu",term="2026-fall",scenario_id="eecs_registration",
+              run_id="berkeley-20261220",evidence_type="real_partial",coverage=berkeley_summary(),
+              status="reference_only",blocker="placeholder_and_mixed_level_and_seating_gaps",
+              artifact_path="university/policies/BERKELEY.md")
+    stanford=BASE/"catalogs"/"pathways"/"stanford"/"data"/"coverage.json"
+    detail=json.loads(stanford.read_text("utf-8"))
+    yield row(school_id=detail["school_id"],term=detail["term"] or "undated",
+              scenario_id="structured_subplans",run_id=detail["schema"],evidence_type="real_partial",
+              coverage={k:v for k,v in detail.items() if type(v) is int},status="reference_only",
+              blocker="text_conditions_require_review",artifact_path=stanford.relative_to(BASE.parent).as_posix())
     snapshot=BASE/"catalogs"/"pathways"/"audit"/"coverage.json"
     census=json.loads(snapshot.read_text("utf-8"))
     for x in census["institutions"]:
@@ -156,6 +175,10 @@ def records():
     for raw in continuity():
         yield row(**raw)
     for raw in nominal_scale():
+        yield row(**raw)
+    for raw in redesign_scale():
+        yield row(**raw)
+    for raw in faculty_sources():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():
