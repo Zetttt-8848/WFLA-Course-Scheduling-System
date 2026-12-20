@@ -9,6 +9,7 @@ from ..campus.protocol import cohort,freeze,scenarios
 from ..campus.diagnostics import seat_cuts
 from ..campus.runner import read
 from ..directory import by_school
+from ..policies import evidence_union
 
 SCALARS=("required","required_met","required_rate","primary_rate","alternative_rate","teachers_used",
          "choice_total","first_choices","approved_alternatives","open_count","candidate_sections")
@@ -127,7 +128,8 @@ def research():
     catalogs={r["school_id"]:r for r in read(ROOT/"catalogs/coverage.json")}
     sources=read(ROOT/"catalogs/sources.json")
     curriculum=by_school()
-    offerings={s["school_id"]:s for s in read(ROOT/"policies/evidence_index.json")["schools"]}
+    union=evidence_union.load()
+    offerings={s["school_id"]:s for s in union["schools"]}
     panel={}
     for k,p in profiles.items():
         catalog=catalogs[k]
@@ -139,10 +141,13 @@ def research():
                       rules=p["rules"],calendar_gaps=p["gaps"],templates=len(p["templates"]),
                     curriculum=curriculum[k]["counts"],programs=curriculum[k]["programs"],
                     bands=curriculum[k]["band"],offerings=list(offerings[k]["datasets"]),
+                    reference=indices(offerings[k],("anchor_dataset","anchor_key_basis","anchor_ids",
+                                      "anchor_ids_with_clock","comparable_sources","incomparable_sources",
+                                      "historical_ids","historical_ids_with_clock")),
                       catalog=indices(catalog,("official_total","official_measure","verified_programs","comparable",
                                       "mapped_programs","distinct_titles","term","scope","gaps")),
                     sources=src,evidence={},normal=[],emergency=[],scale=[],public=[],confirmation=[],
-                    revised=[],bounds=[],intake=[],sensitivity=[])
+                    revised=[],bounds=[],intake=[],sensitivity=[],standby=[],callup=[])
     counts=Counter()
     with (ROOT/"progress.jsonl").open(encoding="utf-8") as f:
         for raw in f:
@@ -159,18 +164,21 @@ def research():
             if category=="real_full":
                 item["confirmation"].append({**base,**indices(r,("term","pass_95","blocker"))})
                 continue
-            # Census margins use the same "usc_programs_" prefix. Only the
-            # registrar's component archive has a section-level denominator.
-            if (category=="real_partial" and r["artifact_path"]=="university/policies/USC.md"
-                    and r["scenario_id"].startswith("usc_programs_")):
-                item["offerings"].append(dict(scope="USC 注册处 · "+r["scenario_id"].removeprefix("usc_programs_"),
-                     source_example="https://classes.usc.edu/term/20263/catalogue/program",
-                     records=x["unique_section_ids"],unit="不同班号",timed=x["timed_ids"],ug_timed=None,
-                     limitations="多个层次的课程，不能与其他批次相加。日期、联选和资格仍需逐项确认。"))
             if category=="public_simulation" and r["status"]!="registered":
                 item["public"].append(dict(base,**indices(x,("setting","method","threshold_met","groups_below"))))
             if category!="synthetic":
                 continue
+            if r["run_id"].startswith("advance-sections-v1-"):
+                item["standby"].append(dict(base,**indices(x,("condition","H","certified","extra_teaching_minutes",
+                   "empty_on_new","new_component_seats","new_sections","new_K","new_N","edit_limit",
+                   "joint_plus_entry","recovery_s","changed_sections","peak_guard","groups_below"))))
+            if r["run_id"]=="reservation-call-v1":
+                item["callup"].append(dict(base,**indices(x,("room_change","H","certified","inactive","eligible",
+                    "deferred","active_minutes","staffed_minutes","held_seats","held_instructors","held_rooms",
+                    "activated","strict","direct","new_K","new_N","max_edits","changed_sections","recovery_s",
+                    "previously_unaffected_students_changed","previously_unaffected_instructors_changed",
+                    "instructor_better","instructor_worse","both_primary_improved","peak_guard","vs_active",
+                    "parent_bound_excludes","parent_strict","groups_below"))))
             if r["run_id"]=="scale-roster-v1":
                 item["scale"].append(dict(base,**indices(x,("groups_below","threshold_met","lab_bounds"))))
             if r["run_id"] in ("scale-redesign-v1","scale-balance-v2","scale-protect-v3"):
@@ -190,4 +198,4 @@ def research():
                 elif x.get("method")=="global":
                     item["emergency"].append(dict(base,**indices(x,("required","combined_threshold",
                                     "new_K","new_N","recovery_s","changed_sections","within_deadline"))))
-    return dict(schools=panel,counts=counts,required=len(list(scenarios())))
+    return dict(schools=panel,counts=counts,required=len(list(scenarios())),edition=union["edition"])

@@ -1,0 +1,89 @@
+{
+  "degree_source": "https://college.catalog.emory.edu/ecaspolicies/degreereqs",
+  "load_source": "https://college.catalog.emory.edu/ecaspolicies/courseload",
+  "degree": {
+    "blocks": [
+      1,
+      14
+    ],
+    "academic_hours_min": 124,
+    "pe_hours": 2,
+    "personal_health_hours": 1,
+    "ger_by_entry": [
+      {
+        "through": "Fall 2022",
+        "version": "Gold",
+        "edition": 2009
+      },
+      {
+        "from": "Fall 2023",
+        "version": "Blue",
+        "edition": 2023
+      }
+    ],
+    "major_minor_min_gpa": 2.0,
+    "allowed_major_minor_counts": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "bba_ecas_concentrations_max": 1,
+    "first_year_entry_declaration_after_semester": 1,
+    "declaration_deadline_regular_semesters": {
+      "first_year": 4,
+      "oxford_graduate_in_ecas": 1,
+      "transfer": 2
+    },
+    "add_or_change_approval_at_earned_hours": 90,
+    "add_or_change_approval": [
+      "oue",
+      "department"
+    ],
+    "requirements_vintage_default": "declaration",
+    "petition_for_different_requirements": true
+  },
+  "load": {
+    "blocks": [
+      1,
+      7
+    ],
+    "ordinary_semester_hours": [
+      12,
+      19
+    ],
+    "average_for_8_semesters": [
+      15,
+      17
+    ],
+    "full_time_min": 12,
+    "approved_final_semester_exception": {
+      "underload": true,
+      "max": 22
+    },
+    "underload_accommodations": true,
+    "overload": {
+      "gpa_min": 3.5,
+      "hours_max": 22,
+      "no_outstanding_incomplete": true
+    },
+    "excluded_from_19_but_included_in_22": [
+      "applied_music",
+      "pe"
+    ],
+    "summer": {
+      "maymester_max_courses": 1,
+      "session_1_hours_max": 8,
+      "session_2_hours_max": 8,
+      "if_maymester_then_session_1_pe_only": true
+    }
+  }
+}

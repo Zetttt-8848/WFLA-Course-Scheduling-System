@@ -83,9 +83,8 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
     assert sum(bool(s["choice"]) for s in d["sections"])==d["stats"]["open_count"]
     r=research()
     assert set(r["schools"])=={x["key"] for x in service.catalog()["schools"]}
-    ids=[v["records"] for v in r["schools"]["usc.edu"]["offerings"]
-         if v["scope"]=="USC 注册处 · engineering"]
-    assert ids==[1436]
+    ids=[v for v in r["schools"]["usc.edu"]["offerings"] if v["dataset"]=="usc-engineering"]
+    assert len(ids)==1 and (ids[0]["records"],ids[0]["timed"],ids[0]["ug_timed"])==(1436,1236,819)
     for item in r["schools"].values():
         assert {t["scenario_id"] for t in item["confirmation"]}==set(scenarios())
         assert all(t["pass_95"] is None and t["K"] is t["N"] is None for t in item["confirmation"])
@@ -97,6 +96,15 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
         assert {r["scenario_id"] for r in item["emergency"]}=={r["scenario_id"] for r in item["revised"]}
         assert all(r["new_K"]<=r["new_upper"] for r in item["bounds"])
         assert sum(r["condition"]=="floor" for r in item["intake"])==3
+        assert sum(v["coverage_role"]=="anchor" for v in item["offerings"])==1
+        assert item["reference"]["anchor_dataset"] in {v["dataset"] for v in item["offerings"]}
+        assert len(item["standby"])==8 and len(item["callup"])==4
+        for record in item["callup"]:
+            assert record["N"]>=record["K"] and record["H"]>=record["certified"]
+            if record["direct"]:
+                assert record["new_K"]==record["new_N"]
+                assert len(record["activated"])==record["changed_sections"]<=record["max_edits"]
+                assert record["previously_unaffected_students_changed"]==0
         assert not any(r["joint_plus_entry"] for r in item["intake"] if r["condition"]=="one_short")
         assert len([r for r in item["revised"] if r["required"]])==21
 

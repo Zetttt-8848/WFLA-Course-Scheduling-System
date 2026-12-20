@@ -6,11 +6,11 @@
 
 可复核数据入口包括[首批课表证据索引](policies/EVIDENCE_INDEX.md)、[专业关联](catalogs/pathways/combined/README.md)、[工程届别](catalogs/pathways/engineering/README.md)、[跨校与实习](catalogs/pathways/transitions/README.md)、[师生交叉统计](census/faculty_detail/extension/cross_report.md)。[原排课和仿真对照](hybrid/README.md)、[逐校应急试验](trials/README.md)、[人数规模与额外预算](scale/README.md)均保留对应的失败记录。
 
-最新的[逐项专业对账](catalogs/pathways/union/README.md)含 41 校的来源和缺口。对 4,332 条目录记录，2,869 条有关联资料，338 条能在同一份示例中定位四年的明确课号。可运行 `python -m university.catalogs.pathways.union.coverage --deep`。另见 [USC 工程样表](catalogs/pathways/viterbi/README.md)与 [Emory NBB 秋季班次](policies/EMORY.md)。
+[逐项专业对账](catalogs/pathways/expanded/README.md)含 41 校的来源和缺口。对 4,332 条目录记录，2,988 条有关联资料，354 条能在同一份示例中定位四年的明确课号。可运行 `python -m university.catalogs.pathways.expanded.coverage --deep`。另见 [USC 工程样表](catalogs/pathways/viterbi/README.md)与 [Emory NBB 秋季班次](policies/EMORY.md)。
 
 [USC 注册处首批快照](policies/USC.md)在全部项目索引中取工程与三个关联项目，共 1,436 个不重复班号。1,236 个有完整钟点。链接批次包含不同层次的课程，不能直接把公开分母视作可用本科席位。
 
-运行 `python -m university.directory` 生成 program-coverage.xlsx 和 program-coverage.jsonl。按专业 ID 检索培养证据，逐校回查目录、师生、主班和缺失项。在工作台的「院校证据」也能搜索并打开原始材料。该版统计截止到 USC Viterbi 样表。增补的 [Illinois Grainger](catalogs/pathways/grainger/README.md) 按新批次单列。另见 [USC 入学和专业边际](census/faculty_detail/extension/usc.md)与[四门课的教室、考核及实际使用限制](policies/USC_CASES.md)。
+运行 `python -m university.directory` 生成 program-coverage.xlsx 和 program-coverage.jsonl。按专业 ID 检索培养证据，逐校回查目录、师生、主班和缺失项。在工作台的「院校证据」也能搜索并打开原始材料。该版合并了 [Illinois Grainger](catalogs/pathways/grainger/README.md)、[Wharton 方向](catalogs/pathways/wharton/README.md)与 [Emory College](catalogs/pathways/emory/README.md)。另见 [USC 入学和专业边际](census/faculty_detail/extension/usc.md)与[四门课的教室、考核及实际使用限制](policies/USC_CASES.md)。
 
 [班量与修课工作簿](census/faculty_detail/extension/course_report.md)用 `python -m university.census.faculty_detail.extension.course_report` 生成。每校取可核主班规模七档的最新一份年表。38 校为 2025 秋，2 校为 2024 秋，Johns Hopkins 为 2022 秋。同年附属班资料有 31 校完整。分档反映已上课班级的规模，推不出可开班师资、教室上限或现有余座。
 
@@ -27,6 +27,8 @@
 [各校开课证据合并索引](policies/EVIDENCE_UNION.md)在同校、同季、同标识下合并可比班次，并保留原始来源分母。UNC 的[本科研究与实践指导](census/faculty_detail/extension/unc_supervision.md)另列，不能当作全体本科授课人数。
 
 参考 [Northwestern 学院间选课](census/faculty_detail/extension/northwestern.md)的 36 格实际人次和经济系学季变化。另见[按需启用班次](trials/README.md)，合成实验仅在指明的教室权限和预留资源下检验。
+
+[Cornell 历史共选总量](census/faculty_detail/extension/cornell_cohort.md)分开记录同班学生对、每生修课人次与按人累计课程对。[UC San Diego 的三门秋季课程](policies/SAN_DIEGO.md)按课号和班别关联实际时刻、计划限额与停课日期。
 
 ## 原有单人本科排课时间检查
 

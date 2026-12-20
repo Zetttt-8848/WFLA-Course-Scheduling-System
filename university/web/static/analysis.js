@@ -148,6 +148,56 @@ function changesPanel(p){
         fmt(x.new_K)+' / '+fmt(x.new_N),fmt(x.activated),fmt(x.additional_places),
         fmt(x.changed_sections)+' / '+fmt(x.edit_limit),mark(x.joint_plus_entry)]))}</details>`:''}`
 }
+function institutionalSupply(p){
+  const flags={anchor:'主参考',earlier:'早期版',supplement:'补充',example:'既有示例',context:'背景'}
+  const a=p.reference
+  const order=Object.keys(flags)
+  const supply=p.offerings.slice().sort((x,y)=>order.indexOf(x.coverage_role)-order.indexOf(y.coverage_role))
+  return `<div class="stack" id="offering-evidence"><h3>开课证据</h3>
+    <p class="sub">各组的统计单位和覆盖范围不同。重复班号、补充大纲与教学时段按来源保留，不能直接相加。</p>
+    ${table(['用途','来源组','单位','规模','有时刻','有本科依据且有时刻'],supply.map(x=>[
+      L(flags,x.coverage_role),link(x.source_example,x.scope),h(x.unit),fmt(x.records),fmt(x.timed),fmt(x.ug_timed)]))}
+    <details><summary>去重方法与逐项限制</summary>
+      ${facts([['主参考去重键',h(a.anchor_key_basis)],['不同键数',fmt(a.anchor_ids)],
+        ['有时刻的参考键',fmt(a.anchor_ids_with_clock)],['可比较来源组',fmt(a.comparable_sources)],
+        ['不可直接比较来源组',fmt(a.incomparable_sources)],['可比各版键的并集',fmt(a.historical_ids)]])}
+      <ul>${supply.map(x=>'<li>'+h(x.scope)+' · '+h(x.limitations)+'</li>').join('')}</ul>
+    </details></div>`
+}
+function advancePanel(p){
+  const base=p.callup.find(x=>x.scenario_id==='normal')
+  if(!base)return ''
+  const arrivals=p.callup.filter(x=>x!==base)
+  const earlier=p.standby.filter(x=>x.scenario_id!=='normal')
+  const label={rotations:'扩展时段',standby:'授权备用班'}
+  const ratioText=(a,b)=>fmt(a)+' / '+fmt(b)
+  const data=(name,record)=>[sc(record.scenario_id),name,ratioText(record.K,record.N),
+     ratioText(record.new_K,record.new_N),ratioText(record.changed_sections,record.max_edits??record.edit_limit),
+     fmt(record.recovery_s,3),fmt(record.hard_violations),mark(record.strict??record.joint_plus_entry)]
+  return `<section class="card stack" id="callup">
+    ${colHead('新增需求 · 延后启用',badge('合成回归','sky'))}
+    <p class="sub">预先安排四种可选方向，空班暂缓授课。教师和房间必须保留。下表只检验已登记的三档新增需求。</p>
+    ${base.room_change?'<div class="notice">本轮另获同楼教室共用权限。原权限下，讲课教室不足以承诺所有新增组合。</div>':''}
+    <div class="tiles">${kv('预备人数 / 目标',ratioText(base.certified,base.H))}${kv('暂缓班 / 可暂缓班',ratioText(base.inactive,base.eligible))}
+      ${kv('仍需保留的房间',fmt(base.held_rooms))}${kv('仍需保留的教师',fmt(base.held_instructors))}</div>
+    <div class="held-time">
+      <div><b>开学时授课</b><span>${fmt(base.staffed_minutes)} / ${fmt(base.active_minutes)} 分钟</span></div>
+      <meter min="0" max="${h(base.active_minutes)}" value="${h(base.staffed_minutes)}" aria-label="启用后的授课时间占全开班时间"></meter>
+      <small>全开班对照 · 暂缓 ${fmt(base.deferred)} 分钟，${fmt(base.held_seats)} 个组件席位仍须保留。</small>
+    </div>
+    ${table(['强度','新增完整','启用 / 限额','受扰教师','受扰原有学生','恢复秒','联合及新增'],arrivals.map(x=>[
+      L(levels,x.scenario_id.split('.')[1]),ratioText(x.new_K,x.new_N),ratioText(x.changed_sections,x.max_edits),
+      fmt(x.previously_unaffected_instructors_changed),fmt(x.previously_unaffected_students_changed),fmt(x.recovery_s,3),mark(x.strict)]))}
+    <details id="callup-compare"><summary>对照原时段扩展、备用表与本轮结果</summary>
+      <p class="sub">联合门槛同时检查常态、全体和新增人群完整率、硬约束、受损恢复、原有保障、恢复时间与改班上限。改动上限取新旧开班数较小者计算。</p>
+      ${table(['情景','条件','全体完整','新增完整','改班 / 限额','恢复秒','硬违规','联合及新增'],arrivals.flatMap(x=>[
+        ...earlier.filter(y=>y.scenario_id===x.scenario_id).map(y=>data(L(label,y.condition),y)),data('延后启用',x)]))}
+      ${arrivals.some(x=>x.parent_bound_excludes)?'<p class="notice">即使允许换班，只要原有学生仍完整获配，原备用权限下就有事件因教室时段不足而无法达到新增人数门槛。详见工作簿内的教室证明。</p>':''}
+      ${table(['强度','本次启用班号','相对全开班降低峰值的教师','相对全开班升高峰值的教师'],arrivals.map(x=>[
+        L(levels,x.scenario_id.split('.')[1]),x.direct?join(x.activated):'需联合重排',fmt(x.vs_active?.instructor_better),fmt(x.vs_active?.instructor_worse)]))}
+      <p class="sub">常态下，与上一轮备用方案配对，${fmt(base.instructor_better)} 位教师的单日峰值降低，${fmt(base.instructor_worse)} 位升高。双方主要指标同时改善 ${mark(base.both_primary_improved)}。</p>
+    </details></section>`
+}
 export function research(){
   const db=view.research
   if(!db)return empty('正在核对本地进度表…')
@@ -189,13 +239,11 @@ export function research(){
        ['含年级及课号',fmt(sums.sample_with_year_code)],['覆盖限制',h(cat.gaps)]])}
       <p class="sub">空值表示此批材料未核实该项。关联的课程清单与年级计划不代表已为该专业的所有在读学生排课。</p>
       ${directory(p)}
-      <h3>开课证据</h3>
-      ${table(['来源组','记录单位','规模','有时刻','本科关联且有时刻'],p.offerings.map(x=>[
-        link(x.source_example,x.scope),h(x.unit),fmt(x.records),fmt(x.timed),fmt(x.ug_timed)]))}
-      <details><summary>逐项限制</summary><ul>${p.offerings.map(x=>'<li>'+h(x.scope)+' · '+h(x.limitations)+'</li>').join('')}</ul></details>
+      ${institutionalSupply(p)}
     </section>
     ${p.public.length?`<section class="card stack">${colHead('公开课表 · 模拟分配',badge('局部研究','sky'))}
     <p class="sub">课程和时刻来自选取样本，需求及部分供给为设定。所有版本逐条列出。</p>${runTable(p.public)}</section>`:''}
+    ${advancePanel(p)}
     <section class="card stack">${colHead('合成压力测试',badge('仅仿真','sky'))}
       <p class="sub">院校规则小规模面板，按合成需求计算。首轮全局重排有 ${emergency.filter(x=>x.combined_threshold).length} / ${emergency.length} 个规定情景同时达到覆盖、恢复、变动和运行预算线。</p>
       ${runTable(p.normal)}

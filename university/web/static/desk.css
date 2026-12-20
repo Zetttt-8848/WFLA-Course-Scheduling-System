@@ -26,8 +26,8 @@ button.link,.link,.quiet,.switch-school,.legend-key{padding:0;background:none;bo
 .link:hover,button.link:hover{color:#004d43;text-decoration:underline;text-underline-offset:3px;background:none}
 .icon{width:34px;height:34px;min-height:0;padding:0;flex-shrink:0}
 .wide{width:100%}
-.skip{position:fixed;top:-80px;left:25px;z-index:40;background:var(--paper);padding:10px}
-.skip:focus{top:12px}
+.skip{position:fixed;top:12px;left:25px;z-index:40;background:var(--paper);padding:10px}
+.skip:not(:focus){clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden;padding:0;white-space:nowrap}
 .limit{width:calc(100% - clamp(40px,6vw,116px));margin:auto;max-width:1640px}
 header{background:#fff;border-bottom:1px solid var(--rule)}
 .top,.brand,nav,.row,.titleline,.line,.overview,.chooser,.filters,.weekbar,.pager,.legend,.research-head{display:flex;align-items:center}
@@ -204,6 +204,7 @@ details[open]{padding-bottom:14px}
 summary{color:#295b54;outline-offset:4px;font-weight:600;padding:11px 0}
 details p,details li{font-size:13px;color:var(--muted);margin:6px 0;overflow-wrap:anywhere}
 details .scroll{max-height:440px}
+#callup-compare .scroll{max-height:none}
 .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:21px;margin-top:2px}
 .steps div{border-left:2px solid #83b9ac;padding-left:14px}
 .steps p{font-size:13px;color:var(--muted);margin-top:5px}
@@ -367,6 +368,12 @@ td button.link{max-width:235px;overflow-wrap:anywhere}
   .subtype .en{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.held-time{border:1px solid var(--rule);border-radius:10px;padding:13px 15px;display:grid;gap:6px}
+.held-time div{display:flex;gap:4px 14px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.held-time meter{display:block;height:16px;width:100%;accent-color:var(--teal)}
+.held-time meter::-webkit-meter-bar{border:none;background:#e4ecea}
+.held-time meter::-webkit-meter-optimum-value{background:var(--teal)}
+.held-time meter::-moz-meter-bar{background:var(--teal)}
 @media print{
   header,.actions,.plan,.seg,.link,.local,.pager button,.datepick select,dialog,#busy,#toast{display:none}
   .limit{width:100%}

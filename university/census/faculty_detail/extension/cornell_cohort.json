@@ -1,0 +1,221 @@
+{
+  "school_id": "cornell.edu",
+  "term": "Fall 2019",
+  "sources_by_page": {
+    "study": "10.15195/v7.a9 pp.224–226,229 Tables 1–2",
+    "followup": "10.15195/v8.a4 pp.75,78,81 Table 1"
+  },
+  "sample_order": [
+    "all",
+    "undergraduate",
+    "liberal_arts"
+  ],
+  "followup_order": [
+    "fall19_all",
+    "fall20_at_least_one_in_person",
+    "fall20_ithaca",
+    "fall20_all"
+  ],
+  "major_order": [
+    "Humanities, Arts, and Design",
+    "Social Sciences",
+    "STEM",
+    "Multidisciplinary or Mixed",
+    "Undeclared",
+    "Business and Law"
+  ],
+  "source_type": "Published research on Cornell transcript aggregates, not an official current timetable",
+  "populations": {
+    "all": "Ithaca including graduate, professional and continuing education. Excludes study abroad, off-site, 12 asynchronous sections, executive education and joint MBA. Includes low-credit classes.",
+    "undergraduate": "Only undergraduates counted. Includes classes shared with graduate students.",
+    "liberal_arts": "Only liberal arts undergraduates, only Arts and Sciences plus cross-college undergraduate biology."
+  },
+  "class_unit": "Independent sections count separately. Co-meeting and cross-listed courses merged. Mandatory attached lecture discussions not counted separately.",
+  "followup_population": "Only in-person and hybrid classroom registrations in Fall 2020, all levels. Denominators overlap and include nondegree. The repeated Fall 2019 all column is a check.",
+  "interpretation": "Mean co-enrolled students (Table 1) is not unique peers (Table 2). Student pairs counted once in unique_pairs even if sharing multiple classes.",
+  "model_bound": "Derived inclusive outer bounds using rounded SD +/-0.05, population or sample definition. Class pairs count occurrences across students, not distinct catalog pairs.",
+  "missing": [
+    "course codes",
+    "pair-by-course counts",
+    "class-year composition",
+    "audit status",
+    "requests",
+    "specific term capacity",
+    "actual attendance",
+    "current individual or teaching schedules"
+  ],
+  "facts": {
+    "study": {
+      "all": {
+        "students": 22051,
+        "classes": 6072,
+        "registrations": 118314,
+        "unique_pairs": 5832358,
+        "median_load": 5,
+        "median_class": 8,
+        "p90_class": 45,
+        "classes_100_199": 110,
+        "classes_200_plus": 64,
+        "mean_load": "5.4",
+        "sd_load": "1.8",
+        "mean_coenrolled": "612.1",
+        "sd_coenrolled": "425.2",
+        "mean_class": "19.5",
+        "sd_class": "42.9",
+        "median_coenrolled": 542,
+        "major_percent": [
+          "7.4",
+          "12.5",
+          "50.6",
+          "6.0",
+          "2.2",
+          "21.3"
+        ]
+      },
+      "undergraduate": {
+        "students": 14811,
+        "classes": 4209,
+        "registrations": 83024,
+        "unique_pairs": 4582808,
+        "median_load": 6,
+        "median_class": 9,
+        "p90_class": 42,
+        "classes_100_199": 74,
+        "classes_200_plus": 58,
+        "mean_load": "5.6",
+        "sd_load": "1.2",
+        "mean_coenrolled": "697.3",
+        "sd_coenrolled": "426.9",
+        "mean_class": "19.7",
+        "sd_class": "45.4",
+        "median_coenrolled": 639,
+        "major_percent": [
+          "7.5",
+          "15.1",
+          "50.4",
+          "7.8",
+          "1.7",
+          "17.6"
+        ]
+      },
+      "liberal_arts": {
+        "students": 4434,
+        "classes": 1652,
+        "registrations": 16232,
+        "unique_pairs": 332643,
+        "median_load": 4,
+        "median_class": 5,
+        "p90_class": 16,
+        "classes_100_199": 14,
+        "classes_200_plus": 1,
+        "mean_load": "3.7",
+        "sd_load": "1.4",
+        "mean_coenrolled": "161.6",
+        "sd_coenrolled": "124.2",
+        "mean_class": "9.8",
+        "sd_class": "18.4",
+        "median_coenrolled": null,
+        "major_percent": [
+          "14",
+          "28.2",
+          "47.7",
+          "4.6",
+          "5.2",
+          "0.3"
+        ]
+      }
+    },
+    "followup": {
+      "fall19_all": {
+        "students": 22051,
+        "classes": 6072,
+        "registrations": 118314,
+        "unique_pairs": 5832360
+      },
+      "fall20_at_least_one_in_person": {
+        "students": 11674,
+        "classes": 1735,
+        "registrations": 30637,
+        "unique_pairs": 377603
+      },
+      "fall20_ithaca": {
+        "students": 17986,
+        "classes": 1735,
+        "registrations": 30637,
+        "unique_pairs": 377603
+      },
+      "fall20_all": {
+        "students": 23376,
+        "classes": 1735,
+        "registrations": 30637,
+        "unique_pairs": 377603
+      }
+    }
+  },
+  "sources": {
+    "study": {
+      "url": "https://sociologicalscience.com/article/176518.pdf",
+      "accessed_utc": "2026-12-20",
+      "bytes": 5007468,
+      "observed_sha256": "721504ce9d18406ac84f48123df82889f074b6f30ef39053acefb66c955d3c45",
+      "selected_sha256": "32f9434600c41b907a89be38750f5897a9beead34c50cba7225a4824664b4d2f"
+    },
+    "followup": {
+      "url": "https://sociologicalscience.com/article/176542.pdf",
+      "accessed_utc": "2026-12-20",
+      "bytes": 3187727,
+      "observed_sha256": "55a501d0ee20532db1dc12b491c66199e3f879e65af93665eb130a14cb24ede0",
+      "selected_sha256": "72d2d63bdd760c099f5baf837a8cf962e9231875c6a599afd59efe2e63e7dbe1"
+    }
+  },
+  "controls": {
+    "2019_unique_pairs_followup_minus_study": 2,
+    "study": {
+      "all": {
+        "mean_unique_peers": 528.988073,
+        "class_pair_registrations_bounds": [
+          292013,
+          295982
+        ],
+        "student_pair_occurrences_bounds": [
+          6667078,
+          6694044
+        ],
+        "extra_occurrences_beyond_unique_bounds": [
+          834720,
+          861686
+        ]
+      },
+      "undergraduate": {
+        "mean_unique_peers": 618.838431,
+        "class_pair_registrations_bounds": [
+          200980,
+          202757
+        ],
+        "student_pair_occurrences_bounds": [
+          5104461,
+          5124597
+        ],
+        "extra_occurrences_beyond_unique_bounds": [
+          521653,
+          541789
+        ]
+      },
+      "liberal_arts": {
+        "mean_unique_peers": 150.041949,
+        "class_pair_registrations_bounds": [
+          25635,
+          26256
+        ],
+        "student_pair_occurrences_bounds": [
+          349594,
+          352801
+        ],
+        "extra_occurrences_beyond_unique_bounds": [
+          16951,
+          20158
+        ]
+      }
+    }
+  }
+}
