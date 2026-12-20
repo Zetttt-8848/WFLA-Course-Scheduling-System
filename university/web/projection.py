@@ -9,7 +9,7 @@ from ..campus.protocol import cohort,freeze,scenarios
 from ..campus.diagnostics import seat_cuts
 from ..campus.runner import read
 from ..directory import by_school
-from ..policies import evidence_union
+from ..policies import level_audit
 
 SCALARS=("required","required_met","required_rate","primary_rate","alternative_rate","teachers_used",
          "choice_total","first_choices","approved_alternatives","open_count","candidate_sections")
@@ -128,7 +128,7 @@ def research():
     catalogs={r["school_id"]:r for r in read(ROOT/"catalogs/coverage.json")}
     sources=read(ROOT/"catalogs/sources.json")
     curriculum=by_school()
-    union=evidence_union.load("campus")
+    union=level_audit.enriched()
     offerings={s["school_id"]:s for s in union["schools"]}
     panel={}
     for k,p in profiles.items():
@@ -198,4 +198,5 @@ def research():
                 elif x.get("method")=="global":
                     item["emergency"].append(dict(base,**indices(x,("required","combined_threshold",
                                     "new_K","new_N","recovery_s","changed_sections","within_deadline"))))
-    return dict(schools=panel,counts=counts,required=len(list(scenarios())),edition=union["edition"])
+    return dict(schools=panel,counts=counts,required=len(list(scenarios())),edition=union["edition"],
+                level_overlay=union["level_overlay"],level_version=union["level_version"])

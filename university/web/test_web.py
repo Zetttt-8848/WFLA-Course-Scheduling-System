@@ -101,7 +101,12 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
         assert sum(r["condition"]=="floor" for r in item["intake"])==3
         assert sum(v["coverage_role"]=="anchor" for v in item["offerings"])==1
         assert item["reference"]["anchor_dataset"] in {v["dataset"] for v in item["offerings"]}
-        assert all(v["timed"] for v in item["offerings"] if v["coverage_role"]=="anchor")
+        assert r["level_overlay"]=="direct"
+        for v in item["offerings"]:
+            if v["coverage_role"]=="anchor":
+                assert v["timed"] and v["ug_timed"]
+                if v.get("level_reference"):
+                    assert v["ug_timed"]==v["level_breakdown"]["ug"]
         assert len(item["standby"])==8 and len(item["callup"])==4
         for record in item["callup"]:
             assert record["N"]>=record["K"] and record["H"]>=record["certified"]

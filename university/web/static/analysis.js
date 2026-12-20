@@ -157,6 +157,11 @@ function institutionalSupply(p){
     <p class="sub">各组分别记录班号、课程或时段。同一班可有多条时段，有时刻的条数可能大于课程数。早期表和补充资料不可直接相加。</p>
     ${table(['用途','来源组','单位','规模','有时刻','有本科依据且有时刻'],supply.map(x=>[
       L(flags,x.coverage_role),link(x.source_example,x.scope),h(x.unit),fmt(x.records),fmt(x.timed),fmt(x.ug_timed)]))}
+    ${supply.filter(x=>x.level_reference).map(x=>`<div class="notice neutral" id="level-review">
+      <b>本科层次补证</b> · ${fmt(x.ug_timed)} 条时段有课号或校方层次依据。
+      ${x.level_breakdown.ug_guidance?`另有 ${fmt(x.level_breakdown.ug_guidance)} 条只有一般指引，未计入。`:''}
+      未核实个人许可。 ${x.level_reference.map((url,j)=>link(url,'依据 '+(j+1))).join(' · ')}
+    </div>`).join('')}
     <details><summary>去重方法与逐项限制</summary>
       ${facts([['主参考去重键',h(a.anchor_key_basis)],['不同键数',fmt(a.anchor_ids)],
         ['有时刻的参考键',fmt(a.anchor_ids_with_clock)],['可比较来源组',fmt(a.comparable_sources)],

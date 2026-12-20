@@ -1,0 +1,126 @@
+{
+ "version":"2026-12-20",
+ "base":"campus",
+ "cases":{
+  "bu.edu":{
+   "dataset":"bu-cs",
+   "references":{
+    "reg":["https://www.bu.edu/reg/registration/abbreviations/","undated","Range of Course Numbering"]
+   },
+   "rules":[
+    {"band":[100,499],"basis":"registrar","level":"ug","ref":"reg"},
+    {"band":[500,599],"basis":"registrar","level":"mixed","ref":"reg"}
+   ],
+   "note":"100–499 为本科层次。500–599 标示高阶本科及/或研究生，506、542 不列入单独本科。"
+  },
+  "caltech.edu":{
+   "dataset":"caltech-roster",
+   "references":{
+    "ma":["https://mathematics.caltech.edu/academics/undergraduate-studies/faqs-for-prospective-undergraduate-math-students","undated","What are classes like"],
+    "ph":["https://physics.caltech.edu/academics/undergraduate-studies/faqs-for-prospective-undergraduate-students","undated","Courses numbered 1–99 and 100–199"],
+    "committee":["https://registrar.caltech.edu/cataloger-and-catalog","2026-27","Curriculum Committee / Graduate Studies Committee"]
+   },
+   "rules":[
+    {"subject":"Ma","band":[1,99],"basis":"department","level":"ug","ref":"ma"},
+    {"subject":"Ph","band":[1,99],"basis":"department","level":"ug","ref":"ph"},
+    {"subject":"Ma","band":[100,199],"basis":"department","level":"mixed","ref":"ma"},
+    {"subject":"Ph","band":[100,199],"basis":"department","level":"mixed","ref":"ph"},
+    {"subject":"Ma","band":[200,999],"basis":"department","level":"graduate_guidance","ref":"ma"},
+    {"subject":"Ph","band":[200,999],"basis":"department","level":"graduate_guidance","ref":"ph"},
+    {"band":[1,99],"basis":"approval_process","level":"ug_review_only","ref":"committee"},
+    {"band":[100,199],"basis":"approval_process","level":"joint_review_only","ref":"committee"},
+    {"band":[200,999],"basis":"approval_process","level":"graduate_review_only","ref":"committee"}
+   ],
+   "note":"只将明确的 Ma 和 Ph 单学科行按两系公开指南分类。其余及合列仅按注册处课程审批范围单列，不作可选层次依据。"
+  },
+  "princeton.edu":{
+   "dataset":"princeton-cos",
+   "references":{
+    "cos":["https://ua.princeton.edu/fields-study/departmental-majors-degree-bachelor-arts/computer-science","2026-27","Undergraduate Announcement, courses by COS code"],
+    "env":["https://ua.princeton.edu/fields-study/minors/environmental-studies","2026-27","Undergraduate Announcement, ENV 304"]
+   },
+   "rules":[
+    {"codes":["COS 126","COS 217","COS 226","COS 302","COS 324","COS 424","COS 429"],"basis":"catalog_match","level":"ug","ref":"cos"},
+    {"codes":["ENV 304"],"basis":"catalog_match","level":"ug","ref":"env"}
+   ],
+   "note":"按本科公告逐个课号核对，未匹配 COS 597C。COS 429 的部分研究生保留名额可与本科目录收录并存。"
+  },
+  "rice.edu":{
+   "dataset":"rice-index",
+   "references":{
+    "ga":["https://ga.rice.edu/undergraduate-students/academic-policies-procedures/registration/","undated","Course Numbering System, indexed official page"]
+   },
+   "rules":[
+    {"band":[100,499],"basis":"catalog","level":"ug","ref":"ga"},
+    {"band":[500,999],"basis":"catalog","level":"graduate_guidance","ref":"ga"}
+   ],
+   "note":"本科常规修读层次 100–499。更高层次可能需覆盖许可。主 CRN 和合班分母需另查，不与三个系的细表相加。"
+  },
+  "stanford.edu":{
+   "dataset":"stanford-math",
+   "references":{
+    "intro":["https://mathematics.stanford.edu/academics/introductory-math-courses","undated","Introductory courses, single and multi-variable calculus and introduction to proofs"],
+    "major":["https://mathematics.stanford.edu/academics/undergraduate-students/math-major","undated","Undergraduate major, electives and WIM"],
+    "courses":["https://explorecourses.stanford.edu/about","undated","Course Catalog Numbering"]
+   },
+   "rules":[
+    {"codes":["MATH 18","MATH 19","MATH 20","MATH 21","MATH 51","MATH 53","MATH 56","MATH 61CM","MATH 104","MATH 108","MATH 110","MATH 113","MATH 115"],"basis":"department_match","level":"ug","ref":"intro","corroboration":"courses"},
+    {"codes":["MATH 190","MATH 193X","MATH 195"],"basis":"catalog_match","level":"ug","ref":"major"},
+    {"band":[1,199],"basis":"official_guidance","level":"ug_guidance","ref":"courses"},
+    {"band":[200,299],"basis":"official_guidance","level":"possible_exception","ref":"courses"},
+    {"band":[300,999],"basis":"official_guidance","level":"graduate_guidance","ref":"courses"}
+   ],
+   "note":"优先采用数学系入门课表和本科专业要求的课号。学校明确无统一编号制度。其余 1–199 仅一般面向本科的指引，200–299 中可能有例外。"
+  },
+  "umich.edu":{
+   "dataset":"michigan-aug",
+   "references":{
+    "math":["https://lsa.umich.edu/math/undergraduates/undergraduate-math-courses/100-level-math-courses.html","undated","Undergraduate Math Courses, 105, 115 and 116"],
+    "econ":["https://lsa.umich.edu/lsa/academics/majors-minors/economics-major.html","Winter 2026 – Fall 2026","Economics major, prerequisites and statistics requirement"],
+    "lsa":["https://ii.umich.edu/ncks/students/courses.html","undated","A note on course numbers, indexed LSA guidance"],
+    "notation":["https://lsa.umich.edu/lsa/academics/courses/key-to-course-listing-notations.html","undated","Catalog numbers, University-wide numbering system"]
+   },
+   "rules":[
+    {"codes":["MATH 105","MATH 115","MATH 116"],"basis":"catalog_match","level":"ug","ref":"math"},
+    {"codes":["ECON 101","STATS 250"],"basis":"catalog_match","level":"ug","ref":"econ"},
+    {"band":[100,499],"basis":"official_guidance","level":"ug_guidance","ref":"lsa","corroboration":"notation"}
+   ],
+   "note":"五个课号逐项匹配本科数学网站或 2026 秋经济学专业。其余按学院一般说明 100–499 面向本科，LSA 的三级分法辅助核对。仍受 CSP 预留和自动联选影响。"
+  },
+  "unc.edu":{
+   "dataset":"unc-classics",
+   "references":{
+    "guide":["https://catalog.unc.edu/courses/course-numbering/","2026-27","Course Numbers / Special Course Numbers"]
+   },
+   "rules":[
+    {"band":[50,89],"basis":"catalog","level":"ug","ref":"guide"},
+    {"band":[100,399],"basis":"catalog","level":"ug","ref":"guide"},
+    {"band":[400,699],"basis":"catalog","level":"mixed","ref":"guide"},
+    {"band":[700,899],"basis":"catalog","level":"graduate_permission","ref":"guide"},
+    {"band":[900,999],"basis":"catalog","level":"graduate","ref":"guide"}
+   ],
+   "note":"50–89 为一年级研讨，100–399 为本科，400–699 为本研。700–899 本科需院系许可，900–999 仅研究生。保留原联名课号。"
+  },
+  "virginia.edu":{
+   "dataset":"virginia-teaching",
+   "references":{
+    "reg":["https://registrar.virginia.edu/faculty-staff/course-numbering-scheme","undated","Course Numbering Scheme"]
+   },
+   "rules":[
+    {"codes":["KICH 1010/5101"],"basis":"registrar","level":"mixed","ref":"reg"},
+    {"band":[1000,4999],"basis":"registrar","level":"ug","ref":"reg"}
+   ],
+   "note":"1000–4999 为本科，5000 以上为研究生或专业层次。KICH 的两个号码只对应一条跨层次时段，沿用原中部时间说明。"
+  },
+  "wfu.edu":{
+   "dataset":"legacy-wfu",
+   "references":{
+    "mth":["https://bulletin.wfu.edu/undergraduate/departments-programs/mathematics/","undated","Undergraduate Mathematics course headings, indexed official page"]
+   },
+   "rules":[
+    {"codes":["MTH 104","MTH 105L","MTH 106","MTH 111","MTH 112","MTH 113","MTH 117","MTH 121","MTH 165","MTH 172","MTH 205","MTH 225","MTH 243","MTH 251","MTH 253","MTH 283","MTH 311","MTH 317","MTH 321","MTH 331","MTH 351","MTH 355","MTH 357","MTH 383"],"basis":"catalog_match","level":"ug","ref":"mth"}
+   ],
+   "note":"数学系本科公告按原号逐项匹配，包括 105L。秋季 61 条时段仍是早期表中的 60 个引用键，无起止日期。"
+  }
+ }
+}
