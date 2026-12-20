@@ -104,6 +104,12 @@ def _validate(doc):
     teachers=_index(doc["teachers"],"teachers")
     courses=_index(doc["courses"],"courses")
     sections=_index(doc["sections"],"sections")
+    for group in _index(doc.get("seat_pools",[]),"seat pools").values():
+        check(tokens(group["sections"],empty=False) and set(group["sections"])<=sections.keys(),
+              "Unknown or repeated shared-capacity section")
+        check(number(group["capacity"]) and number(group.get("outside",0)),
+              "Invalid shared capacity or independent outside use")
+        check(token(group["source"]),"Missing authority for shared capacity")
     history=doc.get("history",{})
     if history:
         check("incident" in doc or "timetable" in history,"Missing history binding")
@@ -126,6 +132,17 @@ def _validate(doc):
             check(component in c["components"] and number(value,1),"Invalid contact target")
     for c in courses.values():
         check(set(c.get("corequisites",[]))<=set(aliases),"Unknown corequisite")
+        for label in ("prerequisite_groups","corequisite_groups"):
+            check(isinstance(c.get(label,[]),list),"Expected requirement groups")
+            for group in c.get(label,[]):
+                choices=group["courses"]
+                check(tokens(choices,empty=False) and number(group.get("count",1),1,len(choices)),
+                      "Invalid course requirement group")
+                if label=="corequisite_groups":
+                    check(set(choices)<=aliases.keys(),"Unknown concurrent course")
+                unique={aliases.get(x,x) for x in choices}
+                check(len(unique)==len(choices) and c["id"] not in unique,
+                      "Self reference or duplicated physical equivalent")
     campus_by_building={}
     for r in rooms.values():
         check(number(r["capacity"],1) and token(r["building"]) and token(r["campus"])
@@ -147,6 +164,12 @@ def _validate(doc):
                   "Historical section lacks a matching immutable teaching record")
         c=courses[s["course"]]
         check(s["component"] in c["components"],"Unknown component")
+        check(tokens(s.get("requires_tags",[])) and tokens(s.get("excludes_tags",[])),
+              "Invalid section eligibility")
+        if "allowed_courses" in s:
+            check(tokens(s["allowed_courses"],empty=False) and
+                  all(aliases.get(x)==s["course"] for x in s["allowed_courses"]),
+                  "Invalid section course restriction")
         check(number(s["intensity"],1,10) and token(s["intensity_source"]),"Specify load and provenance")
         for n in ("min_size","occupied","prep_minutes","grading_minutes","homework_minutes"):
             check(number(s.get(n,0)),"Negative or invalid workload/capacity")

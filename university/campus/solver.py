@@ -152,6 +152,13 @@ def _teachers(model,inst,faculty,opened):
 
 
 def _seats(model,inst,opened,usage):
+    # Pooled quotas can overlay several different CRNs including separate
+    # times. A pool is additional to every constituent section limit.
+    for pool in inst.raw.get("seat_pools",[]):
+        used=sum(v for sid in pool["sections"] for _,v in usage[sid])
+        external=pool.get("outside",0)+sum(inst.sections[sid].get("occupied",0)
+                                            for sid in pool["sections"])
+        model.add(used+external<=pool["capacity"])
     for sid,s in inst.sections.items():
         reserves=s.get("reserves",{})
         choices=inst.by_section[sid]

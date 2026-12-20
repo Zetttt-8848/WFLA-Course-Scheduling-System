@@ -16,6 +16,10 @@ python -m university.campus.proofs --new output/research/repeat.json
 
 ## 可复核的容量证据
 
+同一堂课的多个目录名使用 aliases，归入同一个物理班。不同班次或不同课号另有共同人数上限时，使用 seat_pools。每个池给出 id、sections、capacity、source，可选 outside 表示尚未计入任何成员班 occupied 的其他占用。校验器逐项计算成员班选课人次、班内既有占用与池内额外占用之和。一个学生选两个组件会分别消耗一次，故池中只列实际扣减名额的组件。满池不代表教室、个体或其他池一定合格。原有座位预留仍在单班内生效。
+
+班次可设 requires_tags、excludes_tags 和 allowed_courses，分别表示必须具备的全部资格、任一命中就拒绝的标签和允许登记的目录课号。入学届别由学校确认，不能用年级推断。课程的 prerequisite_groups 与 corequisite_groups 是多个必须同时成立的条件，每组列 courses 和需要的不同物理课程数 count，省略时取 1。前者只查已修，后者只查本次分班。原有 prerequisites 和 corequisites 继续作为必需条件。课程别名不得在同组里重复抵数。
+
 [原始证书](../evidence/bounds/joint-v1-preflight.json)保存求解前代码指纹、基准提交、配置、运行环境、每个物理班次选项和每人的分配。preflight 记录来自提交前的源码，dirty 为真。复核时由固定生成器重建需求，检查逐人结果哈希与计数，上界另算。测试独立枚举两名学生的 64 种导出表，合法的 16 种里最多两人同时成功。四人版本用相同资源分别运行直接联合、先安排供给再分人和均衡方案。
 
 | 合成案例 | 同时完整获配 | 硬违规 | 解读 |

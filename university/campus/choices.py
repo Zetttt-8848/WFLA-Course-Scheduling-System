@@ -213,9 +213,16 @@ class Instance:
             not {self.alias.get(k,k) for k in c.get("prerequisites",[])}<=history or
             {self.alias.get(k,k) for k in c.get("excludes",[])} & history):
             return
+        if any(sum(self.alias.get(k,k) in history for k in g["courses"])<g.get("count",1)
+               for g in c.get("prerequisite_groups",[])):
+            return
         choices=[]
+        tags=set(p.get("tags",[]))
         for component in c["components"]:
             alternatives=[x for x in self.units[cid,component] if x.seats and allowed(p,x.events)
+                          and raw in self.sections[x.sec].get("allowed_courses",[raw])
+                          and set(self.sections[x.sec].get("requires_tags",[]))<=tags
+                          and not tags.intersection(self.sections[x.sec].get("excludes_tags",[]))
                           and (x.sec not in self.history.get("delivered",{}) or
                                x.sec in p.get("continued_sections",[]))
                           and (x.room is None or set(p.get("features",[]))<=set(self.rooms[x.room]["features"]))]
@@ -249,6 +256,9 @@ class Instance:
                     c=self.courses[cid]
                     if (not {self.alias[k] for k in c.get("corequisites",[])}<=seen or
                         {self.alias.get(k,k) for k in c.get("excludes",[])} & seen):
+                        return
+                    if any(sum(self.alias[k] in seen for k in g["courses"])<g.get("count",1)
+                           for g in c.get("corequisite_groups",[])):
                         return
                 success=complete and credit>=p["min_credits"]
                 if success or not hard and (partial or not parts):

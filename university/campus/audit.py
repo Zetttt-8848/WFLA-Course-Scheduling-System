@@ -287,6 +287,10 @@ def _replay(doc,plan,manifest,affected):
                     fail("eligibility",uid,owner=uid,detail=cid)
                 if not {aliases.get(r,r) for r in c.get("prerequisites",[])}<=previous_courses:
                     fail("prerequisite",uid,owner=uid,detail=cid)
+                for ix,rule in enumerate(c.get("prerequisite_groups",[])):
+                    qualified=previous_courses.intersection(aliases.get(r,r) for r in rule["courses"])
+                    if len(qualified)<rule.get("count",1):
+                        fail("prerequisite_group",uid,owner=uid,detail=[cid,ix])
                 credits+=c["credits"]
                 components=[]
                 links=set()
@@ -295,6 +299,10 @@ def _replay(doc,plan,manifest,affected):
                         fail("invalid_section_assignment",uid,owner=uid,detail=sec)
                         continue
                     unit=sections[sec]
+                    if (raw not in unit.get("allowed_courses",[raw]) or
+                            student_tags.intersection(unit.get("excludes_tags",[])) or
+                            set(unit.get("requires_tags",[]))-student_tags):
+                        fail("section_eligibility",uid,owner=uid,detail=sec)
                     if sec in history.get("delivered",{}) and sec not in p.get("continued_sections",[]):
                         fail("retroactive_enrollment",uid,owner=uid,detail=sec)
                     components.append(unit["component"])
@@ -317,6 +325,10 @@ def _replay(doc,plan,manifest,affected):
             c=courses[cid]
             if not {aliases[r] for r in c.get("corequisites",[])}<=courses_taken:
                 fail("corequisite",uid,owner=uid,detail=cid)
+            for ix,rule in enumerate(c.get("corequisite_groups",[])):
+                present=courses_taken.intersection(aliases[r] for r in rule["courses"])
+                if len(present)<rule.get("count",1):
+                    fail("corequisite_group",uid,owner=uid,detail=[cid,ix])
             if {aliases.get(r,r) for r in c.get("excludes",[])} & (courses_taken | previous_courses):
                 fail("exclusion",uid,owner=uid,detail=cid)
         if credits>p.get("max_credits",0):
@@ -354,6 +366,15 @@ def _replay(doc,plan,manifest,affected):
             fail("reserved_seat",sec,secs=[sec])
         occupancy[sec]={"assigned":len(users),"external":s.get("occupied",0),"capacity":o["capacity"]}
 
+    pools={}
+    for group in doc.get("seat_pools",[]):
+        members=group["sections"]
+        assigned_count=sum(len(section_users[sec]) for sec in members)
+        external=group.get("outside",0)+sum(sections[sec].get("occupied",0) for sec in members)
+        pools[group["id"]]=dict(assigned=assigned_count,external=external,capacity=group["capacity"])
+        if assigned_count+external>group["capacity"]:
+            fail("shared_capacity",group["id"],secs=list(members),
+                 detail=assigned_count+external-group["capacity"])
     for uid,out in outcomes.items():
         if bad_sections.intersection(out["sections"]) or uid in bad_people:
             out["reasons"].append("hard_violation")
@@ -371,6 +392,7 @@ def _replay(doc,plan,manifest,affected):
             "N":len(people),"K":sum(x["complete"] for x in outcomes.values()),
             "outcomes":outcomes,"groups":group_counts(people,outcomes,affected),
             "occupancy":occupancy, "events":events, "taught":{k:sorted(v) for k,v in taught.items()},
+            **({"seat_pools":pools} if pools else {}),
             "required":must,"required_met":earned,"required_rate":earned/must if must else None,
             "first_choices":primary,"approved_alternatives":alt,"choice_total":total,
             "primary_rate":primary/total if total else None,"alternative_rate":alt/total if total else None,

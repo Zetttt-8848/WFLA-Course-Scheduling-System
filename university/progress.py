@@ -19,6 +19,8 @@ from .trials.archive import progress_rows as diagnostics
 from .policies.rice_data import summarize as rice_summary
 from .policies.rice_cases import summarize as rice_details
 from .trials.remedies import progress_rows as posthoc
+from .policies.atlanta import summarize as atlanta_summary
+from .policies.rice_reservations import meetings as rice_reservations
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -64,11 +66,20 @@ def records():
               evidence_type="real_partial",run_id="rice-202710-v1",coverage=rice,status="reference_only",
               blocker="mixed_levels_no_inferred_eligibility_or_room",
               artifact_path="university/policies/rice-fall/index.json")
-    for subject in ("CMOR","ECON"):
+    for subject in ("CMOR","ECON","COMP"):
         yield row(school_id="rice.edu",term="2026-fall",scenario_id="group_limits_"+subject,
                   run_id="rice-202710-detail-v1",evidence_type="real_partial",coverage=rice_details(subject),
                   status="reference_only",blocker="shared_maximum_not_remaining_seats_or_entitlement",
                   artifact_path=f"university/policies/rice-cases/{subject}.json")
+    res={r["ref"]:r["reserved"] for r in rice_reservations() if r["reserved"] is not None}
+    yield row(school_id="rice.edu",term="2026-fall",scenario_id="matriculant_reserves",
+              run_id="rice-202710-reservations",evidence_type="real_partial",coverage=res,
+              status="reference_only",blocker="no_individual_entitlement_or_release_time",
+              artifact_path="university/policies/rice-reservations.json")
+    yield row(school_id="gatech.edu",term="2026-fall",scenario_id="lecture_studio_pairs",
+              run_id="atlanta-math-20261220",evidence_type="real_partial",coverage=atlanta_summary(),
+              status="reference_only",blocker="av_seating_not_enrollment_limits",
+              artifact_path="university/policies/ATLANTA.md")
     for raw in counterexamples():
         yield row(**raw)
     for raw in load_contrasts():
