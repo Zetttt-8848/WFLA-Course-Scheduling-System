@@ -1,0 +1,148 @@
+{
+  "version": "fig-assignment-v1",
+  "registered_utc": "2026-12-20T13:02:41Z",
+  "base": "a19a4e49f7aa266b30ed62defdec719d6dbb4b61",
+  "school_id": "wisc.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "supporting_data": "real_partial",
+  "hashes": {
+    "templates": "e54a44133c1c0a9bceb82b65f6152ed5c1281b48445155ad5c6b1eb3587cc3b8",
+    "rooms": "572128230c8c0e0ec97887f8e0aaead2053d2716521f278d71e829bd2712dda8",
+    "profile": "c09c217898215461ede612d49fbc78098c4887a43f2e686019189355f838eceb",
+    "protocol": "e25427841e076741f65ec5d1424b993f631797c3041632b6626b41053df8f0d2"
+  },
+  "scope": "Every 2026 FIG. All specified classes and assigned components of one FIG together. No inferred non-FIG courses or whole-university claims.",
+  "reservation_per_group": 20,
+  "exclusive_enrollment": true,
+  "base_n": 20,
+  "default_transfer": 15,
+  "dimensions": [
+    "id",
+    "each",
+    "interbuilding_minutes",
+    "optional",
+    "intensity"
+  ],
+  "cases": [
+    [
+      "reference",
+      20,
+      15,
+      "none",
+      "duration"
+    ],
+    [
+      "smaller",
+      15,
+      15,
+      "none",
+      "duration"
+    ],
+    [
+      "overflow",
+      25,
+      15,
+      "none",
+      "duration"
+    ],
+    [
+      "no-walk",
+      20,
+      0,
+      "none",
+      "duration"
+    ],
+    [
+      "walk-ten",
+      20,
+      10,
+      "none",
+      "duration"
+    ],
+    [
+      "walk-twenty",
+      20,
+      20,
+      "none",
+      "duration"
+    ],
+    [
+      "walk-heavy",
+      20,
+      35,
+      "none",
+      "duration"
+    ],
+    [
+      "option-requests",
+      20,
+      15,
+      "all",
+      "duration"
+    ],
+    [
+      "constant-intensity",
+      20,
+      15,
+      "none",
+      "equal"
+    ]
+  ],
+  "solvers": [
+    [
+      "published",
+      1,
+      1
+    ],
+    [
+      "coverage",
+      1,
+      1
+    ],
+    [
+      "physical",
+      1,
+      1
+    ],
+    [
+      "balanced",
+      1,
+      1
+    ]
+  ],
+  "sensitivity": {
+    "cases": [
+      "reference"
+    ],
+    "solver": "balanced",
+    "weights": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "budget": "development",
+  "seed": 260901,
+  "attempts": 1,
+  "strategies": [
+    "published times with a constructed fixed placement",
+    "joint placement and enrollment",
+    "joint with factored placement decisions",
+    "joint with group and load priorities"
+  ],
+  "supply": {
+    "rooms": "In Service only. General rooms are conditionally available for this test. Laboratory requirements cannot use a general room. No virtual lab or inferred asynchronous teaching.",
+    "instructors": "Greedy posts per reported discipline and component role. Combine non-overlapping observed times with 35 minutes of slack. Each post can teach only its assigned sections within its original contact minutes. No claims about persons or contracts.",
+    "times": "Keep every unambiguous published time. For named seminars and discussions additionally allow at most the closest earlier and later listed school templates with equal weekday set and duration, holding contact constant. Locations conditional on room capacity. Same alternatives for all arms.",
+    "reservations": "20 simulated places per FIG on each assigned component, pooled once per distinct course, section kind and section label. Do not merge distinct course numbers by title similarity.",
+    "missing": "All requests remain in N. Unknown times, uncertain online meetings and specialized rooms without evidence have no usable placement. No additional instructor for a blocked class.",
+    "hours": "No imputed homework. Intensity 4 for 115 minutes or more per meeting, 3 otherwise. Equal-intensity control uses 3 for all.",
+    "outcomes": "Check all allocated people and partial assignments independently. Compare simultaneous K, group minima, hard errors, source vs simulated course pair counts, named bottlenecks, placements, load and runtime. Formal accreditation disabled."
+  }
+}

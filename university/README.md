@@ -98,3 +98,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [整组联选与班额调剂](campus/README.md)支持按许可精确选择班号组合。工作台选「整组注册与资格限制」查看最大流识别的 12/14 反例，再选「相同总名额 · 授权调剂」重新联合排课，比较调剂前后的分班与班额。
 
 [九校本科层次复核](policies/LEVEL_AUDIT.md)保留 3,369 条时段的依据，工作台只叠加可逐号或按明确层次核对的 1,859 条。`python -m university.policies.level_book` 生成 41 校主参考与九校明细。另见[Duke 交叉培养](catalogs/pathways/duke/README.md)、[Boston College 同期共选](census/faculty_detail/extension/bc_pairs.md)。
+
+[Wisconsin 首年联选实验登记](madison/design.json)冻结 66 个 FIG 的所有必选课、9 个条件、38 次运行和校历、教室、来源哈希。人员与授权为仿真假设，实验室和时刻缺口不代填。[Boston College 近期注册差错](census/faculty_detail/extension/bc_current.md)区分具体课对与全部受影响人数下界。

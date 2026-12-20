@@ -65,6 +65,8 @@ from .policies import usc_focus
 from .catalogs.pathways.viterbi26 import fall as usc_crosswalk
 from .census.faculty_detail.extension import wisconsin_figs, wisconsin_history
 from .census.faculty_detail.extension import bc_pairs
+from .census.faculty_detail.extension import bc_current
+from .madison import registration as fig_design
 from .policies import level_audit
 from .catalogs.pathways.duke import records as duke
 from .catalogs.pathways.union import coverage as cumulative
@@ -285,7 +287,7 @@ def records():
                    callup, northwestern_enrollment, cornell_cohort, emory_degrees, expanded_degrees,
                    san_diego, usc_campus, brown_overlap, irvine_ease, tassels, viterbi26,
                    vanderbilt, usc_dialogs, reach3_degrees, usc_focus, usc_crosswalk,
-                   wisconsin_figs, wisconsin_history, bc_pairs, level_audit, duke):
+                   wisconsin_figs, wisconsin_history, bc_pairs, level_audit, duke, bc_current, fig_design):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
