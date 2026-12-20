@@ -10,6 +10,8 @@
 
 [USC 注册处首批快照](policies/USC.md)在全部项目索引中取工程与三个关联项目，共 1,436 个不重复班号。1,236 个有完整钟点。链接批次包含不同层次的课程，不能直接把公开分母视作可用本科席位。
 
+运行 `python -m university.directory` 生成 program-coverage.xlsx 和 program-coverage.jsonl。按专业 ID 检索培养证据，逐校回查目录、师生、主班和缺失项。在工作台的「院校证据」也能搜索并打开原始材料。该版统计截止到 USC Viterbi 样表。增补的 [Illinois Grainger](catalogs/pathways/grainger/README.md) 按新批次单列。另见 [USC 入学和专业边际](census/faculty_detail/extension/usc.md)与[四门课的教室、考核及实际使用限制](policies/USC_CASES.md)。
+
 [班量与修课工作簿](census/faculty_detail/extension/course_report.md)用 `python -m university.census.faculty_detail.extension.course_report` 生成。每校取可核主班规模七档的最新一份年表。38 校为 2025 秋，2 校为 2024 秋，Johns Hopkins 为 2022 秋。同年附属班资料有 31 校完整。分档反映已上课班级的规模，推不出可开班师资、教室上限或现有余座。
 
 联合排课入口、校历与批次数据见 [campus](campus/README.md)、[policies](policies/README.md)、[census](census/README.md)。[正式验收规则](campus/PROTOCOL.md)单独冻结。整校真实需求、教师可用量和教室资源不完整，**真实全校结果尚无法验证**。运行 `python -m university.inventory` 生成可筛选的统计表，`python -m university.progress --check` 复核同一份[进度表](progress.jsonl)。

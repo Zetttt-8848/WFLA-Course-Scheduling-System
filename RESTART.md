@@ -51,11 +51,14 @@ python -m university.web --open
 
 ~~~sh
 python -m university.inventory
+python -m university.directory
 python -m university.progress --check --xlsx output/research/progress.xlsx
 python -m university.pathways
 python -m university.census.faculty_detail.extension.margin_report
 python -m university.census.faculty_detail.extension.course_report
 python -m university.catalogs.pathways.union.coverage --deep
+python -m university.catalogs.pathways.grainger.records
+python -m university.policies.usc_cases
 python -m university.campus.proofs
 python -m university.trials.archive --workers 2
 python -m university.trials.remedies verify --retain

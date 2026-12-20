@@ -104,7 +104,23 @@ async function main(){
       assert.equal(await p.inputValue('#school'),key)
       assert.match(await text('main'),/尚无法验证/)
       assert.equal(await p.locator('.evidence section:first-child details:nth-of-type(2) tbody tr').count(),22)
+        assert.equal(await p.locator('#band-profile [role=listitem]').count(),7)
+        assert(await p.locator('#program-table tbody tr').count()>0)
     }
+      await p.selectOption('#school','usc.edu')
+      await p.locator('#programs summary').click()
+      await p.fill('#program-query','computer science')
+      await p.selectOption('#program-filter','4')
+      assert(await p.locator('#program-table tbody tr').count()>0)
+      assert.match(await text('#program-table'),/Computer Science/i)
+      assert(await p.locator('#program-table a[href^="https://"]').count()>=2)
+      await p.locator('#programs').scrollIntoViewIfNeeded()
+      await p.screenshot({path:join(output,'08-degrees.png')})
+      await p.fill('#program-query','no-such-degree-12345')
+      assert.equal(await p.locator('#program-table tbody tr').count(),0)
+      assert.match(await text('#program-count'),/^0 /)
+      await p.selectOption('#school','jhu.edu')
+      assert.match(await text('#band-profile'),/2022/)
     await p.selectOption('#school','rice.edu')
     await snap('04-research')
     await nav('incident')
@@ -170,6 +186,12 @@ async function main(){
         await nav(zone)
         await visible(selector)
         assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),zone+' overflows at '+width)
+          if(zone==='research'){
+            await p.locator('#programs summary').click()
+            await p.fill('#program-query','computer')
+            assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),'Program lookup overflows')
+            await p.locator('#programs summary').click()
+          }
         if(width===390)await snap('mobile-'+zone)
       }
     }

@@ -87,6 +87,15 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
         assert {t["scenario_id"] for t in item["confirmation"]}==set(scenarios())
         assert all(t["pass_95"] is None and t["K"] is t["N"] is None for t in item["confirmation"])
         assert item["normal"] and item["scale"] and item["sources"]
+        assert len(item["programs"])==item["catalog"]["verified_programs"]
+        assert sum(item["bands"]["section_counts"])==item["bands"]["sections"]
+        assert sum(bool(p["links"][0]) for p in item["programs"])==item["curriculum"]["evidence"]
+        assert len(item["bounds"])==3 and len(item["sensitivity"])==8
+        assert {r["scenario_id"] for r in item["emergency"]}=={r["scenario_id"] for r in item["revised"]}
+        assert all(r["new_K"]<=r["new_upper"] for r in item["bounds"])
+        assert sum(r["condition"]=="floor" for r in item["intake"])==3
+        assert not any(r["joint_plus_entry"] for r in item["intake"] if r["condition"]=="one_short")
+        assert len([r for r in item["revised"] if r["required"]])==21
 
 
 def test_local_load_preserves_denominator_and_external_replay(desk):

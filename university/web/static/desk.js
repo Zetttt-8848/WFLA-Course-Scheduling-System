@@ -1,6 +1,6 @@
 import {$,$$,h,L,fmt,view,btn,mark,method,icon,badge,scopeTitle,cases,setup,close,modal} from './ui.js'
 import {schedule,section,cluster,daily,diagnostics} from './schedule.js'
-import {analysis,research} from './analysis.js'
+import {analysis,research,filterPrograms} from './analysis.js'
 import {incident,choiceDetails,incidentValues} from './incident.js'
 import * as forms from './forms.js'
 
@@ -188,8 +188,12 @@ document.addEventListener('click',event=>{
   if(node&&view.d)act(node).catch(e=>say(e.message,true))
   else if(node?.dataset.do==='retry')start()
 })
+document.addEventListener('input',event=>{
+  if(event.target.id==='program-query')filterPrograms()
+})
 document.addEventListener('change',event=>{
   const el=event.target,k=el.id
+  if(k==='program-filter')return filterPrograms()
   if(k==='kind'||k==='key'||k==='case')return forms.dataset(k)
   if(k==='audit-file'){
     lastFile=null

@@ -184,6 +184,18 @@ th .link,td .link{line-height:1.55;font-size:13px}
 .research-head select{max-width:330px}
 .research-head h1{font-size:25px}
 .evidence .card{gap:15px}
+.program-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:13px 0}
+.program-controls input{flex:1 1 220px;min-width:130px}
+.program-controls output{font-variant-numeric:tabular-nums;color:#526b72;font-size:13px}
+.program-rows td:first-child{min-width:205px;max-width:340px}
+.program-rows td:nth-child(2){white-space:normal;min-width:155px;max-width:270px}
+.program-rows small{display:block;font-size:11px;font-family:monospace;overflow-wrap:anywhere;opacity:.77}
+.program-rows td a+a{margin-left:9px}
+.band-chart{display:grid;gap:9px}
+.band-chart>div{display:grid;grid-template-columns:54px 1fr 70px;gap:11px;align-items:center;font-variant-numeric:tabular-nums;font-size:13px}
+.band-chart b{text-align:right;font-weight:560}
+.band-chart i{display:block;border-radius:3px;background:#287e70;width:var(--portion);height:9px}
+.band-chart span{background:#ecf2f1;border-radius:3px}
 .source{display:flex;flex-direction:column;gap:4px}
 .source .link,.rule{font-size:13px}
 .rule b{display:block;color:var(--teal);margin-bottom:4px}

@@ -1,0 +1,156 @@
+"""Program-level links used by the browser, spreadsheet and JSON Lines export."""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from functools import lru_cache
+from pathlib import Path
+
+from .baseline.replay import population
+from .catalogs.model import BASE, read_json,read_rows,packed
+from .catalogs.pathways.union import coverage as reach
+from .census.faculty_detail.extension.i3_latest import latest
+from .reports import export_book
+
+METRICS=tuple(reach.METRICS)
+LABELS=("关联资料","具名课单","培养样表","年级课号","同表四年课号")
+SCHOOL=("排名","学校 ID","学校")
+SCOPE=("目录口径","发布总数","可与本期逐项同口径核对","核对记录数","扩展组织关联")
+MISSING=("确认整专业建模","整专业参测","完整需求 N","本科可用教师工时","房间实际可用数","真实全校通过")
+TOP=Path(__file__).parent
+
+
+@lru_cache(maxsize=1)
+def by_school():
+    index=read_json(reach.SNAPSHOT)
+    coverage={s["school_id"]:s for s in index["schools"]}
+    directory={r["school_id"]:r for r in read_json(BASE/"coverage.json")}
+    units={r["unit_id"]:r for r in read_rows(BASE/"units.jsonl")}
+    sources={r["source_id"]:r for r in read_json(BASE/"sources.json")}
+    bands={row["school_id"]:row for row in latest()}
+    ipeds={r["school_id"]:r for r in read_json(TOP/"census"/"institutions.json")}
+    scope={s["domain"]:s for s in population()}
+    out={}
+    for item in reach.prior.reach.schools():
+        k=item.school
+        row,support=reach.school_rows(item)
+        if row!=coverage[k] or len(item.programs)!=directory[k]["verified_programs"]:
+            raise ValueError(f"{k} changed, recheck the versioned coverage file")
+        programs=[]
+        totals=Counter()
+        for pid,p in item.programs.items():
+            src=sources[p["source_id"]]
+            if src["school_id"]!=k or any(units[u]["school_id"]!=k for u in p["unit_ids"]):
+                raise ValueError("University crossed in source map")
+            urls=[]
+            labels=[]
+            for metric in METRICS:
+                hits=sorted(support[metric].get(pid,()))
+                if row["counts"][metric] is None:
+                    if hits:
+                        raise ValueError("Unknown presence with observed support")
+                    labels.append(None)
+                    continue
+                refs=[]
+                for url in hits:
+                    if not url.startswith(("https://","http://")):
+                        raise ValueError("Missing public reference")
+                    if url not in urls:
+                        urls.append(url)
+                    refs.append(urls.index(url))
+                labels.append(refs)
+                totals[metric]+=bool(refs)
+            programs.append(dict(id=pid,code=p.get("code"),name=p["name"],degree=p.get("degree"),
+                        campus=p.get("campus"),kind=p["kind"],units=[units[u]["name"] for u in p["unit_ids"]],
+                        expanded=pid in item.expanded_units,source=p["source_id"],term=src["term"],
+                        accessed=src["accessed"],page=p["url"],locator=p["locator"],urls=urls,links=labels))
+        if any(row["counts"][key] not in (None,totals[key]) for key in METRICS):
+            raise ValueError("Program flags could not reconstruct coverage")
+        if sum(p["expanded"] for p in programs)!=row["expanded_unit"]:
+            raise ValueError("Organisation trace differs from archive")
+        band={col:v for col,v in bands[k].items() if col!="source_file"}
+        out[k]=dict(school_id=k,rank=scope[k]["rank"],name=scope[k]["en"],counts=row["counts"],
+                    programs=sorted(programs,key=lambda x:(x["name"].casefold(),x["id"])),
+                    coverage=row,catalog=directory[k],band=band,staff=ipeds[k])
+    if not set(out)==set(scope)==set(coverage)==set(directory)==set(bands)==set(ipeds):
+        raise ValueError("Incomplete population")
+    return out
+
+
+def flags(record):
+    return [bool(item) if item is not None else None for item in record["links"]]
+
+
+def sheets(schools):
+    opening=[["本科专业和供给证据","口径与用法"],
+             ["范围","按 2027 版 National Universities 名次 ≤ 40 含并列的暂定名单。名次全表仍为二手交叉核对。"],
+             ["核对顺序","选校后用专业 ID 对照目录和证据表。证据按 ID 去重，一本手册可支持不同路线。"],
+             ["关联","广义关联包括项目网页、转入规则和表单索引。具名课单与培养样表独立计，不能相加。"],
+             ["四年","同一份样表四个年级各有明确课号。没有按编号推断学生所在年级，也没有跨样表拼合。"],
+             ["真假和空白","TRUE 为已关联，FALSE 为本次核对未找到，空白为未核验。空白不代表数量为零。"],
+             ["专业口径","方向、联合学位、衔接路线等均按校方目录本地标识。参测标签与全专业建模分开。"],
+             ["组织归属","逐项目单位列为目录名。扩展组织关联另外纳入后续学院或学科线索，不能直接推断授课关系。"],
+             ["学生教师","IPEDS 总数按报告单位和表列年份。不可据此假定每一名学生有需求或每位教师均可排入。"],
+             ["班量","每校取最新可核七档主班分布。附属班不同年不挪用，学期题头与题干不一致另列。"],
+             ["来源","目录网页见目录和原始索引页。培养证据各批日期及范围保留在对应文件中。班量链接指向 I3。"],
+             ["缺口","学期模拟只表示假设资源下的一次实验。应按获准的真实全体需求、可用资源和独立留出学期验收。"]]
+    totals=[[*SCHOOL,*SCOPE,*LABELS,"未关联",*MISSING,"适用范围","目录差异"]]
+    public=[[*SCHOOL,"IPEDS 单位","在册年","在册总人数","本科人数","教职工统计年","教学人员","全职","兼职",
+             "教学 FTE","教学助理","班量秋季年份","主班总数","同年附属班总数","题头年份冲突","主班来源"]]
+    rows=[["学校 ID","专业 ID","目录名称","学位","课程或项目代码","校区","类型","目录单位","扩展组织关联",
+           *LABELS,"目录来源 ID","原表版次","取数日期","目录定位","目录网址"]]
+    evidence=[["学校 ID","专业 ID","名称","指标","证据网址"]]
+    origins=[["学校 ID","目录来源 ID","目录表名","版次","取数日期","范围或字段","转换","原始索引页"]]
+    layers=[["学校 ID","原目录年份","材料类别","批次","另期资料年份","仓库位置"]]
+    for k,data in schools.items():
+        cat=data["catalog"]
+        row=data["coverage"]
+        c=row["counts"]
+        scope=[data["rank"],k,data["name"]]
+        totals.append([*scope,cat["official_measure"],cat["official_total"],cat["comparable"],row["primary"],
+              row["expanded_unit"],*[c[m] for m in METRICS],c["no_link_in_scope"],row["modeled_programs"],
+              row["tested_programs"],None,None,None,None,cat["scope"],cat["gaps"]])
+        s=data["staff"]
+        z=data["band"]
+        public.append([*scope,s["unitid"],s["enrollment_year"],s["students_total"],s["undergraduates"],
+                       s["staff_year"],s["instructional_total"],s["instructional_full_time"],
+                       s["instructional_part_time"],s["instructional_fte"],s["teaching_assistants"],
+                       z["fall_year"],z["sections"],z["confirmed_subsections"],z["header_year_conflict"],z["source_url"]])
+        for p in data["programs"]:
+            rows.append([k,p["id"],p["name"],p["degree"],p["code"],p["campus"],p["kind"],
+                         " · ".join(p["units"]) or None,p["expanded"],*flags(p),p["source"],p["term"],
+                         p["accessed"],p["locator"],p["page"]])
+            for i,b in enumerate(p["links"]):
+                for n in b or ():
+                    evidence.append([k,p["id"],p["name"],LABELS[i],p["urls"][n]])
+        for file in row["prior_sources"]:
+            layers.append([k,row["directory_term"],"前批"," / ".join(row["layers"]),None,"university/catalogs/"+file])
+        for part in row["supplements"]:
+            layers.append([k,row["directory_term"],"增补"," / ".join(row["layers"]),part["period"],part["artifact"]])
+    for src in read_json(BASE/"sources.json"):
+        origins.append([src["school_id"],src["source_id"],src["table"],src["term"],src["accessed"],
+                        src["fields"],src["method"],src["url"]])
+    return {"阅读说明":opening,"逐校缺口":totals,"师生与主班":public,"专业明细":rows,"培养证据":evidence,
+            "目录来源":origins,"培养批次":layers}
+
+
+def build(dest):
+    data=by_school()
+    dest.mkdir(exist_ok=True,parents=True)
+    contents=sheets(data)
+    export_book(dest/"program-coverage.xlsx",contents)
+    with (dest/"program-coverage.jsonl").open("w",encoding="utf8",newline="\n") as f:
+        for k,row in data.items():
+            for item in row["programs"]:
+                support={key:None if v is None else [item["urls"][i] for i in v]
+                         for key,v in zip(METRICS,item["links"],strict=True)}
+                payload={field:value for field,value in item.items() if field not in ("links","urls")}
+                f.write(packed(dict(school_id=k,**payload,support=support))+"\n")
+    print({k:len(v)-1 for k,v in contents.items()})
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--out",type=Path,default=Path("output/research"))
+    build(cli.parse_args().out)

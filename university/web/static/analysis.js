@@ -81,6 +81,73 @@ const runTable=series=>table(['场景','方法','K / N','硬违规','低覆盖�
   series.map(x=>[L(cases,x.setting||x.scenario_id),L(method,x.method||x.run_id),fmt(x.K)+' / '+fmt(x.N),
     fmt(x.hard_violations),fmt(x.groups_below),mark(x.threshold_met,'达到','未达','未评估'),fmt(x.student_load_p95),
     fmt(x.instructor_load_p95),fmt(x.runtime_s,2)]))
+const programTags=['关联资料','具名课单','培养样表','年级课号','同表四年课号']
+function programList(programs){
+  return table(['专业与目录','目录单位',...programTags],programs.map(p=>[
+    link(p.page,p.name)+'<small>'+h(p.id)+'</small>',
+    join(p.units,' · '),...p.links.map(refs=>refs==null?'—':refs.length?
+      refs.map((n,i)=>link(p.urls[n],refs.length===1?'查看':'源 '+(i+1))).join(''):'未找到')
+  ]),'没有符合条件的目录记录','limit-table program-rows')
+}
+export function filterPrograms(){
+  const $=id=>document.getElementById(id)
+  const query=$('program-query').value.toLocaleLowerCase().trim()
+  const condition=$('program-filter').value
+  const programs=view.research.schools[view.school].programs
+  const matches=programs.filter(p=>{
+    if(condition==='absent'&&p.links[0]?.length!==0)return false
+    if(condition==='partial'&&!(p.links[0]?.length&&p.links[2]?.length===0))return false
+    if(condition==='uncertain'&&!p.links.includes(null))return false
+    if(/^\d$/.test(condition)&&!p.links[+condition]?.length)return false
+    return [p.id,p.name,p.code,p.degree,p.campus,...p.units].join(' ').toLocaleLowerCase().includes(query)
+  })
+  $('program-count').textContent=fmt(matches.length)+' / '+fmt(programs.length)
+  $('program-table').innerHTML=programList(matches)
+}
+function directory(p){
+  const choices={all:'全部证据状态',absent:'未关联资料',partial:'有关联但未找到样表',uncertain:'有未核项',
+    ...Object.fromEntries(programTags.map((s,i)=>[i,'有'+s]))}
+  return `<details id="programs"><summary>检索 ${fmt(p.programs.length)} 条目录记录与来源</summary>
+    <p class="sub">不同届别的培养依据可对应同一目录 ID。保留原始学位名称。未找到仅指本轮检索无结果，横线表示该项尚未核验。</p>
+    <div class="program-controls"><input id="program-query" type="search" aria-label="检索专业或院系" placeholder="输入官方名称、院系或 ID">
+    <select id="program-filter" aria-label="筛选培养证据">${options(choices,'all')}</select>
+    <output id="program-count" aria-live="polite">${fmt(p.programs.length)} / ${fmt(p.programs.length)}</output></div>
+    <div id="program-table">${programList(p.programs)}</div></details>`
+}
+function bands(z){
+  const titles=['2–9','10–19','20–29','30–39','40–49','50–99','100+']
+  const max=Math.max(...z.section_counts)
+  return `<section class="card stack" id="band-profile">
+   ${colHead('有本科生参与的主班',badge(h(z.fall_year)+' 秋'))}
+   <p class="sub">按班内人数分档，共 ${fmt(z.sections)} 个主班。条长按最大档缩放。</p>
+   <div class="band-chart" role="list">${titles.map((t,i)=>`<div role="listitem" aria-label="${t} 人，${z.section_counts[i]} 个班">
+    ${t}<span aria-hidden="true"><i style="--portion:${100*z.section_counts[i]/max}%"></i></span><b>${fmt(z.section_counts[i])}</b></div>`).join('')}</div>
+   <p class="sub">${z.confirmed_subsections==null?'同年附属班分档不全。':'另有 '+fmt(z.confirmed_subsections)+' 个附属班。'}人数含同班其他层次的学生，无法据此判断余座。</p>
+   ${z.header_year_conflict?'<p class="notice">表头与题干年份不一致，此处按分档题干标记。</p>':''}
+   ${z.manual_web_read?'<p class="sub">已人工核读历史表。后期公开表缺少可核分档。</p>':''}
+   ${link(z.source_url,'查看校方 I3 原表')}</section>`
+}
+function changesPanel(p){
+  const revisions=p.revised.filter(x=>x.required)
+  const label={release:'只放余座',floor:'允许扩容',one_short:'少一个名额'}
+  return `<details><summary>相同事故与预算下的再测 · ${revisions.filter(x=>x.combined_threshold).length} / ${revisions.length} 个规定情景达到联合门槛</summary>
+    <p class="sub">独立列出重排版本。首次尝试和失败记录保留，不对同一人合并不同解。</p>
+    ${table(['场景','首轮 K','复测 K / N','恢复 / 受损','新增 K / N','改班 / 限制','恢复秒','复测联合'],p.revised.map(x=>[
+       (x.required?'':'极端 · ')+sc(x.scenario_id),fmt(x.previous_K),fmt(x.K)+' / '+fmt(x.N),
+       x.affected?fmt(x.recovered)+' / '+fmt(x.affected):'—',x.new_N?fmt(x.new_K)+' / '+fmt(x.new_N):'—',
+       fmt(x.changed_sections)+' / '+fmt(x.ceiling),fmt(x.recovery_s,2),mark(x.combined_threshold)]))}
+    </details><h3>新增需求的覆盖上限</h3>
+    <p class="sub">改用预留完整课包的常态表，保住已完整获配者。每个组件名额只供一个学生使用，讲课和实验分别计数。</p>
+    ${table(['情景','完整 / 总数','完整上限','新增完整 / 新增','新增上限','至少补组件名额','仅放余座后至少再补'],p.bounds.map(x=>[
+      sc(x.scenario_id),fmt(x.K)+' / '+fmt(x.N),fmt(x.K_upper),fmt(x.new_K)+' / '+fmt(x.new_N),fmt(x.new_upper),
+      fmt(x.extra_lower_bound),fmt(x.outside_existing_rooms_floor)]))}
+    ${p.intake.length?`<details><summary>单独的扩容假设与少一席对照</summary>
+     <p class="sub">另验新增人群完整率 ≥ 95%。相同输入引用一次测量，资源增量与原结果分开。改班额也计入改班数。</p>
+     ${table(['情景','条件','完整 / 总数','新增完整 / 新增','新增组件席','房间增量','改班 / 限制','联合及新增'],p.intake.map(x=>[
+        sc(x.scenario_id),L(label,x.condition)+(x.repeat_of?' · 同'+L(label,x.repeat_of):''),fmt(x.K)+' / '+fmt(x.N),
+        fmt(x.new_K)+' / '+fmt(x.new_N),fmt(x.activated),fmt(x.additional_places),
+        fmt(x.changed_sections)+' / '+fmt(x.edit_limit),mark(x.joint_plus_entry)]))}</details>`:''}`
+}
 export function research(){
   const db=view.research
   if(!db)return empty('正在核对本地进度表…')
@@ -89,7 +156,9 @@ export function research(){
   const p=db.schools[view.school], c=p.headcount,cat=p.catalog
   const unverified=p.confirmation.filter(x=>x.pass_95==null)
   const emergency=p.emergency.filter(x=>x.required)
-  const names={scale_normal:'规模常态',scale_lab_tight:'实验室紧缺'}
+  const names={scale_normal:'规模常态',scale_lab_tight:'实验室紧缺',scale_room_floor:'补实验室',scale_one_short:'少一间',
+    scale_delay:'调整时段',scale_combined:'补室并改时'}
+  const rounds={'scale-redesign-v1':'第一轮','scale-balance-v2':'第二轮','scale-protect-v3':'第三轮 · 逐人保护'}
   const sums=p.curriculum
   return `<div class="research-head"><div><h1>院校证据</h1>
     <p class="sub">U.S. News 2027 暂定研究名单 · 名次不超过 40，保留并列 · ${list.length} 个报告单位</p></div>
@@ -109,7 +178,7 @@ export function research(){
       </details>
       <div class="notice">真实全校的 ${db.required} 个规定场景中有 ${unverified.length} 个尚未核验。完整需求、资格、可用岗位、教室及实际席位未齐，分母和分子均未确认。</div>
       <details><summary>逐场景查看真实验收状态</summary>
-      ${table(['学期','情景','K','N','验证'],p.confirmation.map(x=>['2026 秋',sc(x.scenario_id),fmt(x.K),fmt(x.N),mark(x.pass_95,'通过','未通过','尚无法验证')]))}</details>
+      ${table(['学期','情景','K','N','验证'],p.confirmation.map(x=>[h(x.term),sc(x.scenario_id),fmt(x.K),fmt(x.N),mark(x.pass_95,'通过','未通过','尚无法验证')]))}</details>
     </section>
     <section class="card stack">
       ${colHead('专业与培养路径',badge(h(cat.term)))}
@@ -119,6 +188,7 @@ export function research(){
       ${facts([['目录统计单位',h(cat.official_measure)],['具名课程清单',fmt(sums.named_list)],['示例计划',fmt(sums.sample)],
        ['含年级及课号',fmt(sums.sample_with_year_code)],['覆盖限制',h(cat.gaps)]])}
       <p class="sub">空值表示此批材料未核实该项。关联的课程清单与年级计划不代表已为该专业的所有在读学生排课。</p>
+      ${directory(p)}
       <h3>开课证据</h3>
       ${table(['来源组','记录单位','规模','有时刻','本科关联且有时刻'],p.offerings.map(x=>[
         link(x.source_example,x.scope),h(x.unit),fmt(x.records),fmt(x.timed),fmt(x.ug_timed)]))}
@@ -134,9 +204,13 @@ export function research(){
         (x.required?'':'极端 · ')+sc(x.scenario_id),fmt(x.K)+' / '+fmt(x.N),x.affected?fmt(x.recovered)+' / '+fmt(x.affected):'—',
         x.new_N?fmt(x.new_K)+' / '+fmt(x.new_N):'—',fmt(x.changed_sections),fmt(x.recovery_s,2),
         mark(x.combined_threshold,'达到','未达','无解记录')]))}</details>
+      ${changesPanel(p)}
       <h3>标称人数下的课程网络</h3>
       <p class="sub">仅以公开在册人数及四个入学层校准。使用合成请求、同质教学资源和固定课程网络。</p>
       ${runTable(p.scale.map(x=>({...x,method:'分组联合分配',setting:names[x.scenario_id]})))}
+      <details><summary>实验室与时段条件的三轮比较</summary>
+        <p class="sub">峰值 P95 采用活跃者的单日最高课堂分钟，与前表的强度加权负荷单位不同。第三轮要求保留第一轮完整获配者。</p>
+        ${runTable(p.sensitivity.map(x=>({...x,method:rounds[x.run_id],setting:names[x.scenario_id]})))}</details>
     </section></div>
     <aside class="stack">
       <section class="card stack"><h2>教学制度</h2>
@@ -145,6 +219,7 @@ export function research(){
         ${btn('open-panel',icon('calendar')+'打开该校合成课表','primary wide')}
         ${view.catalog.public.some(x=>x.key===view.school)?btn('open-published','打开公开课表仿真','wide'):''}
       </section>
+      ${bands(p.bands)}
       <section class="card stack"><h2>规则与缺口</h2>
         ${p.rules.map(r=>`<p class="rule"><b>${h(r.kind)}</b>${h(r.detail)}</p>`).join('')}
         <p class="sub">${join(p.calendar_gaps)}</p>

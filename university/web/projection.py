@@ -8,6 +8,7 @@ from .service import ROOT,active,laboratories,school_info
 from ..campus.protocol import cohort,freeze,scenarios
 from ..campus.diagnostics import seat_cuts
 from ..campus.runner import read
+from ..directory import by_school
 
 SCALARS=("required","required_met","required_rate","primary_rate","alternative_rate","teachers_used",
          "choice_total","first_choices","approved_alternatives","open_count","candidate_sections")
@@ -125,8 +126,7 @@ def research():
     ins={r["school_id"]:r for r in read(ROOT/"census/institutions.json")}
     catalogs={r["school_id"]:r for r in read(ROOT/"catalogs/coverage.json")}
     sources=read(ROOT/"catalogs/sources.json")
-    curriculum={s["school_id"]:s["counts"] for s in
-                read(ROOT/"catalogs/pathways/combined/coverage.json")["schools"]}
+    curriculum=by_school()
     offerings={s["school_id"]:s for s in read(ROOT/"policies/evidence_index.json")["schools"]}
     panel={}
     for k,p in profiles.items():
@@ -137,10 +137,12 @@ def research():
                    for s in sources if s["school_id"]==k)
         panel[k]=dict(info=school_info(k),headcount=ins[k],calendar=p["calendar"],
                       rules=p["rules"],calendar_gaps=p["gaps"],templates=len(p["templates"]),
-                      curriculum=curriculum[k],offerings=offerings[k]["datasets"],
+                    curriculum=curriculum[k]["counts"],programs=curriculum[k]["programs"],
+                    bands=curriculum[k]["band"],offerings=list(offerings[k]["datasets"]),
                       catalog=indices(catalog,("official_total","official_measure","verified_programs","comparable",
                                       "mapped_programs","distinct_titles","term","scope","gaps")),
-                      sources=src,evidence={},normal=[],emergency=[],scale=[],public=[],confirmation=[])
+                    sources=src,evidence={},normal=[],emergency=[],scale=[],public=[],confirmation=[],
+                    revised=[],bounds=[],intake=[],sensitivity=[])
     counts=Counter()
     with (ROOT/"progress.jsonl").open(encoding="utf-8") as f:
         for raw in f:
@@ -155,14 +157,30 @@ def research():
             base=indices(r,("scenario_id","run_id","status","N","K","hard_violations","affected",
                          "recovered","newly_unserved","runtime_s","student_load_p95","instructor_load_p95"))
             if category=="real_full":
-                item["confirmation"].append({**base,**indices(r,("pass_95","blocker"))})
+                item["confirmation"].append({**base,**indices(r,("term","pass_95","blocker"))})
                 continue
+            if category=="real_partial" and r["scenario_id"].startswith("usc_programs_"):
+                item["offerings"].append(dict(scope="USC 注册处 · "+r["scenario_id"].removeprefix("usc_programs_"),
+                     source_example="https://classes.usc.edu/term/20263/catalogue/program",
+                     records=x["unique_section_ids"],unit="不同班号",timed=x["timed_ids"],ug_timed=None,
+                     limitations="多个层次的课程，不能与其他批次相加。日期、联选和资格仍需逐项确认。"))
             if category=="public_simulation" and r["status"]!="registered":
                 item["public"].append(dict(base,**indices(x,("setting","method","threshold_met","groups_below"))))
             if category!="synthetic":
                 continue
             if r["run_id"]=="scale-roster-v1":
                 item["scale"].append(dict(base,**indices(x,("groups_below","threshold_met","lab_bounds"))))
+            if r["run_id"] in ("scale-redesign-v1","scale-balance-v2","scale-protect-v3"):
+                item["sensitivity"].append(dict(base,**indices(x,("groups_below","threshold_met","added_rooms","lost"))))
+            if r["run_id"] in ("capture-recovery-v2-coordinated","frozen-transfer-v1-coordinated"):
+                item["revised"].append(dict(base,**indices(x,("required","combined_threshold","new_K","new_N",
+                                   "recovery_s","changed_sections","previous_K","previous_met","ceiling"))))
+            if r["run_id"]=="intake-limit-v1":
+                item["bounds"].append(dict(base,**indices(x,("new_K","new_N","K_upper","new_upper","extra_lower_bound",
+                           "outside_existing_rooms_floor","entrant_impossible","whole_impossible"))))
+            if r["run_id"].startswith("intake-resources-v1-"):
+                item["intake"].append(dict(base,**indices(x,("condition","repeat_of","new_K","new_N",
+                  "joint_plus_entry","additional_places","activated","edit_limit","changed_sections","recovery_s"))))
             if r["run_id"].startswith("policy-grid-v1-"):
                 if r["scenario_id"]=="normal":
                     item["normal"].append(dict(base,**indices(x,("method","groups_below","threshold_met","worst"))))
