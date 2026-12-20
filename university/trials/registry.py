@@ -24,3 +24,9 @@ def progress_rows():
                    coverage=dict(split=variant(key),config_hash=digest(DESIGN),required=len(list(scenarios()))),
                    status="registered",blocker="not_an_acceptance_dataset",
                    artifact_path="university/trials/registry.json")
+    for key,n,mode,k,status,routes,elapsed,hard in json.loads((ROOT/"pilots.json").read_text("utf8"))["tests"]:
+        yield dict(school_id=key,term=SPEC["term"],scenario_id="normal",run_id="pilot-"+mode,
+                   evidence_type="synthetic",coverage=dict(solver=status,routes=routes),
+                   N=n,K=k,hard_violations=hard,runtime_s=elapsed,status="unauditable_pilot",
+                   blocker="initial_console_log_no_archived_assignment",
+                   artifact_path="university/trials/pilots.json")
