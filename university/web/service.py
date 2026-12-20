@@ -21,7 +21,7 @@ from ..baseline.replay import population
 ROOT=Path(__file__).resolve().parents[1]
 DEMOS={"joint":("师资与教室冲突",joint_demo),"capacity":("90 席与 100 份请求",capacity_demo),
        "linked":("跨列课与必选实验",cross_listed),"comfort":("高负荷课程分散",concentration)}
-STRATEGIES={"published","coverage","decomposed","balanced","readiness"}
+STRATEGIES={"published","coverage","physical","decomposed","balanced","readiness"}
 
 
 def require(ok,message):
@@ -138,7 +138,7 @@ def optimize(state,options):
     protect=bool(options.get("protect"))
     ready=mode=="readiness"
     require(not ready or d["evidence_type"] in ("synthetic","public_simulation"),"额外需求探针仅用于仿真")
-    require(not protect or (old and old["plan"] and mode in ("balanced","coverage","readiness")),
+    require(not protect or (old and old["plan"] and mode in ("balanced","coverage","physical","readiness")),
             "请先建立有效对照并选择联合排课模式")
     prior=old["plan"] if protect and not ready else None
     guarded=[k for k,o in old["audit"]["outcomes"].items() if o["complete"]] if protect else []

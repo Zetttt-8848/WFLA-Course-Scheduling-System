@@ -50,7 +50,7 @@ export function upload(){
 }
 export function solve(){
   const d=view.d
-  const variants={balanced:'联合排课 · 师生均衡',coverage:'联合排课 · 覆盖优先',decomposed:'分步排课'}
+  const variants={balanced:'联合排课 · 师生均衡',coverage:'联合排课 · 覆盖优先',physical:'联合排课 · 按班号合并时段选项',decomposed:'分步排课'}
   if(d.has_published)variants.published='固定原有时段再分班'
   if(['synthetic','public_simulation'].includes(d.evidence_type))variants.readiness='联合排课 · 预置余量'
   modal('求解设置',`<div class="stack">
@@ -67,12 +67,13 @@ export function solve(){
 export function updateMode(){
   const mode=$('#solve-mode').value
   $('#weight-box').hidden=!['balanced','readiness'].includes(mode)
-  $('#keep-box').hidden=!view.d.stats?.valid||!['coverage','balanced','readiness'].includes(mode)
+  $('#keep-box').hidden=!view.d.stats?.valid||!['coverage','physical','balanced','readiness'].includes(mode)
   $('#keep-note').textContent=mode==='readiness'?'机动余量模式仅保留原完整者。必修得失按人另查。':
     '同时保护每位学生各项必修的既有获配数量。服务目标相同时，减少班次和个人变化优先于舒适度。'
   $('#solve-explain').textContent={
     balanced:'在硬约束、完整获配、必修等服务目标基础上优化高负荷集聚。分别比较共同人群与全体师生。',
     coverage:'在许可组合内联合确定开班、教师、时段、教室和人员分配，以完整获配为首要目标。',
+    physical:'同一班的多种日期、师资和教室共用一条分班记录。求解器同时决定实际安排，逐人检查可用时间和通勤。适合班号少而可选安排多的课表。',
     published:'保留输入中的原教学安排，仅在原开班中重新分配。若原时段违反硬约束，可能没有方案。',
     decomposed:'先安排教学资源，再分配学生。两步共享最终核验器，第一步的时段选择会限制后续分班。',
     readiness:'在现有预算内测试各等价请求组同时多容纳一份完整课包的可能性。探针不计入真实分配与分母。'

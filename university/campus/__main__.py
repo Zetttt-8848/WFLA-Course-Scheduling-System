@@ -20,7 +20,7 @@ def main():
             p.add_argument("case",choices=FIXTURES)
         else:
             p.add_argument("input")
-        p.add_argument("--mode",choices=["coverage","published","balanced","decomposed"],default="coverage")
+        p.add_argument("--mode",choices=["coverage","physical","published","balanced","decomposed"],default="coverage")
         p.add_argument("--variant",choices=SPEC["budgets"],default="development")
         p.add_argument("--out",required=True,help="A new, private output directory")
     commands.add_parser("validate").add_argument("input")

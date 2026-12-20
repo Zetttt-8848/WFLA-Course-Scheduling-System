@@ -83,6 +83,9 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
     assert sum(bool(s["choice"]) for s in d["sections"])==d["stats"]["open_count"]
     r=research()
     assert set(r["schools"])=={x["key"] for x in service.catalog()["schools"]}
+    ids=[v["records"] for v in r["schools"]["usc.edu"]["offerings"]
+         if v["scope"]=="USC 注册处 · engineering"]
+    assert ids==[1436]
     for item in r["schools"].values():
         assert {t["scenario_id"] for t in item["confirmation"]}==set(scenarios())
         assert all(t["pass_95"] is None and t["K"] is t["N"] is None for t in item["confirmation"])
@@ -111,6 +114,8 @@ def test_local_load_preserves_denominator_and_external_replay(desk):
     result=post("solve",dict(mode="coverage"))
     assert result["stats"]["K"]==90 and result["stats"]["threshold"] is False
     assert len([a for a in result["students"] if a["complete"]])==90
+    kept=post("solve",dict(mode="physical",protect=True))
+    assert kept["stats"]["K"]==90 and kept["stats"]["valid"]
     assert post("audit")["valid"]
     assert not post("audit",dict(table={}))["valid"]
     plan=json.loads(export("plan.json"))

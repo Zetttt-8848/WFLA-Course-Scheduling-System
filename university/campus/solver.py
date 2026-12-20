@@ -228,7 +228,7 @@ def _forced_capacity_bound(inst):
 
 
 def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
-             max_routes,affected,partial,change_ceiling=None,retain=False):
+             max_routes,affected,partial,change_ceiling=None,retain=False,physical=False):
     faculty=_resource_constraints(model,inst,opened)
     stages=[]
     if staff_only:
@@ -252,6 +252,11 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
     student_peak=model.new_int_var(0,14400,"student maximum") if balanced else None
     routes_total=0
     potential=defaultdict(list)
+    generator=inst
+    if physical:
+        from .physical import PhysicalModel
+        generator=PhysicalModel(inst,model,opened)
+        inst.physical=generator
     for members in inst.groups(expand=expand,preserve=preserve,affected=affected,match_before=inst.match_before):
         uid=members[0]
         person=inst.people[uid]
@@ -259,13 +264,16 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
         paths=[]
         good=[]
         offers=[]
-        for route in inst.routes(uid,must_complete=uid in preserve,partial=partial):
+        for route in generator.routes(uid,must_complete=uid in preserve,partial=partial):
             routes_total+=1
             if routes_total>max_routes:
                 raise TimeoutError("route budget exhausted; no infeasibility proof")
             v=model.new_int_var(0,size,"people")
+            if physical:
+                generator.bind(person,route,v,size)
             for x in route.choices:
-                model.add(v<=size*permits[x.key])
+                if not physical:
+                    model.add(v<=size*permits[x.key])
                 usage[x.sec].append((person.get("tags",[]),v))
             if route.complete:
                 good.append(v)
@@ -428,7 +436,7 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
     deadline=start+seconds
     log=dict(mode=mode,seed=seed,workers=workers,seconds=seconds,memory_mib=memory_mib,
              weights=list(weights),stages=[],candidate_s=None,plan=None,complete_search=False)
-    if mode not in ("coverage","balanced","published","decomposed","supply"):
+    if mode not in ("coverage","physical","balanced","published","decomposed","supply"):
         raise Invalid("Unknown optimization mode")
     minimums={}
     if entrant_target:
@@ -438,7 +446,7 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
             raise Invalid("Incumbents cannot be marked as new demand")
         log["entrant_target"]=len(set(entrant_target))
     if carry_mandatory:
-        if (not before or mode not in ("balanced","coverage") or not retain or not match_before or
+        if (not before or mode not in ("balanced","coverage","physical") or not retain or not match_before or
                 change_ceiling is not None or affected or fixed or locked_people or readiness or not partial
                 or doc.get("history") or doc.get("incident") or
                 tuple(weights) not in ((1,1),(2,1),(1,2))):
@@ -457,13 +465,13 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
                            proof_type="seats_and_zero_edits")
                 return log
     if change_ceiling is not None:
-        if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","balanced"):
+        if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","physical","balanced"):
             raise Invalid("An incident with a verified starting timetable and integer edit limit is required")
         log.update(change_ceiling=change_ceiling)
     if retain:
         log["retain_incumbents"]=True
     if match_before:
-        if before is None or mode not in ("coverage","balanced"):
+        if before is None or mode not in ("coverage","physical","balanced"):
             raise Invalid("Matching requires a previous allocation and a joint mode")
         log["package_matching"]=True
     if readiness:
@@ -504,8 +512,10 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         stages,grouped,num=_compile(inst,model,opened,balanced=mode=="balanced",weights=weights,
                                     preserve=set(preserve),expand=expand,staff_only=mode=="supply",
                                     max_routes=max_routes,affected=set(affected),partial=partial,
-                                    change_ceiling=change_ceiling,retain=retain)
+                                    change_ceiling=change_ceiling,retain=retain,physical=mode=="physical")
         log.update(groups=len(grouped),routes=num,options=len(opened),build_s=monotonic()-start)
+        if mode=="physical":
+            log.update(placement_pairs=len(inst.physical.pairs),pair_constraints=inst.physical.constraints)
         for label,objective in stages:
             inst.check_time()
             if type(objective) is int and log["plan"] is not None:

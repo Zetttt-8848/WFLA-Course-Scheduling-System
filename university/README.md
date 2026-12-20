@@ -16,6 +16,8 @@
 
 联合排课入口、校历与批次数据见 [campus](campus/README.md)、[policies](policies/README.md)、[census](census/README.md)。[正式验收规则](campus/PROTOCOL.md)单独冻结。整校真实需求、教师可用量和教室资源不完整，**真实全校结果尚无法验证**。运行 `python -m university.inventory` 生成可筛选的统计表，`python -m university.progress --check` 复核同一份[进度表](progress.jsonl)。
 
+[全年本科修读学分](census/faculty_detail/extension/e12.md)与秋季在册数分别统计。另见 [UC Davis、Johns Hopkins 与 UNC 院系秋季表](policies/TERM_TABLES.md)。原表的班额、剩余数量与开放注册状态有时互相矛盾，必须先核对资格和开放状态。
+
 ## 原有单人本科排课时间检查
 
 新开发分支保留旧版四年样本。新增的[逐学期观测](catalogs/plans/README.md)独立采集。用 `python -m university.pathways` 生成学期和年级工作簿。规划表没有说明年级时保留空白。MIT 的 6-4 在工程学院和计算学院两次链接同一张学位图。原目录保留两条，路径模型按一个项目、两个学院计。UCLA 的 0452 区分 BA 和 BS，0453 对应不同学院，均保留。
