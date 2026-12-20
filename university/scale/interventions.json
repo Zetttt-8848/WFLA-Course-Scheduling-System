@@ -1,0 +1,20 @@
+{
+ "id": "scale-redesign-v1",
+ "basis": "scale-roster-v1",
+ "phase": "development after exposure to both splits",
+ "source_revision": "f8f6001a6eba832ed748ec9bcc4ff9bd0b8e923a",
+ "population": "every registered school, same synthetic roster and two original conditions. No claims about real demand.",
+ "question": "Does the room lower bound suffice? Does delaying both elective blocks to respect the 20-minute transfer window improve the worst groups without losing previously complete students?",
+ "variants": {
+    "room_floor": {"source": "lab_tight", "plus_rooms": "lower bound", "delay_minutes": 0},
+    "one_short": {"source": "lab_tight", "plus_rooms": "max(0, lower bound - 1)", "delay_minutes": 0},
+    "delay": {"source": "normal", "plus_rooms": "none", "delay_minutes": 10},
+    "combined": {"source": "lab_tight", "plus_rooms": "lower bound", "delay_minutes": 10}
+ },
+ "resources": "New counterfactuals only. Each new lab room equals an existing lab room with two slots of 24. No additional teachers. A delay requires separate authorization of the same two West elective periods C,D moved 10 minutes later, with unchanged duration, staff and sites. Nobody is unavailable for C or D under the generator. All A,B,E,F periods and original unavailability and travel remain unchanged.",
+ "methods": "Preserve every previous full allocation at completion level, keep the same resource and hard eligibility constraints. Within each independent arm use the original grouped choice model, separate protected group, then maximize K, maximize original first choices, minimize sections. Decode to a full individual assignment and check all resources independently.",
+ "budget": "Same 45 seconds overall including audit, 15 seconds optimization, one worker, 768 MiB, seed and marking rules unchanged. Reference verification outside timing. No second attempts or combined scores.",
+ "primary": "Zero hard and protected losses, 100K>=95N and limits on one solution. Call a room count minimum only if it attains the analytical impossibility lower bound under the specified room type.",
+ "secondary": "Compare subgroup coverage failures and reasons, students newly served, first choices, changes in resource usage, peak load and qualification upper bound under both room and schedule alternatives.",
+ "restriction": "Purely synthetic stress. No independent validation claim."
+}

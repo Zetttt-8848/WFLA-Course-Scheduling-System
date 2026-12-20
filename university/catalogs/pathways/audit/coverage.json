@@ -1,0 +1,1214 @@
+{
+  "schema": "program-reach-1",
+  "summary": {
+    "directory_entries": 4332,
+    "directory_unit": 4104,
+    "expanded_unit": 4178,
+    "schools": 41,
+    "schools_with_inputs": 24,
+    "published_counts": 8,
+    "comparable_primary": 2,
+    "entries_per_metric": {
+      "observed": 2291,
+      "context_codes": 1442,
+      "list_codes": 1745,
+      "plan": 848,
+      "plan_codes": 838,
+      "year_codes": 547,
+      "all_four_grid": 298,
+      "all_four_page": 308,
+      "list_and_year": 516
+    },
+    "schools_checked": {
+      "observed": 24,
+      "context_codes": 23,
+      "list_codes": 21,
+      "plan": 21,
+      "plan_codes": 21,
+      "year_codes": 21,
+      "all_four_grid": 21,
+      "all_four_page": 21,
+      "list_and_year": 20
+    },
+    "schools_per_metric": {
+      "observed": 24,
+      "context_codes": 22,
+      "list_codes": 20,
+      "plan": 14,
+      "plan_codes": 14,
+      "year_codes": 12,
+      "all_four_grid": 8,
+      "all_four_page": 10,
+      "list_and_year": 11
+    },
+    "inventory_metrics": {
+      "mit_chart_occurrences": 2354,
+      "grids": 1202,
+      "plan_code_occurrences": 22279,
+      "courseleaf_code_rows_occurrences": 139919
+    }
+  },
+  "institutions": [
+    {
+      "school_id": "mit.edu",
+      "directory_term": null,
+      "published": {
+        "count": 56,
+        "measure": "本科主修",
+        "source_id": "mit.edu/facts",
+        "locator": "Undergraduate majors",
+        "url": "https://facts.mit.edu/degrees-majors/",
+        "accessed": "2026-12-19",
+        "source_term": null,
+        "comparison": "different_scope",
+        "matching_count": null,
+        "comparable_to_primary_entries": false
+      },
+      "directory_entries": 55,
+      "distinct_titles": 55,
+      "related_entries": 1,
+      "directory_unit": 49,
+      "expanded_unit": 49,
+      "inputs": [
+        "requirements/mit-data"
+      ],
+      "linked_programs": {
+        "observed": 55,
+        "context_codes": null,
+        "list_codes": 55,
+        "plan": null,
+        "plan_codes": null,
+        "year_codes": null,
+        "all_four_grid": null,
+        "all_four_page": null,
+        "list_and_year": null
+      },
+      "inspected_urls": 54,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "mit_chart_occurrences": 2354
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "princeton.edu",
+      "directory_term": "2026–27",
+      "published": {
+        "count": 37,
+        "measure": "学校公布的不同主修名称",
+        "source_id": "princeton.edu/facts",
+        "locator": "37 majors",
+        "url": "https://admission.princeton.edu/academics",
+        "accessed": "2026-12-20",
+        "source_term": null,
+        "comparison": "distinct_titles",
+        "matching_count": 37,
+        "comparable_to_primary_entries": false
+      },
+      "directory_entries": 38,
+      "distinct_titles": 37,
+      "related_entries": 0,
+      "directory_unit": 6,
+      "expanded_unit": 6,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "harvard.edu",
+      "directory_term": null,
+      "published": {
+        "count": 50,
+        "measure": "未筛选的 Concentrations 卡片",
+        "source_id": "harvard.edu/harvard",
+        "locator": "Results Based on Your Selection",
+        "url": "https://college.harvard.edu/academics/liberal-arts-sciences/concentrations",
+        "accessed": "2026-12-19",
+        "source_term": null,
+        "comparison": "primary_entries",
+        "matching_count": 50,
+        "comparable_to_primary_entries": true
+      },
+      "directory_entries": 50,
+      "distinct_titles": 50,
+      "related_entries": 0,
+      "directory_unit": 50,
+      "expanded_unit": 50,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "yale.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 81,
+      "distinct_titles": 81,
+      "related_entries": 1,
+      "directory_unit": 81,
+      "expanded_unit": 81,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 81,
+        "context_codes": 81,
+        "list_codes": 0,
+        "plan": 0,
+        "plan_codes": 0,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 78,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 0
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "caltech.edu",
+      "directory_term": "2026–27",
+      "published": {
+        "count": 26,
+        "measure": "学校公布的本科 options",
+        "source_id": "caltech.edu/facts",
+        "locator": "undergraduate options",
+        "url": "https://thisis.caltech.edu/academics",
+        "accessed": "2026-12-20",
+        "source_term": null,
+        "comparison": "primary_entries",
+        "matching_count": 26,
+        "comparable_to_primary_entries": true
+      },
+      "directory_entries": 26,
+      "distinct_titles": 26,
+      "related_entries": 6,
+      "directory_unit": 0,
+      "expanded_unit": 25,
+      "inputs": [
+        "pathways/data/caltech.edu"
+      ],
+      "linked_programs": {
+        "observed": 26,
+        "context_codes": 25,
+        "list_codes": null,
+        "plan": 21,
+        "plan_codes": 21,
+        "year_codes": 21,
+        "all_four_grid": 3,
+        "all_four_page": 3,
+        "list_and_year": null
+      },
+      "inspected_urls": 26,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "grids": 31,
+        "plan_code_occurrences": 427
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "stanford.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 67,
+      "distinct_titles": 63,
+      "related_entries": 0,
+      "directory_unit": 67,
+      "expanded_unit": 67,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "upenn.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 212,
+      "distinct_titles": 212,
+      "related_entries": 115,
+      "directory_unit": 197,
+      "expanded_unit": 197,
+      "inputs": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "linked_programs": {
+        "observed": 1,
+        "context_codes": 1,
+        "list_codes": 1,
+        "plan": 1,
+        "plan_codes": 1,
+        "year_codes": 1,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 1
+      },
+      "inspected_urls": 1,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 34,
+        "grids": 1,
+        "plan_code_occurrences": 12
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "duke.edu",
+      "directory_term": null,
+      "published": {
+        "count": 69,
+        "measure": "招生页声明的 majors",
+        "source_id": "duke.edu/duke",
+        "locator": "Duke University offers",
+        "url": "https://admissions.duke.edu/academic-possibilities/",
+        "accessed": "2026-12-19",
+        "source_term": null,
+        "comparison": "different_scope",
+        "matching_count": null,
+        "comparable_to_primary_entries": false
+      },
+      "directory_entries": 56,
+      "distinct_titles": 56,
+      "related_entries": 50,
+      "directory_unit": 42,
+      "expanded_unit": 42,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "jhu.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 89,
+      "distinct_titles": 89,
+      "related_entries": 0,
+      "directory_unit": 89,
+      "expanded_unit": 89,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 89,
+        "context_codes": 56,
+        "list_codes": 71,
+        "plan": 68,
+        "plan_codes": 66,
+        "year_codes": 66,
+        "all_four_grid": 32,
+        "all_four_page": 32,
+        "list_and_year": 64
+      },
+      "inspected_urls": 89,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 2616,
+        "grids": 92,
+        "plan_code_occurrences": 2028
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "northwestern.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 82,
+      "distinct_titles": 82,
+      "related_entries": 119,
+      "directory_unit": 82,
+      "expanded_unit": 82,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 82,
+        "context_codes": 63,
+        "list_codes": 76,
+        "plan": 0,
+        "plan_codes": 0,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 82,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 5557
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "uchicago.edu",
+      "directory_term": "2026–27",
+      "published": {
+        "count": 69,
+        "measure": "The College 概览中的 majors",
+        "source_id": "uchicago.edu/facts",
+        "locator": "Majors & 68 Minors",
+        "url": "https://college.uchicago.edu/academics/programs-study",
+        "accessed": "2026-12-19",
+        "source_term": null,
+        "comparison": "different_scope",
+        "matching_count": null,
+        "comparable_to_primary_entries": false
+      },
+      "directory_entries": 58,
+      "distinct_titles": 58,
+      "related_entries": 0,
+      "directory_unit": 58,
+      "expanded_unit": 58,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "columbia.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 182,
+      "distinct_titles": 111,
+      "related_entries": 172,
+      "directory_unit": 182,
+      "expanded_unit": 182,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 182,
+        "context_codes": 113,
+        "list_codes": 131,
+        "plan": 0,
+        "plan_codes": 0,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 147,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 11851
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "dartmouth.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 53,
+      "distinct_titles": 52,
+      "related_entries": 0,
+      "directory_unit": 0,
+      "expanded_unit": 49,
+      "inputs": [
+        "pathways/data/dartmouth.edu"
+      ],
+      "linked_programs": {
+        "observed": 53,
+        "context_codes": 53,
+        "list_codes": null,
+        "plan": null,
+        "plan_codes": null,
+        "year_codes": null,
+        "all_four_grid": null,
+        "all_four_page": null,
+        "list_and_year": null
+      },
+      "inspected_urls": 39,
+      "unlinked_urls": 0,
+      "inventory_metrics": {},
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "cmu.edu",
+      "directory_term": null,
+      "published": {
+        "count": 156,
+        "measure": "Program Finder 显示的全部项目，含辅修与方向",
+        "source_id": "cmu.edu/cmu",
+        "locator": "programs displayed",
+        "url": "https://www.cmu.edu/admission/majors-programs/undergraduate-program-finder",
+        "accessed": "2026-12-19",
+        "source_term": null,
+        "comparison": "primary_plus_related",
+        "matching_count": 156,
+        "comparable_to_primary_entries": false
+      },
+      "directory_entries": 75,
+      "distinct_titles": 75,
+      "related_entries": 81,
+      "directory_unit": 75,
+      "expanded_unit": 75,
+      "inputs": [
+        "pathways/branches/data/cmu.edu"
+      ],
+      "linked_programs": {
+        "observed": 58,
+        "context_codes": 43,
+        "list_codes": 54,
+        "plan": 17,
+        "plan_codes": 15,
+        "year_codes": 15,
+        "all_four_grid": 0,
+        "all_four_page": 6,
+        "list_and_year": 15
+      },
+      "inspected_urls": 108,
+      "unlinked_urls": 32,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 6784,
+        "grids": 68,
+        "plan_code_occurrences": 376
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "cornell.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 91,
+      "distinct_titles": 91,
+      "related_entries": 136,
+      "directory_unit": 91,
+      "expanded_unit": 91,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "brown.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 89,
+      "distinct_titles": 89,
+      "related_entries": 0,
+      "directory_unit": 80,
+      "expanded_unit": 80,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 89,
+        "context_codes": 60,
+        "list_codes": 80,
+        "plan": 0,
+        "plan_codes": 0,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 89,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 5092
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "rice.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 116,
+      "distinct_titles": 116,
+      "related_entries": 48,
+      "directory_unit": 116,
+      "expanded_unit": 116,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 116,
+        "context_codes": 15,
+        "list_codes": 116,
+        "plan": 2,
+        "plan_codes": 2,
+        "year_codes": 1,
+        "all_four_grid": 1,
+        "all_four_page": 1,
+        "list_and_year": 1
+      },
+      "inspected_urls": 116,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 9436,
+        "grids": 2,
+        "plan_code_occurrences": 45
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "vanderbilt.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 69,
+      "distinct_titles": 69,
+      "related_entries": 23,
+      "directory_unit": 46,
+      "expanded_unit": 46,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "wustl.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 118,
+      "distinct_titles": 118,
+      "related_entries": 55,
+      "directory_unit": 118,
+      "expanded_unit": 118,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 118,
+        "context_codes": 72,
+        "list_codes": 99,
+        "plan": 0,
+        "plan_codes": 0,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 118,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 3841
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "berkeley.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 109,
+      "distinct_titles": 107,
+      "related_entries": 80,
+      "directory_unit": 109,
+      "expanded_unit": 109,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "ucla.edu",
+      "directory_term": null,
+      "published": {
+        "count": 141,
+        "measure": "学校说明中的 majors，非代码行数",
+        "source_id": "ucla.edu/ucla",
+        "locator": "Undergraduates can choose",
+        "url": "https://registrar.ucla.edu/faculty-staff/courses-and-programs/major-and-minor-codes/undergraduate-majors-and-premajors",
+        "accessed": "2026-12-19",
+        "source_term": null,
+        "comparison": "different_scope",
+        "matching_count": null,
+        "comparable_to_primary_entries": false
+      },
+      "directory_entries": 143,
+      "distinct_titles": 142,
+      "related_entries": 39,
+      "directory_unit": 143,
+      "expanded_unit": 143,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "nd.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 67,
+      "distinct_titles": 67,
+      "related_entries": 105,
+      "directory_unit": 67,
+      "expanded_unit": 67,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 67,
+        "context_codes": 41,
+        "list_codes": 41,
+        "plan": 18,
+        "plan_codes": 16,
+        "year_codes": 16,
+        "all_four_grid": 8,
+        "all_four_page": 8,
+        "list_and_year": 11
+      },
+      "inspected_urls": 67,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 812,
+        "grids": 23,
+        "plan_code_occurrences": 531
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "emory.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 104,
+      "distinct_titles": 104,
+      "related_entries": 30,
+      "directory_unit": 104,
+      "expanded_unit": 104,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "georgetown.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 67,
+      "distinct_titles": 67,
+      "related_entries": 0,
+      "directory_unit": 67,
+      "expanded_unit": 67,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "umich.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 128,
+      "distinct_titles": 126,
+      "related_entries": 28,
+      "directory_unit": 128,
+      "expanded_unit": 128,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "virginia.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 87,
+      "distinct_titles": 87,
+      "related_entries": 46,
+      "directory_unit": 72,
+      "expanded_unit": 72,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "unc.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 96,
+      "distinct_titles": 96,
+      "related_entries": 106,
+      "directory_unit": 83,
+      "expanded_unit": 83,
+      "inputs": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "linked_programs": {
+        "observed": 96,
+        "context_codes": 64,
+        "list_codes": 94,
+        "plan": 42,
+        "plan_codes": 42,
+        "year_codes": 42,
+        "all_four_grid": 22,
+        "all_four_page": 22,
+        "list_and_year": 42
+      },
+      "inspected_urls": 96,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 9202,
+        "grids": 73,
+        "plan_code_occurrences": 1264
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "usc.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 207,
+      "distinct_titles": 207,
+      "related_entries": 269,
+      "directory_unit": 207,
+      "expanded_unit": 207,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "gatech.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 43,
+      "distinct_titles": 43,
+      "related_entries": 5,
+      "directory_unit": 43,
+      "expanded_unit": 43,
+      "inputs": [
+        "pathways/branches/data/gatech.edu"
+      ],
+      "linked_programs": {
+        "observed": 42,
+        "context_codes": 33,
+        "list_codes": 42,
+        "plan": 0,
+        "plan_codes": 0,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 233,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 12590
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "ucsd.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 165,
+      "distinct_titles": 165,
+      "related_entries": 0,
+      "directory_unit": 165,
+      "expanded_unit": 165,
+      "inputs": [
+        "pathways/data/ucsd.edu"
+      ],
+      "linked_programs": {
+        "observed": 164,
+        "context_codes": 164,
+        "list_codes": null,
+        "plan": null,
+        "plan_codes": null,
+        "year_codes": null,
+        "all_four_grid": null,
+        "all_four_page": null,
+        "list_and_year": null
+      },
+      "inspected_urls": 46,
+      "unlinked_urls": 0,
+      "inventory_metrics": {},
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "bc.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 55,
+      "distinct_titles": 55,
+      "related_entries": 73,
+      "directory_unit": 55,
+      "expanded_unit": 55,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "nyu.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 175,
+      "distinct_titles": 174,
+      "related_entries": 255,
+      "directory_unit": 175,
+      "expanded_unit": 175,
+      "inputs": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "linked_programs": {
+        "observed": 175,
+        "context_codes": 77,
+        "list_codes": 174,
+        "plan": 175,
+        "plan_codes": 174,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 175,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 7254,
+        "grids": 212,
+        "plan_code_occurrences": 3869
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "tufts.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 83,
+      "distinct_titles": 83,
+      "related_entries": 54,
+      "directory_unit": 83,
+      "expanded_unit": 83,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "bu.edu",
+      "directory_term": null,
+      "published": null,
+      "directory_entries": 202,
+      "distinct_titles": 180,
+      "related_entries": 110,
+      "directory_unit": 199,
+      "expanded_unit": 199,
+      "inputs": [],
+      "linked_programs": null,
+      "inspected_urls": null,
+      "unlinked_urls": null,
+      "inventory_metrics": null,
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "utexas.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 144,
+      "distinct_titles": 141,
+      "related_entries": 0,
+      "directory_unit": 127,
+      "expanded_unit": 127,
+      "inputs": [
+        "pathways/branches/data/utexas.edu"
+      ],
+      "linked_programs": {
+        "observed": 141,
+        "context_codes": 35,
+        "list_codes": 141,
+        "plan": 140,
+        "plan_codes": 140,
+        "year_codes": 140,
+        "all_four_grid": 103,
+        "all_four_page": 103,
+        "list_and_year": 140
+      },
+      "inspected_urls": 265,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 11973,
+        "grids": 263,
+        "plan_code_occurrences": 5327
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "ucdavis.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 125,
+      "distinct_titles": 125,
+      "related_entries": 120,
+      "directory_unit": 125,
+      "expanded_unit": 125,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 125,
+        "context_codes": 57,
+        "list_codes": 118,
+        "plan": 1,
+        "plan_codes": 1,
+        "year_codes": 1,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 1
+      },
+      "inspected_urls": 125,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 14227,
+        "grids": 2,
+        "plan_code_occurrences": 9
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "uci.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 86,
+      "distinct_titles": 86,
+      "related_entries": 81,
+      "directory_unit": 86,
+      "expanded_unit": 86,
+      "inputs": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "linked_programs": {
+        "observed": 85,
+        "context_codes": 52,
+        "list_codes": 83,
+        "plan": 45,
+        "plan_codes": 45,
+        "year_codes": 42,
+        "all_four_grid": 29,
+        "all_four_page": 31,
+        "list_and_year": 42
+      },
+      "inspected_urls": 85,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 4127,
+        "grids": 72,
+        "plan_code_occurrences": 1807
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "ufl.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 160,
+      "distinct_titles": 143,
+      "related_entries": 253,
+      "directory_unit": 159,
+      "expanded_unit": 159,
+      "inputs": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "linked_programs": {
+        "observed": 160,
+        "context_codes": 123,
+        "list_codes": 91,
+        "plan": 112,
+        "plan_codes": 111,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 160,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 4232,
+        "grids": 116,
+        "plan_code_occurrences": 2619
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "illinois.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 194,
+      "distinct_titles": 167,
+      "related_entries": 259,
+      "directory_unit": 193,
+      "expanded_unit": 193,
+      "inputs": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "linked_programs": {
+        "observed": 1,
+        "context_codes": 0,
+        "list_codes": 1,
+        "plan": 1,
+        "plan_codes": 1,
+        "year_codes": 1,
+        "all_four_grid": 0,
+        "all_four_page": 1,
+        "list_and_year": 1
+      },
+      "inspected_urls": 1,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 198,
+        "grids": 8,
+        "plan_code_occurrences": 22
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "wisc.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 223,
+      "distinct_titles": 221,
+      "related_entries": 117,
+      "directory_unit": 223,
+      "expanded_unit": 223,
+      "inputs": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "linked_programs": {
+        "observed": 223,
+        "context_codes": 169,
+        "list_codes": 217,
+        "plan": 205,
+        "plan_codes": 203,
+        "year_codes": 201,
+        "all_four_grid": 100,
+        "all_four_page": 101,
+        "list_and_year": 198
+      },
+      "inspected_urls": 223,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 27493,
+        "grids": 239,
+        "plan_code_occurrences": 3943
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    },
+    {
+      "school_id": "wfu.edu",
+      "directory_term": "2026–27",
+      "published": null,
+      "directory_entries": 62,
+      "distinct_titles": 61,
+      "related_entries": 76,
+      "directory_unit": 62,
+      "expanded_unit": 62,
+      "inputs": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "linked_programs": {
+        "observed": 62,
+        "context_codes": 45,
+        "list_codes": 60,
+        "plan": 0,
+        "plan_codes": 0,
+        "year_codes": 0,
+        "all_four_grid": 0,
+        "all_four_page": 0,
+        "list_and_year": 0
+      },
+      "inspected_urls": 62,
+      "unlinked_urls": 0,
+      "inventory_metrics": {
+        "courseleaf_code_rows_occurrences": 2600
+      },
+      "modeled_programs": null,
+      "tested_programs": null
+    }
+  ]
+}

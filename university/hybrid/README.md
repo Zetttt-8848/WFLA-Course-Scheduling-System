@@ -25,3 +25,9 @@ python -m university.hybrid.run run --out output/repeat-linked
 ~~~
 
 verify 从原始结构化课表与输入规则重建各个已归档实验，再核对逐人分班、必需组件和时间地点。report 额外生成 output/research/public-simulations.xlsx，列出完整人数、分组、共同样本的负荷与原完整获配者失配人数。run 从干净的冻结版本开始单独重跑 Rice 和 Georgia Tech，保留本机环境和时间。单个方法失败时不使用其他版本替代。归档工具只接收对应运行目录与同一版本的可复核输入。
+
+## 第一轮核验
+
+Georgia Tech 最高需求 140 人时三种方法均分配 116 人。额外扣减假设可用容量后，116 人中只能满足 87 人。Rice 的 195 人基本情景均达到 195 人，增加本研合班的外部占用后则均为 185 人。此时 18500 < 18525，不能按显示的近似百分数通过。没有保留席位资格时降至 184 人。有关师资、席位及学生偏好的设定仍须校方验证。
+
+Illinois 的两个基线见 [第三学期设定](../illinois/README.md)。在 10 分钟跨楼假设下，基本情景两个方法均满足 446/632，但放开调时后 74 名原完整者失配。在 15 分钟假设下，调时从 306 增至 397。独立的[原获配者保护试验](continuity.json)预先规定全部六组重新求解，原完整者均须保持完整。两种参照都保留，未减分母，未增加时段或容量。命令为 `python -m university.hybrid.continuity run --out output/repeat-continuity`。

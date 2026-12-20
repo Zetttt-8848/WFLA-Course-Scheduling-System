@@ -44,3 +44,9 @@ python -m university.trials.run --split development --out output/new-policy-run
 ~~~sh
 python -m university.trials.archive --split development --from-runs output/new-policy-run --directory output/new-policy-archive --workers 2
 ~~~
+
+## 迁移组
+
+[迁移登记](transfer.json)规定未参与此面板调参的 12 所学校均须使用原生成器，随后在相同初始课表上另测具备限时保留候选功能的全局恢复方法。两次使用同一份输入，同一实际受损组，单列新增与丢失的成功单元。规模测试是独立的合成课程网络。比较这里的 12 校旨在考察同一求解器应用于不同校历，没有留出任何真实整校学期。
+
+在冻结的 e07fcd3 运行 `python -m university.trials.run --split transfer --out output/new-transfer`。归档使用上节相同命令，将 split 置为 transfer。带有已复验初始课表的版本可运行 `python -m university.trials.remedies run --transfer --retain --out output/retained-transfer`。

@@ -24,6 +24,8 @@ from .policies.rice_reservations import meetings as rice_reservations
 from .policies.enrollment import summarize as eligibility_summary
 from .trials.locations import progress_rows as location_results
 from .hybrid.run import progress_rows as simulated_public
+from .hybrid.continuity import progress_rows as continuity
+from .scale.runner import progress_rows as nominal_scale
 from .policies.conflict_rules import records as conflict_cards
 
 BASE = Path(__file__).resolve().parent
@@ -46,6 +48,14 @@ def historic():
 
 
 def supplements():
+    snapshot=BASE/"catalogs"/"pathways"/"audit"/"coverage.json"
+    census=json.loads(snapshot.read_text("utf-8"))
+    for x in census["institutions"]:
+        yield row(school_id=x["school_id"],term=x["directory_term"] or "undated",
+                  scenario_id="unique_program_reach",run_id=census["schema"],evidence_type="real_partial",
+                  coverage={k:v for k,v in x.items() if k not in ("school_id","directory_term")},
+                  status="reference_only",blocker="not_a_graduation_or_enrollment_check",
+                  artifact_path=snapshot.relative_to(BASE.parent).as_posix())
     cards={}
     for x in conflict_cards():
         cards.setdefault(x["school_id"],[]).append(x)
@@ -142,6 +152,10 @@ def records():
     for raw in location_results():
         yield row(**raw)
     for raw in simulated_public():
+        yield row(**raw)
+    for raw in continuity():
+        yield row(**raw)
+    for raw in nominal_scale():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():
