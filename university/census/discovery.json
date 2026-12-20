@@ -1,0 +1,1068 @@
+[
+  {
+    "school_id": "bc.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://www.bc.edu/bc-web/offices/institutional-research-planning/institutional-research/fact-book.html",
+      "kind": "index",
+      "period": "逐年更新",
+      "filter": "Institutional Research 的年度 Fact Book",
+      "limitation": "当前直连未读取到可核的分专业表",
+      "next_check": "查正式版学生注册章节",
+      "evidence": "exa_official_excerpt",
+      "access": "406",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://www.bc.edu/content/dam/bc1/offices/irp/ir/factbook/factbook_pdfs/FINAL%20FactBook%202024-25.pdf",
+      "kind": "archive",
+      "period": "2024–25",
+      "filter": "年度 Fact Book 归档入口",
+      "limitation": "未核对其中职级数字，保留年份",
+      "next_check": "定位 Faculty 的统计时点与部门",
+      "evidence": "exa_official_excerpt",
+      "access": "406",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "berkeley.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://opa.berkeley.edu/campus-data/uc-berkeley-quick-facts",
+      "kind": "summary",
+      "period": "Fall 2025",
+      "filter": "Quick Facts 取 Total Undergraduates，截点为第五个周五之后",
+      "limitation": "学生分类未展开到年级专业交叉",
+      "next_check": "比对 UC 系统秋季人数",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "9c0e8f0af92503782e419d5ffb57350ef6db496919216532f74e91f741439664"
+    },
+    "staff": {
+      "url": "https://ofew.berkeley.edu/data-and-initiatives/faculty-data",
+      "kind": "dashboard",
+      "period": "未标年",
+      "filter": "Faculty Data 的 ladder rank 快照",
+      "limitation": "覆盖特定岗位，兼职等未核",
+      "next_check": "按职级和学院查表并复核归属",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "brown.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://oir.brown.edu/institutional-data/factbooks/enrollment",
+      "kind": "dashboard",
+      "period": "Fall，未锁年份",
+      "filter": "Enrollment Factbook 选本科、areas of study",
+      "limitation": "RISD 联合、海外及多个 concentration 的归属未核",
+      "next_check": "确认多个专业登记与个人口径",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "c4a6ad84e42a97b01ab0520ec5510b35d61fbf16195a4fc40812f0890aea8e4e"
+    },
+    "staff": {
+      "url": "https://oir.brown.edu/institutional-data/factbooks/employees",
+      "kind": "dashboard",
+      "period": "未标年",
+      "filter": "Employees Factbook 的 Faculty and staff counts",
+      "limitation": "尚未核到学系与职级交叉单元",
+      "next_check": "确认主要任命及可导出层次",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "e1e42376a8f7dbc570b754f8d8562b4353c98e82ec0667aef4aa2e071acc3e26"
+    }
+  },
+  {
+    "school_id": "bu.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://www.bu.edu/asir/files/2026/07/CDS-2025-2026-updated.pdf",
+      "kind": "cds",
+      "period": "2025–26",
+      "filter": "Common Data Set B1 本科状态",
+      "limitation": "按入学层次不能替代学年或专业",
+      "next_check": "核对新生与所有在读范围",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "4ce07f4dde799295d39353e235ab0e113b7ca4734529ad87cc87b78c7be656ad"
+    },
+    "staff": {
+      "url": "https://www.bu.edu/asir/files/2026/05/CDS-2025-2026-I.pdf",
+      "kind": "cds",
+      "period": "2025–26",
+      "filter": "Common Data Set I1 的 Full-Time、Part-Time、Total",
+      "limitation": "口径限 CDS，未按院系分列",
+      "next_check": "与各学院同日职级表核对",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "b4aa9f19428fabaefae0c56a548ad441e09e55076efa3d3e400157bfce45bc8c"
+    }
+  },
+  {
+    "school_id": "caltech.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://registrar.caltech.edu/records/enrollment-statistics",
+      "kind": "table",
+      "period": "Fall 2026–27",
+      "filter": "注册处 Enrollment Statistics 的 Undergraduate 总数",
+      "limitation": "未按 option 和学年交叉",
+      "next_check": "申请匿名 option 分布和未定专业数",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "345b26bdd5af18eba24a4b3be3139c5e0ae55e63ed06563f9aab661ff0ad0969"
+    },
+    "staff": {
+      "url": "https://iro.caltech.edu/documents/35129/Caltech_CDS_2025-26_August_2026.pdf",
+      "kind": "cds",
+      "period": "2025–26",
+      "filter": "Common Data Set I1 教学人员的全职与兼职",
+      "limitation": "院系和职级交叉未核实",
+      "next_check": "比较 G-1 历史职级表，勿沿用旧数",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "bc56aed348eaeb3442f8d7d793753df4d83b5de6e685bb68bd9c203b2cf9d8bc"
+    }
+  },
+  {
+    "school_id": "cmu.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://www.cmu.edu/ira/university-information/index.html",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "Enrollment 可按 college、location 和 branch campus 分组",
+      "limitation": "需区分 Pittsburgh、海外项目和学位层次",
+      "next_check": "分校核对本科数与 CDS 范围",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "8c3d77c57eb30c4de249e8322264fdc398abf336ff5bd91aecaa1a499ee10ec7"
+    },
+    "staff": {
+      "url": "https://www.cmu.edu/ira/CDS/pdf/cds_2025_26/cds_2025_i_instructional_faculty_and_class_size.pdf",
+      "kind": "cds",
+      "period": "Fall 2025",
+      "filter": "Common Data Set I1 的教学人员",
+      "limitation": "公开 CDS 不提供院系交叉，员工快照需 Andrew 账号",
+      "next_check": "通过授权渠道获取学系合计",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "fa592d5c566aa4c327ba5daafd119dc7636a97ad97b6329f00946f19f499e631"
+    }
+  },
+  {
+    "school_id": "columbia.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://opir.columbia.edu/sites/opir.columbia.edu/files/content/Statistical%20Abstract/opir_enrollment_degree_level.pdf",
+      "kind": "table",
+      "period": "2025-10-14",
+      "filter": "Enrollment by School and Degree Level 取各学院 Bachelor’s 列",
+      "limitation": "Undergraduate Schools 小计还含证书与非学位",
+      "next_check": "另核 Barnard 和跨注册边界",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "8ae77667a4bee8b0c9df46cc2bca4e49efdadd67a843394b8b6edb8295852df0"
+    },
+    "staff": {
+      "url": "https://opir.columbia.edu/sites/opir.columbia.edu/files/content/Statistical%20Abstract/opir_faculty_rank.pdf",
+      "kind": "table",
+      "period": "Fall 2025",
+      "filter": "Full-time Faculty 按学校、职级和 tenure 状态",
+      "limitation": "Morningside 与 Medical Center 分开，合并职级不能拆分",
+      "next_check": "按来源小计核查，另取兼职",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "77ac59a3fa8e9c7ab8ca5399e3b37e6dbb650a8951ff82b5dee494355843e549"
+    }
+  },
+  {
+    "school_id": "cornell.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://irp.cornell.edu/university-factbook/factbook-archives/enrollment",
+      "kind": "archive",
+      "period": "秋季报告日，历史表",
+      "filter": "Factbook Enrollment 的本科各学院统计",
+      "limitation": "历史存档不保证当前学期完整",
+      "next_check": "按同一秋季核对 Ithaca 和其他地点",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "7f8b55be4747909875c7b132a3d0cba9ce6d92b9f648f4b3af3bff424d6e0543"
+    },
+    "staff": {
+      "url": "https://irp.cornell.edu/university-factbook/employees",
+      "kind": "dashboard",
+      "period": "每年 11 月 1 日",
+      "filter": "Factbook Faculty and staff 人数",
+      "limitation": "排除 Weill Cornell Medicine，2022 年前重述定义",
+      "next_check": "采用一致的 University 与 RTE Faculty 分类",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "01781ff4ed80e41e09e3a7c5f8632f9334aadd71921e4ee6681149cc3fd6f9ef"
+    }
+  },
+  {
+    "school_id": "dartmouth.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://www.dartmouth.edu/oir/data-reporting/factbook/fall_2025_factcard.pdf",
+      "kind": "summary",
+      "period": "Fall 2025",
+      "filter": "Fact Card 按 School 报在读",
+      "limitation": "按学院人数与本科层次仍需区分",
+      "next_check": "核查 D-Plan 各学季在读与离校",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "d7f72cf1ee66568b447bbba4f2813fcff67e31020448ea3f1a0ea89c18fd6b38"
+    },
+    "staff": {
+      "url": "https://www.dartmouth.edu/oir/data-reporting/factbook/facultyandstaff.html",
+      "kind": "dashboard",
+      "period": "每年 11 月 1 日",
+      "filter": "Faculty and Staff 薪资名册快照",
+      "limitation": "说明页不提供各院系任教人数",
+      "next_check": "经 Faculty 入口复核 faculty 身份和兼职",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "07d730221066da66ce18524f2083789b88cc776df2c91fa651dc6efbc5c48351"
+    }
+  },
+  {
+    "school_id": "duke.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://fall-2026-ipeds-dashboard-204f51.pages.oit.duke.edu/",
+      "kind": "dashboard",
+      "period": "Fall 2026",
+      "filter": "注册处秋季 IPEDS 仪表板按层次与全日制状态",
+      "limitation": "页面标 draft，分组映射暂定，首次入学者已在本科合计内",
+      "next_check": "正式发布后与秋季报告逐项核对",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "f3c18ba34595d0bd59745212cf0aba2418457952f6cbe9e729e6f66f86ccd74d"
+    },
+    "staff": {
+      "url": "https://ir.provost.duke.edu/sites/default/files/Duke-2025-26-Factbook-FINAL.pdf",
+      "kind": "table",
+      "period": "2025-11-01",
+      "filter": "Factbook 的 Faculty and Staff 表",
+      "limitation": "人员类型须与任教范围分开",
+      "next_check": "核对医学人员和分学院统计",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "0ab1d60235ea6932ebac1227a0b697000a24076d2de94cfa89c79ae91c7a8415"
+    }
+  },
+  {
+    "school_id": "emory.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://provost.emory.edu/planning-administration/data/factbook/enrollment.html",
+      "kind": "archive",
+      "period": "说明为 Fall 2019",
+      "filter": "Fall Student Enrollment 中 Enrollment by Plan",
+      "limitation": "说明是历史口径，区分 Oxford 与 Atlanta",
+      "next_check": "复核当前年份及校区层次",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "22ae997b3a952f35930e27c47874c3a0095789e076e1cb7a62897ca9421f9f70"
+    },
+    "staff": {
+      "url": "https://provost.emory.edu/planning-administration/data/factbook/faculty.html",
+      "kind": "summary",
+      "period": "2025-11-01",
+      "filter": "Faculty Dashboard 的 regular full-time，分 tenure 和学院",
+      "limitation": "非全职未计，学院列举非完整表",
+      "next_check": "按院系核查主要任命",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "6a98ce898d7cfa48e66da654502afe4c61f213905787fc0deb00a2df0bb74c65"
+    }
+  },
+  {
+    "school_id": "gatech.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://irp.gatech.edu/sites/default/files/FactBook/2025_FactBook_Final.pdf",
+      "kind": "table",
+      "period": "Fall 2024、2025",
+      "filter": "Fact Book 按已获学分划分年级，按学院分列",
+      "limitation": "Dual Enrollment 与 Special Undergraduate 单列",
+      "next_check": "核对专业×年级原表",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "6be83115dc7cb76b970c78c1d8cfc70e1679b26ffcfc19d420e73896acb343bc"
+    },
+    "staff": {
+      "url": "https://irp.gatech.edu/sites/default/files/FactBook/2025_FactBook_Final.pdf",
+      "kind": "table",
+      "period": "Fall 2024、2025",
+      "filter": "Fact Book 的 Faculty 按组织与学院，另有终身教职轨道分职级",
+      "limitation": "组织行含学院直属单位，不能视为专业教师池",
+      "next_check": "获取联合任命与实际授课",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "6be83115dc7cb76b970c78c1d8cfc70e1679b26ffcfc19d420e73896acb343bc"
+    }
+  },
+  {
+    "school_id": "georgetown.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://oads.georgetown.edu/195-2/",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "OADS Enrollment Dashboard 指向 Tableau Public",
+      "limitation": "尚未核实学年、校区范围和本科分项",
+      "next_check": "先按地点和层次导出",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "16372ea792788c901cdf1b797b71b344bf5c7cb1bff843a7e830b49305a2ea4e"
+    },
+    "staff": {
+      "url": "https://psc-pub-oads.uis.georgetown.edu/faculty_demographics/",
+      "kind": "access",
+      "period": "年度 11 月 1 日",
+      "filter": "GEC 的学科按主要 academic appointment 和 CIP",
+      "limitation": "预览说明涉及百分比，未获可核查的绝对人数",
+      "next_check": "取得人事分母，勿倒算人数",
+      "evidence": "exa_official_excerpt",
+      "access": "401",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "harvard.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://oira.harvard.edu/factbook/fact-book-enrollment/",
+      "kind": "table",
+      "period": "Fall 2026",
+      "filter": "Enrollment by School 选 College 的学位生与全日制状态",
+      "limitation": "Extension 等校内其他本科路径不在该行",
+      "next_check": "逐个核定学位项目和跨学院归属",
+      "evidence": "exa_official_excerpt",
+      "access": "ReadTimeout",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://oira.harvard.edu/factbook/fact-book-faculty-staff/",
+      "kind": "table",
+      "period": "2026-10-31",
+      "filter": "Faculty and Staff 分别读 Faculty 的 Headcount 与 FTE",
+      "limitation": "院系包含研究生教学范围，小于五的格子不转数值",
+      "next_check": "区分 FAS 和 Harvard College 本科任课",
+      "evidence": "exa_official_excerpt",
+      "access": "ProxyError",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "illinois.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://dair.illinois.edu/access-data/student-enrollment/",
+      "kind": "dashboard",
+      "period": "逐学期",
+      "filter": "Student Enrollment 可按学院、系、curriculum、层次和班级分组",
+      "limitation": "需区分多重 curriculum 与人数",
+      "next_check": "同一学期导出主专业及年级",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "2df94f6a1d45c163b2a795f76675a6251c996e45991abcdb0822907afa9726ef"
+    },
+    "staff": {
+      "url": "https://dair.illinois.edu/access-data/employee/",
+      "kind": "dashboard",
+      "period": "逐年",
+      "filter": "Employee 可分 paying 与 home department、岗位、人数和 FTE",
+      "limitation": "付款单位与归属单位会重叠",
+      "next_check": "按 home 单位去重后核表",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "2f7ebf088887aa219d810f419123c2ed159aadbe701b20baa93fc2e36beaa87e"
+    }
+  },
+  {
+    "school_id": "jhu.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://oira.jhu.edu/self-service-data-tools/",
+      "kind": "dashboard",
+      "period": "Fall，未锁年份",
+      "filter": "University Registration Report 按 division、degree level 和 time status",
+      "limitation": "FTE 切换不代表人数",
+      "next_check": "选 Headcount，再核对非学位及线上范围",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://diversity.jhu.edu/assets/uploads/sites/11/2024/11/JHU-Faculty-Composition-Report-2024.pdf",
+      "kind": "table",
+      "period": "2023，2024 秋发布",
+      "filter": "Faculty Composition Report 附录 A 按 division 与 department 统计任命",
+      "limitation": "任命数可能含合聘，不能替代人数",
+      "next_check": "查每人一次的主聘表",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "mit.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://registrar.mit.edu/statistics-reports/enrollment-statistics-year",
+      "kind": "table",
+      "period": "Fall 2024–2026",
+      "filter": "注册处第一表按本科专业和学年分列，第二专业独立统计",
+      "limitation": "不含 Non-Institute，联办行去重，第一年独列",
+      "next_check": "与院系确认课程需求和第二专业配对",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "58e3b3df83bc8b233e4ab10b9c15232c903198a9ac4a368d44fd07dff0b0b2c0"
+    },
+    "staff": {
+      "url": "https://ir.mit.edu/projects/faculty-and-staff-statistics/",
+      "kind": "index",
+      "period": "AY 2025",
+      "filter": "Faculty and Staff Statistics 以学年 10 月 31 日为截点",
+      "limitation": "学年 2025 指 2024 秋至 2025 春，未核到院系职级交叉数",
+      "next_check": "查历史交叉表与人员归属规则",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "nd.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://iris.nd.edu/institutional-research/common-data-set-cds/",
+      "kind": "index",
+      "period": "未锁年份",
+      "filter": "IR 的 CDS 入口，B 部分 enrollment",
+      "limitation": "校内数据另需 NetID，未取得年级或专业交叉",
+      "next_check": "查公开版本或去标识汇总",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "d8baf7597c2d110017c8128e31dcd697dcd8b53bc88e65b2c27ee1dded5b1487"
+    },
+    "staff": {
+      "url": "https://iris.nd.edu/institutional-research/",
+      "kind": "access",
+      "period": "未锁年份",
+      "filter": "IR 对校内统计服务与访问范围的说明",
+      "limitation": "大量材料需 NetID，未采集含姓名的公开教师名册",
+      "next_check": "核对经授权的院系职级合计",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "northwestern.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://www.northwestern.edu/provost/about/ir/data-book/v59/t3.01-total_enrollment.pdf",
+      "kind": "table",
+      "period": "Fall 2026",
+      "filter": "Data Book T3.01 末列本科，按学院、状态与所在地",
+      "limitation": "各校区及专类项目需保留原表分组",
+      "next_check": "核实 Evanston、Qatar 的授课资源能否共用",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "5d33ad9223fe8251f27c6c2ba8f41a187d2624cdfbd70e1df8329ec19d4eac13"
+    },
+    "staff": {
+      "url": "https://www.northwestern.edu/provost/about/ir/data-book/v58/t8.02-full-time-and-tenure-line-faculty-by-rank-and-school.pdf",
+      "kind": "table",
+      "period": "Fall 2025",
+      "filter": "Data Book 8.02 的 school × rank，tenure-line 和 full-time 分开",
+      "limitation": "两部分重叠，年份早于学生表",
+      "next_check": "同年重取且保留 FSM 和 Other Departments",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "a2bf2938cf410781dd4fcd701ed9e0118b818ad6580badc171dc2b16a684b638"
+    }
+  },
+  {
+    "school_id": "nyu.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://engineering.nyu.edu/about/assessment-and-institutional-research/self-service-enrollment-dashboard",
+      "kind": "dashboard",
+      "period": "Fall 2014 起，逐学期",
+      "filter": "Tandon 的 departmental enrollment 取本科",
+      "limitation": "仅工程学院，不能代表全校",
+      "next_check": "另查其他学院与全球校区",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "3020fcb4cfef25af54fbec69014cbbe7b99be7a21d51df0b6f0654ca98e007b7"
+    },
+    "staff": {
+      "url": "https://engineering.nyu.edu/about/tableau-dashboards/faculty-and-student-overview-academic-department",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "Tandon 的 Faculty and Student Overview by Academic Department",
+      "limitation": "仅工程学院，未核人数或 FTE",
+      "next_check": "核查兼职、合聘以及数据年份",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "cb694a3c9b9e5f3ab97fa5892455b0ddbaa6547f8e5dcad9877ee3bc1175d8e9"
+    }
+  },
+  {
+    "school_id": "princeton.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://registrar.princeton.edu/sites/g/files/toruqf136/files/documents/Registrar_Opening%20Enrollment%20OCT%202025.pdf",
+      "kind": "table",
+      "period": "2025-10-15",
+      "filter": "Opening Enrollment 按本科项目与学级，专业表仅三、四年级",
+      "limitation": "注册时间截点与按专业统计的人群不同",
+      "next_check": "保留未声明专业的一、二年级",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "287c4523f2af7c65ee7791ab9302d74a749ccbed907a1fa6b39409f14a9fd50c"
+    },
+    "staff": {
+      "url": "https://dof.princeton.edu/about/facts-figures",
+      "kind": "summary",
+      "period": "2026-11-01",
+      "filter": "Dean of the Faculty 人员合计与终身教职轨道",
+      "limitation": "合计含访学与兼职，不能视作全职教师",
+      "next_check": "核取分院系岗位口径及联合任职去重",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "rice.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://ideas.rice.edu/reporting-analytics/",
+      "kind": "index",
+      "period": "秋季更新",
+      "filter": "Reporting and Analytics 的公开学生报表",
+      "limitation": "另有校内分析入口，未取得本科学年交叉",
+      "next_check": "选 Fall Headcount 并核定除外类别",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://ideas.rice.edu/reporting-analytics/institutional-research-reports/",
+      "kind": "dashboard",
+      "period": "未标年",
+      "filter": "Faculty Appointments 按 school、appointment、tenure、rank 查人数",
+      "limitation": "不能混入博士后和非教学员工",
+      "next_check": "核实多重任命计数及院系粒度",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "11306999fa76c3fe0c01249396b64d35c7b9892a3624604abd7412783a091f18"
+    }
+  },
+  {
+    "school_id": "stanford.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://irds.stanford.edu/data-findings/enrollment",
+      "kind": "dashboard",
+      "period": "Autumn，未锁年份",
+      "filter": "Enrollment 选择本科层次及秋季",
+      "limitation": "学位生范围，未查得可直接复算的专业交叉表",
+      "next_check": "核定专业登记与个人去重",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "f161837d2c4ab7b46583ba25ebe23a43fbfc8c0500136af0fd102ed9a806880e"
+    },
+    "staff": {
+      "url": "https://irds.stanford.edu/data-findings/professoriate-faculty-school",
+      "kind": "dashboard",
+      "period": "9 月 1 日年度截点",
+      "filter": "Professoriate Faculty by School 按主要任命",
+      "limitation": "含休假，土木环境工程及生物工程可能跨学院重复",
+      "next_check": "汇总时采用学校公布的去重总数",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "703790857182487049ed5d695b647c8dbf385a6a75ec2ef6e990390a17f0747d"
+    }
+  },
+  {
+    "school_id": "tufts.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://provost.tufts.edu/institutionalresearch/fact-book-enrollment/",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "公开 Fact Book Enrollment 仪表板",
+      "limitation": "另一个 Fall Enrollment Calculator 需要登录",
+      "next_check": "核对学院、层次与交叉登记范围",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "352ead493cc1caf55c9b3a74a618e71f0608f3b31ac68e797fd7b1f96f2f3105"
+    },
+    "staff": {
+      "url": "https://provost.tufts.edu/institutionalresearch/wp-content/uploads/sites/5/Fact-Book-Faculty-by-Rank-and-Tenure.pdf",
+      "kind": "table",
+      "period": "Fall 2024",
+      "filter": "Faculty by Rank and Tenure Status 表",
+      "limitation": "含有相关任命的管理人员等，依表下注释取舍",
+      "next_check": "同一院系不能累加重叠职称总计",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "d0c092ecef8b8578c032060af9c755a886a3fe800680e4c2c28feeab3a2a070a"
+    }
+  },
+  {
+    "school_id": "ucdavis.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://aggiedata.ucdavis.edu/",
+      "kind": "dashboard",
+      "period": "Fall 2025",
+      "filter": "AggieData 306 Enrollment Profile",
+      "limitation": "学院和专业交叉不可由概况表推断",
+      "next_check": "对照 UC 系统校园人数",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://aggiedata.ucdavis.edu/",
+      "kind": "access",
+      "period": "10 月薪资，每年 12 月更新",
+      "filter": "356 Faculty FTE and Headcounts 按职级及 home department 区分",
+      "limitation": "目录标为 Protected，未取受限数据",
+      "next_check": "使用可公开发布的部门汇总",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "uchicago.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://data.uchicago.edu/data-students/",
+      "kind": "summary",
+      "period": "Fall 2025",
+      "filter": "Students 表分 Undergraduate、Graduate、Non-degree and other",
+      "limitation": "没有本科项目与学年交叉",
+      "next_check": "核实 College 在读与非学位学生归属",
+      "evidence": "exa_official_excerpt",
+      "access": "ReadTimeout",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://data.uchicago.edu/data-employees/",
+      "kind": "summary",
+      "period": "Fall 2025",
+      "filter": "Employees and Affiliates 单列 tenure track、BSD Clinical 和其他学术岗位",
+      "limitation": "Faculty and other academic appointees 含其他类别",
+      "next_check": "取得按职级、学系和主聘去重的表",
+      "evidence": "exa_official_excerpt",
+      "access": "ReadTimeout",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "uci.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://irap.uci.edu/student-enrollment-2/",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "IRAP Student Enrollment 页面",
+      "limitation": "未取得可核的年级或主副专业单元",
+      "next_check": "核对 UC 分校人口及项目表",
+      "evidence": "exa_official_excerpt",
+      "access": "ProxyError",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://irap.uci.edu/employee-faculty-counts/",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "IRAP Employee and Faculty Counts",
+      "limitation": "网页标题不能证明院系职级可用",
+      "next_check": "核实员工与教学人员分类",
+      "evidence": "exa_official_excerpt",
+      "access": "ProxyError",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "ucla.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://apb.ucla.edu/campus-statistics/enrollment",
+      "kind": "dashboard",
+      "period": "每学期第三周",
+      "filter": "Enrollment 的本科 headcount",
+      "limitation": "仪表板默认选择不等于全校",
+      "next_check": "按季度、学院与专业核实个人口径",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "86569dd46fbe1e58b9f5502be77afe874cd88ed2d54b453ce13077d3006cf95f"
+    },
+    "staff": {
+      "url": "https://apb.ucla.edu/campus-statistics/workforce",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "Workforce 分学术和行政人员、人数与当量",
+      "limitation": "不能将所有 academic 职位视作教学",
+      "next_check": "核对岗位过滤和联聘",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "9f3e4a564fa4c6b2457ca1b22083e2d438093c5d44698c45b7089c99d36fb859"
+    }
+  },
+  {
+    "school_id": "ucsd.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://ir.ucsd.edu/dashboards/index.html",
+      "kind": "dashboard",
+      "period": "Fall 2004 起，限页面说明",
+      "filter": "Registration Census 可按学校、系、专业、层次与新续读类型筛选",
+      "limitation": "第三周和最终注册表不能混搭",
+      "next_check": "取同一学期本科最终表，核对双专业",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "5e9507317c7039832cb6a8b4a9a303c079c3cb88b9da13ec39da40c36d7e4fd7"
+    },
+    "staff": {
+      "url": "https://ir.ucsd.edu/operations/empl-demogr/index.html",
+      "kind": "dashboard",
+      "period": "每年 4 月与 10 月",
+      "filter": "Academic Appointees 按 UC 系统人数统计",
+      "limitation": "学术任命口径宽于授课教师",
+      "next_check": "核对教授序列和分学院口径",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "4269993c03b462f74dba33b75a2540bbc278ebf6398fa5ff5371776bf1d69de4"
+    }
+  },
+  {
+    "school_id": "ufl.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://data-apps.ir.aa.ufl.edu/public/ipeds/2025/Fall%20Enrollment%20-%20Main.pdf",
+      "kind": "ipeds_form",
+      "period": "2025–26 填报周期",
+      "filter": "学校公开的 Main campus Fall Enrollment 表",
+      "limitation": "按校方报送版本保留，不与统一发布版拼接",
+      "next_check": "复核最终发布值并区分 UF Online",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "b373b14fee7dc1f687297efc0a42de972ca796f64ced350bc2b811c91ab25d3b"
+    },
+    "staff": {
+      "url": "https://data-apps.ir.aa.ufl.edu/public/ipeds/2025/Human%20Resources%20-%20Main.pdf",
+      "kind": "ipeds_form",
+      "period": "2025–26 填报周期",
+      "filter": "Main campus Human Resources 表",
+      "limitation": "UNITID 134130，校方填报口径，非专业授课量",
+      "next_check": "与正式 IPEDS 版核对",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "ad6c745b2f9bc36ba9d5d057eb7f5beab501d89d81d5c19c41499e701c57b891"
+    }
+  },
+  {
+    "school_id": "umich.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://ro.umich.edu/reports/current-reports",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "注册处 Current Reports 的 Enrollment by Major 和 Academic Level",
+      "limitation": "按 Ann Arbor 单独筛选，未将 2017 年档案表当现状",
+      "next_check": "核实专业与年级是否同表",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "4bedcbbe25fbe8fce20b05626007d1a5df4ca214288b9ce3ef6c3415e27332c3"
+    },
+    "staff": {
+      "url": "https://obp.umich.edu/wp-content/uploads/pubdata/factsfigures/facstaffdetail_umaa_Nov2025.pdf",
+      "kind": "table",
+      "period": "2025-11-01",
+      "filter": "Ann Arbor Faculty Headcount Detail 的 rank 表",
+      "limitation": "第 1 页口径排除 adjunct、clinical、visiting 职称",
+      "next_check": "不同岗位表的排除规则分开核对",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "11ed1b1eb88fe3fabf7b16d2412ac88074431c24d50df15e15b01fbe955fb485"
+    }
+  },
+  {
+    "school_id": "unc.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://oira.unc.edu/wp-content/uploads/sites/297/2025/11/Table-4-Fall-2025.pdf",
+      "kind": "table",
+      "period": "Fall 2025",
+      "filter": "Table 4 按 School、Student Type、居住地",
+      "limitation": "HC 和 FTE 各自统计，未展现主副专业",
+      "next_check": "先分离本科层次和双学位",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://oira.unc.edu/reports/reports-archives/faculty-and-staff-data/",
+      "kind": "archive",
+      "period": "归档含 Fall 2020",
+      "filter": "Faculty and Staff 报告按 rank 和学术或行政单位列人数及当量",
+      "limitation": "历史常任全职不涵盖当期所有授课者",
+      "next_check": "核对最新永久与临时任命口径",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "upenn.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://ira.upenn.edu/penn-numbers/quick-facts",
+      "kind": "index",
+      "period": "Fall 2025",
+      "filter": "Quick Facts 年度文件及口径说明",
+      "limitation": "PDF 在校方 Box 上，摘要无法给出专业交叉",
+      "next_check": "核取学位本科、双学位、跨院去重",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "5353fcb89c32c2592615bce24076608f449d474290cbf51780fa3237760e9052"
+    },
+    "staff": {
+      "url": "https://ira.upenn.edu/penn-numbers/university-composition",
+      "kind": "dashboard",
+      "period": "未标年",
+      "filter": "University Composition 的公开比较视图",
+      "limitation": "未核到院系职级数，另有受限管理入口",
+      "next_check": "复核公开导出能否区分教研与兼任",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "3e42d014325fb307383ec018953ac957d6d8d856d30539d05f8be4c85ef2e3c5"
+    }
+  },
+  {
+    "school_id": "usc.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://oir.usc.edu/statistics-data-visualization/ipeds/fall-enrollment/",
+      "kind": "index",
+      "period": "页面于 2026-06 更新",
+      "filter": "校方 IPEDS Fall Enrollment 报告索引",
+      "limitation": "更新时间不能视作秋季统计时点",
+      "next_check": "确认具体年份与层次页",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    },
+    "staff": {
+      "url": "https://oir.usc.edu/statistics-data-visualization/ipeds/human-resources/",
+      "kind": "index",
+      "period": "页面于 2026-06 更新",
+      "filter": "校方 IPEDS Human Resources 报告索引",
+      "limitation": "校级 HR 无跨系授课量",
+      "next_check": "查院系主聘及任教汇总",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "utexas.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://reports.utexas.edu/spotlight-data/students",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "Austin 校区的 Trends in Student Data",
+      "limitation": "仪表板内专业交叉未核定",
+      "next_check": "取学期点和 undergraduate 层次",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "4df02909277d9a48fff105be87af06e9aa1604a213adcc7ede0ef2cad358f6cd"
+    },
+    "staff": {
+      "url": "https://reports.utexas.edu/spotlight-data/faculty",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "Trends in Faculty Data 教师统计",
+      "limitation": "未核定主聘和跨学院重复",
+      "next_check": "查单位与任命类型过滤",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "f41bd89c2bdefd148ec8e1b2cc5474a166080ab32d346ff08a8b2bc767c677ec"
+    }
+  },
+  {
+    "school_id": "vanderbilt.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://cdn.vanderbilt.edu/vu-sub/wp-content/uploads/sites/299/2026/09/08064011/2025_Fall_Enrollment_Report.pdf",
+      "kind": "table",
+      "period": "Fall 2025，报告日 09-17",
+      "filter": "Census 报告的 student school 与 degree 表单选本科",
+      "limitation": "Teaching school 口径不同，勿与学生所属学院相加",
+      "next_check": "保留该表的 non-duplicated 口径",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "f6cb68801272c9063ba8177c2199f8e0aac6ac7100e8190ee32c0588762e9ec1"
+    },
+    "staff": {
+      "url": "https://www.vanderbilt.edu/data/public-data/faculty-factbook",
+      "kind": "dashboard",
+      "period": "未标年",
+      "filter": "Faculty Factbook 校方入口",
+      "limitation": "页面未取得可核对的学院或职级数",
+      "next_check": "确认过滤条件、医学院和兼职边界",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "c45d5264d4a19da3588462b8ba05efbc84836069e96179d50e2a54a4c3485d75"
+    }
+  },
+  {
+    "school_id": "virginia.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://ira.virginia.edu/university-data-home/enrollment",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "Enrollment 按学术层次、学校和地点",
+      "limitation": "须识别 Main Campus，未见当前专业交叉表",
+      "next_check": "导出同一学期校区层次",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "592d9c0e33b6e0eadb9751af74912605b294b9c7bcdd1ed2bdde82809914d201"
+    },
+    "staff": {
+      "url": "https://ira.virginia.edu/employees",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "Employees 可按机关和 FT/PT 分组",
+      "limitation": "Medical Center 与 academic division 不能混作本科教师",
+      "next_check": "筛选 Faculty 并核岗位",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "c195be3ab3646d5eeca1857e953b1296d2416e6aa853f21978bbed390b26b270"
+    }
+  },
+  {
+    "school_id": "wfu.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/10/Enrollment-Report-Web-Fall-2025-2.pdf",
+      "kind": "table",
+      "period": "2025-09-30",
+      "filter": "注册处正式表的年级、FT/PT、Total 与 FTE",
+      "limitation": "UG College 含海外项目，总计脚注含双学位，旁听未计",
+      "next_check": "确认境外和联合项目去重",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "5dae0702e5095a332316e863e9cafe059146bd93c522f6f6dfd378278b57dbbb"
+    },
+    "staff": {
+      "url": "https://ir.wfu.edu/fact-book/",
+      "kind": "index",
+      "period": "年度表",
+      "filter": "Fact Book 中按全职兼职、职级、tenure、校区查表",
+      "limitation": "仅核实公开目录，未获得分系实际授课人数",
+      "next_check": "定位校区与学院的同年明细",
+      "evidence": "exa_official_excerpt",
+      "access": "403",
+      "sha256": null
+    }
+  },
+  {
+    "school_id": "wisc.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://search.data.wisc.edu/specifications/17312",
+      "kind": "dashboard",
+      "period": "Summer 2000 起，按可用学期",
+      "filter": "技术说明可按学院、部门、major、named option 与层次分析",
+      "limitation": "证书和多专业登记可能重复",
+      "next_check": "限定本科主修再与注册处去重人数核对",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "da16248e806b3b107903e8f5ef92aa70644fef3283bddfdef8e881051fe8adea"
+    },
+    "staff": {
+      "url": "https://data.wisc.edu/department-planning-profiles/",
+      "kind": "dashboard",
+      "period": "未锁年份",
+      "filter": "Department Planning Profiles 中 Faculty Roster 提供 rank 与年龄组的 FTE",
+      "limitation": "FTE 不能换算为教师独立人数",
+      "next_check": "查相同组织年度的 headcount",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "d138a2cd86a9981c0fd7f69b3871a26876294ba9173484bc5f262a75dd6f3a36"
+    }
+  },
+  {
+    "school_id": "wustl.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://registrar.washu.edu/app/uploads/2025/11/Fall-2025-10th-week-enrollment.pdf",
+      "kind": "table",
+      "period": "Fall 2025，第十周",
+      "filter": "注册处按 academic level 和 school 读人数，另有 FTE",
+      "limitation": "本科包含多种 award level，学士一行是子集",
+      "next_check": "全校人数和学位项目分开校验",
+      "evidence": "official_pdf",
+      "access": "200",
+      "sha256": "441ea396b42ba52cf44623358a64d7e1ee427ffc6add601e729085e18de3c9f5"
+    },
+    "staff": {
+      "url": "https://washu.edu/about-washu/university-facts/",
+      "kind": "summary",
+      "period": "教师表未标单独时点",
+      "filter": "University Facts 分学院列 Number of faculty",
+      "limitation": "同页学生数据标 2026，不能直接赋给教师表",
+      "next_check": "查聘任日与 Medicine 归属",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "d79a29de893c9e458dc1457a7a19d55d6abb1bc676ccfddb8b26241bb497dd50"
+    }
+  },
+  {
+    "school_id": "yale.edu",
+    "checked_utc": "2026-12-20",
+    "enrollment": {
+      "url": "https://oir.yale.edu/data-browser/student-data/enrollments/headcount-enrollment-school-and-degree-program-w003",
+      "kind": "dashboard",
+      "period": "未标年",
+      "filter": "W003 选 Yale College 和相应本科项目",
+      "limitation": "页面有下载入口，未核定联合及跨学院计数",
+      "next_check": "核对公开 CSV 版本与学年",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "0dedbb17ad530e856c4e624b256495349b79d451242f6585347a50f9a81e0be1"
+    },
+    "staff": {
+      "url": "https://oir.yale.edu/data-browser/faculty-staff/faculty-headcounts/faculty-headcount-school-and-rank-w055",
+      "kind": "dashboard",
+      "period": "未标年",
+      "filter": "W055 按 School 与 Rank 看教师人数",
+      "limitation": "跨院归属未核实，不可跨表加总",
+      "next_check": "查 CSV 主聘口径及医学院范围",
+      "evidence": "official_page",
+      "access": "200",
+      "sha256": "595ac05b95b52d4f215e8005ae379352a9bb1a93923a15c885e1a9c593a4a810"
+    }
+  }
+]

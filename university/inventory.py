@@ -51,6 +51,12 @@ def inventory():
 
 
 def progress_rows():
+    for school,record in keyed("census/discovery.json").items():
+        yield dict(school_id=school,term="multiple-periods",scenario_id="source_review",
+                   run_id="campus-entry-points-1",evidence_type="real_partial",
+                   coverage={k:record[k]["evidence"] for k in ("enrollment","staff")},
+                   status="reference_only",blocker="reference_does_not_establish_complete_data",
+                   artifact_path="university/census/discovery.json")
     for r in check_snapshot()[0]:
         yield dict(school_id=r["school_id"],term="2026-fall",scenario_id="calendar_replay",
                    run_id="meeting-rows-1",evidence_type="real_partial",
@@ -114,7 +120,10 @@ def supplemental():
         for name,unit in {"Georgia Tech":obs["tenure"]["totals"],**obs["tenure"]["units"]}.items():
             for job,count in unit.items():
                 item("tenure",name,job,count)
-    return {"MIT 专业与年级":mit, "Georgia Tech 年级与师资":gt}
+    entry_points=[dict(school_id=obs["school_id"],object=key,checked_utc=obs["checked_utc"],**obs[key])
+                  for obs in data("census/discovery.json") for key in ("enrollment","staff")]
+    return {"MIT 专业与年级":mit, "Georgia Tech 年级与师资":gt,
+            "各校统计来源核查":as_table(entry_points)}
 
 
 def as_table(rows):
