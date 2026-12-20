@@ -59,6 +59,9 @@ def _student_cost(p, route):
 
 def _resource_constraints(model,inst,opened):
     rooms,faculty,courses=defaultdict(list),defaultdict(list),defaultdict(list)
+    if "seat_expansion" in inst.raw:
+        inst.expense=sum(inst.increase[key]*x for key,x in opened.items())
+        model.add(inst.expense<=inst.raw["seat_expansion"]["budget"])
     for x in inst.placements.values():
         courses[x.course].append(x)
         if x.room:
@@ -238,6 +241,10 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
     obligatory=[]
     first=[]
     affected_complete=[]
+    entrant_complete=[]
+    permits=opened
+    if inst.equivalents:
+        permits={key:sum(opened[alt] for alt in options) for key,options in inst.equivalents.items()}
     reassignments=[]
     floor_counts=defaultdict(list)
     student_cost=[]
@@ -258,14 +265,14 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
                 raise TimeoutError("route budget exhausted; no infeasibility proof")
             v=model.new_int_var(0,size,"people")
             for x in route.choices:
-                model.add(v<=size*opened[x.key])
+                model.add(v<=size*permits[x.key])
                 usage[x.sec].append((person.get("tags",[]),v))
             if route.complete:
                 good.append(v)
                 if inst.readiness:
                     offer=model.new_bool_var("prospective full package")
                     for x in route.choices:
-                        model.add(offer<=opened[x.key])
+                        model.add(offer<=permits[x.key])
                         potential[x.sec].append((person.get("tags",[]),offer))
                     inst.offers.append((uid,offer,route))
                     offers.append(offer)
@@ -297,6 +304,8 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
             graduating.append(served)
         if uid in affected:
             affected_complete.append(served)
+        if uid in inst.new_entries:
+            entrant_complete.append(served)
         if balanced:
             for key in _quality_groups(person):
                 floor_counts[key].append((size,served))
@@ -312,6 +321,8 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
     if inst.mandatory_minimum:
         model.add(sum(obligatory)<=inst.mandatory_upper)
     stages.append(("full_students",-sum(complete)))
+    if entrant_complete:
+        stages.append(("incoming_full_students",-sum(entrant_complete)))
     if graduating:
         stages.append(("graduating",-sum(graduating)))
     if obligatory:
@@ -336,9 +347,13 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
             model.add(100*sum(complete)>=SPEC["goal"][0]*cost_people).only_enforce_if(met)
             model.add(100*sum(affected_complete)>=SPEC["recovery_min_percent"]*len(affected)).only_enforce_if(met)
             model.add(sum(changed)<=change_ceiling).only_enforce_if(met)
+            if entrant_complete:
+                model.add(100*sum(entrant_complete)>=SPEC["goal"][0]*len(inst.new_entries)).only_enforce_if(met)
             # One extra met dominates any difference in K. Maximizing K within
             # the same state avoids an extra solve just for the indicator.
             stages[0]=("service_then_full_students",-((cost_people+1)*met+sum(complete)))
+    if "seat_expansion" in inst.raw:
+        stages.append(("extra_authorized_seats",inst.expense))
     if balanced and floor_counts:
         floor=model.new_int_var(0,10000,"group floor")
         for terms in floor_counts.values():
@@ -407,7 +422,7 @@ class _Incumbents(cp_model.CpSolverSolutionCallback):
 def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
           before=None,fixed=None,locked_people=(),preserve=(),affected=(),
           weights=(1,1),expand=False,max_routes=120000,partial=True,change_ceiling=None,
-          retain=False,match_before=False,readiness=False,carry_mandatory=False):
+          retain=False,match_before=False,readiness=False,carry_mandatory=False,entrant_target=()):
     """Return one complete witness and a log. A timeout is not an infeasibility claim."""
     start=monotonic()
     deadline=start+seconds
@@ -416,6 +431,12 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
     if mode not in ("coverage","balanced","published","decomposed","supply"):
         raise Invalid("Unknown optimization mode")
     minimums={}
+    if entrant_target:
+        if not before or change_ceiling is None or not doc.get("incident") or carry_mandatory:
+            raise Invalid("Additional entrant target requires a frozen incident and edit ceiling")
+        if set(entrant_target)&set(before["assignments"]):
+            raise Invalid("Incumbents cannot be marked as new demand")
+        log["entrant_target"]=len(set(entrant_target))
     if carry_mandatory:
         if (not before or mode not in ("balanced","coverage") or not retain or not match_before or
                 change_ceiling is not None or affected or fixed or locked_people or readiness or not partial
@@ -464,6 +485,10 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         fixed={s["id"]:doc["published"].get(s["id"]) for s in doc["sections"]}
     try:
         inst=Instance(doc,before=before,fixed=fixed,locked_people=locked_people,deadline=deadline)
+        if entrant_target:
+            if set(entrant_target)!=set(inst.people)-set(before["assignments"]):
+                raise Invalid("Additional entrant target must cover every newcomer")
+            inst.new_entries=set(entrant_target)
         if carry_mandatory:
             inst.mandatory_minimum=minimums
             inst.mandatory_upper=proof["mandatory_upper"]

@@ -118,6 +118,9 @@ class Instance:
         self.excluded=defaultdict(list)
         self.before=before
         self.mandatory_minimum={}
+        self.new_entries=set()
+        self.increase={}
+        self.equivalents={}
         self.fixed=fixed or {}
         self.locked_people=locked_people or set()
         self.deadline=deadline
@@ -128,6 +131,28 @@ class Instance:
                 reason=self.add(s,o)
                 if reason:
                     self.excluded[sec].append([o["id"],reason])
+        if "seat_expansion" in doc:
+            self._same_meeting()
+
+    def _same_meeting(self):
+        # For a student, permitted enrollment-limit variants of the very same
+        # class are interchangeable. The shared resource model still keeps
+        # each distinct option and charges its full approved increase.
+        classes=defaultdict(list)
+        for sid,section in self.sections.items():
+            options={o["id"]:o for o in section["options"]}
+            for x in self.by_section[sid]:
+                o=options[x.opt]
+                base=o.get("increase_from",x.opt)
+                self.increase[x.key]=o["capacity"]-options[base]["capacity"]
+                if x.seats>0:
+                    classes[sid,base].append(x)
+        for cell in self.units:
+            self.units[cell]=[]
+        for variants in classes.values():
+            x=variants[0]
+            self.equivalents[x.key]=tuple(v.key for v in variants)
+            self.units[x.course,x.component].append(x)
 
     def check_time(self):
         if self.deadline and time.monotonic()>=self.deadline:
@@ -209,6 +234,8 @@ class Instance:
                         previous,uid in self.locked_people,uid in preserve,uid in affected]
             if self.mandatory_minimum:
                 descriptor.append(self.mandatory_minimum[uid])
+            if self.new_entries:
+                descriptor.append(uid in self.new_entries)
             key=uid if expand else digest(descriptor)
             groups[key].append(uid)
         return list(groups.values())

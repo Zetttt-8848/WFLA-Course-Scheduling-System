@@ -128,7 +128,7 @@ def inspect_person(p,role):
 def admission(doc):
     need(isinstance(doc,dict),"输入必须为 campus-1 对象")
     need(not FORBIDDEN.intersection(doc),"初次导入不得自报事件或授课历史")
-    need(not (set(doc)-TOP-{"provenance","evidence","assumptions","counterfactual"}),
+    need(not (set(doc)-TOP-{"provenance","evidence","assumptions","counterfactual","seat_expansion"}),
          "学校配置存在不支持的字段")
     need(isinstance(doc.get("population"),dict) and
          set(doc["population"])<={"enrolled_count","confirmed","synthetic_count"},

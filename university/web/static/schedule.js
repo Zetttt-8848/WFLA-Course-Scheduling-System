@@ -165,6 +165,10 @@ export function section(k){
     ${facts([['班号',h(sec.id)],['授课教师',op?op.teachers.map(k=>personal('instructor',k)).join('、'):'—'],
       ['房间',op?.room?personal('room',op.room)+' · '+h(roomData?.building)+' · 物理容量 '+fmt(roomData?.capacity):'—'],
       ['分配 / 班额',held(sec)+' · 外部占用 '+fmt(sec.seats?.external)],
+      ...(d.stats?.seat_expansion?[
+        ['额外许可席位',fmt(d.stats.seat_expansion.by_section[k]??0)+' 席 · 全校已启用 '+
+           fmt(d.stats.seat_expansion.activated)+' / '+fmt(d.stats.seat_expansion.limit)]
+      ]:[]),
       ['预留',Object.entries(sec.reserves||{}).map(([k,v])=>h(k)+' '+fmt(v)).join('、')||'无已登记预留'],
       ['必需组件',join(course?.components)],['联选标识',h(sec.link)],['跨列课号',join(course?.aliases)],
       ['许可组合',h(op?.id)+' · 共 '+fmt(sec.choices)+' 个'],

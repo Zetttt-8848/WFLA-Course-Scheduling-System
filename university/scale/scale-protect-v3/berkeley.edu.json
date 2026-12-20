@@ -1,0 +1,1075 @@
+{
+  "arms": {
+    "delay": {
+      "manifest": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "1bc26d05d132957c2a51371a771d6debe9c15412d9c6ba44fb6d6f27a0cfd8f0",
+          "commit": "8f055af47ca6b59c905a1ef65cb9f3666a6101e7",
+          "dirty": false
+        },
+        "registration": {
+          "study": "scale-protect-v3",
+          "design": "dc8b6280a8d6b601fde06a24a52d727ee8fdbd3b77463884b8e583a780c144e2",
+          "manifest": {
+            "schema": "scale-roster-v1",
+            "evidence_type": "synthetic",
+            "school_id": "berkeley.edu",
+            "term": "2026-fall",
+            "scenario_id": "delay",
+            "split": "transfer",
+            "source_hash": "7341b895f6cef055f81b84b392d593d64452bacf19282bfdfeeea97a08114a68",
+            "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+            "N": 33070,
+            "K": null,
+            "actual_N": null,
+            "pass_95": null,
+            "input_hash": "bf0f7b25624d02c6a7cbf4dbe426e350a799df3aa99470867431232333bf54a2",
+            "demand_hash": "a22e41b6f8d106927608fdc28ddadbe6c89e4e9dd9d283e50200bd6334c005e7",
+            "limits": {
+              "search_seconds": 15,
+              "total_seconds": 45,
+              "memory_mib": 768,
+              "workers": 1
+            },
+            "seed": 260921
+          },
+          "source_hash": "eba77edde237f87fe9b5d1602193315c859aec8b4cfea908fd16f7958ebe5000",
+          "protected_hash": "5a7695ced02076b8d42c221c645a9e7e4fa336954d8c2bd4fb3d16547e61fa68"
+        }
+      },
+      "result": {
+        "started_utc": "2026-12-20T11:15:16.127242+00:00",
+        "log": {
+          "capacity": {
+            "max_K": 32568,
+            "compatible": 32568,
+            "by_band": {
+              "0": 8101,
+              "1": 7944,
+              "2": 8318,
+              "3": 8205
+            },
+            "full_sections": 1355,
+            "tail_segments": [
+              21,
+              14,
+              13,
+              0
+            ],
+            "places": 1426,
+            "seats": 24,
+            "can_stay_cool": 31974,
+            "forced_protected_peak": 594,
+            "protected": 32568
+          },
+          "personal": {
+            "required": {
+              "0": 8101,
+              "2": 8318,
+              "1": 7944,
+              "3": 8205
+            },
+            "reserved": {
+              "0": 338,
+              "1": 331,
+              "2": 347,
+              "3": 342
+            },
+            "usable_in_reserved": 32568,
+            "free_sections": 68,
+            "protected_upper": 32568,
+            "over_floor": 594
+          },
+          "status": "OPTIMAL",
+          "stages": [
+            {
+              "name": "joint_bound",
+              "status": "OPTIMAL",
+              "seconds": 0.0032647,
+              "budget": 6,
+              "branches": 8,
+              "conflicts": 0
+            }
+          ],
+          "groups": 98,
+          "compile_s": 0.05520560000149999,
+          "search_s": 0.0032647,
+          "objective_basis": "original audit identity only",
+          "K": 32568,
+          "protected_hot": 594,
+          "hot": 594,
+          "preferred": 30182,
+          "objective": 142478080626316,
+          "optimization_s": 0.060589300002902746
+        },
+        "timing": {
+          "prepare_s": 0.325301800010493,
+          "solve_decode_s": 0.6447126999992179,
+          "audit_s": 0.6694859999988694,
+          "total_s": 1.6395005000085803,
+          "peak_mib": 186.296875
+        },
+        "plan_hash": "48c124519198b9da9ae8a4198aaf4250bb1d8a8bccaa0a26bf2f26cb247d2806",
+        "audit_hash": "1cd533751dcbd60a131c1b1cb552eab554364422785112fa00a9ce3943a95c64",
+        "certificate": {
+          "pools": {
+            "core-all-0": 157,
+            "core-all-1": 169,
+            "lecture-0-0": 78,
+            "lecture-0-1": 85,
+            "lecture-1-0": 77,
+            "lecture-1-1": 82,
+            "lecture-2-0": 81,
+            "lecture-2-1": 86,
+            "lecture-3-0": 79,
+            "lecture-3-1": 86,
+            "elective-all-0": 335,
+            "elective-all-1": 317,
+            "lab-0-0": 163,
+            "lab-0-1": 176,
+            "lab-1-0": 161,
+            "lab-1-1": 171,
+            "lab-2-0": 168,
+            "lab-2-1": 180,
+            "lab-3-0": 164,
+            "lab-3-1": 179
+          },
+          "routes": [
+            [
+              0,
+              0,
+              2677,
+              0
+            ],
+            [
+              368,
+              0
+            ],
+            [
+              0,
+              2666,
+              0,
+              0
+            ],
+            [
+              345,
+              0
+            ],
+            [
+              89
+            ],
+            [
+              0,
+              0,
+              2756,
+              0
+            ],
+            [
+              0,
+              0,
+              2652,
+              0
+            ],
+            [],
+            [
+              0,
+              2756,
+              0,
+              0
+            ],
+            [
+              0,
+              202
+            ],
+            [
+              641,
+              0
+            ],
+            [
+              673,
+              0
+            ],
+            [
+              0,
+              0,
+              2740,
+              0
+            ],
+            [
+              0,
+              2712,
+              0,
+              0
+            ],
+            [
+              664,
+              0
+            ],
+            [
+              0,
+              240
+            ],
+            [
+              0,
+              241
+            ],
+            [
+              340,
+              0
+            ],
+            [
+              380,
+              0
+            ],
+            [
+              0,
+              589
+            ],
+            [
+              0,
+              236
+            ],
+            [
+              0,
+              609
+            ],
+            [
+              329,
+              0
+            ],
+            [
+              0,
+              2616,
+              0,
+              0
+            ],
+            [
+              654,
+              0
+            ],
+            [
+              89
+            ],
+            [
+              0,
+              673
+            ],
+            [
+              51
+            ],
+            [
+              0,
+              247
+            ],
+            [
+              358,
+              0
+            ],
+            [
+              0,
+              659
+            ],
+            [
+              77
+            ],
+            [
+              0,
+              248
+            ],
+            [
+              0,
+              226
+            ],
+            [
+              40
+            ],
+            [
+              60
+            ],
+            [
+              53
+            ],
+            [
+              369,
+              0
+            ],
+            [
+              371,
+              0
+            ],
+            [
+              0,
+              234
+            ],
+            [
+              48
+            ],
+            [
+              47
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              64
+            ],
+            [],
+            [],
+            [
+              66
+            ],
+            [
+              95
+            ],
+            [],
+            [
+              56
+            ],
+            [],
+            [],
+            [
+              83
+            ],
+            [],
+            [
+              110
+            ],
+            [],
+            [
+              69
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "summary": {
+          "school_id": "berkeley.edu",
+          "term": "2026-fall",
+          "scenario_id": "delay",
+          "evidence_type": "synthetic",
+          "N": 33070,
+          "K": 32568,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "transfer",
+            "modeled_labels": 109,
+            "assigned_demand_labels": 109,
+            "synthetic_memberships": 35152,
+            "double_major": 2082,
+            "strata": {
+              "first_time": {
+                "observed_2024": 6272,
+                "synthetic": 6272,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 2725,
+                "synthetic": 2725,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 24071,
+                "synthetic": 24071,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 2,
+                "synthetic": 2,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 31417,
+            "room_lab_seats_upper": 34224,
+            "K_upper": 33070,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 1.6395005000085803,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 2994,
+          "teachers": 1549,
+          "rooms": 1214,
+          "shared_teachers": 1549,
+          "shared_rooms": 1214,
+          "groups_below": 37,
+          "worst": {
+            "group": [
+              "major_year",
+              "berkeley.edu/p/99258454abdea0a0fe59",
+              "5"
+            ],
+            "N": 18,
+            "K": 16,
+            "threshold_met": false,
+            "reasons": {
+              "no_time_compatible_bundle": 2
+            }
+          },
+          "counts": {
+            "primary": 30182,
+            "no_time_compatible_bundle": 367,
+            "alternative": 2386,
+            "prerequisite": 135
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 30182,
+          "alternatives": 2386,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "normal",
+            "added_rooms": 0,
+            "added_seats": 0,
+            "delay": 10,
+            "K_before": 31974,
+            "eligible_upper": 32935,
+            "groups_before": 158,
+            "lab_floor": 0,
+            "primary_before": 29588,
+            "sections_before": 2940,
+            "rooms_before": 1187,
+            "teachers_before": 1518,
+            "original_ledger_hash": "9773348cc31c3893c5adc0ac432ff1386daf09b729f6d2cbfdcbcf3a6a5451cd",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 594,
+            "groups_improved": 476,
+            "groups_rescued": 121,
+            "sharp_minimum_rooms": false,
+            "group_hash": "87e8bdfecf958a4998153426b7f625969c6276bd80d74b63fbb5cdc37f22d3e7"
+          },
+          "comfort": {
+            "reconstructed": true,
+            "upper": 32568,
+            "service_proven": true,
+            "hot_floor": 594,
+            "hot_proven": true,
+            "protected_hot": 594,
+            "hot": 594,
+            "shortfall_before": 2.027604194352397,
+            "shortfall_after": 2.027604194352397,
+            "swaps": 0,
+            "swap_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "load_hash": "f54820ca0517f850e5554564428d00f9dc05089b08a7d1bdd6b7e839734a23be",
+            "restricted_upper": 32568,
+            "reached_restricted_upper": true,
+            "constrained_slots": {
+              "0": 338,
+              "1": 331,
+              "2": 347,
+              "3": 342
+            },
+            "prior_lost": 0
+          }
+        }
+      }
+    },
+    "combined": {
+      "manifest": {
+        "environment": {
+          "system": "Windows",
+          "os_release": "11",
+          "machine": "AMD64",
+          "logical_cpus": 18,
+          "python": "3.13.5",
+          "ortools": "9.15.6755",
+          "code_sha256": "1bc26d05d132957c2a51371a771d6debe9c15412d9c6ba44fb6d6f27a0cfd8f0",
+          "commit": "8f055af47ca6b59c905a1ef65cb9f3666a6101e7",
+          "dirty": false
+        },
+        "registration": {
+          "study": "scale-protect-v3",
+          "design": "dc8b6280a8d6b601fde06a24a52d727ee8fdbd3b77463884b8e583a780c144e2",
+          "manifest": {
+            "schema": "scale-roster-v1",
+            "evidence_type": "synthetic",
+            "school_id": "berkeley.edu",
+            "term": "2026-fall",
+            "scenario_id": "combined",
+            "split": "transfer",
+            "source_hash": "7341b895f6cef055f81b84b392d593d64452bacf19282bfdfeeea97a08114a68",
+            "design_hash": "5b7d8676cb954163dfb963ec957a5a19deb19c8e1a55ecde7b2726e97868d704",
+            "N": 33070,
+            "K": null,
+            "actual_N": null,
+            "pass_95": null,
+            "input_hash": "acc9ffced0835e4d743c6cec686ab09390ea9cfa2946186ea2f993c1f8f510b7",
+            "demand_hash": "a22e41b6f8d106927608fdc28ddadbe6c89e4e9dd9d283e50200bd6334c005e7",
+            "limits": {
+              "search_seconds": 15,
+              "total_seconds": 45,
+              "memory_mib": 768,
+              "workers": 1
+            },
+            "seed": 260921
+          },
+          "source_hash": "9ac4473f7b7d41b831cc154461002e8243afe676933c28c4e921c7cfa8b6f7f6",
+          "protected_hash": "f46203d996f0b19c9f6f340ea6a92dd38c48a107fd0b2233c84b9aac36cdd6db"
+        }
+      },
+      "result": {
+        "started_utc": "2026-12-20T11:15:20.416288+00:00",
+        "log": {
+          "capacity": {
+            "max_K": 31440,
+            "compatible": 32568,
+            "by_band": {
+              "0": 8101,
+              "1": 7944,
+              "2": 8318,
+              "3": 8205
+            },
+            "full_sections": 1355,
+            "tail_segments": [
+              21,
+              14,
+              13,
+              0
+            ],
+            "places": 1310,
+            "seats": 24,
+            "can_stay_cool": 31974,
+            "forced_protected_peak": 360,
+            "protected": 31440
+          },
+          "personal": {
+            "required": {
+              "0": 8088,
+              "2": 7320,
+              "1": 7944,
+              "3": 8088
+            },
+            "reserved": {
+              "0": 337,
+              "1": 331,
+              "2": 305,
+              "3": 337
+            },
+            "usable_in_reserved": 31440,
+            "free_sections": 0,
+            "protected_upper": 31440,
+            "over_floor": 360
+          },
+          "status": "OPTIMAL",
+          "stages": [
+            {
+              "name": "joint_bound",
+              "status": "OPTIMAL",
+              "seconds": 0.006203500000000001,
+              "budget": 6,
+              "branches": 32,
+              "conflicts": 1
+            }
+          ],
+          "groups": 104,
+          "compile_s": 0.049263900000369176,
+          "search_s": 0.006203500000000001,
+          "objective_basis": "original audit identity only",
+          "K": 31440,
+          "protected_hot": 360,
+          "hot": 360,
+          "preferred": 29213,
+          "objective": 137543330381404,
+          "optimization_s": 0.0573110999976052
+        },
+        "timing": {
+          "prepare_s": 0.3117103000113275,
+          "solve_decode_s": 0.668038699994213,
+          "audit_s": 0.654810499996529,
+          "total_s": 1.6345595000020694,
+          "peak_mib": 188.99609375
+        },
+        "plan_hash": "d4b4439dcdbc8084a6212993b206e6eee60d0e864222c125d01a279c9f8f2b71",
+        "audit_hash": "213afa765b0c47718519104efbd4d209d0e2bd29c368fd06f41ab003dc24b134",
+        "certificate": {
+          "pools": {
+            "core-all-0": 158,
+            "core-all-1": 158,
+            "lecture-0-0": 78,
+            "lecture-0-1": 84,
+            "lecture-1-0": 78,
+            "lecture-1-1": 82,
+            "lecture-2-0": 84,
+            "lecture-2-1": 64,
+            "lecture-3-0": 77,
+            "lecture-3-1": 86,
+            "elective-all-0": 311,
+            "elective-all-1": 319,
+            "lab-0-0": 162,
+            "lab-0-1": 175,
+            "lab-1-0": 161,
+            "lab-1-1": 170,
+            "lab-2-0": 173,
+            "lab-2-1": 132,
+            "lab-3-0": 159,
+            "lab-3-1": 178
+          },
+          "routes": [
+            [
+              0,
+              7,
+              2670,
+              0
+            ],
+            [
+              368,
+              0
+            ],
+            [
+              0,
+              2666,
+              0,
+              0
+            ],
+            [
+              345,
+              0
+            ],
+            [
+              89
+            ],
+            [
+              0,
+              20,
+              2736,
+              0
+            ],
+            [
+              0,
+              14,
+              2638,
+              0
+            ],
+            [],
+            [
+              0,
+              2752,
+              0,
+              0
+            ],
+            [
+              0,
+              202
+            ],
+            [
+              641,
+              0
+            ],
+            [
+              673,
+              0
+            ],
+            [
+              0,
+              432,
+              2108,
+              0
+            ],
+            [
+              0,
+              2712,
+              0,
+              0
+            ],
+            [
+              664,
+              0
+            ],
+            [
+              0,
+              240
+            ],
+            [
+              0,
+              196
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              380,
+              0
+            ],
+            [
+              0,
+              589
+            ],
+            [
+              0,
+              223
+            ],
+            [
+              0,
+              609
+            ],
+            [
+              329,
+              0
+            ],
+            [
+              0,
+              2616,
+              0,
+              0
+            ],
+            [
+              654,
+              0
+            ],
+            [
+              89
+            ],
+            [
+              0,
+              673
+            ],
+            [
+              51
+            ],
+            [
+              0,
+              247
+            ],
+            [
+              358,
+              0
+            ],
+            [
+              0,
+              659
+            ],
+            [
+              77
+            ],
+            [
+              0,
+              248
+            ],
+            [
+              0,
+              226
+            ],
+            [
+              40
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              369,
+              0
+            ],
+            [
+              371,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              48
+            ],
+            [
+              47
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              0
+            ],
+            [],
+            [],
+            [
+              66
+            ],
+            [
+              95
+            ],
+            [],
+            [
+              56
+            ],
+            [],
+            [],
+            [
+              83
+            ],
+            [],
+            [
+              0
+            ],
+            [],
+            [
+              45
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [],
+            [],
+            [
+              0,
+              0
+            ],
+            [],
+            [],
+            [],
+            [
+              19
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "summary": {
+          "school_id": "berkeley.edu",
+          "term": "2026-fall",
+          "scenario_id": "combined",
+          "evidence_type": "synthetic",
+          "N": 33070,
+          "K": 31440,
+          "threshold_met": true,
+          "pass_95": null,
+          "status": "synthetic_threshold",
+          "hard_violations": 0,
+          "coverage": {
+            "split": "transfer",
+            "modeled_labels": 109,
+            "assigned_demand_labels": 109,
+            "synthetic_memberships": 35152,
+            "double_major": 2082,
+            "strata": {
+              "first_time": {
+                "observed_2024": 6272,
+                "synthetic": 6272,
+                "delta": 0
+              },
+              "transfer_in": {
+                "observed_2024": 2725,
+                "synthetic": 2725,
+                "delta": 0
+              },
+              "continuing": {
+                "observed_2024": 24071,
+                "synthetic": 24071,
+                "delta": 0
+              },
+              "non_seeking": {
+                "observed_2024": 2,
+                "synthetic": 2,
+                "delta": 0
+              }
+            },
+            "actual_demands": null,
+            "actual_program_coverage": null,
+            "actual_staffing": null
+          },
+          "solver_status": "OPTIMAL",
+          "bounds": {
+            "target": 31417,
+            "room_lab_seats_upper": 31440,
+            "K_upper": 31440,
+            "below_95_proved_by_rooms": false,
+            "minimum_additional_lab_seats_lower_bound": 0,
+            "minimum_additional_lab_sections_lower_bound": 0,
+            "minimum_additional_lab_rooms_lower_bound": 0
+          },
+          "runtime_s": 1.6345595000020694,
+          "within_memory": true,
+          "within_time": true,
+          "sections": 2889,
+          "teachers": 1449,
+          "rooms": 1132,
+          "shared_teachers": 1449,
+          "shared_rooms": 1132,
+          "groups_below": 321,
+          "worst": {
+            "group": [
+              "major_year",
+              "berkeley.edu/p/854ecd3a0af4da99558a",
+              "5"
+            ],
+            "N": 18,
+            "K": 14,
+            "threshold_met": false,
+            "reasons": {
+              "compatible_not_selected": 3,
+              "no_time_compatible_bundle": 1
+            }
+          },
+          "counts": {
+            "primary": 29213,
+            "no_time_compatible_bundle": 367,
+            "alternative": 2227,
+            "compatible_not_selected": 1128,
+            "prerequisite": 135
+          },
+          "student_load_p95": 150,
+          "instructor_load_p95": 90,
+          "preferred": 29213,
+          "alternatives": 2227,
+          "changes": {
+            "study": "scale-redesign-v1",
+            "design": "49163d8d0a41dc6ad4eecab2bbee652f2d1eafb9d7659f6c0a332e6e964c181a",
+            "source": "lab_tight",
+            "added_rooms": 49,
+            "added_seats": 2352,
+            "delay": 10,
+            "K_before": 29088,
+            "eligible_upper": 32935,
+            "groups_before": 668,
+            "lab_floor": 49,
+            "primary_before": 29059,
+            "sections_before": 2669,
+            "rooms_before": 1044,
+            "teachers_before": 1335,
+            "original_ledger_hash": "a09322ad0ebb744ad898d4ac9f850c87f33a7ed79da76db88abb1124e026a390",
+            "old_load_student": 150,
+            "old_load_instructor": 90,
+            "lost": 0,
+            "newly_complete": 2352,
+            "groups_improved": 650,
+            "groups_rescued": 347,
+            "sharp_minimum_rooms": true,
+            "group_hash": "2ba2755ef787e8a4354361e97ae399adac298aa1b38e5368d62dd954927afda4"
+          },
+          "comfort": {
+            "reconstructed": true,
+            "upper": 31440,
+            "service_proven": true,
+            "hot_floor": 360,
+            "hot_proven": true,
+            "protected_hot": 360,
+            "hot": 360,
+            "shortfall_before": 100.79728349010516,
+            "shortfall_after": 100.79728349010516,
+            "swaps": 0,
+            "swap_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "load_hash": "04a84d69256f28e4c37402264e11ed6e5460153cd03f57922698ac09ca421b8c",
+            "restricted_upper": 31440,
+            "reached_restricted_upper": true,
+            "constrained_slots": {
+              "0": 337,
+              "1": 331,
+              "2": 305,
+              "3": 337
+            },
+            "prior_lost": 0
+          }
+        }
+      }
+    }
+  },
+  "digest": "3fe59e0aabd120e4b2ddb8089422956a0e77ded9c3a09340a37d103b656f66e4"
+}

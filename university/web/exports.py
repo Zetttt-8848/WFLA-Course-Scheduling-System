@@ -38,10 +38,14 @@ def workbook(d,c):
               ["需求哈希",m["demand_hash"]],["分配哈希",digest(c["plan"])],
               ["范围","含匿名逐人记录，仅限授权本机使用。强度来源按班次列出。空值代表未知或不适用。"]]
     groups=[["维度","标签","N","K","完整比例","样本算术线","未完整原因计数"]]
+    if "seat_expansion" in a:
+        overview.extend([["额外许可上限",a["seat_expansion"]["limit"]],["启用增量",a["seat_expansion"]["activated"]],
+                         ["授权来源",d["seat_expansion"]["source"]]])
     for g in a["groups"]:
         groups.append([g["axis"],join(g["labels"]),g["N"],g["K"],g["rate"],g["threshold_met"],
                        json.dumps(g["reasons"],ensure_ascii=False)])
-    sections=[["班号","课程","组件","选项","教师","房间","容量","外部占用","获配","强度","强度依据","有效授课次数"]]
+    sections=[["班号","课程","组件","选项","教师","房间","容量","外部占用","获配","强度","强度依据","有效授课次数",
+               "原容量选项","额外席位"]]
     classes=[["班号","课程","日期","开始","结束","房间","教师"]]
     def tm(v):
         return f"{v//60:02d}:{v%60:02d}"
@@ -54,7 +58,8 @@ def workbook(d,c):
         provider=join(v["teachers"])
         occ=a["occupancy"][k]
         sections.append([k,s["course"],s["component"],op,provider,v.get("room"),occ["capacity"],occ["external"],
-                         occ["assigned"],s["intensity"],s["intensity_source"],len(a["events"][k])])
+                         occ["assigned"],s["intensity"],s["intensity_source"],len(a["events"][k]),
+                         v.get("increase_from"),a.get("seat_expansion",{}).get("by_section",{}).get(k)])
         for day,start,end,*_ in a["events"][k]:
             classes.append([k,s["course"],day,tm(start),tm(end),v.get("room"),provider])
     occupants=[["学生","完整","学分","必修数","获必修","首选数","获准替代数","班号","未完整原因"]]

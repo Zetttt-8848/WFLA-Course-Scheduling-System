@@ -366,6 +366,18 @@ def _replay(doc,plan,manifest,affected):
             fail("reserved_seat",sec,secs=[sec])
         occupancy[sec]={"assigned":len(users),"external":s.get("occupied",0),"capacity":o["capacity"]}
 
+    approval={}
+    if "seat_expansion" in doc:
+        charges={}
+        for sid,used in catalogue.items():
+            if "increase_from" in used:
+                initial=next(v for v in sections[sid]["options"] if v["id"]==used["increase_from"])
+                charges[sid]=used["capacity"]-initial["capacity"]
+        amount=sum(charges.values())
+        budget=doc["seat_expansion"]["budget"]
+        if amount>budget:
+            fail("seat_expansion_budget","seat_expansion",secs=sorted(charges),detail=amount-budget)
+        approval=dict(limit=budget,activated=amount,by_section=charges)
     pools={}
     for group in doc.get("seat_pools",[]):
         members=group["sections"]
@@ -393,6 +405,7 @@ def _replay(doc,plan,manifest,affected):
             "outcomes":outcomes,"groups":group_counts(people,outcomes,affected),
             "occupancy":occupancy, "events":events, "taught":{k:sorted(v) for k,v in taught.items()},
             **({"seat_pools":pools} if pools else {}),
+            **({"seat_expansion":approval} if approval else {}),
             "required":must,"required_met":earned,"required_rate":earned/must if must else None,
             "first_choices":primary,"approved_alternatives":alt,"choice_total":total,
             "primary_rate":primary/total if total else None,"alternative_rate":alt/total if total else None,

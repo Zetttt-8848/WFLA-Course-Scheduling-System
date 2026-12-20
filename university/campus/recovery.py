@@ -121,10 +121,12 @@ def _limits(event):
 
 
 def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage",service_first=False,
-           retain=False,match_before=False):
+           retain=False,match_before=False,entry_guard=False):
     """The three methods all start from the same plan and receive their own fixed budget."""
     start=monotonic()
     context=impact(doc,plan,event)
+    if entry_guard and (not service_first or not context["entrants"]):
+        raise Invalid("The entry guard requires a new demand roster and service thresholds")
     changed=context["changed"]
     # Lock the expanded roster before running any allocation method.
     manifest=freeze(changed,variant=variant)
@@ -157,7 +159,7 @@ def repair(doc,plan,event,*,strategies=None,variant="development",mode="coverage
             b=execute(changed,mode=mode,variant=variant,manifest=manifest,before=plan,
                       affected=context["affected"],locked_people=locked,fixed=fixed,
                       preserve=context["intact"],seconds_left=budget,change_ceiling=ceiling,retain=retain,
-                      match_before=match_before)
+                      match_before=match_before,entrant_target=context["entrants"] if entry_guard else ())
         elapsed=monotonic()-clock+shared_time
         b["change"]=changes(context,event,b,old_loads,limits,elapsed)
         if service_first:

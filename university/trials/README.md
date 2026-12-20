@@ -76,3 +76,9 @@ python -m university.trials.archive --split development --from-runs output/new-p
 加验新增者仅在 Caltech 与 Cornell 的轻度事件转为通过。每个事件的新增获配人数与原始 global 相同。增益来自满足变动等联合条件，不能解读为更多新人获配。相对上一版偏重总体的修复，Cornell、UCLA、USC 分别回到 2/2、2/3、1/2。每个新增者均留在分母，绝大部分事件仍不能同时保障新人。
 
 运行 `python -m university.trials.readiness report` 重建原始名册、探针可同时成立的证据及新增者，导出 output/research/readiness.xlsx。重跑命令为 `python -m university.trials.readiness run --out output/repeat-readiness`，在干净的冻结版运行，保留原证据。
+
+### 席位不足和时段冲突
+
+`python -m university.trials.intake verify` 按原预置表逐人复核需求和解，重构[上界证明](intake.json)。`python -m university.trials.intake report` 生成 intake-bounds.xlsx。固定既有完整者，按可用课包、互斥开班与独立组件池分别计算上界。人数缺口只对互不重叠的人群相加。不同组件池增加的席位可重复服务同一人。
+
+在 8f055af 的 123 个合成单元中，已获配的总人数和新增人数均与对应上界相等。轻、中、重分别有 17、39、41 校在不增资源时无法让新增组达到 95%。即便放开原申报名额至所在教室的物理容量，分别仍有 2、19、37 校至少一项人数上界不足。其他单元还要检验同时开班、个体兼容性和改动上限。另行[登记资源对照](expansion.json)，原条件的结论不变。

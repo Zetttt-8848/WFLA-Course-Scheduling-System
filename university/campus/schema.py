@@ -104,6 +104,10 @@ def _validate(doc):
     teachers=_index(doc["teachers"],"teachers")
     courses=_index(doc["courses"],"courses")
     sections=_index(doc["sections"],"sections")
+    grant=doc.get("seat_expansion")
+    if "seat_expansion" in doc:
+        check(isinstance(grant,dict) and number(grant.get("budget")) and token(grant.get("source"))
+              and set(grant)=={"budget","source"},"Seat expansion needs an explicit budget and authority")
     for group in _index(doc.get("seat_pools",[]),"seat pools").values():
         check(tokens(group["sections"],empty=False) and set(group["sections"])<=sections.keys(),
               "Unknown or repeated shared-capacity section")
@@ -197,6 +201,14 @@ def _validate(doc):
         for o in options.values():
             check(number(o["capacity"],1) and tokens(o["teachers"],empty=False)
                   and set(o["teachers"])<=set(teachers),"Unknown instructor or capacity")
+            if "increase_from" in o:
+                base=options.get(o["increase_from"])
+                check(grant and base and "increase_from" not in base and number(base.get("capacity"),1) and
+                      base["capacity"]<o["capacity"],"Capacity increment without authorization or valid original")
+                ignored={"id","increase_from","capacity"}
+                check({k:v for k,v in o.items() if k not in ignored}==
+                      {k:v for k,v in base.items() if k not in ignored},
+                      "A budgeted capacity option cannot change the teaching arrangement")
             if s.get("status")=="async":
                 check(o.get("room") is None and o.get("pattern") is None and number(s.get("async_minutes"),1)
                       and s.get("async_confirmed") is True, "Async needs positive workload and confirmation")

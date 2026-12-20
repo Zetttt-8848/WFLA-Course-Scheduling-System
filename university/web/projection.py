@@ -29,6 +29,8 @@ def outcomes(c):
                 status=s.get("status"),log=indices(c["log"],FLAGS),limits=m["limits"],seed=m["seed"])
     if a:
         result.update(indices(a,SCALARS))
+        if "seat_expansion" in a:
+            result["seat_expansion"]=a["seat_expansion"]
         result.update(groups_below=sum(not g["threshold_met"] for g in a["groups"]),worst=a["groups"][0]
                        if a["groups"] else None)
         if c["loads"]:

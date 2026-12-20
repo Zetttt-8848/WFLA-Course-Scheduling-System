@@ -51,6 +51,10 @@ from .policies import boston
 from .census.faculty_detail.extension import dplan
 from .census.faculty_detail.extension import mit_classes
 from .catalogs.pathways.michigan import records as michigan
+from .policies import michigan as michigan_classes
+from .catalogs.pathways.departments import records as department_plans
+from .census.faculty_detail.extension import sections as class_statistics
+from .trials import intake
 from .census.faculty_detail.extension import illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas, penn
 
 BASE = Path(__file__).resolve().parent
@@ -233,7 +237,8 @@ def records():
     for raw in yale_catalog():
         yield row(**raw)
     for module in (illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas, penn, ucla_profile, departments,
-                   dartmouth, brown, chicago, georgetown, scale_balance, boston, dplan, mit_classes, michigan):
+                   dartmouth, brown, chicago, georgetown, scale_balance, boston, dplan, mit_classes, michigan,
+                   michigan_classes, department_plans, class_statistics, intake):
         for raw in module.progress_rows():
             yield row(**raw)
     # The target population is a research question, never a synthetic denominator.

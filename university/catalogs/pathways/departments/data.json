@@ -1,0 +1,3025 @@
+{
+  "schema": "departments-partial-paths-v1",
+  "schools": {
+    "harvard.edu": {
+      "sources": {
+        "requirements": {
+          "url": "https://csadvising.seas.harvard.edu/concentration/requirements/",
+          "sha256": "8be67af1f32265fac106ff7bad8918396528b21ae357b6f351a52b0891f12fde",
+          "accessed": "2026-12-20",
+          "edition": null
+        },
+        "samples": {
+          "url": "https://csadvising.seas.harvard.edu/concentration/courses/sample-schedule/",
+          "sha256": "2ff85b5cb6599ec5f831e107bd55770ab920946217e15fdc09fbe898c92ce94f",
+          "accessed": "2026-12-20",
+          "edition": "Fall 2021 requirements"
+        }
+      },
+      "programs": [
+        {
+          "program_id": "harvard.edu/p/034dc6e0a5e354c75829",
+          "name": "Computer Science",
+          "degree": "B.A.",
+          "unit_ids": [
+            "harvard.edu/u/2e90b22beed13c4a5b63"
+          ]
+        }
+      ],
+      "rules": {
+        "sources": [
+          "requirements",
+          "samples"
+        ],
+        "summary_columns": [
+          "basic",
+          "honors",
+          "joint",
+          "MBB"
+        ],
+        "math_count_range": [
+          2,
+          5
+        ],
+        "early_calculus_range": [
+          0,
+          3
+        ],
+        "linear_algebra": 1,
+        "probability": 1,
+        "cs_core_counts": [
+          9,
+          11,
+          8,
+          8
+        ],
+        "programming": 2,
+        "formal_reasoning": 3,
+        "discrete_math_or_placement": 1,
+        "computational_limitations": 1,
+        "systems": 1,
+        "computation_and_world": 1,
+        "algorithms": [
+          1,
+          null,
+          1,
+          null
+        ],
+        "intermediate_algorithms": [
+          null,
+          1,
+          null,
+          1
+        ],
+        "ai": [
+          null,
+          1,
+          null,
+          1
+        ],
+        "advanced_cs": [
+          4,
+          5,
+          4,
+          4
+        ],
+        "advanced_cs_substitution": {
+          "plans": [
+            "joint",
+            "MBB"
+          ],
+          "advanced": 3,
+          "additional": "CS 91r"
+        },
+        "harvard_cs_numbered": [
+          5,
+          6,
+          5,
+          5
+        ],
+        "thesis": [
+          null,
+          "optional_except_high_or_highest",
+          "required",
+          "required"
+        ],
+        "sample_requirements_from": "Fall 2021",
+        "overlaps_possible": true
+      },
+      "samples": [
+        {
+          "table": 1,
+          "track": "basic",
+          "rows": [
+            {
+              "row": 2,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "Math Ma"
+              ],
+              "requirements": [
+                "Calculus",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 3,
+              "year": 1,
+              "season": "spring",
+              "semester": 2,
+              "one_of": [
+                "Math Mb"
+              ],
+              "requirements": [
+                "Calculus",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 4,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "Math 1b"
+              ],
+              "requirements": [
+                "Calculus",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 5,
+              "year": 2,
+              "season": "spring",
+              "semester": 4,
+              "one_of": [
+                "Math 21b"
+              ],
+              "requirements": [
+                "Linear Algebra",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 6,
+              "year": 3,
+              "season": "fall",
+              "semester": 5,
+              "one_of": [
+                "Stat 110"
+              ],
+              "requirements": [
+                "Probability",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 7,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "CS 50"
+              ],
+              "requirements": [
+                "Programming 1",
+                null
+              ],
+              "advanced": false,
+              "grading_note": "P/F or Sat/Unsat OK"
+            },
+            {
+              "row": 8,
+              "year": 3,
+              "season": "fall",
+              "semester": 5,
+              "one_of": [
+                "CS 51"
+              ],
+              "requirements": [
+                "Programming 2",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 9,
+              "year": 2,
+              "season": "spring",
+              "semester": 4,
+              "one_of": [
+                "CS 20"
+              ],
+              "requirements": [
+                "Formal Reasoning (Discrete Math)",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 10,
+              "year": 3,
+              "season": "fall",
+              "semester": 5,
+              "one_of": [
+                "CS 1200"
+              ],
+              "requirements": [
+                "Formal Reasoning (Computational Limitations)",
+                "Formal Reasoning (Algorithms)"
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 11,
+              "year": 4,
+              "season": "spring",
+              "semester": 8,
+              "one_of": [
+                "CS 1520"
+              ],
+              "requirements": [
+                "Formal Reasoning",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 12,
+              "year": 3,
+              "season": "spring",
+              "semester": 6,
+              "one_of": [
+                "CS 61"
+              ],
+              "requirements": [
+                "Systems",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 13,
+              "year": 4,
+              "season": "fall",
+              "semester": 7,
+              "one_of": [
+                "CS 1820"
+              ],
+              "requirements": [
+                "Computation and the World",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 14,
+              "year": 4,
+              "season": "spring",
+              "semester": 8,
+              "one_of": [
+                "CS 1910"
+              ],
+              "requirements": [
+                null,
+                null
+              ],
+              "advanced": true,
+              "grading_note": "P/F OK"
+            },
+            {
+              "row": 15,
+              "year": 1,
+              "season": "spring",
+              "semester": 2,
+              "one_of": [
+                "CS 1"
+              ],
+              "requirements": [
+                null,
+                null
+              ],
+              "advanced": false,
+              "grading_note": "P/F OK"
+            }
+          ]
+        },
+        {
+          "table": 2,
+          "track": "honors",
+          "rows": [
+            {
+              "row": 2,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "Math 1a"
+              ],
+              "requirements": [
+                "Calculus",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 3,
+              "year": 1,
+              "season": "spring",
+              "semester": 2,
+              "one_of": [
+                "Math 1b"
+              ],
+              "requirements": [
+                "Calculus",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 4,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "Math 21b"
+              ],
+              "requirements": [
+                "Linear Algebra",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 5,
+              "year": 3,
+              "season": "fall",
+              "semester": 5,
+              "one_of": [
+                "Stat 110"
+              ],
+              "requirements": [
+                "Probability",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 6,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "CS 50"
+              ],
+              "requirements": [
+                "Programming 1",
+                null
+              ],
+              "advanced": false,
+              "grading_note": "Sat/Unsat or P/F OK"
+            },
+            {
+              "row": 7,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "CS 51"
+              ],
+              "requirements": [
+                "Programming 2",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 8,
+              "year": 2,
+              "season": "spring",
+              "semester": 4,
+              "one_of": [
+                "CS 20"
+              ],
+              "requirements": [
+                "Formal Reasoning (Discrete Math)",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 9,
+              "year": 3,
+              "season": "fall",
+              "semester": 5,
+              "one_of": [
+                "CS 1200"
+              ],
+              "requirements": [
+                "Formal Reasoning (Computational Limitations)",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 10,
+              "year": 3,
+              "season": "spring",
+              "semester": 6,
+              "one_of": [
+                "CS 1240"
+              ],
+              "requirements": [
+                "Formal Reasoning (Intermediate Algorithms)",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 11,
+              "year": 1,
+              "season": "spring",
+              "semester": 2,
+              "one_of": [
+                "CS 61"
+              ],
+              "requirements": [
+                "Systems",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 12,
+              "year": 4,
+              "season": "fall",
+              "semester": 7,
+              "one_of": [
+                "CS 1260"
+              ],
+              "requirements": [
+                "Computation and the World",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 13,
+              "year": 4,
+              "season": "spring",
+              "semester": 8,
+              "one_of": [
+                "CS 1810"
+              ],
+              "requirements": [
+                "Artificial Intelligence",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 14,
+              "year": 4,
+              "season": "fall",
+              "semester": 7,
+              "one_of": [
+                "CS 1050"
+              ],
+              "requirements": [
+                null,
+                null
+              ],
+              "advanced": true,
+              "grading_note": "P/F OK"
+            },
+            {
+              "row": 15,
+              "year": 3,
+              "season": "spring",
+              "semester": 6,
+              "one_of": [
+                "AM 120"
+              ],
+              "requirements": [
+                null,
+                null
+              ],
+              "advanced": false,
+              "grading_note": "P/F OK"
+            },
+            {
+              "row": 16,
+              "year": 2,
+              "season": "spring",
+              "semester": 4,
+              "one_of": [
+                "ES 50"
+              ],
+              "requirements": [
+                null,
+                null
+              ],
+              "advanced": false,
+              "grading_note": "P/F OK"
+            }
+          ]
+        },
+        {
+          "table": 3,
+          "track": "joint",
+          "rows": [
+            {
+              "row": 2,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "Math 21b"
+              ],
+              "requirements": [
+                "Linear Algebra",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 3,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "Stat 110"
+              ],
+              "requirements": [
+                "Probability",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 4,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "CS 50"
+              ],
+              "requirements": [
+                "Programming 1",
+                null
+              ],
+              "advanced": false,
+              "grading_note": "Sat/Unsat or P/F OK"
+            },
+            {
+              "row": 5,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "CS 51"
+              ],
+              "requirements": [
+                "Programming 2",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 6,
+              "year": 1,
+              "season": "spring",
+              "semester": 2,
+              "one_of": [
+                "CS 20"
+              ],
+              "requirements": [
+                "Formal Reasoning (Discrete Math)",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 7,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "CS 1200"
+              ],
+              "requirements": [
+                "Formal Reasoning (Computational Limitations)",
+                "Formal Reasoning (Algorithms)"
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 8,
+              "year": 2,
+              "season": "spring",
+              "semester": 4,
+              "one_of": [
+                "CS 1240"
+              ],
+              "requirements": [
+                "Formal Reasoning",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 9,
+              "year": 3,
+              "season": "spring",
+              "semester": 6,
+              "one_of": [
+                "CS 61"
+              ],
+              "requirements": [
+                "Systems",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 10,
+              "year": 3,
+              "season": "spring",
+              "semester": 6,
+              "one_of": [
+                "CS 1750"
+              ],
+              "requirements": [
+                "Computation and the World",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 11,
+              "year": 4,
+              "season": "fall",
+              "semester": 7,
+              "one_of": [
+                "CS 91r"
+              ],
+              "requirements": [
+                null,
+                null
+              ],
+              "advanced": true,
+              "grading_note": "P/F OK"
+            }
+          ]
+        },
+        {
+          "table": 4,
+          "track": "joint",
+          "rows": [
+            {
+              "row": 2,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "Math 55a"
+              ],
+              "requirements": [
+                "Linear Algebra",
+                "(self-studies discrete math)"
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 3,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "Stat 110"
+              ],
+              "requirements": [
+                "Probability",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 4,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "CS 50",
+                "CS 51"
+              ],
+              "requirements": [
+                "Programming 1 or 2",
+                null
+              ],
+              "advanced": false,
+              "grading_note": "Sat/Unsat or P/F for CS50 OK"
+            },
+            {
+              "row": 5,
+              "year": 3,
+              "season": "spring",
+              "semester": 6,
+              "one_of": [
+                "CS 61"
+              ],
+              "requirements": [
+                "Programming 2",
+                "Systems"
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 6,
+              "year": 2,
+              "season": "spring",
+              "semester": 4,
+              "one_of": [
+                "CS 1360"
+              ],
+              "requirements": [
+                "Formal Reasoning",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 7,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "CS 1210"
+              ],
+              "requirements": [
+                "Formal Reasoning (Computational Limitations)",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 8,
+              "year": 1,
+              "season": "spring",
+              "semester": 2,
+              "one_of": [
+                "CS 1240"
+              ],
+              "requirements": [
+                "Formal Reasoning (Algorithms)",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 9,
+              "year": 3,
+              "season": "fall",
+              "semester": 5,
+              "one_of": [
+                "CS 1260"
+              ],
+              "requirements": [
+                "Computation and the World",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 10,
+              "year": 3,
+              "season": "fall",
+              "semester": 5,
+              "one_of": [
+                "CS 1251"
+              ],
+              "requirements": [
+                null,
+                null
+              ],
+              "advanced": true,
+              "grading_note": "P/F OK"
+            },
+            {
+              "row": 11,
+              "year": 4,
+              "season": "fall",
+              "semester": 7,
+              "one_of": [
+                "CS 91r"
+              ],
+              "requirements": [
+                null,
+                null
+              ],
+              "advanced": true,
+              "grading_note": "P/F OK"
+            }
+          ]
+        },
+        {
+          "table": 5,
+          "track": "MBB",
+          "rows": [
+            {
+              "row": 2,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "Math 21b"
+              ],
+              "requirements": [
+                "Linear Algebra",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 3,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "Stat 110"
+              ],
+              "requirements": [
+                "Probability",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 4,
+              "year": 1,
+              "season": "fall",
+              "semester": 1,
+              "one_of": [
+                "CS 50"
+              ],
+              "requirements": [
+                "Programming 1",
+                null
+              ],
+              "advanced": false,
+              "grading_note": "Sat/Unsat or P/F OK"
+            },
+            {
+              "row": 5,
+              "year": 3,
+              "season": "fall",
+              "semester": 5,
+              "one_of": [
+                "CS 51"
+              ],
+              "requirements": [
+                "Programming 2",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 6,
+              "year": 1,
+              "season": "spring",
+              "semester": 2,
+              "one_of": [
+                "CS 20"
+              ],
+              "requirements": [
+                "Formal Reasoning (Discrete Math)",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 7,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "CS 1200"
+              ],
+              "requirements": [
+                "Formal Reasoning (Computational Limitations)",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 8,
+              "year": 2,
+              "season": "spring",
+              "semester": 4,
+              "one_of": [
+                "CS 1240"
+              ],
+              "requirements": [
+                "Formal Reasoning (Intermediate Algorithms)",
+                null
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 9,
+              "year": 2,
+              "season": "spring",
+              "semester": 4,
+              "one_of": [
+                "CS 61"
+              ],
+              "requirements": [
+                "Systems",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 10,
+              "year": 4,
+              "season": "fall",
+              "semester": 7,
+              "one_of": [
+                "CS 1820"
+              ],
+              "requirements": [
+                "Computation and the World",
+                "Artificial Intelligence"
+              ],
+              "advanced": true,
+              "grading_note": null
+            },
+            {
+              "row": 11,
+              "year": 2,
+              "season": "fall",
+              "semester": 3,
+              "one_of": [
+                "Neuro 80"
+              ],
+              "requirements": [
+                "Neuro 80",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 12,
+              "year": 3,
+              "season": "spring",
+              "semester": 6,
+              "one_of": [
+                "PSY 1401"
+              ],
+              "requirements": [
+                "Approved Bio/Psych Course",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 13,
+              "year": 3,
+              "season": "spring",
+              "semester": 6,
+              "one_of": [
+                "MBB 980x"
+              ],
+              "requirements": [
+                "Approved MBB Junior Tutorial",
+                null
+              ],
+              "advanced": false,
+              "grading_note": null
+            },
+            {
+              "row": 14,
+              "year": 4,
+              "season": "fall",
+              "semester": 7,
+              "one_of": [
+                "CS 91r"
+              ],
+              "requirements": [
+                "Elective",
+                null
+              ],
+              "advanced": true,
+              "grading_note": "P/F OK"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "directory": 50,
+        "linked_directory_ids": 1,
+        "modeled_programs": null,
+        "tested_programs": null,
+        "grids": 5,
+        "course_slots": 62,
+        "distinct_codes": 30,
+        "explicit_alternatives": 1,
+        "plans_all_four_years": 5
+      }
+    },
+    "duke.edu": {
+      "sources": {
+        "bs": {
+          "url": "https://cs.duke.edu/undergraduate/degrees/BS",
+          "sha256": "83b550873992a1ecace7ef40b8cb04e8ed386e3efdd0b8801fa391e2d9a47e73",
+          "accessed": "2026-12-20",
+          "edition": "from Fall 2026"
+        },
+        "ab": {
+          "url": "https://cs.duke.edu/undergraduate/degrees/BA",
+          "sha256": "9277ababdf37d2d78cc0f06cdb6ba906b073a1e8e3d8042612e787b80dd6e0ef",
+          "accessed": "2026-12-20",
+          "edition": "from Fall 2026"
+        },
+        "legacy_bs": {
+          "url": "https://cs.duke.edu/undergraduate/degrees/archived_BS",
+          "sha256": "9e2d3887f97d5553e4481a1685fa18ae0e107755595fd3aeb5e2acdd114a0122",
+          "accessed": "2026-12-20",
+          "edition": "2019 to pre-Fall 2026"
+        },
+        "legacy_ab": {
+          "url": "https://cs.duke.edu/undergraduate/degrees/archived_BA",
+          "sha256": "c1df17d101f41febb87451f1cfb19f4b2dfa409d6f362e307ea87b1fa430be74",
+          "accessed": "2026-12-20",
+          "edition": "2019 to pre-Fall 2026"
+        },
+        "numbering": {
+          "url": "https://registrar.duke.edu/registration/overview/",
+          "sha256": "50f0de31e852c08b9075010cf2c297b59f80d945f07ed99029ad5f32a2c7794f",
+          "accessed": "2026-12-20",
+          "edition": null
+        },
+        "sections": {
+          "url": "https://cs.duke.edu/classes/2026-fall",
+          "sha256": "2aa5cab139842e6f52565d98d400c6ad43495e6ca461069b327e9f91db106833",
+          "accessed": "2026-12-20",
+          "edition": "Fall 2026"
+        }
+      },
+      "programs": [
+        {
+          "program_id": "duke.edu/p/1a75402bf9d9cf1f1da3",
+          "name": "Computer Science",
+          "degree": "B.A. / B.S.",
+          "unit_ids": [
+            "duke.edu/u/b7f7de9d98e157cec521",
+            "duke.edu/u/df704b1c9e153e7d6feb"
+          ]
+        }
+      ],
+      "rules": {
+        "sources": [
+          "bs",
+          "ab",
+          "legacy_bs",
+          "legacy_ab",
+          "numbering"
+        ],
+        "numbering": {
+          "subject_scope": "COMPSCI",
+          "undeclared_undergrad": [
+            0,
+            499
+          ],
+          "declared_undergrad": [
+            0,
+            699
+          ],
+          "graduate_open_to_advanced": [
+            500,
+            699
+          ],
+          "graduate_only": [
+            700,
+            999
+          ],
+          "dean_exceptions_possible": true,
+          "suffixes": {
+            "A": "away",
+            "L": "lab_experience",
+            "D": "discussion",
+            "CN": "constellation",
+            "S": "seminar"
+          }
+        },
+        "legacy": {
+          "matriculated_from_year": 2019,
+          "before": "Fall 2026",
+          "intro_examples": [
+            "COMPSCI 101L",
+            "COMPSCI 116"
+          ],
+          "ab_bs_core_subset": [
+            [
+              "COMPSCI 201"
+            ],
+            [
+              "COMPSCI 230",
+              "COMPSCI 231D",
+              "COMPSCI 232"
+            ],
+            [
+              "COMPSCI 210D",
+              "COMPSCI 250D"
+            ],
+            [
+              "COMPSCI 330"
+            ]
+          ],
+          "optional_bs_concentrations": [
+            "Software Systems",
+            "Data Science",
+            "AI and ML"
+          ]
+        },
+        "revised": {
+          "matriculated_from": "Fall 2026",
+          "degree_units_min": 34,
+          "intro_one_or_equivalent": [
+            "COMPSCI 101L",
+            "COMPSCI 102L",
+            "COMPSCI 116"
+          ],
+          "waive_intro_101_if_completed": "COMPSCI 201",
+          "math_one_bundle_or_equivalent": [
+            [
+              "MATH 111L",
+              "MATH 112L"
+            ],
+            [
+              "MATH 21",
+              "MATH 22"
+            ]
+          ],
+          "shared_core_one_per_group": [
+            [
+              "COMPSCI 201"
+            ],
+            [
+              "COMPSCI 230",
+              "COMPSCI 231D",
+              "COMPSCI 232"
+            ],
+            [
+              "COMPSCI 210D",
+              "COMPSCI 250D"
+            ],
+            [
+              "COMPSCI 330"
+            ]
+          ],
+          "systems_one_of": [
+            "COMPSCI 310",
+            "COMPSCI 510",
+            "COMPSCI 316",
+            "COMPSCI 516",
+            "COMPSCI 345",
+            "COMPSCI 350L",
+            "COMPSCI 550",
+            "COMPSCI 351",
+            "COMPSCI 581",
+            "COMPSCI 356",
+            "COMPSCI 514",
+            "COMPSCI 512"
+          ],
+          "electives_min_level": 200,
+          "social_or_policy_elective_max": 1,
+          "AB": {
+            "major_units_min": 11,
+            "ai_one_of": [
+              "COMPSCI 270",
+              "COMPSCI 372"
+            ],
+            "electives": 2,
+            "independent_study_max": 2
+          },
+          "BS": {
+            "major_units_min": 15,
+            "electives": 4,
+            "independent_study_max": 2,
+            "math_stats_options": [
+              "STA 230/MATH 230",
+              "STA 230S/MATH 230S",
+              "STA 231/MATH 340",
+              "MATH 231",
+              "STA 240L"
+            ],
+            "ai_core": "COMPSCI 270",
+            "ai_core_alternative_one_per_group": [
+              [
+                "MATH 202",
+                "MATH 212",
+                "MATH 219"
+              ],
+              [
+                "MATH 216",
+                "MATH 218",
+                "MATH 221"
+              ]
+            ],
+            "ai_another_one_of": [
+              "COMPSCI 370",
+              "COMPSCI 570",
+              "COMPSCI 371",
+              "COMPSCI 671",
+              "COMPSCI 372",
+              "COMPSCI 526",
+              "COMPSCI 527",
+              "COMPSCI 575",
+              "COMPSCI 590"
+            ],
+            "special_topic_only": {
+              "COMPSCI 590": {
+                "term": "Spring 2027",
+                "topic": "ML for Healthcare"
+              }
+            },
+            "discrete_substitutions_before": "Fall 2027"
+          }
+        }
+      },
+      "sections": [
+        {
+          "paragraph": 1,
+          "code": "COMPSCI 94",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "special_0_99",
+          "meeting": {
+            "days": "TR",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "LSRC D106"
+          }
+        },
+        {
+          "paragraph": 2,
+          "code": "COMPSCI 101L",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "L",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "TR",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "Bryan Center Griffith Theater"
+          }
+        },
+        {
+          "paragraph": 3,
+          "code": "COMPSCI 174CN",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": "CN",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "Perkins LINK 071 (Classroom 5)"
+          }
+        },
+        {
+          "paragraph": 4,
+          "code": "COMPSCI 178A",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": "A",
+          "numbering": "undergraduate",
+          "meeting": null
+        },
+        {
+          "paragraph": 5,
+          "code": "COMPSCI 201",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "Bryan Center Griffith Theater"
+          }
+        },
+        {
+          "paragraph": 6,
+          "code": "COMPSCI 210D",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "D",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "WF",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "French Science 2231"
+          }
+        },
+        {
+          "paragraph": 7,
+          "code": "COMPSCI 226",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "TR",
+            "start": "08:30",
+            "end": "09:45",
+            "room": "FITZPATRICK SCHICIANO B 1466"
+          }
+        },
+        {
+          "paragraph": 8,
+          "code": "COMPSCI 231D",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "D",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Gross Hall 107"
+          }
+        },
+        {
+          "paragraph": 9,
+          "code": "COMPSCI 232",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "WF",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Physics 130"
+          }
+        },
+        {
+          "paragraph": 10,
+          "code": "COMPSCI 240",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "French Science 4233"
+          }
+        },
+        {
+          "paragraph": 11,
+          "code": "COMPSCI 247S",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": "S",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "T",
+            "start": "15:05",
+            "end": "17:35",
+            "room": "Perkins LINK 060 (Classroom 1)"
+          }
+        },
+        {
+          "paragraph": 12,
+          "code": "COMPSCI 250D",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "D",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MWF",
+            "start": "08:45",
+            "end": "09:35",
+            "room": "Bryan Center Griffith Theater"
+          }
+        },
+        {
+          "paragraph": 13,
+          "code": "COMPSCI 265S",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": "S",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "LSRC D243"
+          }
+        },
+        {
+          "paragraph": 14,
+          "code": "COMPSCI 270L",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "L",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Old Chemistry 119"
+          }
+        },
+        {
+          "paragraph": 15,
+          "code": "COMPSCI 310",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "WF",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "Biological Sciences 111"
+          }
+        },
+        {
+          "paragraph": 16,
+          "code": "COMPSCI 316D",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "D",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Bryan Center Griffith Theater"
+          }
+        },
+        {
+          "paragraph": 17,
+          "code": "COMPSCI 321",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "TR",
+            "start": "16:40",
+            "end": "17:55",
+            "room": "LSRC D106"
+          }
+        },
+        {
+          "paragraph": 18,
+          "code": "COMPSCI 323",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "16:40",
+            "end": "17:55",
+            "room": "French Science 2231"
+          }
+        },
+        {
+          "paragraph": 19,
+          "code": "COMPSCI 330",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "Social Sciences 139"
+          }
+        },
+        {
+          "paragraph": 20,
+          "code": "COMPSCI 350L",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "L",
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Wilkinson 130"
+          }
+        },
+        {
+          "paragraph": 21,
+          "code": "COMPSCI 354",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "WF",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Hudson Hall 216"
+          }
+        },
+        {
+          "paragraph": 22,
+          "code": "COMPSCI 356",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "Hudson Hall 212"
+          }
+        },
+        {
+          "paragraph": 23,
+          "code": "COMPSCI 362",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "08:30",
+            "end": "09:45",
+            "room": "Nanaline Duke 147"
+          }
+        },
+        {
+          "paragraph": 24,
+          "code": "COMPSCI 364",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "WF",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "LSRC A247"
+          }
+        },
+        {
+          "paragraph": 25,
+          "code": "COMPSCI 371",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "TR",
+            "start": "11:45",
+            "end": "13:00",
+            "room": "French Science 2231"
+          }
+        },
+        {
+          "paragraph": 26,
+          "code": "COMPSCI 372",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "Teer 203"
+          }
+        },
+        {
+          "paragraph": 27,
+          "code": "COMPSCI 372",
+          "section": "02",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "WF",
+            "start": "11:45",
+            "end": "13:00",
+            "room": "LSRC A247"
+          }
+        },
+        {
+          "paragraph": 28,
+          "code": "COMPSCI 375",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "MW",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "Gross Hall 107"
+          }
+        },
+        {
+          "paragraph": 29,
+          "code": "COMPSCI 376",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "TR",
+            "start": "18:15",
+            "end": "19:30",
+            "room": "Old Chemistry 201"
+          }
+        },
+        {
+          "paragraph": 30,
+          "code": "COMPSCI 378A",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": "A",
+          "numbering": "undergraduate",
+          "meeting": null
+        },
+        {
+          "paragraph": 31,
+          "code": "COMPSCI 390",
+          "section": "05",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "TR",
+            "start": "11:45",
+            "end": "13:00",
+            "room": "LSRC D243"
+          }
+        },
+        {
+          "paragraph": 32,
+          "code": "COMPSCI 445",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "TR",
+            "start": "11:45",
+            "end": "13:00",
+            "room": "Gross Hall 103"
+          }
+        },
+        {
+          "paragraph": 33,
+          "code": "COMPSCI 487",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "undergraduate",
+          "meeting": {
+            "days": "TR",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "Physics 205"
+          }
+        },
+        {
+          "paragraph": 34,
+          "code": "COMPSCI 512",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "08:30",
+            "end": "09:45",
+            "room": "LSRC D106"
+          }
+        },
+        {
+          "paragraph": 35,
+          "code": "COMPSCI 514",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "Perkins 217"
+          }
+        },
+        {
+          "paragraph": 36,
+          "code": "COMPSCI 521D",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": "D",
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "16:40",
+            "end": "17:55",
+            "room": "LSRC D106"
+          }
+        },
+        {
+          "paragraph": 37,
+          "code": "COMPSCI 526",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "French Science 2231"
+          }
+        },
+        {
+          "paragraph": 38,
+          "code": "COMPSCI 532",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "MW",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "LSRC D106"
+          }
+        },
+        {
+          "paragraph": 39,
+          "code": "COMPSCI 535",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "WF",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Perkins 217"
+          }
+        },
+        {
+          "paragraph": 40,
+          "code": "COMPSCI 550",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Physics 130"
+          }
+        },
+        {
+          "paragraph": 41,
+          "code": "COMPSCI 570",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "MW",
+            "start": "16:40",
+            "end": "17:55",
+            "room": "LSRC A247"
+          }
+        },
+        {
+          "paragraph": 42,
+          "code": "COMPSCI 575",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "MW",
+            "start": "15:05",
+            "end": "16:20",
+            "room": "Gross Hall 107"
+          }
+        },
+        {
+          "paragraph": 43,
+          "code": "COMPSCI 584",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "WF",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Hudson Hall 216"
+          }
+        },
+        {
+          "paragraph": 44,
+          "code": "COMPSCI 587",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "MW",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Perkins LINK 071 (Classroom 5)"
+          }
+        },
+        {
+          "paragraph": 45,
+          "code": "COMPSCI 638",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "LSRC A155"
+          }
+        },
+        {
+          "paragraph": 46,
+          "code": "COMPSCI 653",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "MW",
+            "start": "08:30",
+            "end": "09:45",
+            "room": "Hudson Hall 207"
+          }
+        },
+        {
+          "paragraph": 47,
+          "code": "COMPSCI 655L",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "L",
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "T",
+            "start": "15:05",
+            "end": "17:35",
+            "room": "Wilkinson 126"
+          }
+        },
+        {
+          "paragraph": 48,
+          "code": "COMPSCI 671D",
+          "section": "002",
+          "term": "Fall 2026",
+          "suffix": "D",
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "13:25",
+            "end": "14:40",
+            "room": "Biological Sciences 111"
+          }
+        },
+        {
+          "paragraph": 49,
+          "code": "COMPSCI 672D",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "D",
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "Biological Sciences 111"
+          }
+        },
+        {
+          "paragraph": 50,
+          "code": "COMPSCI 675D",
+          "section": "001",
+          "term": "Fall 2026",
+          "suffix": "D",
+          "numbering": "graduate_open_advanced",
+          "meeting": {
+            "days": "TR",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "Wilkinson Auditorium 021"
+          }
+        },
+        {
+          "paragraph": 51,
+          "code": "COMPSCI 701S",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": "S",
+          "numbering": "graduate_only",
+          "meeting": {
+            "days": "F",
+            "start": "10:05",
+            "end": "11:20",
+            "room": "LSRC D106"
+          }
+        },
+        {
+          "paragraph": 52,
+          "code": "COMPSCI 704",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_only",
+          "meeting": {
+            "days": "F",
+            "start": "10:05",
+            "end": "10:55",
+            "room": "Physics 130"
+          }
+        },
+        {
+          "paragraph": 53,
+          "code": "COMPSCI 762",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_only",
+          "meeting": {
+            "days": "F",
+            "start": "08:30",
+            "end": "11:00",
+            "room": "Hock Plaza 10089"
+          }
+        },
+        {
+          "paragraph": 54,
+          "code": "COMPSCI 763",
+          "section": "01",
+          "term": "Fall 2026",
+          "suffix": null,
+          "numbering": "graduate_only",
+          "meeting": {
+            "days": "TR",
+            "start": "11:45",
+            "end": "13:00",
+            "room": "LSRC A156"
+          }
+        }
+      ],
+      "summary": {
+        "directory": 56,
+        "linked_directory_ids": 1,
+        "modeled_programs": null,
+        "tested_programs": null,
+        "sections": 54,
+        "timed": 52,
+        "numbering": {
+          "special_0_99": 1,
+          "undergraduate": 32,
+          "graduate_open_advanced": 17,
+          "graduate_only": 4
+        },
+        "timed_undergraduate": 30,
+        "away_suffix": 2,
+        "lab_or_discussion_suffix": 12
+      }
+    },
+    "princeton.edu": {
+      "sources": {
+        "requirements": {
+          "url": "https://www.cs.princeton.edu/ugrad/undergraduate-degrees-requirements",
+          "sha256": "4b668080f8a6afa0b9d3f619fc6dfa46c1f6a088ddc924c0d2e234b96e55ffff",
+          "accessed": "2026-12-20",
+          "edition": "class of 2025 onward"
+        },
+        "iw": {
+          "url": "https://www.cs.princeton.edu/ugrad/getting-started",
+          "sha256": "7264095a89198c901dce170f9d669c82cf369639bf88d239933b42c79ac7ad5e",
+          "accessed": "2026-12-20",
+          "edition": "class of 2026, 2027, 2028 onward"
+        },
+        "offerings": {
+          "url": "https://www.cs.princeton.edu/ugrad/planned-course-offerings-2026-27",
+          "sha256": "69183b9dfb47d391cc2a72e706ad48125dcef7bde611ff8819159956fc3fbc8a",
+          "accessed": "2026-12-20",
+          "edition": "Fall 2026 and Spring 2027"
+        }
+      },
+      "programs": [
+        {
+          "program_id": "princeton.edu/p/63cffb287c56889f5d08",
+          "name": "Computer Science",
+          "degree": "B.S.E.",
+          "unit_ids": [
+            "princeton.edu/u/338826eef41285493391",
+            "princeton.edu/u/d1e18a20071220c92d32"
+          ]
+        },
+        {
+          "program_id": "princeton.edu/p/fba2f2ef28c523f8e960",
+          "name": "Computer Science",
+          "degree": "A.B.",
+          "unit_ids": []
+        }
+      ],
+      "rules": {
+        "sources": [
+          "requirements",
+          "iw"
+        ],
+        "class_from": 2025,
+        "department_min_graded": 8,
+        "local_only": [
+          "foundation",
+          "core"
+        ],
+        "prerequisite_all_groups": [
+          [
+            "COS 126",
+            "ECE 115"
+          ],
+          [
+            "COS 217"
+          ],
+          [
+            "COS 226"
+          ]
+        ],
+        "foundation": {
+          "standard": "COS 240",
+          "complete_by_end_year": 3,
+          "advanced_math_alternative": {
+            "one_additional_theory": [
+              "COS 330",
+              "COS 423",
+              "COS 433",
+              "COS 445",
+              "COS 487"
+            ],
+            "one_math": [
+              "MAT 217",
+              "MAT 218",
+              "MAT 300",
+              "MAT 305",
+              "MAT 320",
+              "MAT 325",
+              "MAT 335",
+              "MAT 345",
+              "MAT 346",
+              "MAT 355",
+              "MAT 365",
+              "MAT 375",
+              "MAT 377",
+              "MAT 378",
+              "MAT 419",
+              "MAT 425",
+              "MAT 427",
+              "MAT 429",
+              "MAT 449",
+              "MAT 459",
+              "MAT 478",
+              "MAT 486"
+            ]
+          }
+        },
+        "core_one_per_category": {
+          "systems": [
+            "COS 316",
+            "COS 375",
+            "COS 417",
+            "COS 418",
+            "COS 461"
+          ],
+          "ai_ml": [
+            "COS 324",
+            "COS 429",
+            "COS 435",
+            "COS 484"
+          ],
+          "theory": [
+            "COS 330",
+            "COS 423",
+            "COS 433",
+            "COS 445",
+            "COS 487"
+          ],
+          "breadth_as_of_2024_09": [
+            "COS 326",
+            "COS 333",
+            "COS 343",
+            "COS 426",
+            "COS 432",
+            "COS 436",
+            "COS 448"
+          ]
+        },
+        "electives": {
+          "count": 3,
+          "COS_min_level": 300,
+          "graduate_5xx_accepted": false,
+          "other_300_400_departments": [
+            "MAT",
+            "ECE",
+            "ORF"
+          ],
+          "other_max": 2,
+          "named_exceptions": [
+            "MAE 345",
+            "MOL 437/NEU 437",
+            "NEU 330",
+            "SML 301",
+            "ECO 326"
+          ]
+        },
+        "A.B.": {
+          "declaration_year": 2,
+          "season": "spring",
+          "extra_prereq_one": [
+            "MAT 202",
+            "MAT 204",
+            "MAT 217",
+            "EGR 154"
+          ],
+          "total_by_class": {
+            "2026": 33,
+            "2027": 33,
+            "2028": 34
+          },
+          "unspecified_cohort_total_also_printed": 31,
+          "junior_2026_2027": {
+            "fall": [
+              "COS 981"
+            ],
+            "spring": [
+              "COS 981"
+            ],
+            "registration": "registrar"
+          },
+          "junior_from_2028": {
+            "choose_terms": 1,
+            "fall": [
+              "COS 397",
+              "COS 398"
+            ],
+            "spring": [
+              "COS 397",
+              "COS 399"
+            ],
+            "extra_term_may_count": true
+          },
+          "senior_thesis": {
+            "fall": "COS 498A",
+            "spring": "COS 499A"
+          }
+        },
+        "B.S.E.": {
+          "declaration_year": 1,
+          "season": "spring",
+          "total": 36,
+          "extra_prereq": "BSE general requirements",
+          "independent_work": {
+            "years": [
+              3,
+              4
+            ],
+            "terms_min": 1,
+            "terms_max": 4,
+            "extra_term_may_count": true,
+            "registration": "self",
+            "junior": {
+              "fall": [
+                "COS 397",
+                "COS 398"
+              ],
+              "spring": [
+                "COS 397",
+                "COS 399"
+              ]
+            },
+            "senior_single_either": [
+              "COS 497"
+            ],
+            "senior_thesis": {
+              "fall": "COS 498B",
+              "spring": "COS 499B"
+            },
+            "switch_to_single_deadline": "fall_drop_deadline"
+          }
+        }
+      },
+      "offerings": [
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 1,
+          "code": "COS 126",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 2,
+          "code": "COS 209",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 3,
+          "code": "COS 217",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 4,
+          "code": "COS 226",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 5,
+          "code": "COS 240",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 6,
+          "code": "COS 302",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 7,
+          "code": "COS 316",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 8,
+          "code": "COS 324",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 9,
+          "code": "COS 326",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 10,
+          "code": "COS 330",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 11,
+          "code": "COS 333",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 12,
+          "code": "COS 375",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 13,
+          "code": "COS 397",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 14,
+          "code": "COS 398",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 15,
+          "code": "COS 418",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 16,
+          "code": "COS 424",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 17,
+          "code": "COS 429",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 18,
+          "code": "COS 433",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 19,
+          "code": "COS 497",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 20,
+          "code": "COS 498A",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "undergraduate",
+          "position": 21,
+          "code": "COS 498B",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "graduate",
+          "position": 1,
+          "code": "COS 516",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "graduate",
+          "position": 2,
+          "code": "COS 518",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "graduate",
+          "position": 3,
+          "code": "COS 522",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "graduate",
+          "position": 4,
+          "code": "COS 529",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "graduate",
+          "position": 5,
+          "code": "COS 551",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 3,
+          "term": "Fall 2026",
+          "audience": "graduate",
+          "position": 6,
+          "code": "COS 585",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 1,
+          "code": "COS 126",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 2,
+          "code": "COS 217",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 3,
+          "code": "COS 226",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 4,
+          "code": "COS 240",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 5,
+          "code": "COS 324",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 6,
+          "code": "COS 333",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 7,
+          "code": "COS 343",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 8,
+          "code": "COS 350",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 9,
+          "code": "COS 351",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 10,
+          "code": "COS 397",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 11,
+          "code": "COS 399",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 12,
+          "code": "COS 417",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 13,
+          "code": "COS 423",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 14,
+          "code": "COS 426",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 15,
+          "code": "COS 435",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 16,
+          "code": "COS 445",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 17,
+          "code": "COS 461",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 18,
+          "code": "COS 484",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 19,
+          "code": "COS 497",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 20,
+          "code": "COS 499A",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "undergraduate",
+          "position": 21,
+          "code": "COS 499B",
+          "independent_or_thesis": true
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "graduate",
+          "position": 1,
+          "code": "COS 510",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "graduate",
+          "position": 2,
+          "code": "COS 518",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "graduate",
+          "position": 3,
+          "code": "COS 521",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "graduate",
+          "position": 4,
+          "code": "COS 534",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "graduate",
+          "position": 5,
+          "code": "COS 557",
+          "independent_or_thesis": false
+        },
+        {
+          "paragraph": 5,
+          "term": "Spring 2027",
+          "audience": "graduate",
+          "position": 6,
+          "code": "COS 568",
+          "independent_or_thesis": false
+        }
+      ],
+      "summary": {
+        "directory": 38,
+        "linked_directory_ids": 2,
+        "modeled_programs": null,
+        "tested_programs": null,
+        "planned": {
+          "Fall 2026": {
+            "undergraduate": 21,
+            "graduate": 6,
+            "independent_or_thesis_ug": 5
+          },
+          "Spring 2027": {
+            "undergraduate": 21,
+            "graduate": 6,
+            "independent_or_thesis_ug": 5
+          }
+        }
+      }
+    },
+    "virginia.edu": {
+      "sources": {
+        "major": {
+          "url": "https://economics.virginia.edu/overview-major",
+          "sha256": "efa67b743c9c55b8563068e8d6bb3fd5ec9b4d8a3f7097fc01ee6723c095e35f",
+          "accessed": "2026-12-20",
+          "edition": null
+        },
+        "calculus": {
+          "url": "https://economics.virginia.edu/calculus-requirement",
+          "sha256": "a280e3978682ecc04bf5d88563ee1dc8bd7dee6f0a2f1aa99bfa121f97c6a4e6",
+          "accessed": "2026-12-20",
+          "edition": "from 2024-08-01"
+        },
+        "concentrations": {
+          "url": "https://economics.virginia.edu/concentrations",
+          "sha256": "1eae2e381879289893726e0601674c7e68e4eb1130d8d4b3ec196175188a1fbf",
+          "accessed": "2026-12-20",
+          "edition": null
+        }
+      },
+      "programs": [
+        {
+          "program_id": "virginia.edu/p/ea5cd2fb1beaa7084205",
+          "name": "Economics",
+          "degree": null,
+          "unit_ids": []
+        }
+      ],
+      "rules": {
+        "sources": [
+          "major",
+          "calculus",
+          "concentrations"
+        ],
+        "degree": "BA",
+        "declare": {
+          "uva_graded_econ_min": 2,
+          "uva_econ_gpa_min": 2.3,
+          "prereq_min_grade": "C+",
+          "max_attempts": 2,
+          "transfer_prereq_before_matriculation": true,
+          "calculus_one_bundle": [
+            [
+              "MATH 1210"
+            ],
+            [
+              "MATH 1310"
+            ],
+            [
+              "APMA 1090"
+            ],
+            [
+              "MATH 1191",
+              "MATH 1192"
+            ]
+          ],
+          "incoming_ap_or_transfer_higher_math": [
+            "MATH 1220",
+            "MATH 1320",
+            "APMA 1110",
+            "MATH 2310",
+            "MATH 2315",
+            "APMA 2120"
+          ],
+          "micro_one_of": [
+            "ECON 3010",
+            "ECON 3110"
+          ],
+          "stats_one_of": [
+            "STAT 2120",
+            "STAT 3120",
+            "APMA 3110",
+            "APMA 3120"
+          ],
+          "semester_6_metrics_completed_or_enrolled": [
+            "ECON 3720",
+            "ECON 4720"
+          ]
+        },
+        "calculus_update": {
+          "from": "2024-08-01",
+          "declaration_requires_calc_II": false,
+          "calc_I_before": [
+            "ECON 3010"
+          ],
+          "calc_II_before_examples": [
+            "ECON 3110",
+            "ECON 4720"
+          ]
+        },
+        "required_one_per_group": [
+          [
+            "ECON 2010"
+          ],
+          [
+            "ECON 2020"
+          ],
+          [
+            "ECON 3010",
+            "ECON 3110"
+          ],
+          [
+            "ECON 3720",
+            "ECON 4720"
+          ],
+          [
+            "ECON 3020"
+          ]
+        ],
+        "end_semester_6": {
+          "required_one_per_group": [
+            [
+              "ECON 2010"
+            ],
+            [
+              "ECON 2020"
+            ],
+            [
+              "ECON 3010",
+              "ECON 3110"
+            ],
+            [
+              "ECON 3720",
+              "ECON 4720"
+            ]
+          ],
+          "econ_gpa_min": 2.0
+        },
+        "transfer_exemption_review": {
+          "incoming": [
+            "ECON 3010",
+            "ECON 3020"
+          ],
+          "corresponding_intro": [
+            "ECON 2010",
+            "ECON 2020"
+          ],
+          "electives_if_exempt": 5
+        },
+        "ordinary_electives": {
+          "count": 4,
+          "min_credits_each": 3,
+          "min_4000_or_higher": 2,
+          "max_2000": 1
+        },
+        "graduation_econ_gpa_min": 2.0,
+        "concentration_policy": {
+          "optional": true,
+          "multiple": true,
+          "shared_across_concentrations": false,
+          "deadline": "add_deadline_graduating_term"
+        },
+        "concentrations": {
+          "Financial Economics": {
+            "declaration_and_before_4360": {
+              "algebra_one_of": [
+                "MATH 3350",
+                "MATH 3351",
+                "APMA 3080"
+              ],
+              "min_grade": {
+                "ECON 3720": "B+"
+              }
+            },
+            "required": [
+              "CGBM 2110",
+              "CGBM 2710",
+              "ECON 3030",
+              "ECON 4360"
+            ],
+            "stackable_half_terms": {
+              "CGBM 2110": 1.5,
+              "CGBM 2710": 1.5
+            },
+            "excluded_from_econ_electives": [
+              "CGBM 2110",
+              "CGBM 2710"
+            ],
+            "choose": 1,
+            "options": [
+              "ECON 4340",
+              "ECON 4350",
+              "ECON 4365",
+              "ECON 4370"
+            ],
+            "extra_if_double_major_commerce": "COMM 3720"
+          },
+          "Industrial Organization": {
+            "required": [
+              "ECON 4190"
+            ],
+            "choose": 2,
+            "options": [
+              "ECON 4010",
+              "ECON 4020",
+              "ECON 4110",
+              "ECON 4170",
+              "ECON 4180",
+              "ECON 4200",
+              "ECON 4390",
+              "ECON 4195"
+            ]
+          },
+          "International Economics": {
+            "required": [
+              "ECON 4210",
+              "ECON 4220"
+            ],
+            "choose": 1,
+            "options": [
+              "ECON 3630",
+              "ECON 3640",
+              "ECON 3650",
+              "ECON 4230",
+              "ECON 4610",
+              "ECON 4620",
+              "ECON 4410"
+            ],
+            "extra_if_double_major_politics": "PLIR 4410"
+          },
+          "Public Policy": {
+            "required": [
+              "ECON 4310",
+              "ECON 4880"
+            ],
+            "choose_min": 2,
+            "options": [
+              "ECON 3040",
+              "ECON 3050",
+              "ECON 3330",
+              "ECON 3430",
+              "ECON 4080",
+              "ECON 4150",
+              "ECON 4160",
+              "ECON 4180",
+              "ECON 4200",
+              "ECON 4210",
+              "ECON 4220",
+              "ECON 4230",
+              "ECON 4320",
+              "ECON 4330",
+              "ECON 4420",
+              "ECON 4430",
+              "ECON 4440",
+              "ECON 4445",
+              "ECON 4610",
+              "ECON 4620"
+            ],
+            "capacity_review": "ECON 4880",
+            "micro_min_grade": "B",
+            "before_final_year": [
+              [
+                "ECON 3010",
+                "ECON 3110"
+              ],
+              [
+                "ECON 3720",
+                "ECON 4720"
+              ],
+              [
+                "ECON 4310"
+              ]
+            ],
+            "penultimate_term_completed_or_enrolled": "ECON 4310"
+          }
+        }
+      },
+      "summary": {
+        "directory": 87,
+        "linked_directory_ids": 1,
+        "modeled_programs": null,
+        "tested_programs": null,
+        "optional_concentrations": 4,
+        "general_menu_items": 39
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "school_id": "umich.edu",
+  "term": "2026-fall",
+  "retrieved": "2026-12-20",
+  "sources": {
+    "csp_initial": "https://lsa.umich.edu/content/dam/csp-assets/course-lists/CSP%20Course%20List--%20Fall%202026.pdf",
+    "csp_latest": "https://lsa.umich.edu/content/dam/csp-assets/course-lists/CSP%20Course%20List%20-Fall-2026.pdf",
+    "csp_registration": "https://lsa.umich.edu/csp/current-students/courses.html",
+    "economics_waitlist": "https://lsa.umich.edu/econ/undergraduates/policies-and-procedures/waitlist-policy.html",
+    "economics_faq": "https://lsa.umich.edu/econ/undergraduates/faq.html",
+    "economics_conflicts": "https://lsa.umich.edu/econ/undergraduates/policies-and-procedures/course-conflicts-policy.html",
+    "stats_waitlist": "https://lsa.umich.edu/stats/undergraduate-students/statistics-courses/waitlist---permissions.html",
+    "stats_faq": "https://lsa.umich.edu/stats/undergraduate-students/undergraduatefaqs.html",
+    "math_waitlist": "https://lsa.umich.edu/math/undergraduates/policies/waitlist-policy.html",
+    "registration": "https://csprod.dsc.umich.edu/htmldoc/eng/dftie/lsaa/htm/SB_SS_TwoComponentAdd.html",
+    "atlas": "https://atlas.ai.umich.edu/faqs/",
+    "schedule": "https://ro.umich.edu/calendars/schedule-classes",
+    "schedule_key": "https://ro.umich.edu/calendars/schedule-classes/key",
+    "exams": "https://ro.umich.edu/calendars/final-exams/fall-2026"
+  },
+  "notes": "CSP 两版 PDF 和期末考试表为按学期发布资料。其余为公开站点及院系索引的一般说明，未验证当期每个班逐条适用。",
+  "rules": [
+    {
+      "id": "csp_release",
+      "source": "csp_latest",
+      "locator": "1",
+      "scope": "each_csp_section",
+      "note": "每班为至少一个资格组预留，初始申请须满足至少一组条件。8/3 起剩余名额向所有 CSP 学生开放。入候补或开课后注册需要取得授课方批准。",
+      "remaining_seats_release_for_csp": "2026-08-03",
+      "eligibility_groups_per_section": null,
+      "available_count": null
+    },
+    {
+      "id": "csp_groups",
+      "source": "csp_registration",
+      "locator": "Eligibility",
+      "scope": "each_csp_section",
+      "note": "CSP 项目成员、暑期 Bridge 大一学生、非转学 CSP 大一或大二学生、已获至少 55 学分的 CSP 学生、全校本科生为页面列举的不同组。各班实际适用组别缺失，不能将最后一项推广到所有班。"
+    },
+    {
+      "id": "csp_restrictions",
+      "source": "csp_latest",
+      "locator": "2",
+      "scope": "CSP 121/150/300",
+      "note": "121 为 Bridge Scholars Plus 住宿学习项目预留。150 只接受特批。300 的 001 和 002 均须与 BIOLOGY 305 同修。",
+      "concurrent": {
+        "36245": "BIOLOGY 305",
+        "36336": "BIOLOGY 305"
+      },
+      "override_required": [
+        "36274"
+      ],
+      "bridge_scholars_plus": [
+        "32731"
+      ]
+    },
+    {
+      "id": "csp_legend",
+      "source": "csp_latest",
+      "locator": "3",
+      "scope": "each_csp_section",
+      "note": "蓝底为非注册班，注册关联讨论班后自动加课。橙底为合作部门管理并给 CSP 学生预留名额。无底色不代表公众可报。"
+    },
+    {
+      "id": "pairing",
+      "source": "registration",
+      "locator": "Two-component class",
+      "scope": "general",
+      "note": "自动加课的讲课班归属在 Related Sections 核实。并非所有多组件课程都采用自动加课，示例课程不能证明 ECON 的具体班号关系。"
+    },
+    {
+      "id": "econ_wait",
+      "source": "economics_waitlist",
+      "locator": "Waitlist Policy",
+      "scope": "ECON 100–499",
+      "note": "100–300 级及 401、402、451、452 按候补顺序。400 级选修先处理紧急组，两组内各按候补顺序。紧急要求同时满足已声明经济学主修或辅修、申请当期毕业、尚未注册足够的相应高阶选修学分（主修 9、辅修 3）、在大三选课预约开始前入队。"
+    },
+    {
+      "id": "econ_multi",
+      "source": "economics_faq",
+      "locator": "Class full; change discussion",
+      "scope": "ECON 101/102",
+      "note": "多讲课班例子 101 和 102 需等各讲课班全满才开放候补，且不发特批。已在 101 要换讨论班的回答也拒绝特批或排队。与 CSP 一般许可规定并列，需向校方核实适用性。"
+    },
+    {
+      "id": "econ_conflict",
+      "source": "economics_conflicts",
+      "locator": "Course Conflicts Policy",
+      "scope": "ECON",
+      "note": "经济学系要求避免与其他课程官方排定时段重叠。不能假定教师会通融，也不能由此断言系统自动拦截。"
+    },
+    {
+      "id": "stats_wait",
+      "source": "stats_waitlist",
+      "locator": "Waitlist priorities",
+      "scope": "STATS 250",
+      "note": "实验班候补队列按到达顺序发特批，24 小时未用则撤出队列并转交下一人。",
+      "permission_expiry_hours": 24
+    },
+    {
+      "id": "stats_lecture",
+      "source": "stats_faq",
+      "locator": "Change lecture or lab",
+      "scope": "STATS 250",
+      "note": "按实际注册的讲课班出席。换讲课和实验班需两处均有空位。"
+    },
+    {
+      "id": "math_wait",
+      "source": "math_waitlist",
+      "locator": "General only",
+      "scope": "MATH 105/115/116/215/216",
+      "note": "看似临时满员可请数学系协助。该页另有 2027 冬季的条款，未用于秋季。"
+    },
+    {
+      "id": "schedule_codes",
+      "source": "schedule_key",
+      "locator": "CODE",
+      "scope": "RO only",
+      "note": "注册处 A、P、S 分别为自动、主要、次要注册，D、I 为部门或教师许可，R 为部分或全部预留，W 为满班可候补。CSP 表的 Mode 栏不采用此译码。"
+    },
+    {
+      "id": "early_release",
+      "source": "schedule",
+      "locator": "Effective May 2018",
+      "scope": "regular 60/90 minute slots",
+      "note": "常规一小时、一个半小时的节段分别授课 50、80 分钟。每条记录保留公布的钟点。不据此缩短考试或推定可以跨校区。"
+    },
+    {
+      "id": "exam_time",
+      "source": "exams",
+      "locator": "Regular examination",
+      "scope": "general",
+      "note": "常规考试按学期中首次讲课、习题或研讨时刻决定，不按实验、讨论或独立研究。无周一或周二符合条件的上课时间，或 17:00 后含 17:00 开课，需另行商定。"
+    },
+    {
+      "id": "exam_exception",
+      "source": "exams",
+      "locator": "Special examination",
+      "scope": "general",
+      "note": "特殊安排另列，备用场仅限发生冲突并获许可。一天超过三场可至少提前两周向注册处申请调整。"
+    },
+    {
+      "id": "atlas_lag",
+      "source": "atlas",
+      "locator": "Update frequencies",
+      "scope": "metadata",
+      "note": "Atlas 的教室与空位等信息从不同校内来源同步，可能有时滞。没有读取受限入口或学生记录。"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://ro.umich.edu/system/files/timesched/pdf/FA2026.csv",
+      "http_status": 403,
+      "content_read": false
+    },
+    {
+      "url": "https://ro.umich.edu/system/files/timesched/pdf/FA2026_open.csv",
+      "http_status": 403,
+      "content_read": false
+    },
+    {
+      "url": "https://ro.umich.edu/system/files/timesched/pdf/FA2026.pdf",
+      "http_status": 403,
+      "content_read": false
+    },
+    {
+      "url": "https://ro.umich.edu/system/files/timesched/pdf/FA2026_open.pdf",
+      "http_status": 403,
+      "content_read": false
+    }
+  ]
+}

@@ -37,6 +37,8 @@ python -m university.web --open
 |e5aaf8e|[常态预置](university/trials/readiness.json)并核对 123 个新增需求事件|仅 26 个同时达到联合和新增人群标准，重档 0/41|
 |f8f6001，b9dd6b1|[人数规模压力](university/scale/README.md)，同一情景合成名单总数 669,952。紧缺、另加实验室、另改时段分别登记|小型同质课程网络。改时后学生峰值 P95 上升，组合方案 UC Irvine 差一人，未证明容量不足|
 |527bc0a|[原预算重算](university/scale/balance.json)，82 份改时试验均可核。组合 UC Irvine 为 28,704/30,204|相对第一轮组合，15,181 人次失配，首选下降，5 校学生峰值 P95 仍为 210|
+|8f055af|[逐人保护](university/scale/guard.json)，全部 82 次达到保留第一轮完整者时的上界，共同人群峰值无人恶化。组合 UC Irvine 28,700/30,204|教师峰值 P95 维持 90。组合仍有 10,984 个重叠组低于线，首选损失 45,410 人次|
+|8f055af|[需求上界](university/trials/intake.json)，123 起事件的总体及新增人数均达原条件下的上界|原条件下 97 起不能同时达到两项人数指标。独立[资源实验](university/trials/expansion.json)保留这些失败|
 |0efdf3b，b9dd6b1，62160c0|[Illinois](university/hybrid/README.md)同组需求的原完整保护、匹配与逐项必修保护|局部公开时刻加假设。先前超限四例仍保留。15 分钟假设下 397/632，未达到算术线|
 |81d115f，62160c0|[本机工作台](university/web/README.md)与上次必修保护。回环服务、上传、资源占用、事故、撤销和受污染导出测试|交互预算有上限。未连接真实学生系统|
 
@@ -54,11 +56,14 @@ python -m university.trials.archive --workers 2
 python -m university.trials.remedies verify --retain
 python -m university.trials.remedies verify --transfer --retain
 python -m university.trials.readiness report
+python -m university.trials.intake verify
+python -m university.trials.intake report
 python -m university.hybrid.run report
 python -m university.hybrid.continuity report --strict
 python -m university.scale.report
 python -m university.scale.redesign_report
 python -m university.scale.balance_report
+python -m university.scale.balance_report --guard
 ~~~
 
 ## 正式验证仍缺的条件
