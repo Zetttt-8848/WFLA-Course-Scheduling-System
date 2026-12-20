@@ -35,6 +35,8 @@ from .policies.northwestern import summarize as northwestern_summary
 from .policies.evidence_index import progress_rows as offering_index
 from .catalogs.pathways.combined.coverage import progress_rows as linked_curricula
 from .trials.readiness import progress_rows as preparedness
+from .policies.components import progress_rows as course_components
+from .census.faculty_detail.extension import illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -205,6 +207,11 @@ def records():
         yield row(**raw)
     for raw in preparedness():
         yield row(**raw)
+    for raw in course_components():
+        yield row(**raw)
+    for module in (illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas):
+        for raw in module.progress_rows():
+            yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():
         for scenario in scenarios():

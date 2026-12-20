@@ -1,0 +1,2146 @@
+{
+  "school_id": "umich.edu",
+  "landing": "https://ro.umich.edu/reports/current-reports",
+  "unit": "COUNT DISTINCT STUDENT",
+  "group": "STUDENT ACADEMIC GROUP DESCRIPTION group",
+  "level": "calc ACADEMIC LEVEL GROUP DESCRIPTION",
+  "study_field": "calc STUDY FIELD DESCRIPTION",
+  "sources": {
+    "summary": {
+      "url": "https://tableau.dsc.umich.edu/t/UM/views/ENROLLMENT/UMENROLLMENT.csv",
+      "accessed_utc": "2026-12-20",
+      "bytes": 21228,
+      "observed_sha256": "bcf62db64d3c02a828a1f1e059a9fb5696bb2c69845ca384fda2adf0ef944a5b",
+      "selected_sha256": "d25ca5d1e3f58a2fea63f2104437df89a157ee0715244dda703622c8d37f6ce3"
+    },
+    "levels": {
+      "url": "https://tableau.dsc.umich.edu/t/UM/views/ENROLLMENT/ACADEMICLEVEL.csv",
+      "accessed_utc": "2026-12-20",
+      "bytes": 105280,
+      "observed_sha256": "f81459477d776f3fe8070a8ee961ffccfaeb76d549e690767f869bd186c6d691",
+      "selected_sha256": "6c5c8fbe418b18abcc88a20ed79f01b7b38871f064414587a034acd830336add"
+    },
+    "FRESHMAN": {
+      "url": "https://tableau.dsc.umich.edu/t/UM/views/ENROLLMENT/STUDYFIELD.csv?calc+ACADEMIC+LEVEL+GROUP+DESCRIPTION=FRESHMAN",
+      "accessed_utc": "2026-12-20",
+      "bytes": 57918,
+      "observed_sha256": "9ec9488aec48fe7538d7ef388d82c225081b25f7a2680b092e6c95992614628a",
+      "selected_sha256": "7fd2ae03faac302f394b7dce9decac9c27f31437b017a932e8c99aa794a620f7"
+    },
+    "SOPHOMORE": {
+      "url": "https://tableau.dsc.umich.edu/t/UM/views/ENROLLMENT/STUDYFIELD.csv?calc+ACADEMIC+LEVEL+GROUP+DESCRIPTION=SOPHOMORE",
+      "accessed_utc": "2026-12-20",
+      "bytes": 143869,
+      "observed_sha256": "5093b9b4e63f91647579411ab1aae39b94c0e1d0f3da24bbb0745f471f3349ab",
+      "selected_sha256": "69209bfedd10ac94d26e457b400446fb9e09f96df6e92f2f5a7b548cbe24ab7f"
+    },
+    "JUNIOR": {
+      "url": "https://tableau.dsc.umich.edu/t/UM/views/ENROLLMENT/STUDYFIELD.csv?calc+ACADEMIC+LEVEL+GROUP+DESCRIPTION=JUNIOR",
+      "accessed_utc": "2026-12-20",
+      "bytes": 187584,
+      "observed_sha256": "c6d366cb86935e92a8c01300d0866484b7232536c860ace62b05207563ca5f0c",
+      "selected_sha256": "1989a65d0648453fa605eb049162ea9799d7efcc588019b29ac42fed3b1cd192"
+    },
+    "SENIOR": {
+      "url": "https://tableau.dsc.umich.edu/t/UM/views/ENROLLMENT/STUDYFIELD.csv?calc+ACADEMIC+LEVEL+GROUP+DESCRIPTION=SENIOR",
+      "accessed_utc": "2026-12-20",
+      "bytes": 203237,
+      "observed_sha256": "900eb3670fbeedb63c3572917c6cc377d341ac63d69ef263bf265c3e169ad6b6",
+      "selected_sha256": "ab1f94fbfc212d5114ec7cbf897149ce0dbb78921829250ef27317a4fce9bc54"
+    }
+  },
+  "facts": {
+    "FA 2024": {
+      "summary": {
+        "Architecture & Urban Planning": 742,
+        "Art & Des & Mus, Theat & Dance": 18,
+        "Dentistry": 667,
+        "Engineering": 11302,
+        "Environment and Sustainability": 548,
+        "Information": 1748,
+        "Information & Public Health": 77,
+        "Kinesiology": 1402,
+        "Law": 1023,
+        "Literature, Sci, and the Arts": 22198,
+        "Marsal Family School of Educ": 409,
+        "Medicine": 1741,
+        "Music, Theatre & Dance": 1133,
+        "Nursing": 1228,
+        "Pharmacy": 588,
+        "Public Health": 1228,
+        "Public Policy": 344,
+        "Rackham": 275,
+        "Ross School of Business": 4498,
+        "Social Work": 950,
+        "Stamps School of Art & Design": 736,
+        "All": 52855
+      },
+      "levels": {
+        "FRESHMAN": {
+          "Architecture & Urban Planning": 68,
+          "Art & Des & Mus, Theat & Dance": 2,
+          "Engineering": 969,
+          "Kinesiology": 183,
+          "Literature, Sci, and the Arts": 3316,
+          "Marsal Family School of Educ": 25,
+          "Music, Theatre & Dance": 208,
+          "Nursing": 262,
+          "Pharmacy": 3,
+          "Ross School of Business": 360,
+          "Stamps School of Art & Design": 162,
+          "All": 5558
+        },
+        "SOPHOMORE": {
+          "Architecture & Urban Planning": 72,
+          "Art & Des & Mus, Theat & Dance": 5,
+          "Dentistry": 30,
+          "Engineering": 1499,
+          "Kinesiology": 319,
+          "Literature, Sci, and the Arts": 4927,
+          "Marsal Family School of Educ": 2,
+          "Music, Theatre & Dance": 185,
+          "Nursing": 196,
+          "Pharmacy": 26,
+          "Ross School of Business": 648,
+          "Stamps School of Art & Design": 172,
+          "All": 8081
+        },
+        "JUNIOR": {
+          "Architecture & Urban Planning": 101,
+          "Art & Des & Mus, Theat & Dance": 5,
+          "Dentistry": 37,
+          "Engineering": 1806,
+          "Information": 220,
+          "Kinesiology": 361,
+          "Literature, Sci, and the Arts": 4997,
+          "Marsal Family School of Educ": 47,
+          "Music, Theatre & Dance": 183,
+          "Nursing": 162,
+          "Pharmacy": 37,
+          "Public Health": 106,
+          "Public Policy": 60,
+          "Ross School of Business": 602,
+          "Stamps School of Art & Design": 151,
+          "All": 8875
+        },
+        "SENIOR": {
+          "Architecture & Urban Planning": 115,
+          "Art & Des & Mus, Theat & Dance": 6,
+          "Dentistry": 4,
+          "Engineering": 2951,
+          "Information": 252,
+          "Kinesiology": 387,
+          "Literature, Sci, and the Arts": 6192,
+          "Marsal Family School of Educ": 51,
+          "Music, Theatre & Dance": 250,
+          "Nursing": 189,
+          "Pharmacy": 47,
+          "Public Health": 141,
+          "Public Policy": 109,
+          "Ross School of Business": 734,
+          "Stamps School of Art & Design": 235,
+          "All": 11663
+        },
+        "NCFD": {
+          "Architecture & Urban Planning": 4,
+          "Engineering": 27,
+          "Information": 33,
+          "Literature, Sci, and the Arts": 96,
+          "Medicine": 29,
+          "Music, Theatre & Dance": 17,
+          "Ross School of Business": 70,
+          "Stamps School of Art & Design": 1,
+          "All": 277
+        },
+        "MASTER": {
+          "Architecture & Urban Planning": 341,
+          "Dentistry": 107,
+          "Engineering": 2137,
+          "Environment and Sustainability": 492,
+          "Information": 1123,
+          "Information & Public Health": 77,
+          "Kinesiology": 119,
+          "Literature, Sci, and the Arts": 581,
+          "Marsal Family School of Educ": 200,
+          "Medicine": 198,
+          "Music, Theatre & Dance": 168,
+          "Nursing": 267,
+          "Pharmacy": 25,
+          "Public Health": 720,
+          "Public Policy": 175,
+          "Rackham": 66,
+          "Ross School of Business": 2008,
+          "Social Work": 950,
+          "Stamps School of Art & Design": 15,
+          "All": 9769
+        },
+        "DOCTORATE": {
+          "Architecture & Urban Planning": 41,
+          "Dentistry": 13,
+          "Engineering": 1913,
+          "Environment and Sustainability": 56,
+          "Information": 120,
+          "Kinesiology": 33,
+          "Literature, Sci, and the Arts": 2089,
+          "Marsal Family School of Educ": 84,
+          "Medicine": 724,
+          "Music, Theatre & Dance": 122,
+          "Nursing": 23,
+          "Pharmacy": 122,
+          "Public Health": 261,
+          "Rackham": 209,
+          "Ross School of Business": 76,
+          "All": 5886
+        },
+        "GRAD-PROFESSIONAL": {
+          "Dentistry": 476,
+          "Law": 1023,
+          "Medicine": 790,
+          "Nursing": 129,
+          "Pharmacy": 328,
+          "All": 2746
+        },
+        "All": {
+          "All": 52855
+        }
+      },
+      "FRESHMAN": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 51,
+          "URBAN TECHNOLOGY": 17
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 2
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 1,
+          "ELECTRICAL ENGINEERING": 1,
+          "ENGINEERING: FIRST YEAR": 966,
+          "MECHANICAL ENGINEERING": 1
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 38,
+          "MOVEMENT SCIENCE": 69,
+          "SPORT MANAGEMENT": 76
+        },
+        "Literature, Sci, and the Arts": {
+          "ANTHROPOLOGY": 2,
+          "ASTRONOMY AND ASTROPHYSICS": 1,
+          "COMPUTER SCIENCE": 1,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 2,
+          "ENGLISH": 1,
+          "GENERAL STUDIES": 1,
+          "GERMAN": 2,
+          "HISTORY": 1,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 3299,
+          "MATHEMATICS": 2,
+          "SOCIOLOGY": 1,
+          "SPANISH": 1,
+          "STATISTICS": 2
+        },
+        "Marsal Family School of Educ": {
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 25
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 1,
+          "COMPOSITION": 2,
+          "DANCE": 28,
+          "DESIGN & PRODUCTION": 13,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 11,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 2,
+          "MULTIDISCIPLINARY": 2,
+          "MUSIC": 8,
+          "MUSIC AND TECHNOLOGY": 1,
+          "MUSIC EDUCATION": 9,
+          "MUSIC STUDIES": 2,
+          "MUSIC THEATRE": 24,
+          "PERFORMANCE": 68,
+          "PERFORMING ARTS TECHNOLOGY": 8,
+          "SOUND ENGINEERING": 3,
+          "THEATRE": 26
+        },
+        "Nursing": {
+          "NURSING": 262
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 3
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 360
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 162
+        },
+        "All": {
+          "All": 5558
+        }
+      },
+      "SOPHOMORE": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 41,
+          "URBAN TECHNOLOGY": 31
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 5
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 30
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 82,
+          "BIOMEDICAL ENGINEERING": 74,
+          "CHEMICAL ENGINEERING": 32,
+          "CIVIL ENGINEERING": 27,
+          "CLIMATE AND METEOROLOGY": 1,
+          "COMPUTER ENGINEERING": 44,
+          "COMPUTER SCIENCE": 78,
+          "DATA SCIENCE": 10,
+          "ELECTRICAL ENGINEERING": 43,
+          "ENGINEERING PHYSICS": 5,
+          "ENGINEERING: FIRST YEAR": 922,
+          "ENVIRONMENTAL ENGINEERING": 9,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 42,
+          "MATERIALS SCIENCE AND ENGINEERING": 7,
+          "MECHANICAL ENGINEERING": 83,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 10,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 10,
+          "ROBOTICS": 17,
+          "SPACE SCIENCE AND ENGINEERING": 3
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 49,
+          "MOVEMENT SCIENCE": 132,
+          "SPORT MANAGEMENT": 138
+        },
+        "Literature, Sci, and the Arts": {
+          "AMERICAN CULTURE": 1,
+          "ANTHROPOLOGY": 10,
+          "ARCHAEOLOGY OF THE ANCIENT MEDITERRANEAN": 1,
+          "ASIAN STUDIES": 1,
+          "ASTRONOMY AND ASTROPHYSICS": 7,
+          "BIOCHEMISTRY": 6,
+          "BIOLOGY": 2,
+          "BIOLOGY, HEALTH, AND SOCIETY": 8,
+          "BIOMOLECULAR SCIENCE": 2,
+          "BIOPHYSICS": 1,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 17,
+          "CHEMISTRY": 4,
+          "CLASSICAL ARCHAEOLOGY": 1,
+          "CLASSICAL CIVILIZATION": 1,
+          "CLASSICAL LANGUAGE AND LITERATURE": 1,
+          "COGNITIVE SCIENCE": 11,
+          "COMMUNICATION AND MEDIA": 39,
+          "COMPARATIVE LITERATURE": 1,
+          "COMPUTER SCIENCE": 17,
+          "CREATIVE WRITING - LITERATURE": 3,
+          "DATA SCIENCE": 10,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 15,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 2,
+          "ECONOMICS": 27,
+          "ENGLISH": 20,
+          "ENVIRONMENT": 33,
+          "FILM, TELEVISION, AND MEDIA": 27,
+          "FRENCH": 2,
+          "GENDER AND HEALTH": 1,
+          "GENERAL STUDIES": 13,
+          "GERMAN": 10,
+          "HISTORY": 6,
+          "HISTORY OF ART": 1,
+          "HUMAN ORIGINS, BIOLOGY, AND BEHAVIOR": 2,
+          "INTERDISCIPLINARY ASTRONOMY": 1,
+          "INTERNATIONAL STUDIES": 19,
+          "LATINO STUDIES": 1,
+          "LINGUISTICS": 2,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 4432,
+          "MATHEMATICS": 34,
+          "MICROBIOLOGY": 1,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 8,
+          "NEUROSCIENCE": 6,
+          "PHILOSOPHY": 2,
+          "PHYSICS": 6,
+          "POLITICAL SCIENCE": 34,
+          "PSYCHOLOGY": 33,
+          "ROMANCE LANGUAGES AND LITERATURES": 1,
+          "SOCIAL THEORY AND PRACTICE": 3,
+          "SOCIOLOGY": 21,
+          "SPANISH": 13,
+          "STATISTICS": 6,
+          "WOMEN'S AND GENDER STUDIES": 1
+        },
+        "Marsal Family School of Educ": {
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 2
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 2,
+          "COMPOSITION": 4,
+          "DANCE": 26,
+          "DESIGN & PRODUCTION": 10,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 9,
+          "MULTIDISCIPLINARY": 3,
+          "MUSIC": 4,
+          "MUSIC AND TECHNOLOGY": 2,
+          "MUSIC EDUCATION": 16,
+          "MUSIC THEATRE": 24,
+          "PERFORMANCE": 55,
+          "PERFORMING ARTS TECHNOLOGY": 6,
+          "SOUND ENGINEERING": 5,
+          "THEATRE": 19
+        },
+        "Nursing": {
+          "NURSING": 196
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 26
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 648
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 172
+        },
+        "All": {
+          "All": 8081
+        }
+      },
+      "JUNIOR": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 72,
+          "URBAN TECHNOLOGY": 29
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 5
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 37
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 172,
+          "BIOMEDICAL ENGINEERING": 152,
+          "CHEMICAL ENGINEERING": 74,
+          "CIVIL ENGINEERING": 40,
+          "CLIMATE AND METEOROLOGY": 3,
+          "COMPUTER ENGINEERING": 146,
+          "COMPUTER SCIENCE": 341,
+          "DATA SCIENCE": 40,
+          "ELECTRICAL ENGINEERING": 111,
+          "ENGINEERING PHYSICS": 8,
+          "ENGINEERING: FIRST YEAR": 223,
+          "ENVIRONMENTAL ENGINEERING": 26,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 135,
+          "MATERIALS SCIENCE AND ENGINEERING": 24,
+          "MECHANICAL ENGINEERING": 212,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 17,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 26,
+          "ROBOTICS": 52,
+          "SPACE SCIENCE AND ENGINEERING": 4
+        },
+        "Information": {
+          "INFORMATION": 1,
+          "INFORMATION ANALYSIS": 108,
+          "USER EXPERIENCE DESIGN": 111
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 43,
+          "MOVEMENT SCIENCE": 145,
+          "SPORT MANAGEMENT": 173
+        },
+        "Literature, Sci, and the Arts": {
+          "AFROAMERICAN AND AFRICAN STUDIES": 1,
+          "AMERICAN CULTURE": 3,
+          "ANTHROPOLOGY": 32,
+          "ARCHAEOLOGY OF THE ANCIENT MEDITERRANEAN": 1,
+          "ARTS AND IDEAS": 5,
+          "ASIAN STUDIES": 4,
+          "ASTRONOMY AND ASTROPHYSICS": 21,
+          "BIOCHEMISTRY": 47,
+          "BIOLOGY": 26,
+          "BIOLOGY, HEALTH, AND SOCIETY": 115,
+          "BIOMOLECULAR SCIENCE": 41,
+          "BIOPHYSICS": 6,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 138,
+          "CHEMISTRY": 26,
+          "CLASSICAL ARCHAEOLOGY": 4,
+          "CLASSICAL LANGUAGE AND LITERATURE": 1,
+          "COGNITIVE SCIENCE": 49,
+          "COMMUNICATION AND MEDIA": 182,
+          "COMPARATIVE LITERATURE": 4,
+          "COMPUTER SCIENCE": 229,
+          "CREATIVE WRITING - LITERATURE": 14,
+          "DATA SCIENCE": 67,
+          "DRAMA": 3,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 42,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 22,
+          "ECONOMICS": 320,
+          "ENGLISH": 66,
+          "ENVIRONMENT": 85,
+          "FILM, TELEVISION, AND MEDIA": 64,
+          "FRENCH": 4,
+          "GENDER AND HEALTH": 6,
+          "GENERAL STUDIES": 47,
+          "GERMAN": 18,
+          "GREEK (MODERN) LANGUAGE AND CULTURE": 1,
+          "HISTORY": 73,
+          "HISTORY OF ART": 12,
+          "HUMAN ORIGINS, BIOLOGY, AND BEHAVIOR": 4,
+          "INTERDISCIPLINARY ASTRONOMY": 1,
+          "INTERDISCIPLINARY PHYSICS": 1,
+          "INTERNATIONAL STUDIES": 85,
+          "ITALIAN": 1,
+          "LATINO STUDIES": 3,
+          "LINGUISTICS": 18,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 2133,
+          "MATHEMATICS": 128,
+          "MICROBIOLOGY": 16,
+          "MIDDLE EAST STUDIES": 3,
+          "MIDDLE EASTERN & NORTH AFRICAN STUDIES": 1,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 57,
+          "NEUROSCIENCE": 83,
+          "ORGANIZATIONAL STUDIES": 35,
+          "PHILOSOPHY": 22,
+          "PHILOSOPHY, POLITICS AND ECONOMICS": 14,
+          "PHYSICS": 33,
+          "POLISH": 1,
+          "POLITICAL SCIENCE": 151,
+          "PSYCHOLOGY": 227,
+          "RUSSIAN, EAST EUROPEAN AND EURASIAN STUDIES": 1,
+          "SOCIAL THEORY AND PRACTICE": 6,
+          "SOCIOLOGY": 79,
+          "SPANISH": 54,
+          "STATISTICS": 51,
+          "WOMEN'S AND GENDER STUDIES": 9,
+          "WOMEN'S STUDIES": 1
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION-SECONDARY": 17,
+          "ELEMENTARY EDUCATION": 30
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 3,
+          "COMPOSITION": 6,
+          "DANCE": 13,
+          "DESIGN & PRODUCTION": 11,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 10,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 1,
+          "MULTIDISCIPLINARY": 9,
+          "MUSIC": 7,
+          "MUSIC AND TECHNOLOGY": 1,
+          "MUSIC EDUCATION": 8,
+          "MUSIC HISTORY": 2,
+          "MUSIC THEATRE": 20,
+          "PERFORMANCE": 48,
+          "PERFORMING ARTS TECHNOLOGY": 7,
+          "SOUND ENGINEERING": 8,
+          "THEATRE": 29
+        },
+        "Nursing": {
+          "NURSING": 162
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 37
+        },
+        "Public Health": {
+          "PUBLIC HEALTH": 106
+        },
+        "Public Policy": {
+          "PUBLIC POLICY": 60
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 602
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 150,
+          "INDUSTRIAL DESIGN": 1
+        },
+        "All": {
+          "All": 8875
+        }
+      },
+      "SENIOR": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 91,
+          "URBAN TECHNOLOGY": 24
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 6
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 4
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 246,
+          "BIOMEDICAL ENGINEERING": 252,
+          "CHEMICAL ENGINEERING": 162,
+          "CIVIL ENGINEERING": 41,
+          "CLIMATE AND METEOROLOGY": 5,
+          "COMPUTER ENGINEERING": 219,
+          "COMPUTER SCIENCE": 882,
+          "DATA SCIENCE": 80,
+          "ELECTRICAL ENGINEERING": 186,
+          "ENGINEERING PHYSICS": 21,
+          "ENGINEERING: FIRST YEAR": 7,
+          "ENVIRONMENTAL ENGINEERING": 49,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 233,
+          "MATERIALS SCIENCE AND ENGINEERING": 43,
+          "MECHANICAL ENGINEERING": 388,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 25,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 30,
+          "ROBOTICS": 69,
+          "SPACE SCIENCE AND ENGINEERING": 8,
+          "UNCLASSIFIED": 5
+        },
+        "Information": {
+          "INFORMATION": 2,
+          "INFORMATION ANALYSIS": 120,
+          "USER EXPERIENCE DESIGN": 130
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 51,
+          "MOVEMENT SCIENCE": 161,
+          "SPORT MANAGEMENT": 175
+        },
+        "Literature, Sci, and the Arts": {
+          "AFROAMERICAN AND AFRICAN STUDIES": 5,
+          "AMERICAN CULTURE": 3,
+          "ANTHROPOLOGY": 37,
+          "ARTS AND IDEAS": 10,
+          "ASIAN STUDIES": 19,
+          "ASTRONOMY AND ASTROPHYSICS": 26,
+          "BIOCHEMISTRY": 116,
+          "BIOLOGY": 57,
+          "BIOLOGY, HEALTH, AND SOCIETY": 334,
+          "BIOMOLECULAR SCIENCE": 87,
+          "BIOPHYSICS": 15,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 384,
+          "CELLULAR AND MOLECULAR BIOMEDICAL SCIENCE": 12,
+          "CHEMISTRY": 70,
+          "CLASSICAL ARCHAEOLOGY": 5,
+          "CLASSICAL CIVILIZATION": 3,
+          "COGNITIVE SCIENCE": 134,
+          "COMMUNICATION AND MEDIA": 215,
+          "COMPARATIVE LITERATURE": 2,
+          "COMPUTER SCIENCE": 784,
+          "CREATIVE WRITING - LITERATURE": 21,
+          "DATA SCIENCE": 148,
+          "DRAMA": 2,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 78,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 56,
+          "ECONOMICS": 616,
+          "ENGLISH": 99,
+          "ENVIRONMENT": 124,
+          "EVOLUTIONARY ANTHROPOLOGY": 6,
+          "FILM, TELEVISION, AND MEDIA": 98,
+          "FRENCH": 8,
+          "GENDER AND HEALTH": 14,
+          "GENERAL STUDIES": 25,
+          "GERMAN": 43,
+          "GREEK (ANCIENT) LANGUAGE AND LITERATURE": 1,
+          "HISTORY": 83,
+          "HISTORY OF ART": 11,
+          "HUMAN ORIGINS, BIOLOGY, AND BEHAVIOR": 7,
+          "INDIVIDUALIZED CONCENTRATION": 1,
+          "INFORMATICS": 6,
+          "INTERDISCIPLINARY ASTRONOMY": 2,
+          "INTERDISCIPLINARY CHEMICAL SCIENCES": 5,
+          "INTERDISCIPLINARY PHYSICS": 8,
+          "INTERNATIONAL STUDIES": 129,
+          "ITALIAN": 4,
+          "JUDAIC STUDIES": 4,
+          "LATINO STUDIES": 2,
+          "LINGUISTICS": 29,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 337,
+          "MATHEMATICS": 263,
+          "MICROBIOLOGY": 39,
+          "MIDDLE EAST STUDIES": 4,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 176,
+          "NEUROSCIENCE": 259,
+          "ORGANIZATIONAL STUDIES": 41,
+          "PHILOSOPHY": 42,
+          "PHILOSOPHY, POLITICS AND ECONOMICS": 51,
+          "PHYSICS": 61,
+          "PLANT BIOLOGY": 4,
+          "POLITICAL SCIENCE": 243,
+          "PSYCHOLOGY": 388,
+          "ROMANCE LANGUAGES AND LITERATURES": 4,
+          "RUSSIAN": 3,
+          "SOCIAL THEORY AND PRACTICE": 10,
+          "SOCIOLOGY": 123,
+          "SPANISH": 78,
+          "STATISTICS": 104,
+          "WOMEN'S AND GENDER STUDIES": 14
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION-SECONDARY": 26,
+          "ELEMENTARY EDUCATION": 25
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 8,
+          "COMPOSITION": 7,
+          "DANCE": 21,
+          "DESIGN & PRODUCTION": 9,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 8,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 3,
+          "JAZZ STUDIES": 2,
+          "MULTIDISCIPLINARY": 7,
+          "MUSIC": 6,
+          "MUSIC AND TECHNOLOGY": 1,
+          "MUSIC EDUCATION": 11,
+          "MUSIC HISTORY": 2,
+          "MUSIC THEATRE": 23,
+          "MUSIC THEORY": 2,
+          "PERFORMANCE": 87,
+          "PERFORMING ARTS TECHNOLOGY": 8,
+          "SOUND ENGINEERING": 9,
+          "THEATRE": 36
+        },
+        "Nursing": {
+          "NURSING": 189
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 47
+        },
+        "Public Health": {
+          "PUBLIC HEALTH": 141
+        },
+        "Public Policy": {
+          "PUBLIC POLICY": 109
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 734
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 234,
+          "UNCLASSIFIED": 1
+        },
+        "All": {
+          "All": 11663
+        }
+      }
+    },
+    "FA 2025": {
+      "summary": {
+        "Architecture & Urban Planning": 765,
+        "Art & Des & Mus, Theat & Dance": 13,
+        "Dentistry": 669,
+        "Engineering": 11462,
+        "Environment and Sustainability": 536,
+        "Information": 1744,
+        "Information & Public Health": 65,
+        "Kinesiology": 1509,
+        "Law": 1023,
+        "Literature, Sci, and the Arts": 22388,
+        "Marsal Family School of Educ": 493,
+        "Medicine": 1718,
+        "Music, Theatre & Dance": 1135,
+        "Nursing": 1272,
+        "Pharmacy": 601,
+        "Public Health": 1250,
+        "Public Policy": 363,
+        "Rackham": 268,
+        "Ross School of Business": 4529,
+        "Social Work": 959,
+        "Stamps School of Art & Design": 726,
+        "All": 53488
+      },
+      "levels": {
+        "FRESHMAN": {
+          "Architecture & Urban Planning": 111,
+          "Art & Des & Mus, Theat & Dance": 1,
+          "Engineering": 982,
+          "Kinesiology": 194,
+          "Literature, Sci, and the Arts": 3521,
+          "Marsal Family School of Educ": 46,
+          "Music, Theatre & Dance": 234,
+          "Nursing": 233,
+          "Pharmacy": 20,
+          "Ross School of Business": 377,
+          "Stamps School of Art & Design": 172,
+          "All": 5891
+        },
+        "SOPHOMORE": {
+          "Architecture & Urban Planning": 93,
+          "Art & Des & Mus, Theat & Dance": 2,
+          "Dentistry": 39,
+          "Engineering": 1581,
+          "Information": 83,
+          "Kinesiology": 324,
+          "Literature, Sci, and the Arts": 4504,
+          "Marsal Family School of Educ": 26,
+          "Music, Theatre & Dance": 186,
+          "Nursing": 263,
+          "Pharmacy": 24,
+          "Ross School of Business": 624,
+          "Stamps School of Art & Design": 170,
+          "All": 7919
+        },
+        "JUNIOR": {
+          "Architecture & Urban Planning": 117,
+          "Art & Des & Mus, Theat & Dance": 5,
+          "Dentistry": 30,
+          "Engineering": 1844,
+          "Information": 190,
+          "Kinesiology": 397,
+          "Literature, Sci, and the Arts": 5205,
+          "Marsal Family School of Educ": 45,
+          "Music, Theatre & Dance": 178,
+          "Nursing": 191,
+          "Pharmacy": 51,
+          "Public Health": 110,
+          "Public Policy": 63,
+          "Ross School of Business": 619,
+          "Stamps School of Art & Design": 161,
+          "All": 9206
+        },
+        "SENIOR": {
+          "Architecture & Urban Planning": 111,
+          "Art & Des & Mus, Theat & Dance": 5,
+          "Dentistry": 11,
+          "Engineering": 3058,
+          "Information": 271,
+          "Kinesiology": 429,
+          "Literature, Sci, and the Arts": 6415,
+          "Marsal Family School of Educ": 55,
+          "Music, Theatre & Dance": 232,
+          "Nursing": 185,
+          "Pharmacy": 45,
+          "Public Health": 180,
+          "Public Policy": 125,
+          "Ross School of Business": 733,
+          "Stamps School of Art & Design": 207,
+          "All": 12062
+        },
+        "NCFD": {
+          "Architecture & Urban Planning": 3,
+          "Engineering": 33,
+          "Information": 30,
+          "Literature, Sci, and the Arts": 88,
+          "Medicine": 29,
+          "Music, Theatre & Dance": 22,
+          "Nursing": 1,
+          "Ross School of Business": 72,
+          "Stamps School of Art & Design": 2,
+          "All": 280
+        },
+        "MASTER": {
+          "Architecture & Urban Planning": 296,
+          "Dentistry": 105,
+          "Engineering": 2050,
+          "Environment and Sustainability": 483,
+          "Information": 1061,
+          "Information & Public Health": 65,
+          "Kinesiology": 128,
+          "Literature, Sci, and the Arts": 576,
+          "Marsal Family School of Educ": 245,
+          "Medicine": 193,
+          "Music, Theatre & Dance": 165,
+          "Nursing": 268,
+          "Pharmacy": 19,
+          "Public Health": 723,
+          "Public Policy": 175,
+          "Rackham": 74,
+          "Ross School of Business": 2029,
+          "Social Work": 954,
+          "Stamps School of Art & Design": 14,
+          "All": 9623
+        },
+        "DOCTORATE": {
+          "Architecture & Urban Planning": 34,
+          "Dentistry": 11,
+          "Engineering": 1914,
+          "Environment and Sustainability": 53,
+          "Information": 109,
+          "Kinesiology": 37,
+          "Literature, Sci, and the Arts": 2079,
+          "Marsal Family School of Educ": 76,
+          "Medicine": 693,
+          "Music, Theatre & Dance": 118,
+          "Nursing": 26,
+          "Pharmacy": 119,
+          "Public Health": 237,
+          "Rackham": 194,
+          "Ross School of Business": 75,
+          "Social Work": 5,
+          "All": 5780
+        },
+        "GRAD-PROFESSIONAL": {
+          "Dentistry": 473,
+          "Law": 1023,
+          "Medicine": 803,
+          "Nursing": 105,
+          "Pharmacy": 323,
+          "All": 2727
+        },
+        "All": {
+          "All": 53488
+        }
+      },
+      "FRESHMAN": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 49,
+          "URBAN TECHNOLOGY": 62
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 1
+        },
+        "Engineering": {
+          "ENGINEERING: FIRST YEAR": 980,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 2
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 38,
+          "MOVEMENT SCIENCE": 79,
+          "SPORT MANAGEMENT": 77
+        },
+        "Literature, Sci, and the Arts": {
+          "EARTH AND ENVIRONMENTAL SCIENCES": 2,
+          "ENGLISH": 1,
+          "GENDER AND HEALTH": 1,
+          "GERMAN": 3,
+          "HISTORY": 2,
+          "INTERNATIONAL STUDIES": 1,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 3509,
+          "PHILOSOPHY, POLITICS AND ECONOMICS": 1,
+          "POLITICAL SCIENCE": 1
+        },
+        "Marsal Family School of Educ": {
+          "ELEMENTARY EDUCATION": 1,
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 45
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 2,
+          "COMPOSITION": 9,
+          "DANCE": 24,
+          "DESIGN & PRODUCTION": 11,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 11,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 3,
+          "MULTIDISCIPLINARY": 1,
+          "MUSIC": 2,
+          "MUSIC AND TECHNOLOGY": 1,
+          "MUSIC EDUCATION": 17,
+          "MUSIC HISTORY": 1,
+          "MUSIC STUDIES": 7,
+          "MUSIC THEATRE": 24,
+          "PERFORMANCE": 80,
+          "PERFORMING ARTS TECHNOLOGY": 7,
+          "SOUND ENGINEERING": 6,
+          "THEATRE": 28
+        },
+        "Nursing": {
+          "NURSING": 233
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 20
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 377
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 172
+        },
+        "All": {
+          "All": 5891
+        }
+      },
+      "SOPHOMORE": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 52,
+          "URBAN TECHNOLOGY": 41
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 2
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 39
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 89,
+          "BIOMEDICAL ENGINEERING": 62,
+          "CHEMICAL ENGINEERING": 40,
+          "CIVIL ENGINEERING": 23,
+          "CLIMATE AND METEOROLOGY": 2,
+          "COMPUTER ENGINEERING": 33,
+          "COMPUTER SCIENCE": 39,
+          "DATA SCIENCE": 9,
+          "ELECTRICAL ENGINEERING": 44,
+          "ENGINEERING PHYSICS": 2,
+          "ENGINEERING: FIRST YEAR": 1068,
+          "ENVIRONMENTAL ENGINEERING": 7,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 43,
+          "MATERIALS SCIENCE AND ENGINEERING": 5,
+          "MECHANICAL ENGINEERING": 73,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 15,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 11,
+          "ROBOTICS": 15,
+          "SPACE SCIENCE AND ENGINEERING": 1
+        },
+        "Information": {
+          "INFORMATION ANALYSIS": 37,
+          "USER EXPERIENCE DESIGN": 46
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 58,
+          "MOVEMENT SCIENCE": 127,
+          "SPORT MANAGEMENT": 139
+        },
+        "Literature, Sci, and the Arts": {
+          "AFROAMERICAN AND AFRICAN STUDIES": 1,
+          "ANTHROPOLOGY": 5,
+          "ARCHAEOLOGY OF THE ANCIENT MEDITERRANEAN": 1,
+          "ARTS AND IDEAS": 2,
+          "ASTRONOMY AND ASTROPHYSICS": 4,
+          "BIOCHEMISTRY": 9,
+          "BIOLOGY, HEALTH, AND SOCIETY": 3,
+          "BIOMOLECULAR SCIENCE": 3,
+          "BIOPHYSICS": 1,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 13,
+          "CHEMISTRY": 6,
+          "CLASSICAL CIVILIZATION": 1,
+          "COGNITIVE SCIENCE": 9,
+          "COMMUNICATION AND MEDIA": 20,
+          "COMPUTER SCIENCE": 10,
+          "CREATIVE WRITING - LITERATURE": 3,
+          "DATA SCIENCE": 8,
+          "DRAMA": 1,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 17,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 1,
+          "ECONOMICS": 37,
+          "ENGLISH": 14,
+          "ENVIRONMENT": 17,
+          "FILM, TELEVISION, AND MEDIA": 20,
+          "FRENCH": 2,
+          "GENDER AND HEALTH": 3,
+          "GENERAL STUDIES": 8,
+          "GERMAN": 13,
+          "HISTORY": 12,
+          "HISTORY OF ART": 5,
+          "INTERDISCIPLINARY CHEMICAL SCIENCES": 1,
+          "INTERDISCIPLINARY PHYSICS": 1,
+          "INTERNATIONAL STUDIES": 39,
+          "JUDAIC STUDIES": 1,
+          "LINGUISTICS": 1,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 4084,
+          "MATHEMATICS": 19,
+          "MICROBIOLOGY": 1,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 4,
+          "NEUROSCIENCE": 2,
+          "PHILOSOPHY": 6,
+          "PHYSICS": 7,
+          "POLITICAL SCIENCE": 28,
+          "PSYCHOLOGY": 25,
+          "ROMANCE LANGUAGES AND LITERATURES": 1,
+          "SOCIAL THEORY AND PRACTICE": 2,
+          "SOCIOLOGY": 16,
+          "SPANISH": 11,
+          "STATISTICS": 6
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION-SECONDARY": 3,
+          "ELEMENTARY EDUCATION": 5,
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 18
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 2,
+          "COMPOSITION": 2,
+          "DANCE": 17,
+          "DESIGN & PRODUCTION": 11,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 8,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 2,
+          "MULTIDISCIPLINARY": 1,
+          "MUSIC": 5,
+          "MUSIC EDUCATION": 15,
+          "MUSIC HISTORY": 2,
+          "MUSIC STUDIES": 1,
+          "MUSIC THEATRE": 24,
+          "PERFORMANCE": 57,
+          "PERFORMING ARTS TECHNOLOGY": 7,
+          "SOUND ENGINEERING": 2,
+          "THEATRE": 30
+        },
+        "Nursing": {
+          "NURSING": 263
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 24
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 624
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 169,
+          "UNCLASSIFIED": 1
+        },
+        "All": {
+          "All": 7919
+        }
+      },
+      "JUNIOR": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 76,
+          "URBAN TECHNOLOGY": 41
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 5
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 30
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 147,
+          "BIOMEDICAL ENGINEERING": 149,
+          "CHEMICAL ENGINEERING": 109,
+          "CIVIL ENGINEERING": 59,
+          "CLIMATE AND METEOROLOGY": 4,
+          "COMPUTER ENGINEERING": 168,
+          "COMPUTER SCIENCE": 245,
+          "DATA SCIENCE": 36,
+          "ELECTRICAL ENGINEERING": 155,
+          "ENGINEERING PHYSICS": 15,
+          "ENGINEERING: FIRST YEAR": 243,
+          "ENVIRONMENTAL ENGINEERING": 21,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 109,
+          "MATERIALS SCIENCE AND ENGINEERING": 26,
+          "MECHANICAL ENGINEERING": 265,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 25,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 21,
+          "ROBOTICS": 40,
+          "SPACE SCIENCE AND ENGINEERING": 7
+        },
+        "Information": {
+          "INFORMATION ANALYSIS": 100,
+          "USER EXPERIENCE DESIGN": 90
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 57,
+          "MOVEMENT SCIENCE": 153,
+          "SPORT MANAGEMENT": 187
+        },
+        "Literature, Sci, and the Arts": {
+          "AFROAMERICAN AND AFRICAN STUDIES": 1,
+          "AMERICAN CULTURE": 3,
+          "ANTHROPOLOGY": 30,
+          "ARCHAEOLOGY OF THE ANCIENT MEDITERRANEAN": 1,
+          "ARTS AND IDEAS": 6,
+          "ASIAN STUDIES": 4,
+          "ASTRONOMY AND ASTROPHYSICS": 16,
+          "BIOCHEMISTRY": 43,
+          "BIOLOGY": 25,
+          "BIOLOGY, HEALTH, AND SOCIETY": 144,
+          "BIOMOLECULAR SCIENCE": 40,
+          "BIOPHYSICS": 5,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 118,
+          "CELLULAR AND MOLECULAR BIOMEDICAL SCIENCE": 3,
+          "CHEMISTRY": 27,
+          "CLASSICAL ARCHAEOLOGY": 1,
+          "CLASSICAL CIVILIZATION": 3,
+          "CLASSICAL LANGUAGE AND LITERATURE": 1,
+          "COGNITIVE SCIENCE": 49,
+          "COMMUNICATION AND MEDIA": 195,
+          "COMPARATIVE LITERATURE": 3,
+          "COMPARATIVE LITERATURE, ARTS, AND MEDIA": 1,
+          "COMPUTER SCIENCE": 136,
+          "CREATIVE WRITING - LITERATURE": 12,
+          "DATA SCIENCE": 91,
+          "DRAMA": 2,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 29,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 13,
+          "ECONOMICS": 411,
+          "ENGLISH": 58,
+          "ENVIRONMENT": 75,
+          "FILM, TELEVISION, AND MEDIA": 64,
+          "FRENCH": 4,
+          "GENDER AND HEALTH": 7,
+          "GENERAL STUDIES": 44,
+          "GERMAN": 24,
+          "HISTORY": 61,
+          "HISTORY OF ART": 10,
+          "HUMAN ORIGINS, BIOLOGY, AND BEHAVIOR": 6,
+          "INTERDISCIPLINARY ASTRONOMY": 2,
+          "INTERDISCIPLINARY PHYSICS": 2,
+          "INTERNATIONAL STUDIES": 92,
+          "ITALIAN": 1,
+          "JUDAIC STUDIES": 1,
+          "LATINO STUDIES": 3,
+          "LINGUISTICS": 14,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 2436,
+          "MATHEMATICS": 128,
+          "MICROBIOLOGY": 7,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 41,
+          "NEUROSCIENCE": 68,
+          "ORGANIZATIONAL STUDIES": 27,
+          "PHILOSOPHY": 11,
+          "PHILOSOPHY, POLITICS AND ECONOMICS": 24,
+          "PHYSICS": 40,
+          "POLITICAL SCIENCE": 160,
+          "PSYCHOLOGY": 204,
+          "ROMANCE LANGUAGES AND LITERATURES": 2,
+          "RUSSIAN": 1,
+          "SOCIAL THEORY AND PRACTICE": 10,
+          "SOCIOLOGY": 75,
+          "SPANISH": 52,
+          "STATISTICS": 34,
+          "WOMEN'S AND GENDER STUDIES": 4
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION-SECONDARY": 14,
+          "ELEMENTARY EDUCATION": 27,
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 4
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 2,
+          "COMPOSITION": 4,
+          "DANCE": 22,
+          "DESIGN & PRODUCTION": 11,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 6,
+          "MULTIDISCIPLINARY": 9,
+          "MUSIC": 2,
+          "MUSIC AND TECHNOLOGY": 2,
+          "MUSIC EDUCATION": 16,
+          "MUSIC STUDIES": 1,
+          "MUSIC THEATRE": 21,
+          "PERFORMANCE": 53,
+          "PERFORMING ARTS TECHNOLOGY": 4,
+          "SOUND ENGINEERING": 4,
+          "THEATRE": 21
+        },
+        "Nursing": {
+          "NURSING": 191
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 51
+        },
+        "Public Health": {
+          "PUBLIC HEALTH": 110
+        },
+        "Public Policy": {
+          "PUBLIC POLICY": 63
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 619
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 160,
+          "INDUSTRIAL DESIGN": 1
+        },
+        "All": {
+          "All": 9206
+        }
+      },
+      "SENIOR": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 75,
+          "URBAN TECHNOLOGY": 36
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 5
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 11
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 294,
+          "BIOMEDICAL ENGINEERING": 266,
+          "CHEMICAL ENGINEERING": 163,
+          "CIVIL ENGINEERING": 56,
+          "CLIMATE AND METEOROLOGY": 4,
+          "COMPUTER ENGINEERING": 290,
+          "COMPUTER SCIENCE": 720,
+          "DATA SCIENCE": 83,
+          "ELECTRICAL ENGINEERING": 213,
+          "ENGINEERING PHYSICS": 18,
+          "ENGINEERING: FIRST YEAR": 10,
+          "ENVIRONMENTAL ENGINEERING": 46,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 248,
+          "MATERIALS SCIENCE AND ENGINEERING": 38,
+          "MECHANICAL ENGINEERING": 436,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 29,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 37,
+          "ROBOTICS": 93,
+          "SPACE SCIENCE AND ENGINEERING": 12,
+          "UNCLASSIFIED": 2
+        },
+        "Information": {
+          "INFORMATION ANALYSIS": 141,
+          "USER EXPERIENCE DESIGN": 130
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 57,
+          "MOVEMENT SCIENCE": 190,
+          "SPORT MANAGEMENT": 182
+        },
+        "Literature, Sci, and the Arts": {
+          "AFROAMERICAN AND AFRICAN STUDIES": 3,
+          "AMERICAN CULTURE": 5,
+          "ANTHROPOLOGY": 50,
+          "ARCHAEOLOGY OF THE ANCIENT MEDITERRANEAN": 1,
+          "ARTS AND IDEAS": 6,
+          "ASIAN STUDIES": 7,
+          "ASTRONOMY AND ASTROPHYSICS": 35,
+          "BIOCHEMISTRY": 144,
+          "BIOLOGY": 64,
+          "BIOLOGY, HEALTH, AND SOCIETY": 339,
+          "BIOMOLECULAR SCIENCE": 128,
+          "BIOPHYSICS": 20,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 345,
+          "CELLULAR AND MOLECULAR BIOMEDICAL SCIENCE": 12,
+          "CHEMISTRY": 75,
+          "CLASSICAL ARCHAEOLOGY": 3,
+          "CLASSICAL CIVILIZATION": 1,
+          "CLASSICAL LANGUAGE AND LITERATURE": 1,
+          "COGNITIVE SCIENCE": 127,
+          "COMMUNICATION AND MEDIA": 261,
+          "COMPARATIVE LITERATURE": 5,
+          "COMPARATIVE LITERATURE, ARTS, AND MEDIA": 1,
+          "COMPUTER SCIENCE": 603,
+          "CREATIVE WRITING - LITERATURE": 23,
+          "DATA SCIENCE": 195,
+          "DRAMA": 4,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 72,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 54,
+          "ECONOMICS": 614,
+          "ENGLISH": 109,
+          "ENVIRONMENT": 126,
+          "EVOLUTIONARY ANTHROPOLOGY": 3,
+          "FILM, TELEVISION, AND MEDIA": 74,
+          "FRENCH": 6,
+          "GENDER AND HEALTH": 15,
+          "GENERAL STUDIES": 33,
+          "GERMAN": 33,
+          "GREEK (MODERN) LANGUAGE AND CULTURE": 2,
+          "HISTORY": 104,
+          "HISTORY OF ART": 13,
+          "HUMAN ORIGINS, BIOLOGY, AND BEHAVIOR": 7,
+          "INDIVIDUALIZED CONCENTRATION": 1,
+          "INTERDISCIPLINARY ASTRONOMY": 1,
+          "INTERDISCIPLINARY PHYSICS": 3,
+          "INTERNATIONAL STUDIES": 140,
+          "ITALIAN": 2,
+          "JUDAIC STUDIES": 3,
+          "LATINO STUDIES": 2,
+          "LINGUISTICS": 29,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 441,
+          "MATHEMATICS": 296,
+          "MICROBIOLOGY": 54,
+          "MIDDLE EAST STUDIES": 5,
+          "MIDDLE EASTERN & NORTH AFRICAN STUDIES": 1,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 185,
+          "NEUROSCIENCE": 294,
+          "ORGANIZATIONAL STUDIES": 47,
+          "PHILOSOPHY": 46,
+          "PHILOSOPHY, POLITICS AND ECONOMICS": 48,
+          "PHYSICS": 81,
+          "PLANT BIOLOGY": 4,
+          "POLITICAL SCIENCE": 266,
+          "PSYCHOLOGY": 384,
+          "ROMANCE LANGUAGES AND LITERATURES": 4,
+          "RUSSIAN": 2,
+          "RUSSIAN, EAST EUROPEAN AND EURASIAN STUDIES": 1,
+          "SCREEN ARTS AND CULTURES": 1,
+          "SOCIAL THEORY AND PRACTICE": 11,
+          "SOCIOLOGY": 106,
+          "SPANISH": 107,
+          "STATISTICS": 119,
+          "WOMEN'S AND GENDER STUDIES": 8
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION": 2,
+          "EDUCATION-SECONDARY": 22,
+          "ELEMENTARY EDUCATION": 31
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 8,
+          "COMPOSITION": 6,
+          "DANCE": 21,
+          "DESIGN & PRODUCTION": 14,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 7,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 1,
+          "JAZZ STUDIES": 1,
+          "MULTIDISCIPLINARY": 4,
+          "MUSIC": 7,
+          "MUSIC AND TECHNOLOGY": 2,
+          "MUSIC EDUCATION": 15,
+          "MUSIC HISTORY": 1,
+          "MUSIC STUDIES": 4,
+          "MUSIC THEATRE": 21,
+          "MUSIC THEORY": 1,
+          "PERFORMANCE": 66,
+          "PERFORMING ARTS TECHNOLOGY": 10,
+          "SOUND ENGINEERING": 10,
+          "THEATRE": 32,
+          "WIND INSTRUMENTS": 1
+        },
+        "Nursing": {
+          "NURSING": 185
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 45
+        },
+        "Public Health": {
+          "PUBLIC HEALTH": 180
+        },
+        "Public Policy": {
+          "PUBLIC POLICY": 125
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 733
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 207
+        },
+        "All": {
+          "All": 12062
+        }
+      }
+    },
+    "FA 2026": {
+      "summary": {
+        "Architecture & Urban Planning": 800,
+        "Art & Des & Mus, Theat & Dance": 11,
+        "Dentistry": 692,
+        "Engineering": 11454,
+        "Environment and Sustainability": 446,
+        "Information": 1629,
+        "Information & Public Health": 59,
+        "Kinesiology": 1615,
+        "Law": 1034,
+        "Literature, Sci, and the Arts": 22875,
+        "Marsal Family School of Educ": 681,
+        "Medicine": 1694,
+        "Music, Theatre & Dance": 1191,
+        "Nursing": 1337,
+        "Pharmacy": 622,
+        "Public Health": 1196,
+        "Public Policy": 415,
+        "Rackham": 267,
+        "Ross School of Business": 4532,
+        "Social Work": 909,
+        "Stamps School of Art & Design": 722,
+        "All": 54181
+      },
+      "levels": {
+        "FRESHMAN": {
+          "Architecture & Urban Planning": 131,
+          "Art & Des & Mus, Theat & Dance": 2,
+          "Engineering": 842,
+          "Kinesiology": 179,
+          "Literature, Sci, and the Arts": 3491,
+          "Marsal Family School of Educ": 126,
+          "Music, Theatre & Dance": 246,
+          "Nursing": 270,
+          "Pharmacy": 32,
+          "Ross School of Business": 357,
+          "Stamps School of Art & Design": 163,
+          "All": 5839
+        },
+        "SOPHOMORE": {
+          "Architecture & Urban Planning": 115,
+          "Art & Des & Mus, Theat & Dance": 1,
+          "Dentistry": 52,
+          "Engineering": 1713,
+          "Information": 83,
+          "Kinesiology": 386,
+          "Literature, Sci, and the Arts": 4939,
+          "Marsal Family School of Educ": 67,
+          "Music, Theatre & Dance": 222,
+          "Nursing": 277,
+          "Pharmacy": 44,
+          "Ross School of Business": 716,
+          "Stamps School of Art & Design": 174,
+          "All": 8789
+        },
+        "JUNIOR": {
+          "Architecture & Urban Planning": 136,
+          "Art & Des & Mus, Theat & Dance": 3,
+          "Dentistry": 29,
+          "Engineering": 2002,
+          "Information": 167,
+          "Kinesiology": 371,
+          "Literature, Sci, and the Arts": 5022,
+          "Marsal Family School of Educ": 71,
+          "Music, Theatre & Dance": 174,
+          "Nursing": 234,
+          "Pharmacy": 33,
+          "Public Health": 149,
+          "Public Policy": 55,
+          "Ross School of Business": 599,
+          "Stamps School of Art & Design": 155,
+          "All": 9200
+        },
+        "SENIOR": {
+          "Architecture & Urban Planning": 118,
+          "Art & Des & Mus, Theat & Dance": 5,
+          "Dentistry": 7,
+          "Engineering": 3182,
+          "Information": 257,
+          "Kinesiology": 513,
+          "Literature, Sci, and the Arts": 6819,
+          "Marsal Family School of Educ": 69,
+          "Music, Theatre & Dance": 243,
+          "Nursing": 219,
+          "Pharmacy": 57,
+          "Public Health": 194,
+          "Public Policy": 147,
+          "Ross School of Business": 737,
+          "Stamps School of Art & Design": 211,
+          "All": 12778
+        },
+        "NCFD": {
+          "Architecture & Urban Planning": 2,
+          "Engineering": 47,
+          "Information": 34,
+          "Literature, Sci, and the Arts": 96,
+          "Medicine": 30,
+          "Music, Theatre & Dance": 18,
+          "Ross School of Business": 112,
+          "All": 339
+        },
+        "MASTER": {
+          "Architecture & Urban Planning": 266,
+          "Dentistry": 117,
+          "Engineering": 1810,
+          "Environment and Sustainability": 397,
+          "Information": 989,
+          "Information & Public Health": 59,
+          "Kinesiology": 128,
+          "Literature, Sci, and the Arts": 505,
+          "Marsal Family School of Educ": 275,
+          "Medicine": 167,
+          "Music, Theatre & Dance": 168,
+          "Nursing": 235,
+          "Pharmacy": 11,
+          "Public Health": 640,
+          "Public Policy": 213,
+          "Rackham": 81,
+          "Ross School of Business": 1940,
+          "Social Work": 900,
+          "Stamps School of Art & Design": 19,
+          "All": 8920
+        },
+        "DOCTORATE": {
+          "Architecture & Urban Planning": 32,
+          "Dentistry": 10,
+          "Engineering": 1858,
+          "Environment and Sustainability": 49,
+          "Information": 99,
+          "Kinesiology": 38,
+          "Literature, Sci, and the Arts": 2003,
+          "Marsal Family School of Educ": 73,
+          "Medicine": 683,
+          "Music, Theatre & Dance": 120,
+          "Nursing": 21,
+          "Pharmacy": 113,
+          "Public Health": 213,
+          "Rackham": 186,
+          "Ross School of Business": 71,
+          "Social Work": 9,
+          "All": 5578
+        },
+        "GRAD-PROFESSIONAL": {
+          "Dentistry": 477,
+          "Law": 1034,
+          "Medicine": 814,
+          "Nursing": 81,
+          "Pharmacy": 332,
+          "All": 2738
+        },
+        "All": {
+          "All": 54181
+        }
+      },
+      "FRESHMAN": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 96,
+          "URBAN TECHNOLOGY": 35
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 2
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 2,
+          "BIOMEDICAL ENGINEERING": 1,
+          "CHEMICAL ENGINEERING": 1,
+          "COMPUTER ENGINEERING": 1,
+          "ENGINEERING: FIRST YEAR": 835,
+          "MECHANICAL ENGINEERING": 1,
+          "UNCLASSIFIED": 1
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 37,
+          "MOVEMENT SCIENCE": 74,
+          "SPORT MANAGEMENT": 68
+        },
+        "Literature, Sci, and the Arts": {
+          "COGNITIVE SCIENCE": 1,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 2,
+          "ENVIRONMENT": 3,
+          "GERMAN": 2,
+          "INTERNATIONAL STUDIES": 3,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 3477,
+          "PHYSICS": 2,
+          "POLITICAL SCIENCE": 1
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION-SECONDARY": 43,
+          "ELEMENTARY EDUCATION": 57,
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 26
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 4,
+          "COMPOSITION": 9,
+          "DANCE": 24,
+          "DESIGN & PRODUCTION": 11,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 9,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 2,
+          "MULTIDISCIPLINARY": 1,
+          "MUSIC": 1,
+          "MUSIC AND TECHNOLOGY": 2,
+          "MUSIC EDUCATION": 25,
+          "MUSIC HISTORY": 3,
+          "MUSIC STUDIES": 5,
+          "MUSIC THEATRE": 22,
+          "PERFORMANCE": 77,
+          "PERFORMING ARTS TECHNOLOGY": 7,
+          "SOUND ENGINEERING": 6,
+          "THEATRE": 38
+        },
+        "Nursing": {
+          "NURSING": 270
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 32
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 357
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 162,
+          "UNCLASSIFIED": 1
+        },
+        "All": {
+          "All": 5839
+        }
+      },
+      "SOPHOMORE": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 66,
+          "URBAN TECHNOLOGY": 49
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 1
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 52
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 81,
+          "BIOMEDICAL ENGINEERING": 56,
+          "CHEMICAL ENGINEERING": 42,
+          "CIVIL ENGINEERING": 30,
+          "CLIMATE AND METEOROLOGY": 2,
+          "COMPUTER ENGINEERING": 40,
+          "COMPUTER SCIENCE": 32,
+          "DATA SCIENCE": 6,
+          "ELECTRICAL ENGINEERING": 46,
+          "ENGINEERING PHYSICS": 6,
+          "ENGINEERING: FIRST YEAR": 1147,
+          "ENVIRONMENTAL ENGINEERING": 13,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 56,
+          "MATERIALS SCIENCE AND ENGINEERING": 19,
+          "MECHANICAL ENGINEERING": 91,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 15,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 17,
+          "ROBOTICS": 14
+        },
+        "Information": {
+          "INFORMATION ANALYSIS": 46,
+          "USER EXPERIENCE DESIGN": 37
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 67,
+          "MOVEMENT SCIENCE": 161,
+          "SPORT MANAGEMENT": 157,
+          "UNDETERMINED": 1
+        },
+        "Literature, Sci, and the Arts": {
+          "AFROAMERICAN AND AFRICAN STUDIES": 2,
+          "AMERICAN CULTURE": 1,
+          "ANTHROPOLOGY": 7,
+          "ARTS AND IDEAS": 2,
+          "ASTRONOMY AND ASTROPHYSICS": 5,
+          "BIOCHEMISTRY": 3,
+          "BIOLOGY, HEALTH, AND SOCIETY": 9,
+          "BIOMOLECULAR SCIENCE": 2,
+          "BIOPHYSICS": 3,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 18,
+          "CHEMISTRY": 5,
+          "COGNITIVE SCIENCE": 9,
+          "COMMUNICATION AND MEDIA": 29,
+          "COMPUTER SCIENCE": 6,
+          "CREATIVE WRITING - LITERATURE": 3,
+          "DATA SCIENCE": 6,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 11,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 1,
+          "ECONOMICS": 17,
+          "ENGLISH": 20,
+          "ENVIRONMENT": 21,
+          "FILM, TELEVISION, AND MEDIA": 24,
+          "GENDER AND HEALTH": 1,
+          "GENERAL STUDIES": 8,
+          "GERMAN": 9,
+          "GREEK (MODERN) LANGUAGE AND CULTURE": 1,
+          "HISTORY": 23,
+          "HISTORY OF ART": 3,
+          "HUMAN ORIGINS, BIOLOGY, AND BEHAVIOR": 1,
+          "INTERDISCIPLINARY PHYSICS": 2,
+          "INTERNATIONAL STUDIES": 30,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 4523,
+          "MATHEMATICS": 21,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 4,
+          "NEUROSCIENCE": 3,
+          "PHILOSOPHY": 4,
+          "PHYSICS": 11,
+          "POLITICAL SCIENCE": 21,
+          "PSYCHOLOGY": 35,
+          "ROMANCE LANGUAGES AND LITERATURES": 1,
+          "SOCIAL THEORY AND PRACTICE": 1,
+          "SOCIOLOGY": 15,
+          "SPANISH": 14,
+          "STATISTICS": 4
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION-SECONDARY": 11,
+          "ELEMENTARY EDUCATION": 17,
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 39
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 2,
+          "COMPOSITION": 8,
+          "DANCE": 19,
+          "DESIGN & PRODUCTION": 11,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 12,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 1,
+          "MULTIDISCIPLINARY": 5,
+          "MUSIC": 1,
+          "MUSIC AND TECHNOLOGY": 1,
+          "MUSIC EDUCATION": 20,
+          "MUSIC HISTORY": 1,
+          "MUSIC STUDIES": 6,
+          "MUSIC THEATRE": 26,
+          "PERFORMANCE": 73,
+          "PERFORMING ARTS TECHNOLOGY": 7,
+          "SOUND ENGINEERING": 3,
+          "THEATRE": 26
+        },
+        "Nursing": {
+          "NURSING": 277
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 44
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 716
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 174
+        },
+        "All": {
+          "All": 8789
+        }
+      },
+      "JUNIOR": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 98,
+          "URBAN TECHNOLOGY": 38
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 3
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 29
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 188,
+          "BIOMEDICAL ENGINEERING": 127,
+          "CHEMICAL ENGINEERING": 124,
+          "CIVIL ENGINEERING": 59,
+          "CLIMATE AND METEOROLOGY": 5,
+          "COMPUTER ENGINEERING": 157,
+          "COMPUTER SCIENCE": 194,
+          "DATA SCIENCE": 26,
+          "ELECTRICAL ENGINEERING": 197,
+          "ENGINEERING PHYSICS": 14,
+          "ENGINEERING: FIRST YEAR": 286,
+          "ENVIRONMENTAL ENGINEERING": 19,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 152,
+          "MATERIALS SCIENCE AND ENGINEERING": 32,
+          "MECHANICAL ENGINEERING": 310,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 36,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 41,
+          "ROBOTICS": 29,
+          "SPACE SCIENCE AND ENGINEERING": 5,
+          "UNCLASSIFIED": 1
+        },
+        "Information": {
+          "INFORMATION ANALYSIS": 98,
+          "USER EXPERIENCE DESIGN": 69
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 56,
+          "MOVEMENT SCIENCE": 158,
+          "SPORT MANAGEMENT": 157
+        },
+        "Literature, Sci, and the Arts": {
+          "AFROAMERICAN AND AFRICAN STUDIES": 3,
+          "AMERICAN CULTURE": 2,
+          "ANTHROPOLOGY": 23,
+          "ARCHAEOLOGY OF THE ANCIENT MEDITERRANEAN": 5,
+          "ARTS AND IDEAS": 5,
+          "ASIAN STUDIES": 3,
+          "ASTRONOMY AND ASTROPHYSICS": 12,
+          "BIOCHEMISTRY": 40,
+          "BIOLOGY": 27,
+          "BIOLOGY, HEALTH, AND SOCIETY": 121,
+          "BIOMOLECULAR SCIENCE": 39,
+          "BIOPHYSICS": 2,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 113,
+          "CHEMISTRY": 26,
+          "CLASSICAL CIVILIZATION": 2,
+          "CLASSICAL LANGUAGE AND LITERATURE": 1,
+          "COGNITIVE SCIENCE": 32,
+          "COMMUNICATION AND MEDIA": 143,
+          "COMPUTER SCIENCE": 105,
+          "CREATIVE WRITING - LITERATURE": 4,
+          "DATA SCIENCE": 68,
+          "DRAMA": 2,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 34,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 13,
+          "ECONOMICS": 303,
+          "ENGLISH": 51,
+          "ENVIRONMENT": 69,
+          "FILM, TELEVISION, AND MEDIA": 44,
+          "FRENCH": 2,
+          "GENDER AND HEALTH": 6,
+          "GENERAL STUDIES": 41,
+          "GERMAN": 22,
+          "HISTORY": 76,
+          "HISTORY OF ART": 19,
+          "HUMAN ORIGINS, BIOLOGY, AND BEHAVIOR": 4,
+          "INTERDISCIPLINARY CHEMICAL SCIENCES": 2,
+          "INTERDISCIPLINARY PHYSICS": 3,
+          "INTERNATIONAL STUDIES": 92,
+          "LINGUISTICS": 8,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 2554,
+          "MATHEMATICS": 130,
+          "MICROBIOLOGY": 15,
+          "MIDDLE EAST STUDIES": 1,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 38,
+          "NEUROSCIENCE": 51,
+          "ORGANIZATIONAL STUDIES": 44,
+          "PHILOSOPHY": 22,
+          "PHILOSOPHY, POLITICS AND ECONOMICS": 28,
+          "PHYSICS": 27,
+          "POLITICAL SCIENCE": 159,
+          "PSYCHOLOGY": 199,
+          "RESIDENTIAL COLLEGE LOWER DIVISION": 1,
+          "ROMANCE LANGUAGES AND LITERATURES": 2,
+          "SOCIAL THEORY AND PRACTICE": 9,
+          "SOCIOLOGY": 86,
+          "SPANISH": 42,
+          "STATISTICS": 42,
+          "TRANSLATION": 4,
+          "WOMEN'S AND GENDER STUDIES": 1
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION-SECONDARY": 27,
+          "ELEMENTARY EDUCATION": 34,
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 10
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 6,
+          "COMPOSITION": 3,
+          "DANCE": 16,
+          "DESIGN & PRODUCTION": 8,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 8,
+          "JAZZ AND CONTEMPLATIVE STUDIES": 1,
+          "MULTIDISCIPLINARY": 2,
+          "MUSIC": 2,
+          "MUSIC EDUCATION": 16,
+          "MUSIC HISTORY": 2,
+          "MUSIC STUDIES": 1,
+          "MUSIC THEATRE": 24,
+          "PERFORMANCE": 47,
+          "PERFORMING ARTS TECHNOLOGY": 7,
+          "SOUND ENGINEERING": 3,
+          "THEATRE": 28
+        },
+        "Nursing": {
+          "NURSING": 234
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 33
+        },
+        "Public Health": {
+          "PUBLIC HEALTH": 149
+        },
+        "Public Policy": {
+          "PUBLIC POLICY": 55
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 599
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 155
+        },
+        "All": {
+          "All": 9200
+        }
+      },
+      "SENIOR": {
+        "Architecture & Urban Planning": {
+          "ARCHITECTURE": 81,
+          "URBAN TECHNOLOGY": 37
+        },
+        "Art & Des & Mus, Theat & Dance": {
+          "INTERARTS PERFORMANCE": 5
+        },
+        "Dentistry": {
+          "DENTAL HYGIENE": 7
+        },
+        "Engineering": {
+          "AEROSPACE ENGINEERING": 254,
+          "BIOMEDICAL ENGINEERING": 293,
+          "CHEMICAL ENGINEERING": 205,
+          "CIVIL ENGINEERING": 83,
+          "CLIMATE AND METEOROLOGY": 9,
+          "COMPUTER ENGINEERING": 340,
+          "COMPUTER SCIENCE": 567,
+          "DATA SCIENCE": 78,
+          "ELECTRICAL ENGINEERING": 292,
+          "ENGINEERING PHYSICS": 24,
+          "ENGINEERING: FIRST YEAR": 18,
+          "ENVIRONMENTAL ENGINEERING": 44,
+          "INDUSTRIAL AND OPERATIONS ENGINEERING": 210,
+          "MATERIALS SCIENCE AND ENGINEERING": 38,
+          "MECHANICAL ENGINEERING": 564,
+          "NAVAL ARCHITECTURE AND MARINE ENGINEERING": 35,
+          "NUCLEAR ENGINEERING AND RADIOLOGICAL SCIENCES": 35,
+          "ROBOTICS": 83,
+          "SPACE SCIENCE AND ENGINEERING": 9,
+          "UNCLASSIFIED": 1
+        },
+        "Information": {
+          "INFORMATION ANALYSIS": 133,
+          "USER EXPERIENCE DESIGN": 124
+        },
+        "Kinesiology": {
+          "APPLIED EXERCISE SCIENCE": 65,
+          "MOVEMENT SCIENCE": 237,
+          "SPORT MANAGEMENT": 211
+        },
+        "Literature, Sci, and the Arts": {
+          "AFROAMERICAN AND AFRICAN STUDIES": 4,
+          "AMERICAN CULTURE": 6,
+          "ANTHROPOLOGY": 60,
+          "ARCHAEOLOGY OF THE ANCIENT MEDITERRANEAN": 2,
+          "ARTS AND IDEAS": 5,
+          "ASIAN STUDIES": 6,
+          "ASTRONOMY AND ASTROPHYSICS": 30,
+          "BIOCHEMISTRY": 127,
+          "BIOLOGY": 73,
+          "BIOLOGY, HEALTH, AND SOCIETY": 464,
+          "BIOMOLECULAR SCIENCE": 156,
+          "BIOPHYSICS": 17,
+          "BIOPSYCHOLOGY AND COGNITIVE SCIENCE": 1,
+          "BIOPSYCHOLOGY, COGNITION AND NEUROSCIENCE": 351,
+          "BIOTECHNOLOGY AND BIOENVIRONMENTAL SCIENCES": 1,
+          "CELLULAR AND MOLECULAR BIOMEDICAL SCIENCE": 11,
+          "CHEMISTRY": 68,
+          "CLASSICAL ARCHAEOLOGY": 2,
+          "CLASSICAL CIVILIZATION": 5,
+          "CLASSICAL LANGUAGE AND LITERATURE": 2,
+          "COGNITIVE SCIENCE": 117,
+          "COMMUNICATION AND MEDIA": 276,
+          "COMPARATIVE LITERATURE": 3,
+          "COMPARATIVE LITERATURE, ARTS, AND MEDIA": 4,
+          "COMPUTER SCIENCE": 407,
+          "CREATIVE WRITING - LITERATURE": 25,
+          "DATA SCIENCE": 247,
+          "DRAMA": 2,
+          "EARTH AND ENVIRONMENTAL SCIENCES": 58,
+          "EARTH SYSTEM SCIENCE": 1,
+          "ECOLOGY, EVOLUTION, AND BIODIVERSITY": 52,
+          "ECONOMICS": 753,
+          "ENGLISH": 97,
+          "ENVIRONMENT": 120,
+          "EVOLUTIONARY ANTHROPOLOGY": 1,
+          "FILM, TELEVISION, AND MEDIA": 80,
+          "FRENCH": 4,
+          "GENDER AND HEALTH": 9,
+          "GENERAL STUDIES": 47,
+          "GERMAN": 36,
+          "GREEK (ANCIENT) LANGUAGE AND LITERATURE": 1,
+          "GREEK (MODERN) LANGUAGE AND CULTURE": 1,
+          "HISTORY": 115,
+          "HISTORY OF ART": 19,
+          "HUMAN ORIGINS, BIOLOGY, AND BEHAVIOR": 12,
+          "INTERDISCIPLINARY ASTRONOMY": 5,
+          "INTERDISCIPLINARY CHEMICAL SCIENCES": 1,
+          "INTERDISCIPLINARY PHYSICS": 7,
+          "INTERNATIONAL STUDIES": 145,
+          "ITALIAN": 2,
+          "JUDAIC STUDIES": 5,
+          "LATINO STUDIES": 3,
+          "LINGUISTICS": 26,
+          "LITERATURE SCIENCE, AND THE ARTS UNDECLARED": 579,
+          "MATHEMATICS": 324,
+          "MICROBIOLOGY": 36,
+          "MIDDLE EAST STUDIES": 4,
+          "MOLECULAR, CELLULAR AND DEVELOPMENTAL BIOLOGY": 163,
+          "NEUROSCIENCE": 288,
+          "ORGANIZATIONAL STUDIES": 57,
+          "PHILOSOPHY": 35,
+          "PHILOSOPHY, POLITICS AND ECONOMICS": 67,
+          "PHYSICS": 88,
+          "PLANT BIOLOGY": 1,
+          "POLISH": 1,
+          "POLITICAL SCIENCE": 313,
+          "PSYCHOLOGY": 410,
+          "ROMANCE LANGUAGES AND LITERATURES": 7,
+          "RUSSIAN": 1,
+          "SOCIAL THEORY AND PRACTICE": 14,
+          "SOCIOLOGY": 116,
+          "SPANISH": 108,
+          "STATISTICS": 128,
+          "WOMEN'S AND GENDER STUDIES": 6,
+          "WOMEN'S STUDIES": 1
+        },
+        "Marsal Family School of Educ": {
+          "EDUCATION-SECONDARY": 29,
+          "ELEMENTARY EDUCATION": 34,
+          "LRNG, EQUITY, & PROB SOLVING FOR THE PUBLIC GOOD": 6
+        },
+        "Music, Theatre & Dance": {
+          "CLASSICAL PERFORMANCE": 3,
+          "COMPOSITION": 7,
+          "DANCE": 31,
+          "DESIGN & PRODUCTION": 12,
+          "JAZZ AND COMTEMPORARY IMPROVISATION": 8,
+          "JAZZ STUDIES": 1,
+          "MULTIDISCIPLINARY": 10,
+          "MUSIC": 2,
+          "MUSIC AND TECHNOLOGY": 2,
+          "MUSIC EDUCATION": 25,
+          "MUSIC STUDIES": 4,
+          "MUSIC THEATRE": 20,
+          "MUSIC THEORY": 2,
+          "PERFORMANCE": 73,
+          "PERFORMING ARTS TECHNOLOGY": 8,
+          "SOUND ENGINEERING": 7,
+          "THEATRE": 28
+        },
+        "Nursing": {
+          "NURSING": 219
+        },
+        "Pharmacy": {
+          "PHARMACEUTICAL SCIENCES": 57
+        },
+        "Public Health": {
+          "PUBLIC HEALTH": 194
+        },
+        "Public Policy": {
+          "PUBLIC POLICY": 147
+        },
+        "Ross School of Business": {
+          "BUSINESS ADMINISTRATION": 737
+        },
+        "Stamps School of Art & Design": {
+          "ART AND DESIGN": 211
+        },
+        "All": {
+          "All": 12778
+        }
+      }
+    }
+  },
+  "checks": {
+    "FA 2024": {
+      "levels": {
+        "FRESHMAN": {
+          "reported": 5558,
+          "groups": 11,
+          "reported_group_field_pairs": 44
+        },
+        "SOPHOMORE": {
+          "reported": 8081,
+          "groups": 12,
+          "reported_group_field_pairs": 98
+        },
+        "JUNIOR": {
+          "reported": 8875,
+          "groups": 15,
+          "reported_group_field_pairs": 118
+        },
+        "SENIOR": {
+          "reported": 11663,
+          "groups": 15,
+          "reported_group_field_pairs": 125
+        }
+      },
+      "four_levels_sum": 34177,
+      "all_levels": 52855,
+      "outside_four_levels": 18678
+    },
+    "FA 2025": {
+      "levels": {
+        "FRESHMAN": {
+          "reported": 5891,
+          "groups": 11,
+          "reported_group_field_pairs": 40
+        },
+        "SOPHOMORE": {
+          "reported": 7919,
+          "groups": 13,
+          "reported_group_field_pairs": 101
+        },
+        "JUNIOR": {
+          "reported": 9206,
+          "groups": 15,
+          "reported_group_field_pairs": 117
+        },
+        "SENIOR": {
+          "reported": 12062,
+          "groups": 15,
+          "reported_group_field_pairs": 130
+        }
+      },
+      "four_levels_sum": 35078,
+      "all_levels": 53488,
+      "outside_four_levels": 18410
+    },
+    "FA 2026": {
+      "levels": {
+        "FRESHMAN": {
+          "reported": 5839,
+          "groups": 11,
+          "reported_group_field_pairs": 46
+        },
+        "SOPHOMORE": {
+          "reported": 8789,
+          "groups": 13,
+          "reported_group_field_pairs": 96
+        },
+        "JUNIOR": {
+          "reported": 9200,
+          "groups": 15,
+          "reported_group_field_pairs": 113
+        },
+        "SENIOR": {
+          "reported": 12778,
+          "groups": 15,
+          "reported_group_field_pairs": 130
+        }
+      },
+      "four_levels_sum": 36606,
+      "all_levels": 54181,
+      "outside_four_levels": 17575
+    }
+  }
+}
