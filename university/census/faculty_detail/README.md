@@ -66,3 +66,36 @@ columns 前 12 项是职级或分类，末项是 Faculty 合计。reported 是�
 ~~~sh
 python -B -m university.census.faculty_detail.mit <folder>
 ~~~
+
+
+## 加州大学五个地点
+
+[UCOP Employee FTE](https://www.universityofcalifornia.edu/about-uc/information-center/uc-employees-full-time-equivalent-fte) 首页更新时间与嵌入式仪表板统计月分开。仪表板 [Headcount](https://visualizedata.ucop.edu/t/Public/views/EmployeeFTE_0/Headcount) 和 [FTE](https://visualizedata.ucop.edu/t/Public/views/EmployeeFTE_0/FTE) 的表头均为 2026 年 10 月，保留全部 Location type 和全兼职类型。Headcount 将当期有收入者按主要任职计一次。FTE 按各个岗位的努力比例累计，JSON 每 0.1 个 FTE 记 1。地点的统计范围可能含医疗机构等，未单独剥离本科教学组织。临床、驻院与兼职合并在同一列，不能拆分。
+
+| Location | Ladder-rank and Equivalent 人数 | Clinical/In-Residence/Adjunct 人数 | Lecturers 人数 | Faculty 人数 | Faculty FTE |
+|---|---:|---:|---:|---:|---:|
+| Berkeley | 1,649 | 177 | 931 | 2,757 | 2,164.9 |
+| Davis | 1,628 | 1,186 | 396 | 3,210 | 2,623.6 |
+| Irvine | 1,482 | 999 | 346 | 2,827 | 2,178.7 |
+| Los Angeles | 2,052 | 2,759 | 843 | 5,654 | 4,458.1 |
+| San Diego | 1,685 | 1,634 | 365 | 3,684 | 3,006.8 |
+| 全系统 | 11,845 | 10,453 | 3,735 | 26,033 | 20,494.7 |
+
+[uc_locations.json](uc_locations.json) 共用一份原表，locations 指明五个研究对象与校方 Location 的对应。保留 Grand Total 及全部 13 个地点作分母校验，其他地点不入进度表。facts.Headcount 和 facts.FTE 各四列。sources 后缀 0、1、2 分别是按前三列标题筛选的 PDF，3 为未过滤 PDF，control 为全系统 CSV。在每张 PDF 第 1 页右下表按表头和位置提取 Faculty 一列。筛选后逐行核对仅剩一列的行合计，并与全系统 CSV 同月职类总数交叉核对。visible_minus_reported 为可见分项和减报告合计，within_location 逐行，across_locations 逐列。整数人头须完全一致。n 个 FTE 分项与独立合计容许的显示舍入界为 (n+1)/2 个 0.1 FTE。本次所有可核项均为零差额，空白保留 null。
+
+重读需 PyMuPDF。运行 `python -B -m university.census.faculty_detail replay berkeley.edu` 即重读整个 UC 表。单次 CLI 运行内五校共用同一份重读结果。仪表板滚动更新至下个统计月时会触发校验停止，不会将新版错记到当前月份。
+
+
+## Yale
+
+[OIR W054 院系表](https://oir.yale.edu/data-browser/faculty-staff/faculty-staff-headcounts/university-faculty-rank-and-department-w054) 与 [W055 学院表](https://oir.yale.edu/data-browser/faculty-staff/faculty-headcounts/faculty-headcount-school-and-rank-w055) 在 2026 年 11 月更新。各页 Download as CSV 用于逐格提取，Download as PDF 前三页用于独立核对校级合计，末页为统计说明。两份报表共用 Workday 与 OIR 人事快照，交叉检查只能验证提取及报表间一致性。复核命令为 `python -B -m university.census.faculty_detail replay yale.edu`，需要 PyMuPDF。脚本从公开页面动态读取校方访客下载链接，无登录、个人 Cookie 或本地账户依赖。
+
+| 学年 | W054 最细报告单位 | Ladder | Non-Ladder | Visiting | 合计 | 其中医学与公卫公开列明的非雇员 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2024–25 | 64 | 3,576 | 2,957 | 175 | 6,708 | 943 |
+| 2025–26 | 66 | 3,668 | 2,988 | 180 | 6,836 | 994 |
+| 2026–27 | 67 | 3,737 | 3,055 | 121 | 6,913 | 994 |
+
+[yale.edu.json](yale.edu.json) 中 facts 的 W054-CSV 有 723 个原始数值，W055-CSV 有 313 个。每行前 3 项为学院、分部、明细，空字符串保留该级未细分状态。后七项按 columns 对应 Ladder 的 Tenured、Term、Continuing，Non-Ladder 和 Visiting 各自的 Instructional、Research。未出现该类组合时保留 null。W054-PDF 依次列三个大类和总计。W055-PDF 在上述七列中每个大类后插入小计，末项为全校合计。reconciliation 给出共同分组和复核结果。W054 将工程各单位合到学院，FAS 跨学科分部拆回三个中心或单位，其中 Yale College 对应 W055 的 Other Yale College。两表按 24 个共同分组逐列核对，另核对两份 PDF 的各项合计。没有把上级小计再叠加到明细。
+
+两表按主要任职所在单位计人头，含全职、兼职、主要任职是教师的行政人员、校方列明的非雇员。完全联合任职只计一处。分子生物物理学与生物化学归入 FAS。2025–26 修订排除无薪休假，此前年度未追溯调整。Ladder 内含部分专业学院的非终身轨岗位。Instructional 包含荣休等，不提供实际授课记录。2026–27 计算机科学七列可见人数和为 54，其中 Non-Ladder Instructional 为 11。经济学相应为 76 和 21。两者都不能转作本科教学容量。
