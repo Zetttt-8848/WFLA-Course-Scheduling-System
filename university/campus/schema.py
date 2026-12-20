@@ -1,0 +1,200 @@
+"""Versioned local input. No default inference of availability, rooms or demand."""
+from __future__ import annotations
+from datetime import date
+import re
+
+from .protocol import cohort, unique, freeze
+
+
+class Invalid(ValueError):
+    pass
+
+
+def check(value, message):
+    if not value:
+        raise Invalid(message)
+
+
+def number(value, low=0, high=100_000_000):
+    return type(value) is int and low <= value <= high
+
+
+def token(v):
+    return isinstance(v, str) and 0 < len(v) <= 160 and v.strip() == v and v[0] not in "=+@-" and not any(
+        ord(c)<32 for c in v)
+
+
+def tokens(seq, *, empty=True):
+    return (isinstance(seq,list) and (empty or len(seq)>0)
+            and all(token(t) for t in seq) and len(set(seq))==len(seq))
+
+
+def day(v):
+    if not isinstance(v, str) or date.fromisoformat(v).isoformat()!=v:
+        raise Invalid("Expected YYYY-MM-DD")
+    return v
+
+
+def clock(t):
+    return bool(isinstance(t,str) and re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]",t))
+
+
+def _index(rows, label):
+    check(isinstance(rows,list),f"{label}: expected an array")
+    index, dupe = unique(rows)
+    check(not dupe and all(token(k) for k in index),f"{label}: invalid or duplicate ID")
+    return index
+
+
+def _range(r, cal):
+    a = day(r.get("first",cal["first"]))
+    b = day(r.get("last",cal["last"]))
+    check(cal["first"] <= a <= b <= cal["last"], "Interval outside term")
+
+
+def _slot(row, cal, *, boundary=False):
+    check(clock(row["start"]) and (clock(row["end"]) or (boundary and row["end"]=="24:00"))
+          and row["start"]<row["end"],"Invalid local clock time")
+    if "date" in row:
+        check(cal["first"]<=day(row["date"])<=cal["last"] and
+              not any(k in row for k in ("days","omit","first","last")), "Invalid one-off date")
+    else:
+        check(isinstance(row["days"],str) and row["days"] and set(row["days"])<=set("MTWRFSU")
+              and len(set(row["days"]))==len(row["days"]), "Invalid weekday pattern")
+        _range(row,cal)
+        for d in row.get("omit",[]):day(d)
+
+
+def _availability(person, cal):
+    for key in ("available","unavailable"):
+        if key in person:
+            check(isinstance(person[key],list),f"Invalid {key}")
+            for slot in person[key]:_slot(slot,cal,boundary=True)
+
+
+def _limits(row):
+    for name in ("max_minutes","max_daily","max_weekly","min_minutes","max_sections","min_sections"):
+        if name in row:
+            check(number(row[name]),"Invalid load limit: "+name)
+
+
+def _validate(doc):
+    check(doc["schema"]=="campus-1","Expected campus-1")
+    for key in ("school_id","term","scenario_id"):
+        check(token(doc[key]),"Missing identity")
+    cal=doc["calendar"]
+    first,last=day(cal["first"]),day(cal["last"])
+    check(0 <= (date.fromisoformat(last)-date.fromisoformat(first)).days <= 550,"Invalid term length")
+    for br in cal.get("breaks",[]):
+        check("first" in br and "last" in br,"Missing break dates")
+        _range(br,cal)
+    for k in ("overrides","windows"):
+        used=set()
+        for x in cal.get(k,[]):
+            check(first<=day(x["date"])<=last and x["date"] not in used,"Invalid calendar exception")
+            used.add(x["date"])
+            if k=="windows":_slot(x,cal,boundary=True)
+            else:check(x["follows"] in list("MTWRFSU"),"Invalid substitution")
+    patterns=doc["patterns"]
+    check(isinstance(patterns,dict),"Missing authorized patterns")
+    for name,slots in patterns.items():
+        check(token(name) and isinstance(slots,list) and slots,"Missing constituent meeting")
+        for r in slots:_slot(r,cal)
+    rooms=_index(doc["rooms"],"rooms")
+    teachers=_index(doc["teachers"],"teachers")
+    courses=_index(doc["courses"],"courses")
+    sections=_index(doc["sections"],"sections")
+    aliases={}
+    for c in courses.values():
+        check(number(c["credits"]) and tokens(c["components"],empty=False),"Credits or components missing")
+        check(tokens(c.get("aliases",[])),"Invalid aliases")
+        for k in [c["id"],*c.get("aliases",[])]:
+            check(k not in aliases,"Duplicate cross-list alias "+k)
+            aliases[k]=c["id"]
+        for k in ("prerequisites","corequisites","excludes","requires_tags","features"):
+            check(tokens(c.get(k,[])),"Invalid "+k)
+        for k in ("min_sections","max_sections"):
+            if k in c:check(number(c[k]),"Invalid course offering bound")
+        for component,value in c.get("contact_minutes",{}).items():
+            check(component in c["components"] and number(value,1),"Invalid contact target")
+    for c in courses.values():
+        check(set(c.get("corequisites",[]))<=set(aliases),"Unknown corequisite")
+    campus_by_building={}
+    for r in rooms.values():
+        check(number(r["capacity"],1) and token(r["building"]) and token(r["campus"])
+              and tokens(r["features"]),"Invalid room: "+r["id"])
+        _availability(r,cal)
+        check(campus_by_building.setdefault(r["building"],r["campus"])==r["campus"],
+              "Building identifiers must be unique across campuses")
+    for staff in teachers.values():
+        check(number(staff["max_minutes"]) and tokens(staff["qualified"]),"Invalid faculty record")
+        _availability(staff,cal)
+        _limits(staff)
+    for src,dests in doc["travel"].items():
+        check(token(src) and isinstance(dests,dict) and all(token(dst) and number(n,0,1440)
+              for dst,n in dests.items()), "Invalid travel matrix")
+    for s in sections.values():
+        c=courses[s["course"]]
+        check(s["component"] in c["components"],"Unknown component")
+        check(number(s["intensity"],1,10) and token(s["intensity_source"]),"Specify load and provenance")
+        for n in ("min_size","occupied","prep_minutes","grading_minutes","homework_minutes"):
+            check(number(s.get(n,0)),"Negative or invalid workload/capacity")
+        check(tokens(s.get("features",[])),"Unknown feature")
+        check(isinstance(s.get("reserves",{}),dict) and all(token(k) and number(v,1)
+              for k,v in s.get("reserves",{}).items()),"Bad seat reserves")
+        if "link" in s:check(token(s["link"]),"Invalid linked class group")
+        if s.get("status","scheduled") not in ("scheduled","cancelled","tba","arranged","async"):
+            raise Invalid("Unknown section status")
+        options=_index(s["options"],"options")
+        check(s.get("locked") in (None,"CLOSED") or s["locked"] in options,"Unknown section lock")
+        check("CLOSED" not in options,"Reserved option ID")
+        for o in options.values():
+            check(number(o["capacity"],1) and tokens(o["teachers"],empty=False)
+                  and set(o["teachers"])<=set(teachers),"Unknown instructor or capacity")
+            if s.get("status")=="async":
+                check(o.get("room") is None and o.get("pattern") is None and number(s.get("async_minutes"),1)
+                      and s.get("async_confirmed") is True, "Async needs positive workload and confirmation")
+            else:
+                check(o["room"] in rooms and o["pattern"] in patterns,"Unknown room or pattern")
+        for k in ("required","cancelled"):
+            if k in s:check(type(s[k]) is bool,"Invalid section flag")
+    members,_,_=cohort(doc)
+    for sid,p in members.items():
+        check(token(sid),"Bad anonymous ID")
+        _availability(p,cal)
+        if "campus" in p:check(token(p["campus"]),"Invalid campus")
+        for key in ("majors","disciplines","features","tags","completed"):
+            check(tokens(p.get(key,[])),"Invalid student "+key)
+        for key in ("incomplete","protected","graduating"):
+            if key in p:check(type(p[key]) is bool,"Invalid student flag")
+        if "year" in p:check(token(str(p["year"])),"Invalid year label")
+        requests=_index(p.get("requests",[]),"requests")
+        for req in requests.values():
+            check(tokens(req["courses"],empty=False) and number(req.get("count",1),1,len(req["courses"])),
+                  "Invalid choice set")
+            check(set(req["courses"])<=set(aliases),"Unknown requested course")
+            check(tokens(req.get("primary",[])) and set(req.get("primary",[]))<=set(req["courses"]),
+                  "Unauthorized preferred course")
+            if "mandatory" in req:check(type(req["mandatory"]) is bool,"Invalid request flag")
+        if requests and not p.get("incomplete"):
+            check(number(p["min_credits"]) and number(p["max_credits"],p["min_credits"]),"Invalid credits")
+        check(tokens(p.get("locked_sections",[])) and set(p.get("locked_sections",[]))<=set(sections),
+              "Unknown student lock")
+    for p in [*members.values(),*teachers.values()]:
+        prefs=p.get("preferences",{})
+        check(prefs.get("pace") in (None,"compact","spread") and
+              all(x in list("MTWRFSU") for x in prefs.get("avoid_days",[])),"Invalid preferences")
+    for sec in doc.get("published",{}):
+        check(sec in sections and doc["published"][sec] in {o["id"] for o in sections[sec]["options"]},
+              "Published option not in authorized choices")
+    freeze(doc)
+    return True
+
+
+def validate(doc):
+    try:
+        return _validate(doc)
+    except Invalid:
+        raise
+    except (KeyError, TypeError, AttributeError, ValueError, IndexError) as e:
+        raise Invalid(f"Invalid campus data: {e}") from e

@@ -1,0 +1,378 @@
+"""Joint CP-SAT placement and allocation. No branch-specific or school-specific answers."""
+from __future__ import annotations
+from collections import Counter, defaultdict
+from datetime import date
+from itertools import combinations
+from time import monotonic
+
+from ortools.sat.python import cp_model
+
+from .choices import Instance, intersect
+from .protocol import SPEC, digest
+from .schema import Invalid
+
+
+def _days(events):
+    daily=defaultdict(list)
+    for event in events:
+        daily[event[0]].append(event)
+    return daily
+
+
+def _load(row):
+    return (row[2]-row[1])*row[5]
+
+
+def _student_cost(p, route):
+    """Peak first, then concentration, breaks, commuting and preferences."""
+    daily=_days(x for opt in route.choices for x in opt.events)
+    peak=0
+    cost=0
+    preferences=p.get("preferences",{})
+    settings=SPEC["comfort"]
+    for d,rows in daily.items():
+        rows.sort()
+        peak=max(peak,sum(map(_load,rows)))
+        if "MTWRFSU"[date.fromisoformat(d).weekday()] in preferences.get("avoid_days",[]):
+            cost+=45
+        meal_start,meal_end,meal_length=settings["meal"]
+        available=0
+        begin=meal_start
+        for x in rows:
+            available=max(available,min(x[1],meal_end)-begin)
+            begin=max(begin,x[2])
+            cost+=15*((x[1]<settings["early"])+(x[2]>settings["late"]))
+        if max(available,meal_end-begin)<meal_length:
+            cost+=30
+        for left,right in zip(rows,rows[1:]):
+            gap=right[1]-left[2]
+            if gap<=settings["adjacent_gap_minutes"] and min(left[5],right[5])>=settings["intensity_threshold"]:
+                cost+=50
+            cost+=max(0,gap-settings["long_gap"])//5 + (10 if left[3]!=right[3] else 0)
+    if preferences.get("pace")=="compact":
+        cost+=30*len(daily)
+    if preferences.get("pace")=="spread":
+        cost+=peak
+    return peak, peak*4+cost
+
+
+def _resource_constraints(model,inst,opened):
+    rooms,faculty,courses=defaultdict(list),defaultdict(list),defaultdict(list)
+    for x in inst.placements.values():
+        courses[x.course].append(x)
+        if x.room:
+            rooms[x.room].append(x)
+        for t in x.teachers:
+            faculty[t].append(x)
+    for sid,s in inst.sections.items():
+        alternatives=[opened[x.key] for x in inst.by_section[sid]]
+        mandatory=s.get("required") or s.get("occupied") or s.get("locked") not in (None,"CLOSED")
+        if mandatory or inst.fixed.get(sid) is not None:
+            model.add(sum(alternatives)==1)
+        elif alternatives:
+            model.add_at_most_one(alternatives)
+    for cid,c in inst.courses.items():
+        count=sum(opened[x.key] for x in courses[cid])
+        model.add(count>=c.get("min_sections",0))
+        if "max_sections" in c:
+            model.add(count<=c["max_sections"])
+    for groups,travel in ((rooms,None),(faculty,inst.travel)):
+        for choices in groups.values():
+            inst.check_time()
+            for a,b in combinations(choices,2):
+                if a.sec!=b.sec and intersect(a.events,b.events,travel):
+                    model.add_at_most_one(opened[a.key],opened[b.key])
+    for tid,t in inst.teachers.items():
+        terms=faculty[tid]
+        count=sum(opened[x.key] for x in terms)
+        load=sum(opened[x.key]*x.contact for x in terms)
+        model.add(load<=t["max_minutes"])
+        model.add(load>=t.get("min_minutes",0))
+        model.add(count>=t.get("min_sections",0))
+        if "max_sections" in t:
+            model.add(count<=t["max_sections"])
+        for label in ("max_daily","max_weekly"):
+            if label not in t:
+                continue
+            windows=defaultdict(list)
+            for x in terms:
+                for day,a,b,*_ in x.events:
+                    key=day if label=="max_daily" else date.fromisoformat(day).isocalendar()[:2]
+                    windows[key].append((x.key,b-a))
+            for entries in {tuple(w) for w in windows.values()}:
+                model.add(sum(opened[k]*m for k,m in entries)<=t[label])
+    return faculty
+
+
+def _teachers(model,inst,faculty,opened):
+    peaks=[]
+    penalty=[]
+    for tid,choices in faculty.items():
+        if not choices:
+            continue
+        pref=inst.teachers[tid].get("preferences",{})
+        dates=defaultdict(list)
+        for x in choices:
+            for e in x.events:
+                dates[e[0]].append((x.key,_load(e)))
+                if "MTWRFSU"[date.fromisoformat(e[0]).weekday()] in pref.get("avoid_days",[]):
+                    penalty.append(45*opened[x.key])
+                if e[1]<SPEC["comfort"]["early"] or e[2]>SPEC["comfort"]["late"]:
+                    penalty.append(15*opened[x.key])
+        peak=model.new_int_var(0,14400,"teacher peak")
+        model.add_max_equality(peak,[0,*[sum(opened[key]*v for key,v in combo)
+                                        for combo in {tuple(row) for row in dates.values()}]])
+        peaks.append(peak)
+        by_day=defaultdict(list)
+        for x in choices:
+            for event in x.events:
+                by_day[event[0]].append((event,x))
+        pair_cost=Counter()
+        for events in by_day.values():
+            for (a,left),(b,right) in combinations(sorted(events,key=lambda e:e[0]),2):
+                if left.sec==right.sec or a[2]>b[1]:
+                    continue
+                gap=b[1]-a[2]
+                cost=(50 if gap<=SPEC["comfort"]["adjacent_gap_minutes"] and
+                      min(a[5],b[5])>=SPEC["comfort"]["intensity_threshold"] else 0)
+                cost+=max(0,gap-SPEC["comfort"]["long_gap"])//5+(10 if a[3]!=b[3] else 0)
+                if cost:
+                    pair_cost[left.key,right.key]+=cost
+        for (a,b),cost in pair_cost.items():
+            both=model.new_bool_var("paired teaching")
+            model.add(both>=opened[a]+opened[b]-1)
+            penalty.append(cost*both)
+    peak_max=model.new_int_var(0,14400,"instructor maximum")
+    model.add_max_equality(peak_max,[0,*peaks])
+    return peak_max,4*sum(peaks)+sum(penalty)
+
+
+def _seats(model,inst,opened,usage):
+    for sid,s in inst.sections.items():
+        reserves=s.get("reserves",{})
+        choices=inst.by_section[sid]
+        total=sum(x.seats*opened[x.key] for x in choices)
+        active=sum(opened[x.key] for x in choices)
+        use=sum(v for _,v in usage[sid])
+        model.add(use<=total)
+        if s.get("min_size",0):
+            model.add(use>=s["min_size"]*active)
+        if not reserves:
+            continue
+        # A person belonging to several eligible groups can consume one seat only.
+        buckets=defaultdict(list)
+        for tags,v in usage[sid]:
+            alloc=[]
+            for tag in sorted(set(tags).intersection(reserves)):
+                n=model.new_int_var(0,reserves[tag],"quota")
+                buckets[tag].append(n)
+                alloc.append(n)
+            if alloc:
+                model.add(sum(alloc)<=v)
+        for tag,parts in buckets.items():
+            model.add(sum(parts)<=reserves[tag])
+        model.add(use-sum(v for row in buckets.values() for v in row)<=total-sum(reserves.values())*active)
+
+
+def _quality_groups(person):
+    majors=person.get("majors") or ["(unknown)"]
+    year=str(person.get("year") or "(unknown)")
+    return [("year",year),("campus",person.get("campus","(unknown)")),
+            *(("discipline",label) for label in person.get("disciplines") or ["(unknown)"]),
+            *(("major",m) for m in majors),*(("major_year",m,year) for m in majors)]
+
+
+def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
+             max_routes,affected,partial):
+    faculty=_resource_constraints(model,inst,opened)
+    stages=[]
+    if staff_only:
+        # A deliberately separate capacity-only first stage for decomposition benchmarks.
+        return [("capacity_proxy",-sum(x.seats*opened[x.key] for x in inst.placements.values()))],[],0
+    usage=defaultdict(list)
+    grouped=[]
+    complete=[]
+    graduating=[]
+    obligatory=[]
+    first=[]
+    affected_complete=[]
+    reassignments=[]
+    floor_counts=defaultdict(list)
+    student_cost=[]
+    cost_people=0
+    student_peak=model.new_int_var(0,14400,"student maximum") if balanced else None
+    routes_total=0
+    for members in inst.groups(expand=expand,preserve=preserve,affected=affected):
+        uid=members[0]
+        person=inst.people[uid]
+        size=len(members)
+        paths=[]
+        good=[]
+        for route in inst.routes(uid,must_complete=uid in preserve,partial=partial):
+            routes_total+=1
+            if routes_total>max_routes:
+                raise TimeoutError("route budget exhausted; no infeasibility proof")
+            v=model.new_int_var(0,size,"people")
+            for x in route.choices:
+                model.add(v<=size*opened[x.key])
+                usage[x.sec].append((person.get("tags",[]),v))
+            if route.complete:
+                good.append(v)
+            if balanced and route.choices:
+                peak,cost=_student_cost(person,route)
+                if peak:
+                    used=model.new_bool_var("route in use")
+                    model.add(v<=size*used)
+                    model.add(student_peak>=peak*used)
+                student_cost.append(cost*v)
+            if inst.before:
+                old=inst.before["assignments"].get(uid)
+                if old is not None and old!=route.allocation:
+                    reassignments.append(v)
+            if route.required:
+                obligatory.append(route.required*v)
+            if route.preferred:
+                first.append(route.preferred*v)
+            paths.append((v,route))
+        model.add(sum(v for v,r in paths)==size)
+        served=sum(good)
+        grouped.append((members,paths))
+        complete.append(served)
+        if person.get("graduating"):
+            graduating.append(served)
+        if uid in affected:
+            affected_complete.append(served)
+        if balanced:
+            for key in _quality_groups(person):
+                floor_counts[key].append((size,served))
+        cost_people+=size
+    _seats(model,inst,opened,usage)
+    stages.append(("full_students",-sum(complete)))
+    if graduating:
+        stages.append(("graduating",-sum(graduating)))
+    if obligatory:
+        stages.append(("mandatory_units",-sum(obligatory)))
+    if affected_complete:
+        stages.append(("recovered",-sum(affected_complete)))
+    if inst.before:
+        changed=[]
+        for sid in inst.sections:
+            prev=inst.before["open"].get(sid)
+            if prev is None:
+                changed.append(sum(opened[x.key] for x in inst.by_section[sid]))
+            else:
+                changed.append(1-opened.get((sid,prev),0))
+        stages.extend([("section_changes",sum(changed)),("student_changes",sum(reassignments))])
+    if balanced and floor_counts:
+        floor=model.new_int_var(0,10000,"group floor")
+        for terms in floor_counts.values():
+            model.add(10000*sum(v for size,v in terms)>=floor*sum(size for size,v in terms))
+        stages.append(("worst_group_basis_points",-floor))
+    if first:
+        stages.append(("preferred_units",-sum(first)))
+    if balanced:
+        ws,wt=weights
+        t_peak,teachers=_teachers(model,inst,faculty,opened)
+        stages.extend([("peak_envelope",ws*student_peak+wt*t_peak),
+                       ("experience",ws*max(1,len(inst.teachers))*sum(student_cost)
+                        +wt*max(1,cost_people)*teachers)])
+    stages.append(("open_count",sum(opened.values())))
+    stages.append(("capacity",sum(x.seats*opened[x.key] for x in inst.placements.values())))
+    return stages,grouped,routes_total
+
+
+def _decode(inst,solver,opened,grouped):
+    selected={sid:oid for (sid,oid),v in opened.items() if solver.value(v)}
+    assignments={}
+    for uids,paths in grouped:
+        offset=0
+        for v,route in paths:
+            count=solver.value(v)
+            for uid in uids[offset:offset+count]:
+                assignments[uid]=route.allocation
+            offset+=count
+        if offset!=len(uids):
+            raise RuntimeError("Incomplete group ledger")
+    return {"input_hash":digest(inst.raw),"open":selected,"assignments":assignments}
+
+
+def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
+          before=None,fixed=None,locked_people=(),preserve=(),affected=(),
+          weights=(1,1),expand=False,max_routes=120000,partial=True):
+    """Return one complete witness and a log. A timeout is not an infeasibility claim."""
+    start=monotonic()
+    deadline=start+seconds
+    log=dict(mode=mode,seed=seed,workers=workers,seconds=seconds,memory_mib=memory_mib,
+             weights=list(weights),stages=[],candidate_s=None,plan=None,complete_search=False)
+    if mode not in ("coverage","balanced","published","decomposed","supply"):
+        raise Invalid("Unknown optimization mode")
+    if tuple(weights) not in ((1,1),(2,1),(1,2)):
+        raise Invalid("Unregistered or nonpositive comfort weights")
+    if mode=="decomposed":
+        supply=solve(doc,mode="supply",seconds=seconds*0.35,seed=seed,workers=workers,
+                     memory_mib=memory_mib,fixed=fixed)
+        if not supply.get("plan"):
+            return {**log,"status":"NO_SUPPLY","supply":supply,"runtime_s":monotonic()-start}
+        fixed={s["id"]:supply["plan"]["open"].get(s["id"]) for s in doc["sections"]}
+        log["supply_stages"]=supply["stages"]
+    if mode=="published":
+        if "published" not in doc:
+            raise Invalid("Missing reference timetable")
+        fixed={s["id"]:doc["published"].get(s["id"]) for s in doc["sections"]}
+    try:
+        inst=Instance(doc,before=before,fixed=fixed,locked_people=locked_people,deadline=deadline)
+        if ((set(preserve)|set(affected)|set(locked_people))-inst.people.keys() or
+                set(fixed or {})-inst.sections.keys() or locked_people and not before):
+            raise Invalid("Unknown or invalid repair scope")
+        model=cp_model.CpModel()
+        opened={key:model.new_bool_var("placed") for key in inst.placements}
+        log["excluded_options"]=dict(inst.excluded)
+        stages,grouped,num=_compile(inst,model,opened,balanced=mode=="balanced",weights=weights,
+                                    preserve=set(preserve),expand=expand,staff_only=mode=="supply",
+                                    max_routes=max_routes,affected=set(affected),partial=partial)
+        log.update(groups=len(grouped),routes=num,options=len(opened),build_s=monotonic()-start)
+        for label,objective in stages:
+            inst.check_time()
+            if type(objective) is int and log["plan"] is not None:
+                continue
+            model.minimize(objective)
+            engine=cp_model.CpSolver()
+            engine.parameters.max_time_in_seconds=max(.001,deadline-monotonic())
+            engine.parameters.num_search_workers=workers
+            engine.parameters.random_seed=seed
+            engine.parameters.max_memory_in_mb=memory_mib
+            status=engine.solve(model)
+            label_status=engine.status_name(status)
+            phase=dict(name=label,status=label_status,seconds=engine.wall_time,
+                       branches=engine.num_branches,conflicts=engine.num_conflicts)
+            log["stages"].append(phase)
+            if status==cp_model.MODEL_INVALID:
+                raise Invalid(model.validate() or engine.response_stats())
+            if status not in (cp_model.OPTIMAL,cp_model.FEASIBLE):
+                if log["plan"] is not None:
+                    log["status"]="FEASIBLE"
+                else:
+                    log["status"]=label_status
+                break
+            phase.update(value=engine.value(objective),bound=engine.best_objective_bound)
+            plan=_decode(inst,engine,opened,grouped)
+            elapsed=monotonic()-start
+            if elapsed>seconds:
+                raise TimeoutError("decode exceeded budget")
+            log.update(plan=plan,candidate_s=elapsed,status="FEASIBLE")
+            if status!=cp_model.OPTIMAL:
+                break
+            model.add(objective==phase["value"])
+            model.clear_hints()
+            for v in opened.values():
+                model.add_hint(v,engine.value(v))
+            for _,paths in grouped:
+                for v,_ in paths:
+                    model.add_hint(v,engine.value(v))
+        else:
+            log.update(status="OPTIMAL",complete_search=True)
+    except TimeoutError as exc:
+        log.update(status="FEASIBLE" if log["plan"] is not None else "UNKNOWN",limit_reason=str(exc))
+    log["runtime_s"]=monotonic()-start
+    log["scope"]="restricted" if mode in ("decomposed","published","supply") or fixed or locked_people or preserve or not partial else "joint"
+    return log

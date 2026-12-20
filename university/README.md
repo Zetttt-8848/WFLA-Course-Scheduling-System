@@ -1,4 +1,8 @@
-# 本科排课时间检查
+# 美国大学本科排课研究
+
+联合排课入口、校历与批次数据见 [campus](campus/README.md)、[policies](policies/README.md)、[census](census/README.md)。[正式验收规则](campus/PROTOCOL.md)单独冻结。整校真实需求、教师可用量和教室资源不完整，**真实全校结果尚无法验证**。运行 `python -m university.inventory` 生成可筛选的统计表，`python -m university.progress --check` 复核同一份[进度表](progress.jsonl)。
+
+## 原有单人本科排课时间检查
 
 这是 WFLA 排课系统的独立研究模块。它在单一校区、单一学期内，为一份课程清单选取不冲突的班次。程序只读本地数据，不连接教务系统或学生数据库。需要 Python 3.10 及以上，核心模块只用标准库。
 
