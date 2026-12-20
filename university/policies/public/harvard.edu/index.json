@@ -1,0 +1,35 @@
+{
+  "school_id": "harvard.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://learningspaces.fas.harvard.edu/2023/08/25/harvard-hall/",
+      "scope": "FAS / Harvard Hall 101",
+      "edition": "校方网页路径 2023-08",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 1,
+        "sha256": "ec90f3f0ea45f7ef86bb010a1122f76d204d7d1aec0193db1242fd26cc271b81"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

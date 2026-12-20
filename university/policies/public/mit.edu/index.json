@@ -1,0 +1,41 @@
+{
+  "school_id": "mit.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://computing.mit.edu/about/mit-stephen-a-schwarzman-college-of-computing-building/first-floor-classroom/",
+      "scope": "MIT Schwarzman College of Computing / first floor",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    },
+    "s2": {
+      "url": "https://registrar.mit.edu/classrooms/classroom-renovation-planning/recent-projects",
+      "scope": "Registrar / Recent Projects，按翻新记录逐室核对。未核定 2026 秋房态。",
+      "edition": "2019–2026 建设记录",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 9,
+        "sha256": "7567d81c50662d960dcc12d808b9740b1264cd83a7045774748bb61a1d080493"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

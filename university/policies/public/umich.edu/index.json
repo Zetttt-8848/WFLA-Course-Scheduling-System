@@ -1,0 +1,35 @@
+{
+  "school_id": "umich.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://cccb.provost.umich.edu/classrooms/",
+      "scope": "Central Campus Classroom Building / active learning",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 7,
+        "sha256": "b750b6723c4b99102e111d380a7b4a28ce60c019f44f6efc85cab29726613138"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

@@ -1,0 +1,35 @@
+{
+  "school_id": "bc.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://ccc.bc.edu/content/dam/bc1/top-tier/admission/PDFs/Boston-College-Visitor-Guide-2022.pdf",
+      "scope": "Chestnut Hill / McGuinn Hall，教学与活动场地",
+      "edition": "2022 访校指南",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 1,
+        "sha256": "2d165261fb944597fe9f18c765163bc08de47496db40e22f0bdbf2e494bc9a31"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

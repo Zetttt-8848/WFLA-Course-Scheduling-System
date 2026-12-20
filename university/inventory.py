@@ -9,6 +9,7 @@ from .baseline.replay import population, payload, write
 from .policies import load_profiles, coverage
 from .policies.replay import check_snapshot
 from .policies import offerings
+from .policies.facilities import progress_rows as available_evidence
 from .reports import export_book
 from .catalogs.model import PRIMARY
 
@@ -71,6 +72,14 @@ def inventory():
 
 
 def progress_rows():
+    yield from available_evidence()
+    for r in data("census/detail.json"):
+        yield dict(school_id=r["school_id"],term="2025-fall",scenario_id="campus_"+r["subject"],
+                   run_id="detail-v1",evidence_type="real_partial",
+                   coverage=dict(panels=len(r["panels"]),observations=sum(len(x["rows"]) for x in r["panels"].values()),
+                                 differences=r["differences"]),
+                   status="reference_only",blocker="unverified_enrollment_to_demand_linkage",
+                   artifact_path="university/census/detail.json")
     for r in data("catalogs/coverage.json"):
         yield dict(school_id=r["school_id"],term=r["term"] or "undated",scenario_id="program_inventory",
                    run_id="directory-v1",evidence_type="real_partial",
@@ -87,6 +96,8 @@ def progress_rows():
                        status="reference_only",blocker="not_term_enrollment_requests",
                        artifact_path="university/census/"+name+".json")
     for school,record in public_snapshots().items():
+        if record["section_keys"] is None:
+            continue
         yield dict(school_id=school,term=record["term"],scenario_id="public_times_and_rooms",
                    run_id="snapshot-1",evidence_type="real_partial",
                    coverage={k:v for k,v in record.items() if k not in ("school_id","term")},
@@ -163,7 +174,19 @@ def supplemental():
                 item("tenure",name,job,count)
     entry_points=[dict(school_id=obs["school_id"],object=key,checked_utc=obs["checked_utc"],**obs[key])
                   for obs in data("census/discovery.json") for key in ("enrollment","staff")]
+    panels=[]
+    for r in data("census/detail.json"):
+        for name,tab in r["panels"].items():
+            for unit,values in [*tab["rows"].items(),(None,tab["total"])]:
+                for label,value in zip(tab["columns"],values,strict=True):
+                    panels.append(dict(school_id=r["school_id"],subject=r["subject"],term=r["term"],
+                                       basis=r["basis"],panel=name,unit=unit,field=label,value=value,
+                                       aggregate=unit is None,pdf_page=tab["pdf_page"],source=r["url"],
+                                       checked_utc=r["checked_utc"]))
     return {"MIT 专业与年级":mit, "Georgia Tech 年级与师资":gt,
+            "校方院系或年级明细":as_table(panels),
+            "校方表内及跨表差异":as_table([{k:r[k] for k in ("school_id","term","subject","differences","url")}
+                                     for r in data("census/detail.json")]),
             "各校统计来源核查":as_table(entry_points)}
 
 

@@ -1,0 +1,35 @@
+{
+  "school_id": "brown.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://cs.brown.edu/about/rooms/",
+      "scope": "Computer Science / CIT rooms",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 1,
+        "sha256": "27d5e0834465ed8dfe3e79dacfc2ae9724c4f170178ce78459b0779f65e5ecb5"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

@@ -1,0 +1,41 @@
+{
+  "school_id": "yale.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://registrar.yale.edu/yale-university-classrooms/classroom-list/bct-co31",
+      "scope": "Becton Engineering & Applied Science Center",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    },
+    "s2": {
+      "url": "https://registrar.yale.edu/yale-university-classrooms/classroom-list/hq-133",
+      "scope": "Humanities Quadrangle",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 2,
+        "sha256": "c3cd18ab8a51a72cc78aea395c2cc7291a6bb3f678f22313b6e6b253f48073ab"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

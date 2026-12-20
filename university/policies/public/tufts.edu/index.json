@@ -1,0 +1,35 @@
+{
+  "school_id": "tufts.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://now.tufts.edu/2025/01/13/first-look-renovated-eaton-hall",
+      "scope": "Eaton Hall，可变隔断，两区分开时只计教学区",
+      "edition": "2025-01-13 校方报道",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 1,
+        "sha256": "f5044de30309fd311bd9798a65ec257c10ea9c440c3e5aa1fc7c160fc8485062"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

@@ -1,0 +1,35 @@
+{
+  "school_id": "rice.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://roominfo.rice.edu/",
+      "scope": "Rice University Rooms / first page",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 4,
+        "sha256": "9c48375951ec065bc500d99034ed60f2bc6e2cf1ca0c6c488b779b316ffde3da"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

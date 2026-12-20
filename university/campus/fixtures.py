@@ -106,7 +106,7 @@ def concentration(n=12,side="both"):
     return d
 
 
-def hidden_group():
+def hidden_group(*,fallback=True):
     """A 1% group is the sole user of a vulnerable facility. All people are explicit."""
     d=system("unequal",10000)
     d["rooms"]=[building(f"R{j}",100) for j in range(99)]+[building("LAB",100,features=["lab"])]
@@ -123,6 +123,10 @@ def hidden_group():
         d["published"][ref]="start"
         for j in range(100):
             d["students"].append(person(f"U{i:02}-{j:02}",[name],majors=["Lab" if lab else "Standard"]))
+    if fallback:
+        # The multifunction room and spare Tuesday window exist before registration.
+        d["rooms"][0]["features"]=["lab"]
+        d["sections"][-1]["options"].append(option("existing-fallback","T1","R0","T99",100))
     return d
 
 

@@ -122,14 +122,17 @@ def signpost(doc,manifest,raw,*,affected=(),recovery_ok=True,required=True):
               "worst":a["groups"][0] if a["groups"] else None}
 
 
-def execute(doc,*,mode="coverage",variant="development",manifest=None,**config):
+def execute(doc,*,mode="coverage",variant="development",manifest=None,seconds_left=None,**config):
     validate(doc)
     m=freeze(doc,variant=variant)
     if manifest is not None and m!=manifest:
         raise Invalid("Frozen registration and experiment differ")
     meta=environment()
     started=datetime.now(timezone.utc).isoformat()
-    raw=solve(doc,mode=mode,seed=m["seed"],**m["limits"],**config)
+    limits=m["limits"].copy()
+    if seconds_left is not None:
+        limits["seconds"]=max(0,min(limits["seconds"],seconds_left))
+    raw=solve(doc,mode=mode,seed=m["seed"],**limits,**config)
     raw["peak_mib"]=peak_mib()
     before_check=monotonic()
     results,status=signpost(doc,m,raw,affected=config.get("affected",()))

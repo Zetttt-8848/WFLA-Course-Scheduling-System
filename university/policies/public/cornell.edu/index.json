@@ -1,0 +1,35 @@
+{
+  "school_id": "cornell.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://tdx.cornell.edu/TDClient/82/Portal/KB/PrintArticle?ID=610",
+      "scope": "ILR / Ives regular classrooms and amphitheater",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 9,
+        "sha256": "c708995246b91bc66c37d915745de1a7d4a35ae0b83e828b3f2108df5fb0a347"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

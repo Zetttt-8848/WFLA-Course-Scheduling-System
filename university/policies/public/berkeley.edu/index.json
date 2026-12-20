@@ -1,0 +1,35 @@
+{
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://classrooms.berkeley.edu/services-programs/active-learning-classrooms",
+      "scope": "Active Learning Classrooms / Social Sciences",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 3,
+        "sha256": "a4c1636e5913d0466a96ab8843928ad2c71f5bd127d7b17eb18b39b9431995c5"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

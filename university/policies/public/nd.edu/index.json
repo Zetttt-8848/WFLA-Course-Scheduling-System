@@ -1,0 +1,35 @@
+{
+  "school_id": "nd.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://tour.nd.edu/locations/debartolo-hall/",
+      "scope": "DeBartolo Hall / 校方参观页公布的最大讲堂，未确认对应房号。",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 1,
+        "sha256": "2baef3e86d1809c6460a8ebce5d33814381120c3af994bc481991a8eaebb152f"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

@@ -8,6 +8,7 @@ from .campus.protocol import scenarios, SPEC
 from .inventory import progress_rows as populations
 from .campus.proofs import progress_rows as counterexamples
 from .campus.comparison import progress_rows as load_contrasts
+from .campus.incidents import progress_rows as minority_test
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -37,6 +38,8 @@ def records():
     for raw in counterexamples():
         yield row(**raw)
     for raw in load_contrasts():
+        yield row(**raw)
+    for raw in minority_test():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.
     for s in population():

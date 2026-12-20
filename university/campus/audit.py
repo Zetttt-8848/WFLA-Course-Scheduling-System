@@ -132,6 +132,7 @@ def _replay(doc,plan,manifest,affected):
     rooms=index("rooms")
     aliases={a:k for k,c in courses.items() for a in [k,*c.get("aliases",[])]}
     cal=_calendar(doc["calendar"])
+    history=doc.get("history",{})
     errors=[]
     bad_sections=set()
     bad_people=set()
@@ -181,7 +182,12 @@ def _replay(doc,plan,manifest,affected):
         if s.get("status","scheduled") not in ("scheduled","async") or s.get("cancelled"):
             fail("unschedulable",sid,secs=[sid])
         times=[]
+        if s.get("history_finished"):
+            events[sid]=[]
+            continue
         if s.get("status")!="async":
+            if o["pattern"] in history.get("expired",[]):
+                fail("past_time",sid,secs=[sid])
             room=rooms[o["room"]]
             if not (set(s.get("features",[]))|set(c.get("features",[])))<=set(room["features"]):
                 fail("room_equipment",room["id"],secs=[sid])
@@ -195,7 +201,9 @@ def _replay(doc,plan,manifest,affected):
             if not _available(room,times,cal):
                 fail("room_closed",room["id"],secs=[sid])
             room_times[room["id"]].extend(times)
-            if sum(t[2]-t[1] for t in times)<c.get("contact_minutes",{}).get(s["component"],1):
+            required_minutes=history.get("delivered",{}).get(sid,{}).get(
+                "outstanding",c.get("contact_minutes",{}).get(s["component"],1))
+            if sum(t[2]-t[1] for t in times)<required_minutes:
                 fail("insufficient_contact",sid,secs=[sid])
         else:
             if c.get("contact_minutes",{}).get(s["component"],0)>0:
@@ -226,11 +234,15 @@ def _replay(doc,plan,manifest,affected):
         for d,a,b,*_ in times:
             daily[d]+=b-a
             weekly[date.fromisoformat(d).isocalendar()[:2]]+=b-a
-        load=sum(daily.values())+staff_async[tid]
+        elapsed=history.get("teacher_usage",{}).get(tid,{})
+        load=sum(daily.values())+staff_async[tid]+elapsed.get("minutes",0)
+        held=set(elapsed.get("sections",[]))|taught[tid]
+        for week in weekly:
+            weekly[week]+=elapsed.get("weeks",{}).get("%d-W%02d"%week,0)
         if (not staff.get("min_minutes",0)<=load<=staff["max_minutes"]
             or max(daily.values(),default=0)>staff.get("max_daily",1440)
             or max(weekly.values(),default=0)>staff.get("max_weekly",10080)
-            or not staff.get("min_sections",0)<=len(taught[tid])<=staff.get("max_sections",len(sections))):
+            or not staff.get("min_sections",0)<=len(held)<=staff.get("max_sections",len(sections))):
             fail("teacher_load",tid,secs=sorted(taught[tid]),detail=load)
 
     outcomes={}
@@ -250,7 +262,7 @@ def _replay(doc,plan,manifest,affected):
         reasons=[]
         primary=alternative=fulfilled=required=covered=0
         student_tags=set(p.get("tags",[]))
-        history={aliases.get(x,x) for x in p.get("completed",[])}
+        previous_courses={aliases.get(x,x) for x in p.get("completed",[])}
         for rid,req in requirements.items():
             entries=picks.get(rid,[])
             count=req.get("count",1)
@@ -273,7 +285,7 @@ def _replay(doc,plan,manifest,affected):
                 courses_taken.add(cid)
                 if not set(c.get("requires_tags",[]))<=student_tags:
                     fail("eligibility",uid,owner=uid,detail=cid)
-                if not {aliases.get(r,r) for r in c.get("prerequisites",[])}<=history:
+                if not {aliases.get(r,r) for r in c.get("prerequisites",[])}<=previous_courses:
                     fail("prerequisite",uid,owner=uid,detail=cid)
                 credits+=c["credits"]
                 components=[]
@@ -283,10 +295,12 @@ def _replay(doc,plan,manifest,affected):
                         fail("invalid_section_assignment",uid,owner=uid,detail=sec)
                         continue
                     unit=sections[sec]
+                    if sec in history.get("delivered",{}) and sec not in p.get("continued_sections",[]):
+                        fail("retroactive_enrollment",uid,owner=uid,detail=sec)
                     components.append(unit["component"])
                     if unit.get("link"):
                         links.add(unit["link"])
-                    if unit.get("status")!="async":
+                    if unit.get("status")!="async" and not unit.get("history_finished"):
                         room=rooms[catalogue[sec]["room"]]
                         if not set(p.get("features",[]))<=set(room["features"]):
                             fail("accessibility",uid,owner=uid,detail=sec)
@@ -303,7 +317,7 @@ def _replay(doc,plan,manifest,affected):
             c=courses[cid]
             if not {aliases[r] for r in c.get("corequisites",[])}<=courses_taken:
                 fail("corequisite",uid,owner=uid,detail=cid)
-            if {aliases.get(r,r) for r in c.get("excludes",[])} & (courses_taken | history):
+            if {aliases.get(r,r) for r in c.get("excludes",[])} & (courses_taken | previous_courses):
                 fail("exclusion",uid,owner=uid,detail=cid)
         if credits>p.get("max_credits",0):
             fail("credit_overload",uid,owner=uid)

@@ -1,0 +1,41 @@
+{
+  "school_id": "nyu.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://cims.nyu.edu/dynamic/systems/resources/classroom/wwh605/",
+      "scope": "Courant / Warren Weaver Hall，会议及答疑用途",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    },
+    "s2": {
+      "url": "https://www.nyu.edu/content/dam/nyu/spacePriorities/documents/13-1021%20USPWG%20ClassroomData%20(2).pdf",
+      "scope": "NYU General Purpose Classrooms / 194 Mercer and Bobst Concourse，历史表格，不能推定现存房态",
+      "edition": "2013-10-21 旧表",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 25,
+        "sha256": "a26ffab9d741421efa7077f69dccd2f115771089bb1cf63912d5262b5f10f3ad"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

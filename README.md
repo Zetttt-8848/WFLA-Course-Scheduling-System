@@ -1,5 +1,13 @@
 # WFLA 校园运筹与排课系统
 
+## 大学研究开发分支
+
+本分支保留原中学系统，并增加[美国大学本科联合排课](university/campus/README.md)。可逐人分班、重新安排师资与教室、独立复核并比较[应急恢复](university/campus/INCIDENTS.md)。[统计和目录入口](university/README.md) · [评测口径](university/campus/PROTOCOL.md) · [进度明细](university/progress.jsonl) · [本分支下载](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/archive/refs/heads/codex/top40-undergrad-scheduling.zip)
+
+**研究未完成。** 本科目录、人员统计和上课时段有各自口径。尚无满足封存要求的真实全体志愿、可授课工时和可用教学资源，真实全校 95% 仍无法验证。下方 v0.4.0 链接指向原中学工具。
+
+## 原 WFLA 本地工具
+
 [![验证](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/workflows/verify.yml/badge.svg)](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/workflows/verify.yml)
 
 **v0.4.0 · 临时调课**　已经通知师生的课表遇到教室停用、教师缺席，哪些课必须改？在本机比较只改受影响课次和允许联动两种方案，检查连堂、人员、容量和冻结安排，复核通过后另存副本。支持 WFLA 走班表和其他学校的四张 CSV。另有六科排课、午餐走廊、社团、考试、志愿岗位及场地预约工具。

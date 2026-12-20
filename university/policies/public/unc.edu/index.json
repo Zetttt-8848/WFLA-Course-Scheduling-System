@@ -1,0 +1,47 @@
+{
+  "school_id": "unc.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://intranet.chem.unc.edu/wp-content/uploads/sites/6/2022/09/Conference-and-Classroom-Reservation-Information-2022.pdf",
+      "scope": "Chemistry / conference and classroom reservation list，会议或教学用途须另核",
+      "edition": "2022-09-26 旧表",
+      "extracted": "2026-12-20"
+    },
+    "s2": {
+      "url": "https://cfe.unc.edu/teaching-learning-resources/classrooms-with-fixed-tables-studio-classrooms/",
+      "scope": "Center for Faculty Excellence / Fixed Tables",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    },
+    "s3": {
+      "url": "https://hotline.unc.edu/public/?classroom3=&room=Gardner+105",
+      "scope": "Classroom Info / Gardner 105",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 10,
+        "sha256": "02dc6ee3b6d01d286e3a905328d5c72f0cdb002f0109ea1758e883eaba1fb3b1"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

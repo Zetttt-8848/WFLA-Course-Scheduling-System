@@ -1,0 +1,41 @@
+{
+  "school_id": "cmu.edu",
+  "term": "2026-fall",
+  "version": "2026-12-20",
+  "sources": {
+    "s1": {
+      "url": "https://www.cmu.edu/teaching/TELclassrooms/",
+      "scope": "Active Learning Classrooms / Tepper 1308 补充说明，仅用于比对 64/62 差异",
+      "edition": "网页未标适用学期",
+      "extracted": "2026-12-20"
+    },
+    "s2": {
+      "url": "https://www.cmu.edu/es/docs/classrooms.pdf",
+      "scope": "Pittsburgh / University Teaching Spaces，按教学楼代码及房号去重。S26 目录不证明秋季可用。",
+      "edition": "S26，2025-11-05 修订",
+      "extracted": "2026-12-20"
+    }
+  },
+  "schema": {
+    "rooms": [
+      "building",
+      "room",
+      "capacity",
+      "kind",
+      "features",
+      "service",
+      "source_key"
+    ]
+  },
+  "parts": {
+    "rooms": [
+      {
+        "name": "rooms-001.jsonl",
+        "records": 540,
+        "sha256": "6eae08c75b88e278c5ede2796991fdc3ebb295c574ecf79cf07c535980602ede"
+      }
+    ]
+  },
+  "credit_split": false,
+  "scope": "容量与设备的逐室证据，适用年代、用途和校区见来源。未核验教室可用性或班次招生上限。"
+}

@@ -84,8 +84,10 @@ def _resource_constraints(model,inst,opened):
                     model.add_at_most_one(opened[a.key],opened[b.key])
     for tid,t in inst.teachers.items():
         terms=faculty[tid]
-        count=sum(opened[x.key] for x in terms)
-        load=sum(opened[x.key]*x.contact for x in terms)
+        prior=inst.history.get("teacher_usage",{}).get(tid,{})
+        held=set(prior.get("sections",[]))
+        count=len(held)+sum(opened[x.key] for x in terms if x.sec not in held)
+        load=prior.get("minutes",0)+sum(opened[x.key]*x.contact for x in terms)
         model.add(load<=t["max_minutes"])
         model.add(load>=t.get("min_minutes",0))
         model.add(count>=t.get("min_sections",0))
@@ -99,8 +101,10 @@ def _resource_constraints(model,inst,opened):
                 for day,a,b,*_ in x.events:
                     key=day if label=="max_daily" else date.fromisoformat(day).isocalendar()[:2]
                     windows[key].append((x.key,b-a))
-            for entries in {tuple(w) for w in windows.values()}:
-                model.add(sum(opened[k]*m for k,m in entries)<=t[label])
+            scopes={(tuple(w),0 if label=="max_daily" else prior.get("weeks",{}).get("%d-W%02d"%key,0))
+                    for key,w in windows.items()}
+            for entries,used in sorted(scopes):
+                model.add(used+sum(opened[k]*m for k,m in entries)<=t[label])
     return faculty
 
 

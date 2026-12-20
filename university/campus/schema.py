@@ -104,6 +104,13 @@ def _validate(doc):
     teachers=_index(doc["teachers"],"teachers")
     courses=_index(doc["courses"],"courses")
     sections=_index(doc["sections"],"sections")
+    history=doc.get("history",{})
+    if history:
+        check("incident" in doc or "timetable" in history,"Missing history binding")
+        check(first<day(history["cutoff"])<=last and set(history["expired"])<=set(patterns),
+              "Invalid cut date")
+        check(set(history["delivered"])<=set(sections) and
+              set(history["teacher_usage"])<=set(teachers),"Invalid teaching history")
     aliases={}
     for c in courses.values():
         check(number(c["credits"]) and tokens(c["components"],empty=False),"Credits or components missing")
@@ -134,6 +141,10 @@ def _validate(doc):
         check(token(src) and isinstance(dests,dict) and all(token(dst) and number(n,0,1440)
               for dst,n in dests.items()), "Invalid travel matrix")
     for s in sections.values():
+        if s.get("history_finished"):
+            past=history.get("delivered",{}).get(s["id"])
+            check(past and past["outstanding"]==0 and s.get("locked")==past["option"],
+                  "Historical section lacks a matching immutable teaching record")
         c=courses[s["course"]]
         check(s["component"] in c["components"],"Unknown component")
         check(number(s["intensity"],1,10) and token(s["intensity_source"]),"Specify load and provenance")
@@ -173,6 +184,8 @@ def _validate(doc):
     members,_,_=cohort(doc)
     for sid,p in members.items():
         check(token(sid),"Bad anonymous ID")
+        check(tokens(p.get("continued_sections",[])) and
+              set(p.get("continued_sections",[]))<=set(history.get("delivered",{})),"Invalid attendance claim")
         _availability(p,cal)
         if "campus" in p:check(token(p["campus"]),"Invalid campus")
         for key in ("majors","disciplines","features","tags","completed"):

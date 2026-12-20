@@ -103,6 +103,7 @@ class Instance:
     def __init__(self, doc, *, before=None, fixed=None, locked_people=None, deadline=None):
         validate(doc)
         self.raw=doc
+        self.history=doc.get("history",{})
         self.travel=doc["travel"]
         self.calendar={"breaks":[],"windows":[],"overrides":[],"subterms":[],**doc["calendar"]}
         self.courses={c["id"]:c for c in doc["courses"]}
@@ -141,12 +142,21 @@ class Instance:
         seats=o["capacity"]-s.get("occupied",0)
         if seats<max(sum(s.get("reserves",{}).values()),s.get("min_size",0)):
             return "reserved_capacity"
+        delivered=self.history.get("delivered",{}).get(sid)
+        if s.get("history_finished"):
+            x=Placement(sid,o["id"],cid,s["component"],s.get("link"),(),None,seats,(),0)
+            self.placements[x.key]=x
+            self.units[cid,s["component"]].append(x)
+            self.by_section[sid].append(x)
+            return None
         if s.get("status")=="async":
             if c.get("contact_minutes",{}).get(s["component"],0):
                 return "async_contact"
             events=()
             load=s["async_minutes"]
         else:
+            if o["pattern"] in self.history.get("expired",()):
+                return "already_elapsed"
             r=self.rooms[o["room"]]
             if r["capacity"]<o["capacity"] or not (set(c.get("features",[]))|
                                                     set(s.get("features",[])))<=set(r["features"]):
@@ -169,7 +179,8 @@ class Instance:
             if not allowed(r,events):
                 return "closed_room"
             load=sum(x[2]-x[1] for x in events)
-            if load<c.get("contact_minutes",{}).get(s["component"],1):
+            target=delivered["outstanding"] if delivered else c.get("contact_minutes",{}).get(s["component"],1)
+            if load<target:
                 return "contact_shortfall"
         for tid in o["teachers"]:
             t=self.teachers[tid]
@@ -205,6 +216,8 @@ class Instance:
         choices=[]
         for component in c["components"]:
             alternatives=[x for x in self.units[cid,component] if x.seats and allowed(p,x.events)
+                          and (x.sec not in self.history.get("delivered",{}) or
+                               x.sec in p.get("continued_sections",[]))
                           and (x.room is None or set(p.get("features",[]))<=set(self.rooms[x.room]["features"]))]
             choices.append(alternatives)
         for parts in product(*choices):
