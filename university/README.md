@@ -84,3 +84,7 @@ meetings.json 收录四校十个学科样本。学校、科目和 ref 共同标�
 results 下文件名的两个数字依次指学校 id 和科目数。first_ref_fits 和 any_ref_fits 分别表示基线、允许换班后是否可排。最后一列按学科顺序列出一组班号，空白代表找不到方案。四种情景分别报告，不能合并为全美成功率。
 
 在固定课程及可用班次的情况下，即使穷举也无法消除所有冲突。想检验真实的 95% 目标，应按学校、专业、年级和学期预留独立请求，先冻结全部有效申请，再统计规定时间内满足全部课程、联选、资格、名额及资源限制且经独立复核的申请数。缺资料、超时和无解均计入分母。此项尚未完成。
+
+[UCLA 历史样表](catalogs/pathways/tassels/README.md)覆盖 36 个目录条目，分列三年和四年路径。4 个学分异常案例仍在核查表内。[UC Irvine EASE](census/faculty_detail/extension/irvine_ease.md)区分有优先注册的首年组合、历史分组和学校公布的分组人数上限。
+
+[教学工作量与共选分母工作簿](census/faculty_detail/extension/activity_report.md)可用 `python -m university.census.faculty_detail.extension.activity_report` 生成。22 个工作表同时保留学期、计数对象和原表差异。

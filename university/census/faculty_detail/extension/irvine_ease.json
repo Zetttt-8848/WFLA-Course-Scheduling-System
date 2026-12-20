@@ -1,0 +1,154 @@
+{
+  "school_id": "uci.edu",
+  "program": "Enhanced Academic Success Experience (EASE)",
+  "catalogue": "2026-2027",
+  "program_applicable_year": null,
+  "population": "Selected first-year Biological Sciences",
+  "locators": {
+    "program": "EASE Initiative, cohort definition, seminar, program courses and next step",
+    "thesis": "UCI dissertation PDF pp. 86–89, note 10, sections 3.3 and 3.4",
+    "article": "PLOS ONE 2019, pp. 5–7, program description and Table 1",
+    "bio": "2026-27 BIO SCI, course titles and 2D repeatability",
+    "chem": "2026-27 CHEM, course titles and 1C/1LC co-requisite references"
+  },
+  "manual": [
+    "program",
+    "thesis"
+  ],
+  "scope": "Current undated program plus separately dated catalogue and two potentially overlapping historical research samples. No transfer of observed numbers to the program plan.",
+  "missing": [
+    "named course pair enrollment counts",
+    "individual timetables",
+    "confirmed audited participants",
+    "historical cohort overlap",
+    "current cohort and class headcounts",
+    "seat availability",
+    "individual prerequisites and exceptions",
+    "classroom and time assignments"
+  ],
+  "sources": {
+    "program": {
+      "url": "https://undergraduate.bio.uci.edu/get-involved/ease-initiative/",
+      "accessed_utc": "2026-12-20",
+      "observed_sha256": null,
+      "selected_sha256": "4bfed3886db4400ed09bcb3c2ded15afc46e90851c6c88eea034d236dd0cb5cd"
+    },
+    "thesis": {
+      "url": "https://escholarship.org/content/qt0tb169p9/qt0tb169p9.pdf",
+      "accessed_utc": "2026-12-20",
+      "observed_sha256": null,
+      "selected_sha256": "56f6905fd5361f4acfea150bb5f9b2aab1963dfcb43b484a5bb416b49495bad0"
+    },
+    "article": {
+      "url": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0213827&type=printable",
+      "accessed_utc": "2026-12-20",
+      "bytes": 756739,
+      "observed_sha256": "629c082a362ace046021e2c97db3939342f8c9257508d94594f9789165119d42",
+      "selected_sha256": "62025b74c973425ef7f62687481eb35931a3ab0f6dedb0931294de6105a6ff20"
+    },
+    "bio": {
+      "url": "https://catalogue.uci.edu/allcourses/bio_sci/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 396468,
+      "observed_sha256": "cd721851b0b984f910482b852e4d2c613b9df937435691e1657d3a25cf3611dc",
+      "selected_sha256": "a6ed24b473c7c494f727c0c2d738ceb5033b5c384e50ddc0f63a74c8a6d89197"
+    },
+    "chem": {
+      "url": "https://catalogue.uci.edu/allcourses/chem/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 316832,
+      "observed_sha256": "01d232bdfc1af07247c7dd1667af081017b917234a5cb15adf99bb5e8cdc6f6c",
+      "selected_sha256": "262a2f4d762ec57590a05cf7a8716b828cee24bd43b95cbdbe3a3a5b76fad55e"
+    }
+  },
+  "facts": {
+    "program": {
+      "courses": {
+        "Fall": [
+          "BIO SCI 2A",
+          "BIO SCI 93",
+          "BIO SCI 90L",
+          "CHEM 1A",
+          "BIO SCI 2D"
+        ],
+        "Winter": [
+          "BIO SCI 94",
+          "CHEM 1B",
+          "BIO SCI 2D"
+        ],
+        "Spring": [
+          "CHEM 1C",
+          "CHEM 1LC",
+          "BIO SCI 2D"
+        ]
+      },
+      "cohort_limit": 30,
+      "seminar_weekly_minutes": 50,
+      "additional_fall_courses": 1,
+      "additional_fall_units": null,
+      "priority_subjects": [
+        "biology",
+        "chemistry"
+      ],
+      "entry": "Invitation and application"
+    },
+    "thesis": {
+      "fall_entry_years": [
+        2016,
+        2017
+      ],
+      "biological_sciences_students": 1970,
+      "program_participants": null,
+      "nominal_group_size": 30,
+      "shared_annual_courses": 5,
+      "seminar_weekly_minutes": 50,
+      "fall_course": "Bio 93",
+      "winter_course": "Bio 94",
+      "participation_definition": "Assigned to EASE and enrolled in weekly seminar, biology and chemistry"
+    },
+    "article": {
+      "first_year": 907,
+      "not_ease": 519,
+      "ease": 388,
+      "reported_percent": "42.7",
+      "cohorts": 16,
+      "typical_group_size": 25,
+      "majority_annual_course_count": 5,
+      "entry_year": null,
+      "majority_headcount": null
+    },
+    "bio": {
+      "units": {
+        "BIO SCI 2A": 2,
+        "BIO SCI 2D": 1,
+        "BIO SCI 90L": 3,
+        "BIO SCI 93": 3,
+        "BIO SCI 94": 3
+      },
+      "seminar_for_credit_limit": 3
+    },
+    "chem": {
+      "units": {
+        "CHEM 1A": 4,
+        "CHEM 1B": 4,
+        "CHEM 1C": 4,
+        "CHEM 1LC": 3
+      },
+      "mutual_corequisite_reference": [
+        "CHEM 1C",
+        "CHEM 1LC"
+      ]
+    }
+  },
+  "controls": {
+    "historical_group_mean": 24.25,
+    "historical_percent_recomputed": 42.77839,
+    "historical_percentage_agrees_nearest_tenth": false,
+    "conditional_program_units": {
+      "Fall": 13,
+      "Winter": 8,
+      "Spring": 8
+    },
+    "observed_same_term_pair_counts": null
+  }
+}

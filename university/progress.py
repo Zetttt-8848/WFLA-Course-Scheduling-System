@@ -81,6 +81,8 @@ from .catalogs.pathways.expanded import coverage as expanded_degrees
 from .policies import san_diego
 from .policies import usc_campus
 from .census.faculty_detail.extension import brown_overlap
+from .census.faculty_detail.extension import irvine_ease
+from .catalogs.pathways.tassels import records as tassels
 from .census.faculty_detail.extension import brown as brown_enrollment
 from .census.faculty_detail.extension import brown_progression,jhu_i3
 from .census.faculty_detail.extension import illinois_profile, yale_majors, umich_staff, umich_enrollment, utexas, penn
@@ -271,7 +273,7 @@ def records():
                    usc_cases, usc_census, grainger, term_tables, e12, michigan_pair, wharton_sections,
                    reserve, wharton, mit_ocw, course_cases, unc_activity, evidence_union, unc_supervision,
                    callup, northwestern_enrollment, cornell_cohort, emory_degrees, expanded_degrees,
-                   san_diego, usc_campus, brown_overlap):
+                   san_diego, usc_campus, brown_overlap, irvine_ease, tassels):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in evidence_union.progress_rows("campus"):
