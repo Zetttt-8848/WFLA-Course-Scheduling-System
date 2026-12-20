@@ -10,6 +10,7 @@ from .campus.proofs import progress_rows as counterexamples
 from .campus.comparison import progress_rows as load_contrasts
 from .campus.incidents import progress_rows as minority_test
 from .pathways import progress_rows as study_plans
+from .trials.registry import progress_rows as trial_registry
 
 BASE = Path(__file__).resolve().parent
 HEADERS = ("school_id term scenario_id run_id evidence_type coverage N K hard_violations pass_95 "
@@ -37,6 +38,8 @@ def records():
     for raw in populations():
         yield row(**raw)
     for raw in study_plans():
+        yield row(**raw)
+    for raw in trial_registry():
         yield row(**raw)
     for raw in counterexamples():
         yield row(**raw)

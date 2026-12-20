@@ -1,0 +1,68 @@
+{
+  "id": "policy-grid-v1",
+  "protocol": "joint-v1",
+  "registered_utc": "2026-12-20T08:42:40Z",
+  "evidence_type": "synthetic",
+  "purpose": "development and held-out school profile transfer, never real demand inference",
+  "calendar": "Fall 2026 primary teaching term and dated exceptions. Missing last day for Chicago assigned start + 67 days for simulation only.",
+  "slots": "select closest unused official block to ordered morning, afternoon and evening anchors using weekday overlap first, then clock distance. Fill only missing slots with declared synthetic anchors.",
+  "anchors": [
+    [
+      "MWF",
+      "09:00",
+      "09:50"
+    ],
+    [
+      "TR",
+      "10:00",
+      "11:15"
+    ],
+    [
+      "MWF",
+      "10:00",
+      "10:50"
+    ],
+    [
+      "TR",
+      "11:30",
+      "12:45"
+    ],
+    [
+      "MWF",
+      "13:00",
+      "13:50"
+    ],
+    [
+      "TR",
+      "14:00",
+      "15:15"
+    ],
+    [
+      "MWF",
+      "15:00",
+      "15:50"
+    ],
+    [
+      "TR",
+      "16:00",
+      "17:15"
+    ]
+  ],
+  "strata": "IPEDS undergraduate headcount <10000, 10000..24999 or >=25000 scales each of four equally sized year streams to 16, 24 or 32 fictional people respectively. No actual individual or grade distribution implied.",
+  "roster": "Stable domain-keyed selection of four program labels, one stream per conventional year, tags and a second major on a subset, optional cross-department substitutes. Labels do not confer curriculum coverage.",
+  "supply": "A shared core, two elective courses, four linked lecture/lab courses, core overflow up to eight, shared substitute instructors, shared lab and theory spaces. Simulated endowment identical before and after incident. No enrollment capacity inferred from actual aggregate teaching headcounts.",
+  "roles": [
+    "published",
+    "coverage",
+    "decomposed",
+    "balanced-1-1",
+    "balanced-2-1",
+    "balanced-1-2"
+  ],
+  "event_base": "balanced-1-1, no rescue by selecting another comparator",
+  "event_population": "all campuses with a valid pre-event timetable, even when original coverage was below 95%. Record missing cells otherwise.",
+  "events": "all seven named events at three severities plus total site outage, using joint-v1. Paired none/local/global.",
+  "diagnostic": "Track stand-alone coverage and recovery jointly. Count a missing material target as an untested mechanism. Record constrained no-solution results separately. Frozen cohorts. Reuse all failures.",
+  "holdout": "sum of domain code points divisible by five. First transfer pass only after development and system version are frozen.",
+  "hardware": "One worker per solve. Budget ceilings per preregistration. Timers include model compilation. Event delivery additionally includes replay, preparation and validation. Run IDs are never pooled."
+}
