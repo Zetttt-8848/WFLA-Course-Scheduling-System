@@ -2,8 +2,9 @@
 from argparse import ArgumentParser
 from datetime import date, time
 import json
+import sys
 
-from . import coverage, load_profiles, teaching_dates
+from . import coverage, load_profiles, review_pattern, teaching_dates
 
 
 def tables(profiles):
@@ -13,7 +14,7 @@ def tables(profiles):
     exceptions = [["学校域名", "类型", "名称或所用课表", "首日", "末日", "开始界限",
                    "结束界限", "证据状态", "来源编号", "链接"]]
     patterns = [["学校域名", "证据状态", "星期组合", "开始", "结束", "范围与标识",
-                 "版本", "来源编号", "链接"]]
+                 "版本", "来源编号", "链接", "解释", "地点", "是否有条件启用"]]
     rules = [["学校域名", "领域", "规则或提醒", "证据状态", "版本", "来源编号", "链接"]]
     sources = [["学校域名", "来源编号", "网址", "版本", "字段或表", "提取日期", "转换方式"]]
     gaps = [["学校域名", "未决事项"]]
@@ -39,7 +40,8 @@ def tables(profiles):
             src = refs[r["source"]]
             patterns.append([key, r["status"], r["days"], time.fromisoformat(r["start"]),
                              time.fromisoformat(r["end"]), r["label"], src["edition"],
-                             r["source"], src["url"]])
+                             r["source"], src["url"], r.get("basis"),
+                             r.get("room") or r.get("campus"), "是" if r.get("conditional") else None])
         for r in p["rules"]:
             src = refs[r["source"]]
             rules.append([key, r["kind"], r["detail"], r["status"], src["edition"],
@@ -54,6 +56,8 @@ def tables(profiles):
         ["日历", "时间按校区当地时钟，日期含首尾。换日替代该日原课表。部分日区间为证据允许的外界限。"],
         ["短学段", "instruction 为授课边界，session 可能含考试。approximate 仅是约略日期。"],
         ["时段", "MTWRFSU 对应星期一至日。template 为模板样例，observed 为公开班次时段。"],
+        ["解释", "daily 为逐日时段，combination 为组合示例，maximum 为时长上限，historical 为旧表，instruction 仅含教学时间。"],
+        ["时间口径", "部分学校公布名义占用时间，部分公布教学时间。换课、退场和课中休息不能统一当作步行时长。"],
         ["模板对照", "同校样本与提取的模板精确比对星期、开始和结束。未命中可能源于模板不全或版本、院系差异。"],
         ["规则", "confirmed 为所列范围内的明文信息，guidance 为建议，historical 是历史文件，uncertain 为待确认。"],
         ["空值", "空白表示未知或没有可用比较。零条已提取不代表学校没有相应制度。"],
@@ -74,13 +78,26 @@ def main():
     parser.add_argument("--start")
     parser.add_argument("--end")
     parser.add_argument("--xlsx")
+    parser.add_argument("--review", action="store_true",
+                        help="Check weekly clock evidence only; requires school, days, start and end")
     args = parser.parse_args()
     if args.school:
         profiles = {args.school: profiles[args.school]}
     if args.xlsx:
         from university.reports import export_book
         export_book(args.xlsx, tables(profiles))
-    if args.days:
+    if args.review:
+        if not all((args.school, args.days, args.start, args.end)) or any(
+                (args.first, args.last, args.session)):
+            parser.error("--review needs --school, --days, --start and --end without date filters")
+        try:
+            result = review_pattern(profiles[args.school], args.days, args.start, args.end)
+            result["sources"] = profiles[args.school]["sources"]
+            print(json.dumps(result, ensure_ascii=(sys.stdout.encoding or "").lower() != "utf-8",
+                             indent=2))
+        except ValueError as exc:
+            parser.error(str(exc))
+    elif args.days:
         if not args.school:
             parser.error("Specify --school with --days")
         try:

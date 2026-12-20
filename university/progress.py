@@ -29,7 +29,7 @@ def historic():
 def records():
     yield from historic()
     for raw in calendars():
-        yield row(**raw)
+        yield row(**{**raw, "run_id":raw["run_id"]+"-scheduling-2"})
     for raw in populations():
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.

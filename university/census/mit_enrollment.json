@@ -1,0 +1,4783 @@
+[
+  {
+    "school_id": "mit.edu",
+    "term": "Fall 2024",
+    "extracted_utc": "2026-12-20",
+    "sources": {
+      "primary": {
+        "url": "https://registrar.mit.edu/statistics-reports/enrollment-statistics-year/2024-2025",
+        "table": 1,
+        "table_sha256": "c588cc94767a6785b037527a8aed5f65abe119ff1b2b5b6734755ab43f82a182"
+      },
+      "secondary": {
+        "url": "https://registrar.mit.edu/stats-reports/double-major/enrollment-second-major-2024-2025",
+        "table": 1,
+        "table_sha256": "f2763cf4c86ce201d6691f092d7a825975e6537b3b66b3a2e1f3a39444947dbf"
+      },
+      "check": {
+        "url": "https://registrar.mit.edu/stats-reports/majors-count/undergraduate-majors-count-2024-2025",
+        "table": 1,
+        "table_sha256": "d376acb4e374fb3fa58940a62dcd59affdd13a1e34e4d24a1997a8ccb4c2e463"
+      }
+    },
+    "primary": {
+      "total": 4535,
+      "by_year": {
+        "1": 1099,
+        "2": 1125,
+        "3": 1142,
+        "4": 1069,
+        "5": 100
+      },
+      "programs": [
+        {
+          "code": "IV",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 7,
+            "3": 8,
+            "4": 8,
+            "5": null
+          },
+          "total": 23,
+          "source_row": 4,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IV-B",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 3,
+            "3": 1,
+            "4": 4,
+            "5": null
+          },
+          "total": 8,
+          "source_row": 5,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI",
+          "title": "Urban Studies and Planning",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 4,
+            "3": 1,
+            "4": 5,
+            "5": 1
+          },
+          "total": 11,
+          "source_row": 6,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI-6",
+          "title": "Urban Science and Planning with Computer Science",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 4,
+            "3": 3,
+            "4": 11,
+            "5": 2
+          },
+          "total": 20,
+          "source_row": 7,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF ENGINEERING",
+              "source_row": 32
+            }
+          ]
+        },
+        {
+          "code": "XVI",
+          "title": "Aeronautics and Astronautics",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 50,
+            "3": 32,
+            "4": 37,
+            "5": 3
+          },
+          "total": 122,
+          "source_row": 13,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVI-ENG",
+          "title": "Aeronautics and Astronautics",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 5,
+            "3": 8,
+            "4": 7,
+            "5": 1
+          },
+          "total": 21,
+          "source_row": 14,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XX",
+          "title": "Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 34,
+            "3": 42,
+            "4": 35,
+            "5": 2
+          },
+          "total": 113,
+          "source_row": 16,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 16,
+            "3": 6,
+            "4": 11,
+            "5": 1
+          },
+          "total": 34,
+          "source_row": 17,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-B",
+          "title": "Chemical Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 30,
+            "3": 20,
+            "4": 8,
+            "5": 1
+          },
+          "total": 59,
+          "source_row": 18,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-ENG",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 13,
+            "3": 11,
+            "4": 13,
+            "5": null
+          },
+          "total": 37,
+          "source_row": 19,
+          "duplicate_rows": []
+        },
+        {
+          "code": "I-12",
+          "title": "Climate System Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 2,
+            "3": 1,
+            "4": 2,
+            "5": null
+          },
+          "total": 5,
+          "source_row": 21,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 94
+            }
+          ]
+        },
+        {
+          "code": "I-ENG",
+          "title": "Civil and Environmental Eng",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 7,
+            "3": 6,
+            "4": 11,
+            "5": null
+          },
+          "total": 24,
+          "source_row": 22,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-1",
+          "title": "Electrical Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 15,
+            "3": 14,
+            "4": 18,
+            "5": 1
+          },
+          "total": 48,
+          "source_row": 25,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-2",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 90,
+            "3": 70,
+            "4": 80,
+            "5": 10
+          },
+          "total": 250,
+          "source_row": 26,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-3",
+          "title": "Computer Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 176,
+            "3": 244,
+            "4": 227,
+            "5": 14
+          },
+          "total": 661,
+          "source_row": 27,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-4",
+          "title": "Artificial Intelligence and Decision Making",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 113,
+            "3": 113,
+            "4": 67,
+            "5": 7
+          },
+          "total": 300,
+          "source_row": 28,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-7",
+          "title": "Computer Science and Molecular Biology",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 25,
+            "3": 23,
+            "4": 21,
+            "5": 4
+          },
+          "total": 73,
+          "source_row": 29,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 87
+            }
+          ]
+        },
+        {
+          "code": "VI-9",
+          "title": "Computation and Cognition",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 34,
+            "3": 31,
+            "4": 50,
+            "5": 8
+          },
+          "total": 123,
+          "source_row": 30,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 90
+            }
+          ]
+        },
+        {
+          "code": "VI-14",
+          "title": "Computer Science, Economics and Data Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 20,
+            "3": 30,
+            "4": 30,
+            "5": 1
+          },
+          "total": 81,
+          "source_row": 31,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+              "source_row": 61
+            }
+          ]
+        },
+        {
+          "code": "VI-1A",
+          "title": "Electrical Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 35,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-2A",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 36,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-3A",
+          "title": "Computer Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2,
+            "5": 1
+          },
+          "total": 3,
+          "source_row": 37,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-4A",
+          "title": "Artificial Intelligence and Decision Making",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 38,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 22,
+            "3": 12,
+            "4": 6,
+            "5": 1
+          },
+          "total": 41,
+          "source_row": 40,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III-A",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 8,
+            "3": 5,
+            "4": 4,
+            "5": 1
+          },
+          "total": 18,
+          "source_row": 41,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III-C",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2,
+            "5": null
+          },
+          "total": 2,
+          "source_row": 42,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 59,
+            "3": 56,
+            "4": 41,
+            "5": 3
+          },
+          "total": 159,
+          "source_row": 43,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-A",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 80,
+            "3": 89,
+            "4": 78,
+            "5": 8
+          },
+          "total": 255,
+          "source_row": 44,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-OE",
+          "title": "Mechanical and Ocean Eng",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 1,
+            "3": 5,
+            "4": null,
+            "5": null
+          },
+          "total": 6,
+          "source_row": 46,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 5,
+            "3": 2,
+            "4": 4,
+            "5": 1
+          },
+          "total": 12,
+          "source_row": 48,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII-ENG",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 4,
+            "3": 6,
+            "4": 7,
+            "5": null
+          },
+          "total": 17,
+          "source_row": 49,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-1",
+          "title": "Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 2,
+            "3": 2,
+            "4": 4,
+            "5": 1
+          },
+          "total": 9,
+          "source_row": 59,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-2",
+          "title": "Mathematical Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": null
+          },
+          "total": 6,
+          "source_row": 60,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-A",
+          "title": "Anthropology",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": 1
+          },
+          "total": 1,
+          "source_row": 62,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-H",
+          "title": "History",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 63,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-L",
+          "title": "Literature",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 64,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-M",
+          "title": "Music",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": null
+          },
+          "total": 3,
+          "source_row": 65,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-T",
+          "title": "Theater Arts",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 66,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-W",
+          "title": "Writing and Humanistic Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 67,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-E",
+          "title": "Humanities and Engineering",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 4,
+            "5": 1
+          },
+          "total": 6,
+          "source_row": 68,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-S",
+          "title": "Humanities and Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": 1
+          },
+          "total": 2,
+          "source_row": 69,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV",
+          "title": "Linguistics and Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 1,
+            "3": 4,
+            "4": 4,
+            "5": null
+          },
+          "total": 9,
+          "source_row": 70,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVII",
+          "title": "Political Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 1,
+            "3": 5,
+            "4": 1,
+            "5": 1
+          },
+          "total": 8,
+          "source_row": 71,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-CMS",
+          "title": "Program in Comparative Media Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 2,
+            "5": null
+          },
+          "total": 4,
+          "source_row": 72,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-1",
+          "title": "Management",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 3,
+            "3": 9,
+            "4": 14,
+            "5": 1
+          },
+          "total": 27,
+          "source_row": 78,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-2",
+          "title": "Business Analytics",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 11,
+            "3": 8,
+            "4": 14,
+            "5": 2
+          },
+          "total": 35,
+          "source_row": 79,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-3",
+          "title": "Finance",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 44,
+            "3": 32,
+            "4": 22,
+            "5": null
+          },
+          "total": 98,
+          "source_row": 80,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VII",
+          "title": "Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 19,
+            "3": 12,
+            "4": 16,
+            "5": 2
+          },
+          "total": 49,
+          "source_row": 85,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IX",
+          "title": "Brain and Cognitive Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 16,
+            "3": 13,
+            "4": 5,
+            "5": null
+          },
+          "total": 34,
+          "source_row": 89,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V",
+          "title": "Chemistry",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 7,
+            "3": 7,
+            "4": 7,
+            "5": 2
+          },
+          "total": 23,
+          "source_row": 91,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V-7",
+          "title": "Chemistry and Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 14,
+            "3": 14,
+            "4": 11,
+            "5": null
+          },
+          "total": 39,
+          "source_row": 92,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 86
+            }
+          ]
+        },
+        {
+          "code": "XII",
+          "title": "Earth, Atmospheric, and Planetary Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 8,
+            "3": 4,
+            "4": 11,
+            "5": 1
+          },
+          "total": 24,
+          "source_row": 93,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII",
+          "title": "Mathematics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 66,
+            "3": 73,
+            "4": 87,
+            "5": 8
+          },
+          "total": 234,
+          "source_row": 96,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII-C",
+          "title": "Mathematics with Computer Science",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 38,
+            "3": 43,
+            "4": 28,
+            "5": 2
+          },
+          "total": 111,
+          "source_row": 97,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VIII",
+          "title": "Physics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 56,
+            "3": 66,
+            "4": 44,
+            "5": 6
+          },
+          "total": 172,
+          "source_row": 98,
+          "duplicate_rows": []
+        }
+      ],
+      "undesignated_sophomores": 9,
+      "graduates": 7351,
+      "students_total": 11886
+    },
+    "secondary": {
+      "total": 379,
+      "by_year": {
+        "2": null,
+        "3": 141,
+        "4": 238
+      },
+      "programs": [
+        {
+          "code": "IV-B",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 4,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI",
+          "title": "Urban Studies and Planning",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 2
+          },
+          "total": 4,
+          "source_row": 5,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XX",
+          "title": "Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 1
+          },
+          "total": 3,
+          "source_row": 9,
+          "duplicate_rows": []
+        },
+        {
+          "code": "I-ENG",
+          "title": "Civil and Environmental Eng",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 10,
+          "duplicate_rows": []
+        },
+        {
+          "code": "I-12",
+          "title": "Climate System Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 1
+          },
+          "total": 2,
+          "source_row": 11,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 57
+            }
+          ]
+        },
+        {
+          "code": "VI-1",
+          "title": "Electrical Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 6,
+            "4": 3
+          },
+          "total": 9,
+          "source_row": 12,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-2",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 6,
+            "4": 10
+          },
+          "total": 16,
+          "source_row": 13,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-3",
+          "title": "Computer Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 15,
+            "4": 30
+          },
+          "total": 45,
+          "source_row": 14,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-4",
+          "title": "Artificial Intelligence and Decision Making",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 17,
+            "4": 21
+          },
+          "total": 38,
+          "source_row": 15,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-7",
+          "title": "Computer Science and Molecular Biology",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 16,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 51
+            }
+          ]
+        },
+        {
+          "code": "VI-9",
+          "title": "Computation and Cognition",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 4,
+            "4": 2
+          },
+          "total": 6,
+          "source_row": 17,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 53
+            }
+          ]
+        },
+        {
+          "code": "VI-14",
+          "title": "Computer Science, Economics and Data Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 5,
+            "4": 16
+          },
+          "total": 21,
+          "source_row": 18,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+              "source_row": 29
+            }
+          ]
+        },
+        {
+          "code": "VI-2A",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 19,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 20,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III-A",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 21,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-A",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 4
+          },
+          "total": 4,
+          "source_row": 22,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII-ENG",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 2
+          },
+          "total": 3,
+          "source_row": 23,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-1",
+          "title": "Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 3
+          },
+          "total": 5,
+          "source_row": 27,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-2",
+          "title": "Mathematical Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 28,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-G",
+          "title": "Global Languages",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 30,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-E",
+          "title": "Humanities and Engineering",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 31,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-L",
+          "title": "Literature",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 32,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-M",
+          "title": "Music",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 6
+          },
+          "total": 6,
+          "source_row": 33,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-T",
+          "title": "Theater Arts",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 34,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-W",
+          "title": "Writing and Humanistic Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 3
+          },
+          "total": 3,
+          "source_row": 35,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV-1",
+          "title": "Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 3
+          },
+          "total": 4,
+          "source_row": 36,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV-2",
+          "title": "Linguistics and Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 37,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVII",
+          "title": "Political Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 3
+          },
+          "total": 3,
+          "source_row": 38,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-CMS",
+          "title": "Program in Comparative Media Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 39,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-1",
+          "title": "Management",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 5,
+            "4": 3
+          },
+          "total": 8,
+          "source_row": 43,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-2",
+          "title": "Business Analytics",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 8,
+            "4": 13
+          },
+          "total": 21,
+          "source_row": 44,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-3",
+          "title": "Finance",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": 4
+          },
+          "total": 7,
+          "source_row": 45,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VII",
+          "title": "Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 7
+          },
+          "total": 8,
+          "source_row": 49,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IX",
+          "title": "Brain and Cognitive Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 1
+          },
+          "total": 2,
+          "source_row": 52,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V",
+          "title": "Chemistry",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 2
+          },
+          "total": 3,
+          "source_row": 54,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V-7",
+          "title": "Chemistry and Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 55,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 50
+            }
+          ]
+        },
+        {
+          "code": "XII",
+          "title": "Earth, Atmospheric, and Planetary Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 1
+          },
+          "total": 2,
+          "source_row": 56,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII",
+          "title": "Mathematics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 46,
+            "4": 56
+          },
+          "total": 102,
+          "source_row": 58,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII-C",
+          "title": "Mathematics with Computer Science",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": 6
+          },
+          "total": 9,
+          "source_row": 59,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VIII",
+          "title": "Physics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 8,
+            "4": 20
+          },
+          "total": 28,
+          "source_row": 60,
+          "duplicate_rows": []
+        }
+      ]
+    },
+    "check": {
+      "totals": [
+        4535,
+        379,
+        4914
+      ],
+      "program_totals": {
+        "IV": [
+          23,
+          null
+        ],
+        "IV-B": [
+          8,
+          2
+        ],
+        "XI": [
+          11,
+          4
+        ],
+        "XI-6": [
+          20,
+          null
+        ],
+        "XVI": [
+          122,
+          null
+        ],
+        "XVI-ENG": [
+          21,
+          null
+        ],
+        "XX": [
+          113,
+          3
+        ],
+        "X": [
+          34,
+          null
+        ],
+        "X-B": [
+          59,
+          null
+        ],
+        "X-ENG": [
+          37,
+          null
+        ],
+        "I-12": [
+          5.0,
+          2
+        ],
+        "I-ENG": [
+          24,
+          1
+        ],
+        "VI-1": [
+          48,
+          9
+        ],
+        "VI-2": [
+          250,
+          16
+        ],
+        "VI-3": [
+          661,
+          45
+        ],
+        "VI-4": [
+          300,
+          38
+        ],
+        "VI-7": [
+          73.0,
+          1.0
+        ],
+        "VI-9": [
+          123.0,
+          6
+        ],
+        "VI-14": [
+          81.0,
+          21.0
+        ],
+        "VI-1A": [
+          1,
+          null
+        ],
+        "VI-2A": [
+          1,
+          1
+        ],
+        "VI-3A": [
+          3,
+          null
+        ],
+        "VI-4A": [
+          1,
+          null
+        ],
+        "III": [
+          41,
+          2
+        ],
+        "III-A": [
+          18,
+          1
+        ],
+        "III-C": [
+          2,
+          null
+        ],
+        "II": [
+          159,
+          null
+        ],
+        "II-A": [
+          255,
+          4
+        ],
+        "II-OE": [
+          6,
+          null
+        ],
+        "XXII": [
+          12,
+          null
+        ],
+        "XXII-ENG": [
+          17,
+          3
+        ],
+        "XIV-1": [
+          9,
+          5
+        ],
+        "XIV-2": [
+          6,
+          1
+        ],
+        "XXI-A": [
+          1,
+          null
+        ],
+        "XXI-G": [
+          null,
+          1
+        ],
+        "XXI-H": [
+          1,
+          null
+        ],
+        "XXI-L": [
+          1,
+          2
+        ],
+        "XXI-M": [
+          3,
+          6
+        ],
+        "XXI-T": [
+          1,
+          1
+        ],
+        "XXI-W": [
+          1,
+          3
+        ],
+        "XXI-E": [
+          6,
+          1
+        ],
+        "XXI-S": [
+          2,
+          null
+        ],
+        "XXIV-2": [
+          6,
+          1
+        ],
+        "XXIV-1": [
+          3,
+          4
+        ],
+        "XVII": [
+          8,
+          3
+        ],
+        "XXI-CMS": [
+          4,
+          1
+        ],
+        "XV-1": [
+          27,
+          8
+        ],
+        "XV-2": [
+          35,
+          21
+        ],
+        "XV-3": [
+          98,
+          7
+        ],
+        "VII": [
+          49,
+          8
+        ],
+        "V-7": [
+          39.0,
+          1.0
+        ],
+        "IX": [
+          34,
+          2
+        ],
+        "V": [
+          23,
+          3
+        ],
+        "XII": [
+          24,
+          2
+        ],
+        "XVIII": [
+          234,
+          102
+        ],
+        "XVIII-C": [
+          111,
+          9
+        ],
+        "VIII": [
+          172,
+          28
+        ]
+      }
+    }
+  },
+  {
+    "school_id": "mit.edu",
+    "term": "Fall 2025",
+    "extracted_utc": "2026-12-20",
+    "sources": {
+      "primary": {
+        "url": "https://registrar.mit.edu/statistics-reports/enrollment-statistics-year/2025-2026",
+        "table": 1,
+        "table_sha256": "35fa1a3a2bf0da81139312464286ebae63762a519a6c3d117ed14d66063d6d13"
+      },
+      "secondary": {
+        "url": "https://registrar.mit.edu/stats-reports/double-major/2025-2026",
+        "table": 1,
+        "table_sha256": "852814283b234a0cf3a5cec2971e2b4adaa514020375fc7cd9bc7134854e6b62"
+      },
+      "check": {
+        "url": "https://registrar.mit.edu/stats-reports/majors-count/2025-2026",
+        "table": 1,
+        "table_sha256": "b7f8518759310082185554c6727fd070d50ec888ea579a7d117480553311051e"
+      }
+    },
+    "primary": {
+      "total": 4561,
+      "by_year": {
+        "1": 1155,
+        "2": 1124,
+        "3": 1108,
+        "4": 1059,
+        "5": 115
+      },
+      "programs": [
+        {
+          "code": "IV",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 7,
+            "3": 5,
+            "4": 10,
+            "5": 3
+          },
+          "total": 25,
+          "source_row": 4,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IV-B",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 4,
+            "3": 7,
+            "4": 1,
+            "5": 1
+          },
+          "total": 13,
+          "source_row": 5,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI",
+          "title": "Urban Studies and Planning",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": null,
+            "3": 4,
+            "4": 1,
+            "5": 3
+          },
+          "total": 8,
+          "source_row": 6,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI-6",
+          "title": "Urban Science and Planning with Computer Science",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 1,
+            "3": 3,
+            "4": 3,
+            "5": null
+          },
+          "total": 7,
+          "source_row": 7,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF ENGINEERING",
+              "source_row": 34
+            }
+          ]
+        },
+        {
+          "code": "XVI",
+          "title": "Aeronautics and Astronautics",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 53,
+            "3": 43,
+            "4": 33,
+            "5": 3
+          },
+          "total": 132,
+          "source_row": 13,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVI-ENG",
+          "title": "Aeronautics and Astronautics",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 3,
+            "3": 5,
+            "4": 5,
+            "5": null
+          },
+          "total": 13,
+          "source_row": 14,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XX",
+          "title": "Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 42,
+            "3": 32,
+            "4": 39,
+            "5": 3
+          },
+          "total": 116,
+          "source_row": 16,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 16,
+            "3": 20,
+            "4": 4,
+            "5": null
+          },
+          "total": 40,
+          "source_row": 17,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-B",
+          "title": "Chemical Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 30,
+            "3": 28,
+            "4": 19,
+            "5": null
+          },
+          "total": 77,
+          "source_row": 18,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-C",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": 2
+          },
+          "total": 2,
+          "source_row": 19,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-ENG",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 4,
+            "3": 7,
+            "4": 13,
+            "5": null
+          },
+          "total": 24,
+          "source_row": 20,
+          "duplicate_rows": []
+        },
+        {
+          "code": "I-12",
+          "title": "Climate System Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 4,
+            "3": 2,
+            "4": 1,
+            "5": null
+          },
+          "total": 7,
+          "source_row": 22,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 93
+            }
+          ]
+        },
+        {
+          "code": "I-ENG",
+          "title": "Civil and Environmental Eng",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 12,
+            "3": 7,
+            "4": 8,
+            "5": 2
+          },
+          "total": 29,
+          "source_row": 23,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-1",
+          "title": "Electrical Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 1,
+            "3": 21,
+            "4": 17,
+            "5": 2
+          },
+          "total": 41,
+          "source_row": 26,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-2",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 1,
+            "3": 84,
+            "4": 63,
+            "5": 11
+          },
+          "total": 159,
+          "source_row": 27,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-3",
+          "title": "Computer Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 194,
+            "3": 192,
+            "4": 226,
+            "5": 14
+          },
+          "total": 626,
+          "source_row": 28,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-4",
+          "title": "Artificial Intelligence and Decision Making",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 100,
+            "3": 124,
+            "4": 100,
+            "5": 4
+          },
+          "total": 328,
+          "source_row": 29,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-5",
+          "title": "Electrical Engineering with Computing",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 99,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "total": 99,
+          "source_row": 30,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-7",
+          "title": "Computer Science and Molecular Biology",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 24,
+            "3": 25,
+            "4": 20,
+            "5": 3
+          },
+          "total": 72,
+          "source_row": 31,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 86
+            }
+          ]
+        },
+        {
+          "code": "VI-9",
+          "title": "Computation and Cognition",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 27,
+            "3": 27,
+            "4": 33,
+            "5": 4
+          },
+          "total": 91,
+          "source_row": 32,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 89
+            }
+          ]
+        },
+        {
+          "code": "VI-14",
+          "title": "Computer Science, Economics and Data Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 22,
+            "3": 17,
+            "4": 23,
+            "5": 4
+          },
+          "total": 66,
+          "source_row": 33,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+              "source_row": 59
+            }
+          ]
+        },
+        {
+          "code": "VI-2A",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 37,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 11,
+            "3": 21,
+            "4": 11,
+            "5": 1
+          },
+          "total": 44,
+          "source_row": 39,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III-A",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 4,
+            "3": 8,
+            "4": 3,
+            "5": 2
+          },
+          "total": 17,
+          "source_row": 40,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 82,
+            "3": 73,
+            "4": 66,
+            "5": 7
+          },
+          "total": 228,
+          "source_row": 41,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-A",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 51,
+            "3": 64,
+            "4": 71,
+            "5": 11
+          },
+          "total": 197,
+          "source_row": 42,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-OE",
+          "title": "Mechanical and Ocean Eng",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 4,
+            "3": 1,
+            "4": 4,
+            "5": null
+          },
+          "total": 9,
+          "source_row": 44,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 11,
+            "3": 2,
+            "4": 2,
+            "5": 1
+          },
+          "total": 16,
+          "source_row": 46,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII-ENG",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 5,
+            "3": 7,
+            "4": 5,
+            "5": null
+          },
+          "total": 17,
+          "source_row": 47,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-1",
+          "title": "Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 4,
+            "3": 4,
+            "4": 2,
+            "5": null
+          },
+          "total": 10,
+          "source_row": 57,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-2",
+          "title": "Mathematical Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 3,
+            "3": 3,
+            "4": 4,
+            "5": null
+          },
+          "total": 10,
+          "source_row": 58,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-A",
+          "title": "Anthropology",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 1,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 60,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-H",
+          "title": "History",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 61,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-L",
+          "title": "Literature",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 62,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-M",
+          "title": "Music",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "5": null
+          },
+          "total": 4,
+          "source_row": 63,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-T",
+          "title": "Theater Arts",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 1,
+            "3": null,
+            "4": null,
+            "5": 1
+          },
+          "total": 2,
+          "source_row": 64,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-W",
+          "title": "Writing and Humanistic Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 65,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI",
+          "title": "Humanities",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null,
+            "5": 1
+          },
+          "total": 2,
+          "source_row": 66,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-E",
+          "title": "Humanities and Engineering",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 2,
+            "3": null,
+            "4": 4,
+            "5": 3
+          },
+          "total": 9,
+          "source_row": 67,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-S",
+          "title": "Humanities and Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 3,
+            "3": 1,
+            "4": null,
+            "5": 1
+          },
+          "total": 5,
+          "source_row": 68,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV",
+          "title": "Linguistics and Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 3,
+            "3": null,
+            "4": 4,
+            "5": null
+          },
+          "total": 7,
+          "source_row": 69,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVII",
+          "title": "Political Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 4,
+            "3": 1,
+            "4": 5,
+            "5": null
+          },
+          "total": 10,
+          "source_row": 70,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-CMS",
+          "title": "Program in Comparative Media Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": 1
+          },
+          "total": 2,
+          "source_row": 71,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-1",
+          "title": "Management",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 3,
+            "3": 2,
+            "4": 6,
+            "5": 5
+          },
+          "total": 16,
+          "source_row": 77,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-2",
+          "title": "Business Analytics",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 9,
+            "3": 7,
+            "4": 10,
+            "5": null
+          },
+          "total": 26,
+          "source_row": 78,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-3",
+          "title": "Finance",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 29,
+            "3": 37,
+            "4": 28,
+            "5": null
+          },
+          "total": 94,
+          "source_row": 79,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VII",
+          "title": "Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 8,
+            "3": 13,
+            "4": 12,
+            "5": 3
+          },
+          "total": 36,
+          "source_row": 84,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IX",
+          "title": "Brain and Cognitive Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 9,
+            "3": 20,
+            "4": 12,
+            "5": null
+          },
+          "total": 41,
+          "source_row": 88,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V",
+          "title": "Chemistry",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 10,
+            "3": 8,
+            "4": 9,
+            "5": 1
+          },
+          "total": 28,
+          "source_row": 90,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V-7",
+          "title": "Chemistry and Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 21,
+            "3": 14,
+            "4": 13,
+            "5": 2
+          },
+          "total": 50,
+          "source_row": 91,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 85
+            }
+          ]
+        },
+        {
+          "code": "XII",
+          "title": "Earth, Atmospheric, and Planetary Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 3,
+            "3": 7,
+            "4": 4,
+            "5": 4
+          },
+          "total": 18,
+          "source_row": 92,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII",
+          "title": "Mathematics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 98,
+            "3": 77,
+            "4": 80,
+            "5": 6
+          },
+          "total": 261,
+          "source_row": 95,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII-C",
+          "title": "Mathematics with Computer Science",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 31,
+            "3": 28,
+            "4": 23,
+            "5": 2
+          },
+          "total": 84,
+          "source_row": 96,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VIII",
+          "title": "Physics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 59,
+            "3": 54,
+            "4": 56,
+            "5": 4
+          },
+          "total": 173,
+          "source_row": 97,
+          "duplicate_rows": []
+        }
+      ],
+      "undesignated_sophomores": 10,
+      "graduates": 7255,
+      "students_total": 11816
+    },
+    "secondary": {
+      "total": 400,
+      "by_year": {
+        "2": 1,
+        "3": 128,
+        "4": 271
+      },
+      "programs": [
+        {
+          "code": "IV-B",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 3
+          },
+          "total": 4,
+          "source_row": 4,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI",
+          "title": "Urban Studies and Planning",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 1,
+            "3": 1,
+            "4": 5
+          },
+          "total": 7,
+          "source_row": 5,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XX",
+          "title": "Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 9,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-C",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 10,
+          "duplicate_rows": []
+        },
+        {
+          "code": "I-ENG",
+          "title": "Civil and Environmental Eng",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 11,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-1",
+          "title": "Electrical Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 4
+          },
+          "total": 5,
+          "source_row": 12,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-2",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 6,
+            "4": 6
+          },
+          "total": 12,
+          "source_row": 13,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-3",
+          "title": "Computer Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 19,
+            "4": 27
+          },
+          "total": 46,
+          "source_row": 14,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-4",
+          "title": "Artificial Intelligence and Decision Making",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 12,
+            "4": 32
+          },
+          "total": 44,
+          "source_row": 15,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-7",
+          "title": "Computer Science and Molecular Biology",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 16,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 52
+            }
+          ]
+        },
+        {
+          "code": "VI-9",
+          "title": "Computation and Cognition",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 4
+          },
+          "total": 5,
+          "source_row": 17,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 54
+            }
+          ]
+        },
+        {
+          "code": "VI-14",
+          "title": "Computer Science, Economics and Data Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 5,
+            "4": 13
+          },
+          "total": 18,
+          "source_row": 18,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+              "source_row": 29
+            }
+          ]
+        },
+        {
+          "code": "III",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 19,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 1
+          },
+          "total": 2,
+          "source_row": 20,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-A",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 4,
+            "4": 1
+          },
+          "total": 5,
+          "source_row": 21,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 22,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII-ENG",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 23,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-1",
+          "title": "Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 2
+          },
+          "total": 4,
+          "source_row": 27,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-2",
+          "title": "Mathematical Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 3
+          },
+          "total": 5,
+          "source_row": 28,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-G",
+          "title": "Global Languages",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 30,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-H",
+          "title": "History",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 31,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-E",
+          "title": "Humanities and Engineering",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 32,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-L",
+          "title": "Literature",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 33,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-M",
+          "title": "Music",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 34,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-T",
+          "title": "Theater Arts",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 35,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-W",
+          "title": "Writing and Humanistic Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 36,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV-1",
+          "title": "Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 37,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV-2",
+          "title": "Linguistics and Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 38,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVII",
+          "title": "Political Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 2
+          },
+          "total": 4,
+          "source_row": 39,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-CMS",
+          "title": "Program in Comparative Media Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 2
+          },
+          "total": 3,
+          "source_row": 40,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-1",
+          "title": "Management",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 5,
+            "4": 8
+          },
+          "total": 13,
+          "source_row": 44,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-2",
+          "title": "Business Analytics",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 4,
+            "4": 11
+          },
+          "total": 15,
+          "source_row": 45,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-3",
+          "title": "Finance",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 6
+          },
+          "total": 8,
+          "source_row": 46,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VII",
+          "title": "Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 6
+          },
+          "total": 7,
+          "source_row": 50,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IX",
+          "title": "Brain and Cognitive Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 3
+          },
+          "total": 4,
+          "source_row": 53,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V",
+          "title": "Chemistry",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 1
+          },
+          "total": 2,
+          "source_row": 55,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V-7",
+          "title": "Chemistry and Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 56,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 51
+            }
+          ]
+        },
+        {
+          "code": "XII",
+          "title": "Earth, Atmospheric, and Planetary Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 57,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII",
+          "title": "Mathematics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 41,
+            "4": 77
+          },
+          "total": 118,
+          "source_row": 58,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII-C",
+          "title": "Mathematics with Computer Science",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 6
+          },
+          "total": 7,
+          "source_row": 59,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VIII",
+          "title": "Physics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 12,
+            "4": 26
+          },
+          "total": 38,
+          "source_row": 60,
+          "duplicate_rows": []
+        }
+      ]
+    },
+    "check": {
+      "totals": [
+        4561,
+        400,
+        4961
+      ],
+      "program_totals": {
+        "IV": [
+          25,
+          null
+        ],
+        "IV-B": [
+          13,
+          4
+        ],
+        "XI": [
+          8,
+          7
+        ],
+        "XI-6": [
+          7.0,
+          null
+        ],
+        "XVI": [
+          132,
+          null
+        ],
+        "XVI-ENG": [
+          13,
+          null
+        ],
+        "XX": [
+          116,
+          1
+        ],
+        "X": [
+          40,
+          null
+        ],
+        "X-B": [
+          77,
+          null
+        ],
+        "X-C": [
+          2,
+          1
+        ],
+        "X-ENG": [
+          24,
+          null
+        ],
+        "I-12": [
+          7.0,
+          null
+        ],
+        "I-ENG": [
+          29,
+          1
+        ],
+        "VI-1": [
+          41,
+          5
+        ],
+        "VI-2": [
+          159,
+          12
+        ],
+        "VI-3": [
+          626,
+          46
+        ],
+        "VI-4": [
+          328,
+          44
+        ],
+        "VI-5": [
+          99,
+          null
+        ],
+        "VI-7": [
+          72,
+          2
+        ],
+        "VI-9": [
+          91.0,
+          5.0
+        ],
+        "VI-14": [
+          66,
+          18
+        ],
+        "VI-2A": [
+          1,
+          null
+        ],
+        "III": [
+          44,
+          1
+        ],
+        "III-A": [
+          17,
+          null
+        ],
+        "II": [
+          228,
+          2
+        ],
+        "II-A": [
+          197,
+          5
+        ],
+        "II-OE": [
+          9,
+          null
+        ],
+        "XXII": [
+          16,
+          1
+        ],
+        "XXII-ENG": [
+          17,
+          2
+        ],
+        "XIV-1": [
+          10,
+          4
+        ],
+        "XIV-2": [
+          10,
+          5
+        ],
+        "XXI-A": [
+          1,
+          null
+        ],
+        "XXI-G": [
+          null,
+          1
+        ],
+        "XXI-H": [
+          1,
+          1
+        ],
+        "XXI-L": [
+          1,
+          2
+        ],
+        "XXI-M": [
+          4,
+          1
+        ],
+        "XXI-T": [
+          2,
+          1
+        ],
+        "XXI-W": [
+          1,
+          2
+        ],
+        "XXI": [
+          2,
+          null
+        ],
+        "XXI-E": [
+          9,
+          1
+        ],
+        "XXI-S": [
+          5,
+          null
+        ],
+        "XXIV": [
+          6,
+          2
+        ],
+        "XXIV-1": [
+          1,
+          2
+        ],
+        "XVII": [
+          10,
+          4
+        ],
+        "XXI-CMS": [
+          2,
+          3
+        ],
+        "XV-1": [
+          16,
+          13
+        ],
+        "XV-2": [
+          26,
+          15
+        ],
+        "XV-3": [
+          94,
+          8
+        ],
+        "VII": [
+          36,
+          7
+        ],
+        "V-7": [
+          50,
+          1.0
+        ],
+        "IX": [
+          41,
+          4
+        ],
+        "V": [
+          28,
+          2
+        ],
+        "XII": [
+          18,
+          1
+        ],
+        "XVIII": [
+          261,
+          118
+        ],
+        "XVIII-C": [
+          84,
+          7
+        ],
+        "VIII": [
+          173,
+          38
+        ]
+      }
+    }
+  },
+  {
+    "school_id": "mit.edu",
+    "term": "Fall 2026",
+    "extracted_utc": "2026-12-20",
+    "sources": {
+      "primary": {
+        "url": "https://registrar.mit.edu/statistics-reports/enrollment-statistics-year",
+        "table": 1,
+        "table_sha256": "a0e8a4e6111ab89b35b6f340f8f205953c39de59e7a3043d79f959bffca11cf9"
+      },
+      "secondary": {
+        "url": "https://registrar.mit.edu/stats-reports/double-major",
+        "table": 1,
+        "table_sha256": "acf841b79bb8c0f215b0b9c8648f16cfe67d31ea1a41d93bcf52855df30d3e8e"
+      },
+      "check": {
+        "url": "https://registrar.mit.edu/stats-reports/majors-count",
+        "table": 1,
+        "table_sha256": "a12a95ec0da18f8ec5f0a464bec644139621fce62f75532d586e96b90b35911d"
+      }
+    },
+    "primary": {
+      "total": 4466,
+      "by_year": {
+        "1": 1131,
+        "2": 1175,
+        "3": 1095,
+        "4": 977,
+        "5": 88
+      },
+      "programs": [
+        {
+          "code": "IV",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 8,
+            "3": 3,
+            "4": 5,
+            "5": 1
+          },
+          "total": 17,
+          "source_row": 4,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IV-B",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 4,
+            "3": 3,
+            "4": 6,
+            "5": null
+          },
+          "total": 13,
+          "source_row": 5,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI",
+          "title": "Urban Studies and Planning",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 3,
+            "3": 2,
+            "4": 5,
+            "5": 2
+          },
+          "total": 12,
+          "source_row": 6,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI-6",
+          "title": "Urban Science and Planning with Computer Science",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": 3,
+            "3": 3,
+            "4": 2,
+            "5": 2
+          },
+          "total": 10,
+          "source_row": 7,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF ENGINEERING",
+              "source_row": 33
+            }
+          ]
+        },
+        {
+          "code": "XVI",
+          "title": "Aeronautics and Astronautics",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 63,
+            "3": 54,
+            "4": 41,
+            "5": 1
+          },
+          "total": 159,
+          "source_row": 13,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVI-ENG",
+          "title": "Aeronautics and Astronautics",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 3,
+            "3": 1,
+            "4": 3,
+            "5": null
+          },
+          "total": 7,
+          "source_row": 14,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XX",
+          "title": "Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 53,
+            "3": 45,
+            "4": 28,
+            "5": null
+          },
+          "total": 126,
+          "source_row": 16,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 16,
+            "3": 16,
+            "4": 19,
+            "5": null
+          },
+          "total": 51,
+          "source_row": 17,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-B",
+          "title": "Chemical Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 44,
+            "3": 25,
+            "4": 23,
+            "5": null
+          },
+          "total": 92,
+          "source_row": 18,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-ENG",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 5,
+            "3": 7,
+            "4": 7,
+            "5": null
+          },
+          "total": 19,
+          "source_row": 19,
+          "duplicate_rows": []
+        },
+        {
+          "code": "I-12",
+          "title": "Climate System Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 6,
+            "3": 2,
+            "4": 1,
+            "5": null
+          },
+          "total": 9,
+          "source_row": 21,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 89
+            }
+          ]
+        },
+        {
+          "code": "I-ENG",
+          "title": "Civil and Environmental Eng",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 12,
+            "3": 11,
+            "4": 6,
+            "5": 1
+          },
+          "total": 30,
+          "source_row": 22,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-1",
+          "title": "Electrical Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 18,
+            "5": 6
+          },
+          "total": 24,
+          "source_row": 25,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-2",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 71,
+            "5": 7
+          },
+          "total": 80,
+          "source_row": 26,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-3",
+          "title": "Computer Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 137,
+            "3": 199,
+            "4": 162,
+            "5": 12
+          },
+          "total": 510,
+          "source_row": 27,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-4",
+          "title": "Artificial Intelligence and Decision Making",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 106,
+            "3": 111,
+            "4": 91,
+            "5": 7
+          },
+          "total": 315,
+          "source_row": 28,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-5",
+          "title": "Electrical Engineering with Computing",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 137,
+            "3": 98,
+            "4": 3,
+            "5": null
+          },
+          "total": 238,
+          "source_row": 29,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-7",
+          "title": "Computer Science and Molecular Biology",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 19,
+            "3": 22,
+            "4": 22,
+            "5": null
+          },
+          "total": 63,
+          "source_row": 30,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 82
+            }
+          ]
+        },
+        {
+          "code": "VI-9",
+          "title": "Computation and Cognition",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 28,
+            "3": 19,
+            "4": 33,
+            "5": 2
+          },
+          "total": 82,
+          "source_row": 31,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 85
+            }
+          ]
+        },
+        {
+          "code": "VI-14",
+          "title": "Computer Science, Economics and Data Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 26,
+            "3": 22,
+            "4": 14,
+            "5": 1
+          },
+          "total": 63,
+          "source_row": 32,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+              "source_row": 58
+            }
+          ]
+        },
+        {
+          "code": "III",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 28,
+            "3": 13,
+            "4": 18,
+            "5": null
+          },
+          "total": 59,
+          "source_row": 37,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III-A",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 5,
+            "3": 4,
+            "4": 7,
+            "5": null
+          },
+          "total": 16,
+          "source_row": 38,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 95,
+            "3": 96,
+            "4": 80,
+            "5": 6
+          },
+          "total": 277,
+          "source_row": 39,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-A",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 47,
+            "3": 38,
+            "4": 58,
+            "5": 7
+          },
+          "total": 150,
+          "source_row": 40,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-OE",
+          "title": "Mechanical and Ocean Eng",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 6,
+            "3": 6,
+            "4": 1,
+            "5": null
+          },
+          "total": 13,
+          "source_row": 42,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 10,
+            "3": 10,
+            "4": 2,
+            "5": null
+          },
+          "total": 22,
+          "source_row": 44,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII-ENG",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": 7,
+            "3": 5,
+            "4": 3,
+            "5": 1
+          },
+          "total": 16,
+          "source_row": 45,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-1",
+          "title": "Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 3,
+            "3": 3,
+            "4": 5,
+            "5": null
+          },
+          "total": 11,
+          "source_row": 56,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-2",
+          "title": "Mathematical Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 7,
+            "3": 4,
+            "4": 2,
+            "5": 1
+          },
+          "total": 14,
+          "source_row": 57,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-M",
+          "title": "Music",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 59,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-T",
+          "title": "Theater Arts",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 60,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI",
+          "title": "Humanities",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1,
+            "5": null
+          },
+          "total": 1,
+          "source_row": 62,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-E",
+          "title": "Humanities and Engineering",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": null,
+            "5": 5
+          },
+          "total": 7,
+          "source_row": 63,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-S",
+          "title": "Humanities and Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 1,
+            "5": null
+          },
+          "total": 3,
+          "source_row": 64,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV",
+          "title": "Linguistics and Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 2,
+            "3": 3,
+            "4": 1,
+            "5": 1
+          },
+          "total": 7,
+          "source_row": 65,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVII",
+          "title": "Political Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "5": 2
+          },
+          "total": 7,
+          "source_row": 66,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-CMS",
+          "title": "Program in Comparative Media Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": 2
+          },
+          "total": 2,
+          "source_row": 67,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-1",
+          "title": "Management",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 3,
+            "3": 6,
+            "4": 1,
+            "5": 1
+          },
+          "total": 11,
+          "source_row": 73,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-2",
+          "title": "Business Analytics",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 6,
+            "3": 4,
+            "4": 2,
+            "5": 1
+          },
+          "total": 13,
+          "source_row": 74,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-3",
+          "title": "Finance",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": 23,
+            "3": 19,
+            "4": 30,
+            "5": 1
+          },
+          "total": 73,
+          "source_row": 75,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VII",
+          "title": "Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 5,
+            "3": 10,
+            "4": 12,
+            "5": 3
+          },
+          "total": 30,
+          "source_row": 80,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IX",
+          "title": "Brain and Cognitive Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 14,
+            "3": 14,
+            "4": 20,
+            "5": null
+          },
+          "total": 48,
+          "source_row": 84,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V",
+          "title": "Chemistry",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 9,
+            "3": 6,
+            "4": 7,
+            "5": null
+          },
+          "total": 22,
+          "source_row": 86,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V-7",
+          "title": "Chemistry and Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 16,
+            "3": 23,
+            "4": 13,
+            "5": null
+          },
+          "total": 52,
+          "source_row": 87,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 81
+            }
+          ]
+        },
+        {
+          "code": "XII",
+          "title": "Earth, Atmospheric, and Planetary Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 5,
+            "3": 3,
+            "4": 7,
+            "5": null
+          },
+          "total": 15,
+          "source_row": 88,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII",
+          "title": "Mathematics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 87,
+            "3": 91,
+            "4": 80,
+            "5": 5
+          },
+          "total": 263,
+          "source_row": 91,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII-C",
+          "title": "Mathematics with Computer Science",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 41,
+            "3": 24,
+            "4": 17,
+            "5": 3
+          },
+          "total": 85,
+          "source_row": 92,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VIII",
+          "title": "Physics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": 76,
+            "3": 59,
+            "4": 48,
+            "5": 7
+          },
+          "total": 190,
+          "source_row": 93,
+          "duplicate_rows": []
+        }
+      ],
+      "undesignated_sophomores": 6,
+      "graduates": 6958,
+      "students_total": 11424
+    },
+    "secondary": {
+      "total": 379,
+      "by_year": {
+        "2": null,
+        "3": 153,
+        "4": 226
+      },
+      "programs": [
+        {
+          "code": "IV-B",
+          "title": "Architecture",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 2
+          },
+          "total": 2,
+          "source_row": 4,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XI",
+          "title": "Urban Studies and Planning",
+          "school": "SCHOOL OF ARCHITECTURE AND PLANNING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 6
+          },
+          "total": 7,
+          "source_row": 5,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVI",
+          "title": "Aeronautics and Astronautics",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 9,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XX",
+          "title": "Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 10,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X",
+          "title": "Chemical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 11,
+          "duplicate_rows": []
+        },
+        {
+          "code": "X-B",
+          "title": "Chemical Biological Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 12,
+          "duplicate_rows": []
+        },
+        {
+          "code": "I-12",
+          "title": "Climate System Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 13,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 59
+            }
+          ]
+        },
+        {
+          "code": "VI-1",
+          "title": "Electrical Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 3
+          },
+          "total": 3,
+          "source_row": 14,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-2",
+          "title": "Electrical Engineering and Computer Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 5
+          },
+          "total": 5,
+          "source_row": 15,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-3",
+          "title": "Computer Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 13,
+            "4": 21
+          },
+          "total": 34,
+          "source_row": 16,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-4",
+          "title": "Artificial Intelligence and Decision Making",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 10,
+            "4": 29
+          },
+          "total": 39,
+          "source_row": 17,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-5",
+          "title": "Electrical Engineering with Computing",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 9,
+            "4": 2
+          },
+          "total": 11,
+          "source_row": 18,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VI-7",
+          "title": "Computer Science and Molecular Biology",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 19,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 53
+            }
+          ]
+        },
+        {
+          "code": "VI-9",
+          "title": "Computation and Cognition",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": 1
+          },
+          "total": 4,
+          "source_row": 20,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 55
+            }
+          ]
+        },
+        {
+          "code": "VI-14",
+          "title": "Computer Science, Economics and Data Science",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 4,
+            "4": 12
+          },
+          "total": 16,
+          "source_row": 21,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+              "source_row": 33
+            }
+          ]
+        },
+        {
+          "code": "III",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": 1
+          },
+          "total": 4,
+          "source_row": 22,
+          "duplicate_rows": []
+        },
+        {
+          "code": "III-A",
+          "title": "Materials Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 4,
+            "4": 2
+          },
+          "total": 6,
+          "source_row": 23,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 3
+          },
+          "total": 3,
+          "source_row": 24,
+          "duplicate_rows": []
+        },
+        {
+          "code": "II-A",
+          "title": "Mechanical Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 4
+          },
+          "total": 4,
+          "source_row": 25,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 26,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXII-ENG",
+          "title": "Nuclear Science and Engineering",
+          "school": "SCHOOL OF ENGINEERING",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 1
+          },
+          "total": 2,
+          "source_row": 27,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-1",
+          "title": "Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 2
+          },
+          "total": 4,
+          "source_row": 31,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XIV-2",
+          "title": "Mathematical Economics",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 4
+          },
+          "total": 6,
+          "source_row": 32,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI",
+          "title": "Humanities",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 34,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-L",
+          "title": "Literature",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 1
+          },
+          "total": 2,
+          "source_row": 35,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-M",
+          "title": "Music",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": 4
+          },
+          "total": 7,
+          "source_row": 36,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-W",
+          "title": "Writing",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 4
+          },
+          "total": 4,
+          "source_row": 37,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV-1",
+          "title": "Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 38,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXIV-2",
+          "title": "Linguistics and Philosophy",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": null
+          },
+          "total": 1,
+          "source_row": 39,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVII",
+          "title": "Political Science",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": 1
+          },
+          "total": 4,
+          "source_row": 40,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XXI-CMS",
+          "title": "Program in Comparative Media Studies",
+          "school": "SCHOOL OF HUMANITIES, ARTS, AND SOCIAL SCIENCES",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 3
+          },
+          "total": 3,
+          "source_row": 41,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-1",
+          "title": "Management",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": 10
+          },
+          "total": 13,
+          "source_row": 45,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-2",
+          "title": "Business Analytics",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 7
+          },
+          "total": 8,
+          "source_row": 46,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XV-3",
+          "title": "Finance",
+          "school": "SLOAN SCHOOL OF MANAGEMENT",
+          "by_year": {
+            "2": null,
+            "3": 5,
+            "4": 4
+          },
+          "total": 9,
+          "source_row": 47,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VII",
+          "title": "Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": 1
+          },
+          "total": 4,
+          "source_row": 51,
+          "duplicate_rows": []
+        },
+        {
+          "code": "IX",
+          "title": "Brain and Cognitive Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 3
+          },
+          "total": 3,
+          "source_row": 54,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V",
+          "title": "Chemistry",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": null,
+            "4": 1
+          },
+          "total": 1,
+          "source_row": 56,
+          "duplicate_rows": []
+        },
+        {
+          "code": "V-7",
+          "title": "Chemistry and Biology",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 1,
+            "4": 1
+          },
+          "total": 2,
+          "source_row": 57,
+          "duplicate_rows": [
+            {
+              "school": "SCHOOL OF SCIENCE",
+              "source_row": 52
+            }
+          ]
+        },
+        {
+          "code": "XII",
+          "title": "Earth, Atmospheric, and Planetary Sciences",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 3,
+            "4": null
+          },
+          "total": 3,
+          "source_row": 58,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII",
+          "title": "Mathematics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 55,
+            "4": 65
+          },
+          "total": 120,
+          "source_row": 60,
+          "duplicate_rows": []
+        },
+        {
+          "code": "XVIII-C",
+          "title": "Mathematics with Computer Science",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 2,
+            "4": 1
+          },
+          "total": 3,
+          "source_row": 61,
+          "duplicate_rows": []
+        },
+        {
+          "code": "VIII",
+          "title": "Physics",
+          "school": "SCHOOL OF SCIENCE",
+          "by_year": {
+            "2": null,
+            "3": 15,
+            "4": 18
+          },
+          "total": 33,
+          "source_row": 62,
+          "duplicate_rows": []
+        }
+      ]
+    },
+    "check": {
+      "totals": [
+        4466,
+        379,
+        4845
+      ],
+      "program_totals": {
+        "IV": [
+          17,
+          null
+        ],
+        "IV-B": [
+          13,
+          2
+        ],
+        "XI": [
+          12,
+          7
+        ],
+        "XI-6": [
+          10,
+          null
+        ],
+        "XVI": [
+          159,
+          1
+        ],
+        "XVI-ENG": [
+          7,
+          null
+        ],
+        "XX": [
+          126,
+          1
+        ],
+        "X": [
+          51,
+          1
+        ],
+        "X-B": [
+          92,
+          1
+        ],
+        "X-ENG": [
+          19,
+          null
+        ],
+        "I-12": [
+          9.0,
+          1.0
+        ],
+        "I-ENG": [
+          30,
+          null
+        ],
+        "VI-1": [
+          24,
+          3
+        ],
+        "VI-2": [
+          80,
+          5
+        ],
+        "VI-3": [
+          510,
+          34
+        ],
+        "VI-4": [
+          315,
+          39
+        ],
+        "VI-5": [
+          238,
+          11
+        ],
+        "VI-7": [
+          63.0,
+          1.0
+        ],
+        "VI-9": [
+          82,
+          4
+        ],
+        "VI-14": [
+          63.0,
+          16
+        ],
+        "III": [
+          59,
+          4
+        ],
+        "III-A": [
+          16,
+          6
+        ],
+        "II": [
+          277,
+          3
+        ],
+        "II-A": [
+          150,
+          4
+        ],
+        "II-OE": [
+          13,
+          null
+        ],
+        "XXII": [
+          22,
+          1
+        ],
+        "XXII-ENG": [
+          16,
+          2
+        ],
+        "XIV-1": [
+          11,
+          4
+        ],
+        "XIV-2": [
+          14,
+          6
+        ],
+        "XXI-L": [
+          null,
+          2
+        ],
+        "XXI-M": [
+          1,
+          7
+        ],
+        "XXI-T": [
+          1,
+          null
+        ],
+        "XXI-W": [
+          null,
+          4
+        ],
+        "XXI": [
+          1,
+          1
+        ],
+        "XXI-E": [
+          7,
+          null
+        ],
+        "XXI-S": [
+          3,
+          null
+        ],
+        "XXIV-2": [
+          7,
+          1
+        ],
+        "XXIV-1": [
+          null,
+          1
+        ],
+        "XVII": [
+          7,
+          4
+        ],
+        "XXI-CMS": [
+          2,
+          3
+        ],
+        "XV-1": [
+          11,
+          13
+        ],
+        "XV-2": [
+          13,
+          8
+        ],
+        "XV-3": [
+          73,
+          9
+        ],
+        "VII": [
+          30,
+          4
+        ],
+        "V-7": [
+          52,
+          2
+        ],
+        "IX": [
+          48,
+          3
+        ],
+        "V": [
+          22,
+          1
+        ],
+        "XII": [
+          15,
+          3
+        ],
+        "XVIII": [
+          263,
+          120
+        ],
+        "XVIII-C": [
+          85,
+          3
+        ],
+        "VIII": [
+          190,
+          33
+        ]
+      }
+    }
+  }
+]

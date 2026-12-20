@@ -111,10 +111,36 @@ def validate(profile):
             _days(item["days"])
             if not item["label"]:
                 raise ValueError("Missing meeting provenance")
+            if item.get("basis") not in {None, "combination", "daily", "maximum",
+                                         "historical", "instruction"}:
+                raise ValueError("Invalid interpretation of the clock interval")
+            if "conditional" in item and (kind != "observed" or type(item["conditional"]) is not bool):
+                raise ValueError("Invalid conditional meeting")
+    if len({_slot(r) for r in profile["templates"]}) != len(profile["templates"]):
+        raise ValueError("Duplicate template")
     for rule in profile["rules"]:
         _check_citation(rule, sources, {"confirmed", "uncertain", "guidance", "historical"})
         if not rule["kind"] or not rule["detail"]:
             raise ValueError("Missing rule description")
+        for window in rule.get("windows", []):
+            _days(window["days"])
+            _clock(window["start"], window["end"], boundary=True)
+            if rule["kind"] not in {"reserved", "prime"}:
+                raise ValueError("Unknown weekly window type")
+        for key in ("changeover_minutes", "delayed_start_minutes", "early_release_minutes",
+                    "internal_break_minutes"):
+            if key in rule and (type(rule[key]) is not int or rule[key] <= 0):
+                raise ValueError("Invalid minute policy")
+        for pattern, minutes in rule.get("release_by_pattern", {}).items():
+            _days(pattern)
+            if type(minutes) is not int or minutes <= 0:
+                raise ValueError("Invalid release rule")
+        for pair in rule.get("paired_periods", []):
+            if set(pair) != {"T", "R"} or sorted(len(v) for v in pair.values()) != [1, 2]:
+                raise ValueError("Invalid three-credit TR pairing")
+            for periods in pair.values():
+                if any(x not in (*range(1, 12), "E1", "E2", "E3") for x in periods):
+                    raise ValueError("Invalid TR period")
 
 
 def load_profiles():
@@ -177,13 +203,44 @@ def teaching_dates(profile, days, first=None, last=None, *, start=None, end=None
     return tuple(dates)
 
 
+def _slot(item):
+    return frozenset(item["days"]), item["start"], item["end"]
+
+
+def review_pattern(profile, days, start, end):
+    """Compare local clocks, without inferring permission, travel or attendance.
+
+    A weekly policy window touches a meeting only for a positive overlap.
+    A combination example, a historical grid, or a match in a different
+    school within the institution is not evidence of practical feasibility.
+    """
+    selected = frozenset(_days(days))
+    _clock(start, end)
+    examples = profile["templates"]
+    exact = [r for r in examples if _slot(r) == (selected, start, end)]
+    windows = []
+    for rule in profile["rules"]:
+        for w in rule.get("windows", []):
+            shared = "".join(day for day in DAYS if day in selected and day in w["days"])
+            first, last = max(start, w["start"]), min(end, w["end"])
+            if shared and first < last:
+                windows.append({
+                    "days": shared, "start": first, "end": last, "kind": rule["kind"],
+                    "source": rule["source"], "status": rule["status"], "detail": rule["detail"],
+                })
+    return {
+        "school_id": profile["school_id"], "term": profile["term"],
+        "template_comparison": "exact" if exact else "different" if examples else "unknown",
+        "matched_templates": exact, "weekly_overlaps": windows,
+        "permitted": None,
+    }
+
+
 def coverage(profile):
     """Counts of records in the extract, not university-wide totals."""
     c = profile["calendar"]
-    def key(item):
-        return tuple(sorted(item["days"])), item["start"], item["end"]
-    slots = {key(item) for item in profile["templates"]}
-    matched = sum(key(item) in slots for item in profile["observed"])
+    slots = {_slot(item) for item in profile["templates"]}
+    matched = sum(_slot(item) in slots for item in profile["observed"])
     return {
         "calendar_bounds": int(c["first"] is not None) + int(c["last"] is not None),
         "break_ranges": len(c["breaks"]),

@@ -9,6 +9,8 @@ import sys
 
 from .checks import reconcile
 from .extract import extract, identities
+from .gatech import validate as validate_gatech
+from .mit import validate as validate_mit
 from .schema import dictionary
 from .source import HERE, check_cache, pins, read
 
@@ -22,7 +24,8 @@ def canonical(data):
 
 
 def integrity(data):
-    payload = dict(data, **{name: read(name) for name in ("crosswalk.json", "sources.json")})
+    inputs = ("crosswalk.json", "sources.json", "mit_enrollment.json", "gatech.json")
+    payload = {**data, **{name: read(name) for name in inputs}}
     return {name: hashlib.sha256(canonical(value)).hexdigest() for name, value in payload.items()}
 
 
@@ -38,6 +41,8 @@ def assemble(data):
 
 def verify(root=HERE):
     pins()
+    validate_mit(read("mit_enrollment.json"))
+    validate_gatech(read("gatech.json"))
     data = assemble({name: read(name, root) for name in TABLES})
     for name in ("dictionary.json", "reconciliation.json", "integrity.json"):
         if canonical(read(name, root)) != canonical(data[name]):

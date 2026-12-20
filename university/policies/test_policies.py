@@ -3,7 +3,8 @@ from copy import deepcopy
 import pytest
 
 from university.baseline.replay import population
-from university.policies import coverage, load_profiles, progress_rows, teaching_dates, validate
+from university.policies import (coverage, load_profiles, progress_rows, review_pattern,
+                                 teaching_dates, validate)
 from university.policies.__main__ import tables
 
 
@@ -107,3 +108,54 @@ def test_summary_export_shapes(profiles):
 def test_workbook_round_trip(tmp_path, profiles):
     from university.reports import export_book
     export_book(tmp_path / "calendars.xlsx", tables(profiles))
+
+
+def test_policy_windows_have_scoped_endpoints(profiles):
+    p = profiles["cmu.edu"]
+    assert not review_pattern(p, "RT", "15:30", "16:50")["weekly_overlaps"]
+    assert not review_pattern(p, "M", "18:50", "19:40")["weekly_overlaps"]
+    hit = review_pattern(p, "SF", "16:45", "18:00")["weekly_overlaps"]
+    assert [(x["kind"], x["days"], x["start"], x["end"]) for x in hit] == [
+        ("reserved", "F", "16:50", "18:00")]
+    assert hit[0]["source"] in p["sources"]
+    rice = review_pattern(profiles["rice.edu"], "MR", "11:48", "12:30")
+    assert [(x["days"], x["end"]) for x in rice["weekly_overlaps"]] == [
+        ("M", "11:50"), ("R", "12:05")]
+    assert review_pattern(profiles["cornell.edu"], "U", "07:50", "08:00")["weekly_overlaps"]
+
+
+def test_examples_do_not_imply_permission_or_completeness(profiles):
+    p = profiles["yale.edu"]
+    exact = review_pattern(p, "WM", "09:25", "10:15")
+    assert exact["template_comparison"] == "exact"
+    assert "1HTBA" in exact["matched_templates"][0]["label"]
+    assert exact["permitted"] is None
+    assert review_pattern(p, "WM", "09:25", "10:14")["template_comparison"] == "different"
+    decoupled = deepcopy(p)
+    decoupled["templates"] = []
+    assert review_pattern(decoupled, "WM", "09:25", "10:15")["template_comparison"] == "unknown"
+    assert not review_pattern(profiles["nd.edu"], "TR", "08:00", "09:15")["matched_templates"]
+    assert review_pattern(profiles["nd.edu"], "MW", "08:00", "09:15")["matched_templates"]
+    assert review_pattern(profiles["harvard.edu"], "TR", "09:45", "11:00")[
+        "matched_templates"][0]["campus"] == "Allston"
+    for e in ("23:61", "09:25", "09:24"):
+        with pytest.raises(ValueError):
+            review_pattern(p, "MW", "09:25", e)
+
+
+def test_integrity_of_clock_evidence(profiles):
+    assert all(p["rules"] for p in profiles.values())
+    assert all(len(p["templates"]) == coverage(p)["template_slots"] for p in profiles.values())
+    assert sum(r.get("conditional", False) for r in profiles["dartmouth.edu"]["observed"]) == 2
+    p = deepcopy(profiles["usc.edu"])
+    p["templates"].append(p["templates"][0])
+    with pytest.raises(ValueError):
+        validate(p)
+    p = deepcopy(profiles["nd.edu"])
+    next(r for r in p["rules"] if r.get("windows"))["windows"][0]["days"] = "XX"
+    with pytest.raises(ValueError):
+        validate(p)
+    p = deepcopy(profiles["ufl.edu"])
+    next(r for r in p["rules"] if r.get("paired_periods"))["paired_periods"][0]["T"] = [0]
+    with pytest.raises(ValueError):
+        validate(p)

@@ -66,6 +66,7 @@ def fetch_one(path, pin):
         return verify_zip(path, pin)
     request = Request(pin["url"], headers={"User-Agent": "Public-IPEDS-census/1.0"})
     for attempt in range(3):
+        tmp = None
         try:
             with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
                 tmp = Path(stream.name)
@@ -82,7 +83,7 @@ def fetch_one(path, pin):
                 raise
             time.sleep(2 ** attempt)
         finally:
-            if "tmp" in locals():
+            if tmp is not None:
                 tmp.unlink(missing_ok=True)
 
 
