@@ -111,6 +111,10 @@ from .catalogs.pathways.westwood_clock import records as westwood_clock
 from .census.faculty_detail.extension import berkeley_econ_current, berkeley_econ_bounds, berkeley_econ_paths
 from .policies import berkeley_discussions, berkeley_math_dates
 from .berkeley import econ_grid
+from .berkeley import econ_ledger
+from .catalogs.pathways.westwood_dates import records as westwood_dates
+from .policies import berkeley_physics_links, berkeley_table44
+from .census.faculty_detail.extension import berkeley_econ_pairs, college_units, nd_engineering
 from .policies import berkeley_space
 from .diagrams import equity_ledger
 from .viterbi import grid as ise_grid
@@ -402,7 +406,9 @@ def records():
                    reach9_degrees, berkeley_college, berkeley_extension,
                    berkeley_paths, berkeley_gateway, berkeley_booking, reserve_grid, westwood_load,
                    berkeley_econ_current, berkeley_econ_bounds, berkeley_econ_paths,
-                   berkeley_discussions, berkeley_math_dates, westwood_clock, econ_grid):
+                   berkeley_discussions, berkeley_math_dates, westwood_clock, econ_grid,
+                   berkeley_physics_links, berkeley_table44, westwood_dates,
+                   berkeley_econ_pairs, college_units, nd_engineering, econ_ledger):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

@@ -26,3 +26,33 @@
 ~~~sh
 python -m pytest -q university/berkeley/test_econ_grid.py
 ~~~
+
+## 固定课表结果与重放
+
+[逐人分配](econ_results.json)保留 18 个情景、各 3 份可拆解的完整方案。按 `econ_grid.cohort` 的模拟编号顺序解码连续重复的方案。空串表示整人未获配，单号为一个讨论班或独立讲授，带加号为两门课。讲授由子班唯一还原。输入版本为 [b805d55](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/b805d55663e7f829dacbdb2f47bcbe1ae4ab269b)，实验代码另记录内容摘要。每个情景只运行一个序列，每个求解单线程上限 30 秒。所有 54 次求解器报告最优，导出后三种方案逐人独立重放，模型内发现的硬违规均为零。
+
+| 同修比例 | N | 跨楼 0 或 10 分钟，隔离 | 跨楼 0 或 10 分钟，取低 | 跨楼 15 分钟，隔离 | 跨楼 15 分钟，取低 |
+|---:|---:|---:|---:|---:|---:|
+| 0% | 5,431 | 5,241 | 5,428 | 4,898 | 5,086 |
+| 50% | 5,128 | 4,917 | 5,104 | 4,685 | 4,873 |
+| 100% | 4,825 | 4,593 | 4,780 | 4,377 | 4,565 |
+
+表内为整人取得所有请求的人数。0 与 10 分钟分别计算，数值相同。每种策略有 13/18 个情景达到模拟总体阈值，2/18 个情景所有请求组均过线。前两种策略允许替换人选，第三种固定第二种获配者。教师端 24 个可见署名标签的课堂单日峰值 P95 均为 170 分钟。173 个讨论未取得可入模的署名，170 个班号在这一版按完整常规学期投影。教师计划保持不变。课堂峰值按要求出席时长汇总，高强度相邻课用时长代理，课后作业和备课没有被填成零。
+
+**一个取舍。** 100% 同修、10 分钟、教室取低时有 4,780 人取得完整组合。42 个 ECON 101A + 140 的双课请求面对讲授碰撞，另 3 人受 ECON C3 讲授上限限制。在同一组 4,780 人中，保护方案相对均衡方案让 311 人峰值下降，32 人紧邻长课次数下降，这两项无人上升。平均个人单日峰值 120.96 降至 117.72 分钟。但有 218 人上课天数增加、173 人长空档次数增加、161 人跨楼次数增加、11 人最长连续时长上升。不能把该方案推荐为人人都更便利的方案。另一个 15 分钟、同样教室条件的案例中，原 474 个完成双课的学生增至 479 个，而总 K 仍为 4,565，讲授硬碰撞组依然 0/42。
+
+**上界的独立检查。** [每个整数权重](econ_cuts.json)对应一个班的容量或一个请求组的人数。对每种可行完整组合，检查其所有必用班次和请求组权重之和至少为一百万。总获配人数不可能超过各上限乘相应权重之和除以一百万取整。价格搜索使用线性规划，证明只用整数，不读取求解器最优标记。18 个上界均与见证相等。这只证明固定模拟名册、时间与资源假设下的最大完整人数，不证明某人必定无法获配，也不证明偏好最优。另见[同修上界](../census/faculty_detail/extension/berkeley_econ_pairs.md)。
+
+~~~sh
+python -m university.berkeley.econ_run verify
+python -m university.berkeley.econ_bound verify
+python -m university.berkeley.econ_ledger --xlsx output/research/berkeley-econ-v1.xlsx
+python -m pytest -q university/berkeley
+
+# 新目录重做一次全套求解，允许在同一目录重启，已写入的情景仅重放
+python -m university.berkeley.econ_run run --root output/berkeley/repeat
+python -m university.berkeley.econ_run collect --root output/berkeley/repeat --archive output/berkeley/repeat.json
+python -m university.berkeley.econ_bound build --plans output/berkeley/repeat.json --certificates output/berkeley/cuts.json
+~~~
+
+新运行的耗时、环境、散列与并列方案可能不同。对比时以逐人校验结果和上界为准，不能用不同方案中成功学生的并集计分。

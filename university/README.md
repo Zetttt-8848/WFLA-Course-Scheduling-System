@@ -166,3 +166,9 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [UCLA 每周课程负荷](catalogs/pathways/westwood_load/README.md)从 339 个课页提取活动，课内和课外时数分开，无法定位到日期的课外学习不分摊到上课日。[备用室搜索与复核](homewood/README.md)以相同受损范围量化两档恢复目标的额外资源需求。
 
 [Berkeley 经济系联合分班登记](berkeley/README.md)保留 5,431 次讲授登记和 4,507 次讨论登记，并按三种同修程度分别冻结合成名册。[MATH 53 和 54](policies/BERKELEY_DISCUSSIONS.md)增加 60 个正式小班关联和[逐班日期](policies/BERKELEY_MATH_DATES.md)。[UCLA 数学与计算机组合](catalogs/pathways/westwood_clock/README.md)对比不同时刻的空档和早晚时段。
+
+### Berkeley 的 5,431 次课程请求与分班上界
+
+[经济学对照与重放](berkeley/)按已登记的 18 个情景保留 54 套可重建模拟分班。全部有固定课表下的整数上界和同数可行见证，5 个情景原条件下不能达到模拟总体 95%，16 个仍有组别低于该值。分组、席位、未获配原因、学生配对值和可见教师负荷可用 `python -m university.berkeley.econ_ledger --xlsx output/research/berkeley-econ-v1.xlsx` 导出。
+
+其他新增材料包括[四课同季组件](policies/BERKELEY_TABLE44.md)、[授课与考试分开核对](policies/BERKELEY_PHYSICS_LINKS.md)、[UCLA 有日期的交付与晚间考试](catalogs/pathways/westwood_dates/)、[Georgetown 和 Notre Dame 的学院分项](census/faculty_detail/extension/college_units.md)与[Notre Dame 工程项目年级数](census/faculty_detail/extension/nd_engineering.md)。没有将专业分项填入未观察到的学生名册。

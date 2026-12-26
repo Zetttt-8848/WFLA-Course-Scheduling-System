@@ -1,0 +1,945 @@
+{
+  "sources": {
+    "31": {
+      "url": "https://web.cs.ucla.edu/classes/fall26/cs31/syllabus.html",
+      "sha256": "1eb31921e05caee8bff6841c30542e628e75d4c740d96921322b35b1d8691e42",
+      "retrieved": "2026-12-26T05:23:58.553049+00:00"
+    },
+    "31n": {
+      "url": "https://web.cs.ucla.edu/classes/fall26/cs31/announcements.html",
+      "sha256": "153ecf13972fc041418e3b4480b5d1f06f8c85df5fdb8f6a481d15689c853f54",
+      "retrieved": "2026-12-26T05:24:02.196275+00:00"
+    },
+    "35": {
+      "url": "https://web.cs.ucla.edu/classes/fall26/cs35L-2/assign.html",
+      "sha256": "d371bd04b8c3c5972e84479d5667dddfbdc2dd79744f7e4063388629c2d22628",
+      "retrieved": "2026-12-26T05:24:05.007031+00:00"
+    },
+    "35g": {
+      "url": "https://web.cs.ucla.edu/classes/fall26/cs35L-2/grading.html",
+      "sha256": "24e50110420c35b744f1460df54bda824cbf1742e3509a0d67eb93174c6b1259",
+      "retrieved": "2026-12-26T05:24:07.503647+00:00"
+    },
+    "35n": {
+      "url": "https://web.cs.ucla.edu/classes/fall26/cs35L-2/news.html",
+      "sha256": "3fbfeda006b56eaaf9a7078a9c6b1e7152a6525614cf456d8b483ce51abc3a1f",
+      "retrieved": "2026-12-26T05:24:10.104714+00:00"
+    },
+    "111": {
+      "url": "https://web.cs.ucla.edu/classes/fall26/cs111/syllabus.html",
+      "sha256": "5fa16a0b6be9221cb3490b53a3c37fa49bc17c68947046393813cf76913c562b",
+      "retrieved": "2026-12-26T05:24:12.678713+00:00"
+    },
+    "111g": {
+      "url": "https://web.cs.ucla.edu/classes/fall26/cs111/grading.html",
+      "sha256": "402e29de974104113bdedd80bd3960f1b4731b3fe227d556eaf24f24ed01fb13",
+      "retrieved": "2026-12-26T05:24:15.894212+00:00"
+    }
+  },
+  "courses": [
+    {
+      "course": "COM SCI 31",
+      "scope": "course_syllabus_and_later_exam_notices",
+      "weights": {
+        "projects": {
+          "basis_points": 3000,
+          "at": [
+            "31",
+            5,
+            1
+          ]
+        },
+        "text_tasks": {
+          "basis_points": 500,
+          "at": [
+            "31",
+            5,
+            2
+          ]
+        },
+        "responsibility": {
+          "basis_points": 100,
+          "at": [
+            "31",
+            5,
+            3
+          ]
+        },
+        "midterm_1": {
+          "basis_points": 1000,
+          "at": [
+            "31",
+            5,
+            4
+          ]
+        },
+        "midterm_2": {
+          "basis_points": 1800,
+          "at": [
+            "31",
+            5,
+            5
+          ]
+        },
+        "final": {
+          "basis_points": 3600,
+          "at": [
+            "31",
+            5,
+            6
+          ]
+        }
+      },
+      "events": [
+        {
+          "key": "project_1",
+          "at": [
+            "31",
+            4,
+            1
+          ],
+          "kind": "project",
+          "date": "2026-10-06",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [],
+          "availability_notice": {
+            "notice": "2026-09-29",
+            "at": [
+              "31n",
+              1,
+              50
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_2_warmup",
+          "at": [
+            "31",
+            4,
+            2
+          ],
+          "kind": "project",
+          "date": "2026-10-10",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [],
+          "availability_notice": {
+            "notice": "2026-10-04",
+            "at": [
+              "31n",
+              1,
+              48
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_2",
+          "at": [
+            "31",
+            4,
+            3
+          ],
+          "kind": "project",
+          "date": "2026-10-15",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [],
+          "availability_notice": {
+            "notice": "2026-10-08",
+            "at": [
+              "31n",
+              1,
+              46
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_3_warmup",
+          "at": [
+            "31",
+            4,
+            4
+          ],
+          "kind": "project",
+          "date": "2026-10-23",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [
+            "2026-10-21"
+          ],
+          "availability_notice": {
+            "notice": "2026-10-13",
+            "at": [
+              "31n",
+              1,
+              42
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_3",
+          "at": [
+            "31",
+            4,
+            5
+          ],
+          "kind": "project",
+          "date": "2026-10-28",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [],
+          "availability_notice": {
+            "notice": "2026-10-18",
+            "at": [
+              "31n",
+              1,
+              40
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_4_part_1",
+          "at": [
+            "31",
+            4,
+            6
+          ],
+          "kind": "project",
+          "date": "2026-11-02",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [
+            "2026-11-01"
+          ],
+          "availability_notice": {
+            "notice": "2026-10-29",
+            "at": [
+              "31n",
+              1,
+              28
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_4_part_2",
+          "at": [
+            "31",
+            4,
+            7
+          ],
+          "kind": "project",
+          "date": "2026-11-05",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [
+            "2026-11-04"
+          ],
+          "availability_notice": {
+            "notice": "2026-10-29",
+            "at": [
+              "31n",
+              1,
+              28
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_5",
+          "at": [
+            "31",
+            4,
+            8
+          ],
+          "kind": "project",
+          "date": "2026-11-16",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [],
+          "availability_notice": {
+            "notice": "2026-11-06",
+            "at": [
+              "31n",
+              1,
+              24
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_6",
+          "at": [
+            "31",
+            4,
+            9
+          ],
+          "kind": "project",
+          "date": "2026-11-23",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [],
+          "availability_notice": {
+            "notice": "2026-11-17",
+            "at": [
+              "31n",
+              1,
+              15
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "project_7",
+          "at": [
+            "31",
+            4,
+            10
+          ],
+          "kind": "project",
+          "date": "2026-12-03",
+          "time": "23:00",
+          "reference": "stated_due",
+          "superseded": [],
+          "availability_notice": {
+            "notice": "2026-11-24",
+            "at": [
+              "31n",
+              1,
+              10
+            ]
+          },
+          "weight_bp": null
+        },
+        {
+          "key": "midterm_1",
+          "at": [
+            "31",
+            3,
+            11
+          ],
+          "kind": "exam",
+          "date": "2026-10-27",
+          "time": null,
+          "reference": "see_notice_intervals",
+          "notice": {
+            "notice": "2026-10-20",
+            "at": [
+              "31n",
+              1,
+              34
+            ],
+            "intervals": [
+              [
+                "17:30",
+                "18:35"
+              ],
+              [
+                "18:00",
+                "19:05"
+              ],
+              [
+                "18:15",
+                "19:20"
+              ]
+            ],
+            "policy": "signup_availability_unknown",
+            "basis": "printed_evening"
+          },
+          "weight_bp": 1000
+        },
+        {
+          "key": "midterm_2",
+          "at": [
+            "31",
+            3,
+            18
+          ],
+          "kind": "exam",
+          "date": "2026-11-17",
+          "time": null,
+          "reference": "see_notice_intervals",
+          "notice": {
+            "notice": "2026-11-10",
+            "at": [
+              "31n",
+              1,
+              20
+            ],
+            "intervals": [
+              [
+                "19:20",
+                "20:25"
+              ],
+              [
+                "19:40",
+                "20:45"
+              ],
+              [
+                "20:05",
+                "21:10"
+              ]
+            ],
+            "policy": "signup_availability_unknown",
+            "basis": "printed_evening"
+          },
+          "weight_bp": 1800
+        },
+        {
+          "key": "final",
+          "at": [
+            "31",
+            3,
+            24
+          ],
+          "kind": "exam",
+          "date": "2026-12-05",
+          "time": null,
+          "reference": "see_notice_intervals",
+          "notice": {
+            "notice": "2026-12-03",
+            "at": [
+              "31n",
+              1,
+              1
+            ],
+            "intervals": [
+              [
+                "11:35",
+                "13:50"
+              ],
+              [
+                "11:55",
+                "14:10"
+              ],
+              [
+                "12:15",
+                "14:30"
+              ]
+            ],
+            "policy": "assigned_group_no_free_choice",
+            "basis": "daytime_within_syllabus_window"
+          },
+          "weight_bp": 3600
+        }
+      ],
+      "warnings": [
+        {
+          "notice": "2026-09-27",
+          "at": [
+            "31n",
+            1,
+            54
+          ],
+          "course": "COM SCI 31",
+          "other": "MGMT 102A",
+          "reason": "midterm_conflict_warning"
+        },
+        {
+          "notice": "2026-09-27",
+          "at": [
+            "31n",
+            1,
+            54
+          ],
+          "course": "COM SCI 31",
+          "other": "PHYSCI 5",
+          "reason": "midterm_conflict_warning"
+        }
+      ]
+    },
+    {
+      "course": "COM SCI 35L",
+      "scope": "tentative_lecture_2_only",
+      "weights": {
+        "assignments": {
+          "basis_points": 1800,
+          "at": [
+            "35g",
+            1,
+            1
+          ]
+        },
+        "participation": {
+          "basis_points": 100,
+          "at": [
+            "35g",
+            1,
+            2
+          ]
+        },
+        "feedback": {
+          "basis_points": 50,
+          "at": [
+            "35g",
+            1,
+            3
+          ]
+        },
+        "evaluations": {
+          "basis_points": 50,
+          "at": [
+            "35g",
+            1,
+            4
+          ]
+        },
+        "midterm": {
+          "basis_points": 2000,
+          "at": [
+            "35g",
+            1,
+            5
+          ]
+        },
+        "final": {
+          "basis_points": 3000,
+          "at": [
+            "35g",
+            1,
+            6
+          ]
+        },
+        "project": {
+          "basis_points": 3000,
+          "at": [
+            "35g",
+            1,
+            7
+          ]
+        }
+      },
+      "events": [
+        {
+          "key": "assignment_1",
+          "at": [
+            "35",
+            1,
+            2
+          ],
+          "kind": "assignment",
+          "date": "2026-10-06",
+          "time": "23:55",
+          "reference": "strictly_before",
+          "weight_bp": 200
+        },
+        {
+          "key": "assignment_2",
+          "at": [
+            "35",
+            1,
+            3
+          ],
+          "kind": "assignment",
+          "date": "2026-10-18",
+          "time": "23:55",
+          "reference": "strictly_before",
+          "weight_bp": 300
+        },
+        {
+          "key": "proposal",
+          "at": [
+            "35",
+            1,
+            4
+          ],
+          "kind": "project",
+          "date": "2026-10-19",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "plan",
+          "at": [
+            "35",
+            1,
+            5
+          ],
+          "kind": "project",
+          "date": "2026-10-21",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "assignment_3",
+          "at": [
+            "35",
+            1,
+            6
+          ],
+          "kind": "assignment",
+          "date": "2026-10-23",
+          "time": "23:55",
+          "reference": "strictly_before",
+          "weight_bp": 200
+        },
+        {
+          "key": "midterm",
+          "at": [
+            "35",
+            1,
+            7
+          ],
+          "kind": "exam",
+          "date": "2026-10-28",
+          "time": null,
+          "reference": "in_class",
+          "weight_bp": 2000
+        },
+        {
+          "key": "feedback_1",
+          "at": [
+            "35",
+            1,
+            8
+          ],
+          "kind": "feedback",
+          "date": "2026-10-30",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 25
+        },
+        {
+          "key": "report_1",
+          "at": [
+            "35",
+            1,
+            9
+          ],
+          "kind": "project",
+          "date": "2026-10-30",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "assignment_4",
+          "at": [
+            "35",
+            1,
+            10
+          ],
+          "kind": "assignment",
+          "date": "2026-11-05",
+          "time": "23:55",
+          "reference": "strictly_before",
+          "weight_bp": 300
+        },
+        {
+          "key": "report_2",
+          "at": [
+            "35",
+            1,
+            11
+          ],
+          "kind": "project",
+          "date": "2026-11-06",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "report_3",
+          "at": [
+            "35",
+            1,
+            12
+          ],
+          "kind": "project",
+          "date": "2026-11-13",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "assignment_5",
+          "at": [
+            "35",
+            1,
+            13
+          ],
+          "kind": "assignment",
+          "date": "2026-11-17",
+          "time": "23:55",
+          "reference": "strictly_before",
+          "weight_bp": 400
+        },
+        {
+          "key": "report_4",
+          "at": [
+            "35",
+            1,
+            14
+          ],
+          "kind": "project",
+          "date": "2026-11-20",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "report_5",
+          "at": [
+            "35",
+            1,
+            15
+          ],
+          "kind": "project",
+          "date": "2026-11-30",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "feedback_2",
+          "at": [
+            "35",
+            1,
+            16
+          ],
+          "kind": "feedback",
+          "date": "2026-11-30",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 25
+        },
+        {
+          "key": "assignment_6",
+          "at": [
+            "35",
+            1,
+            17
+          ],
+          "kind": "assignment",
+          "date": "2026-12-01",
+          "time": "23:55",
+          "reference": "strictly_before",
+          "weight_bp": 400
+        },
+        {
+          "key": "source",
+          "at": [
+            "35",
+            1,
+            18
+          ],
+          "kind": "project",
+          "date": "2026-12-02",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "final_report",
+          "at": [
+            "35",
+            1,
+            19
+          ],
+          "kind": "project",
+          "date": "2026-12-04",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": null
+        },
+        {
+          "key": "evaluation",
+          "at": [
+            "35",
+            1,
+            20
+          ],
+          "kind": "feedback",
+          "date": "2026-12-04",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 50
+        }
+      ],
+      "check_notice": {
+        "key": "assignment_4",
+        "source": "35n",
+        "current": "2026-11-05"
+      }
+    },
+    {
+      "course": "COM SCI 111",
+      "scope": "tentative_syllabus_only",
+      "weights": {
+        "lab_0": {
+          "basis_points": 300,
+          "at": [
+            "111g",
+            1,
+            1
+          ]
+        },
+        "labs_1_4": {
+          "basis_points": 3200,
+          "at": [
+            "111g",
+            1,
+            2
+          ]
+        },
+        "report": {
+          "basis_points": 300,
+          "at": [
+            "111g",
+            1,
+            3
+          ]
+        },
+        "participation": {
+          "basis_points": 100,
+          "at": [
+            "111g",
+            1,
+            4
+          ]
+        },
+        "feedback": {
+          "basis_points": 50,
+          "at": [
+            "111g",
+            1,
+            5
+          ]
+        },
+        "evaluations": {
+          "basis_points": 50,
+          "at": [
+            "111g",
+            1,
+            6
+          ]
+        },
+        "midterm": {
+          "basis_points": 2500,
+          "at": [
+            "111g",
+            1,
+            7
+          ]
+        },
+        "final": {
+          "basis_points": 3500,
+          "at": [
+            "111g",
+            1,
+            8
+          ]
+        }
+      },
+      "events": [
+        {
+          "key": "lab_0",
+          "at": [
+            "111",
+            1,
+            4
+          ],
+          "kind": "lab",
+          "date": "2026-10-03",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 300
+        },
+        {
+          "key": "lab_1",
+          "at": [
+            "111",
+            1,
+            9
+          ],
+          "kind": "lab",
+          "date": "2026-10-18",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 800
+        },
+        {
+          "key": "lab_2",
+          "at": [
+            "111",
+            1,
+            12
+          ],
+          "kind": "lab",
+          "date": "2026-10-25",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 800
+        },
+        {
+          "key": "midterm",
+          "at": [
+            "111",
+            1,
+            14
+          ],
+          "kind": "exam",
+          "date": "2026-10-28",
+          "time": null,
+          "reference": "in_class",
+          "weight_bp": 2500
+        },
+        {
+          "key": "lab_3",
+          "at": [
+            "111",
+            1,
+            18
+          ],
+          "kind": "lab",
+          "date": "2026-11-16",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 800
+        },
+        {
+          "key": "lab_4",
+          "at": [
+            "111",
+            1,
+            23
+          ],
+          "kind": "lab",
+          "date": "2026-12-01",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 800
+        },
+        {
+          "key": "report",
+          "at": [
+            "111",
+            1,
+            25
+          ],
+          "kind": "report",
+          "date": "2026-12-03",
+          "time": null,
+          "reference": "date_only",
+          "weight_bp": 300
+        }
+      ],
+      "last_submission_day": {
+        "date": "2026-12-04",
+        "at": [
+          "111",
+          1,
+          26
+        ]
+      }
+    }
+  ]
+}
