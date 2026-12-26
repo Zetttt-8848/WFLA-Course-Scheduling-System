@@ -198,3 +198,17 @@ python -m pytest -q university/homewood/test_reserve_refine.py
 # 完整重放需要与仓库内第五轮摘要相匹配的本地班次记录
 python -m university.homewood.reserve_refine replay --folder output/room-reserve
 ~~~
+
+## 第七轮结果与统一教室配置
+
+[九个原始缺口](color_results.json)各自已有少用一间的跨日排法。先将同等教室暂按总数优化，仍逐间处理原有合法位置。再把同时上课的时段用不同房间标号，整学期同一时段保持同一标号。任何一次建模失败都不能冒充下界证明。全部 360 项都有独立的整数下界和达到下界的可行方案。其中 351 项复用此前证书，9 项为本次补齐，原有失败搜索与耗时均保留。
+
+假设每次只需应对这些情景之一，逐情景按所需容量从大到小排列，取各列最大值可得到一个通用方案。恢复至少 95% 时最少 17 间，现有排法 2,075 座。完全恢复最少 18 间，现有排法 1,787 座。不同分配并未最小化座位数。只知道两组追加房间数的最小值，不能据此推出要求更低反而要更多座位。[下一轮](fleet.json)保留这些成本上限和全部原始结果，单独研究总座位数。
+
+~~~sh
+python -m university.homewood.color_ledger --xlsx output/research/homewood-minimum-v7.xlsx
+python -m pytest -q university/homewood/test_color.py university/homewood/test_color_ledger.py
+# 完整重排另需本地原始投影和相符的第三轮常态方案
+python -m university.homewood.color_trial run --source output/jhu --baseline output/rooms-recovery --folder output/color
+python -m university.homewood.color_trial collect --source output/jhu --baseline output/rooms-recovery --folder output/color --archive output/color.json
+~~~

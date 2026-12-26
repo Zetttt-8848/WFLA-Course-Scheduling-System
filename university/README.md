@@ -182,3 +182,9 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Berkeley 个人对照](berkeley/)共 90 个独立模拟分法。九项指标均设个人上限且优先减少上课天数时，18 个情景都有人天数下降。[Homewood 的备用室下界](homewood/)对 180 个受损时段恢复至少 95% 的情景已有 171 个下界与排法相同，完全恢复的 180 个均相同。两组均不代表整校达标。
 
 新增[Marshall 培养图](catalogs/pathways/marshall/)及[2026 秋逐项时刻核对](catalogs/pathways/marshall_fall/)，区分学期冲突、实习位置与 D-clearance。另有[Berkeley 两条路径的物理组件](policies/BERKELEY_ALTERNATIVE.md)和[101A 与 140 常规学期历史时刻](census/faculty_detail/extension/berkeley_econ_history.md)。
+
+### 逐班取消、备用教室和来源
+
+[Berkeley 的 3,114 次独立取消](berkeley/)全部保留原获配者和失败名册。2,872 个有直接受损者，644 个全局恢复达标，另有 2,228 个在保护与课程时刻不变时有恢复上界证据。[Homewood 追加教室数](homewood/)全部 360 项已取得上下界相等的见证。此处分别按仿真学生和授课时段计，不代表任何大学的真实验收。
+
+[跨系工程样表](policies/BERKELEY_JOINT_COURSES.md)、[经济学期末](census/faculty_detail/extension/berkeley_econ_finals.md)、[两秋同课核对](census/faculty_detail/extension/berkeley_econ_match.md)、[USC 戏剧学院](catalogs/pathways/drama/)分别补充学分、考期、历史登记与专业届别信息。

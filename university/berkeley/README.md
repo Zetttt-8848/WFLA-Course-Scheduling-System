@@ -84,3 +84,35 @@ python -m university.berkeley.protect_ledger --xlsx output/research/berkeley-gua
 python -m university.berkeley.protect_run run --root output/berkeley/guard
 python -m university.berkeley.protect_run collect --root output/berkeley/guard --archive output/berkeley/guard.json
 ~~~
+
+## 讨论班取消与恢复上限
+
+[取消清单与验证摘要](closures/checks.json)逐案保留三种策略对应的匿名变更。数据口径和 30 秒策略时限见[预登记](cancel.json)。每次均在开课前取消一个讨论，不使用空房增开班。18 种常态分别覆盖 173 个讨论班。242 次没有已获配者直接受损，恢复率记作不适用。其余 2,872 次有受损者。
+
+| 策略 | 无人恢复 | 受损者恢复至少 95% | 模拟总体过线 | 恢复、扰动、时间及总体均过线 | 未受损者有改班 | 新增失配 |
+|---|---:|---:|---:|---:|---:|---:|
+| 撤下失效方案 | 2,872 | 0 | 1,636 | 0 | 0 | 0 |
+| 仅修复受损者 | 1,434 | 628 | 1,773 | 505 | 0 | 0 |
+| 保护未受损者的全局重排 | 1,422 | 644 | 1,776 | 521 | 22 | 0 |
+
+这里只按有受损的事件计数，非同一独立人群。全局方案优先恢复受损，再最大化完整获配人数，再减少无关人员改班。未受损者始终保持完整，最多允许其中 2% 更换班次。三种方法均未超本机登记时限，测得最慢一次约 0.963 秒，含增量复核，不含每份基准的一次性建索引和归档写盘。有 36 次让原先没有完整课表的人新获配，另算在 K，不能算作受损恢复。即使全局重排，2,758 个有受损的情景仍有某个请求组未过线。班次取消涉及的讨论无可核署名，无法确认老师实际负荷变动。
+
+**为什么修不回来。** [逐班证书](cancellation_limits.json)先扣除关闭的讨论席位，再扣除必须保护的同课未受损者。仅凭名额可证明 1,748 次未过线。进一步去掉所有原完整请求组都无法通过时刻与跨楼要求使用的班次，另有 480 次未过线。任何恢复方案仍要在这个上限内，每次都已有同数的完整分配见证。旧未获配者仍计算在总需求内。该证明只适用于不让其他已成功者失去完整课表的恢复目标。扩大到其他课表、重新定时、未核实资格或增加位次，都须另算。
+
+**具体变动。** 50% 同修、跨楼 0 分钟、隔离两间教室时，取消 ECON 140 的 21857 班使 30 人失效。仅修复无法排回任何人。全局调整另外 30 人讨论时间后，30 人都恢复，完整人数回到 4,917/5,128。总请求和席位没有变化。22 个全局改善案例包括 ECON 140 的 16 个和 101B 的 6 个。
+
+**重放与回滚。** 每个常态文件以 CCN 分组，再按 manifest 里的三种策略顺序排列。每一行第一个列表记录从零开始的名册位置和整套新班号，空串代表整人未获配。其后是列值、独立复核摘要、求解日志、复核秒数和策略总秒数。没有变更的人逐一沿用原 protected 分配。先核对原文件和完整课表哈希，再应用变动。复原时丢弃这层变动并重新核对原分配，只有事件解除后原方案才可用。未连接任何校务系统。
+
+~~~sh
+python -m university.berkeley.cancel_run verify
+python -m university.berkeley.cancel_bounds verify
+python -m university.berkeley.cancel_ledger --xlsx output/research/berkeley-cancellations-v2.xlsx
+python -m pytest -q university/berkeley/test_cancel.py
+
+# 从原基准重做。已完成的单个事件在重启时只重新核验。
+python -m university.berkeley.cancel_run run --folder output/berkeley/cancellations
+python -m university.berkeley.cancel_run collect --folder output/berkeley/cancellations
+python -m university.berkeley.cancel_bounds build --folder output/berkeley/cancellations --file output/berkeley/bounds.json
+~~~
+
+[名额增量对照](headroom.json)单独登记。固定其他课与时段，仅在已有室容内考虑假设批准的登记增量，不得代替原预算结论。

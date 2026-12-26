@@ -2,6 +2,28 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第七个恢复点
+
+仍未完成。41 校 × 22 个真实全校单元缺少完整、核准且对应封存学期的输入，学生分母与通过状态均未验证。沿用开发分支，勿改 main。先用 `git status -sb` 和 `git ls-remote origin refs/heads/codex/top40-undergrad-scheduling` 比较，工作树可能有后续冻结的独立研究文件，勿重置。
+
+- `b805d55` 登记 Berkeley 200 个 ECON 班次的 18 种公开数据仿真假设，`670b5de` 存 54 个完整模拟方案和 18 个等值上界。5 个情景在固定条件下无法达到 95%。`75f1156` 追加 170 班独立日期核对、90 组个人保护与 3,114 组单讨论撤销登记。原课表 3,013 条假设事件逐项对平。`8367a6a` 存个人保护重放和 Homewood 追加量界限。
+- [课表和取消试验](university/berkeley/README.md)保留 9,342 个策略结果。取消前人选取每个情景对应的 protected 方案。2,872 次有受损，644 次全局重排达到受损恢复目标，2,228 次原条件下由独立上界判定低于目标。课程资格、全校并行教学和师资权利仍缺。脱敏模拟证书为 `8ea17b7c446527de279efb536d8b1bf5336cc40935b8f5ccecbf2989f8df229b`。重跑使用全新目录，原有模拟编号和旧版本不可拼合。
+- [Homewood](university/homewood/README.md)第四至七轮已经按三轮常态起点重放，追加教室数全部 360 项达到下界。分别记录未受损授课原位不动及允许移动时的结果。没有实际学生或校方房间许可。第七轮摘要 `a03f1d3457713dba575ab447874226ad39bfaa35c4d656762aa4acdac37aac6c`。本机受限的文件夹依次为 `output/dec26/continuity-01`、`blocks-01`、`reserve-01`、`color-01`。不能公开这些文件夹。后续仅运行 verify，不能再向既有路径 collect。
+- 下一批按 [Homewood 统一备用教室](university/homewood/fleet.json)与 [Berkeley 讨论名额](university/berkeley/headroom.json)的独立预算核算。原资源下结果保持不变。一次取消和停楼不可直接替代正式协议的多种预登记事件。
+
+~~~sh
+python -m university.berkeley.econ_run verify
+python -m university.berkeley.econ_bound verify
+python -m university.berkeley.protect_run verify
+python -m university.berkeley.cancel_run verify
+python -m university.berkeley.cancel_bounds verify
+python -m university.berkeley.cancel_ledger --xlsx output/research/berkeley-cancellations-v2.xlsx
+python -m university.homewood.reserve_refine check
+python -m university.homewood.color_ledger --xlsx output/research/homewood-minimum-v7.xlsx
+python -m pytest -q university/berkeley university/homewood
+python -m university.progress --check
+~~~
+
 ## 12 月 26 日第六个恢复点
 
 代码复现提示。规模试验的登记指纹包括 `university/policies/__init__.py`。运行 89 与 90 引入的读取缓存改变了文件内容，既有登记拒绝该变化。已恢复与 `4b465e9` 字节一致的加载器，保留隔离与同长度文件替换测试。不得改签原登记绕过检查。可用 `python -m pytest -q university/scale university/policies/test_calendar_reload.py` 复核。此修复不新增实验单元。

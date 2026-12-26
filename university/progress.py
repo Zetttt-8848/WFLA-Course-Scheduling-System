@@ -115,6 +115,11 @@ from .berkeley import econ_ledger
 from .berkeley import econ_follow
 from .homewood import band_ledger
 from .homewood import reserve_ledger
+from .homewood import color_ledger
+from .berkeley import cancel_ledger
+from .policies import berkeley_joint_courses
+from .catalogs.pathways.drama import records as drama
+from .census.faculty_detail.extension import berkeley_econ_finals, berkeley_econ_match
 from .berkeley import protect_ledger
 from .policies import berkeley_alternative
 from .catalogs.pathways.marshall import records as marshall
@@ -421,7 +426,9 @@ def records():
                    berkeley_econ_pairs, college_units, nd_engineering, econ_ledger,
                    berkeley_capacity, berkeley_course_load, berkeley_econ_dates, washu_term,
                    econ_follow, band_ledger, reserve_ledger, protect_ledger, berkeley_alternative,
-                   marshall, marshall_fall, berkeley_econ_history):
+                   marshall, marshall_fall, berkeley_econ_history,
+                   color_ledger, drama, berkeley_joint_courses, berkeley_econ_finals, berkeley_econ_match,
+                   cancel_ledger):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

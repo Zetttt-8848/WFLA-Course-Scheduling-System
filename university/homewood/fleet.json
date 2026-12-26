@@ -1,0 +1,22 @@
+{
+  "version": "homewood-fleet-v8",
+  "registered_utc": "2026-12-26T06:30:55Z",
+  "v7": "a03f1d3457713dba575ab447874226ad39bfaa35c4d656762aa4acdac37aac6c",
+  "scope": "All 180 v3 closure conditions, one at a time, for each 95% and 100% target. The v7 prescriptions have proved minimum common room counts and shown a nonmonotone total seat cost. This is an explicit post-result investigation. All original costs, assignments, local failures, unaffected placements and missing records are preserved.",
+  "target": {
+    "95": 17,
+    "100": 18
+  },
+  "prior_total_seats": {
+    "95": 2075,
+    "100": 1787
+  },
+  "goals": "Keep the proved minimum number of universal rooms. Minimize their sorted nominal capacity sum, one room visit cannot be split. Use any assignment for each condition if its target, whole-term room, prior omissions, unaffected placement, actual calendar and constrained teaching capacity are respected. Do not require the per-arm room minimum again when testing a common fleet.",
+  "bounds": "For a capacity q apply simultaneous Hall inequalities on affected periods requiring at least q seats. Weight each set, subtract the sum of at most the allowed largest omission charges for that condition, and divide by the total weight, rounding up. The maximum required count at each q across conditions yields a lower vector for every fleet. This is only a lower bound on the optimal seat total until matched by a checked fleet.",
+  "method": "Use q in all observed demand breakpoints. Start with the earlier witness profile sorted descending per scenario and compute a common upper envelope. Reuse existing valid room assignments only when they fit the proposed fleet by capacity. Otherwise choose local or additional rooms with a fixed-room model, using interchangeable positions when appropriate. Record all failures and stop short of declaring a lower bound if a trial fails. Report separate code, stage logs, private placement hashes and public profiles.",
+  "seconds_lp": 5,
+  "seconds_per_stage": 30,
+  "workers": 1,
+  "memory_mib": 768,
+  "seed": 261232
+}
