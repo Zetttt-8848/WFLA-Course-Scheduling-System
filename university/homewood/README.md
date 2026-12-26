@@ -10,51 +10,6 @@ for design, rooms in cases():
     print(design)
 ~~~
 
-## 第五轮局部备用室登记
-
-在[第五轮登记](reserve.json)中保留第三轮的 180 个停楼起点，不采用第四轮的替代基线。受损时段须转入同一间可覆盖全部教学日的教室。其余每项严格原地保留，包括原本未排时段。分别设定受损组恢复 95% 和 100% 两个目标，未增加资源的结果始终单列。每间新增的假设房间最多有 460 席。可行追加数仅在有独立复核的跨日排法时报告。下界须有可复核的不等式证据。只有两者相等才认定最少。
-
-在一个实际时刻，取同时受损的一组时段 S。剔除固定的无关授课后，能覆盖其中至少一项全部日期的现有房间并集为 N(S)。如果可追加 y 间，该组至少有 |S| − |N(S)| − y 项仍需放弃。多组时刻按非负整数加权，在总恢复目标允许遗漏的范围内，扣除同一项被重复计入的部分，可证明对任意全天候新室均适用的下界。虚拟房间的测试只用于量化缺口，不能当作学校实际批准，也不涉及任何学生恢复率。
-
-## 第三轮结果
-
-[全部 192 组](recovery.json)共 732 个策略记录，独立复核原始时段和日期。下表单位均为重复组件时段。第二轮列使用同一场地状态的独立分房方案，撤销列从本轮常态方案删除关闭教室的分配。二者起点不同。每个停楼情景都有受损时段，范围 9 至 373。
-
-| 状态和策略 | 情景 | 比第二轮遗漏少 | 比第二轮遗漏多 | 遗漏与无保护下界的差 | 新增无关损失的情景 | 无关换房的情景 |
-|---|---:|---:|---:|---:|---:|---:|
-| 常态全局 | 12 | 12 | 0 | 2–16 | 不适用 | 不适用 |
-| 撤销 | 180 | 117 | 61 | 5–196 | 0 | 0 |
-| 局部 | 180 | 180 | 0 | 3–42 | 0 | 0 |
-| 保护 | 180 | 180 | 0 | 2–42 | 0 | 55 |
-| 无保护全局 | 180 | 180 | 0 | 0–42 | 143 | 171 |
-
-隔离争议并采用索引容量时，分开授课下由 515 个遗漏降至 455，下界 446。合并授课下由 226 降至 187，下界 185。全局达到下界的 6 个情景均为停楼。无关者不得换房且不得落空时，逐个保留其教室占用。即使所有存在候选教室的受损时段都能同时恢复，180 个场景也分别低于 95%。这是固定起点和局部条件的上界。允许无关项换房后需重新计算，不得沿用。局部求解中 93 项恢复了所有有选项的时段，84 项整数求解报最优，3 项没有候选。
-
-以分开授课、隔离争议、索引容量、Krieger 停用为例，246 个受损时段中有 142 个在局部条件下没有选择，另 104 个最多恢复到核验方案中的 82 个（局部模型返回最优）。无保护全局恢复了 94 个，却连带损失 11 个、移动 933 个，并放置原本未获安排的 1 个。不得从少了 2 个遗漏推断修复更稳。面板计算时间合计约 5,173 秒，独立复核时间分列。同一面板的策略共享预算。整数松弛的中间状态单列，求解超时本身不证明无解。
-
-```sh
-python -m university.homewood.recovery_ledger --xlsx output/research/homewood-recovery.xlsx
-python -m pytest -q university/homewood/test_recovery_ledger.py
-```
-
-## 第四轮登记与算法
-
-[第四轮登记](bands.json)用于已看到第三轮部分失败后的开发回归。先试了 cleared、index 下的常态和 Krieger 停用，再把第三轮的 192 组完整纳入。每次停楼仍以第三轮原常态为起点。新常态不替换应急前课表。保留受损、原已服务且无关、原本就未获房间的三组，不为通过门槛改变口径。
-
-1. **保留所有时刻冲突。** 为每个学期时段建立结点，两个结点只要在一个教学日有时间交叠就相连。仅合并闭邻域完全相同的结点。组内两两冲突，对组外的冲突也相同。把同样数量的教室分给该组时，要按容量再匹配每个结点。
-2. **核对容量和保护。** 对任意房间容量 c，给该组的 ≤ c 房间数不得大于可放入这些房间的组内时段数。给该组的 > c 房间数不得少于组内受保护且需求 > c 的时段数。再约束总数至少等于保护数。这些条件对单组也充分。给定 q 间房，选全部被保护者，再补最小的其他需求至 q。对每个 c，所选需求中 > c 的数目恰为受保护的大需求数与 q 减去可放进小室的组内需求数二者中的较大值。排序后逐一配对即可。
-3. **还原具体房间。** 线性规划先估计各容量档可分配数。整数模型以它和原分配为搜索起点，给每个组选具体房间，并检查同时有课的各组不得共享同一间房。局部搜索无解、分数值或未知状态均不作为原问题结论。固定房间集合后用最小费用流匹配班次，优先保留无关班和恢复受损班。
-4. **回退不必要的移动。** 只允许在新房间和原房间两者中选。若回原室需要一起回退另一个班，则把它记作依赖。不断删去需要不能回退者的候选，直到不再变化。余下的都可同时回退，因为原安排已经无冲突。这个最大回退集合只在该二选一限制下成立。
-5. **复核恢复上限。** 保留上轮的独立总缺口下界。固定无关班仍获安排，再以同一组整数不等式分别检验总缺口和受损组缺口。后者的必要条件允许原本未获安排者不占资源，仅用于证明上限；所有实际方案和报表都保留完整分母。复核从源日期重新计算这些不等式和每间教室占用，拒绝关闭、容量不足、跨日重复、丢失保护和原班替换。
-
-需要本机授权的第三轮重放文件。下列命令须在核实并存有相符的第三轮归档后运行。中断后改用 resume，已完成的独立情景会先复核。仅有求解器内存参数和进程峰值，不提供全校服务时限保证。
-
-~~~sh
-python -m university.homewood.band_trial run --source output/jhu --baseline output/rooms-recovery --folder output/rooms-blocks
-python -m university.homewood.band_trial collect --source output/jhu --baseline output/rooms-recovery --folder output/rooms-blocks --archive output/rooms-blocks.json
-python -m university.homewood.band_trial verify --source output/jhu --baseline output/rooms-recovery --folder output/rooms-blocks --archive output/rooms-blocks.json
-~~~
-
 - 732 个键有撤课、时间不明、容量争议或其他待核字段。另有 187 个 Peabody 键，不把其课程放到 Homewood 的教室。剩下 1,610 个 Homewood 键包含 919 个课号和 2,047 个组件时段，展开有 45,245 个日历场次。满额仅用于场地压力试验，无法得到上课人数。
 - [注册处公共教学楼清单](https://studentaffairs.jhu.edu/registrar/general-pool-classrooms/)中的 15 个楼名与[技术教室目录](../policies/HOPKINS_ROOMS.md)按楼名匹配。两种口径均排除翻修信息未消除的 Shaffer 001。主口径名义 85 间、4,748 席。技术目录口径另含 Hackerman 和 Wyman Park，共 88 间、4,897 席。校方只列楼名，没有证实楼内每间是否归注册处管理。
 - 按两种物理上课关系，分别考虑各班独立，或同一课号、同一讲课或研讨类型、同一整组日期和时刻的班别合在一处。后者保留所有列出的容量之和，讨论、实验和其余组件独立。缺少教务物理班号，两个条件均属假设。跨列课可能改变实际占用。
@@ -135,4 +90,72 @@ python -m university.homewood.semester verify --source output/jhu --folder outpu
 python -m university.homewood.continuity run --source output/jhu --baseline output/room-terms --folder output/rooms-recovery
 python -m university.homewood.continuity collect --source output/jhu --baseline output/room-terms --folder output/rooms-recovery --archive output/rooms-recovery.json
 python -m university.homewood.continuity verify --source output/jhu --baseline output/room-terms --folder output/rooms-recovery --archive output/rooms-recovery.json
+~~~
+
+## 第三轮结果
+
+[全部 192 组](recovery.json)共 732 个策略记录，独立复核原始时段和日期。下表单位均为重复组件时段。第二轮列使用同一场地状态的独立分房方案，撤销列从本轮常态方案删除关闭教室的分配。二者起点不同。每个停楼情景都有受损时段，范围 9 至 373。
+
+| 状态和策略 | 情景 | 比第二轮遗漏少 | 比第二轮遗漏多 | 遗漏与无保护下界的差 | 新增无关损失的情景 | 无关换房的情景 |
+|---|---:|---:|---:|---:|---:|---:|
+| 常态全局 | 12 | 12 | 0 | 2–16 | 不适用 | 不适用 |
+| 撤销 | 180 | 117 | 61 | 5–196 | 0 | 0 |
+| 局部 | 180 | 180 | 0 | 3–42 | 0 | 0 |
+| 保护 | 180 | 180 | 0 | 2–42 | 0 | 55 |
+| 无保护全局 | 180 | 180 | 0 | 0–42 | 143 | 171 |
+
+隔离争议并采用索引容量时，分开授课下由 515 个遗漏降至 455，下界 446。合并授课下由 226 降至 187，下界 185。全局达到下界的 6 个情景均为停楼。无关者不得换房且不得落空时，逐个保留其教室占用。即使所有存在候选教室的受损时段都能同时恢复，180 个场景也分别低于 95%。这是固定起点和局部条件的上界。允许无关项换房后需重新计算，不得沿用。局部求解中 93 项恢复了所有有选项的时段，84 项整数求解报最优，3 项没有候选。
+
+以分开授课、隔离争议、索引容量、Krieger 停用为例，246 个受损时段中有 142 个在局部条件下没有选择，另 104 个最多恢复到核验方案中的 82 个（局部模型返回最优）。无保护全局恢复了 94 个，却连带损失 11 个、移动 933 个，并放置原本未获安排的 1 个。不得从少了 2 个遗漏推断修复更稳。面板计算时间合计约 5,173 秒，独立复核时间分列。同一面板的策略共享预算。整数松弛的中间状态单列，求解超时本身不证明无解。
+
+```sh
+python -m university.homewood.recovery_ledger --xlsx output/research/homewood-recovery.xlsx
+python -m pytest -q university/homewood/test_recovery_ledger.py
+```
+
+## 第四轮登记与算法
+
+[第四轮登记](bands.json)用于已看到第三轮部分失败后的开发回归。先试了 cleared、index 下的常态和 Krieger 停用，再把第三轮的 192 组完整纳入。每次停楼仍以第三轮原常态为起点。新常态不替换应急前课表。保留受损、原已服务且无关、原本就未获房间的三组，不为通过门槛改变口径。
+
+1. **保留所有时刻冲突。** 为每个学期时段建立结点，两个结点只要在一个教学日有时间交叠就相连。仅合并闭邻域完全相同的结点。组内两两冲突，对组外的冲突也相同。把同样数量的教室分给该组时，要按容量再匹配每个结点。
+2. **核对容量和保护。** 对任意房间容量 c，给该组的 ≤ c 房间数不得大于可放入这些房间的组内时段数。给该组的 > c 房间数不得少于组内受保护且需求 > c 的时段数。再约束总数至少等于保护数。这些条件对单组也充分。给定 q 间房，选全部被保护者，再补最小的其他需求至 q。对每个 c，所选需求中 > c 的数目恰为受保护的大需求数与 q 减去可放进小室的组内需求数二者中的较大值。排序后逐一配对即可。
+3. **还原具体房间。** 线性规划先估计各容量档可分配数。整数模型以它和原分配为搜索起点，给每个组选具体房间，并检查同时有课的各组不得共享同一间房。局部搜索无解、分数值或未知状态均不作为原问题结论。固定房间集合后用最小费用流匹配班次，优先保留无关班和恢复受损班。
+4. **回退不必要的移动。** 只允许在新房间和原房间两者中选。若回原室需要一起回退另一个班，则把它记作依赖。不断删去需要不能回退者的候选，直到不再变化。余下的都可同时回退，因为原安排已经无冲突。这个最大回退集合只在该二选一限制下成立。
+5. **复核恢复上限。** 保留上轮的独立总缺口下界。固定无关班仍获安排，再以同一组整数不等式分别检验总缺口和受损组缺口。后者的必要条件允许原本未获安排者不占资源，仅用于证明上限；所有实际方案和报表都保留完整分母。复核从源日期重新计算这些不等式和每间教室占用，拒绝关闭、容量不足、跨日重复、丢失保护和原班替换。
+
+需要本机授权的第三轮重放文件。下列命令须在核实并存有相符的第三轮归档后运行。中断后改用 resume，已完成的独立情景会先复核。仅有求解器内存参数和进程峰值，不提供全校服务时限保证。
+
+~~~sh
+python -m university.homewood.band_trial run --source output/jhu --baseline output/rooms-recovery --folder output/rooms-blocks
+python -m university.homewood.band_trial collect --source output/jhu --baseline output/rooms-recovery --folder output/rooms-blocks --archive output/rooms-blocks.json
+python -m university.homewood.band_trial verify --source output/jhu --baseline output/rooms-recovery --folder output/rooms-blocks --archive output/rooms-blocks.json
+~~~
+
+## 第五轮局部备用室登记
+
+在[第五轮登记](reserve.json)中保留第三轮的 180 个停楼起点，不采用第四轮的替代基线。受损时段须转入同一间可覆盖全部教学日的教室。其余每项严格原地保留，包括原本未排时段。分别设定受损组恢复 95% 和 100% 两个目标，未增加资源的结果始终单列。每间新增的假设房间最多有 460 席。可行追加数仅在有独立复核的跨日排法时报告。下界须有可复核的不等式证据。只有两者相等才认定最少。
+
+在一个实际时刻，取同时受损的一组时段 S。剔除固定的无关授课后，能覆盖其中至少一项全部日期的现有房间并集为 N(S)。如果可追加 y 间，该组至少有 |S| − |N(S)| − y 项仍需放弃。多组时刻按非负整数加权，在总恢复目标允许遗漏的范围内，扣除同一项被重复计入的部分，可证明对任意全天候新室均适用的下界。虚拟房间的测试只用于量化缺口，不能当作学校实际批准，也不涉及任何学生恢复率。
+
+### 下界与复核
+
+对第 j 个受损集合，记 \(b_j = |S_j|-|N(S_j)|\)，可遗漏数 \(a = \lfloor(100-p)A/100\rfloor\)，其中 \(p\) 为 95 或 100，\(A\) 为受损时段数。\(w_j\) 是非负整数权重，\(D=10^6\)。将遗漏指示量在各集合中的贡献相加，总数至多为 \(aD+\sum_i\max(0,\sum_{j:i\in S_j}w_j-D)\)。只要权重和为正，就有
+
+\[
+y \ge \left\lceil
+\frac{\sum_j w_j b_j - aD - \sum_i\max(0,\sum_{j:i\in S_j}w_j-D)}{\sum_j w_j}
+\right\rceil.
+\]
+
+从二分图最大匹配的未匹配时段沿交替路找候选集合。线性规划给出乘数建议。复核器不读取匹配的断言，从原日历、无关授课占用和座位重建每个集合的可选房间并集。组内只算一次，跨组重复的遗漏另扣除。
+
+按下界逐间增加候选数。先用第三轮已有局部方案补排，必要时用 CP-SAT 联合选择全部受损时段的房间或遗漏，约束每个时刻同室最多一项。达到目标就保留本轮可行候选。最坏可以按失去的原房间逐间提供假设备用室，仍未获排的原有时段继续保留。用到的每间新室另记最大班额需求。该容量列表给出一种排法，未证明座位之和或备用室使用次数最少。测试包含 24 个穷举对照和 3 个时段两两相交但从不同时出现的实例，后者只凭瞬时下界无法证明固定室最优。
+
+在相同第三轮归档及对应本地方案上执行。再次重放会重新记录时间。完整报告的哈希应在同一批次的运行与复核之间比较。中断使用 resume。
+
+~~~sh
+python -m pytest -q university/homewood/test_reserve_plan.py
+python -m university.homewood.reserve_trial run --source output/jhu --baseline output/rooms-recovery --folder output/room-reserve
+python -m university.homewood.reserve_trial collect --source output/jhu --baseline output/rooms-recovery --folder output/room-reserve --archive output/room-reserve.json
+python -m university.homewood.reserve_trial verify --source output/jhu --baseline output/rooms-recovery --folder output/room-reserve --archive output/room-reserve.json
 ~~~

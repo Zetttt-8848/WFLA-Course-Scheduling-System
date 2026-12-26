@@ -106,6 +106,7 @@ from .policies import berkeley_extension
 from .policies import berkeley_gateway, berkeley_booking
 from .census.faculty_detail.extension import berkeley_paths
 from .homewood import reserve_grid
+from .catalogs.pathways.westwood_load import records as westwood_load
 from .policies import berkeley_space
 from .diagrams import equity_ledger
 from .viterbi import grid as ise_grid
@@ -395,7 +396,7 @@ def records():
                    chicago_schedules, cornell_standing, berkeley_catalog, band_grid,
                    recovery_ledger, cds_entry, cds_more, berkeley_requirements, berkeley_exams, ucla_curricula,
                    reach9_degrees, berkeley_college, berkeley_extension,
-                   berkeley_paths, berkeley_gateway, berkeley_booking, reserve_grid):
+                   berkeley_paths, berkeley_gateway, berkeley_booking, reserve_grid, westwood_load):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
