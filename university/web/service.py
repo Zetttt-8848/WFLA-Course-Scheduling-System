@@ -23,7 +23,7 @@ DEMOS={"joint":("师资与教室冲突",joint_demo),"capacity":("90 席与 100 �
        "linked":("跨列课与必选实验",cross_listed),"comfort":("高负荷课程分散",concentration),
        "registration":("整组注册与资格限制",registration_demo),
        "redistribute":("相同总名额 · 授权调剂",lambda:registration_budget(redistribute=True))}
-STRATEGIES={"published","coverage","physical","decomposed","balanced","readiness","retime"}
+STRATEGIES={"published","coverage","physical","decomposed","balanced","readiness","retime","rest"}
 
 
 def require(ok,message):
@@ -171,7 +171,7 @@ def optimize(state,options):
     prior=old["plan"] if protect and not ready else None
     guarded=[k for k,o in old["audit"]["outcomes"].items() if o["complete"]] if protect else []
     m=freeze(d,variant="interactive")
-    if mode=="retime":
+    if mode in ("retime","rest"):
         require(old and old["plan"] and old["audit"]["valid"],"请先生成或载入有效常态课表")
         b=execute(d,mode=mode,variant="interactive",manifest=m,weights=tuple(weights),before=old["plan"])
     else:
@@ -179,14 +179,17 @@ def optimize(state,options):
                   weights=tuple(weights),preserve=guarded,before=prior,match_before=bool(prior),
                   retain=True,readiness=ready,carry_mandatory=bool(prior))
     raw=b["solver"]
-    label=mode if mode not in ("balanced","readiness","retime") else f"{mode}-{weights[0]}-{weights[1]}"
+    label=mode if mode not in ("balanced","readiness","retime","rest") else f"{mode}-{weights[0]}-{weights[1]}"
     if not raw.get("plan") or not b.get("audit") or not b["audit"]["valid"]:
         return dict(state,attempt=dict(mode=label,status=raw["status"],reason=raw.get("limit_reason"),
                    runtime=raw["runtime_s"],excluded=raw.get("excluded_options",{}),
                    errors=(b["audit"] or {}).get("errors",[])[:50]),action="no_candidate")
     new=candidate(d,m,raw["plan"],label=label,log=raw,summary=b["summary"])
-    if mode=="retime":
+    if mode in ("retime","rest"):
         check_retime(d,old,new)
+        if mode=="rest":
+            from ..campus.rest import losses
+            require(not next(losses(old["loads"],new["loads"]),None),"个别师生的休息时间保护未通过")
     if ready:
         from ..campus.readiness import check_packages
         new["probe"]=check_packages(d,new["plan"],raw["spare"],preserve=guarded)

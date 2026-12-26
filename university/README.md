@@ -118,3 +118,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [第五版专业索引](catalogs/pathways/reach5/README.md)纳入 Michigan Engineering 和 [Tufts](catalogs/pathways/tufts/README.md)。4,332 条中 3,274 条有关联资料，2,198 条具名，1,024 条有培养样例，687 条给出年级课号，381 条在一份样表中覆盖四年。有 1,058 条尚缺资料关联，不能据此推算真实需求。运行 `python -m university.directory --out output/research/directory-v5` 导出 Excel 和 JSON Lines。
 
 [22 份同班调课](madison/README.md)及原先 56 份对照已接入[工作台](web/README.md)。另见 [Berkeley 物理关联登记](census/faculty_detail/extension/berkeley_physics.md)及 [Johns Hopkins CS 院系复核](policies/HOPKINS_CS.md)。
+
+[Johns Hopkins 秋季本科检索](policies/HOPKINS.md)与 [Homewood 技术教室](policies/HOPKINS_ROOMS.md)分开记录 2,529 个登记键及 89 间教室，保留撤班、翻修和日期冲突。另见 [Berkeley Data Science](census/faculty_detail/extension/berkeley_data.md) 和 [EECS](census/faculty_detail/extension/berkeley_eecs.md) 的共享占位与限额变化。实际预留或课堂空间未核实的班次不可计入可用席位。

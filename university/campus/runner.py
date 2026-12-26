@@ -132,16 +132,21 @@ def execute(doc,*,mode="coverage",variant="development",manifest=None,seconds_le
     limits=m["limits"].copy()
     if seconds_left is not None:
         limits["seconds"]=max(0,min(limits["seconds"],seconds_left))
-    if mode=="retime":
+    if mode in ("retime","rest"):
         from .retime import solve as retime
         if not config.get("before") or set(config)-{"before","weights"}:
             raise Invalid("A checked existing timetable and optional weights are required for retiming")
-        raw=retime(doc,seed=m["seed"],**limits,**config)
+        raw=retime(doc,seed=m["seed"],**limits,rest=mode=="rest",**config)
     else:
         raw=solve(doc,mode=mode,seed=m["seed"],**limits,**config)
     raw["peak_mib"]=peak_mib()
     before_check=monotonic()
     results,status=signpost(doc,m,raw,affected=config.get("affected",()))
+    if mode=="rest" and results and results["valid"]:
+        from .rest import losses
+        from .metrics import measure
+        if next(losses(measure(doc,audit(doc,config["before"])),measure(doc,results)),None):
+            raise Invalid("Fixed-roster schedule violated an individual rest limit")
     return dict(manifest=m,solver=raw,audit=results,summary=status,environment=meta,
                 started_utc=started,audit_s=monotonic()-before_check)
 

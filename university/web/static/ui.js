@@ -24,6 +24,7 @@ export const method = {
   published:'固定原排课',coverage:'覆盖优先',physical:'班号合并',decomposed:'分步排课',balanced:'师生均衡',
   'balanced-1-1':'师生均衡','balanced-2-1':'学生优先','balanced-1-2':'教师优先',
   'retime-1-1':'固定名册调课','retime-2-1':'固定名册 · 学生优先','retime-1-2':'固定名册 · 教师优先',
+  'rest-1-1':'保护课间休息','rest-2-1':'保护休息 · 学生优先','rest-1-2':'保护休息 · 教师优先',
   'readiness-1-1':'预留机动空间','readiness-2-1':'机动 · 学生优先','readiness-1-2':'机动 · 教师优先',
   none:'仅撤下失效安排',local:'局部修复',global:'全局重排',imported:'外部方案',stable:'稳定优先','stable-balanced':'稳定与均衡'}
 export const eventLabel = {instructor_absence:'教师请假',lab_closure:'实验室关闭',building_closure:'整栋楼停用',

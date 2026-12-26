@@ -71,7 +71,10 @@ from .policies import madison as madison_rooms
 from .madison import results as fig_scores
 from .madison import ledger as fig_reassignments
 from .madison import day_ledger as fig_times
+from .madison import rest_trials as fig_rest
 from .policies import hopkins_cs
+from .policies import hopkins, hopkins_rooms
+from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
 from .census.faculty_detail.extension import berkeley_physics
 from .census.faculty_detail.extension import duke_focus
 from .census.faculty_detail.extension import bu_teams
@@ -307,7 +310,7 @@ def records():
                    madison_rooms, fig_scores, duke_focus, virginia, reach4_degrees, bu_teams, usc_witnesses,
                    fig_reassignments, usc_partitions, boston_spaces, annarbor, yale_studies,
                    berkeley_bio, hopkins_shuttle, tufts_pathways, reach5_degrees, fig_times,
-                   hopkins_cs, berkeley_physics):
+                   hopkins_cs, berkeley_physics, hopkins, hopkins_rooms, berkeley_data, berkeley_eecs):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
@@ -317,6 +320,8 @@ def records():
     for raw in fig_scores.registered_followup():
         yield row(**raw)
     for raw in fig_reassignments.scheduled_days():
+        yield row(**raw)
+    for raw in fig_rest.registered():
         yield row(**raw)
     for raw in evidence_union.progress_rows("campus"):
         yield row(**raw)

@@ -35,6 +35,8 @@ def parents():
         b=build(c)
         first=audit(b,unpack(b,reference[c["id"]]["plan"]))
         original,_=expand(b,arm)
+        if any(s.get("locked") for s in original["sections"]):
+            raise ValueError("Externally locked sections in a different source version")
         plan=unpack(original,row["plan"])
         tested=audit(original,plan)
         if (not first["valid"] or not tested["valid"]
@@ -72,10 +74,10 @@ def _check_changes(doc,prior,after,a,b):
     return moves
 
 
-def review(doc,prior,parent,first,after,checked):
+def review(doc,prior,parent,first,after,checked,*,inspect_moves=_check_changes):
     if after is None or not checked or not checked["valid"]:
         return None
-    moves=_check_changes(doc,prior,after,parent,checked)
+    moves=inspect_moves(doc,prior,after,parent,checked)
     before=measure(doc,parent)
     final=measure(doc,checked)
     comp=comparison(parent,checked,before,final)
@@ -100,9 +102,9 @@ def review(doc,prior,parent,first,after,checked):
                 comparison_hash=digest([comp,other]))
 
 
-def trial(parent_data,w,folder=None,stored=None):
+def trial(parent_data,w,folder=None,stored=None,*,protocol=DAYS,mode="retime",name=None,compare=review):
     c,arm,row,doc,prior,parent,first=parent_data
-    name=code(c,arm,*w)
+    name=name or code(c,arm,*w)
     if stored is None:
         if folder is None:
             raise ValueError("Write results to a new output directory")
@@ -111,27 +113,27 @@ def trial(parent_data,w,folder=None,stored=None):
         m=freeze(doc,variant=DAYS["budget"])
     if m["seed"]!=DAYS["seed"]:
         raise ValueError("Seed differs from registration")
-    common=dict(name=name,version=DAYS["version"],config_hash=digest(DAYS),manifest_hash=digest(m),
+    common=dict(name=name,version=protocol["version"],config_hash=digest(protocol),manifest_hash=digest(m),
                 source_hash=digest(row),prior_hash=digest(prior),case=c["id"],arm=arm,weights=w)
     if stored is None:
-        result=execute(doc,manifest=m,mode="retime",before=prior,weights=w,variant=DAYS["budget"])
+        result=execute(doc,manifest=m,mode=mode,before=prior,weights=w,variant=DAYS["budget"])
         raw=result["solver"].copy()
         plan=raw.pop("plan")
         edits=None if plan is None else {sid:o for sid,o in plan["open"].items() if prior["open"].get(sid)!=o}
-        detail=review(doc,prior,parent,first,plan,result["audit"])
+        detail=compare(doc,prior,parent,first,plan,result["audit"])
         payload=dict(**common,edits=edits,solver=raw,plan_hash=digest(plan),evidence=detail,
                      **{k:result[k] for k in ("summary","environment","started_utc","audit_s")})
         save(folder/(name+".json"),payload)
         return payload
     raw=stored["solver"]
-    if (any(stored[k]!=v for k,v in common.items()) or raw["mode"]!="retime" or raw["weights"]!=w
+    if (any(stored[k]!=v for k,v in common.items()) or raw["mode"]!=mode or raw["weights"]!=w
             or raw["seed"]!=m["seed"] or any(raw[k]!=v for k,v in m["limits"].items())):
         raise ValueError("Wrong trial or budget")
     plan=None if stored["edits"] is None else dict(prior,open={**prior["open"],**stored["edits"]})
     if digest(plan)!=stored["plan_hash"]:
         raise ValueError("Plan differs from saved witness")
     checked,summary=signpost(doc,m,dict(raw,plan=plan))
-    evidence=review(doc,prior,parent,first,plan,checked)
+    evidence=compare(doc,prior,parent,first,plan,checked)
     if summary!=stored["summary"] or digest(evidence)!=digest(stored["evidence"]):
         raise ValueError("Different independently reconstructed results")
     return stored
@@ -173,7 +175,7 @@ def process(action,folder,archive=DATA):
     return rows
 
 
-def workbook(rows,dest):
+def workbook(rows,dest,*,additional=None):
     main=[["试验","完整","名册","硬违规","改班数","相对换房保护","相对换房双降","相对最初保护","相对最初双降",
            "求解秒","复核秒","内存MiB","求解状态","全校结论","提交"]]
     loads=[["试验","对象","共同人数","最初全体P95","换房全体P95","新全体P95","换房全体最大","新全体最大","负荷结构变化人数"]]
@@ -201,7 +203,8 @@ def workbook(rows,dest):
         for r in e["moves"]:
             moves.append([k,r["id"],r["course"],r["room"],", ".join(r["posts"]),
                 *(r[t][f] for t in ("from_time","to_time") for f in ("days","start","end")),r["dates"],r["minutes"]])
-    export_book(dest,{"课堂负荷试验":main,"峰值与变化":loads,"共同人员":paired,"调课证据":moves})
+    export_book(dest,{"课堂负荷试验":main,"峰值与变化":loads,"共同人员":paired,"调课证据":moves,
+                      **(additional or {})})
 
 
 if __name__=="__main__":

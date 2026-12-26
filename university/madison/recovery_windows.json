@@ -1,0 +1,49 @@
+{
+  "version": "fig-rest-v2",
+  "registered_utc": "2026-12-26T02:19:40Z",
+  "source": "https://policy.wisc.edu/library/UW-6057",
+  "locator": "Standard Class Hours, 50 minute classes and 75 minute classes. Read on 2026-12-26 UTC.",
+  "basis": "Post hoc development after v1. Fictional campus permissions and availability. No withheld or real school-wide result.",
+  "prior_commit": "dfe9d145f2ca7b52e4c0ac1636cb158b4aec03d8",
+  "prior_sha256": "e733fcc542b3767c4151894009c585fe826a7814934ce9e10cbde96497dd2317",
+  "comparison": "Keep the exact room allocation preceding each corresponding v1 retiming trial, not a new baseline. Same weights, seed and development budget as v1, once each in the listed order. Include all 22 archived settings even if the predecessor failed.",
+  "groups": [
+    {
+      "id": "rest",
+      "lecture": false,
+      "mode": "rest"
+    },
+    {
+      "id": "wf",
+      "lecture": true,
+      "mode": "retime"
+    },
+    {
+      "id": "wf-rest",
+      "lecture": true,
+      "mode": "rest"
+    }
+  ],
+  "slots": {
+    "50": [
+      "07:45",
+      "08:50",
+      "09:55",
+      "11:00",
+      "12:05",
+      "13:20",
+      "14:25",
+      "15:30",
+      "16:35"
+    ],
+    "75": [
+      "08:00",
+      "14:30",
+      "16:00"
+    ]
+  },
+  "permission": "Retain the entire 50 minute discussion menu, as well as the installed arrangement for each class. On separate WF arms, permit TR 50 or 75 minute lectures to use WF at the listed start times in their current room with the same posts. Remove only the surplus opening Wednesday of the new template when it would add a meeting. Preserve exact meeting counts within every Monday-Sunday week. No moves for labs, missing classes, other durations, outside occupancies or externally locked sections.",
+  "limits": "No change to active section identifiers, enrollment, assigned teams, rooms, seats, term minutes or any original hard constraint. New lecture choices must preserve the number of meetings in every calendar week. The discussion choices follow v1 exactly. No additional resource. Keeping the initial roster is mandatory. All personal maximum and adjacent intense class counts are bounded by the prior plan.",
+  "rest": "The two rest arms additionally cap each person's longest run, long breaks, fragmented gaps, walking minutes, changed buildings and campuses, missed meals, early/late, unpopular and high same-day counts. Protects confirmed preference rates, minimum preparation windows and compact/spread attendance choices. Total gap minutes and days of attendance when no preference is recorded are diagnostic only.",
+  "objective": "Identical six-level lexicographic priority and weights as in redistribute_days.json. Log unfinished stages and retain a valid pre-timeout witness if present. Report both aggregate and matched comparisons against the room solution, v1 side effects and initial published plan. Compute independent necessary lower bounds from immovable classes and indivisible meetings."
+}

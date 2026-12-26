@@ -14,11 +14,11 @@ from .retime import _quantile,solve
 from .schema import Invalid
 
 
-def verify(d,ws=1,wt=1,*,exhaustive=True):
+def verify(d,ws=1,wt=1,*,exhaustive=True,rest=False):
     b=execute(d,mode="published")
     before=b["solver"]["plan"]
     old=measure(d,b["audit"])
-    outcome=execute(d,mode="retime",before=before,weights=(ws,wt))
+    outcome=execute(d,mode="rest" if rest else "retime",before=before,weights=(ws,wt))
     raw=outcome["solver"]
     assert raw["status"]=="OPTIMAL" and outcome["audit"]["valid"]
     assert before["assignments"]==raw["plan"]["assignments"]
@@ -26,6 +26,10 @@ def verify(d,ws=1,wt=1,*,exhaustive=True):
     assert all(b["summary"][key]==outcome["summary"][key] for key in ("K","N","required_met","first_choices"))
     after=measure(d,outcome["audit"])
     def score(p,stats):
+        if rest:
+            from .rest import losses
+            if next(losses(old,stats),None):
+                return None
         r=("student","instructor")
         for role in r:
             for uid,x in stats[role]["people"].items():

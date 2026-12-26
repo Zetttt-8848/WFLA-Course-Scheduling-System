@@ -18,7 +18,7 @@ from .schema import Invalid
 from .solver import _resource_constraints
 
 
-def _fixed(inst,prior,review):
+def _fixed(inst,prior,review,same_count=False):
     """Keep each roster, seat count, room and instructor team, including closed sections."""
     available=defaultdict(dict)
     for uid,person in inst.people.items():
@@ -40,6 +40,8 @@ def _fixed(inst,prior,review):
         for x in inst.by_section[sid]:
             if x.opt!=selected:
                 if section.get("occupied",0):
+                    continue
+                if same_count and len(start.events)!=len(x.events):
                     continue
                 if (start.room,start.teachers,start.seats,start.contact)!=(x.room,x.teachers,x.seats,x.contact):
                     continue
@@ -140,8 +142,8 @@ def _quantile(model,groups,active,limit):
     return q
 
 
-def _model(inst,prior,review,stats,weights):
-    _fixed(inst,prior,review)
+def _model(inst,prior,review,stats,weights,rest=False):
+    _fixed(inst,prior,review,rest)
     model=cp_model.CpModel()
     opened={k:model.new_bool_var("placed") for k in inst.placements}
     _resource_constraints(model,inst,opened)
@@ -177,6 +179,9 @@ def _model(inst,prior,review,stats,weights):
         if (original,count)!=(limit,adjacent):
             raise Invalid("Inconsistent loads for identical attendee sets")
         members[role].append((peak,n,active))
+    if rest:
+        from .rest import protect
+        protect(model,inst,opened,review,stats)
     maxima=[]
     percentiles=[]
     sums=[]
@@ -200,13 +205,13 @@ def _model(inst,prior,review,stats,weights):
                          ("changed_sections",moves),("early_or_late_meetings",edges)]
 
 
-def solve(doc,before,*,weights=(1,1),seconds=20,workers=1,memory_mib=768,seed=260901):
+def solve(doc,before,*,weights=(1,1),seconds=20,workers=1,memory_mib=768,seed=260901,rest=False):
     """A feasible initial solution is retained even when a subsequent stage times out."""
     start=monotonic()
     deadline=start+seconds
     if doc.get("history") or doc.get("incident") or list(weights) not in SPEC["comfort"]["weights"]:
         raise Invalid("Retime only a normal timetable with registered weights")
-    raw=dict(mode="retime",workers=workers,seed=seed,memory_mib=memory_mib,seconds=seconds,
+    raw=dict(mode="rest" if rest else "retime",workers=workers,seed=seed,memory_mib=memory_mib,seconds=seconds,
              weights=list(weights),status="UNKNOWN",stages=[],scope="fixed_enrollment",
              candidate_s=None,complete_search=False,plan=None)
     try:
@@ -219,7 +224,7 @@ def solve(doc,before,*,weights=(1,1),seconds=20,workers=1,memory_mib=768,seed=26
         raw.update(plan=before,candidate_s=elapsed,status="FEASIBLE",initial_witness=True)
         stats=measure(doc,review)
         inst=Instance(doc,deadline=deadline)
-        model,opened,stages=_model(inst,before,review,stats,weights)
+        model,opened,stages=_model(inst,before,review,stats,weights,rest)
         raw.update(build_s=monotonic()-start,options=len(opened))
         for name,objective in stages:
             inst.check_time()

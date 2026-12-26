@@ -197,6 +197,9 @@ def test_retiming_keeps_each_assignment_and_supports_reversion(desk):
     assert verify(export("bundle.zip"))["K"]==12
     assert post("previous")["stats"]==initial["stats"]
     assert json.loads(export("plan.json"))==baseline
+    rest=post("solve",dict(mode="rest",weights=[1,2]))
+    assert rest["paired"]["both_primary_improved"] and rest["stats"]["label"]=="rest-1-2"
+    assert json.loads(export("plan.json"))["assignments"]==baseline["assignments"]
 
 
 def test_local_incident_needs_explicit_scope_and_new_students_remain_in_N(desk):

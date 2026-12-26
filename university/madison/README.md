@@ -93,3 +93,17 @@ python -m university.madison.day_trials verify --archive output/fig-times/all.js
 - 22 次均在原学生、原岗位和原教室内找到该菜单下的最优解，独立复核硬违规均为 0。没有新增获配，也没有原完整者落课。22 次都低于 95%。这些是同一批课程的相关情景。
 - 18 次全体学生峰值 P95 从 750 降至 720。两次统一强度条件从 690 降至 600，原来第 2 组造成的全体最高峰值保护失败也已消除。两次超额请求条件下全体仍为 720。22 次教师 P95 均持平，因此双方均改善的试验为 0。
 - 基准同楼、同等权重下改动 11 个讨论班。160 名完整获配学生和 4 个教师岗位的个人峰值降低，无人上升。学生中 100 人的长空档增加，20 人减少，40 人通勤增加，80 人减少。2 个岗位的最长连堂增加。不得从一个分位数推定所有体验均改善。详见工作簿的「共同人员」和「调课证据」。
+
+### 休息与讲课日的三种对照
+
+[第二轮登记](recovery_windows.json)对上次每一项设置保留相同的原换房课表、需求、岗位、教室和期限。增加 3 种条件，共 66 次。第一种在原 50 分钟讨论时段集合内增加[个人休息保护](../campus/README.md)。另外两种假设另有许可，将周二周四 50 或 75 分钟的讲课班调整到周三周五，分别测试有无新增保护。只使用 [UW-6057](https://policy.wisc.edu/library/UW-6057) 中无需另批的日间起点。由学校另行授权的假设是能否改变讲课日、教室可用性，以及允许新增周三周五方案首周只在周五开课。原方案始终保留。
+
+59 个讲课班新增候选，每个均需保留原来每周的上课次数及 27 次学期总数。每人的下界取固定班次的最重一天及最长单次强度分钟的较大者，按最近秩给出 P95 下界与可复核匿名人员。129 个岗位中只要 7 个至少有 525，P95 就不可能低于 525。该证据只对所列条件生效。
+
+~~~sh
+python -m university.madison.rest_trials run --folder output/fig-rest
+python -m university.madison.rest_trials collect --folder output/fig-rest --archive output/fig-rest/all.jsonl --xlsx output/fig-rest/compare.xlsx
+python -m university.madison.rest_trials verify --archive output/fig-rest/all.jsonl
+~~~
+
+中断时对同一目录使用 `resume`。把原试验的冻结清单、日志和候选文件保存在同一目录。
