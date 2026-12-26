@@ -1,0 +1,998 @@
+{
+  "ds": {
+    "refs": [
+      "p26a",
+      "p26b",
+      "p26c"
+    ],
+    "sequence_years": [
+      2,
+      3,
+      4
+    ],
+    "apply_year": 1,
+    "prerequisites": {
+      "completed_or_in_progress": [
+        "DS 1001",
+        "DS 1002"
+      ],
+      "concurrent_ok": true,
+      "credits_each": 3,
+      "calculus_for_application": false,
+      "ds_1002_alternatives": {
+        "course": [
+          "CS 1110",
+          "CS 1111",
+          "CS 1112",
+          "PHYS 1655",
+          "CS 1113"
+        ],
+        "ap_computer_science_a": [
+          4,
+          5
+        ],
+        "ib_hl_computer_science": [
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "minor_courses_excluded": [
+      "DS 2002",
+      "DS 2003",
+      "DS 2004",
+      "DS 3001",
+      "DS 4002"
+    ],
+    "core_or_advanced_credits": 9,
+    "core_or_advanced_min_courses": 3,
+    "cross_concentration_reuse": false,
+    "core_selection_wording_conflict": true,
+    "core": [
+      {
+        "name": "Analytics",
+        "choices": [
+          {
+            "code": "DS 4121",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 4125",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 4126",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5001",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5021",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5062",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5080",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5122",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5520",
+            "credits": 3,
+            "topic_required": "recommender_systems"
+          }
+        ]
+      },
+      {
+        "name": "Systems",
+        "choices": [
+          {
+            "code": "DS 4220",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 4221",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5021",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5220",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5221",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5520",
+            "credits": 3,
+            "topic_required": "recommender_systems"
+          }
+        ]
+      },
+      {
+        "name": "Design",
+        "choices": [
+          {
+            "code": "DS 4023",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 4329",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5062",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5320",
+            "credits": 3,
+            "topic_required": null
+          }
+        ]
+      },
+      {
+        "name": "Value",
+        "choices": [
+          {
+            "code": "DS 4422",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 4423",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5320",
+            "credits": 3,
+            "topic_required": null
+          },
+          {
+            "code": "DS 5420",
+            "credits": 3,
+            "topic_required": null
+          }
+        ]
+      }
+    ],
+    "collaborative": {
+      "Analytical Accounting": {
+        "references": [
+          "CGBM 2110",
+          "CGBM 2710",
+          "COMM 3110",
+          "COMM 3559",
+          "COMM 1800"
+        ],
+        "required_credits": {
+          "CGBM 2110": 1.5,
+          "CGBM 2710": 1.5,
+          "COMM 3110": 3,
+          "COMM 3559": 3
+        },
+        "topic_required": {
+          "COMM 3559": "financial_accounting_pathway"
+        },
+        "prerequisite": {
+          "COMM 3110": [
+            "COMM 3559"
+          ]
+        },
+        "check_before_cgbm_without": "COMM 1800"
+      },
+      "Astronomy": {
+        "references": [
+          "MATH 1310",
+          "MATH 1320",
+          "PHYS 1420",
+          "PHYS 1425",
+          "ASTR 2110",
+          "ASTR 2120",
+          "ASTR 4140"
+        ],
+        "first_one_of": [
+          "PHYS 1420",
+          "PHYS 1425"
+        ],
+        "plus_lab": true,
+        "required": [
+          "ASTR 2110",
+          "ASTR 2120",
+          "ASTR 4140"
+        ],
+        "corequisite": {
+          "PHYS 1420": [
+            "MATH 1320"
+          ]
+        },
+        "prerequisite": {
+          "PHYS 1425": [
+            "MATH 1320"
+          ]
+        },
+        "check_general_three_course_rule": true
+      },
+      "Economics": {
+        "references": [
+          "ECON 3010",
+          "ECON 3110",
+          "ECON 2010"
+        ],
+        "minimum_courses": 3,
+        "credits": 9,
+        "prerequisite": [
+          "ECON 2010"
+        ],
+        "one_of": [
+          "ECON 3010",
+          "ECON 3110"
+        ],
+        "one_of_grade_min": "C+",
+        "additional_count": 2,
+        "additional_levels": [
+          3000,
+          4000
+        ]
+      },
+      "Educational Analytics": {
+        "references": [
+          "EDLF 2080",
+          "EDLF 3700",
+          "EDLF 3701",
+          "EDLF 4110"
+        ],
+        "count": 3,
+        "listed": [
+          "EDLF 2080",
+          "EDLF 3700",
+          "EDLF 3701",
+          "EDLF 4110"
+        ],
+        "exact_choice_review": true
+      },
+      "Environmental Science": {
+        "references": [
+          "EVSC 2800",
+          "EVSC 3200",
+          "EVSC 3300",
+          "EVSC 3600",
+          "EVSC 3020",
+          "EVSC 4010",
+          "EVSC 4035",
+          "EVSC 4080",
+          "EVSC 4170",
+          "EVSC 4290",
+          "EVSC 4340",
+          "EVSC 4370",
+          "EVSC 4390",
+          "EVSC 4470",
+          "EVSC 4559",
+          "EVSC 4630",
+          "EVSC 4640",
+          "EVSC 4660",
+          "EVSC 4840",
+          "EVSC 4890",
+          "EVSC 5030",
+          "EVSC 5040",
+          "EVAT 5300",
+          "EVAT 5400",
+          "EVEC 5220",
+          "EVGE 5820",
+          "EVGE 5840",
+          "EVHY 5610",
+          "EVHY 5640",
+          "EVHY 5650"
+        ],
+        "one_bundle": [
+          [
+            "EVSC 2800",
+            "EVSC 2801"
+          ],
+          [
+            "EVSC 3200",
+            "EVSC 3201"
+          ],
+          [
+            "EVSC 3300",
+            "EVSC 3301"
+          ],
+          [
+            "EVSC 3600",
+            "EVSC 3601"
+          ]
+        ],
+        "electives": 2,
+        "elective_levels": [
+          3000,
+          4000,
+          5000
+        ]
+      },
+      "Global Public Health": {
+        "references": [
+          "PHS 3050",
+          "PHS 3102",
+          "PHS 3104",
+          "PHS 3620"
+        ],
+        "choose": 3,
+        "choices": [
+          "PHS 3050",
+          "PHS 3102",
+          "PHS 3104",
+          "PHS 3620"
+        ],
+        "instructor_permission": true
+      },
+      "Human Movement and Physiology": {
+        "references": [
+          "KINE 2000",
+          "KINE 2200",
+          "KINE 3410",
+          "BIOL 3410",
+          "BIOL 3420",
+          "KINE 3600",
+          "KINE 3601",
+          "KINE 3620",
+          "KINE 3660",
+          "KINE 4600",
+          "KINE 4601"
+        ],
+        "required": [
+          "KINE 2000"
+        ],
+        "electives": 2,
+        "prerequisite": {
+          "KINE 3410": [
+            "BIOL 3410",
+            "BIOL 3420"
+          ],
+          "KINE 4600": [
+            "KINE 3600"
+          ]
+        }
+      },
+      "Mathematics": {
+        "references": [
+          "MATH 1310",
+          "MATH 1320",
+          "MATH 2310",
+          "MATH 3350",
+          "MATH 3250",
+          "MATH 4220",
+          "MATH 4300",
+          "MATH 4720",
+          "MATH 3000",
+          "MATH 3351",
+          "MATH 4040",
+          "MATH 4559",
+          "MATH 3100",
+          "MATH 4110"
+        ],
+        "required": [
+          "MATH 1310",
+          "MATH 1320"
+        ],
+        "recommended": [
+          "MATH 2310"
+        ],
+        "sequence": [
+          "linear_algebra",
+          "math_3000",
+          "math_4000_or_higher"
+        ],
+        "suggested_alternatives_by_slot": [
+          [
+            [
+              "MATH 3350"
+            ],
+            [
+              "MATH 3250"
+            ],
+            [
+              "MATH 4220",
+              "MATH 4300",
+              "MATH 4720"
+            ]
+          ],
+          [
+            [
+              "MATH 3000"
+            ],
+            [
+              "MATH 3350",
+              "MATH 3351"
+            ],
+            [
+              "MATH 4040",
+              "MATH 4559"
+            ]
+          ],
+          [
+            [
+              "MATH 3351"
+            ],
+            [
+              "MATH 3250"
+            ],
+            [
+              "MATH 4720"
+            ]
+          ],
+          [
+            [
+              "MATH 3351"
+            ],
+            [
+              "MATH 3100"
+            ],
+            [
+              "MATH 4110"
+            ]
+          ]
+        ]
+      },
+      "Neuroscience (NESC)": {
+        "references": [
+          "BIOL 2100",
+          "PSYC 3200",
+          "BIOL 3050",
+          "BIOL 3250",
+          "BIOL 4270",
+          "NESC 3450",
+          "PSYC 3100",
+          "PSYC 3160",
+          "PSYC 3240",
+          "PSYC 3420",
+          "PSYC 3440",
+          "PSYC 4100",
+          "PSYC 4250",
+          "PSYC 4260",
+          "PSYC 4310",
+          "PSYC 4420",
+          "PSYC 4500",
+          "PSYC 5270",
+          "PSYC 5326"
+        ],
+        "sequence": [
+          [
+            "BIOL 2100"
+          ],
+          [
+            "PSYC 3200",
+            "BIOL 3050"
+          ],
+          [
+            "one_neuroscience_elective"
+          ]
+        ]
+      },
+      "Public Policy & Leadership": {
+        "references": [
+          "LPPP 2200",
+          "LPPP 3230",
+          "LPPL 3210",
+          "LPPL 4660",
+          "LPPP 4200"
+        ],
+        "minimum_courses": 3,
+        "credits": 9,
+        "required": [
+          "LPPP 2200",
+          "LPPP 3230"
+        ],
+        "one_of": [
+          "LPPL 3210",
+          "LPPL 4660",
+          "LPPP 4200"
+        ]
+      }
+    }
+  },
+  "biology": {
+    "ref": "p13c",
+    "page": 1,
+    "catalog": "2026-27",
+    "declare_since": "2026-08-01",
+    "degree_credits": 120,
+    "biology_core": [
+      "BIOL 3000",
+      "BIOL 3010",
+      "BIOL 3020"
+    ],
+    "biology_elective": {
+      "credits": 15,
+      "approved_lab": true,
+      "min_from_list": 1,
+      "choices": [
+        "BIOL 3030",
+        "BIOL 3040",
+        "BIOL 3050",
+        "BIOL 3090",
+        "BIOL 3180",
+        "BIOL 3240",
+        "BIOL 3250",
+        "BIOL 3270",
+        "BIOL 3450"
+      ]
+    },
+    "physics_pairs": {
+      "1": [
+        [
+          2010,
+          2030
+        ],
+        [
+          1420,
+          1429
+        ],
+        [
+          1425,
+          1429
+        ]
+      ],
+      "2": [
+        [
+          2020,
+          2040
+        ],
+        [
+          2410,
+          2419
+        ],
+        [
+          2415,
+          2419
+        ]
+      ]
+    },
+    "physics_prefix": "PHYS",
+    "math_or_stats_review": true,
+    "accelerated_chemistry_review": true
+  },
+  "physics_ba": {
+    "ref": "p66a",
+    "major_gpa_min": 2,
+    "required_grade_min": "C",
+    "declaration_before_fall_2024": "C-",
+    "apma_space_not_guaranteed": true,
+    "relations": [
+      {
+        "li": 1,
+        "applies_to_row": [
+          "PHYS 1420",
+          "PHYS 1425"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Calc 1"
+        ]
+      },
+      {
+        "li": 2,
+        "applies_to_row": [
+          "PHYS 1429"
+        ],
+        "type": "coreq",
+        "terms": [
+          "Intro Physics 1"
+        ]
+      },
+      {
+        "li": 3,
+        "applies_to_row": [
+          "MATH 2310",
+          "APMA 2120"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Calc 2"
+        ]
+      },
+      {
+        "li": 4,
+        "applies_to_row": [
+          "PHYS 2410",
+          "PHYS 2415",
+          "ECE 2200"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Multivariable Calc"
+        ]
+      },
+      {
+        "li": 5,
+        "applies_to_row": [
+          "PHYS 2419",
+          "ECE 2200"
+        ],
+        "type": "coreq",
+        "terms": [
+          "Intro Physics 2"
+        ]
+      },
+      {
+        "li": 6,
+        "applies_to_row": [
+          "PHYS 2620"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Intro Physics 2"
+        ]
+      },
+      {
+        "li": 7,
+        "applies_to_row": [
+          "MATH 3250",
+          "APMA 2130"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Calc 2"
+        ]
+      },
+      {
+        "li": 8,
+        "applies_to_row": [
+          "PHYS 2720"
+        ],
+        "type": "coreq",
+        "terms": [
+          "Intro Physics 2",
+          "Differential Equations"
+        ]
+      },
+      {
+        "li": 15,
+        "applies_to_row": [
+          "PHYS 3170"
+        ],
+        "type": "prereq",
+        "terms": [
+          "PHYS 3140"
+        ]
+      },
+      {
+        "li": 16,
+        "applies_to_row": [
+          "PHYS 3180"
+        ],
+        "type": "prereq",
+        "terms": [
+          "PHYS 3140"
+        ]
+      }
+    ]
+  },
+  "physics_bs": {
+    "ref": "p66b",
+    "major_gpa_min": 2,
+    "required_grade_min": "C",
+    "declaration_before_fall_2024": "C-",
+    "apma_space_not_guaranteed": true,
+    "relations": [
+      {
+        "li": 1,
+        "applies_to_row": [
+          "PHYS 1420",
+          "PHYS 1425"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Calc 1"
+        ]
+      },
+      {
+        "li": 2,
+        "applies_to_row": [
+          "PHYS 1429"
+        ],
+        "type": "coreq",
+        "terms": [
+          "Intro Physics 1"
+        ]
+      },
+      {
+        "li": 4,
+        "applies_to_row": [
+          "MATH 2310",
+          "APMA 2120"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Calc 2"
+        ]
+      },
+      {
+        "li": 5,
+        "applies_to_row": [
+          "PHYS 2410",
+          "PHYS 2415"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Multivariable Calc"
+        ]
+      },
+      {
+        "li": 6,
+        "applies_to_row": [
+          "PHYS 2419"
+        ],
+        "type": "coreq",
+        "terms": [
+          "Intro Physics 2"
+        ]
+      },
+      {
+        "li": 7,
+        "applies_to_row": [
+          "PHYS 2620"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Intro Physics 2"
+        ]
+      },
+      {
+        "li": 8,
+        "applies_to_row": [
+          "MATH 3250",
+          "APMA 2130"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Calc 2"
+        ]
+      },
+      {
+        "li": 9,
+        "applies_to_row": [
+          "PHYS 2720"
+        ],
+        "type": "coreq",
+        "terms": [
+          "Intro Physics 2",
+          "Differential Equations"
+        ]
+      },
+      {
+        "li": 10,
+        "applies_to_row": [
+          "PHYS 3140"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Physics Workshops 1 and 2",
+          "Modern Physics"
+        ]
+      },
+      {
+        "li": 11,
+        "applies_to_row": [
+          "PHYS 3340"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Multivariable Calc"
+        ]
+      },
+      {
+        "li": 12,
+        "applies_to_row": [
+          "MATH 4220",
+          "APMA 3140"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Differential Equations"
+        ]
+      },
+      {
+        "li": 13,
+        "applies_to_row": [
+          "PHYS 3170",
+          "PHYS 3180"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Intermediate Lab"
+        ]
+      },
+      {
+        "li": 14,
+        "applies_to_row": [
+          "PHYS 3210"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Intro Physics 2",
+          "Differential Equations"
+        ]
+      },
+      {
+        "li": 15,
+        "applies_to_row": [
+          "PHYS 3310"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Modern Physics"
+        ]
+      },
+      {
+        "li": 16,
+        "applies_to_row": [
+          "PHYS 3420"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Intro Physics 2",
+          "Partial Differential Equations"
+        ]
+      },
+      {
+        "li": 17,
+        "applies_to_row": [
+          "PHYS 3430"
+        ],
+        "type": "prereq",
+        "terms": [
+          "E&M 1"
+        ]
+      },
+      {
+        "li": 18,
+        "applies_to_row": [
+          "PHYS 3650"
+        ],
+        "type": "prereq",
+        "terms": [
+          "Modern Physics",
+          "Differential Eqns",
+          "Math for Physics"
+        ]
+      },
+      {
+        "li": 19,
+        "applies_to_row": [
+          "PHYS 3660"
+        ],
+        "type": "prereq",
+        "terms": [
+          "QM 1"
+        ]
+      }
+    ]
+  },
+  "human_biology": {
+    "ref": "p46a",
+    "core": [
+      "RELG 2650",
+      "PHS 3050",
+      "BIOL 3000",
+      "BIOL 3010"
+    ],
+    "recommended_by_end_of_year2": [
+      "RELG 2650",
+      "PHS 3050"
+    ],
+    "recommended_core_by_end_of_year": 3,
+    "year3": {
+      "terms_unresolved": true,
+      "approved_equivalents": true,
+      "table": {
+        "fall": "PHS 3130",
+        "spring": "PHS 4050"
+      },
+      "prose": {
+        "fall": "PHS 4050",
+        "spring": "PHS 3130"
+      }
+    },
+    "year4": {
+      "fall": [
+        "HBIO 4810",
+        "HBIO 4998"
+      ],
+      "spring": [
+        "HBIO 4820",
+        "HBIO 4999"
+      ],
+      "credits_each": 2
+    }
+  },
+  "commerce": {
+    "ref": "p23a",
+    "prerequisites": [
+      "COMM 1800",
+      "ECON 2010"
+    ],
+    "first_writing_requirement": true,
+    "years_of_program": 3
+  },
+  "french": {
+    "ref": "p40a",
+    "in_sample": {
+      "FREN 3039": [
+        "FREN 3031",
+        "FREN 3030"
+      ]
+    }
+  },
+  "latin_american": {
+    "ref": "p52a",
+    "option": "DMP",
+    "year": 4,
+    "courses": [
+      "LAST 4993",
+      "LAST 4999"
+    ],
+    "credits_each": 3
+  },
+  "political_thought": {
+    "ref": "p68a",
+    "year": 4,
+    "thesis": [
+      "PST 4998",
+      "PST 4999"
+    ],
+    "thesis_hours": 6,
+    "with_workshops_hours": 8
+  },
+  "political_philosophy": {
+    "ref": "p67b",
+    "year3": "PPL 2010",
+    "year4": "PPL 4010"
+  },
+  "medieval": {
+    "ref": "p59a",
+    "year2_advice": "MSP 3501"
+  },
+  "nursing": {
+    "ref": "p64a",
+    "route": "traditional_bsn",
+    "clinical_rotation_year": 2,
+    "clinical_rotation_semester_within_year": 2
+  },
+  "bphm": {
+    "ref": "p44a",
+    "accepting_applications_at_snapshot": false,
+    "uva_min": 60,
+    "degree": 120,
+    "major_core": 33
+  }
+}

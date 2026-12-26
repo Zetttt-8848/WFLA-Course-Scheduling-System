@@ -1,0 +1,24 @@
+{
+  "version": "fig-neighbor-v1",
+  "registered_utc": "2026-12-20T13:16:08Z",
+  "study": "development after inspecting fig-assignment-v1",
+  "parent_commit": "8ed463714c88c92a4bd28bae2da11ebfd2e2c317",
+  "design_sha256": "ff3e222242f3597d5560949bbcac688389f90e81c71b7d5a19c8185f5cfc8b2e",
+  "initial_collection_sha256": "266ee4ce56e5277127501099cb9c7dd0b3a4cb5cd74d3beeee47d2e1fe08767a",
+  "cases": "all original nine in their original order",
+  "initial": "published-11",
+  "arms": [
+    "same-building",
+    "shared-book"
+  ],
+  "mode": "physical",
+  "budget": "development",
+  "seed": 260901,
+  "attempts": 1,
+  "data": "Identical students, instructors, room inventory, teaching slots, demand, reserved seats, walking times, unknown blocks and eligibility. The alternative room search set is expanded using the same ledger. No specialist or uncertain classrooms.",
+  "neighbor": "Within each scenario, consecutive or near-consecutive required meetings on shared dates, separated by less than that case's inter-building walk. Consider every registration, both directions, and every already proposed period for those sections. Never require an unrequested optional class.",
+  "same-building": "For each threatened section in its existing periods, add every eligible room in the other section's initial building.",
+  "shared-book": "In addition to same-building, allow every eligible ledger room for the threatened sections and one baseline room obstruction layer with an alternative baseline-free room. Never infer consent for evening rooms under separate local control.",
+  "guard": "Recheck published solution under identical input except scenario label and expanded placements. Protect every previously complete student. Prioritize K, mandatory units, minimum changed sections, minimum reassigned people. Report ceilings and changes, gains, paired loads and losses, retain every negative result.",
+  "scope": "For diagnosis only. No new school validation or claims about actual classrooms or enrollment."
+}

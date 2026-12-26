@@ -12,6 +12,15 @@ BATCHES = {
     "cs": ("CSCI 170", "CSCI 201", "CSCI 270", "CSCI 102", "CSCI 103", "CSCI 104"),
     "core": ("ENGR 102", "MATH 125", "EE 109"),
     "writing": ("WRIT 150", "WRIT 340"),
+    "pressure": ("ISE 315", "ISE 370", "ISE 382", "MATH 226", "MATH 229"),
+    "biomedical": ("BISC 320", "HBIO 301", "EE 348", "EE 354", "BME 413", "BME 445A"),
+    "extras": ("PHYS 152", "EE 457", "CSCI 467", "EE 460", "EE 451"),
+}
+# Do not add the alias as new supply or infer a separate date panel for it.
+ALIASES = {
+    "ISE 382": ("TAC 383", ("31628", "31629")),
+    "EE 451": ("CSCI 452", ("30408", "30409")),
+    "EE 457": ("CSCI 457", ("30567", "31338", "30569", "30605", "31337", "31305", "31285", "31336")),
 }
 KEYS = ("course", "section", "program", "school", "row")
 FIELDS = set(usc_sessions.FIELDS) | {"change_to_pnp"}
@@ -25,7 +34,14 @@ def _target(batch):
     for row in usc.sections("campus"):
         if row["course"] not in selected:
             continue
-        if row["section"] in found or row["listings_for_id"] != 1 or row["identity_conflict"]:
+        names = [row["course"]]
+        if row["course"] in ALIASES:
+            alias, ids = ALIASES[row["course"]]
+            if row["section"] not in ids:
+                raise ValueError("Review new alias identity")
+            names.append(alias)
+        if (row["section"] in found or row["listings_for_id"] != len(names) or row["identity_conflict"]
+                or row["same_id_courses"] != sorted(names)):
             raise ValueError("Non-unique registration identity")
         found[row["section"]] = row
     if {v["course"] for v in found.values()} != set(selected):

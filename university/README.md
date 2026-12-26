@@ -102,3 +102,7 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Wisconsin 首年联选实验登记](madison/design.json)冻结 66 个 FIG 的所有必选课、9 个条件、38 次运行和校历、教室、来源哈希。人员与授权为仿真假设，实验室和时刻缺口不代填。[Boston College 近期注册差错](census/faculty_detail/extension/bc_current.md)区分具体课对与全部受影响人数下界。
 
 [Wisconsin FIG 联选实验](madison/README.md)可从公开来源复建每个组的申请和联选组合，按同一教学日期、教室和人员账本运行四种算法。另见[教室容量冲突与设备核查](policies/MADISON.md)和[时刻待补清单](census/faculty_detail/extension/wisconsin_check.md)。
+
+[专业目录第 4 版](catalogs/pathways/reach4/README.md)纳入 Duke 与 [Virginia](catalogs/pathways/virginia/README.md)，4,332 个主条目中 3,189 个有关联材料，379 个有同一份样表的一至四年课号。另见 [Duke FOCUS](census/faculty_detail/extension/duke_focus.md) 和 [USC 写作课 287 个班号的实际教学日期](policies/USC_WRITING.md)。
+
+[Wisconsin FIG 运行记录](madison/results.jsonl)完整保留 38 次局部仿真。执行 `python -m university.madison.results --xlsx output/research/madison-fig.xlsx` 可逐人复核并生成课程组合、负荷、排课变动与教室缺口表。

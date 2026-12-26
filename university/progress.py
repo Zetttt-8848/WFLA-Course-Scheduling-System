@@ -68,6 +68,9 @@ from .census.faculty_detail.extension import bc_pairs
 from .census.faculty_detail.extension import bc_current
 from .madison import registration as fig_design
 from .policies import madison as madison_rooms
+from .madison import results as fig_scores
+from .census.faculty_detail.extension import duke_focus
+from .catalogs.pathways.virginia import records as virginia
 from .policies import level_audit
 from .catalogs.pathways.duke import records as duke
 from .catalogs.pathways.union import coverage as cumulative
@@ -91,6 +94,7 @@ from .census.faculty_detail.extension import cornell_cohort
 from .catalogs.pathways.emory import records as emory_degrees
 from .catalogs.pathways.expanded import coverage as expanded_degrees
 from .catalogs.pathways.reach3 import coverage as reach3_degrees
+from .catalogs.pathways.reach4 import coverage as reach4_degrees
 from .policies import san_diego
 from .policies import usc_campus
 from .census.faculty_detail.extension import brown_overlap
@@ -289,11 +293,15 @@ def records():
                    san_diego, usc_campus, brown_overlap, irvine_ease, tassels, viterbi26,
                    vanderbilt, usc_dialogs, reach3_degrees, usc_focus, usc_crosswalk,
                    wisconsin_figs, wisconsin_history, bc_pairs, level_audit, duke, bc_current, fig_design,
-                   madison_rooms):
+                   madison_rooms, fig_scores, duke_focus, virginia, reach4_degrees):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
         yield row(**dict(raw,artifact_path="university/policies/USC_CORE.md"))
+    for raw in usc_dialogs.progress_rows("writing"):
+        yield row(**dict(raw,artifact_path="university/policies/USC_WRITING.md"))
+    for raw in fig_scores.registered_followup():
+        yield row(**raw)
     for raw in evidence_union.progress_rows("campus"):
         yield row(**raw)
     # The target population is a research question, never a synthetic denominator.

@@ -13,6 +13,27 @@ const courses = {
   EE: ['ENGV', '109'],
   WRIT: ['DRNS', '150', '340'],
 };
+// Separate dated cohorts. Repeated requests across the three lists reuse
+// a single program visit and a section can be captured at most once.
+const cohorts = {
+  pressure: {ISE:['ENGV','315','370','382'], MATH:['DRNS','226','229']},
+  biomedical: {BISC:['DRNS','320'], HBIO:['DRNS','301'], EE:['ENGV','348','354'], BME:['ENGV','413','445A']},
+  extras: {PHYS:['DRNS','152'], EE:['ENGV','457','460','451'], CSCI:['ENGV','467']},
+};
+
+function selectedCourses(requested) {
+  const plan = {};
+  for (const key of requested) {
+    if (!Object.hasOwn(courses,key) && !Object.hasOwn(cohorts,key)) throw Error('Review program or batch');
+    const items = Object.hasOwn(courses,key) ? {[key]:courses[key]} : cohorts[key];
+    for (const [program,[school,...numbers]] of Object.entries(items)) {
+      const [prior,...old] = plan[program] || [school];
+      if (prior!==school) throw Error('Review program identity');
+      plan[program] = [school,...new Set([...old,...numbers])];
+    }
+  }
+  return plan;
+}
 
 function datesOnly(dialog) {
   const title = dialog.querySelector('.subtitle')?.innerText || '';
@@ -56,17 +77,17 @@ function datesOnly(dialog) {
 
 async function capture() {
   const [out,...requested] = process.argv.slice(2);
-  if (!out || !requested.length || !requested.every(k=>Object.hasOwn(courses,k))) {
-    throw Error('Usage: node usc_detail_source.cjs OUTPUT_DIR CSCI ENGR MATH EE WRIT');
+  if (!out || !requested.length) {
+    throw Error('Usage: node usc_detail_source.cjs OUTPUT_DIR CSCI ENGR MATH EE WRIT pressure biomedical extras');
   }
+  const plan=selectedCourses(requested);
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
   try {
     const page=await browser.newPage();
     const robots=await page.request.get(site+'/robots.txt',{timeout:25000});
     if(robots.status()!==404) throw Error('Review site policy before proceeding');
-    for (const program of requested) {
-      const [school,...numbers]=courses[program];
+    for (const [program,[school,...numbers]] of Object.entries(plan)) {
       const snapshot=JSON.parse(fs.readFileSync(path.join(__dirname,'usc-fall',school+'_'+program+'.json'),'utf8'));
       const source=term+program+'/school/'+school;
       const expected=numbers.map(number=>snapshot.records.find(c=>c.course===program+' '+number));
