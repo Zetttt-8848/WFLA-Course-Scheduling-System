@@ -7,7 +7,7 @@ const exitNote=()=>view.d.identity.kind==='local'||view.d.action!=='opened'||vie
   `<p class="notice">打开新数据将替换本机当前版本。${view.d.stats?.valid?exportLink('bundle.zip','先导出当前方案','link'):exportLink('input.json','先导出当前输入','link')}</p>`:''
 export function demo(){
   const i=initial()
-  const kinds={published:'公开课表与仿真需求',fig:'UW–Madison · 首年联选仿真',panel:'院校规则 · 合成压力测试',example:'教学与验收反例'}
+  const kinds={published:'公开课表与仿真需求',usc:'USC · 工业工程三年级仿真',fig:'UW–Madison · 首年联选仿真',panel:'院校规则 · 合成压力测试',example:'教学与验收反例'}
   modal('切换数据集',`<div class="stack">${exitNote()}
     ${field('数据类别','kind',options(kinds,i.kind==='local'?'published':i.kind))}
     <div id="demo-key"></div><div id="demo-case"></div><div id="demo-method"></div>
@@ -17,25 +17,28 @@ export function demo(){
 }
 export function dataset(changed){
   const i=initial(),kind=$('#kind').value, catalog=view.catalog
+  const datasets=kind==='usc'?catalog.usc:kind==='fig'?catalog.fig:catalog.public
   if(changed==='kind'){
-    const data=kind==='example'?catalog.demos:catalog.schools.filter(x=>kind==='panel'||(kind==='fig'?catalog.fig:catalog.public).some(a=>a.key===x.key))
+    const data=kind==='example'?catalog.demos:catalog.schools.filter(x=>kind==='panel'||datasets.some(a=>a.key===x.key))
     const current=i.kind===kind?i.key:kind==='published'?'rice.edu':view.d.school?.key
     $('#demo-key').innerHTML=field(kind==='example'?'案例':'学校','key',data.map(x=>option(x.key,x.label||x.cn+' · '+x.en,current)).join(''))
   }
   const key=$('#key').value
-  const list=(kind==='fig'?catalog.fig:catalog.public).filter(x=>x.key===key)
+  const list=datasets.filter(x=>x.key===key)
   if(changed!=='case'){
-    const show=['published','fig'].includes(kind)
+    const show=['published','fig','usc'].includes(kind)
+    const chosen=kind===i.kind&&key===i.key?i.case:kind==='fig'?'reference':kind==='usc'?'ise-38-minutes-10-shared':'base'
     $('#demo-case').innerHTML=show?field('情景','case',list.map(x=>option(x.case,
-      (cases[x.case]||x.case)+' · '+x.N+' 人',kind===i.kind&&key===i.key?i.case:kind==='fig'?'reference':'base')).join('')):''
+      kind==='usc'?x.cohort+' 人 · 转场 '+x.gap+' 分钟 · 锁班 '+x.other+' 人':(cases[x.case]||x.case)+' · '+x.N+' 人',chosen)).join('')):''
     $('#demo-case').hidden=!show
   }
   const x=list.find(t=>t.case===$('#case')?.value)
   const choices=kind==='panel'?policyMethods:x?.methods||[]
   $('#demo-method').innerHTML=kind==='example'?'':field('核验已归档方案','method',choices.map(k=>option(k,method[k],
-    key===i.key&&i.kind===kind&&choices.includes(i.method)?i.method:kind==='fig'?'same-building':choices.includes('balanced-1-1')?'balanced-1-1':'coverage')).join(''))
+    key===i.key&&i.kind===kind&&choices.includes(i.method)?i.method:kind==='fig'?'same-building':kind==='usc'?'flow':choices.includes('balanced-1-1')?'balanced-1-1':'coverage')).join(''))
   $('#demo-method').hidden=kind==='example'
   $('#demo-note').textContent=kind==='panel'?'使用该校校历与时段规则构造小型联合排课面板。所有分班、资源及占用均为仿真。':
+    kind==='usc'?'本科培养图的四个具名位置，共 16 学分。原班表 29 个班号。学生、联选许可、岗位与教室使用权均为假设。两项人群分别计数。':
     kind==='fig'?'每组 '+x.each+' 人，跨楼 '+x.transfer+' 分钟。联选组合取自校方，学生、任课岗位和教室可用性为假设。组内必须同时获配，未确认时段或实验场地仍计入缺口。':
     kind==='example'?'仅用匿名虚构数据核对硬约束和边界。打开后可在工作台更换求解策略。':
     '基于部分公开班次重建。需求、供给和资格含假设。每次打开都从原始输入复核一次。'

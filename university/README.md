@@ -146,3 +146,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [三版分组取舍](diagrams/README.md)逐项对照最低比例、完整者得失和日峰值。[Cornell](catalogs/pathways/cornell/README.md)保留 91 项核对依据，其中一项硕士记录单列。UCSD 另见[历史院系评审](census/faculty_detail/extension/ucsd_reviews.md)、[逐班例外](policies/TORREY_CLASSES.md)与[考试冲突](policies/TORREY_EXAMS.md)。
 
 [USC 第一轮完整分班档案](viterbi/README.md)含合计 200/202、目标组 36/38 的反例。UCSD 的[历史书院与专业统计](census/faculty_detail/extension/ucsd_college.md)分别校验入学类型、学院和院系边际，未将新生身份当成年级。
+
+[USC 工作台](web/README.md)可直接重放 30 个条件下的三种排法，查看两个分母、时段变动和缺额。培养证据[第八版](catalogs/pathways/reach8/README.md)另核对 Penn、Cornell 及 Michigan LSA 的原目录。新增 [Wake Forest 学籍统计](census/faculty_detail/extension/wake_standing.md)、[Berkeley 数学课](policies/BERKELEY_MATH.md)与[跨系考试预约](policies/BERKELEY_WINDOWS.md)。

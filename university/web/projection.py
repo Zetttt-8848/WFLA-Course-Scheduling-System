@@ -118,6 +118,12 @@ def board(state):
         pair=state["comparison"]
         d["paired"]={**indices(pair,("lost","mandatory_losses","no_loss_guard","both_primary_improved")),
                      **{r:indices(pair[r],("common","paired")) for r in ("student","instructor")}}
+    if state["identity"]["kind"]=="usc":
+        # A test population is not the university's headcount.
+        d["meta"].update(enrolled=None,unaccounted=None)
+        if not state.get("incident") and a and a["valid"]:
+            from .usc import details
+            d["usc"]=details(state,doc,a)
     if state["identity"]["kind"]=="fig":
         from .fig import details
         d["fig"]=details(state,doc,a)

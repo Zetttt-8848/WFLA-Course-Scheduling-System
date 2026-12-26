@@ -17,6 +17,7 @@ export const weekday = x => (new Date(x).getUTCDay()+6)%7
 export const week0 = x => add(x,-weekday(x))
 export const wkdays = ['周一','周二','周三','周四','周五','周六','周日']
 export const method = {
+  rest:'固定名册 · 保护课间休息',
   'same-building':'同楼调配 · 保护原完整者','shared-book':'扩大教室搜索 · 保护原完整者',
   'same-building-days-11':'同楼调配后调课 · 均衡','same-building-days-21':'同楼调配后调课 · 学生优先',
   'same-building-days-12':'同楼调配后调课 · 教师优先','shared-book-days-11':'扩展搜索后调课 · 均衡',

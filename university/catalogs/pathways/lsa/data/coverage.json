@@ -1,0 +1,2103 @@
+{
+  "version": "umich-lsa-2026-v1",
+  "school_id": "umich.edu",
+  "accessed": "2026-12-26",
+  "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+  "term": "mixed_editions",
+  "mode": "public_school_catalog_index",
+  "source_bytes_sha256": null,
+  "status": "real_partial_reference_only",
+  "files": {
+    "fields-01.jsonl": "161f66873c9e84c4c28e2df22768651ef739fc829f4bfa5a15e2aa53a6c160c8",
+    "index.json": "a792352e1dc23f518215bee45d7e653d11f1de4af652cb87af3360101c3575ce"
+  },
+  "normalized_sha256": "93dc52d0e3bb7fa2b46fd3a051edb81875e1d66b14709c21022f4c01cc48e343",
+  "summary": {
+    "old_lsa_ids": 72,
+    "old_evidence": 72,
+    "old_named": 60,
+    "old_named_non_archived": 59,
+    "old_scopes": {
+      "major": 70,
+      "degree_without_major": 1,
+      "historical_discontinued": 1
+    },
+    "menu_majors": 72,
+    "menu_submajors": 23,
+    "discipline": {
+      "HUM": 28,
+      "SOC": 13,
+      "NAT": 24,
+      "INT": 7
+    },
+    "shared_majors": 71,
+    "parent_majors": 7,
+    "pages": 71,
+    "version_blocks": 245,
+    "key_effective_pairs": 244,
+    "empty_fragments_omitted": 5,
+    "rule_rows": 4330,
+    "coded_rows": 3823,
+    "direct_labels": 1595,
+    "rows_with_credit_mentions": 607,
+    "rows_with_grade_mentions": 173,
+    "blocks_with_minimum": 197,
+    "explicit_fall_2026_by_role": {
+      "sm": 7,
+      "M": 26
+    },
+    "original_ids_explicit_fall_2026": 25,
+    "winter_2027_latest_majors_also_with_fall_2026": 24,
+    "cs_label_subsets": {
+      "Winter 2026": {
+        "declaration": 15,
+        "all_prerequisites": 30
+      },
+      "Winter 2027": {
+        "declaration": 18,
+        "all_prerequisites": 45
+      }
+    },
+    "econ_statistics_econometrics_label_pairs": 21
+  },
+  "menu": [
+    {
+      "line": 155,
+      "key": "actuarialmathematics",
+      "label": "Actuarial Mathematics (Sub-Major)",
+      "role": "sm",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html",
+      "parent_key": "mathematics",
+      "parent_program_id": "umich.edu/p/336c1683036f9532da66",
+      "observed_effective_terms": [
+        "Winter 2025",
+        "Winter 2026",
+        "Fall 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html#effective-929"
+    },
+    {
+      "line": 157,
+      "key": "afroamericanandafricanstudies",
+      "label": "Afroamerican and African Studies (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/8c067d4483159a6fd2e0",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/afroamerican-and-african-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2011",
+        "Fall 2020",
+        "Winter 2024",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 161,
+      "key": "americanculture",
+      "label": "American Culture (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/d27a955ef9b30aac8441",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/american-culture-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2014",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/american-culture-major.html#effective-327"
+    },
+    {
+      "line": 165,
+      "key": "anthropology",
+      "label": "Anthropology (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/b5309fd73c282f37e0e9",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/anthropology-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2016",
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 173,
+      "key": "archaeology",
+      "label": "Archaeology (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/anthropology-major.html",
+      "parent_key": "anthropology",
+      "parent_program_id": "umich.edu/p/b5309fd73c282f37e0e9",
+      "observed_effective_terms": [
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 175,
+      "key": "archaeologyoftheancientmediterranean",
+      "label": "Archaeology of the Ancient Mediterranean (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/3730904d6c38d52541ee",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/archaeology_of_the_ancient_mediterranean-maj.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 185,
+      "key": "artsandideasinthehumanities",
+      "label": "Arts & Ideas in the Humanities (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/b8a57c54e6649f32a720",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/arts-ideas-in-the-humanities-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2018",
+        "Fall 2020",
+        "Winter 2022"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 189,
+      "key": "asianstudies",
+      "label": "Asian Studies (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/e389b233526aab1cce48",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/asian-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2017",
+        "Fall 2020",
+        "Winter 2021",
+        "Fall 2021",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/asian-studies-major.html#effective-221"
+    },
+    {
+      "line": 195,
+      "key": "astronomyandastrophysics",
+      "label": "Astronomy and Astrophysics (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/b16a5d2dc3852cc144e9",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/astronomy-and-astrophysics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2012",
+        "Fall 2016",
+        "Winter 2017",
+        "Winter 2023",
+        "Winter 2024",
+        "Fall 2026"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/astronomy-and-astrophysics-major.html#effective-150"
+    },
+    {
+      "line": 201,
+      "key": "biochemistry",
+      "label": "Biochemistry [B.S.] (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/8d4b51dcdd98b95c2875",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biochemistry-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/biochemistry-major.html#effective-231"
+    },
+    {
+      "line": 205,
+      "key": "biologicalphysicstrack",
+      "label": "Biological Physics Track (Sub-Major)",
+      "role": "sm",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biophysics-major.html",
+      "parent_key": "biophysics",
+      "parent_program_id": "umich.edu/p/dacbb2e6f10e90349a93",
+      "observed_effective_terms": [
+        "Fall 2016",
+        "Winter 2020",
+        "Fall 2021",
+        "Winter 2026"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 207,
+      "key": "biology",
+      "label": "Biology (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/6726ec7a743f2339d39a",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biology-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/biology-major.html#effective-253"
+    },
+    {
+      "line": 211,
+      "key": "biologyhealthandsociety",
+      "label": "Biology, Health, and Society (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/48f18ce0258f5647cab8",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biology-health-and-society-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/biology-health-and-society-major.html#effective-247"
+    },
+    {
+      "line": 213,
+      "key": "biomolecularscience",
+      "label": "Biomolecular Science [A.B. or B.S.] (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/3d96e63f6872061dd770",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biomolecular-science-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2023",
+        "Winter 2024",
+        "Fall 2024",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 217,
+      "key": "biophysics",
+      "label": "Biophysics [B.S.] (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/dacbb2e6f10e90349a93",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biophysics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2020",
+        "Fall 2024"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 219,
+      "key": "biopsychologycognitionandneuroscience",
+      "label": "Biopsychology, Cognition, and Neuroscience (BCN) (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/b0cbbb4a0f8b2901b767",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biopsychology-cognition-and-neuroscience-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2023",
+        "Fall 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 221,
+      "key": "biotechnologyandbioenvironmentalsciences",
+      "label": "Biotechnology and Bioenvironmental Sciences (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biotechnology-and-bioenvironmental-sciences-maj.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/biotechnology-and-bioenvironmental-sciences-maj.html#effective-272"
+    },
+    {
+      "line": 227,
+      "key": "cellularandmolecularbiomedicalscience",
+      "label": "Cellular and Molecular Biomedical Science (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/afbaf18f2ee02bc62d44",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/cell-and-molecular-biomedical-science-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/cell-and-molecular-biomedical-science-major.html#effective-255"
+    },
+    {
+      "line": 229,
+      "key": "chemistry",
+      "label": "Chemistry (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/1db5e3b827a48113032f",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/chemistry-maj.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2023",
+        "Winter 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 235,
+      "key": "classicalcivilization",
+      "label": "Classical Civilization (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/233f57d6f98a17db62e7",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/classical-civilization-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2023",
+        "Fall 2024",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/classical-civilization-major.html#effective-234"
+    },
+    {
+      "line": 241,
+      "key": "classicallanguagesandliteratures",
+      "label": "Classical Languages and Literatures (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/d3895825c4cbffe167c9",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/classical-languages-and-literatures-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2018",
+        "Winter 2021",
+        "Winter 2023",
+        "Fall 2024"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 245,
+      "key": "cognitivescience",
+      "label": "Cognitive Science (Major)",
+      "role": "M",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/be7d7b408737c563cf7d",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/cognitive-science-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2025",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/cognitive-science-major.html#effective-267"
+    },
+    {
+      "line": 247,
+      "key": "communicationandmedia",
+      "label": "Communication and Media (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/ee95d90d5e55ceb4778a",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/communication-and-media-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2020",
+        "Fall 2022",
+        "Winter 2023",
+        "Fall 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 251,
+      "key": "comparativecultureandidentitycci",
+      "label": "Comparative Culture & Identity (CCI) (Sub-Major)",
+      "role": "sm",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/international-studies-major.html",
+      "parent_key": "internationalstudies",
+      "parent_program_id": "umich.edu/p/a2c6176aeec766ae97e8",
+      "observed_effective_terms": [
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 253,
+      "key": "comparativeliteratureartsandmedia",
+      "label": "Comparative Literature, Arts, and Media (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/e6e3ec81793f8f6962f9",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/comparative_literature_arts_and_media-maj.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2026"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 257,
+      "key": "computerscience",
+      "label": "Computer Science (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/48ad60e8281ff3f9a4a8",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/computer-science-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2012",
+        "Fall 2022",
+        "Fall 2024",
+        "Winter 2025",
+        "Winter 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/computer-science-major.html#effective-175"
+    },
+    {
+      "line": 267,
+      "key": "creativewritingandliterature",
+      "label": "Creative Writing and Literature (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/4c3f1a9b61df3df59197",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/creative-writing-literature-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2023",
+        "Winter 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 271,
+      "key": "cultureandmedia",
+      "label": "Culture and Media (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/anthropology-major.html",
+      "parent_key": "anthropology",
+      "parent_program_id": "umich.edu/p/b5309fd73c282f37e0e9",
+      "observed_effective_terms": [
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 279,
+      "key": "datascience",
+      "label": "Data Science (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/ff085ef2586bb489f14e",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/data-science-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2024",
+        "Fall 2024",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/data-science-major.html#effective-238"
+    },
+    {
+      "line": 287,
+      "key": "drama",
+      "label": "Drama (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/b27e1a6d3b7f6443c3a9",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/drama-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2015",
+        "Winter 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 293,
+      "key": "earthandenvironmentalsciences",
+      "label": "Earth and Environmental Sciences (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/3f121267e7ea95e556a6",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/earth-and-environmental-sciences-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 301,
+      "key": "ecologyevolutionandbiodiversity",
+      "label": "Ecology, Evolution, and Biodiversity (EEB) (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/0290f0390d618701226f",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/ecology_evolution_and_biodiversity_eeb-maj.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/ecology_evolution_and_biodiversity_eeb-maj.html#effective-243"
+    },
+    {
+      "line": 303,
+      "key": "economics",
+      "label": "Economics (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/1e7657a0bcf3b61f9dfe",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/economics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/economics-major.html#effective-219"
+    },
+    {
+      "line": 313,
+      "key": "english",
+      "label": "English (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/b889692a0dee42cd9376",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/english-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2026",
+        "Winter 2027"
+      ],
+      "named": false,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/english-major.html#effective-241"
+    },
+    {
+      "line": 319,
+      "key": "environment",
+      "label": "Environment (Major)",
+      "role": "M",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/83173335d3855cf248b5",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/the-environment-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2024",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 323,
+      "key": "environmentandconservation",
+      "label": "Environment and Conservation (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/anthropology-major.html",
+      "parent_key": "anthropology",
+      "parent_program_id": "umich.edu/p/b5309fd73c282f37e0e9",
+      "observed_effective_terms": [
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 329,
+      "key": "ethnicstudies",
+      "label": "Ethnic Studies (Sub-Major)",
+      "role": "sm",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/american-culture-major.html",
+      "parent_key": "americanculture",
+      "parent_program_id": "umich.edu/p/d27a955ef9b30aac8441",
+      "observed_effective_terms": [
+        "Winter 2021",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/american-culture-major.html#effective-303"
+    },
+    {
+      "line": 331,
+      "key": "filmtelevisionandmedia",
+      "label": "Film, Television, and Media (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/6b4466a8a6608caeaacf",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/film-television-and-media-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2018",
+        "Fall 2024",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 335,
+      "key": "frenchandfrancophonestudies",
+      "label": "French and Francophone Studies (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/14afd7ff32c8ad965db1",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/french-and-francophone-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2022",
+        "Winter 2024",
+        "Winter 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/french-and-francophone-studies-major.html#effective-214"
+    },
+    {
+      "line": 339,
+      "key": "genderandhealth",
+      "label": "Gender and Health (Major)",
+      "role": "M",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/1f588ad2a5900536a9b1",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/gender-and-health-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Summer 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 345,
+      "key": "generalstudies",
+      "label": "General Studies (Major)",
+      "role": "M",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/c65ec19eb1c39f9e3df9",
+      "source": "https://lsa.umich.edu/advising/degrees-majors/bachelor-of-general-studies.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 351,
+      "key": "german",
+      "label": "German (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/d58d38175dc3fb678104",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/german-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2014",
+        "Winter 2017"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 355,
+      "key": "globalenvironmentandhealthgeh",
+      "label": "Global Environment & Health (GEH) (Sub-Major)",
+      "role": "sm",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/international-studies-major.html",
+      "parent_key": "internationalstudies",
+      "parent_program_id": "umich.edu/p/a2c6176aeec766ae97e8",
+      "observed_effective_terms": [
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 363,
+      "key": "greekancientlanguageandliterature",
+      "label": "Greek (Ancient) Language and Literature (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/ae933a6ec9a336682381",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/greek-ancient-language-and-literature-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2016",
+        "Fall 2018",
+        "Winter 2023",
+        "Fall 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 365,
+      "key": "greekmodernlanguageandculture",
+      "label": "Greek (Modern) Language and Culture (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/681f3decd3221b0e7079",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/greek-modern-language-and-culture-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2016",
+        "Fall 2018",
+        "Winter 2023",
+        "Fall 2024"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 369,
+      "key": "history",
+      "label": "History (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/2a539ffdc3ac6c036bb8",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/history-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2014",
+        "Fall 2022"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 373,
+      "key": "historyofart",
+      "label": "History of Art (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/9e5b041649768480090b",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/history-of-art-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2016",
+        "Winter 2018",
+        "Fall 2023"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 381,
+      "key": "honorsmathematics",
+      "label": "Honors Mathematics (Sub-Major)",
+      "role": "sm",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html",
+      "parent_key": "mathematics",
+      "parent_program_id": "umich.edu/p/336c1683036f9532da66",
+      "observed_effective_terms": [
+        "Fall 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html#effective-761"
+    },
+    {
+      "line": 385,
+      "key": "humanoriginsbiologyandbehavior",
+      "label": "Human Origins, Biology, and Behavior (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/045918f6351bb6c4c43a",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/human-origins-biology-and-behavior-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 391,
+      "key": "interdisciplinaryastronomy",
+      "label": "Interdisciplinary Astronomy (B.A. or B.S.) (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/15c92426d4759a01d6f2",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/interdisciplinary-astronomy-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2015",
+        "Winter 2018",
+        "Fall 2022",
+        "Fall 2026"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/interdisciplinary-astronomy-major.html#effective-150"
+    },
+    {
+      "line": 393,
+      "key": "interdisciplinarychemicalsciences",
+      "label": "Interdisciplinary Chemical Sciences (ICS) [A.B. or B.S.] (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/beeab2adc09c515c9dc8",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/interdisciplinary-chemical-sciences-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2015",
+        "Fall 2022",
+        "Winter 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 395,
+      "key": "interdisciplinaryphysics",
+      "label": "Interdisciplinary Physics (A.B. or B.S.) (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/f2b52bb1957655d1defa",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/interdisciplinary-physics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2021",
+        "Winter 2022",
+        "Fall 2025",
+        "Winter 2026"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 399,
+      "key": "internationalsecuritynormsandcooperationisnc",
+      "label": "International Security, Norms & Cooperation (ISNC) (Sub-Major)",
+      "role": "sm",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/international-studies-major.html",
+      "parent_key": "internationalstudies",
+      "parent_program_id": "umich.edu/p/a2c6176aeec766ae97e8",
+      "observed_effective_terms": [
+        "Fall 2020",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 401,
+      "key": "internationalstudies",
+      "label": "International Studies (Major)",
+      "role": "M",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/a2c6176aeec766ae97e8",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/international-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2020",
+        "Winter 2021",
+        "Fall 2025"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 407,
+      "key": "italian",
+      "label": "Italian (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/4ffd6fbf192f026ba80d",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/italian-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2018",
+        "Fall 2019",
+        "Winter 2021",
+        "Fall 2022",
+        "Winter 2026"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 411,
+      "key": "judaicstudies",
+      "label": "Judaic Studies (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/52ff3138bfec683ad60b",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/judaic-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2016",
+        "Winter 2020",
+        "Fall 2020",
+        "Fall 2021"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 415,
+      "key": "latinamericanandcaribbeanstudies",
+      "label": "Latin American and Caribbean Studies (Major)",
+      "role": "M",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/d6fc6a1c8b0d3fee29ba",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/latin-american-and-caribbean-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2016"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 419,
+      "key": "latinlanguageandliterature",
+      "label": "Latin Language and Literature (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/f4446573fb5ca8307eaf",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/latin-language-and-literature-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2020",
+        "Winter 2021",
+        "Winter 2023",
+        "Fall 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 421,
+      "key": "latinalatinostudies",
+      "label": "Latina/Latino Studies (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/5839c91699c947839429",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/latina-latino-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2014",
+        "Winter 2019",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/latina-latino-studies-major.html#effective-184"
+    },
+    {
+      "line": 427,
+      "key": "lawjusticeandsocialchange",
+      "label": "Law, Justice, and Social Change (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/sociology-major.html",
+      "parent_key": "sociology",
+      "parent_program_id": "umich.edu/p/47ae278079d3ae130823",
+      "observed_effective_terms": [
+        "Fall 2014",
+        "Winter 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 431,
+      "key": "linguistics",
+      "label": "Linguistics (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/45c1ecfd215bdc9cce39",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/linguistics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2017",
+        "Winter 2018",
+        "Fall 2021",
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 435,
+      "key": "mathematicalsciences",
+      "label": "Mathematical Sciences (Sub-Major)",
+      "role": "sm",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html",
+      "parent_key": "mathematics",
+      "parent_program_id": "umich.edu/p/336c1683036f9532da66",
+      "observed_effective_terms": [
+        "Winter 2025",
+        "Fall 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html#effective-1009"
+    },
+    {
+      "line": 437,
+      "key": "mathematics",
+      "label": "Mathematics (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/336c1683036f9532da66",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2025",
+        "Winter 2027"
+      ],
+      "named": false,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html#effective-1409"
+    },
+    {
+      "line": 441,
+      "key": "mathematicsoffinanceandriskmanagement",
+      "label": "Mathematics of Finance and Risk Management (Sub-Major)",
+      "role": "sm",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html",
+      "parent_key": "mathematics",
+      "parent_program_id": "umich.edu/p/336c1683036f9532da66",
+      "observed_effective_terms": [
+        "Winter 2025",
+        "Fall 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html#effective-848"
+    },
+    {
+      "line": 445,
+      "key": "medicalanthropology",
+      "label": "Medical Anthropology (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/anthropology-major.html",
+      "parent_key": "anthropology",
+      "parent_program_id": "umich.edu/p/b5309fd73c282f37e0e9",
+      "observed_effective_terms": [
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 449,
+      "key": "microbiology",
+      "label": "Microbiology (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/c7a31a711d39a9854cde",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/microbiology-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/microbiology-major.html#effective-239"
+    },
+    {
+      "line": 451,
+      "key": "middleeaststudies",
+      "label": "Middle East Studies (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/03624f5d0b6eef7bb2c9",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/middle-east-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2018",
+        "Fall 2020"
+      ],
+      "named": false,
+      "fall_2026": null
+    },
+    {
+      "line": 455,
+      "key": "middleeasternandnorthafricanstudies",
+      "label": "Middle Eastern and North African Studies (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/d21b6b7e68715bdad99b",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/middle-eastern-and-north-african-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2016"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 459,
+      "key": "molecularcellularanddevelopmentalbiology",
+      "label": "Molecular, Cellular, and Developmental Biology (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/9c5c162e4572c092cd3c",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/molecular-cellular-and-developmental-biology-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/molecular-cellular-and-developmental-biology-major.html#effective-244"
+    },
+    {
+      "line": 471,
+      "key": "neuroscience",
+      "label": "Neuroscience (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/4e40553b1924119d257a",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/neuroscience-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/neuroscience-major.html#effective-242"
+    },
+    {
+      "line": 477,
+      "key": "organizationalstudies",
+      "label": "Organizational Studies (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/e54954d9765526c3228d",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/organizational-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2022",
+        "Fall 2024",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 487,
+      "key": "philosophy",
+      "label": "Philosophy (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/2d458f68854d08d5c0ed",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/philosophy-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2012",
+        "Fall 2019",
+        "Winter 2022"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 491,
+      "key": "philosophypoliticsandeconomics",
+      "label": "Philosophy, Politics, and Economics (Major)",
+      "role": "M",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/7c460c9a79915b6406e7",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/philosophy-politics-and-economics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2019",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 493,
+      "key": "physics",
+      "label": "Physics (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/ad7a48092b869acafdae",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/physics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Fall 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/physics-major.html#effective-241"
+    },
+    {
+      "line": 499,
+      "key": "polish",
+      "label": "Polish (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/02df38d3818bdbac0d86",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/polish-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2013"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 503,
+      "key": "politicaleconomyanddevelopmentped",
+      "label": "Political Economy & Development (PED) (Sub-Major)",
+      "role": "sm",
+      "discipline": "INT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/international-studies-major.html",
+      "parent_key": "internationalstudies",
+      "parent_program_id": "umich.edu/p/a2c6176aeec766ae97e8",
+      "observed_effective_terms": [
+        "Fall 2020",
+        "Winter 2021",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 505,
+      "key": "politicalscience",
+      "label": "Political Science (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/e27f850bb1dca29e7dda",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/political-science-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2016",
+        "Fall 2024"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 509,
+      "key": "politicslawandeconomy",
+      "label": "Politics, Law, and Economy (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/anthropology-major.html",
+      "parent_key": "anthropology",
+      "parent_program_id": "umich.edu/p/b5309fd73c282f37e0e9",
+      "observed_effective_terms": [
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 513,
+      "key": "poweridentityandinequality",
+      "label": "Power, Identity, and Inequality (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/anthropology-major.html",
+      "parent_key": "anthropology",
+      "parent_program_id": "umich.edu/p/b5309fd73c282f37e0e9",
+      "observed_effective_terms": [
+        "Fall 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 515,
+      "key": "psychology",
+      "label": "Psychology (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/222dfc6c8b2ad3653981",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/psychology-general-social-science-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2023",
+        "Fall 2024",
+        "Fall 2025"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 519,
+      "key": "puremathematics",
+      "label": "Pure Mathematics (Sub-Major)",
+      "role": "sm",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html",
+      "parent_key": "mathematics",
+      "parent_program_id": "umich.edu/p/336c1683036f9532da66",
+      "observed_effective_terms": [
+        "Winter 2025",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html#effective-1485"
+    },
+    {
+      "line": 527,
+      "key": "romancelanguagesandliteratures",
+      "label": "Romance Languages and Literatures (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/9e67a314ef31d8666823",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/romance-languages-and-literatures-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2023",
+        "Winter 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/romance-languages-and-literatures-major.html#effective-231"
+    },
+    {
+      "line": 529,
+      "key": "russian",
+      "label": "Russian (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/8aec43cc95eaa9ac9f23",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/russian-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2016",
+        "Winter 2019",
+        "Winter 2022"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 535,
+      "key": "russianeasteuropeanandeurasianstudies",
+      "label": "Russian, East European and Eurasian Studies (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/86f091995161044a306c",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/russian-east-european-and-eurasian-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2015",
+        "Winter 2017"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 541,
+      "key": "screenwriting",
+      "label": "Screenwriting (Sub-Major)",
+      "role": "sm",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/film-television-and-media-major.html",
+      "parent_key": "filmtelevisionandmedia",
+      "parent_program_id": "umich.edu/p/6b4466a8a6608caeaacf",
+      "observed_effective_terms": [
+        "Fall 2019"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 543,
+      "key": "secondarymathematicsteachingcertificate",
+      "label": "Secondary Mathematics Teaching Certificate (Sub-Major)",
+      "role": "sm",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html",
+      "parent_key": "mathematics",
+      "parent_program_id": "umich.edu/p/336c1683036f9532da66",
+      "observed_effective_terms": [
+        "Winter 2025",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/mathematics-major.html#effective-1565"
+    },
+    {
+      "line": 549,
+      "key": "socialtheoryandpractice",
+      "label": "Social Theory and Practice (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/e47d9b1e6b7b6c733b58",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/social-theory-and-practice-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2015",
+        "Winter 2026"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 551,
+      "key": "sociology",
+      "label": "Sociology (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/47ae278079d3ae130823",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/sociology-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2014",
+        "Winter 2017",
+        "Winter 2019",
+        "Fall 2019",
+        "Winter 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 553,
+      "key": "sociologyandsocialwork",
+      "label": "Sociology and Social Work (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/sociology-major.html",
+      "parent_key": "sociology",
+      "parent_program_id": "umich.edu/p/47ae278079d3ae130823",
+      "observed_effective_terms": [
+        "Fall 2019",
+        "Winter 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 555,
+      "key": "sociologyofhealthandmedicine",
+      "label": "Sociology of Health & Medicine (Sub-Major)",
+      "role": "sm",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/sociology-major.html",
+      "parent_key": "sociology",
+      "parent_program_id": "umich.edu/p/47ae278079d3ae130823",
+      "observed_effective_terms": [
+        "Winter 2017",
+        "Winter 2023"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 559,
+      "key": "spanish",
+      "label": "Spanish (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/17d96d351a91d3b0f8b6",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/spanish-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2022",
+        "Fall 2025",
+        "Winter 2026",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/spanish-major.html#effective-222"
+    },
+    {
+      "line": 563,
+      "key": "statistics",
+      "label": "Statistics (Major)",
+      "role": "M",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/6ae06a7f9de620054b56",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/statistics-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Winter 2019",
+        "Winter 2021",
+        "Fall 2021",
+        "Winter 2023",
+        "Fall 2023",
+        "Winter 2027"
+      ],
+      "named": true,
+      "fall_2026": "https://lsa.umich.edu/lsa/academics/majors-minors/statistics-major.html#effective-192"
+    },
+    {
+      "line": 567,
+      "key": "structuralbiologytrack",
+      "label": "Structural Biology Track (Sub-Major)",
+      "role": "sm",
+      "discipline": "NAT",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": null,
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/biophysics-major.html",
+      "parent_key": "biophysics",
+      "parent_program_id": "umich.edu/p/dacbb2e6f10e90349a93",
+      "observed_effective_terms": [
+        "Fall 2016",
+        "Winter 2019",
+        "Winter 2020",
+        "Fall 2021",
+        "Winter 2026"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 573,
+      "key": "translation",
+      "label": "Translation (Major)",
+      "role": "M",
+      "discipline": "HUM",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/065f74d319ca6624d8e6",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/translation-maj.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2025",
+        "Winter 2026"
+      ],
+      "named": true,
+      "fall_2026": null
+    },
+    {
+      "line": 585,
+      "key": "womensandgenderstudies",
+      "label": "Women's and Gender Studies (Major)",
+      "role": "M",
+      "discipline": "SOC",
+      "index": "https://lsa.umich.edu/lsa/academics/majors-minors",
+      "program_id": "umich.edu/p/2b17779f753b521d84ee",
+      "source": "https://lsa.umich.edu/lsa/academics/majors-minors/womens-and-gender-studies-major.html",
+      "parent_key": null,
+      "parent_program_id": null,
+      "observed_effective_terms": [
+        "Fall 2020"
+      ],
+      "named": true,
+      "fall_2026": null
+    }
+  ],
+  "old_only": [
+    {
+      "school_id": "umich.edu",
+      "program_id": "umich.edu/p/d2baee965a4c089974ff",
+      "name": "Plant Biology",
+      "unit_ids": [
+        "umich.edu/u/62b11a2cf8ce1764023b"
+      ],
+      "source": "https://lsa.umich.edu/content/dam/biology-assets/biology-documents/PLANTBIO-MAJOR.pdf#page=4",
+      "scope": "historical_discontinued",
+      "key": "plantbiology",
+      "directory": "https://admissions.umich.edu/academics-majors/majors-degrees",
+      "named": true,
+      "current_index": false,
+      "fall_2026": null
+    }
+  ],
+  "manual": {
+    "general_studies": {
+      "url": "https://lsa.umich.edu/advising/degrees-majors/bachelor-of-general-studies.html",
+      "locator": "degree requirements and 60 upper-level credits FAQ",
+      "kind": "degree_without_major",
+      "degree_credits": 120,
+      "min_graded": 90,
+      "upper_min": 60,
+      "upper_lsa_min": 40,
+      "upper_nonlsa_max": 20,
+      "counted_upper_max_per_subject": 20,
+      "crosslist_assignments_per_course": 1,
+      "upper_graded_required_from_elected_term": "Fall 2025",
+      "gpa_min": "2.0",
+      "upper_gpa_min": "2.0",
+      "second_lsa_ba_or_bs_major": false
+    },
+    "plant_biology": {
+      "url": "https://lsa.umich.edu/content/dam/biology-assets/biology-documents/PLANTBIO-MAJOR.pdf#page=4",
+      "as_of": "2025-10-01",
+      "status_url": "https://lsa.umich.edu/biology/undergraduates/majors---minors.html",
+      "discontinued_month": "2026-04",
+      "scope": "archived_requirements_only",
+      "major_credits_min": 30,
+      "major_gpa_min": "2.0",
+      "independent_research_max_credits": 3,
+      "required_groups": [
+        [
+          "BIO 230"
+        ],
+        [
+          "EEB 420",
+          "EEB 436"
+        ],
+        [
+          "MCDB 321",
+          "MCDB 430"
+        ]
+      ],
+      "plant_electives": 2,
+      "minimum_lab": 1,
+      "required_and_elective_overlap": false,
+      "research_lab_alternative": {
+        "codes_as_printed": "EEB/MCDB 300 or 400",
+        "plant_research_lab": true,
+        "min_credits_in_one_term": 3
+      }
+    },
+    "new": {
+      "url": "https://lsa.umich.edu/biology/undergraduates/majors---minors.html",
+      "locator": "BBS Program Guide",
+      "effective": "Fall 2026",
+      "key": "biotechnologyandbioenvironmentalsciences",
+      "new_to_lsa_index_comparison": true
+    },
+    "cs": {
+      "url": "https://lsa.umich.edu/lsa/academics/majors-minors/computer-science-major.html",
+      "scope": "LSA BS only",
+      "windows": [
+        {
+          "effective": "Winter 2026",
+          "through": "Fall 2026",
+          "lines": [
+            173,
+            195
+          ],
+          "capstone_options": [
+            "EECS 443",
+            "approved_major_design_experience"
+          ],
+          "math_examples": [
+            "MATH 115",
+            "MATH 116",
+            "MATH 214",
+            "MATH 215",
+            "MATH 216"
+          ]
+        },
+        {
+          "effective": "Winter 2027",
+          "through": null,
+          "lines": [
+            150,
+            169
+          ],
+          "capstone_options": [
+            "EECS 443",
+            "other_approved_capstone"
+          ],
+          "math_examples": [
+            "MATH 115",
+            "MATH 116",
+            "MATH 214",
+            "MATH 215",
+            "MATH 216",
+            "EECS 245"
+          ]
+        }
+      ],
+      "prerequisite_grade_floor": "C",
+      "requirements_grade_floor": "C",
+      "discrete_choice": [
+        "EECS 203",
+        "MATH 465",
+        "MATH 565"
+      ],
+      "retain_asterisk_on": [
+        "MATH 465",
+        "MATH 565"
+      ],
+      "also_before_declaration": [
+        "EECS 280"
+      ],
+      "math_before_declaration_min": 1,
+      "math_total": 2,
+      "required_core": [
+        "EECS 281",
+        "EECS 370",
+        "EECS 376"
+      ],
+      "approved_probability_or_statistics": 1,
+      "upper_level_min_credits": 26,
+      "technical_elective_credits": 15,
+      "capstone_counts_as_upper_technical_elective": false,
+      "math_menu_exhaustive": false
+    },
+    "economics": {
+      "url": "https://lsa.umich.edu/lsa/academics/majors-minors/economics-major.html",
+      "scope": "LSA",
+      "effective": "Winter 2026",
+      "through": "Fall 2026",
+      "locator": "Economics (Major) Winter 2026 - Fall 2026, Prerequisites through Residency",
+      "declaration": {
+        "before": [
+          "ECON 101",
+          "ECON 102"
+        ],
+        "also_one_of": [
+          "MATH 115",
+          "ECON 210",
+          "MATH 116",
+          "MATH 121",
+          "MATH 156",
+          "MATH 185",
+          "MATH 186",
+          "MATH 205",
+          "MATH 215",
+          "MATH 276",
+          "MATH 285",
+          "MATH 295",
+          "MATH 296"
+        ],
+        "grade_floor": "C",
+        "major_gpa_min": "2.0",
+        "not_sufficient_alone": [
+          "MATH 120"
+        ]
+      },
+      "credits_in_ap_note": {
+        "ECON 101": 4,
+        "ECON 102": 4,
+        "ECON 101X": 2,
+        "ECON 102X": 2
+      },
+      "ap_not_equivalent": {
+        "ECON 101X": "ECON 101",
+        "ECON 102X": "ECON 102"
+      },
+      "ap_micro_or_macro_scores": [
+        4,
+        5
+      ],
+      "total_major_min": 30,
+      "theory_required": [
+        "ECON 401",
+        "ECON 402"
+      ],
+      "theory_suggested_before": [
+        "ECON 401",
+        "ECON 402"
+      ],
+      "suggested_core_completion_before": {
+        "year": 3,
+        "term": 2
+      },
+      "core_grade_floor": "C-",
+      "statistics": {
+        "basic": [
+          "DATASCI 101",
+          "STATS 206",
+          "STATS 250",
+          "STATS 280"
+        ],
+        "intermediate": [
+          "STATS 426",
+          "ECON 451"
+        ],
+        "advanced": [
+          "ECON 453"
+        ]
+      },
+      "econometrics": {
+        "basic": [
+          "ECON 251"
+        ],
+        "intermediate": [
+          "ECON 452"
+        ],
+        "advanced": [
+          "ECON 454"
+        ]
+      },
+      "additional_prerequisites_observed": {
+        "ECON 451": [
+          "MATH 116"
+        ],
+        "ECON 453": [
+          "MATH 215",
+          "MATH 217"
+        ]
+      },
+      "elective_credits": 15,
+      "elective_levels": [
+        300,
+        400
+      ],
+      "elective_400_with_theory_prereq_min_credits": 9,
+      "do_not_count_as_electives": [
+        "ECON 401",
+        "ECON 402",
+        "STATS 206",
+        "STATS 250",
+        "STATS 280",
+        "ECON 251",
+        "ECON 451",
+        "ECON 452",
+        "ECON 453",
+        "ECON 454"
+      ],
+      "independent_study": {
+        "codes": [
+          "ECON 497",
+          "ECON 498",
+          "ECON 499"
+        ],
+        "max_credits": 3,
+        "department_approval_for": [
+          "ECON 499"
+        ]
+      },
+      "ann_arbor_required": [
+        "ECON 401",
+        "ECON 402"
+      ],
+      "ann_arbor_400_with_theory_prereq_min_credits": 4,
+      "outside_ann_arbor_advance_approval": true
+    }
+  }
+}

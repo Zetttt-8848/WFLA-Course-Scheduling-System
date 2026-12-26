@@ -99,6 +99,7 @@ from .census.faculty_detail.extension import gatech_standing, gatech_credit
 from .census.faculty_detail.extension import florida_load
 from .catalogs.pathways.illinois import records as uiuc_curriculum
 from .catalogs.pathways.reach7 import coverage as reach7_degrees
+from .catalogs.pathways.reach8 import coverage as reach8_degrees
 from .policies import berkeley_space
 from .diagrams import equity_ledger
 from .viterbi import grid as ise_grid
@@ -115,6 +116,10 @@ from .viterbi import room_grid
 from .catalogs.pathways.cornell import records as cornell_curricula
 from .viterbi import ledger as ise_ledger
 from .census.faculty_detail.extension import ucsd_college
+from .catalogs.pathways.lsa import records as lsa_curricula
+from .policies import berkeley_math, berkeley_windows
+from .census.faculty_detail.extension import wake_standing
+from .census.faculty_detail.extension import vanderbilt_flow
 from .census.faculty_detail.extension import illinois_connections, berkeley_credit
 from .census.faculty_detail.extension import virginia_engagements,virginia_space
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
@@ -364,7 +369,8 @@ def records():
                    berkeley_joint, berkeley_enrollment, wisconsin_credits, penn_curricula, torrey_testing,
                    torrey_enrollment, wisconsin_colleges, wisconsin_faculty, transfer_ledger, room_grid,
                    ucsd_reviews, torrey_classes, torrey_exams, cornell_curricula,
-                   ise_ledger, ucsd_college):
+                   ise_ledger, ucsd_college, lsa_curricula, berkeley_math, berkeley_windows, wake_standing,
+                   reach8_degrees, vanderbilt_flow):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

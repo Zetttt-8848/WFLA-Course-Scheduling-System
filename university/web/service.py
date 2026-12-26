@@ -34,6 +34,7 @@ def require(ok,message):
 @lru_cache(maxsize=1)
 def catalog():
     from .fig import choices
+    from .usc import choices as usc_choices
     from ..hybrid.run import indexed
     from ..trials.registry import variant
     public=[]
@@ -42,7 +43,7 @@ def catalog():
                            methods=[x["coverage"]["method"] for x in rows]))
     schools=[dict(key=s["domain"],cn=s["cn"],en=s["en"],system=s["system"],rank=s["rank"],
                   split=variant(s["domain"])) for s in population()]
-    return dict(schools=schools,public=public,fig=choices(),demos=[dict(key=k,label=v[0]) for k,v in DEMOS.items()],
+    return dict(schools=schools,public=public,fig=choices(),usc=usc_choices(),demos=[dict(key=k,label=v[0]) for k,v in DEMOS.items()],
                 levels=SPEC["levels"],events=SPEC["events"],rules=SPEC["protocol"])
 
 
@@ -81,6 +82,9 @@ def select_builtin(spec):
     method=spec.get("method","balanced-1-1")
     if kind=="fig":
         from .fig import open_workspace
+        return open_workspace(key,case,method)
+    if kind=="usc":
+        from .usc import open_workspace
         return open_workspace(key,case,method)
     if kind=="example":
         require(key in DEMOS,"未知教学样例")

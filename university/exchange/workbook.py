@@ -130,8 +130,23 @@ def inspect_person(p,role):
 def admission(doc):
     need(isinstance(doc,dict),"输入必须为 campus-1 对象")
     need(not FORBIDDEN.intersection(doc),"初次导入不得自报事件或授课历史")
-    need(not (set(doc)-TOP-{"provenance","evidence","assumptions","counterfactual","seat_expansion","fig"}),
+    need(not (set(doc)-TOP-{"provenance","evidence","assumptions","counterfactual","seat_expansion","fig","scope_notes"}),
          "学校配置存在不支持的字段")
+    if "scope_notes" in doc:
+        # Keep the public simulation caveats through both JSON and workbook round trips.
+        # Never accept a free-form appendix claiming different eligibility or permissions.
+        from ..viterbi.grid import DESIGN as ise,cases as originals
+        from ..viterbi.data import build as original
+        from ..viterbi.room_grid import panels
+        from ..viterbi.room_run import build as reassigned
+        scenario=doc.get("scenario_id")
+        source=next((x for x in originals() if x["scenario_id"]==scenario),None)
+        panel=next((x for x in panels() if x["scenario_id"]==scenario),None)
+        need(doc.get("school_id")==ise["school_id"] and doc.get("term")==ise["term"]
+             and doc.get("evidence_type")==ise["evidence_type"] and (source or panel),
+             "USC 附录不适用于这个情景")
+        reference=original(source) if source else reassigned(panel)
+        need(digest(doc["scope_notes"])==digest(reference["scope_notes"]),"USC 仿真假设与登记附录不符")
     if "fig" in doc:
         from ..madison.registration import SCHOOL,cases,DESIGN
         from ..madison.instance import build
