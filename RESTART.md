@@ -2,6 +2,14 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第十五个恢复点
+
+未完成。开发分支 `18aca297050d20fedda34dfff08458f8a1fc6949` 已核对，工作流 103 通过。真实全校 902 个单元仍尚无法验证。
+
+- `python -m university.berkeley.retime_run verify` 从 v1 对照复核全部 108 项，104 个有解且人数与负荷的整数界均闭合，4 个留人上界不足。归档 `8b97a8575ddfc6a9ae859b28c6aa0605a88b2c57110b0dc3fb31bf872cd3e755`。按[说明](university/berkeley/README.md)重建工作簿，六张表，测试含独立小例穷举。公开课表与仿真联选的结果不能作为真实验收。
+- `python -m university.progress --check` 核对 55,007 行。新增 USC 两批专业、Columbia 年级统计、Penn 辅导规则以及 UT Austin 的晚考和化学实验日期。30 项本地测试已通过。WFLA_AUSTIN_PRINT、WFLA_AUSTIN_NOTES、WFLA_AUSTIN_HB 用本地合规投影。
+- v3b 冻结[两门讲课与六个讨论班](university/berkeley/linked.json)。须保留 21874 与 140 的 4 个异楼时段瓶颈、15 分钟转场和原有学生；授课连续性与早晚时段逐人再核。到校日 v2d 四组实验已算首遍，需重新验证。
+
 ## 12 月 26 日第十四个恢复点
 
 未完成。开发分支 `a57fb8b21cf6eb6fb337c63c42bb52afdf808f64` 已核对，工作流 102 的 Windows 和 Linux 均通过。真实全校 902 个评测单元的分母和资源仍未确认。

@@ -1,0 +1,151 @@
+{
+  "policy_tracks": {
+    "law": [
+      {
+        "require_topic": false,
+        "all_track_units_explicit": false,
+        "track_choices": 480,
+        "with_distinct_cross": 3420
+      },
+      {
+        "require_topic": false,
+        "all_track_units_explicit": true,
+        "track_choices": 480,
+        "with_distinct_cross": 3420
+      }
+    ],
+    "data": [
+      {
+        "require_topic": false,
+        "all_track_units_explicit": false,
+        "track_choices": 910,
+        "with_distinct_cross": 7462
+      },
+      {
+        "require_topic": false,
+        "all_track_units_explicit": true,
+        "track_choices": 120,
+        "with_distinct_cross": 972
+      }
+    ],
+    "environment": [
+      {
+        "require_topic": false,
+        "all_track_units_explicit": false,
+        "track_choices": 87,
+        "with_distinct_cross": 812
+      },
+      {
+        "require_topic": false,
+        "all_track_units_explicit": true,
+        "track_choices": 48,
+        "with_distinct_cross": 455
+      }
+    ],
+    "health": [
+      {
+        "require_topic": false,
+        "all_track_units_explicit": false,
+        "track_choices": 91,
+        "with_distinct_cross": 767
+      },
+      {
+        "require_topic": false,
+        "all_track_units_explicit": true,
+        "track_choices": 91,
+        "with_distinct_cross": 767
+      }
+    ],
+    "nonprofit": [
+      {
+        "require_topic": false,
+        "all_track_units_explicit": false,
+        "track_choices": 57,
+        "with_distinct_cross": 459
+      },
+      {
+        "require_topic": true,
+        "all_track_units_explicit": false,
+        "track_choices": 42,
+        "with_distinct_cross": 334
+      },
+      {
+        "require_topic": false,
+        "all_track_units_explicit": true,
+        "track_choices": 6,
+        "with_distinct_cross": 48
+      },
+      {
+        "require_topic": true,
+        "all_track_units_explicit": true,
+        "track_choices": 0,
+        "with_distinct_cross": 0
+      }
+    ]
+  },
+  "analytics_split": {
+    "line": 502,
+    "electives": 12,
+    "overview_line": 511,
+    "overview_electives": 8
+  },
+  "urban_core_literal_differences": {
+    "only_before": [
+      "PPD 240",
+      "PPD 245",
+      "PPD 303",
+      "PPD 427"
+    ],
+    "only_after": [
+      "PPD 245g",
+      "PPD 345",
+      "PPD 346",
+      "PPD 427L"
+    ]
+  },
+  "urban_specialization_16_units": [
+    {
+      "specialization": "transportation",
+      "one_required_plus_two_options": 3,
+      "all_reviewed_slots_units": [
+        12
+      ]
+    },
+    {
+      "specialization": "housing",
+      "one_required_plus_two_options": 3,
+      "all_reviewed_slots_units": [
+        12
+      ]
+    }
+  ],
+  "old_urban_known_unit_counts": [
+    {
+      "n": 4,
+      "units": 16,
+      "combinations": 1820
+    }
+  ],
+  "red_elective_counts": [
+    {
+      "n": 3,
+      "units": 11,
+      "combinations": 465
+    },
+    {
+      "n": 3,
+      "units": 12,
+      "combinations": 4495
+    },
+    {
+      "n": 4,
+      "units": 11,
+      "combinations": 3255
+    },
+    {
+      "n": 4,
+      "units": 12,
+      "combinations": 7440
+    }
+  ]
+}

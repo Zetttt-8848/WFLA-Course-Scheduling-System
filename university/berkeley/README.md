@@ -192,3 +192,34 @@ python -m university.berkeley.guard_run run --folder output/berkeley/guard
 python -m university.berkeley.guard_run collect --folder output/berkeley/guard --archive output/berkeley/guard.json
 python -m university.berkeley.guard_run verify --archive output/berkeley/guard.json
 ~~~
+
+## 讲课时段与完整获配 · v3
+
+[预登记](retime.json)比较 2023 春至 2026 春同一课的公开历史时段，加上 2026 秋原时钟。ECON 101A 和 ECON 140 的 7 × 6 种组合中，39 组违反至少一个等课时、教室或其他前置条件。逐项理由在[运行档案](retime_results.json)的 screen。[现行规则](https://registrar.berkeley.edu/faculty-staff-resources/aacademic-classroom-scheduling/academic-scheduling-policies/)、[正向占用](../policies/BERKELEY_ROOM_AUDIT.md)和[期末考](../census/faculty_detail/extension/berkeley_econ_finals.md)分开核对。不能用没有查到授课记录推定可订房，变更学期期末考也需要重新批准。
+
+保留 v1 每个场景原获配者的身份、同一份 5,431 项需求、课程、组件、容量、任课标签、场地和总授课分钟。ECON 140 每周一三 18:30，原共同考试不变。ECON 101A 原周三 17:00，改周一 15:00 或 16:00 时仍有 13 次、合计 2,210 分钟教学。按分组指引在同一考室分别代入 12 月 15 日 19 点和 17 日 8 点期末考。已知的终考冲突和授课冲突均禁止。ECON 191 的期末时刻未确认，样本中无联选，不能据此视为免考。
+
+下表为**每个策略各 18 个场景**。第一种只保护原获配身份，第二种额外禁止任一共同学生或可见教师的峰值或紧邻长课次数增加。两者下表数字相同。全部是局部仿真，不计入学校验收。不将不同需求或场地口径相加。
+
+| ECON 101A | 保留所有人可行 | 有新增 | 样本总额达 95% | 所有需求组各达 95% | 无法保留所有人 |
+|---|---:|---:|---:|---:|---:|
+| 周三 17 点 | 18 | 0 | 13 | 2 | 0 |
+| 周一 15 点 | 16 | 8 | 13 | 6 | 2 |
+| 周一 16 点 | 18 | 0 | 13 | 2 | 0 |
+
+- 两种允许场地口径下，转场为 0 或 10 分钟且有联选的场景，15 点方案分别可新增 21 或 42 名完整获配者。全联选、10 分钟、按较低室容的样本从 4,780/4,825 到 4,822/4,825，最低需求组 ECON C3 为 130/133。16 点方案仍与 140 撞课。
+- 15 分钟时，周一 14 点讨论班 21874 在 Etcheverry 3119 结束后仅有 10 分钟到 Valley Life Sciences 2060。其余三个班共 90 席。零联选的两个口径都需保留 111 人，至少差 21 席。整组最多各保留 4,877/4,898 和 5,065/5,086。4 次失败的 K 留空。另在全联选时，140 的四个异楼讨论班无法按时接上讲课，其他可用班次 390 席已占满。尚有合法的单人路线并不代表有名额。
+- 两项保护没有覆盖所有指标。例如零联选、10 分钟、较低室容时，15 点方案为 111 名原获配者和一个教师标签减少早晚时段，但有 30 名学生连续上课变长。没有对未知助教和课外工作作出结论。[下一轮](linked.json)同时调整六个讨论班，另比较连续授课及早晚时段限制。
+
+[求解](retime_model.py)按原组合和原班次压缩同类学生，联合选择完整路线后展开至原 ID。[独立复核](retime_review.py)从授课日、房间、考试、原选课和人员标签重建。排序目标先新增完整人数，再减少峰值或相邻长课恶化人数，最后少换讨论组件。若总人数为 N，三项的绝对权重为 (N+1)(2N+1)、2N+1、1。每人最多两项组件，较低层目标不能抵销较高层的单位改善。
+
+[整数上界](retime_certificate.py)将所有资源价格乘以 100,000。对每一类，取所有合法路线中缩放后奖励减所占价格之和的最大值。原已获配必须恰好分配，允许负值，其他类再与零取大。各类人数乘这个值，加上各资源价格乘其上限，除以 100,000 向下取整。每个可行分配都满足这个界。GLOP 仅提供建议价格，复核按整数重新算所有路线。104 个有解结果的新增人数和全目标都达上界。另 4 个用只计算能保留原有多少人的上界证实不足。档案校验值 `8b97a8575ddfc6a9ae859b28c6aa0605a88b2c57110b0dc3fb31bf872cd3e755`。
+
+~~~sh
+python -m pytest -q university/berkeley/test_retime.py
+python -m university.berkeley.retime_run verify
+python -m university.berkeley.retime_ledger --xlsx output/research/berkeley-clocks-v3.xlsx
+python -m university.berkeley.retime_run run --folder output/berkeley/clocks
+python -m university.berkeley.retime_run collect --folder output/berkeley/clocks --archive output/berkeley/clocks.json
+python -m university.berkeley.retime_run verify --archive output/berkeley/clocks.json
+~~~

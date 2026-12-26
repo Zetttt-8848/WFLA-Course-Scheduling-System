@@ -230,3 +230,7 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [UT Austin](longhorn/README.md)按印刷注册号、日历和轮换房间逐分钟复核 685 间教室、1,926 个有时刻的教学标签，并匹配 38 间 Moody 教室设施。另保留[大纲索引差异](policies/AUSTIN_HB.md)、[自冲突复核](policies/AUSTIN_REVISIONS.md)及[资格](policies/AUSTIN_NEURO.md)。
 
 [Virginia 工程两季](catalogs/pathways/uva_pairs/)与[培养行对应关系](census/faculty_detail/extension/virginia_register.md)分别保存。[Harvard SEAS](census/faculty_detail/extension/harvard_seas.md)、[Rice 六项目](census/faculty_detail/extension/rice_abet.md)、[Johns Hopkins 工程年级](census/faculty_detail/extension/hopkins_census.md)及[课程助理](census/faculty_detail/extension/hopkins_roles.md)均标注统计单位。课程助理工作量上限不能反推出实际人数。
+
+### 12 月 26 日 · 授课时段和同修条件
+
+[Berkeley 讲课时段试验](berkeley/README.md)复核了 42 种组合与 108 个保留原身份的比较，104 个解附整数最优上界，4 个有不可保留原名单的证据。所有比较使用公开资料和模拟联选。[UT Austin 晚考](policies/AUSTIN_CS312.md)与[实验课日期](policies/AUSTIN_CHEMISTRY.md)另记大纲、班号、原印刷时间及歧义。补入 [USC 传播电影](catalogs/pathways/usc_media/README.md)、[Price](catalogs/pathways/usc_price/README.md)、[Columbia 三个专业的历史人数](census/faculty_detail/extension/columbia_years.md)与[Penn 辅导班要求](census/faculty_detail/extension/penn_recitations.md)。未获得新的全校验收数据。

@@ -1,0 +1,656 @@
+[
+  {
+    "id": "usc-media-ba",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      64,
+      64
+    ]
+  },
+  {
+    "id": "usc-media-bfa",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "usc-media-comm",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      128,
+      128
+    ],
+    "shared_choice_slot_assignments": 768,
+    "shared_choice_different_term_multisets": 768
+  },
+  {
+    "id": "usc-media-comm15",
+    "timing": [],
+    "unit_checks": [
+      "slot_units_incomplete",
+      "slot_units_incomplete",
+      "slot_units_incomplete",
+      "slot_units_incomplete",
+      "slot_units_incomplete",
+      "slot_units_incomplete",
+      "slot_units_incomplete",
+      "slot_units_incomplete"
+    ],
+    "units_from_printed_totals": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "usc-media-comm2",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      64,
+      64
+    ],
+    "shared_choice_slot_assignments": 768,
+    "shared_choice_different_term_multisets": 384
+  },
+  {
+    "id": "usc-media-commold",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "usc-media-jour",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "overlap_only",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      126,
+      136
+    ]
+  },
+  {
+    "id": "usc-media-jour15",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "slot_units_incomplete",
+      "slot_units_incomplete",
+      "equal",
+      "slot_units_incomplete"
+    ],
+    "units_from_printed_totals": [
+      128,
+      140
+    ]
+  },
+  {
+    "id": "usc-media-jour16",
+    "timing": [],
+    "unit_checks": [
+      "slot_units_incomplete",
+      "equal",
+      "equal",
+      "equal",
+      "slot_units_incomplete",
+      "slot_units_incomplete",
+      "equal",
+      "slot_units_incomplete"
+    ],
+    "units_from_printed_totals": [
+      128,
+      142
+    ]
+  },
+  {
+    "id": "usc-media-jour2",
+    "timing": [
+      {
+        "course": "JOUR 301",
+        "relation": "before",
+        "needed": "JOUR 307",
+        "at": 4,
+        "seen": [
+          2
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 307",
+        "relation": "before",
+        "needed": "JOUR 207",
+        "at": 2,
+        "seen": [
+          1
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 322",
+        "relation": "before",
+        "needed": "JOUR 307",
+        "at": 3,
+        "seen": [
+          2
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 372",
+        "relation": "before",
+        "needed": "JOUR 307",
+        "at": 3,
+        "seen": [
+          2
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 414",
+        "relation": "before",
+        "needed": "JOUR 322",
+        "at": 4,
+        "seen": [
+          3
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 414",
+        "relation": "before",
+        "needed": "JOUR 372",
+        "at": 4,
+        "seen": [
+          3
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 321",
+        "relation": "co",
+        "needed": "JOUR 206",
+        "at": 3,
+        "seen": [
+          2,
+          3
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 307",
+        "relation": "co",
+        "needed": "JOUR 206",
+        "at": 2,
+        "seen": [
+          2,
+          3
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 207",
+        "relation": "co_page_one_note",
+        "needed": "JOUR 321",
+        "at": 1,
+        "seen": [
+          3
+        ],
+        "status": "check_timing"
+      }
+    ],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "overlap_only",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      64,
+      64
+    ],
+    "pr_or_jour_grid_elective_units": 10,
+    "practicum_occurrences": [
+      2,
+      3
+    ],
+    "practicum_each_with_both_coreqs": false,
+    "practicum_pairwise_cover": true,
+    "advanced_reporting": [
+      {
+        "reporting_units": 4,
+        "required_upper_units": 10,
+        "grid_upper_minus_required": 0
+      },
+      {
+        "reporting_units": 6,
+        "required_upper_units": 8,
+        "grid_upper_minus_required": 2
+      }
+    ]
+  },
+  {
+    "id": "usc-media-jour26",
+    "timing": [
+      {
+        "course": "JOUR 301",
+        "relation": "before",
+        "needed": "JOUR 307",
+        "at": 7,
+        "seen": [
+          4
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 307",
+        "relation": "before",
+        "needed": "JOUR 207",
+        "at": 4,
+        "seen": [
+          2
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 322",
+        "relation": "before",
+        "needed": "JOUR 307",
+        "at": 6,
+        "seen": [
+          4
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 372",
+        "relation": "before",
+        "needed": "JOUR 307",
+        "at": 5,
+        "seen": [
+          4
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 414",
+        "relation": "before",
+        "needed": "JOUR 322",
+        "at": 8,
+        "seen": [
+          6
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 414",
+        "relation": "before",
+        "needed": "JOUR 372",
+        "at": 8,
+        "seen": [
+          5
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 321",
+        "relation": "co",
+        "needed": "JOUR 206",
+        "at": 3,
+        "seen": [
+          3,
+          4
+        ],
+        "status": "present"
+      },
+      {
+        "course": "JOUR 307",
+        "relation": "co",
+        "needed": "JOUR 206",
+        "at": 4,
+        "seen": [
+          3,
+          4
+        ],
+        "status": "present"
+      }
+    ],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "disjoint",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      128,
+      130
+    ],
+    "pr_or_jour_grid_elective_units": 12,
+    "practicum_occurrences": [
+      3,
+      4
+    ],
+    "practicum_each_with_both_coreqs": false,
+    "practicum_pairwise_cover": true,
+    "advanced_reporting": [
+      {
+        "reporting_units": 4,
+        "required_upper_units": 10,
+        "grid_upper_minus_required": 2
+      },
+      {
+        "reporting_units": 6,
+        "required_upper_units": 8,
+        "grid_upper_minus_required": 4
+      }
+    ]
+  },
+  {
+    "id": "usc-media-pra",
+    "timing": [
+      {
+        "course": "PR 351A",
+        "relation": "before",
+        "needed": "PR 209",
+        "at": 6,
+        "seen": [
+          2
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 351A",
+        "relation": "before",
+        "needed": "PR 250",
+        "at": 6,
+        "seen": [
+          3
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 427",
+        "relation": "before",
+        "needed": "PR 351A",
+        "at": 7,
+        "seen": [
+          6
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 429",
+        "relation": "before",
+        "needed": "PR 351A",
+        "at": 7,
+        "seen": [
+          6
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 450",
+        "relation": "before",
+        "needed": "PR 351B",
+        "at": 8,
+        "seen": [],
+        "status": "not_in_grid"
+      },
+      {
+        "course": "PR 450",
+        "relation": "before",
+        "needed": "PR 427",
+        "at": 8,
+        "seen": [
+          7
+        ],
+        "status": "present"
+      }
+    ],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      128,
+      128
+    ],
+    "pr_or_jour_grid_elective_units": 20
+  },
+  {
+    "id": "usc-media-pra15",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "usc-media-pra2",
+    "timing": [
+      {
+        "course": "PR 351A",
+        "relation": "before",
+        "needed": "PR 209",
+        "at": 2,
+        "seen": [
+          1
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 351A",
+        "relation": "before",
+        "needed": "PR 250",
+        "at": 2,
+        "seen": [
+          1
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 427",
+        "relation": "before",
+        "needed": "PR 351A",
+        "at": 3,
+        "seen": [
+          2
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 429",
+        "relation": "before",
+        "needed": "PR 351A",
+        "at": 3,
+        "seen": [
+          2
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 450",
+        "relation": "before",
+        "needed": "PR 427",
+        "at": 4,
+        "seen": [
+          3
+        ],
+        "status": "present"
+      }
+    ],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      64,
+      64
+    ],
+    "pr_or_jour_grid_elective_units": 16
+  },
+  {
+    "id": "usc-media-pra26",
+    "timing": [
+      {
+        "course": "PR 351A",
+        "relation": "before",
+        "needed": "PR 209",
+        "at": 6,
+        "seen": [
+          2
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 351A",
+        "relation": "before",
+        "needed": "PR 250",
+        "at": 6,
+        "seen": [
+          3
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 427",
+        "relation": "before",
+        "needed": "PR 351A",
+        "at": 7,
+        "seen": [
+          6
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 429",
+        "relation": "before",
+        "needed": "PR 351A",
+        "at": 7,
+        "seen": [
+          6
+        ],
+        "status": "present"
+      },
+      {
+        "course": "PR 450",
+        "relation": "before",
+        "needed": "PR 427",
+        "at": 8,
+        "seen": [
+          7
+        ],
+        "status": "present"
+      }
+    ],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      128,
+      128
+    ],
+    "pr_or_jour_grid_elective_units": 16
+  },
+  {
+    "id": "usc-media-praold",
+    "timing": [],
+    "unit_checks": [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+    ],
+    "units_from_printed_totals": [
+      128,
+      128
+    ]
+  }
+]

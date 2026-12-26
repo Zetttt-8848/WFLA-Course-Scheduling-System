@@ -111,6 +111,11 @@ from .policies import austin_cns, austin_rotation
 from .catalogs.pathways.uva_register import records as uva_register
 from .census.faculty_detail.extension import tandon, tandon_cohort, hopkins_cs as hopkins_cs_census
 from .berkeley import guard_ledger
+from .berkeley import retime_ledger
+from .policies import austin_cs312, austin_chemistry
+from .catalogs.pathways.usc_media import records as usc_media
+from .catalogs.pathways.usc_price import records as usc_price
+from .census.faculty_detail.extension import columbia_years, penn_recitations
 from .catalogs.pathways.uva_pairs import records as uva_pairs
 from .census.faculty_detail.extension import virginia_register, harvard_seas, rice_abet
 from .census.faculty_detail.extension import hopkins_roles, hopkins_census
@@ -465,7 +470,9 @@ def records():
                    guard_ledger, tandon, tandon_cohort, hopkins_cs_census,
                    uva_register, austin_cns, austin_rotation, uva_pairs,
                    virginia_register, harvard_seas, rice_abet, hopkins_roles, hopkins_census,
-                   austin_neuro, austin_hb, austin_revisions, ut_occupancy, ut_moody):
+                   austin_neuro, austin_hb, austin_revisions, ut_occupancy, ut_moody,
+                   usc_media, usc_price, columbia_years, penn_recitations, austin_cs312, austin_chemistry,
+                   retime_ledger):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
