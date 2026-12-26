@@ -130,6 +130,10 @@ from .catalogs.pathways.hydepark import records as chicago_schedules
 from .census.faculty_detail.extension import cornell_standing
 from .policies import berkeley_catalog
 from .homewood import band_grid
+from .homewood import recovery_ledger
+from .census.faculty_detail.extension import cds_entry, cds_more
+from .policies import berkeley_requirements, berkeley_exams
+from .catalogs.pathways.westwood import records as ucla_curricula
 from .census.faculty_detail.extension import illinois_connections, berkeley_credit
 from .census.faculty_detail.extension import virginia_engagements,virginia_space
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
@@ -382,7 +386,8 @@ def records():
                    ise_ledger, ucsd_college, lsa_curricula, berkeley_math, berkeley_windows, wake_standing,
                    reach8_degrees, vanderbilt_flow, tufts_program, ise_rooms, princeton_curricula,
                    berkeley_econ, berkeley_staff, bu_engineering, bu_bme,
-                   chicago_schedules, cornell_standing, berkeley_catalog, band_grid):
+                   chicago_schedules, cornell_standing, berkeley_catalog, band_grid,
+                   recovery_ledger, cds_entry, cds_more, berkeley_requirements, berkeley_exams, ucla_curricula):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

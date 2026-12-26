@@ -154,3 +154,7 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 工作台支持切换 USC 同一组原始请求的[固定教室、共用教室与单列增额](web/README.md)。[Berkeley 跨系时段](policies/BERKELEY_STAFF.md)仅把相同教学署名当作待核线索。Boston University 的[工学院](census/faculty_detail/extension/bu_engineering.md)和[生物医学工程](census/faculty_detail/extension/bu_bme.md)按不同统计时点分别核算。
 
 [Homewood 第四轮](homewood/README.md)保持关楼前已登记课表，增加保护组缺口证书和同一教室的跨日核验。[UChicago 探索与专业样表](catalogs/pathways/hydepark/README.md)、[Berkeley 学分和组件](policies/BERKELEY_CATALOG.md)、[Cornell 历史学籍](census/faculty_detail/extension/cornell_standing.md)分期记录。
+
+[Homewood 第三轮结果](homewood/README.md)覆盖 180 个停楼情景的四种处理结果。新增 [Berkeley 先修和并修](policies/BERKELEY_REQUIREMENTS.md)、[跨课考试](policies/BERKELEY_EXAMS.md)及 [31 校 CDS 入学身份](census/faculty_detail/extension/cds_entry.md)和[其余 10 校核对](census/faculty_detail/extension/cds_more.md)。
+
+[UCLA 2026–27 本科培养结构](catalogs/pathways/westwood/README.md)核对 145 个目录页，将 141 份课程树中的版本差异与正式选课资格分开。

@@ -1,0 +1,501 @@
+{
+  "version": "westwood-degree-trees-v1",
+  "school_id": "ucla.edu",
+  "term": "2026-27",
+  "reviewed": "2026-12-26",
+  "status": "real_partial_catalog_only",
+  "public_rules": {
+    "accessed": "2026-12-26",
+    "method": "public_index_review",
+    "source_bytes_sha256": null,
+    "registrar": {
+      "url": "https://registrar.ucla.edu/faculty-staff/courses-and-programs/major-and-minor-codes/undergraduate-majors-and-premajors",
+      "heading_line": 89,
+      "statuses": {
+        "0222": [
+          147,
+          "Active"
+        ],
+        "0207": [
+          148,
+          "2026 Summer"
+        ],
+        "0122": [
+          153,
+          "2026 Fall"
+        ],
+        "0708": [
+          154,
+          "Active"
+        ],
+        "0510": [
+          213,
+          "Active"
+        ],
+        "0789": [
+          259,
+          "Active"
+        ],
+        "00J5": [
+          260,
+          "Active"
+        ]
+      }
+    },
+    "additional_degrees": [
+      {
+        "url": "https://www.tft.ucla.edu/programs/theater-ba/",
+        "lines": [
+          158,
+          208
+        ],
+        "catalog_code": "0902"
+      },
+      {
+        "url": "https://www.wacd.ucla.edu/programs/undergraduate/wac",
+        "lines": [
+          27,
+          34
+        ],
+        "catalog_code": "0932"
+      }
+    ],
+    "design": {
+      "url": "https://registrar.ucla.edu/announcements",
+      "lines": [
+        103,
+        105
+      ],
+      "from": "Fall 2026",
+      "new_degrees": [
+        "Design",
+        "Games",
+        "Computational Art"
+      ]
+    },
+    "biology": {
+      "old_code": "0122",
+      "new_code": "0708",
+      "name_effective_conflict": [
+        {
+          "url": "https://www.eeb.ucla.edu/undergraduate/ecology-evolutionary-biology-major/",
+          "lines": [
+            16,
+            17
+          ],
+          "from": "Fall 2026"
+        },
+        {
+          "url": "https://registrar.ucla.edu/announcements",
+          "lines": [
+            86,
+            88
+          ],
+          "from": "Winter 2027"
+        }
+      ]
+    },
+    "linguistics": {
+      "url": "https://linguistics.ucla.edu/undergraduate/majors-and-minors/",
+      "lines": [
+        11,
+        12,
+        25,
+        79,
+        80,
+        81
+      ],
+      "from": "Fall 2023",
+      "linguistics_gpa_min": 2.0,
+      "before_upper_division": "Linguistics 20",
+      "minimum_letter_grade": "C",
+      "code_conflict": [
+        "0510",
+        "051D"
+      ]
+    }
+  },
+  "label_columns": [
+    "source_position",
+    "order",
+    "code",
+    "version",
+    "url_path"
+  ],
+  "field_map": {
+    "tree": "pageContent.curriculumStructure.container",
+    "references": "relationship",
+    "org": [
+      "parent_academic_org",
+      "academic_org",
+      "sub_academic_org"
+    ]
+  },
+  "files": {
+    "index.json": "a74da6fafd525f2c36a6fd38026e9da0648f045ccb8b4af974b4ae50730c0a27",
+    "degrees-01.jsonl": "bf2728e16a7eb872e1fcb91f5d2dff4ee0494fcb859398a62c5f9afd86df8a35",
+    "degrees-02.jsonl": "33000d253df0d13704e10aa838b1810ec77f43cc98b53242a8885c4c4b1ecc15",
+    "degrees-03.jsonl": "631086db8ebe4d61f04dcd377b53ee49f8176b25e3525ba310007d7ad64b98b8",
+    "degrees-04.jsonl": "44b069b90c07ee486ec088a4e69925da386465bfc14252ce39725818b13387a0"
+  },
+  "crosswalk_sha256": "713b118090b5891508f12b8493954a87959a849d21aec03113c610e81ac21d78",
+  "unmatched_old": {
+    "0708": [
+      "department_only_effective_conflict",
+      "https://www.eeb.ucla.edu/undergraduate/ecology-evolutionary-biology-major/"
+    ],
+    "0510": [
+      "department_only_code_mismatch",
+      "https://linguistics.ucla.edu/undergraduate/majors-and-minors/"
+    ],
+    "00J5": [
+      "missing_separate_school_specific_program",
+      null
+    ]
+  },
+  "catalog_only": {
+    "0122": "discontinued_2026_fall_name_effective_conflict",
+    "0207": "discontinued_2026_summer",
+    "051D": "same_title_different_code",
+    "0902": "catalog_only_theater",
+    "0932": "catalog_only_world_arts_and_cultures"
+  },
+  "reviewed_fragments": {
+    "cs": {
+      "slug": "COMPUTERSCIENCEBS",
+      "source": "https://catalog.registrar.ucla.edu/major/2026/COMPUTERSCIENCEBS",
+      "locator": {
+        "preparation": "1",
+        "upper": "2",
+        "conditions": "enrollment_rules[1]"
+      },
+      "preparation_courses": 17,
+      "core_courses": 5,
+      "selection_nodes": {
+        "preparation": [
+          "1.1",
+          "1.2"
+        ],
+        "upper": [
+          "2.1",
+          "2.2",
+          "2.4"
+        ]
+      },
+      "electives": {
+        "min_courses": 7,
+        "min_units": 28,
+        "range": [
+          "COM SCI 100",
+          "COM SCI CM187"
+        ],
+        "exclude": [
+          "COM SCI M148",
+          "EC ENGR M148"
+        ],
+        "com_sci_188_max_units": 8,
+        "petition_possible_any": [
+          "COM SCI 194",
+          "COM SCI 199"
+        ],
+        "petition_units": 4
+      },
+      "capstone_any": [
+        "COM SCI 130",
+        "COM SCI 152B"
+      ],
+      "no_capstone_elective_double_count": true,
+      "at_least_one": [
+        "COM SCI 130",
+        "COM SCI 132"
+      ],
+      "science_technology": {
+        "min_courses": 3,
+        "min_units": 12,
+        "approved_list": true,
+        "no_double_count": true
+      },
+      "breadth": {
+        "units": 12,
+        "approved_list": true
+      },
+      "pair_credit_exclusion": {
+        "pair": [
+          "COM SCI 170A",
+          "EC ENGR 133A"
+        ],
+        "exception_at_least_one_in": [
+          "technical_breadth",
+          "science_technology"
+        ]
+      },
+      "multiple_listing_example": [
+        "COM SCI M151B",
+        "EC ENGR M116C"
+      ]
+    },
+    "econ": {
+      "slug": "ECONOMICSBA",
+      "source": "https://catalog.registrar.ucla.edu/major/2026/ECONOMICSBA",
+      "locator": {
+        "preparation": "2",
+        "upper": "3",
+        "entry": "entry_to_the_major[2,3]",
+        "conditions": "enrollment_rules[1,3]"
+      },
+      "admission": {
+        "regular_ucla_term_units": 12,
+        "min_such_terms": 1,
+        "deadline_regular_quarter": 8,
+        "all_preparation_grades_on_audit": true,
+        "preparation_letter_grade_min": "C",
+        "preparation_gpa_min": 2.5,
+        "prior_upper_major_gpa_min": 2.0,
+        "repeat_per_preparation_max": 1,
+        "pre_major_econ_repeat_subjects_max": 2,
+        "before_fall_2023_preparation_repeat_subjects_max": 1,
+        "exclude_pre_admission_repeats": true
+      },
+      "transfer": {
+        "pre_major_required_any": [
+          "Economics",
+          "Business Economics"
+        ],
+        "prior_units_trigger": 90,
+        "prior_courses_at_trigger": {
+          "micro": 1,
+          "macro": 1,
+          "calculus_math_physical_science": 2
+        },
+        "finish_preparation_by_enrolled_term": 3,
+        "credit_approval_needed": true
+      },
+      "calculus_any": [
+        "MATH 31A",
+        "MATH 31AL"
+      ],
+      "also": "MATH 31B",
+      "upper_courses": 12,
+      "letter_grade": true,
+      "upper_major_gpa_min": 2.0,
+      "listed_core_grade_min": "C-",
+      "labs_required_if_offered_and_mandatory_corequisite": true,
+      "electives": {
+        "courses": 6,
+        "min_units_each": 4,
+        "grade_min": "D",
+        "econ_range": [
+          105,
+          199
+        ],
+        "management_list_max": 2,
+        "at_most_one": [
+          "MATH 174E",
+          "STATS C183"
+        ],
+        "credit_exclusion": [
+          "MGMT 130A",
+          "ECON 106F"
+        ],
+        "no_repeat_if_required": "ECON 109D",
+        "additional_approved_possible": true
+      }
+    },
+    "eeb": {
+      "source": "https://www.eeb.ucla.edu/undergraduate/ecology-evolutionary-biology-major/",
+      "lines": [
+        16,
+        40
+      ],
+      "edition": "Fall 2026 onward, department wording",
+      "name_conflict": true,
+      "chemistry": [
+        [
+          "CHEM 14A",
+          "CHEM 14B",
+          "CHEM 14BL",
+          "CHEM 14C",
+          "CHEM 14D"
+        ],
+        [
+          "CHEM 20A",
+          "CHEM 20B",
+          "CHEM 20L",
+          "CHEM 30A",
+          "CHEM 30AL",
+          "CHEM 30B"
+        ]
+      ],
+      "life_sciences": [
+        "LS 7A",
+        "LS 7B",
+        "LS 7C",
+        "LS 23L"
+      ],
+      "mathematics": [
+        [
+          "LS 30A",
+          "LS 30B"
+        ],
+        [
+          "MATH 3A",
+          "MATH 3B",
+          "MATH 3C"
+        ],
+        [
+          "MATH 31A",
+          "MATH 31B",
+          "MATH 32A"
+        ]
+      ],
+      "statistics": [
+        "STATS 13",
+        "LS 40"
+      ],
+      "physics": [
+        [
+          "PHYSICS 5A",
+          "PHYSICS 5B",
+          "PHYSICS 5C"
+        ],
+        [
+          "PHYSICS 1A",
+          "PHYSICS 1B",
+          "PHYSICS 1C",
+          "PHYSICS 4AL",
+          "PHYSICS 4BL"
+        ]
+      ],
+      "upper_course_counts": {
+        "morphology_systematics": 1,
+        "physiology": 1,
+        "ecology_behavior_evolution": 3,
+        "electives": 2,
+        "culminating_experience": null
+      },
+      "transfer_exception_review": {
+        "line": 31,
+        "admitted_eeb_transfer_only": true,
+        "system": "semester_community_college",
+        "equivalent": [
+          "MATH 31A",
+          "MATH 31B"
+        ],
+        "waives": "MATH 32A"
+      }
+    }
+  },
+  "summary": {
+    "directory_ids": 143,
+    "catalog_urls": 145,
+    "strict_matches": 140,
+    "sitemap_rows": 313,
+    "sitemap_unique": 310,
+    "degrees": {
+      "Bachelor of Science": 48,
+      "Bachelor of Arts": 96,
+      "Bachelor of Music": 1
+    },
+    "division": {
+      "Engineering and Applied Science": 10,
+      "Social Sciences": 16,
+      "International Institute": 6,
+      "Humanities": 46,
+      "Physical Sciences": 25,
+      "Arts and Architecture": 9,
+      "Life Sciences": 13,
+      "Letters and Science": 3,
+      "Education and Information Studies": 1,
+      "Music": 9,
+      "Theater, Film, and Television": 3,
+      "Nursing": 1,
+      "Public Affairs": 1,
+      "Public Health": 2
+    },
+    "subunit_labels": 71,
+    "division_and_subunit": 71,
+    "directory_evidence": 142,
+    "directory_named": 137,
+    "strict_named": 136,
+    "unmatched_directory": [
+      "0708",
+      "0510",
+      "00J5"
+    ],
+    "catalog_pages_with_tree": 141,
+    "catalog_pages_with_direct_labels": 141,
+    "catalog_named": 141,
+    "root_headings": {
+      "The Major": 138,
+      "Preparation for the Major": 137,
+      "Honors Program": 85,
+      "Computing Specialization": 25,
+      "Field Biology": 3,
+      "Biomolecular Engineering Option": 1,
+      "Environmental Engineering Option": 1,
+      "Semiconductor Manufacturing Engineering Option": 1,
+      "Chemical Engineering Core Option": 1,
+      "Biomedical Engineering Option": 1,
+      "Physical Chemistry Concentration": 1,
+      "Chemistry Concentration": 1,
+      "Organic Materials Concentration": 1,
+      "Optional Multidisciplinary Senior Thesis": 1,
+      "Senior Project": 1,
+      "Electronic Materials Option": 1,
+      "Materials Engineering Option": 1,
+      "Mathematics/History of Science Plan": 1,
+      "Medical and Life Sciences Plan": 1
+    },
+    "groups": 2587,
+    "policy_blocks": {
+      "entry_to_the_major": {
+        "transfer_students": 116,
+        "the_major_policies": 10,
+        "major_admission": 48,
+        "pre_major": 27,
+        "first_year_students": 13
+      },
+      "enrollment_rules": {
+        "majorpolicies": 117,
+        "majorhonors": 66,
+        "majorprep": 78,
+        "majorcomputing": 5
+      }
+    },
+    "set_based_groups": 186,
+    "dynamic_set_count": 171,
+    "recognized_instructions": 777,
+    "instruction_types": {
+      "reported_courses": 140,
+      "all": 202,
+      "pick": 333,
+      "series": 63,
+      "min_units": 4,
+      "reported_units": 35
+    },
+    "expandable_local_groups": 586,
+    "expandable_types": {
+      "all": 202,
+      "pick": 333,
+      "series": 51
+    },
+    "pages_with_local_options": 134,
+    "direct_references": 11633,
+    "distinct_codes": 4142,
+    "distinct_linked_urls": 4705,
+    "reference_years": {
+      "2026": 10085,
+      "2025": 1428,
+      "2024": 118,
+      "2023": 1,
+      "2022": 1
+    },
+    "reference_codes_in_multiple_editions": 561,
+    "pages_with_past_references": 27,
+    "pages_with_only_past_references": 10,
+    "cs_partial_choices": 80,
+    "cs_partial_choices_open_130_or_132": 40,
+    "econ_partial_choices": 4,
+    "eeb_lower_department_choices": 24
+  }
+}
