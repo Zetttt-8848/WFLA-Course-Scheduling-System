@@ -114,6 +114,12 @@ from .berkeley import econ_grid
 from .berkeley import econ_ledger
 from .berkeley import econ_follow
 from .homewood import band_ledger
+from .homewood import reserve_ledger
+from .berkeley import protect_ledger
+from .policies import berkeley_alternative
+from .catalogs.pathways.marshall import records as marshall
+from .catalogs.pathways.marshall_fall import records as marshall_fall
+from .census.faculty_detail.extension import berkeley_econ_history
 from .policies import berkeley_capacity, berkeley_load as berkeley_course_load
 from .census.faculty_detail.extension import berkeley_econ_dates, washu_term
 from .catalogs.pathways.westwood_dates import records as westwood_dates
@@ -414,7 +420,8 @@ def records():
                    berkeley_physics_links, berkeley_table44, westwood_dates,
                    berkeley_econ_pairs, college_units, nd_engineering, econ_ledger,
                    berkeley_capacity, berkeley_course_load, berkeley_econ_dates, washu_term,
-                   econ_follow, band_ledger):
+                   econ_follow, band_ledger, reserve_ledger, protect_ledger, berkeley_alternative,
+                   marshall, marshall_fall, berkeley_econ_history):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

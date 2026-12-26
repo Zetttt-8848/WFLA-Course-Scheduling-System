@@ -176,3 +176,9 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 ### 重复授课时段、日期与策略复核
 
 [Homewood 第四轮](homewood/)对比了第三轮同一批常态和停楼，174/192 个全局策略得到最少遗漏时段的独立证书。180 个停楼情景在未受损项不能丢失时均有低于 95% 的受损时段恢复上限。项目不将时段转换成人数。[Berkeley 新登记](berkeley/)含 90 组个人负荷对照和 3,114 次独立讨论取消。[工程样表场地](policies/BERKELEY_CAPACITY.md)与[课程作业、考试和组队](policies/BERKELEY_LOAD.md)保留冲突和未知项。[WashU 第 4 和第 10 周](census/faculty_detail/extension/washu_term.md)按同一学期两次快照对照，人数净变化不当作退出人数。
+
+### 跨班个人保护和停楼备用室界限
+
+[Berkeley 个人对照](berkeley/)共 90 个独立模拟分法。九项指标均设个人上限且优先减少上课天数时，18 个情景都有人天数下降。[Homewood 的备用室下界](homewood/)对 180 个受损时段恢复至少 95% 的情景已有 171 个下界与排法相同，完全恢复的 180 个均相同。两组均不代表整校达标。
+
+新增[Marshall 培养图](catalogs/pathways/marshall/)及[2026 秋逐项时刻核对](catalogs/pathways/marshall_fall/)，区分学期冲突、实习位置与 D-clearance。另有[Berkeley 两条路径的物理组件](policies/BERKELEY_ALTERNATIVE.md)和[101A 与 140 常规学期历史时刻](census/faculty_detail/extension/berkeley_econ_history.md)。

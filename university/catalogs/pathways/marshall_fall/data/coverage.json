@@ -1,0 +1,232 @@
+{
+  "version": "usc-marshall-fall-v1",
+  "school_id": "usc.edu",
+  "term": "2026-fall",
+  "reviewed": "2026-12-26",
+  "status": "partial_model_only",
+  "costs": [
+    "max_day_span",
+    "weekly_gap",
+    "outside_window"
+  ],
+  "window": [
+    540,
+    1020
+  ],
+  "objective": "minimize_all_keep_equal",
+  "files": {
+    "cases.jsonl": "1f0754ce9483c6e03c552286b519d2ef19a0d2704ba11fc7584a38d06fe280d2",
+    "panels.jsonl": "e457cedf54e1e877e78c9e5068e67cf9b8501693b2acca8e18abe1f95ff142ba"
+  },
+  "suffix_review": {
+    "url": "https://arr.usc.edu/registration-services/",
+    "line": 224,
+    "meaning": "restricted_course_review_description",
+    "method": "public_index_review",
+    "source_sha256": null,
+    "reviewed": "2026-12-26"
+  },
+  "conditional_aliases": {
+    "ECON 351x": "ECON 351",
+    "ECON 352x": "ECON 352"
+  },
+  "plans_release": "8bf8239e54825ed0649989b8495f1804cd5859f195fb52cd8c38a7c703c2ab10",
+  "input_sha256": "a5e1be07dcc5e47084e3c90a676d6558a0359e8eb1a8df6b24c8b0ef2ea038bd",
+  "summary": {
+    "plans": 7,
+    "program_ids": 5,
+    "fall_columns": 25,
+    "trials": 66,
+    "named_slots": 77,
+    "outside_slots": 33,
+    "distinct_requested_labels": 49,
+    "frontier_witnesses": 65,
+    "scopes": {
+      "literal_0": {
+        "all": {
+          "columns": 25,
+          "states": {
+            "nonoverlap": 18,
+            "unrepresented": 7
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 6,
+          "with_an_icon_free_pattern": 3
+        },
+        "entry": {
+          "columns": 7,
+          "states": {
+            "nonoverlap": 5,
+            "unrepresented": 2
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        },
+        "freshman": {
+          "columns": 5,
+          "states": {
+            "nonoverlap": 5
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        }
+      },
+      "literal_15": {
+        "all": {
+          "columns": 25,
+          "states": {
+            "nonoverlap": 18,
+            "unrepresented": 7
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 6,
+          "with_an_icon_free_pattern": 3
+        },
+        "entry": {
+          "columns": 7,
+          "states": {
+            "nonoverlap": 5,
+            "unrepresented": 2
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        },
+        "freshman": {
+          "columns": 5,
+          "states": {
+            "nonoverlap": 5
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        }
+      },
+      "x_suffix_review_0": {
+        "all": {
+          "columns": 25,
+          "states": {
+            "nonoverlap": 22,
+            "unrepresented": 3
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 6,
+          "with_an_icon_free_pattern": 4
+        },
+        "entry": {
+          "columns": 7,
+          "states": {
+            "nonoverlap": 7
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        },
+        "freshman": {
+          "columns": 5,
+          "states": {
+            "nonoverlap": 5
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        }
+      },
+      "x_suffix_review_15": {
+        "all": {
+          "columns": 25,
+          "states": {
+            "nonoverlap": 21,
+            "unrepresented": 3,
+            "clock_conflict": 1
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 6,
+          "with_an_icon_free_pattern": 4
+        },
+        "entry": {
+          "columns": 7,
+          "states": {
+            "nonoverlap": 7
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        },
+        "freshman": {
+          "columns": 5,
+          "states": {
+            "nonoverlap": 5
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        }
+      },
+      "exclude_disputed_internship_0": {
+        "all": {
+          "columns": 25,
+          "states": {
+            "nonoverlap": 18,
+            "unrepresented": 7
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 6,
+          "with_an_icon_free_pattern": 3
+        },
+        "entry": {
+          "columns": 7,
+          "states": {
+            "nonoverlap": 5,
+            "unrepresented": 2
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        },
+        "freshman": {
+          "columns": 5,
+          "states": {
+            "nonoverlap": 5
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        }
+      },
+      "exclude_disputed_internship_15": {
+        "all": {
+          "columns": 25,
+          "states": {
+            "nonoverlap": 18,
+            "unrepresented": 7
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 6,
+          "with_an_icon_free_pattern": 3
+        },
+        "entry": {
+          "columns": 7,
+          "states": {
+            "nonoverlap": 5,
+            "unrepresented": 2
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        },
+        "freshman": {
+          "columns": 5,
+          "states": {
+            "nonoverlap": 5
+          },
+          "programs_with_a_pattern": 5,
+          "no_outside_and_has_a_pattern": 3,
+          "with_an_icon_free_pattern": 0
+        }
+      }
+    }
+  }
+}

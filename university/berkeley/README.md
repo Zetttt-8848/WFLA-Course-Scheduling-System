@@ -63,3 +63,24 @@ python -m university.berkeley.econ_bound build --plans output/berkeley/repeat.js
 
 - [多项保护](protection.json)固定 v1 均衡方案同一批已获配人，以五组预先指定的限制与优先级检查峰值、紧邻长课、天数、跨楼、连续时间、长空档等能否共同改进。90 个对照全部来自同一批 18 个情景。
 - [取消讨论班](cancel.json)从 v1 的受保护方案开始，18 个情景各取消 173 个讨论中的一个，分别记录不修复、只修复受影响人、保护未受损者的全局重排。3,114 次独立取消包括零受损，受损数和班号已在进度表登记。恢复目标 95%，原无关已成功人群不得丢失，允许更改其中至多 2% 的个人分班。每种策略预建索引后的限时 30 秒，须包含独立核验。仿真满足率与正式验收分开。
+
+## 五种个人保护对照
+
+[90 套模拟分配](protection_results.json)中，306 次依次优化都返回最优。逐人验证每个对照的获配名单、课程资格假设、时间、席位和教师标签与同情景均衡方案的对应关系。个人负荷的九个量是峰值、相邻长课次数、最大连续时长、长空档次数、用餐窗口不足次数、跨楼次数、上课天数、9 至 17 时以外的分钟和单日不同课程最大数。天数包括同步线上课，不等同于实际到校。所有方案按相应保护限制执行。
+
+| 限制范围 | 首要目标 | 有人峰值下降的情景 | 有人天数减少 | 有人跨楼减少 | 有人至少一项恶化 |
+|---|---|---:|---:|---:|---:|
+| 峰值、紧邻长课、天数 | 峰值 | 12 | 10 | 10 | 16 |
+| 再加连续时长、跨楼和长空档 | 峰值 | 10 | 0 | 10 | 4 |
+| 九项 | 峰值 | 6 | 0 | 6 | 0 |
+| 九项 | 天数 | 6 | 18 | 6 | 0 |
+| 九项 | 跨楼 | 4 | 0 | 12 | 0 |
+
+每行分母均为 18，各列可重叠。压力最大的一天更轻和每周少来一天可能相互制约。例如 100% 同修、10 分钟、教室取低的同一批 4,780 人中，仅保护峰值、紧邻和天数可使 140 人峰值下降。九项均不许恶化时，无法再降低峰值总和，优先减少天数可使 104 人少上课几天，优先跨楼可使 190 人减少跨楼次数。两种分法不合并计分。个人偏好未调查，不能声称体验得到主观认可。教师的公开署名负荷不变。
+
+~~~sh
+python -m university.berkeley.protect_run verify
+python -m university.berkeley.protect_ledger --xlsx output/research/berkeley-guard-v1b.xlsx
+python -m university.berkeley.protect_run run --root output/berkeley/guard
+python -m university.berkeley.protect_run collect --root output/berkeley/guard --archive output/berkeley/guard.json
+~~~

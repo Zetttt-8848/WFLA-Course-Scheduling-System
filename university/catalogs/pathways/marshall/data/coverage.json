@@ -1,0 +1,675 @@
+{
+  "school_id": "usc.edu",
+  "version": "usc-marshall-plans-v1",
+  "term": "multiple_cohorts",
+  "reviewed": "2026-12-26",
+  "status": "illustrative_multi_cohort_only",
+  "policies": {
+    "reviewed": "2026-12-26",
+    "method": "manual_public_index_review",
+    "source_bytes_sha256": null,
+    "index_conditions": {
+      "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs",
+      "lines": [
+        120,
+        147
+      ],
+      "sample_not_mandatory": true,
+      "mix_catalogs": false,
+      "later_catalog_requires_enrolled_term_in_effect": true,
+      "follow_new_catalog_in_full": true
+    },
+    "declaration": {
+      "source": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/undergraduate-business-emphases",
+      "lines": [
+        280,
+        291
+      ],
+      "introduced": "fall_2021",
+      "optional_within": "BUAD",
+      "declaration": {
+        "standing": "sophomore",
+        "min_completed_college_units": 32,
+        "includes": [
+          "transfer",
+          "AP",
+          "IB",
+          "A-level"
+        ],
+        "min_resident_semesters": 1,
+        "gateway_final_grade_posted_on_STARS": true,
+        "max_emphases": 1,
+        "before_degree_conferral": true,
+        "application_window_required": true,
+        "reported_closed": "fall_2026",
+        "announced_reopening": "2027-01-07"
+      }
+    },
+    "emphases": [
+      {
+        "slug": "business-analytics",
+        "name": "Business Administration (Business Analytics) (BS)",
+        "gateway_any": [
+          "BUAD 311",
+          "BUAD 313"
+        ],
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/business-emphases/business-analytics",
+        "lines": [
+          129,
+          133
+        ],
+        "current_undergraduate_at": [
+          "Marshall"
+        ],
+        "upper_prefix": "DSO",
+        "number": [
+          300,
+          499
+        ],
+        "min_additional_units": 12,
+        "specific_menu": null,
+        "declared_at_most_one": true
+      },
+      {
+        "slug": "communication",
+        "name": "Business Administration (Communication) (BS)",
+        "gateway_any": [
+          "BUAD 302"
+        ],
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/business-emphases/communication",
+        "lines": [
+          128,
+          133
+        ],
+        "current_undergraduate_at": [
+          "Marshall"
+        ],
+        "upper_prefix": "BUCO",
+        "number": [
+          300,
+          499
+        ],
+        "min_additional_units": 12,
+        "specific_menu": null,
+        "declared_at_most_one": true
+      },
+      {
+        "slug": "entrepreneurship-and-innovation",
+        "name": "Business Administration (Entrepreneurship and Innovation) (BS)",
+        "gateway_any": [
+          "BAEP 450",
+          "BAEP 451"
+        ],
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/business-emphases/entrepreneurship-and-innovation",
+        "lines": [
+          129,
+          139
+        ],
+        "current_undergraduate_at": [
+          "Marshall"
+        ],
+        "upper_prefix": "BAEP",
+        "number": [
+          300,
+          499
+        ],
+        "min_additional_units": 8,
+        "specific_menu": null,
+        "declared_at_most_one": true,
+        "duplicate_credit": [
+          "BAEP 450",
+          "BAEP 451"
+        ],
+        "excluded_from_electives": [
+          "BAEP 450",
+          "BAEP 451"
+        ],
+        "gateway_each_units": 4
+      },
+      {
+        "slug": "finance",
+        "name": "Business Administration (Finance) (BS)",
+        "gateway_any": [
+          "BUAD 306",
+          "BUAD 308"
+        ],
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/business-emphases/finance",
+        "lines": [
+          129,
+          133
+        ],
+        "current_undergraduate_at": [
+          "Marshall"
+        ],
+        "upper_prefix": "FBE",
+        "number": [
+          300,
+          499
+        ],
+        "min_additional_units": 12,
+        "specific_menu": null,
+        "declared_at_most_one": true
+      },
+      {
+        "slug": "leadership-and-innovation",
+        "name": "Business Administration (Leadership and Innovation) (BS)",
+        "gateway_any": [
+          "BUAD 304"
+        ],
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/business-emphases/leadership-and-innovation",
+        "lines": [
+          129,
+          134
+        ],
+        "current_undergraduate_at": [
+          "Marshall"
+        ],
+        "upper_prefix": "MOR",
+        "number": [
+          300,
+          499
+        ],
+        "min_additional_units": 12,
+        "specific_menu": null,
+        "declared_at_most_one": true
+      },
+      {
+        "slug": "marketing",
+        "name": "Business Administration (Marketing) (BS)",
+        "gateway_any": [
+          "BUAD 307"
+        ],
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/business-emphases/marketing",
+        "lines": [
+          131,
+          136
+        ],
+        "current_undergraduate_at": [
+          "Marshall"
+        ],
+        "upper_prefix": "MKT",
+        "number": [
+          300,
+          499
+        ],
+        "min_additional_units": 12,
+        "specific_menu": null,
+        "declared_at_most_one": true
+      },
+      {
+        "slug": "real-estate-finance",
+        "name": "Business Administration (Real Estate Finance) (BS)",
+        "gateway_any": [
+          "FBE 391"
+        ],
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/business-emphases/real-estate-finance",
+        "lines": [
+          130,
+          170
+        ],
+        "current_undergraduate_at": [
+          "Marshall",
+          "Leventhal"
+        ],
+        "upper_prefix": null,
+        "number": null,
+        "min_additional_units": 12,
+        "specific_menu": {
+          "type": "real_estate",
+          "required": {
+            "FBE 391": 4
+          },
+          "total_min": 16,
+          "not_applicable": [
+            "FBE 400x"
+          ],
+          "first_units": [
+            8,
+            12
+          ],
+          "second_units": [
+            0,
+            4
+          ],
+          "first": {
+            "FBE 427": [
+              4
+            ],
+            "FBE 465": [
+              2
+            ],
+            "FBE 466": [
+              4
+            ],
+            "FBE 467": [
+              4
+            ],
+            "FBE 468": [
+              4
+            ],
+            "FBE 470": [
+              4
+            ],
+            "FBE 489": [
+              4
+            ],
+            "FBE 491": [
+              2
+            ]
+          },
+          "second": {
+            "BAEP 423": [
+              4
+            ],
+            "DSO 455": [
+              4
+            ],
+            "FBE 421": [
+              4
+            ],
+            "FBE 423": [
+              4
+            ],
+            "FBE 435": [
+              4
+            ],
+            "FBE 437": [
+              4
+            ],
+            "FBE 441": [
+              4
+            ],
+            "FBE 459": [
+              4
+            ],
+            "MOR 469": [
+              4
+            ]
+          },
+          "prerequisite_marker": [
+            "FBE 427",
+            "FBE 465",
+            "FBE 466",
+            "FBE 467",
+            "FBE 468",
+            "FBE 470",
+            "FBE 489",
+            "FBE 491",
+            "FBE 421",
+            "FBE 423",
+            "FBE 435",
+            "FBE 437",
+            "FBE 441",
+            "FBE 459"
+          ]
+        },
+        "declared_at_most_one": true
+      },
+      {
+        "slug": "risk-management",
+        "name": "Business Administration (Risk Management) (BS)",
+        "gateway_any": [
+          "RISK 380"
+        ],
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/business-emphases/risk-management",
+        "lines": [
+          132,
+          167
+        ],
+        "current_undergraduate_at": [
+          "Marshall"
+        ],
+        "upper_prefix": null,
+        "number": null,
+        "min_additional_units": 12,
+        "specific_menu": {
+          "type": "risk",
+          "required": {
+            "RISK 380": 4
+          },
+          "total_min": 16,
+          "first_units": [
+            4,
+            12
+          ],
+          "second_units": null,
+          "first": {
+            "RISK 385": [
+              4
+            ],
+            "RISK 386": [
+              4
+            ],
+            "RISK 387": [
+              4
+            ],
+            "RISK 388": [
+              4
+            ]
+          },
+          "second": {
+            "DSO 427": [
+              4
+            ],
+            "DSO 455": [
+              4
+            ],
+            "FBE 437": [
+              4
+            ],
+            "FBE 443": [
+              4
+            ],
+            "FBE 458": [
+              4
+            ],
+            "FBE 459": [
+              4
+            ],
+            "RISK 498": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "RISK 499": [
+              2,
+              3,
+              4
+            ]
+          },
+          "former_label_only": {
+            "RISK 380": "ACCT 380",
+            "RISK 385": "ACCT 385x",
+            "RISK 387": "ACCT 387x",
+            "RISK 388": "ACCT 388x"
+          }
+        },
+        "declared_at_most_one": true
+      }
+    ],
+    "accounting_finance": {
+      "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/leventhal-programs/accounting-and-finance",
+      "lines": [
+        134,
+        166
+      ],
+      "scope": "admission_and_recommended_coursework",
+      "gateway_all_of_any": [
+        [
+          "BUAD 280",
+          "BUAD 305"
+        ],
+        [
+          "BUAD 306",
+          "BUAD 308"
+        ]
+      ],
+      "accounting_core": {
+        "ACCT 370": 4,
+        "ACCT 416": 4
+      },
+      "accounting_select_units": 4,
+      "accounting_options": {
+        "ACCT 371": [
+          4
+        ],
+        "ACCT 405": [
+          4
+        ],
+        "ACCT 451": [
+          4
+        ],
+        "ACCT 456": [
+          4
+        ],
+        "ACCT 470": [
+          4
+        ],
+        "ACCT 493": [
+          2
+        ],
+        "ACCT 494": [
+          2
+        ],
+        "ACCT 499": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "finance_core": {
+        "FBE 421": 4
+      },
+      "finance_select_units": 4,
+      "finance_options": {
+        "FBE 423": [
+          4
+        ],
+        "FBE 431": [
+          4
+        ],
+        "FBE 432": [
+          4
+        ],
+        "FBE 460": [
+          4
+        ]
+      },
+      "additional": {
+        "count_units": 4,
+        "prefix": "FBE",
+        "number": [
+          300,
+          499
+        ],
+        "eligible_for_major_credit": true,
+        "do_not_reuse_prior_courses": true
+      },
+      "degree_page": {
+        "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/joint-programs",
+        "lines": [
+          142,
+          145
+        ],
+        "min_units": 128,
+        "min_gpa_all_usc": 2.0,
+        "min_gpa_upper_major": 2.0
+      }
+    },
+    "cinematic_arts": {
+      "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/joint-programs/business-cinematic-arts-bca",
+      "lines": [
+        126,
+        128
+      ],
+      "year": 2,
+      "term": 2,
+      "internship": "CTPR 410"
+    },
+    "business_innovation": {
+      "name": "Business of Innovation (BS)",
+      "url": "https://www.marshall.usc.edu/bs-business-of-innovation-buin",
+      "lines": [
+        67,
+        126
+      ],
+      "business": 44,
+      "integrative": 8,
+      "academy": 44,
+      "within_academy": {
+        "design": 8,
+        "technology": 12,
+        "design_strategy": 16,
+        "academy_electives": 8
+      },
+      "ge_additional": true,
+      "application_year": null
+    }
+  },
+  "files": {
+    "sources.json": "1d4934a26f00f79e3e8964aec69ec3aba19d774f6b736f3ccbdfeef2a922c79a",
+    "paths.jsonl": "8740f9d6e3603ab7979919b8555322832bb2cf7f2a93c8a978f8abdcd9004f06"
+  },
+  "programs": "d5c702903edfea64493636060c1f751f4f92a59823e1f2896b219349869524ba",
+  "summary": {
+    "directory": 207,
+    "support": {
+      "evidence": 17,
+      "named_list": 13,
+      "sample": 8,
+      "sample_with_year_code": 8,
+      "sample_with_four_year_codes": 7
+    },
+    "sample_index": 17,
+    "index_pdfs": 15,
+    "index_catalog_link_only": 1,
+    "index_media": 1,
+    "supplemental_archives": 1,
+    "emphases": 8,
+    "local_option_counts": {
+      "real-estate-finance": 224,
+      "risk-management": 224,
+      "acfn": 144
+    },
+    "samples": {
+      "samples": 18,
+      "program_ids": 8,
+      "terms": 132,
+      "positions": 660,
+      "kinds": {
+        "course": 312,
+        "category": 217,
+        "empty": 44,
+        "one": 60,
+        "note_area": 20,
+        "slash_unresolved": 3,
+        "recommendation": 4
+      },
+      "flags": {
+        "optional": 14,
+        "cohort_section": 12,
+        "fixed_semester": 11,
+        "cohort_course": 6,
+        "unresolved_star": 2
+      },
+      "single_or_explicit_choice": 372,
+      "unique_labels_in_singles_and_choices": 89,
+      "unresolved_credit_positions": 14,
+      "fully_numbered_years_samples": 12,
+      "fully_numbered_years_ids": 7
+    },
+    "by_scope": {
+      "archive_year_unconfirmed": {
+        "samples": 1,
+        "program_ids": 1,
+        "terms": 8,
+        "positions": 36,
+        "kinds": {
+          "course": 16,
+          "category": 20
+        },
+        "flags": {},
+        "single_or_explicit_choice": 16,
+        "unique_labels_in_singles_and_choices": 16,
+        "unresolved_credit_positions": 0,
+        "fully_numbered_years_samples": 1,
+        "fully_numbered_years_ids": 1
+      },
+      "fall_2021_through_spring_2026": {
+        "samples": 10,
+        "program_ids": 7,
+        "terms": 74,
+        "positions": 369,
+        "kinds": {
+          "course": 178,
+          "category": 119,
+          "empty": 28,
+          "one": 33,
+          "note_area": 8,
+          "recommendation": 2,
+          "slash_unresolved": 1
+        },
+        "flags": {
+          "optional": 9,
+          "cohort_section": 8,
+          "fixed_semester": 7,
+          "cohort_course": 3,
+          "unresolved_star": 2
+        },
+        "single_or_explicit_choice": 211,
+        "unique_labels_in_singles_and_choices": 86,
+        "unresolved_credit_positions": 9,
+        "fully_numbered_years_samples": 6,
+        "fully_numbered_years_ids": 5
+      },
+      "fall_2026_or_later": {
+        "samples": 7,
+        "program_ids": 5,
+        "terms": 50,
+        "positions": 255,
+        "kinds": {
+          "course": 118,
+          "category": 78,
+          "empty": 16,
+          "one": 27,
+          "note_area": 12,
+          "slash_unresolved": 2,
+          "recommendation": 2
+        },
+        "flags": {
+          "optional": 5,
+          "cohort_section": 4,
+          "fixed_semester": 4,
+          "cohort_course": 3
+        },
+        "single_or_explicit_choice": 145,
+        "unique_labels_in_singles_and_choices": 65,
+        "unresolved_credit_positions": 5,
+        "fully_numbered_years_samples": 5,
+        "fully_numbered_years_ids": 5
+      }
+    },
+    "bca_discrepancies": [
+      {
+        "id": "marshall-5-1",
+        "course": "CTPR 410",
+        "pdf": "https://students.marshall.usc.edu/sites/default/files/2026-10/BCA%20F26%20or%20Later_0.pdf",
+        "column": 3,
+        "slot": 5,
+        "grid_semester": 1,
+        "advising": {
+          "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/joint-programs/business-cinematic-arts-bca",
+          "lines": [
+            126,
+            128
+          ],
+          "year": 2,
+          "term": 2,
+          "internship": "CTPR 410"
+        },
+        "resolution": null
+      },
+      {
+        "id": "marshall-13-1",
+        "course": "CTPR 410",
+        "pdf": "https://students.marshall.usc.edu/sites/default/files/2026-05/2026-2027%20BCA%20Course%20Plan%20Template%20FINAL.pdf",
+        "column": 3,
+        "slot": 5,
+        "grid_semester": 1,
+        "advising": {
+          "url": "https://students.marshall.usc.edu/current-students/academic-advising/academic-programs/joint-programs/business-cinematic-arts-bca",
+          "lines": [
+            126,
+            128
+          ],
+          "year": 2,
+          "term": 2,
+          "internship": "CTPR 410"
+        },
+        "resolution": null
+      }
+    ]
+  }
+}
