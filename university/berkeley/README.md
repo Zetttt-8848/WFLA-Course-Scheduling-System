@@ -166,3 +166,29 @@ python -m university.berkeley.burden_run verify --archive output/berkeley/burden
 ~~~
 
 [个人保护对照](no_regress.json)另行冻结两项与九项不退化要求，基准设为原最低增额方案。
+
+## 同一批学生的两项与九项个人保护 · v2c
+
+[协议](no_regress.json)先于运行冻结在 0a41e36。对所有 18 组推算需求与校内转场、房间设置和 173 个逐班取消事件，分别锁定 v2a 的 95% 与全数恢复名单。原有学生、未恢复者、其他课程、教师时间和总增额都不变。增额在班间移动仍须另批。与 v2b 的相同总预算方案对照，不合并不同次分配。
+
+| 恢复目标 | 保护 | 初始受损人次 | v2b 调剂 | 逐人保护后 | 保留的改善 | 较增额方案峰值升高 | 紧邻长课增加 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 95% | 日峰值及紧邻长课 | 23,346 | 17,899 | 17,911 | 99.78% | 0 | 0 |
+| 95% | 全部九项 | 23,346 | 17,899 | 23,320 | 0.48% | 0 | 0 |
+| 全数 | 日峰值及紧邻长课 | 24,049 | 18,415 | 18,427 | 99.79% | 0 | 0 |
+| 全数 | 全部九项 | 24,049 | 18,415 | 24,029 | 0.35% | 0 | 0 |
+
+表中受损是已恢复者的峰值或紧邻长课次数高于**撤班前**。个人保护基准为**最低增额恢复后**，所以两项零新增仍可能留下原有的恶化。保留的改善按减少的恶化人次之比计算。2,872 个非空受损事件中，95% 恢复目标仅有 2,320 个可达，全部恢复仅 2,302 个可达。242 个零受损事件单列不计。每项均为公开课表结合模拟需求的开发测算，名额审批与助教安排未确认。
+
+95% 目标下，两项保护共 66,118 恢复人次。相较最低增额安排，5,924 人次峰值下降，660 人次紧邻长课减少。另有 5,588 人次的到校天数代理值上升，548 人次长空档增加，449 人次早晚课时间增加，396 人次跨楼次数增加，162 人次连续上课时长增加。指标可能重叠。这里的天数是有该课程组合教学的实际日期数，未获得个人通勤偏好。下一批 [到校天数对照](days.json) 单独测量这个取舍。
+
+每人只能使用满足保护界限的完整路线。将完全相同的代价和可达集合合并为供给节点。使用 Python 任意精度整数将八级目标编码为无舍入的词典序代价，每级权重超过所有较低级的总变化。按残量最短路增广，再按原 ID 展开。[独立检查](guard_check.py)从原组件重建名单和收费，使用原始八维向量检查负环，核对两套基准和全部九项指标。结果保存相对最低增额方案的变更、校验值、耗时和内存。归档校验值 `6237e5d97744093eb5ed3e288d0f57e00b5d67611dc2f921f2ac0f4a9c972aae`。
+
+~~~sh
+python -m pytest -q university/berkeley/test_guard.py
+python -m university.berkeley.guard_run verify
+python -m university.berkeley.guard_ledger --xlsx output/research/berkeley-guard-v2c.xlsx
+python -m university.berkeley.guard_run run --folder output/berkeley/guard
+python -m university.berkeley.guard_run collect --folder output/berkeley/guard --archive output/berkeley/guard.json
+python -m university.berkeley.guard_run verify --archive output/berkeley/guard.json
+~~~

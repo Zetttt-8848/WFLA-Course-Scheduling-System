@@ -1,0 +1,64 @@
+{
+  "version": "berkeley-economics-v2d",
+  "registered_utc": "2026-12-26T07:51:59Z",
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "prior": "6237e5d97744093eb5ed3e288d0f57e00b5d67611dc2f921f2ac0f4a9c972aae",
+  "evidence_type": "public_simulation",
+  "motivation": "Development follow-up to v2c. Of 66118 restored person-events under the 95 target, 5588 incurred more dated attendance days, 396 more building changes, 162 longer runs, 548 more long gaps and 449 more outside-9-17 minutes. Compare which personal constraints prevent improvement, without removing any incumbent or charge. No work outside class is assumed.",
+  "design": "All 18 scenarios x 173 canceled discussions x both targets. Reproduce v2a, v2b and v2c. Hold exact restored set, unrecovered IDs, free and total charged seats, frozen registrations, resources and all published clocks fixed. No compensation by switching to the other course. The same v2c eight-level objective and deterministic tie order apply to all follow-ups. Hard guards compare each individual against their v2a assignment. No student preference asserted. Changes to clock metrics are measured in days over the whole semester, not per week.",
+  "targets": [
+    95,
+    100
+  ],
+  "modes": {
+    "protect_days": [
+      "peak",
+      "adjacent",
+      "days"
+    ],
+    "eight": [
+      "peak",
+      "adjacent",
+      "continuous",
+      "long_gaps",
+      "missed_lunch",
+      "building_changes",
+      "outside_9_17",
+      "distinct_daily_courses"
+    ],
+    "eight_one_day": [
+      "peak",
+      "adjacent",
+      "continuous",
+      "long_gaps",
+      "missed_lunch",
+      "building_changes",
+      "days",
+      "outside_9_17",
+      "distinct_daily_courses"
+    ],
+    "eight_14_days": [
+      "peak",
+      "adjacent",
+      "continuous",
+      "long_gaps",
+      "missed_lunch",
+      "building_changes",
+      "days",
+      "outside_9_17",
+      "distinct_daily_courses"
+    ]
+  },
+  "day_increase": {
+    "protect_days": 0,
+    "eight": null,
+    "eight_one_day": 1,
+    "eight_14_days": 14
+  },
+  "auditor": "Check v2c two <= protect_days <= v2c nine, and v2c two <= eight <= eight_14_days <= eight_one_day <= v2c nine by the full eight-vector. Reject changed assignments, eligibility, any protected worsening over allowances, altered cost and negative cycles. Report all deltas against pre and v2a, group gaps and every recovered person-event including zero effects. No choosing a different winner per row.",
+  "seed": 261239,
+  "attempts": 1,
+  "workers": 1,
+  "seconds_per_run": 30
+}

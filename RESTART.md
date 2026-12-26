@@ -2,6 +2,14 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第十三个恢复点
+
+未完成。第十一版目录所在开发分支提交 `28a52ac035878be77e6aa995465cd0cf0182ac11` 已核对远端文件树。第 99、100 次工作流均通过。真实全校的 902 项仍无可核验的完整留出数据。
+
+- `python -m university.berkeley.guard_run verify` 复算 12,456 项个人保护结果，另有 37 项本地回归。按 [Berkeley 说明](university/berkeley/README.md) 核对受损口径。95% 目标下的两项保护允许 5,588 人次多上课若干天。已冻结[后续四个试验](university/berkeley/days.json)。
+- 进度表为 54,800 行。单个大文件提交曾中断，采用[按固定行数分段存放同一份表](university/ledger_data/README.md)。`python -m university.ledger` 还原本地 `university/progress.jsonl`，SHA-256 为 `ae18563723cda63ca320ea82949138ff0bb299f93449ace3dae12eeba96261ce`。用 `python -m university.progress --check` 从运行源文件独立重建。界面直接核对分段及全表校验值。
+- `python -m pytest -q university/policies/test_austin_rotation.py university/policies/test_austin_cns.py` 核对课表与培养路径。当前 180 个化学实验编号的教室轮换在假期后有两种解释。后续单列当季大纲、印刷文本和有日期的占用，未核对的空档不能直接用来换房。
+
 ## 12 月 26 日第十二个恢复点
 
 未完成。工作台 `abddf4a3ae94f1ee5831f45d8b35507ef5cbbc6e` 已核对远端。真实需求、席位与资格尚未齐备。
@@ -247,7 +255,7 @@ python -m university.scale.balance_report --guard
 
 ## 正式验证仍缺的条件
 
-[统一台账](university/progress.jsonl)中的 real_full 均为待核验。按排名不大于 40 并含并列确定的 41 校共 902 个学校与场景位置，尚无完整、经授权的独立留出学期。N、K、硬违规及 pass_95 为空。不存在可据以宣称达标或失败的真实整校比例。
+[统一台账](university/ledger_data/README.md)中的 real_full 均为待核验。按排名不大于 40 并含并列确定的 41 校共 902 个学校与场景位置，尚无完整、经授权的独立留出学期。N、K、硬违规及 pass_95 为空。不存在可据以宣称达标或失败的真实整校比例。
 
 1. 逐校补齐适用届别的本科专业分母、方向、学制、跨院规则、年级交叉与实际开班。公开声明专业、工资全时当量、在册人数不能替代选课请求、教师时段或名额。榜单及目录的范围差异见[覆盖说明](university/README.md)。
 2. 使用[匿名输入模板](university/exchange/README.md)接收全体独立需求、资格与备选、已有占用、保留席位、可用教师合同、教室设备、例外与通勤。先核实校区、学期、遗漏及授权，再登记每校各个规定事件的真实强度与时限。不得把输入文件自报状态当作确认。

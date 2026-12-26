@@ -162,54 +162,54 @@ def research():
                     sources=src,evidence={},normal=[],emergency=[],scale=[],public=[],confirmation=[],
                     revised=[],bounds=[],intake=[],sensitivity=[],standby=[],callup=[])
     counts=Counter()
-    with (ROOT/"progress.jsonl").open(encoding="utf-8") as f:
-        for raw in f:
-            r=json.loads(raw)
-            item=panel.get(r["school_id"])
-            if not item:
-                continue
-            category=r["evidence_type"]
-            counts[category]+=1
-            item["evidence"][category]=item["evidence"].get(category,0)+1
-            x=r.get("coverage") or {}
-            base=indices(r,("scenario_id","run_id","status","N","K","hard_violations","affected",
-                         "recovered","newly_unserved","runtime_s","student_load_p95","instructor_load_p95"))
-            if category=="real_full":
-                item["confirmation"].append({**base,**indices(r,("term","pass_95","blocker"))})
-                continue
-            if category=="public_simulation" and r["status"]!="registered":
-                item["public"].append(dict(base,**indices(x,("setting","method","threshold_met","groups_below"))))
-            if category!="synthetic":
-                continue
-            if r["run_id"].startswith("advance-sections-v1-"):
-                item["standby"].append(dict(base,**indices(x,("condition","H","certified","extra_teaching_minutes",
-                   "empty_on_new","new_component_seats","new_sections","new_K","new_N","edit_limit",
-                   "joint_plus_entry","recovery_s","changed_sections","peak_guard","groups_below"))))
-            if r["run_id"]=="reservation-call-v1":
-                item["callup"].append(dict(base,**indices(x,("room_change","H","certified","inactive","eligible",
-                    "deferred","active_minutes","staffed_minutes","held_seats","held_instructors","held_rooms",
-                    "activated","strict","direct","new_K","new_N","max_edits","changed_sections","recovery_s",
-                    "previously_unaffected_students_changed","previously_unaffected_instructors_changed",
-                    "instructor_better","instructor_worse","both_primary_improved","peak_guard","vs_active",
-                    "parent_bound_excludes","parent_strict","groups_below"))))
-            if r["run_id"]=="scale-roster-v1":
-                item["scale"].append(dict(base,**indices(x,("groups_below","threshold_met","lab_bounds"))))
-            if r["run_id"] in ("scale-redesign-v1","scale-balance-v2","scale-protect-v3"):
-                item["sensitivity"].append(dict(base,**indices(x,("groups_below","threshold_met","added_rooms","lost"))))
-            if r["run_id"] in ("capture-recovery-v2-coordinated","frozen-transfer-v1-coordinated"):
-                item["revised"].append(dict(base,**indices(x,("required","combined_threshold","new_K","new_N",
-                                   "recovery_s","changed_sections","previous_K","previous_met","ceiling"))))
-            if r["run_id"]=="intake-limit-v1":
-                item["bounds"].append(dict(base,**indices(x,("new_K","new_N","K_upper","new_upper","extra_lower_bound",
-                           "outside_existing_rooms_floor","entrant_impossible","whole_impossible"))))
-            if r["run_id"].startswith("intake-resources-v1-"):
-                item["intake"].append(dict(base,**indices(x,("condition","repeat_of","new_K","new_N",
-                  "joint_plus_entry","additional_places","activated","edit_limit","changed_sections","recovery_s"))))
-            if r["run_id"].startswith("policy-grid-v1-"):
-                if r["scenario_id"]=="normal":
-                    item["normal"].append(dict(base,**indices(x,("method","groups_below","threshold_met","worst"))))
-                elif x.get("method")=="global":
-                    item["emergency"].append(dict(base,**indices(x,("required","combined_threshold",
-                                    "new_K","new_N","recovery_s","changed_sections","within_deadline"))))
+    from ..ledger import lines
+    for raw in lines():
+        r=json.loads(raw)
+        item=panel.get(r["school_id"])
+        if not item:
+            continue
+        category=r["evidence_type"]
+        counts[category]+=1
+        item["evidence"][category]=item["evidence"].get(category,0)+1
+        x=r.get("coverage") or {}
+        base=indices(r,("scenario_id","run_id","status","N","K","hard_violations","affected",
+                     "recovered","newly_unserved","runtime_s","student_load_p95","instructor_load_p95"))
+        if category=="real_full":
+            item["confirmation"].append({**base,**indices(r,("term","pass_95","blocker"))})
+            continue
+        if category=="public_simulation" and r["status"]!="registered":
+            item["public"].append(dict(base,**indices(x,("setting","method","threshold_met","groups_below"))))
+        if category!="synthetic":
+            continue
+        if r["run_id"].startswith("advance-sections-v1-"):
+            item["standby"].append(dict(base,**indices(x,("condition","H","certified","extra_teaching_minutes",
+               "empty_on_new","new_component_seats","new_sections","new_K","new_N","edit_limit",
+               "joint_plus_entry","recovery_s","changed_sections","peak_guard","groups_below"))))
+        if r["run_id"]=="reservation-call-v1":
+            item["callup"].append(dict(base,**indices(x,("room_change","H","certified","inactive","eligible",
+                "deferred","active_minutes","staffed_minutes","held_seats","held_instructors","held_rooms",
+                "activated","strict","direct","new_K","new_N","max_edits","changed_sections","recovery_s",
+                "previously_unaffected_students_changed","previously_unaffected_instructors_changed",
+                "instructor_better","instructor_worse","both_primary_improved","peak_guard","vs_active",
+                "parent_bound_excludes","parent_strict","groups_below"))))
+        if r["run_id"]=="scale-roster-v1":
+            item["scale"].append(dict(base,**indices(x,("groups_below","threshold_met","lab_bounds"))))
+        if r["run_id"] in ("scale-redesign-v1","scale-balance-v2","scale-protect-v3"):
+            item["sensitivity"].append(dict(base,**indices(x,("groups_below","threshold_met","added_rooms","lost"))))
+        if r["run_id"] in ("capture-recovery-v2-coordinated","frozen-transfer-v1-coordinated"):
+            item["revised"].append(dict(base,**indices(x,("required","combined_threshold","new_K","new_N",
+                               "recovery_s","changed_sections","previous_K","previous_met","ceiling"))))
+        if r["run_id"]=="intake-limit-v1":
+            item["bounds"].append(dict(base,**indices(x,("new_K","new_N","K_upper","new_upper","extra_lower_bound",
+                       "outside_existing_rooms_floor","entrant_impossible","whole_impossible"))))
+        if r["run_id"].startswith("intake-resources-v1-"):
+            item["intake"].append(dict(base,**indices(x,("condition","repeat_of","new_K","new_N",
+              "joint_plus_entry","additional_places","activated","edit_limit","changed_sections","recovery_s"))))
+        if r["run_id"].startswith("policy-grid-v1-"):
+            if r["scenario_id"]=="normal":
+                item["normal"].append(dict(base,**indices(x,("method","groups_below","threshold_met","worst"))))
+            elif x.get("method")=="global":
+                item["emergency"].append(dict(base,**indices(x,("required","combined_threshold",
+                                "new_K","new_N","recovery_s","changed_sections","within_deadline"))))
     return dict(schools=panel,counts=counts,required=len(list(scenarios())),edition=union["edition"],
                 level_overlay=union["level_overlay"],level_version=union["level_version"])

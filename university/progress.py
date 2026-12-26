@@ -107,6 +107,10 @@ from .catalogs.pathways.uva_math import records as uva_math
 from .catalogs.pathways.uva_architecture import records as uva_architecture
 from .census.faculty_detail.extension import virginia_assistance, chicago_entry
 from .policies import austin, austin_notes
+from .policies import austin_cns, austin_rotation
+from .catalogs.pathways.uva_register import records as uva_register
+from .census.faculty_detail.extension import tandon, tandon_cohort, hopkins_cs as hopkins_cs_census
+from .berkeley import guard_ledger
 from .catalogs.pathways.thornton import records as thornton
 from .census.faculty_detail.extension import cmu_units, cmu_entry, emory_term
 from .policies import berkeley_engineering, berkeley_machine_structures
@@ -452,7 +456,9 @@ def records():
                    berkeley_cbtf_bound, uva_education, abet_class, gss_support, fleet_ledger, headroom_ledger,
                    portfolio_ledger, burden_ledger, uva_engineering, uva_chemical,
                    virginia_engineering, virginia_link, virginia_arts, uva_math, uva_architecture,
-                   reach11_degrees, virginia_assistance, chicago_entry, austin, austin_notes):
+                   reach11_degrees, virginia_assistance, chicago_entry, austin, austin_notes,
+                   guard_ledger, tandon, tandon_cohort, hopkins_cs_census,
+                   uva_register, austin_cns, austin_rotation):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
@@ -515,14 +521,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
     parser.add_argument("--xlsx",type=Path)
-    path = BASE / "progress.jsonl"
+    from . import ledger
     args = parser.parse_args()
     output = render()
     if args.check:
-        if path.read_text("utf8") != output:
-            parser.error("Run python -m university.progress to update the ledger")
+        ledger.compare(output)
     else:
-        path.write_text(output, encoding="utf8", newline="\n")
+        ledger.write(output)
+        ledger.compare(output)
     print(len(output.splitlines()), "rows")
     if args.xlsx:
         spreadsheet(output,args.xlsx)

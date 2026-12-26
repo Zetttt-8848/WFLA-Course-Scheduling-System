@@ -4,7 +4,7 @@
 
 **[打开大学排课工作台](university/web/README.md)**　Windows 双击 [start-university.bat](start-university.bat)。也可在仓库根目录执行 `python -m pip install -r requirements.txt` 和 `python -m university.web --open`。本机运行，支持匿名 Excel、联合排课、班次与个人周视图、师生负荷、事故修复及独立复核包。
 
-本分支保留原中学系统，并增加[美国大学本科联合排课](university/campus/README.md)。可逐人分班、重新安排师资与教室、独立复核并比较[应急恢复](university/campus/INCIDENTS.md)。[统计和目录入口](university/README.md) · [评测口径](university/campus/PROTOCOL.md) · [进度明细](university/progress.jsonl) · [本分支下载](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/archive/refs/heads/codex/top40-undergrad-scheduling.zip)
+本分支保留原中学系统，并增加[美国大学本科联合排课](university/campus/README.md)。可逐人分班、重新安排师资与教室、独立复核并比较[应急恢复](university/campus/INCIDENTS.md)。[统计和目录入口](university/README.md) · [评测口径](university/campus/PROTOCOL.md) · [进度明细](university/ledger_data/README.md) · [本分支下载](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/archive/refs/heads/codex/top40-undergrad-scheduling.zip)
 
 **研究未完成。** 本科目录、人员统计和上课时段有各自口径。尚无满足封存要求的真实全体志愿、可授课工时和可用教学资源，真实全校 95% 仍无法验证。下方 v0.4.0 链接指向原中学工具。
 

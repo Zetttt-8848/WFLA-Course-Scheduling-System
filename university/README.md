@@ -14,7 +14,7 @@
 
 [班量与修课工作簿](census/faculty_detail/extension/course_report.md)用 `python -m university.census.faculty_detail.extension.course_report` 生成。每校取可核主班规模七档的最新一份年表。38 校为 2025 秋，2 校为 2024 秋，Johns Hopkins 为 2022 秋。同年附属班资料有 31 校完整。分档反映已上课班级的规模，推不出可开班师资、教室上限或现有余座。
 
-联合排课入口、校历与批次数据见 [campus](campus/README.md)、[policies](policies/README.md)、[census](census/README.md)。[正式验收规则](campus/PROTOCOL.md)单独冻结。整校真实需求、教师可用量和教室资源不完整，**真实全校结果尚无法验证**。运行 `python -m university.inventory` 生成可筛选的统计表，`python -m university.progress --check` 复核同一份[进度表](progress.jsonl)。
+联合排课入口、校历与批次数据见 [campus](campus/README.md)、[policies](policies/README.md)、[census](census/README.md)。[正式验收规则](campus/PROTOCOL.md)单独冻结。整校真实需求、教师可用量和教室资源不完整，**真实全校结果尚无法验证**。运行 `python -m university.inventory` 生成可筛选的统计表，`python -m university.progress --check` 复核同一份[进度表](ledger_data/README.md)。
 
 [全年本科修读学分](census/faculty_detail/extension/e12.md)与秋季在册数分别统计。另见 [UC Davis、Johns Hopkins 与 UNC 院系秋季表](policies/TERM_TABLES.md)。原表的班额、剩余数量与开放注册状态有时互相矛盾，必须先核对资格和开放状态。
 
@@ -218,3 +218,9 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 `python -m university.directory --out output/research/directory-v11` 重建 41 校逐项表、12,310 条证据及来源。Virginia 的[建筑](catalogs/pathways/uva_architecture/)、[数学两季班表](catalogs/pathways/uva_math/)和[助教安排](census/faculty_detail/extension/virginia_assistance.md)分别保留适用范围。另列 [Chicago 预注册](census/faculty_detail/extension/chicago_entry.md)。
 
 UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本科编号。用于判断跨层级共享占用的所有 11,659 个独立注册号按页复核。结合[日期区间和联上备注](policies/AUSTIN_NOTES.md)保留 4,104 对候选共用课段，不直接合并选课权、师资或容量。原打印版用于复现，后续实时变化和审批未确认。
+
+### 逐人保护与跨学年证据
+
+[Berkeley 个人保护复盘](berkeley/README.md)保留相同的最低增额和名单。保护日峰值、紧邻长课后在 95% 恢复目标下保留了 99.78% 的减负收益。这个比例没有用于真实全校验收。
+
+[UT Austin 九份 CS 样表](policies/AUSTIN_CNS.md)对应 74 学期、355 项建议。另有[化学实验逐周轮换](policies/AUSTIN_ROTATION.md)、[Virginia 两季时段](catalogs/pathways/uva_register/)、[NYU Tandon 六组秋季项目](census/faculty_detail/extension/tandon.md)与[入学届至二年级申报](census/faculty_detail/extension/tandon_cohort.md)。[Johns Hopkins CS](census/faculty_detail/extension/hopkins_cs.md) 的 2026–27 BS 主修年级分别为 54、74、111、124，合计 363。口径不含 BA、第二主修和辅修。2023–24 分项与总数不符，已隔离。
