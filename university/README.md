@@ -144,3 +144,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [USC 工业工程时刻冲突复核](viterbi/README.md)覆盖公开班表与假设请求的联排。另见 [UCSD 选课轮次和超额登记](policies/TORREY_ENROLLMENT.md)、[UW–Madison 学院与年级学分交叉](census/faculty_detail/extension/wisconsin_colleges.md)及[教师平均教学量](census/faculty_detail/extension/wisconsin_faculty.md)。
 
 [三版分组取舍](diagrams/README.md)逐项对照最低比例、完整者得失和日峰值。[Cornell](catalogs/pathways/cornell/README.md)保留 91 项核对依据，其中一项硕士记录单列。UCSD 另见[历史院系评审](census/faculty_detail/extension/ucsd_reviews.md)、[逐班例外](policies/TORREY_CLASSES.md)与[考试冲突](policies/TORREY_EXAMS.md)。
+
+[USC 第一轮完整分班档案](viterbi/README.md)含合计 200/202、目标组 36/38 的反例。UCSD 的[历史书院与专业统计](census/faculty_detail/extension/ucsd_college.md)分别校验入学类型、学院和院系边际，未将新生身份当成年级。

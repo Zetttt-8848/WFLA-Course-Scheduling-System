@@ -34,3 +34,17 @@ python -m university.viterbi.run verify --archive output/usc-ise-v1.json
 ## 另行登记的换室试验
 
 [第二轮登记](rooms.json)保留全部原班和工时，允许 ISE 382 两个组成部分使用原有的 THH-208，与 ISE 315 在不同时刻共用。30 组原容量情景保留不动。假设另获批准后，才按报名人数测试增额。若有 b 名锁班者且希望 n 名目标学生中至少 q 名完整，则讲课和讨论都要至少 q + b 席，每部分所需增量均不低于 max(0, q + b − 40)。对每组先取 q = ⌈0.95n⌉，另取 q = n。增量相同的只运行一次。总计 63 组预算，新增 33 组全部单列。仅当复核通过的排法达到该下界时，才可在假设条件下认定增量最小。
+
+## 第一轮结果
+
+[30 组共 90 个可重放方案](runs.json)都通过原始输入逐人独立核算，达到该条件下的完整人数上界。按公布时间分班时，目标组完整人数始终为零，已锁定的其他人全部保留。0 分钟和 10 分钟档的 20 组各只改一个班。15 分钟档的 10 组即使增加名额也受原时刻和换室时间阻塞。联合排课后的 30 组有 18 组合计达到 95%，只有 10 组目标学生也达到。另 8 组被合并分母掩盖。例如转场 10 分钟、38 名目标学生加 164 名锁班学生时，合计 200/202，目标组 36/38，距该组阈值差一人。不得归为整校通过。
+
+三种方案都保留 29 个班、8 个模拟岗位、39,280 课堂分钟。逐人固定名册的休息保护阶段没有改变排法，未观察到改善。所有比较均用统一强度代理，不能推断实际学习体验。
+
+~~~sh
+python -m university.viterbi.run verify
+python -m university.viterbi.ledger --xlsx output/research/usc-ise-v1.xlsx
+python -m university.viterbi.room_run run --folder output/usc-rooms
+python -m university.viterbi.room_run collect --folder output/usc-rooms --archive output/usc-rooms.json
+python -m university.viterbi.room_run verify --archive output/usc-rooms.json
+~~~

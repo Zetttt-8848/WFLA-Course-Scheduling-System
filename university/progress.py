@@ -113,6 +113,8 @@ from .policies import torrey_classes, torrey_exams
 from .diagrams import transfer_ledger
 from .viterbi import room_grid
 from .catalogs.pathways.cornell import records as cornell_curricula
+from .viterbi import ledger as ise_ledger
+from .census.faculty_detail.extension import ucsd_college
 from .census.faculty_detail.extension import illinois_connections, berkeley_credit
 from .census.faculty_detail.extension import virginia_engagements,virginia_space
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
@@ -361,7 +363,8 @@ def records():
                    reach7_degrees, berkeley_space, equity_ledger, ise_grid,
                    berkeley_joint, berkeley_enrollment, wisconsin_credits, penn_curricula, torrey_testing,
                    torrey_enrollment, wisconsin_colleges, wisconsin_faculty, transfer_ledger, room_grid,
-                   ucsd_reviews, torrey_classes, torrey_exams, cornell_curricula):
+                   ucsd_reviews, torrey_classes, torrey_exams, cornell_curricula,
+                   ise_ledger, ucsd_college):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
