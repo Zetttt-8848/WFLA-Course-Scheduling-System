@@ -115,3 +115,16 @@ python -m university.scale.balance_report --guard
 2. 使用[匿名输入模板](university/exchange/README.md)接收全体独立需求、资格与备选、已有占用、保留席位、可用教师合同、教室设备、例外与通勤。先核实校区、学期、遗漏及授权，再登记每校各个规定事件的真实强度与时限。不得把输入文件自报状态当作确认。
 3. 归档新增试验仍须保留原有结果。已暴露单元只能复测。正式检验应另封存学期，在同一解中复核全员分班、时间、共享资源、学习进度、师生负荷、直接受损组和新增人群。
 4. 当前研究缺口包括大规模多院系异质选课、低覆盖组、重度新增、部分恢复无解或受扰动上限限制、学生峰值升高和无观测工作量。新版本先冻结处理方式，再全量运行相同面板和独立重算。只保留可公开的聚合事实、程序与仿真证书。
+
+## 12 月 26 日调课与教室压力更新
+
+已完整归档 66 次休息保护实验及 68 项 Homewood 逐时段上界检查，分别对应原代码 `92b2093` 与 `9fa0dac`。复核命令如下。
+
+~~~sh
+python -m university.madison.rest_trials verify --xlsx output/research/madison-rest.xlsx
+python -m university.madison.weekday_cut
+python -m university.homewood.experiment --xlsx output/research/homewood.xlsx
+python -m university.progress --check
+~~~
+
+第一版 Homewood 登记后补得计算机系撤班及跨列冲突，须按 [192 种新条件](university/homewood/adjusted.json)独立重算。新旧口径均无法据此确认实际缺房数。现有 FIG 岗位和讲课候选组合下，教师 P95 下界已经等于原值，重复相同搜索无法达成双降。

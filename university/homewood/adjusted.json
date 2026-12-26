@@ -1,0 +1,23 @@
+{
+  "version": "homewood-review-v2",
+  "registered_utc": "2026-12-26T02:38:00Z",
+  "prior_code": "9fa0dacefcafe91eeec44421666c19e394349dd1",
+  "prior_report": "5b5456731e64f5451e9a1fe4c1044f5dff444b0b163d774aa55846a98f10e4a2",
+  "cls": "6ce7211f683fbf5825b9af478eb9cf231b6434d392f6e1baafa8c9d99a899c85",
+  "place": "31a94deaf99ea5785a20aae28a13769ec3e5e5ecb00533fcfbc8253f4441d6e7",
+  "evidence": "Post hoc public-data simulation following corrections of the first screen. Never an estimate of actual room shortage or student coverage. No student demand is available.",
+  "demand": [
+    "cleared",
+    "pending_included"
+  ],
+  "demand_rule": "Retain all 2529 in the review frame. For cleared, set aside every newly disputed key in the CS cross-check, itemizing all 20. For pending_included, remove only the explicit cancellation from the original Homewood screen; preserve the search snapshot caps without increases or replacement for all other keys. Joint-lectures also combines the confirmed pair of undergraduate aliases for one concurrent venue, retaining only the two posted undergraduate loads, without conferring any seat entitlement. All unobserved graduate occupancy remains unknown.",
+  "capacity": [
+    "index",
+    "lower",
+    "quarantine"
+  ],
+  "capacity_rule": "The 15 Registrar building labels only. Always exclude the renovation notice. Keep the current room directory, use the smaller value for the five conflicting room capacities, or exclude those five in separate settings. Do not add historical-only rooms or extrapolate availability.",
+  "stress": "Both class identities in fixed.json. Compute exact instantaneous capacity-only matching for every nonempty interval in the corrected frame. Cross demand and capacity variants with all single-building closures and each normal case. Account for every excluded key even if attendance cannot be checked. Same elapsed-time and independent checks as v1.",
+  "semester": "Separate test on each normal case and each corresponding one-building closure. All projected repeat dates of a physical interval in the same room. Intervals for different components may use distinct rooms. No registered lab facilities, staff, graduate sections, supplies, accessibility, external commitments or student claims. First certify a capacity lower bound with zero expansion, then in a counterfactual allow identical 460-seat overflow rooms with no other attributes, minimizing their number. A room cannot be used twice simultaneously. Publish each remaining gap between a lower bound and a constructive allocation. Never assume these rooms exist. Verify witnesses by rebuilding every dated room occupation.",
+  "solver": "Deterministic constructive orders followed by optional CP-SAT only for nonzero certificate gaps. One attempt per arm, 20 s per unresolved CP-SAT feasibility check, one thread, seed 260901, 768 MiB. A failed heuristic or time limit is not a proof. Publish interval-to-room hashes; complete assignments remain local."
+}
