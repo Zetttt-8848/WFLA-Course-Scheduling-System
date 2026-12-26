@@ -45,3 +45,11 @@ python -m university.madison.experiments output/fig-01 --collate output/fig-01.j
 第 2 组在两门讲授间只有 10 分钟。第 48 组看似能把研讨移到 14:30，但 9 月 3 日该时刻 F015、F051、F076 和 F178 四个必开班只剩三间候选室。按当时的候选集，[同时用房核查](congestion.py)将基准初步上界 860 收紧到 840。该证据不能推广为全校缺一间教室。后续[邻近教室实验](followup.json)先保留原班次、需求、教师、教室清单及各条件转场要求，再扩大搜索范围。
 
 执行 `python -m university.madison.results --xlsx output/research/madison-fig.xlsx` 可从随库明细独立重建。指定 `--input output/fig-01.jsonl` 可核对重新求解的一批记录。
+
+## 登记后的同资源搜索
+
+`python -m university.madison.reassign --run output/fig-room-01` 逐一运行 9 个原条件和 2 种新策略。恢复使用 `--resume` 代替 `--run`。用 `python -m university.madison.reassign --collate output/fig-room-01 --archive output/fig-room-01.jsonl --xlsx output/fig-room-01.xlsx` 验证并输出单独一批结果，已存在的记录不会被覆盖。
+
+[候选生成](neighbors.py)检查所有实际请求到的同组组合，在相同上课日期上计算短于跨楼要求的间隔。same-building 允许在另一门课原所在楼内安排，shared-book 在原 32 间房中考虑所有合格位置，还为初始占用这些房间的班增加至多一个同时空闲的备选地点。两种策略均保留全部原选项。每个新增选项都要通过房间清单、容量、管理时段、任课岗位、班额和已有教学时段校验。
+
+[重排](reassign.py)先验证原方案在新候选集中仍产生相同个人分班和资源占用。锁定全部原完整获配者的完整资格，按完整人数、必需获配、改动班数、改动个人分班的优先级求解。个人分班不变但教室或时段调整的原有学生也计入波及人数。条件上界以同一组申请者独立选择时段和楼为前提，忽略不同组竞争，不代表一定能同时实现。

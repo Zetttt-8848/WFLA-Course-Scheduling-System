@@ -1,0 +1,490 @@
+{
+  "school_id": "bu.edu",
+  "program": "College of General Studies (CGS), Boston University",
+  "scope": "First two years. Published section-code examples and program rules, not a census of schedules.",
+  "example_units": "One course, with a lecture and a lab or discussion. Spaces in sample section codes removed.",
+  "credit_units": "Institutional units. Summer 104E suffix only in the course page. Cross-check uses bare 104.",
+  "scope_of_dates": "Term and class from registration headings. Course, team and summer guidance otherwise undated.",
+  "summer_counts": "Reported June 2, 2026. London Summer 1 and the college's second summer session.",
+  "unknown": [
+    "real section seat limits",
+    "current section inventory",
+    "per-team student counts",
+    "instructor availability",
+    "overlap across sessions",
+    "individual credits or exemptions",
+    "student course intersection",
+    "exact section meetings and travel feasibility"
+  ],
+  "facts": {
+    "spring1": {
+      "term": "Spring 2027",
+      "class_of": 2030,
+      "registration_opens": "November 20, 2026",
+      "course_options": [
+        "HU 103",
+        "RH 103",
+        "SS 103"
+      ],
+      "correct": [
+        {
+          "course": "HU 103",
+          "lecture": "FF",
+          "component": "F1",
+          "kind": "discussion"
+        },
+        {
+          "course": "RH 103",
+          "lecture": "FA",
+          "component": "F2",
+          "kind": "discussion"
+        },
+        {
+          "course": "SS 103",
+          "lecture": "FF",
+          "component": "F1",
+          "kind": "discussion"
+        }
+      ],
+      "incorrect": [
+        {
+          "course": "HU 103",
+          "lecture": "AA",
+          "component": "A1",
+          "kind": "discussion"
+        },
+        {
+          "course": "RH 103",
+          "lecture": "FF",
+          "component": "F4",
+          "kind": "discussion"
+        },
+        {
+          "course": "SS 103",
+          "lecture": "CC",
+          "component": "C1",
+          "kind": "discussion"
+        }
+      ],
+      "summer": {
+        "A": {
+          "place": "Boston, MA",
+          "session": 1,
+          "term_start": "2027-05-18",
+          "term_end": "2027-06-25"
+        },
+        "C": {
+          "place": "London, UK",
+          "session": 1,
+          "term_start": "2027-05-16",
+          "term_end": "2027-06-26"
+        },
+        "D": {
+          "place": "London, UK",
+          "session": 1,
+          "term_start": "2027-05-16",
+          "term_end": "2027-06-26"
+        },
+        "E": {
+          "place": "London, UK",
+          "session": 1,
+          "term_start": "2027-05-16",
+          "term_end": "2027-06-26"
+        },
+        "F": {
+          "place": "London, UK",
+          "session": 2,
+          "term_start": "2027-06-27",
+          "term_end": "2027-08-07"
+        },
+        "G": {
+          "place": "London, UK",
+          "session": 2,
+          "term_start": "2027-06-27",
+          "term_end": "2027-08-07"
+        },
+        "H": {
+          "place": "London, UK",
+          "session": 2,
+          "term_start": "2027-06-27",
+          "term_end": "2027-08-07"
+        }
+      },
+      "prior_credit": {
+        "AP English Literature 4–5": [
+          "HU 103"
+        ],
+        "IB English A Literature HL 5–7": [
+          "HU 103"
+        ]
+      },
+      "passing_minutes": 15
+    },
+    "spring2": {
+      "term": "Spring 2027",
+      "class_of": 2029,
+      "registration_opens": "November 13, 2026",
+      "course_options": [
+        "HU 202",
+        "NS 202",
+        "SS 202"
+      ],
+      "correct": [
+        {
+          "course": "NS 202",
+          "lecture": "VV",
+          "component": "V1",
+          "kind": "lab"
+        },
+        {
+          "course": "HU 202",
+          "lecture": "VV",
+          "component": "V3",
+          "kind": "discussion"
+        }
+      ],
+      "incorrect": [
+        {
+          "course": "NS 202",
+          "lecture": "WW",
+          "component": "W1",
+          "kind": "lab"
+        },
+        {
+          "course": "SS 202",
+          "lecture": "TT",
+          "component": "T3",
+          "kind": "discussion"
+        }
+      ],
+      "prior_credit": {
+        "AP Biology 4": [
+          "NS 201"
+        ],
+        "AP Biology 5": [
+          "NS 201",
+          "NS 202"
+        ],
+        "IB Biology HL 5–7": [
+          "NS 201",
+          "NS 202"
+        ],
+        "IB Philosophy HL 5–7": [
+          "HU 201"
+        ]
+      },
+      "passing_minutes": 15
+    },
+    "fall2": {
+      "term": "Fall 2025",
+      "class_of": 2028,
+      "registration_opens": "April 27, 2025",
+      "course_options": [
+        "HU 201",
+        "NS 201",
+        "SS 201"
+      ],
+      "correct": [
+        {
+          "course": "NS 201",
+          "lecture": "SS",
+          "component": "S1",
+          "kind": "lab"
+        },
+        {
+          "course": "HU 201",
+          "lecture": "SS",
+          "component": "S3",
+          "kind": "discussion"
+        }
+      ],
+      "incorrect": [
+        {
+          "course": "NS 201",
+          "lecture": "WW",
+          "component": "W1",
+          "kind": "lab"
+        },
+        {
+          "course": "SS 201",
+          "lecture": "SS",
+          "component": "S3",
+          "kind": "discussion"
+        }
+      ]
+    },
+    "faq": {
+      "summer": {
+        "A": {
+          "place": "Boston, MA",
+          "session": 1,
+          "term_start": "2027-05-18",
+          "term_end": "2027-06-25"
+        },
+        "C": {
+          "place": "London, UK",
+          "session": 1,
+          "term_start": "2027-05-16",
+          "term_end": "2027-06-26"
+        },
+        "D": {
+          "place": "London, UK",
+          "session": 1,
+          "term_start": "2027-05-16",
+          "term_end": "2027-06-26"
+        },
+        "E": {
+          "place": "London, UK",
+          "session": 1,
+          "term_start": "2027-05-16",
+          "term_end": "2027-06-26"
+        },
+        "F": {
+          "place": "London, UK",
+          "session": 2,
+          "term_start": "2027-06-27",
+          "term_end": "2027-08-07"
+        },
+        "G": {
+          "place": "London, UK",
+          "session": 2,
+          "term_start": "2027-06-27",
+          "term_end": "2027-08-07"
+        },
+        "H": {
+          "place": "London, UK",
+          "session": 2,
+          "term_start": "2027-06-27",
+          "term_end": "2027-08-07"
+        }
+      },
+      "automatic_summer_registration": true,
+      "team_waitlist": false,
+      "seat_display_confirms_capacity": false,
+      "one_course_secures_all": false,
+      "spring_first_semester_unit_limit": 18.0,
+      "spring_continuing_unit_limit": 20.0,
+      "conflict_condition": "all available sections of a required course conflict with all open CGS sections"
+    },
+    "team": {
+      "professors": 3,
+      "advisors": 1,
+      "illustrative_students": 80,
+      "faculty_meeting": "weekly"
+    },
+    "bulletin": {
+      "professors": 3,
+      "courses": 3,
+      "students_range": [
+        70,
+        85
+      ],
+      "first_year_areas": [
+        "social sciences",
+        "humanities",
+        "rhetoric"
+      ],
+      "second_year_areas": [
+        "natural sciences and mathematics",
+        "humanities",
+        "social sciences"
+      ]
+    },
+    "requirements": {
+      "units": {
+        "RH 103": 4,
+        "RH 104": 4,
+        "HU 103": 5,
+        "HU 104": 5,
+        "HU 201": 4,
+        "HU 202": 4,
+        "SS 103": 5,
+        "SS 104": 5,
+        "SS 201": 4,
+        "SS 202": 4,
+        "NS 201": 4,
+        "NS 202": 4
+      },
+      "min_cgs": 43,
+      "min_other": 20,
+      "min_total": 63,
+      "required": [
+        "RH 103",
+        "RH 104",
+        "NS 201",
+        "NS 202",
+        "HU 104",
+        "SS 104"
+      ],
+      "additional_per_area": {
+        "HU": 2,
+        "SS": 2
+      }
+    },
+    "courses": {
+      "units": {
+        "HU 103": 5,
+        "RH 103": 4,
+        "SS 103": 5,
+        "HU 104E": 5,
+        "RH 104E": 4,
+        "SS 104E": 5,
+        "HU 201": 4,
+        "NS 201": 4,
+        "SS 201": 4,
+        "HU 202": 4,
+        "NS 202": 4,
+        "SS 202": 4
+      },
+      "london_units": 14,
+      "london_weeks": 6
+    },
+    "summer_rules": {
+      "new_england_courses": [
+        "HU 104",
+        "RH 104",
+        "SS 104"
+      ],
+      "units": 14,
+      "offsite_units_included": 2
+    },
+    "summer_counts": {
+      "published": "2026-06-02",
+      "summer_1_london": 212,
+      "summer_2": 218,
+      "new_england": null,
+      "exact_joint_course_counts": null
+    }
+  },
+  "sources": {
+    "spring1": {
+      "url": "https://www.bu.edu/cgs/resources/academic-advising/registration/class-of-2030-spring-registration-guidelines/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 126781,
+      "observed_sha256": "1c2c853b9b6b8419f282b5d993cbb5dce464a25b737a36bd97bb248a98954e5e",
+      "selected_sha256": "b1a313da194d94c39fb9430a56578ecf7b2392473726bf9f0afb4101969779a6"
+    },
+    "spring2": {
+      "url": "https://www.bu.edu/cgs/resources/academic-advising/registration/class-of-2029-spring-registration-guidelines/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 122719,
+      "observed_sha256": "df4f16f5b856fa0cebbb91eec74bb73afc24ca5c59dcdcbec33b5bfe5c3d0017",
+      "selected_sha256": "eb9751aad4f81f2cec03dc98da8870318d117f02a7061a0c9ec913205329955a"
+    },
+    "fall2": {
+      "url": "https://www.bu.edu/cgs/news/class-of-2029/fall-2025-registration-guidelines/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 121877,
+      "observed_sha256": "f36389ef1d4e324edae9c8316705079e914991174e596cebe00703e613e0d9d1",
+      "selected_sha256": "e1e754edd2292041f49acf28d6163cbcc60d472580ff6d99199fdc8edfbef392"
+    },
+    "faq": {
+      "url": "https://www.bu.edu/cgs/resources/academic-advising/registration/registration-faqs/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 131287,
+      "observed_sha256": "bb710bea40d92a914668b2370709cd7054f01810bd5fbbe3bda95f6c7fd4a3e6",
+      "selected_sha256": "7534b75bf18becbe482559405c238805c1fada245107c3c6a0a077b1730cd26c"
+    },
+    "team": {
+      "url": "https://www.bu.edu/cgs/academics/the-team-system/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 112445,
+      "observed_sha256": "f9614571415ae1731a9bd31dabf7ea34077fcb1238e0a5998ca98235a99aa705",
+      "selected_sha256": "10c90dacc4229a1599d486aeaedad6edb3bc8588ed6d1cbc078fe3481ab8b0d8"
+    },
+    "bulletin": {
+      "url": "https://www.bu.edu/academics/cgs/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 100770,
+      "observed_sha256": "f43551180c802e82a403cec34a5dd4a0af75ee218ac566bceac7f9632c4def91",
+      "selected_sha256": "484ad787fd237276d72a54a23d0bb56598e4d37e9b029e10d983f66c13860302"
+    },
+    "requirements": {
+      "url": "https://www.bu.edu/academics/cgs/programs/program-of-study/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 107318,
+      "observed_sha256": "de83d5ecde8da94a32c782136f13f3360c28a1dc1b4d5c0ca1c321d770558f35",
+      "selected_sha256": "63d0dee6808b6b18c218c65682acceec11a60b391c080d47ddf6ff56bc8768ab"
+    },
+    "courses": {
+      "url": "https://www.bu.edu/cgs/academics/our-program/courses/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 141764,
+      "observed_sha256": "fcceee62ba865385ec82db83f1e4456d1e838f8a3b162c05c4a2663741a016c3",
+      "selected_sha256": "936a8d93494c505a2362fefdcf237b9b26067ae1c336010b9af636ff501797b4"
+    },
+    "summer_rules": {
+      "url": "https://www.bu.edu/cgs/experiences/study-abroad/london-faqs/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 127650,
+      "observed_sha256": "7d5219588b0dde45b8f2a8322516a353bfb72ea3679943c6245fc6ad5e41ef64",
+      "selected_sha256": "d2d09077708b9f798db54641be8530fcf658e514f915ed7b8492ab807e4cbadb"
+    },
+    "summer_counts": {
+      "url": "https://www.bu.edu/today/close-ups/2026/cgs-london-semester/",
+      "accessed_utc": "2026-12-20",
+      "bytes": 207716,
+      "observed_sha256": "a0783e81ef5212a79619247f83dacdfeb29b32effbd3e9da38f6d23b2d90145c",
+      "selected_sha256": "59babce532516d95ae2fc06012252c57b4bf6a3cd755fb38b8912dcfab7d9eb7"
+    }
+  },
+  "controls": {
+    "examples": {
+      "spring1": {
+        "correct_team": "F",
+        "rejected_teams": [
+          "A",
+          "C",
+          "F"
+        ]
+      },
+      "spring2": {
+        "correct_team": "V",
+        "rejected_teams": [
+          "T",
+          "W"
+        ]
+      },
+      "fall2": {
+        "correct_team": "S",
+        "rejected_teams": [
+          "S",
+          "W"
+        ]
+      }
+    },
+    "cgs_units_by_selection": {
+      "42": 1,
+      "43": 4,
+      "44": 4,
+      "47": 2,
+      "48": 4,
+      "52": 1
+    },
+    "below_cgs_unit_minimum": [
+      {
+        "courses": [
+          "HU 104",
+          "HU 201",
+          "HU 202",
+          "NS 201",
+          "NS 202",
+          "RH 103",
+          "RH 104",
+          "SS 104",
+          "SS 201",
+          "SS 202"
+        ],
+        "cgs_units": 42,
+        "units_by_number": {
+          "103": 4,
+          "104": 14,
+          "201": 12,
+          "202": 12
+        },
+        "cgs_units_short": 1
+      }
+    ],
+    "summer_2026_reported_registration_sum": 430
+  }
+}
