@@ -2,6 +2,14 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第十六个恢复点
+
+未完成。前次推送 `cc5d564630852c7cc7c942415f2c8e9d7e5f7905` 已核实远端，工作流 104 两个平台均成功。79,971 行中真实全校 902 项仍无法确认。
+
+- `python -m university.berkeley.days_run verify` 独立核对 24,912 个方案。冻结名单、最低增额与八项个人限制均复核，差异见[方案表](university/berkeley/README.md)。`python -m university.directory --out output/research/directory-v12` 已重建 41 校及 4,332 个目录条目。尚缺 142 条关联材料，真实师资承诺和完整需求也未取得。
+- `python -m pytest -q university/web/test_run_browser.py university/policies/test_austin_updates.py` 通过。本机 Chrome 逐校回归与四种宽度通过，含翻页、班号检索、过滤与受限访问。接口仍为本机只读研究视图。
+- `python -m pytest -q university/policies/test_austin_tip.py university/policies/test_austin_finals.py`。先期打印版不加跨楼时间时，两种计数方法均得到 369,318,320 个单人六课组合。P91、P92 等强制同修和考试均需核对。按[补充登记](university/longhorn/neuro_evidence.json)下一步处理 C S 312 三个共享时段和其他实体教室的联合分配。单人组合与学生获配人数分开。
+
 ## 12 月 26 日第十五个恢复点
 
 未完成。开发分支 `18aca297050d20fedda34dfff08458f8a1fc6949` 已核对，工作流 103 通过。真实全校 902 个单元仍尚无法验证。

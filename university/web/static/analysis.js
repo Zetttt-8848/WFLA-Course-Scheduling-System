@@ -1,6 +1,8 @@
 import {h,L,fmt,pct,ratio,sign,view,btn,mark,method,icon,find,kv,join,field,option,options,facts,table,link,empty,
         badge,why,reasonCounts,dims,eventLabel,levels,cases,origins} from './ui.js'
 
+import {runCard} from './runs.js'
+
 const metrics={peak:'峰值 · 强度分钟',adjacent_high:'相邻高负荷次数',high_same_day:'同日高负荷',longest_run:'最长连续分钟',
   missed_meals:'缺少用餐窗口',long_gaps:'长空档次数',gap_minutes:'空档分钟',fragmented_gaps:'碎片空档',
   early:'早课',late:'晚课',travel_minutes:'通勤分钟',building_changes:'跨楼次数',campus_changes:'跨校区次数',days:'到校天数',
@@ -295,8 +297,7 @@ export function research(){
       ${directory(p)}
       ${institutionalSupply(p)}
     </section>
-    ${p.public.length?`<section class="card stack">${colHead('公开课表 · 模拟分配',badge('局部研究','sky'))}
-    <p class="sub">课程和时刻来自选取样本，需求及部分供给为设定。所有版本逐条列出。</p>${runTable(p.public)}</section>`:''}
+    ${runCard(p.simulations)}
     ${advancePanel(p)}
     <section class="card stack">${colHead('合成压力测试',badge('仅仿真','sky'))}
       <p class="sub">院校规则小规模面板，按合成需求计算。首轮全局重排有 ${emergency.filter(x=>x.combined_threshold).length} / ${emergency.length} 个规定情景同时达到覆盖、恢复、变动和运行预算线。</p>

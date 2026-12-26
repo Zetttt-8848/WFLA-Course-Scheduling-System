@@ -1,0 +1,14 @@
+#run-find{display:grid;grid-template-columns:minmax(170px,1.05fr) minmax(170px,1.35fr) minmax(160px,1fr) auto;align-items:end;gap:12px}
+#run-find .field,#run-find select,#run-find input,#simulation-list,#run-pane{min-width:0}
+#run-find select,#run-find input{width:100%;max-width:100%;text-overflow:ellipsis}
+#run-find button{min-height:39px;padding-inline:21px}
+#run-pane[aria-busy=true] .scroll{opacity:.55}
+.run-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;border-top:1px solid var(--rule);padding-top:14px}
+.run-tools b{color:var(--ink)}
+.run-tools button{min-height:32px;font-size:13px}
+#run-pane td:nth-child(-n+2){min-width:192px;max-width:280px;white-space:normal;overflow-wrap:anywhere}
+#run-pane td small{display:block;line-height:1.5}
+#run-pane td:nth-child(n+3){white-space:nowrap}
+#run-pane .scroll{max-height:520px}
+@media(max-width:1130px){#run-find{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){#run-find{grid-template-columns:minmax(0,1fr)}.run-tools{gap:8px}.run-tools .row{width:100%;justify-content:space-between}#run-pane td:nth-child(-n+2){min-width:150px}}

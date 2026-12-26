@@ -4,6 +4,7 @@ import {analysis,research,filterPrograms} from './analysis.js'
 import {incident,choiceDetails,incidentValues} from './incident.js'
 import * as forms from './forms.js'
 import {economics,openEconomics} from './economics.js'
+import {openRuns} from './runs.js'
 
 const key=$('meta[name=desk]').content
 const tab=()=>['schedule','groups','incident','research','economics'].includes(location.hash.slice(1))?location.hash.slice(1):'schedule'
@@ -81,10 +82,11 @@ function draw(){
   if(active==='economics')openEconomics(api,draw,say)
   if(active==='incident'&&$('#event'))choiceDetails()
   if(active==='research'&&!view.research)loadData()
+  else if(active==='research')openRuns(api)
 }
 async function loadData(){
   try{
-    view.research=await api('research')
+    view.research=await api('research?view=summary')
     if(tab()==='research')draw()
   }catch(err){
     if(tab()==='research')holder.innerHTML='<div class="empty">'+h(err.message)+'<br>'+btn('retry','重试')+'</div>'

@@ -178,7 +178,10 @@ def research():
             item["confirmation"].append({**base,**indices(r,("term","pass_95","blocker"))})
             continue
         if category=="public_simulation" and r["status"]!="registered":
-            item["public"].append(dict(base,**indices(x,("setting","method","threshold_met","groups_below"))))
+            fields=indices(x,("setting","method","threshold_met","groups_below"))
+            if fields.get("groups_below") is None:
+                fields["groups_below"]=x.get("below")
+            item["public"].append(dict(base,term=r["term"],**fields))
         if category!="synthetic":
             continue
         if r["run_id"].startswith("advance-sections-v1-"):

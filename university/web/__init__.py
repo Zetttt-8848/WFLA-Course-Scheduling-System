@@ -110,7 +110,25 @@ def create_app():
 
     @app.get("/api/research")
     def evidence():
+        if request.args:
+            if list(request.args.lists())!=[("view",["summary"])]:
+                return failure("未知的证据视图",422)
+            from .run_browser import overview
+            return jsonify(overview())
         return jsonify(research())
+
+    @app.get("/api/public-runs")
+    def public_runs():
+        from .run_browser import page
+        fields={"school","version","q","outcome","p"}
+        if ("school" not in request.args or not request.args.keys()<=fields
+                or any(len(v)!=1 for _,v in request.args.lists())):
+            return failure("请检查学校、筛选项和页码",422)
+        try:
+            result=page(**request.args.to_dict())
+        except ValueError:
+            return failure("该院校、条件或页码无效",422)
+        return jsonify(result)
 
     @app.get("/api/economics")
     def economics():

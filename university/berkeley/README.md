@@ -223,3 +223,33 @@ python -m university.berkeley.retime_run run --folder output/berkeley/clocks
 python -m university.berkeley.retime_run collect --folder output/berkeley/clocks --archive output/berkeley/clocks.json
 python -m university.berkeley.retime_run verify --archive output/berkeley/clocks.json
 ~~~
+
+## 同一预算下个人上课天数的代价 · v2d
+
+[冻结的四个方案](days.json)逐个复算 18 种需求和时空设置、每次 173 个讨论班取消、两个目标，计 24,912 项。始终保留最低增额方案的每个已恢复者、每个未恢复者、所有其他课程、名额增量总数和原有日历。每个目标内 2,872 个有受损者的事件，另有 242 个不适用。95% 恢复目标有 2,320 个事件能达到，全数恢复有 2,302 个。名额审批、其他课程、助教及真实偏好未知。
+
+| 恢复目标 | 个人限制 | 主要负荷恶化人次 | 比 v2a 减少 | 上课日增加人次 | 上课日减少人次 | 最多增加天数 |
+|---|---|---:|---:|---:|---:|---:|
+| 95% | 峰值、紧邻长课和天数 | 22,952 | 394 | 0 | 378 | 0 |
+| 95% | 八项，不限天数 | 18,661 | 4,685 | 5,294 | 378 | 28 |
+| 95% | 八项，加至多 1 天 | 23,320 | 26 | 0 | 378 | 0 |
+| 95% | 八项，加至多 14 天 | 19,920 | 3,426 | 3,916 | 378 | 14 |
+| 全部 | 峰值、紧邻长课和天数 | 23,691 | 358 | 0 | 378 | 0 |
+| 全部 | 八项，不限天数 | 19,194 | 4,855 | 5,513 | 378 | 28 |
+| 全部 | 八项，加至多 1 天 | 24,029 | 20 | 0 | 378 | 0 |
+| 全部 | 八项，加至多 14 天 | 20,419 | 3,630 | 4,145 | 378 | 14 |
+
+上课日为该组合出现授课的不同日期。个人限制和上课日增减都以 v2a 为基准。主要负荷恶化指恢复后峰值或紧邻长课次数任何一项比撤班前更高。95% 目标和全数目标的 v2a 原数各为 23,346 与 24,049 人次。每行分别有 66,118 或 67,674 个恢复人次。个人保护与集体改善不能相互替代，也不能把不同情景的人次相加作独立人数。所有四种方法均在分配与复核的 30 秒增量预算内，基础数据和网络准备另计。
+
+八项含个人课堂峰值、紧邻长课次数、连续上课时间、长空档、缺午餐窗口、跨楼次数、早晚课分钟和单日课程种类。14 天指整学期最多多上课 14 个日期。即使减少主要指标，也须向本人说明到校负担。无意愿数据时保留备选，不为个人自动选定额外天数。
+
+[逐人检查](days_policy.py)重建每个候选的日期消耗，按原始八维代价检验残量负环，另核所有嵌套约束的八维目标次序。档案 SHA-256 为 `b29b253eb97093dbb436900bee694918f3bbda9424e23ba4605f30db95ec7774`。课表的共同获配者和原受损后恢复者各自独立统计。
+
+~~~sh
+python -m pytest -q university/berkeley/test_days.py
+python -m university.berkeley.days_run verify
+python -m university.berkeley.days_ledger --xlsx output/research/berkeley-days-v2d.xlsx
+python -m university.berkeley.days_run run --folder output/berkeley/days
+python -m university.berkeley.days_run collect --folder output/berkeley/days --archive output/berkeley/days.json
+python -m university.berkeley.days_run verify --archive output/berkeley/days.json
+~~~

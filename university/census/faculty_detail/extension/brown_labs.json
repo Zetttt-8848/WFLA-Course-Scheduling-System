@@ -1,0 +1,183 @@
+{
+  "school_id": "brown.edu",
+  "term": "2026-fall",
+  "facts": {
+    "program": {
+      "scope": "CS undergraduate employment",
+      "term": null,
+      "relation": "strictly_more_than",
+      "people": 400
+    },
+    "job": {
+      "scope": "CS UTA duties",
+      "term": null,
+      "may_run_labs": true,
+      "weekly_hours_upper": 10
+    },
+    "CSCI0111": {
+      "term": "2026-fall",
+      "course": "CSCI0111",
+      "lab_minutes": 120,
+      "typical_size": [
+        18,
+        24
+      ],
+      "tas_per_lab": 2,
+      "in_person": true,
+      "weekly_sessions_per_student": 1,
+      "attendance_window_minutes": 20,
+      "switch_request": "temporary_form",
+      "refusal_if_no_temporary_spaces": true,
+      "free_absences": 2,
+      "study_hours_per_week": {
+        "lecture": 3,
+        "lab": 2,
+        "outside": [
+          7,
+          12
+        ]
+      },
+      "actual_attendance": null,
+      "lab_clock": null,
+      "uta_count": null
+    },
+    "CSCI0111-E": {
+      "term": "2026-fall",
+      "course": "CSCI0111-E",
+      "lab_minutes": 120,
+      "typical_size": [
+        18,
+        24
+      ],
+      "tas_per_lab": 2,
+      "in_person": true,
+      "weekly_sessions_per_student": 1,
+      "attendance_window_minutes": 20,
+      "switch_request": "by_tuesday_night",
+      "refusal_if_no_temporary_spaces": true,
+      "free_absences": 1,
+      "study_hours_per_week": {
+        "lecture": 3,
+        "lab": 2,
+        "outside": [
+          7,
+          12
+        ]
+      },
+      "actual_attendance": null,
+      "lab_clock": null,
+      "uta_count": null
+    }
+  },
+  "sources": {
+    "program": {
+      "url": "https://cs.brown.edu/courses/ta/",
+      "accessed_utc": "2026-12-26",
+      "bytes": 12419,
+      "observed_sha256": "afe4c8b3b8c91721d8d6753312d4a7cf08486b77ee174aa36f58367262c29acc",
+      "selected_sha256": "902fbe7a63f247f8743f606e0db6bdd103e91b63204540071e05c5df647331b3"
+    },
+    "job": {
+      "url": "https://cs.brown.edu/degrees/undergrad/jobs/uta/",
+      "accessed_utc": "2026-12-26",
+      "bytes": 14035,
+      "observed_sha256": "8c676eaab947e21a9383361891f17da857425c75064da697e589708207ab80e1",
+      "selected_sha256": "67ea5bc2d8d29f2ed50f09d18b1e25e23cbc4b72e3a1b05a1dd46c1edfab0321"
+    },
+    "CSCI0111": {
+      "url": "https://cs111-docs.cs.brown.edu/s/syllabus-f26",
+      "accessed_utc": "2026-12-26",
+      "bytes": 51906,
+      "observed_sha256": "b3bb4643c28ef42e785aeaf994d2f33978dc2b87650c27424094be6f2696637e",
+      "selected_sha256": "c27b433db51cf05cd3bc96404c843e7e2a8544e40e50ea85340da2e0d17f4e97"
+    },
+    "CSCI0111-E": {
+      "url": "https://cs.brown.edu/courses/csci0111e/fall26/resources/syllabus.html",
+      "accessed_utc": "2026-12-26",
+      "bytes": 50899,
+      "observed_sha256": "764e689fee814ca3daf03b63e9c527bf7567fc0329e8f3bc044d2cb80e2c6dc8",
+      "selected_sha256": "ecc5ce65735bee02e2136eb90a67799188ab7311f2c3b2e3b22edddf227e97e1"
+    }
+  },
+  "published_lectures": {
+    "CSCI0111": {
+      "crn": "13666",
+      "section_max": 50,
+      "days": "MWF",
+      "start": "10:00",
+      "end": "10:50",
+      "source": "https://cs.brown.edu/courses/info/csci0111/",
+      "retrieved": "2026-12-20",
+      "size_range": [
+        18,
+        24
+      ],
+      "minutes": 120,
+      "weekly": 1,
+      "dates": null
+    },
+    "CSCI0111-E": {
+      "crn": "16127",
+      "section_max": 40,
+      "days": "MWF",
+      "start": "10:00",
+      "end": "10:50",
+      "source": "https://cs.brown.edu/courses/info/csci0111-e/",
+      "retrieved": "2026-12-20",
+      "size_range": [
+        18,
+        24
+      ],
+      "minutes": 120,
+      "weekly": 1,
+      "dates": {
+        "source": "https://cs.brown.edu/courses/csci0111e/fall26/labs.html",
+        "dates": {
+          "2": [
+            "2026-09-16",
+            "2026-09-17"
+          ],
+          "3": [
+            "2026-09-23",
+            "2026-09-24"
+          ],
+          "4": [
+            "2026-09-30",
+            "2026-10-01"
+          ],
+          "5": [
+            "2026-10-07",
+            "2026-10-08"
+          ],
+          "6": [
+            "2026-10-14",
+            "2026-10-15"
+          ],
+          "7": [
+            "2026-10-21",
+            "2026-10-22"
+          ],
+          "8": [
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "9": [
+            "2026-11-04",
+            "2026-11-05"
+          ],
+          "10": [
+            "2026-11-11",
+            "2026-11-12"
+          ],
+          "11": [
+            "2026-11-18",
+            "2026-11-19"
+          ],
+          "13": [
+            "2026-12-02"
+          ]
+        }
+      }
+    }
+  }
+}

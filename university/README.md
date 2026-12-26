@@ -234,3 +234,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 ### 12 月 26 日 · 授课时段和同修条件
 
 [Berkeley 讲课时段试验](berkeley/README.md)复核了 42 种组合与 108 个保留原身份的比较，104 个解附整数最优上界，4 个有不可保留原名单的证据。所有比较使用公开资料和模拟联选。[UT Austin 晚考](policies/AUSTIN_CS312.md)与[实验课日期](policies/AUSTIN_CHEMISTRY.md)另记大纲、班号、原印刷时间及歧义。补入 [USC 传播电影](catalogs/pathways/usc_media/README.md)、[Price](catalogs/pathways/usc_price/README.md)、[Columbia 三个专业的历史人数](census/faculty_detail/extension/columbia_years.md)与[Penn 辅导班要求](census/faculty_detail/extension/penn_recitations.md)。未获得新的全校验收数据。
+
+### 12 月 26 日 · 培养目录第十二版和到校日比较
+
+`python -m university.directory --out output/research/directory-v12` 生成[第十二版](catalogs/pathways/reach12/README.md) 41 校可筛选工作簿和逐专业 JSONL。固定 4,332 个目录条目，其中 4,190 个有补充证据、2,991 个有具名课程、1,398 个有培养样例，602 个在同一张表中能核到四个年级。仍有 142 个缺关联材料。另有 [Brown](census/faculty_detail/extension/brown_roles.md) 课程与 TA 职位、[UT Austin 联选](policies/AUSTIN_TIP.md)、[实验分组](policies/AUSTIN_LAB_INDEX.md)、[期末](policies/AUSTIN_FINALS.md)和[时段修订](policies/AUSTIN_UPDATES.md)。尚不掌握完整的当季名册、人员工时和教室使用权。
+
+[Berkeley 到校日比较](berkeley/README.md)复核 24,912 项同批学生、同一增额的备选。院校证据新增[版本和场景分页检索](web/README.md)。[UT Austin 六门课研究](longhorn/neuro_evidence.json)保留原 3 个版本，新增同时考虑当期明示修订的第四版，所有版本收紧已核同修和考试条件。先期试算数字须与完整联合排课分开读取。
