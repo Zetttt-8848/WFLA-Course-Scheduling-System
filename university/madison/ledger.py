@@ -91,3 +91,26 @@ def progress_rows():
             instructor_load_p95=v.get("instructor_load_p95"),student_load_p95=v.get("student_load_p95"),
             runtime_s=raw["runtime_s"],blocker="incomplete_public_data_conditional_enrollments",
             artifact_path="university/madison/redistribution.jsonl")
+
+
+DAYS=json.loads(ARCHIVE.with_name("redistribute_days.json").read_text("utf8"))
+
+
+def weights(case):
+    yield DAYS["default_weights"]
+    if case["id"]==DAYS["sensitivity"]:
+        yield from DAYS["extra_weights"]
+
+
+def scheduled_days():
+    items=list(records())
+    if digest([row for _,_,row in items])!=DAYS["parent_sha256"]:
+        raise ValueError("Prior room search changed")
+    for case,arm,row in items:
+        for ws,wt in weights(case):
+            yield dict(school_id=SCHOOL,term=DESIGN["term"],scenario_id=row["name"],
+                run_id=f"{DAYS['version']}-{ws}{wt}-registered",evidence_type=DESIGN["evidence_type"],
+                coverage=dict(source_hash=digest(row),config_hash=digest(DAYS),origin=case["id"],
+                              arm=arm,weights=[ws,wt],frozen_complete=row["summary"]["K"]),
+                N=row["summary"]["N"],status="registered",blocker="conditional_classroom_and_staff_only",
+                artifact_path="university/madison/redistribute_days.json")

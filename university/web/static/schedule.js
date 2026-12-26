@@ -2,8 +2,11 @@ import {h,L,fmt,pct,ratio,time,date,add,weekday,wkdays,weekDates,uniq,view,btn,m
         components,modes,field,option,options,facts,table,link,empty,line,modal,badge,why,reasonCounts,dims} from './ui.js'
 
 const filters={all:'全校课表',campus:'校区',major:'专业',discipline:'学科',year:'年级',student:'学生',instructor:'教师',room:'教室',course:'课程'}
-const attr={major:'majors',discipline:'disciplines',year:'year',campus:'campus'}
-const attributes=(p,x)=>[p[attr[x]]].flat().map(k=>String(k||'(unknown)'))
+const attr={major:'majors',discipline:'disciplines',year:'year',campus:'campus',fig:'fig'}
+const attributes=(p,x)=>{
+  const labels=[p[attr[x]]].flat().map(k=>String(k||'(unknown)'))
+  return labels.length?labels:['(unknown)']
+}
 const asSet=items=>new Set(items.flatMap(p=>p.sections||[]))
 const legendColor=(d,code)=>'c'+(d.courses.findIndex(x=>x.id===code)+3)%7
 const action=(s,txt)=>find('section',s.id,txt)
@@ -31,7 +34,7 @@ function filter(d){
   }else if(Object.hasOwn(attr,mode)){
     selected=people.filter(p=>attributes(p,mode).includes(pick))
     ids=asSet(selected)
-    group=d.groups.find(x=>x.axis===mode&&x.labels[0]===pick)
+    group=mode==='fig'?d.fig?.groups.find(g=>g.id===pick):d.groups.find(x=>x.axis===mode&&x.labels[0]===pick)
   }
   const rows=d.sections.filter(s=>ids?ids.has(s.id):mode==='room'?s.choice?.room===pick:mode==='course'?s.course===pick:true)
   return {pick,values,rows,selected,group}
@@ -41,13 +44,14 @@ function filterBar(d,chosen) {
   const which=view.mode
   const individual=which==='student'||which==='instructor'
   const label=k=>which==='year'?k==='(unknown)'?'未知年级':k+' 年级':k
-  const next=values.length?`<select id="pick" aria-label="${h(filters[which])}标识">${values.map(k=>option(k,label(k),pick)).join('')}</select>`:''
+  const available=d.fig?{...filters,all:'全部候选班',fig:'联选组'}:filters
+  const next=values.length?`<select id="pick" aria-label="${h(available[which])}标识">${values.map(k=>option(k,label(k),pick)).join('')}</select>`:''
   const info=selected&&individual?`<div class="detail-quick">${which==='student'?
     mark(selected.complete,'完整获配','部分或缺课','待分配')+' '+fmt(selected.credits)+' 学分':
     '授课 '+fmt(selected.sections?.length)+' 班'}<span>峰值 ${fmt(selected.load?.peak)}</span>
     ${d.stats?.valid?btn('daily','逐日负荷 '+icon('right'),'link'):''}</div>`:
     group?`<div class="detail-quick">组内完整 ${group.K} / ${group.N} · ${ratio(group.K,group.N)}</div>`:''
-  return `<div class="filters"><div class="chooser"><span class="selectlead">${icon('layers')}<select id="mode" aria-label="课表范围">${options(filters,which)}</select></span>${next}</div>
+  return `<div class="filters"><div class="chooser"><span class="selectlead">${icon('layers')}<select id="mode" aria-label="课表范围">${options(available,which)}</select></span>${next}</div>
     ${info}<div class="seg" aria-label="展示方式">
     ${btn('week',icon('calendar')+'周视图',view.kind==='week'?'chosen':'',`aria-pressed="${view.kind==='week'}"`)}
     ${btn('list',icon('list')+'清单',view.kind==='list'?'chosen':'',`aria-pressed="${view.kind==='list'}"`)}</div></div>`
@@ -215,7 +219,8 @@ function side(d){
         ${kv('必修满足率',pct(s?.required_rate))}${kv('授课教师',fmt(s?.teachers_used))}</div>
       ${d.incident?line('应急联合条件',mark(s?.change?.combined_threshold)) : ''}
       ${s?.probe?line('同时可用额外课包',fmt(s.probe.simultaneous_probes)):''}
-      ${d.cuts.proved_below?`<p class="notice">容量上界为 ${fmt(d.cuts.K_upper)} 人，当前预算无法达到 95%。</p>`:''}
+      ${d.fig?.upper!=null?`<p class="notice">联选与转场上界 ${fmt(d.fig.upper)} 人。未确认场地或时刻的组件不予排入。</p>`:
+        d.cuts.proved_below?`<p class="notice">单项容量上界为 ${fmt(d.cuts.K_upper)} 人，当前预算无法达到 95%。</p>`:''}
       ${btn('diagnostics','查看缺口与约束 '+icon('right'),'link more')}
     </section>
     <section class="card plan">
@@ -242,7 +247,11 @@ export function schedule(){
   const small=`<div class="phone-status"><span>完整获配 <b>${fmt(d.stats?.K)} / ${fmt(d.meta.N)}</b></span>
     ${d.stats?.valid?mark(d.stats.hard_violations===0,'硬违规 0','有违规'):badge('暂无有效方案')}
     ${btn('results','排课结果 '+icon('down'),'link')}</div>`
-  return `${warning}${banner}${small}<div class="layout"><section class="card timetable">
+  const cohort=view.mode==='fig'?d.fig?.groups.find(g=>g.id===chosen.pick):null
+  const fig=d.fig?`<div class="notice neutral">首年联选仿真 · ${d.fig.groups.length} 组 · ${d.fig.blocked} 个组件待核。
+    ${cohort?h(cohort.id)+' 申请 '+join(cohort.courses)+'。':'个人课表只显示已分配的教学活动。'}
+    <a class="link" href="#groups">查看每组缺口和分班变化 →</a></div>`:''
+  return `${warning}${banner}${fig}${small}<div class="layout"><section class="card timetable">
     ${filterBar(d,chosen)}
     ${view.kind==='list'?list(chosen.rows):d.stats?.valid?spread(d,chosen.rows):empty((d.incident?'该策略没有可核验的课表。':'尚未生成有效课表。')+
       '<br>'+btn(d.incident?'go-incident':'solver',d.incident?'查看其他方案':'设置与求解','primary'))}
@@ -254,6 +263,7 @@ export function diagnostics(d){
   const low=d.groups.filter(x=>!x.threshold_met)
   modal('缺口与约束',`<div class="stack"><div class="tiles">${kv('冻结人数',fmt(d.meta.N))}${kv('目标人数',fmt(d.cuts.target))}
     ${kv('当前完整人数',fmt(s?.K))}${kv('单项容量上界',fmt(d.cuts.K_upper))}</div>
+    ${d.fig?.upper!=null?`<p class="notice neutral">同时考虑联选、时刻、转场与组内预留后，最多 ${fmt(d.fig.upper)} 人。上界未扣除组间竞争。单项容量检查只取一项最强限制，结果可能更高。</p>`:''}
     <p class="notice ${d.cuts.proved_below?'':'neutral'}">${d.cuts.proved_below?
       '在原资格和班次许可下，至少还缺 '+fmt(d.cuts.additional_seats_lower_bound)+' 个可用席位。只加名额不一定能解决，调整后须重新验证。':
       '容量检查未发现足以否定目标的单项缺口。时空、资格、联选和预留仍需整表验证。'}</p>

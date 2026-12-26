@@ -17,6 +17,7 @@ export const weekday = x => (new Date(x).getUTCDay()+6)%7
 export const week0 = x => add(x,-weekday(x))
 export const wkdays = ['周一','周二','周三','周四','周五','周六','周日']
 export const method = {
+  'same-building':'同楼调配 · 保护原完整者','shared-book':'扩大教室搜索 · 保护原完整者',
   published:'固定原排课',coverage:'覆盖优先',physical:'班号合并',decomposed:'分步排课',balanced:'师生均衡',
   'balanced-1-1':'师生均衡','balanced-2-1':'学生优先','balanced-1-2':'教师优先',
   'readiness-1-1':'预留机动空间','readiness-2-1':'机动 · 学生优先','readiness-1-2':'机动 · 教师优先',
@@ -24,7 +25,10 @@ export const method = {
 export const eventLabel = {instructor_absence:'教师请假',lab_closure:'实验室关闭',building_closure:'整栋楼停用',
   demand_surge:'必修课需求增长',section_cancelled:'班次取消',travel_delay:'通勤延长',compound:'多事件叠加'}
 export const levels = {light:'轻度',medium:'中度',heavy:'重度'}
-export const cases = {base:'基础需求',normal:'常态',low:'较低需求',high:'较高需求',delay:'转场延长',
+export const cases = {reference:'基准联选',smaller:'小组减至 15 人',overflow:'每组 25 人申请 20 席',
+  'no-walk':'跨楼 0 分钟','walk-ten':'跨楼 10 分钟','walk-twenty':'跨楼 20 分钟','walk-heavy':'跨楼 35 分钟',
+  'option-requests':'同时申请自选课','constant-intensity':'统一课堂强度 3',
+  base:'基础需求',normal:'常态',low:'较低需求',high:'较高需求',delay:'转场延长',
   shared_outside:'外部占用增加',no_reserved_eligibility:'无预留资格',reduced:'容量收紧',ceiling:'席位上界',
   light:'轻量需求',surge:'需求增长',tight:'资源紧缺',travel15:'转场 15 分钟'}
 export const dims = {campus:'校区',major:'专业',year:'年级',discipline:'学科',major_year:'专业 × 年级',affected:'直接受损'}

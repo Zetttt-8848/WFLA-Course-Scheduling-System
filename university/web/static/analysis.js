@@ -68,13 +68,42 @@ function loads(d){
       find('profile',p.id,'查看')]),'当前对象无可用记录','limit-table')}
   </section>`
 }
+function figGroups(d){
+  if(!d.fig)return ''
+  const rows=d.fig.groups
+  const deficit=rows.filter(x=>x.K*100<x.N*95)
+  const gains=rows.filter(x=>x.previous!=null&&x.K>x.previous)
+  const causes={specialized_room_unverified:'实验场地未确认',meridian_missing:'时刻上下午不明',online_time_unknown:'线上时刻未确认',
+    walk:'楼间转场不足',overlap:'上课重叠',reserved_limit:'预留名额不足'}
+  const paint=x=>x.K*100<x.N*95?'short':x.previous!=null&&x.previous<x.K?'gain':'full'
+  const squares=rows.map(g=>{
+    const desc=g.id+' · '+g.K+' / '+g.N+' · '+g.courses.join('、')
+    return btn('fig',h(g.id.slice(4))+'<small>'+g.K+'/'+g.N+'</small>','cohort-cell '+paint(g),
+      'data-key="'+h(g.id)+'" aria-label="'+h(desc)+'" title="'+h(desc)+'"')
+  }).join('')
+  const lines=[...rows].sort((x,y)=>x.K/x.N-y.K/y.N||x.id.localeCompare(y.id)).map(g=>{
+    const known=[...new Set([...g.blocked,...g.bounds])]
+    const gap=g.K===g.N?'—':known.length?known.map(v=>L(causes,v)).join('、'):'需复核共享资源及开班约束'
+    return [find('fig',g.id,h(g.id)),join(g.courses),fmt(g.previous),fmt(g.K)+' / '+fmt(g.N),fmt(g.upper),
+      g.previous==null?'—':sign(g.K-g.previous),gap,g.students.length?find('student',g.students[0],h(g.students[0])):'—']
+  })
+  return `<section class="card stack" id="cohort-ledger">
+    ${colHead('首年联选 · 逐组获配',badge(deficit.length+' 组低于 95%',deficit.length?'amber':'mint'))}
+    <p class="sub">每格为组号和完整人数 / 申请人数。选择组号查看该组实际课表。分母共 ${fmt(d.fig.total)} 人，主修未知。新增需求仅在获得组别许可时列入组内。</p>
+    <div class="row cohort-key"><span>达线</span><span class="gain">达线且获配增加</span><span class="short">低于 95%</span>
+      ${d.previous||d.incident?'<small>获配人数增加的组共 '+gains.length+' 个</small>':''}</div>
+    <div class="cohort-grid">${squares}</div>
+    <details><summary>核对每组的原始要求与阻塞原因</summary>
+    ${table(['组号','原始课程','此前完整','当前完整','组内上界','增减','已知缺口','首名申请者'],lines,'未登记','limit-table')}</details>
+  </section>`
+}
 export function analysis(){
   const d=view.d, s=d.stats
   if(!s?.valid)return empty('本方案尚无可独立核验的课表。<br><a href="#schedule" class="btn primary">返回工作台</a>')
   return `<div class="stack">
     <section class="card tiles">${kv('完整获配',fmt(s.K)+' / '+fmt(s.N))}${kv('已满足必修',fmt(s.required_met)+' / '+fmt(s.required))}
     ${kv('原首选',fmt(s.first_choices)+' / '+fmt(s.choice_total))}${kv('获准替代',fmt(s.approved_alternatives)+' / '+fmt(s.choice_total))}</section>
-    ${groups(d)}${loads(d)}</div>`
+    ${figGroups(d)}${groups(d)}${loads(d)}</div>`
 }
 const sc=x=>x.split('.').map((k,i)=>k==='normal'?'常态':L(i?levels:eventLabel,k)).join(' · ')
 const runTable=series=>table(['场景','方法','K / N','硬违规','低覆盖组','样本线','学生 P95','教师 P95','运行秒'],

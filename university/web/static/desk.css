@@ -254,6 +254,16 @@ dialog::backdrop{background:#112c335e;backdrop-filter:blur(2px)}
   .course:not(.short) strong{font-size:14px}
   .course:not(.short) small{font-size:12px}
 }
+
+.cohort-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}
+.cohort-grid .cohort-cell,.cohort-key span{color:#125749;background:#e0f1ea}
+.cohort-grid .cohort-cell{display:grid;place-items:center;padding:7px 3px;line-height:1.35;font-size:15px;font-weight:660;border-radius:8px;min-height:52px;border:1px solid transparent}
+.cohort-cell small{font-size:12px;color:inherit;font-weight:450}
+.cohort-grid .cohort-cell:hover,.cohort-grid .cohort-cell:focus-visible{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.cohort-key span{padding:3px 9px;border-radius:6px;font-size:12px}
+.cohort-key .short,.cohort-grid .cohort-cell.short{color:#88421e;background:#fcebdd}
+.cohort-key .gain,.cohort-grid .cohort-cell.gain{color:white;background:#07695c}
+@media(max-width:480px){.cohort-grid{grid-template-columns:repeat(auto-fit,minmax(49px,1fr));gap:4px}}
 .phone-status{display:none}
 td .link{overflow-wrap:normal;word-break:normal;white-space:normal;min-width:min-content}
 td .link:not(a){text-align:left}

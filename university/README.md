@@ -110,3 +110,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [BU 联选规则](census/faculty_detail/extension/bu_teams.md)保留院内同组和院外选修的边界。[USC 工业工程与数学](policies/USC_PRESSURE.md)按 29 个班号核对教学日期，并列出三门课组合同时不可行的实际冲突。
 
 [同资源重排复测](madison/README.md)在原有教室和师资中重新选择地点。基准 840/1,320 提升到 880/1,320。18 次局部仿真均未达到 95%，统一强度下新增学生的周四峰值仍超保护线。
+
+[工作台联选视图](web/README.md)从完整分配记录还原每个组的申请与结果，按组号切换周课表。另见 [Yale Directed Studies](census/faculty_detail/extension/yale_studies.md)、[Michigan 工程学期序列](catalogs/pathways/annarbor/README.md)、[Boston University 教室](policies/BOSTON_SPACES.md)及 [USC 001 与 014 分区](policies/USC_PARTITIONS.md)。

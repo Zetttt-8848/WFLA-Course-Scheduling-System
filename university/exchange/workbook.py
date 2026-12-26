@@ -130,8 +130,15 @@ def inspect_person(p,role):
 def admission(doc):
     need(isinstance(doc,dict),"输入必须为 campus-1 对象")
     need(not FORBIDDEN.intersection(doc),"初次导入不得自报事件或授课历史")
-    need(not (set(doc)-TOP-{"provenance","evidence","assumptions","counterfactual","seat_expansion"}),
+    need(not (set(doc)-TOP-{"provenance","evidence","assumptions","counterfactual","seat_expansion","fig"}),
          "学校配置存在不支持的字段")
+    if "fig" in doc:
+        from ..madison.registration import SCHOOL,cases,DESIGN
+        from ..madison.instance import build
+        facts=doc["fig"]
+        need(isinstance(facts,dict) and facts.get("case") in cases() and doc.get("school_id")==SCHOOL
+             and doc.get("evidence_type")=="public_simulation" and doc.get("term")==DESIGN["term"]
+             and facts==build(facts["case"])["fig"],"FIG 附录只接受可复核的原始公开样例")
     need(isinstance(doc.get("population"),dict) and
          set(doc["population"])<={"enrolled_count","confirmed","synthetic_count"},
          "请提供 population 和在册口径")

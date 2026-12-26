@@ -117,6 +117,12 @@ def board(state):
         pair=state["comparison"]
         d["paired"]={**indices(pair,("lost","mandatory_losses","no_loss_guard","both_primary_improved")),
                      **{r:indices(pair[r],("common","paired")) for r in ("student","instructor")}}
+    if state["identity"]["kind"]=="fig":
+        from .fig import details
+        d["fig"]=details(state,doc,a)
+        lookup={u:g["id"] for g in d["fig"]["groups"] for u in g["students"]}
+        for p in d["students"]:
+            p["fig"]=lookup.get(p["id"])
     return d
 
 

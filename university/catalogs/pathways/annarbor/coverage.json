@@ -1,0 +1,600 @@
+{
+  "schema": "ann-arbor-coe-2025-26-supplements-20261226",
+  "school_id": "umich.edu",
+  "sources": {
+    "cee.jsonl": "191a45a9dc6455379580960844fd0e81e3d4c06b8efc59cfca73100c685cf985",
+    "facts.jsonl": "cc1d66bad0c3a24c86dc68de55e0d5f8de69caa30cfebd07bade36107b8f217a"
+  },
+  "summary": {
+    "directory": 128,
+    "engineering_primary": 19,
+    "engineering_ids": 18,
+    "missing_engineering": [
+      "Integrated Business and Engineering"
+    ],
+    "documents": 4,
+    "sheets": 21,
+    "source_rows": 491,
+    "paths": 23,
+    "paths_default": 12,
+    "sample_ids": 18,
+    "coded_year_ids": 0,
+    "term_positions": 184,
+    "positioned_codes": 237,
+    "cee_rows_by_page": {
+      "197": 51,
+      "199": 56
+    },
+    "cee_subject_labels": 81,
+    "exact_term_totals_compatible_rows": 13,
+    "modeled_programs": null,
+    "tested_programs": null
+  },
+  "review": [
+    {
+      "id": "coe:1:1",
+      "name": "Biomedical Engineering",
+      "track": null,
+      "issue": "competing_design_rows",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          19
+        ]
+      ],
+      "term_mismatch": [
+        8
+      ],
+      "term_uncertain": [
+        7
+      ],
+      "printed_sum": [
+        125,
+        128
+      ],
+      "row_mismatch": [],
+      "row_uncertain": []
+    },
+    {
+      "id": "coe:3:1",
+      "name": "Civil Engineering",
+      "track": null,
+      "issue": "choose_position_terms_3_4",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        null,
+        [
+          18,
+          18
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ]
+      ],
+      "term_mismatch": [
+        4
+      ],
+      "term_uncertain": [
+        3
+      ],
+      "printed_sum": [
+        128,
+        128
+      ],
+      "row_mismatch": [],
+      "row_uncertain": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "coe:5:1",
+      "name": "Environmental Engineering",
+      "track": null,
+      "issue": "term_totals_do_not_match_6_7",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "term_mismatch": [
+        6,
+        7
+      ],
+      "term_uncertain": [],
+      "printed_sum": [
+        128,
+        128
+      ],
+      "row_mismatch": [],
+      "row_uncertain": []
+    },
+    {
+      "id": "coe:8:1",
+      "name": "Space Sciences and Engineering",
+      "track": "Space Science",
+      "issue": "variable_substitutions_and_track_totals",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "term_mismatch": [],
+      "term_uncertain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "printed_sum": null,
+      "row_mismatch": [],
+      "row_uncertain": [
+        17
+      ]
+    },
+    {
+      "id": "coe:8:2",
+      "name": "Space Sciences and Engineering",
+      "track": "Space Instrumentation",
+      "issue": "variable_substitutions_and_track_totals",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "term_mismatch": [],
+      "term_uncertain": [
+        6,
+        7,
+        8
+      ],
+      "printed_sum": [
+        127,
+        129
+      ],
+      "row_mismatch": [],
+      "row_uncertain": [
+        17,
+        36
+      ]
+    },
+    {
+      "id": "coe:9:1",
+      "name": "Computer Engineering",
+      "track": null,
+      "issue": "variable_term_6_option",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "term_mismatch": [],
+      "term_uncertain": [
+        6
+      ],
+      "printed_sum": [
+        128,
+        128
+      ],
+      "row_mismatch": [],
+      "row_uncertain": []
+    },
+    {
+      "id": "coe:11:1",
+      "name": "Data Science",
+      "track": null,
+      "issue": "term_totals_over_128",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "term_mismatch": [],
+      "term_uncertain": [
+        1
+      ],
+      "printed_sum": [
+        131,
+        132
+      ],
+      "row_mismatch": [],
+      "row_uncertain": [
+        23
+      ]
+    },
+    {
+      "id": "coe:12:1",
+      "name": "Electrical Engineering",
+      "track": null,
+      "issue": "math_row_12_vs_16",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "term_mismatch": [],
+      "term_uncertain": [],
+      "printed_sum": [
+        128,
+        128
+      ],
+      "row_mismatch": [
+        4
+      ],
+      "row_uncertain": []
+    },
+    {
+      "id": "coe:13:1",
+      "name": "Engineering Physics",
+      "track": null,
+      "issue": "extra_numeric_column",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "term_mismatch": [],
+      "term_uncertain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "printed_sum": [
+        128,
+        128
+      ],
+      "row_mismatch": [],
+      "row_uncertain": [
+        23,
+        24,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "coe:20:1",
+      "name": "Computer Science (BSE)",
+      "track": null,
+      "issue": "later_columns_lack_repeated_header",
+      "term_exact_and_rows_compatible": true,
+      "computed": [
+        [
+          17,
+          17
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "term_mismatch": [],
+      "term_uncertain": [],
+      "printed_sum": [
+        128,
+        128
+      ],
+      "row_mismatch": [],
+      "row_uncertain": []
+    },
+    {
+      "id": "coe:22:1",
+      "name": "Robotics",
+      "track": null,
+      "issue": "term_7_sum_vs_total",
+      "term_exact_and_rows_compatible": false,
+      "computed": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "term_mismatch": [
+        7
+      ],
+      "term_uncertain": [],
+      "printed_sum": [
+        128,
+        128
+      ],
+      "row_mismatch": [],
+      "row_uncertain": []
+    }
+  ]
+}

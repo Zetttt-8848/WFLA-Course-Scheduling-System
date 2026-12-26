@@ -128,7 +128,7 @@ function fromEvidence(kind,confirmed=false){
 async function act(node){
   const task=node.dataset.do,value=node.dataset.key
   if(busy)return
-  if(['student','instructor','room','major','year','discipline','campus','course'].includes(task)){
+  if(['student','instructor','room','major','year','discipline','campus','course','fig'].includes(task)){
     view.mode=task
     view.person=value
     view.kind='week'

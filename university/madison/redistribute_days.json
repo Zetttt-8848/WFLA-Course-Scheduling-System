@@ -1,0 +1,47 @@
+{
+  "version": "fig-days-v1",
+  "registered_utc": "2026-12-26T01:59:55Z",
+  "scope": "post hoc development over the entire prior room search, no formal validation",
+  "parent_commit": "7ce0bb2cd00a1a4bb96e884d6996a1902861b52c",
+  "parent_sha256": "42585b6985fb06ba809950d5678f08e1dfbd64b3eeadedf233a828725071889b",
+  "source": "https://policy.wisc.edu/library/UW-6057",
+  "locator": "Standard Class Hours, 50 minute classes, single-day discussions and distribution; accessed 2026-12-26 UTC",
+  "evidence": "Nonprime guidance only. Day reassignment and all availability are simulation assumptions.",
+  "unit": "all nine existing cases and both neighbor-room policies, one solve each and both additional weight pairs for each reference",
+  "budget": "development",
+  "seed": 260901,
+  "attempts": 1,
+  "default_weights": [
+    1,
+    1
+  ],
+  "sensitivity": "reference",
+  "extra_weights": [
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "alternative": "All scheduled weekly 50-minute DIS with exactly one day. Any Monday to Friday at the three listed nonprime starts, only if the number of meetings is unchanged. Preserve original chosen time, room, all assigned posts, capacities, and registered students. All non-DIS, other durations, schedules without evidence and all closed classes stay fixed. Recheck campus constraints independently.",
+  "starts": [
+    "07:45",
+    "15:30",
+    "16:35"
+  ],
+  "days": "MTWRF",
+  "service": "No change to enrollment, not even within the same FIG. All individual peaks and counts of adjacent high intensity classes must be non-increasing. Safeguard both students and instructors.",
+  "priority": [
+    "minimize the larger of the two population maximum daily loads, in intensity minutes",
+    "minimize the sum of both maximum loads",
+    "minimize weighted P95 across all and active people separately for both roles",
+    "minimize weighted per-person peak totals, normalized by roster size",
+    "minimize number of changed sections",
+    "minimize early and late meetings"
+  ],
+  "report": "Preserve every failure and timeout, individual paired shifts including adverse breaks and travel, contact dates, exact schedule and full cohort comparison. Compare both to room-only baseline and the initial published plan. Keep the registered two-sided P95 and no-loss evaluation rule unchanged.",
+  "caveats": "First-year public FIG subset. No real roster or blanket timetabling permission, service obligations or external occupancy. No contract expansion."
+}
