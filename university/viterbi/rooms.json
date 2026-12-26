@@ -1,0 +1,30 @@
+{
+  "id": "usc-ise-room-v2",
+  "registered_utc": "2026-12-26T03:51:00Z",
+  "source": "usc-ise-clock-v1",
+  "study": "Development response to the fixed-rooms clock bound, before inspecting any room reassignment solutions. All original panels retain their v1 observations.",
+  "scope": "For all original panels retain the exact student roster, locks, calendar, 29 offerings, eight named study rooms, 8 hypothetical positions and maximum contact minutes. Retain all previously allowed movements. In addition allow ISE 382 lecture and discussion to use the same THH-208 lane as ISE 315, time-sharing without overlap. This is conditional room access, not observed permission, technology, enrollment or professor availability.",
+  "travel": "Between different rooms keep the exact 0,10,15 minute tests. Within one room retain the baseline 0 minutes. Do not modify contractual, time or eligibility constraints to resolve any failure.",
+  "experiments": [
+    "original_capacity",
+    "threshold_budget",
+    "complete_budget"
+  ],
+  "budgets": "Per panel enumerate unique per-component authorized cap increments d from {0, max(0,ceil(95*cohort/100)+locked382-40), max(0,cohort+locked382-40)}. A duplicate budget is one run with all applicable labels. Expanded options apply only to the two ISE 382 components in the larger room and cannot exceed room size. No actual extra seat authorization. Each positive d is a separate expansion scenario, never a correction to the original score.",
+  "certificate": "Each target student must attend both 382 components, with the registered protected students using both. To serve q, both caps must reach at least q + locked382. Test the no-increment upper and both 95% and full-service increments under unchanged contact hours, time templates, protected demands and published capacities elsewhere. Only a checked solution matching a lower bound certifies conditional minimality within that action space.",
+  "objective": "Recheck unedited v1 published baseline under the enlarged domain. Maximize complete students then mandatory positions, minimize section changes, student changes, then prefer MATH 226, with one attempt per distinct scenario. In a separate step retime with protection while freezing all enrollment and using the same budget. Compare against v1 and report by target and background, with the same capability limitations as v1. Keep adverse and incomplete cases visible.",
+  "methods": [
+    "flow",
+    "rest"
+  ],
+  "variant": "development",
+  "limits": {
+    "seconds": 20,
+    "workers": 1,
+    "memory_mib": 768
+  },
+  "seed": 260901,
+  "attempts": 1,
+  "evidence": "public_simulation",
+  "failure": "If v1 lacks an independently replayable published timetable, preserve the unavailable case. Never count unknowns as zero or count a relaxed estimate as coverage."
+}

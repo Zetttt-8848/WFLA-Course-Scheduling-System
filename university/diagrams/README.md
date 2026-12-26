@@ -29,6 +29,24 @@ python -m university.diagrams.run collect --folder output/diagram-batch --archiv
 python -m university.diagrams.run verify --archive output/diagram-new.json
 ~~~
 
+### 固定教学安排的对照结果
+
+[逐人调剂档案](transfers.json)从第一版直接出发，与第二版均用相同的八个算例。八组都达到等大专业分区给出的最低比例上界，且保持每个班的席位占用、教室和教学岗位不变。严格保护所有原完整者另行复核，八组都保持原状。
+
+| 算例 | 最差组比例，一版 → 三版 | 低于线组数，一版 / 二版 / 三版 | 三版失去完整及新完整人数 |
+|---|---|---|---|
+| below | 2,249/2,500 → 2,374/2,500 | 5 / 11 / 5 | 各 125 |
+| at | 2,133/2,500 → 2,375/2,500 | 3 / 0 / 0 | 各 242 |
+| mid | 219/256 → 475/512 | 5 / 8 / 8 | 各 148 |
+| reorder | 7/8 → 11/12 | 5 / 5 / 5 | 各 1 |
+
+其他四组均无需调剂。joint 保留了原表，避免了二版相对一版的 72 名学生和 1 名教师的日峰值上升。mid 的最差比例上升，同时仍有更多分组低于线。最大化最差比例与保护个体原安排之间的取舍必须分列。个人损失和新增完整者的集合都能从按固定名册解压的分配重算，两版不可串联相加。
+
+~~~sh
+python -m university.diagrams.transfer verify
+python -m university.diagrams.transfer_ledger --xlsx output/research/group-exchange.xlsx
+~~~
+
 ## 教学安排固定的调剂
 
 工作台中选择「固定开班 · 发布前组间调剂」。保护开关默认为开，因完整人数和学生套餐总数都固定，此时保留原分配。只有比较未发布草案时，才可用关闭保护的模式研究取舍。在历史课表和事故处理中禁用。已保护、毕业、锁班、信息不完整和续读中的学生均保持原分配。

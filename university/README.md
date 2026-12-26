@@ -142,3 +142,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 工作台加入[固定教学安排的组间调剂](diagrams/README.md)，用两套完整分班记录互换的方式比较尚未公布的备选方案。另见 [Penn 培养路径与学分模板](catalogs/pathways/penn/README.md)及 [UCSD 数学与考试预约](policies/TORREY_TESTING.md)。
 
 [USC 工业工程时刻冲突复核](viterbi/README.md)覆盖公开班表与假设请求的联排。另见 [UCSD 选课轮次和超额登记](policies/TORREY_ENROLLMENT.md)、[UW–Madison 学院与年级学分交叉](census/faculty_detail/extension/wisconsin_colleges.md)及[教师平均教学量](census/faculty_detail/extension/wisconsin_faculty.md)。
+
+[三版分组取舍](diagrams/README.md)逐项对照最低比例、完整者得失和日峰值。[Cornell](catalogs/pathways/cornell/README.md)保留 91 项核对依据，其中一项硕士记录单列。UCSD 另见[历史院系评审](census/faculty_detail/extension/ucsd_reviews.md)、[逐班例外](policies/TORREY_CLASSES.md)与[考试冲突](policies/TORREY_EXAMS.md)。
