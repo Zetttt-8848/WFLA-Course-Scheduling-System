@@ -244,6 +244,7 @@ function uscCoverage(d){
   const u=d.usc
   if(!u)return ''
   const need=Math.max(0,u.target-u.K)
+  const budget=u.increase==null?'固定教室':u.increase?'假设换室 · 各增 '+fmt(u.increase)+' 席':'可换室 · 原班额'
   const issue=u.obstruction==='clock'?'转场与钟点冲突。周三只剩 10 点能排数学，周五同一时段与讨论课重叠。':
     !u.edits.length?'公布时段下，80 组数学配对都存在冲突。调整前不能同时取得四门课。':
     u.upper<u.cohort?'ISE 382 的讲课与讨论必须同时获得，扣除锁班后最多覆盖 '+fmt(u.seats)+' 人。':
@@ -252,20 +253,24 @@ function uscCoverage(d){
     <strong>${fmt(k)} <span>/ ${fmt(n)}</span></strong><span>${ratio(k,n)}</span></div>`
   return `<section id="ise-coverage" class="card ise-strip" aria-labelledby="ise-caption">
     <div><div class="ise-title"><h2 id="ise-caption">工业工程 · 三年级秋季</h2>${badge('仿真')}</div>
-    <p>16 学分 · 转场 ${fmt(u.gap)} 分钟 · ${u.edits.length?'改动 '+fmt(u.edits.length)+' 个班':'原班表'}</p></div>
+    <p>16 学分 · 转场 ${fmt(u.gap)} 分钟 · ${u.edits.length?'改动 '+fmt(u.edits.length)+' 个班':'原班表'}</p>
+    <b class="ise-budget ${u.increase?'increased':''}">${budget}</b></div>
     <div class="ise-numbers">
-    ${counter('具名课程组',u.K,u.cohort,need>0)}
+    ${counter('工业工程组',u.K,u.cohort,need>0)}
     ${u.other?counter('锁班组',u.other_k,u.other,u.other_k<u.other):''}
     ${counter('合计',d.stats.K,d.meta.N,100*d.stats.K<95*d.meta.N)}</div>
-    <div class="ise-explain"><b>${need?'具名课程组还差 '+fmt(need)+' 人达到 95%':'具名课程组达到 95%'}</b>
+    <div class="ise-explain"><b>${need?'工业工程组还差 '+fmt(need)+' 人达到 95%':'工业工程组达到 95%'}</b>
     <p>${issue}</p>
     <div class="ise-actions">${u.missing?find('student',u.missing,'查看未排上者'):''}
     ${u.example?find('student',u.example,'查看完整课表'):''}
     <a class="link" href="#groups">分组核对</a></div></div>
     <details><summary>核对上界与允许的改动</summary>
-    <p>具名课程组当前资源与时段规则下最多 ${fmt(u.upper)} 人，95% 至少需 ${fmt(u.target)} 人。
+    <p>工业工程组当前资源与时段规则下最多 ${fmt(u.upper)} 人，95% 至少需 ${fmt(u.target)} 人。
     ${u.edits.length?'改动班号 '+u.edits.map(id=>find('section',id,h(id))).join('、')+'。':''}
-    ${link(u.chart,'本科培养图')} 的另外 ${fmt(u.optional)} 学分可选项未评估。转场为压力条件。需求、教室权限、教学岗位及数学联选关系均为假设，未核实际先修和接触课时例外。</p>
+    ${u.moved.length?'换到 THH-208 的班号为 '+join(u.moved)+'。':''}</p>
+    <p>若允许共用 THH-208，ISE 382 讲课和讨论达到 95% 各需增 ${fmt(u.threshold_cost)} 席，全员获配各需增 ${fmt(u.all_cost)} 席。
+    这份方案的讲课上限增加 ${fmt(u.used['31628'])} 席，讨论上限增加 ${fmt(u.used['31629'])} 席。</p>
+    <p>${link(u.chart,'本科培养图')} 的另外 ${fmt(u.optional)} 学分可选项未评估。转场为压力条件。需求、教室权限、教学岗位及数学联选关系均为假设，未核实际先修和接触课时例外。</p>
     </details></section>`
 }
 export function schedule(){

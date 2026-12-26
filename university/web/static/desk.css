@@ -10,6 +10,8 @@
 .ise-count strong{font-size:22px;white-space:nowrap}
 .ise-count strong span{font-size:15px;font-weight:500;color:var(--ink)}
 .ise-count>span{font-size:13px}
+.ise-budget{display:inline-block;margin-top:5px;color:var(--teal);font-size:13px}
+.ise-budget.increased{color:var(--amber)}
 @media(max-width:1070px){.ise-strip{grid-template-columns:1fr auto}.ise-explain{grid-column:1/-1}}
 @media(max-width:700px){.ise-strip{grid-template-columns:1fr;padding:15px}.ise-numbers{gap:10px}.ise-count{padding:0 0 0 7px;flex:1}.ise-count strong{font-size:18px}.ise-count strong span{font-size:13px}}
 [hidden]{display:none!important}

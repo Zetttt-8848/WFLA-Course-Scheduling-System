@@ -150,3 +150,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [USC 工作台](web/README.md)可直接重放 30 个条件下的三种排法，查看两个分母、时段变动和缺额。培养证据[第八版](catalogs/pathways/reach8/README.md)另核对 Penn、Cornell 及 Michigan LSA 的原目录。新增 [Wake Forest 学籍统计](census/faculty_detail/extension/wake_standing.md)、[Berkeley 数学课](policies/BERKELEY_MATH.md)与[跨系考试预约](policies/BERKELEY_WINDOWS.md)。
 
 [USC 同室错时与报名上限](viterbi/README.md)分原有名额和假设增额逐项验证。新增 [Princeton 本科要求](catalogs/pathways/princeton/README.md)、[Berkeley Economics 课程表](policies/BERKELEY_ECON.md)和 [Tufts 学士项目交叉](census/faculty_detail/extension/tufts_program.md)。
+
+工作台支持切换 USC 同一组原始请求的[固定教室、共用教室与单列增额](web/README.md)。[Berkeley 跨系时段](policies/BERKELEY_STAFF.md)仅把相同教学署名当作待核线索。Boston University 的[工学院](census/faculty_detail/extension/bu_engineering.md)和[生物医学工程](census/faculty_detail/extension/bu_bme.md)按不同统计时点分别核算。

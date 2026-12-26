@@ -34,11 +34,18 @@ export function dataset(changed){
   }
   const x=list.find(t=>t.case===$('#case')?.value)
   const choices=kind==='panel'?policyMethods:x?.methods||[]
-  $('#demo-method').innerHTML=kind==='example'?'':field('核验已归档方案','method',choices.map(k=>option(k,method[k],
+  const caption=k=>{
+    if(kind!=='usc')return method[k]
+    const m=x.moves[k]
+    if(!m)return '固定教室 · '+method[k]
+    const label=m.increase?'假设各增 '+m.increase+' 席 · '+(m.complete?'全员':'95%')+' 下界':'可换室 · 原班额'
+    return label+' · '+(m.mode==='flow'?'联合排课':'休息保护')
+  }
+  $('#demo-method').innerHTML=kind==='example'?'':field('核验已归档方案','method',choices.map(k=>option(k,caption(k),
     key===i.key&&i.kind===kind&&choices.includes(i.method)?i.method:kind==='fig'?'same-building':kind==='usc'?'flow':choices.includes('balanced-1-1')?'balanced-1-1':'coverage')).join(''))
   $('#demo-method').hidden=kind==='example'
   $('#demo-note').textContent=kind==='panel'?'使用该校校历与时段规则构造小型联合排课面板。所有分班、资源及占用均为仿真。':
-    kind==='usc'?'本科培养图的四个具名位置，共 16 学分。原班表 29 个班号。学生、联选许可、岗位与教室使用权均为假设。两项人群分别计数。':
+    kind==='usc'?'四门同修共 16 学分。可换室方案允许 ISE 382 与 315 共用一间教室。增额方案分别提高 382 讲课和讨论的报名上限。学生、联选、师资和场地许可均为假设。':
     kind==='fig'?'每组 '+x.each+' 人，跨楼 '+x.transfer+' 分钟。联选组合取自校方，学生、任课岗位和教室可用性为假设。组内必须同时获配，未确认时段或实验场地仍计入缺口。':
     kind==='example'?'仅用匿名虚构数据核对硬约束和边界。打开后可在工作台更换求解策略。':
     '基于部分公开班次重建。需求、供给和资格含假设。每次打开都从原始输入复核一次。'

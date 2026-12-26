@@ -124,6 +124,8 @@ from .census.faculty_detail.extension import tufts_program
 from .viterbi import room_ledger as ise_rooms
 from .catalogs.pathways.princeton import records as princeton_curricula
 from .policies import berkeley_econ
+from .policies import berkeley_staff
+from .census.faculty_detail.extension import bu_engineering, bu_bme
 from .census.faculty_detail.extension import illinois_connections, berkeley_credit
 from .census.faculty_detail.extension import virginia_engagements,virginia_space
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
@@ -375,7 +377,7 @@ def records():
                    ucsd_reviews, torrey_classes, torrey_exams, cornell_curricula,
                    ise_ledger, ucsd_college, lsa_curricula, berkeley_math, berkeley_windows, wake_standing,
                    reach8_degrees, vanderbilt_flow, tufts_program, ise_rooms, princeton_curricula,
-                   berkeley_econ):
+                   berkeley_econ, berkeley_staff, bu_engineering, bu_bme):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
