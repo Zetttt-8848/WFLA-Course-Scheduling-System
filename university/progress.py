@@ -106,6 +106,8 @@ from .policies import berkeley_joint, berkeley_enrollment
 from .census.faculty_detail.extension import wisconsin_credits
 from .catalogs.pathways.penn import records as penn_curricula
 from .policies import torrey_testing
+from .policies import torrey_enrollment
+from .census.faculty_detail.extension import wisconsin_colleges, wisconsin_faculty
 from .census.faculty_detail.extension import illinois_connections, berkeley_credit
 from .census.faculty_detail.extension import virginia_engagements,virginia_space
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
@@ -352,7 +354,8 @@ def records():
                    diagram_grid, illinois_connections, berkeley_credit, diagram_results, continuity_grid,
                    torrey_math, madison_fig, gatech_standing, gatech_credit, florida_load, uiuc_curriculum,
                    reach7_degrees, berkeley_space, equity_ledger, ise_grid,
-                   berkeley_joint, berkeley_enrollment, wisconsin_credits, penn_curricula, torrey_testing):
+                   berkeley_joint, berkeley_enrollment, wisconsin_credits, penn_curricula, torrey_testing,
+                   torrey_enrollment, wisconsin_colleges, wisconsin_faculty):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

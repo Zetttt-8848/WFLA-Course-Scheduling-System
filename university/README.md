@@ -140,3 +140,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [最差组复测与个人得失](diagrams/README.md)提供同资源下八组备选方案。另见 [UW–Madison 四级注册学分](census/faculty_detail/extension/wisconsin_credits.md)、[Berkeley 同堂核查](policies/BERKELEY_JOINT.md)、[联选与候补](policies/BERKELEY_ENROLLMENT.md)及 [USC 工业工程时刻修复登记](viterbi/README.md)。
 
 工作台加入[固定教学安排的组间调剂](diagrams/README.md)，用两套完整分班记录互换的方式比较尚未公布的备选方案。另见 [Penn 培养路径与学分模板](catalogs/pathways/penn/README.md)及 [UCSD 数学与考试预约](policies/TORREY_TESTING.md)。
+
+[USC 工业工程时刻冲突复核](viterbi/README.md)覆盖公开班表与假设请求的联排。另见 [UCSD 选课轮次和超额登记](policies/TORREY_ENROLLMENT.md)、[UW–Madison 学院与年级学分交叉](census/faculty_detail/extension/wisconsin_colleges.md)及[教师平均教学量](census/faculty_detail/extension/wisconsin_faculty.md)。
