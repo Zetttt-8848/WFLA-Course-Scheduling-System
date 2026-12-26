@@ -5,7 +5,7 @@ import pytest
 from .. import policies
 
 
-def test_profile_cache_rechecks_changed_contents_and_never_shares_records(monkeypatch, tmp_path):
+def test_profile_loader_rechecks_changed_contents_and_never_shares_records(monkeypatch, tmp_path):
     source = tmp_path/"school.json"
     item = policies.load_profiles()["berkeley.edu"]
     valid = json.dumps({"berkeley.edu": item})
