@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .baseline.replay import population
 from .catalogs.model import BASE, read_json,read_rows,packed
-from .catalogs.pathways.reach5 import coverage as reach
+from .catalogs.pathways.reach6 import coverage as reach
 from .census.faculty_detail.extension.i3_latest import latest
 from .reports import export_book
 

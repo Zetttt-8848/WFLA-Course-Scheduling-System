@@ -122,3 +122,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Johns Hopkins 秋季本科检索](policies/HOPKINS.md)与 [Homewood 技术教室](policies/HOPKINS_ROOMS.md)分开记录 2,529 个登记键及 89 间教室，保留撤班、翻修和日期冲突。另见 [Berkeley Data Science](census/faculty_detail/extension/berkeley_data.md) 和 [EECS](census/faculty_detail/extension/berkeley_eecs.md) 的共享占位与限额变化。实际预留或课堂空间未核实的班次不可计入可用席位。
 
 [Homewood 教室压力](homewood/README.md)先登记两种场地口径、两种合班假设及逐栋关闭情景。另见 [KSAS 高峰排课规则](policies/HOPKINS_RULES.md)和 [USC Dornsife 四年样表](catalogs/pathways/dornsife/README.md)。
+
+[第六版专业证据](catalogs/pathways/reach6/README.md)增加 93 个 USC 目录 ID。按相同主索引，3,367 条有关联，1,117 条有培养样例，780 条有年级课号，433 条有同表四年课号。另见 [Dornsife 秋季时刻交叉核对](catalogs/pathways/dornsife_fall/README.md)，[UVA Engagements](census/faculty_detail/extension/virginia_engagements.md)、[UVA 历史房间统计](census/faculty_detail/extension/virginia_space.md)及 [Homewood 班表容量检验](homewood/README.md)。

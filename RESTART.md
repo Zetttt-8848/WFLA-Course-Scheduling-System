@@ -2,7 +2,21 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
-## 12 月 26 日恢复点
+## 12 月 26 日第二个恢复点
+
+第 68 批 `dfe9d14` 归档 22 次不换班、不换房的调课实验。对应代码 `9c09d2d`。峰值保护均通过，20 次全体学生 P95 下降，教师端 22 次持平。第 69 批 `92b2093` 登记并实现 66 次新增休息保护及改换讲课日实验，临时输出 `output/dec26/rest-01`。已有记录必须先验签，同一目录用 `resume`，先查看是否已生成 `university/madison/rest.jsonl`。第 70 批 `b0efbc8` 登记 Homewood 68 种容量条件，本地只读来源 `tmp/policies/jhu27`，受限整表不公开。后查的院系取消、合列和空间变化需独立复核。旧登记仅为现场资料不完整时的条件模拟。
+
+~~~sh
+python -m university.catalogs.pathways.reach6.coverage --deep
+python -m university.directory --out output/research/directory-v6
+python -m university.madison.day_trials verify --xlsx output/research/madison-days.xlsx
+python -m university.homewood.experiment --folder tmp/policies/jhu27 --new output/research/homewood-recheck.json --xlsx output/research/homewood.xlsx
+python -m university.web
+~~~
+
+Homewood 复建细节见[本地投影说明](university/policies/HOPKINS.md)。全校分母、实际教学许可、外部占用及独立留出学期仍均缺，41 校真实全校通过状态未定。工作台中选择 UW–Madison 首年联选，核对各班与前一版配对变化。任何新接收的院校匿名文件走本地导入，不在仓库提交。
+
+## 12 月 26 日首个恢复点
 
 恢复时本地和远端同为 `8ed4637`，主分支为 `b6983b4`。提交 `8fef7de` 归档 38 次 Wisconsin 首年 FIG 仿真并登记同资源复测。提交 `1fd0008` 是 18 次复测的求解代码，名册、候选生成和逐人分配见 [Madison](university/madison/README.md)。基准 840→880，人数 1,320。缺少实验室和时刻的 22 组留在分母。继续检查统一强度条件的峰值和跨楼 35 分钟时 3 个低于独立上界的组。另见 [USC 时刻冲突](university/policies/USC_PRESSURE.md)和 [BU 注册同组限制](university/census/faculty_detail/extension/bu_teams.md)。所有已看结果只可用于开发回归。
 

@@ -16,3 +16,14 @@ for design, rooms in cases():
 - 在两组场地中，分别对常态与逐栋停用做压力检查。共 68 项。时段仅按容量匹配，场地全空是乐观假设，按满额用房是压力假设。未核课程资格、教师、设备、教室的实际预留和本研共享，未给出真实缺房数。逐时段匹配也无法保证同一课程全学期使用同一间教室。
 
 `WFLA_JHU_OBSERVATIONS` 设置为本地查询目录后，`python -m pytest -q university/homewood` 会增加原始数据复核。
+
+## 计算与复核
+
+~~~sh
+python -m university.homewood.experiment --folder output/jhu --new output/jhu-matching.json --xlsx output/jhu-matching.xlsx
+python -m university.homewood.experiment --folder output/jhu --archive output/jhu-matching.json
+~~~
+
+每个日期按实际开始和结束时刻切分为左闭右开的区间。同一时刻下课的房间可直接供下一班使用。逐门槛取不小于门槛的上课班数减去能容纳它们的房间数，正差给出缺房下界。按容量从小到大遍历房间，每次容纳最小的未匹配班，遇到无法容纳的班则跳过该房。这个构造决定同时段的最小缺房数。若更优匹配使用该房给较大班，交换较小和较大班的房间仍满足容量，因此每次贪心都不损失可匹配数。程序要求最大门槛差与这个构造逐项吻合。
+
+独立复核从每个时刻直接查找仍在课内的组件，检查与事件扫描的全部区间和参与集合一致。报告按分钟加权的缺口、最坏时刻及发生原因。缺房时钟分钟把同一时刻只算一次，缺房间分钟则用该时刻缺房数乘持续分钟数。楼宇关闭与其自身的常态对照比较。完全允许每次换教室的模型只提供固定教室约束下的必要条件。所有结果属于第一版登记。后查的院系撤课、联列及[楼级容量冲突](../policies/HOPKINS_MAP.md)需使用独立修订版。
