@@ -1,0 +1,3504 @@
+{
+  "version": "princeton-ua-2026-v1",
+  "school_id": "princeton.edu",
+  "accessed": "2026-12-26",
+  "edition": "2026-2027",
+  "mode": "public_index_line_projection",
+  "source_bytes_sha256": null,
+  "status": "real_partial",
+  "menus": {
+    "A.B.": "https://ua.princeton.edu/fields-study/departmental-majors-degree-bachelor-arts",
+    "B.S.E.": "https://ua.princeton.edu/fields-study/departmental-majors-degree-bachelor-science-engineering"
+  },
+  "directory_menus": {
+    "A.B.": "https://ua.princeton.edu/fields-study/departmental-majors-degree-bachelor-arts",
+    "B.S.E.": "https://ua.princeton.edu/academic-unit-category/departmental-majors-degree-bachelor-science-engineering"
+  },
+  "columns": [
+    "line",
+    "scope",
+    "track_line",
+    "codes",
+    "short_candidates",
+    "course_count_mentions",
+    "year_mentions",
+    "calendar_year_mentions",
+    "markers"
+  ],
+  "fields_sha256": "f6d62d55f319cf98d8906507c7cb571bb45f3332771e4267a7cac4cfe0b083e1",
+  "directory_projection_sha256": "75bff87315dd231f501219f7607db34f5721f21a11fd2c98e71187824a7412ac",
+  "summary": {
+    "directory_ids": 38,
+    "pages": 37,
+    "degrees": {
+      "A.B.": 32,
+      "B.S.E.": 6
+    },
+    "named_lists": 36,
+    "tracks": 26,
+    "ids_with_track_headings": 10,
+    "open_panel_ends": 1,
+    "rule_rows": 1305,
+    "rows_with_course_labels": 577,
+    "distinct_direct_labels": 545,
+    "direct_label_occurrences": 990,
+    "examples": 10,
+    "sample_ids": 4,
+    "examples_all_years_coded": 3,
+    "ids_all_years_coded": 2,
+    "examples_without_seasons": 2,
+    "load_only_examples": 0,
+    "year_only_blocks": 12,
+    "semester_blocks": 33,
+    "example_slots": 234,
+    "slot_type": {
+      "code": 140,
+      "category": 76,
+      "unresolved_slash": 7,
+      "one_of": 11
+    },
+    "cs_label_comparison": {
+      "choices": 700,
+      "all_four_in_announced_union": 320,
+      "codes_missing_from_union": [
+        "COS 432",
+        "COS 436",
+        "COS 448",
+        "COS 487"
+      ],
+      "fall_only": 24,
+      "spring_only": 36,
+      "choices_with_two_each": 180,
+      "placements_by_fall_count_0_to_4": [
+        36,
+        138,
+        190,
+        112,
+        24
+      ]
+    },
+    "eco_entrance_bundles": 12,
+    "eco_core_bundles": 8
+  },
+  "rules": {
+    "computer_science": {
+      "source": "https://ua.princeton.edu/fields-study/departmental-majors-degree-bachelor-arts/computer-science",
+      "graded_departmental_min": 8,
+      "common": {
+        "lines": {
+          "A.B.": [
+            87,
+            123
+          ],
+          "B.S.E.": [
+            180,
+            216
+          ]
+        },
+        "foundation": "COS 240",
+        "foundation_before_end_year": 3,
+        "electives": 3,
+        "cos_levels": [
+          300,
+          400
+        ],
+        "excluded_level": 500,
+        "approved_outside_max": 2,
+        "core_pick_each": 1
+      },
+      "core": [
+        {
+          "group": "systems",
+          "listed": [
+            316,
+            375
+          ],
+          "alternatives": [
+            417,
+            418,
+            461
+          ]
+        },
+        {
+          "group": "ai_ml",
+          "listed": [
+            324
+          ],
+          "alternatives": [
+            429,
+            435,
+            484
+          ]
+        },
+        {
+          "group": "theory",
+          "listed": [
+            330,
+            423,
+            433,
+            445,
+            487
+          ],
+          "alternatives": []
+        },
+        {
+          "group": "breadth",
+          "listed": [
+            326,
+            333,
+            343,
+            426,
+            432,
+            436,
+            448
+          ],
+          "alternatives": []
+        }
+      ],
+      "A.B.": {
+        "lines": [
+          79,
+          87,
+          133
+        ],
+        "math_any": [
+          "MAT 202",
+          "MAT 204",
+          "MAT 217",
+          "EGR 154"
+        ],
+        "intro_any": [
+          "COS 126",
+          "ECE 115"
+        ],
+        "intro_advised_year": 1,
+        "before_year_3_all": [
+          "COS 217",
+          "COS 226"
+        ],
+        "junior_independent_terms": 1,
+        "junior_independent_any": [
+          "COS 397",
+          "COS 398",
+          "COS 399"
+        ],
+        "senior_thesis": [
+          "COS 498A",
+          "COS 499A"
+        ],
+        "extra_independent_elective_possible": true
+      },
+      "B.S.E.": {
+        "lines": [
+          172,
+          180,
+          227
+        ],
+        "intro_by_end_year_1_any": [
+          "COS 126",
+          "ECE 115"
+        ],
+        "engineering_progress_review": true,
+        "by_end_year_2_fall_any": [
+          "COS 217",
+          "COS 226"
+        ],
+        "independent_terms": 1,
+        "independent_years_allowed": [
+          3,
+          4
+        ]
+      }
+    },
+    "economics": {
+      "source": "https://ua.princeton.edu/fields-study/departmental-majors-degree-bachelor-arts/economics",
+      "entrance": {
+        "lines": [
+          79,
+          80,
+          82
+        ],
+        "by_end_year": 2,
+        "grade_min_each": "C",
+        "required": [
+          "ECO 100",
+          "ECO 101"
+        ],
+        "statistics_any_bundle": [
+          [
+            "ECO 202"
+          ],
+          [
+            "ORF 245"
+          ],
+          [
+            "POL 345",
+            "POL 346"
+          ]
+        ],
+        "statistics_excluded": [
+          "PSY 251",
+          "SPI 200",
+          "SOC 301"
+        ],
+        "statistics_post_entry_summer_exception_only": true,
+        "math_any": [
+          "MAT 175",
+          "ECO 201",
+          "EGR 156",
+          "MAT 201"
+        ]
+      },
+      "program": {
+        "lines": [
+          88,
+          90,
+          93,
+          94,
+          95
+        ],
+        "departmental_graded": 8,
+        "average_min": "C",
+        "electives": 5,
+        "core_by_end_year": 3,
+        "core_pick_each": [
+          [
+            "ECO 300",
+            "ECO 310"
+          ],
+          [
+            "ECO 301",
+            "ECO 311"
+          ],
+          [
+            "ECO 302",
+            "ECO 312"
+          ]
+        ],
+        "math_prerequisites": [
+          {
+            "for": [
+              "ECO 300",
+              "ECO 301",
+              "ECO 302"
+            ],
+            "any": [
+              "MAT 175",
+              "ECO 201"
+            ]
+          },
+          {
+            "for": [
+              "ECO 310",
+              "ECO 311"
+            ],
+            "any": [
+              "MAT 201",
+              "ECO 201"
+            ]
+          },
+          {
+            "for": [
+              "ECO 312"
+            ],
+            "review_grouping": true,
+            "lines": [
+              83,
+              94
+            ],
+            "advised_all_of_any": [
+              [
+                "MAT 201",
+                "ECO 201"
+              ],
+              [
+                "MAT 202"
+              ]
+            ]
+          }
+        ]
+      },
+      "outside_eight": {
+        "lines": [
+          88,
+          186
+        ],
+        "year_3_due_months": {
+          "ECO 396": 12,
+          "ECO 398": 4
+        },
+        "year_4_thesis": [
+          "ECO 498",
+          "ECO 499"
+        ],
+        "year_4_comprehensive_exam": true
+      }
+    },
+    "mae": {
+      "url": "https://mae.princeton.edu/sites/g/files/toruqf7696/files/documents/MAE-UG%20HANDBOOK%20Class%202029.pdf",
+      "lines": [
+        507,
+        518
+      ],
+      "prior": {
+        "MAE 322": [
+          "MAE 321"
+        ]
+      },
+      "mae_305_advised_year": 2,
+      "mae_305_may_defer_to": 3,
+      "programming_deadline_year": 2,
+      "year_2": {
+        "Fall": {
+          "slots": 5,
+          "approx_workload_course_equivalents": 5.5
+        },
+        "Spring": {
+          "slots": 5,
+          "approx_workload_course_equivalents": 4.5
+        }
+      },
+      "load_reason": "MAE 221 含实验，MAE 224 独列，成绩涉及两个学期的实验。工作量非学分。"
+    }
+  },
+  "planned_cs_comparison": {
+    "source": {
+      "url": "https://www.cs.princeton.edu/ugrad/planned-course-offerings-2026-27",
+      "sha256": "69183b9dfb47d391cc2a72e706ad48125dcef7bde611ff8819159956fc3fbc8a",
+      "accessed": "2026-12-20",
+      "edition": "Fall 2026 and Spring 2027"
+    },
+    "scope": "planned_undergraduate_label_intersection_only",
+    "term_counts": {
+      "Fall 2026": 21,
+      "Spring 2027": 21
+    },
+    "listed_only": {
+      "choices": 70,
+      "all_four_in_announced_union": 32,
+      "codes_missing_from_union": [
+        "COS 432",
+        "COS 436",
+        "COS 448",
+        "COS 487"
+      ],
+      "fall_only": 8,
+      "spring_only": 0,
+      "choices_with_two_each": 28,
+      "placements_by_fall_count_0_to_4": [
+        0,
+        12,
+        32,
+        28,
+        8
+      ]
+    },
+    "with_alternatives": {
+      "choices": 700,
+      "all_four_in_announced_union": 320,
+      "codes_missing_from_union": [
+        "COS 432",
+        "COS 436",
+        "COS 448",
+        "COS 487"
+      ],
+      "fall_only": 24,
+      "spring_only": 36,
+      "choices_with_two_each": 180,
+      "placements_by_fall_count_0_to_4": [
+        36,
+        138,
+        190,
+        112,
+        24
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "princeton-cbe-baseline",
+      "name": "Chemical and Biological Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/9297f8bebb0293ce3e23",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/b6fffb257b186b0d4e48"
+      ],
+      "degree": "B.S.E.",
+      "variant": "baseline",
+      "edition": null,
+      "url": "https://cbe.princeton.edu/undergraduate/path-graduation",
+      "accessed": "2026-12-26",
+      "locator": "Sample Curriculum, lines 124–147",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "未计入 AP 的基准示例，未标届别。",
+      "source_bytes_sha256": null,
+      "couplings": [],
+      "terms": [
+        {
+          "year": 1,
+          "season": "Fall",
+          "source_lines": [
+            129,
+            132
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAT 103"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "PHY 103"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "CHM 201"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 1,
+          "season": "Spring",
+          "source_lines": [
+            129,
+            133
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAT 104"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "PHY 104"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "CHM 202"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "computing"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "writing"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Fall",
+          "source_lines": [
+            134,
+            138
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAT 201"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "CBE 245"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "CHM 301"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "program_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Spring",
+          "source_lines": [
+            134,
+            138
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "CBE 246"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MOL 214"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 305"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAT 202"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": "Fall",
+          "source_lines": [
+            139,
+            143
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "CBE 250"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "CBE 341"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "program_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "program_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": "Spring",
+          "source_lines": [
+            139,
+            142
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "CBE 346"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "CBE 441"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "program_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Fall",
+          "source_lines": [
+            144,
+            147
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "CBE 442"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "CBE 498"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "program_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Spring",
+          "source_lines": [
+            144,
+            147
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "CBE 499"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "open_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "open_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-phy-typical",
+      "name": "Physics",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/22ba03390b0ebb2c5fa8",
+      "unit_ids": [],
+      "degree": "A.B.",
+      "variant": "typical",
+      "edition": null,
+      "url": "https://phy.princeton.edu/typical-courses",
+      "accessed": "2026-12-26",
+      "locator": "Typical Courses, lines 90–121",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "物理典型课程片段。原表以单个数字缩写备选后缀，保留待核。论文跨列，未分学期。",
+      "source_bytes_sha256": null,
+      "couplings": [],
+      "terms": [
+        {
+          "year": 1,
+          "season": "Fall",
+          "source_lines": [
+            95,
+            95
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "unresolved_slash",
+              "codes": [
+                "PHY 103"
+              ],
+              "categories": [],
+              "unresolved_suffix": "5",
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 1,
+          "season": "Spring",
+          "source_lines": [
+            95,
+            96
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "unresolved_slash",
+              "codes": [
+                "PHY 104"
+              ],
+              "categories": [],
+              "unresolved_suffix": "6",
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "unresolved_slash",
+              "codes": [
+                "MAT 204"
+              ],
+              "categories": [],
+              "unresolved_suffix": "1",
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Fall",
+          "source_lines": [
+            102,
+            103
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "unresolved_slash",
+              "codes": [
+                "PHY 205"
+              ],
+              "categories": [],
+              "unresolved_suffix": "7",
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "unresolved_slash",
+              "codes": [
+                "MAT 203"
+              ],
+              "categories": [],
+              "unresolved_suffix": "2",
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Spring",
+          "source_lines": [
+            102,
+            103
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "PHY 208"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "math_or_mae_3xx"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": "Fall",
+          "source_lines": [
+            109,
+            113
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "PHY 305"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "PHY 301"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "math_or_mae_3xx"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "junior_paper"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": "Spring",
+          "source_lines": [
+            109,
+            113
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "PHY 304"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "PHY 312"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "junior_paper"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Fall",
+          "source_lines": [
+            117,
+            117
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": null,
+          "source_lines": [
+            120,
+            120
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "senior_thesis"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-ece-no-ap",
+      "name": "Electrical and Computer Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/919044416efeaa0101c7",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/3986b07970d94eddb91a"
+      ],
+      "degree": "B.S.E.",
+      "variant": "no-ap",
+      "edition": "2026-2027",
+      "url": "https://ece.princeton.edu/sites/g/files/toruqf1836/files/documents/12-7-26_ay26-27_ece_ug_detailed_hbook.pdf",
+      "accessed": "2026-12-26",
+      "locator": "4.1, PDF pp.10–11, lines 469–550",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "示例 1，数学、物理、化学均无 AP。仅按年标注，Math 与 Chem 正规化为 MAT 与 CHM。",
+      "source_bytes_sha256": null,
+      "couplings": [],
+      "terms": [
+        {
+          "year": 1,
+          "season": null,
+          "source_lines": [
+            470,
+            479
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAT 103"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "PHY 103"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "CHM 207"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "writing"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "MAT 104"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "PHY 104"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "code",
+              "codes": [
+                "COS 126"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": null,
+          "source_lines": [
+            480,
+            491
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAT 203"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "one_of",
+              "codes": [
+                "ECE 206",
+                "ECE 308"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "engineering_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "MAT 204"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "ECE 201"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "code",
+              "codes": [
+                "ECE 203"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": null,
+          "source_lines": [
+            492,
+            500
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "upper_math"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "ECE 302"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "technical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": null,
+          "source_lines": [
+            501,
+            509
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "ECE 498"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "ECE 499"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-ece-math-one",
+      "name": "Electrical and Computer Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/919044416efeaa0101c7",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/3986b07970d94eddb91a"
+      ],
+      "degree": "B.S.E.",
+      "variant": "math-one",
+      "edition": "2026-2027",
+      "url": "https://ece.princeton.edu/sites/g/files/toruqf1836/files/documents/12-7-26_ay26-27_ece_ug_detailed_hbook.pdf",
+      "accessed": "2026-12-26",
+      "locator": "4.1, PDF pp.10–11, lines 469–550",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "示例 2，数学免一门。仅按年标注，未自动判定 PHY 与 EGR 的斜线关系。",
+      "source_bytes_sha256": null,
+      "couplings": [],
+      "terms": [
+        {
+          "year": 1,
+          "season": null,
+          "source_lines": [
+            511,
+            520
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAT 104"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "unresolved_slash",
+              "codes": [
+                "PHY 103"
+              ],
+              "categories": [],
+              "unresolved_suffix": "EGR151",
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "CHM 207"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "writing"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "MAT 203"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "unresolved_slash",
+              "codes": [
+                "PHY 104"
+              ],
+              "categories": [],
+              "unresolved_suffix": "EGR153",
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "code",
+              "codes": [
+                "COS 126"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": null,
+          "source_lines": [
+            521,
+            532
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAT 204"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "one_of",
+              "codes": [
+                "ECE 206",
+                "ECE 308"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "engineering_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "ECE 201"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "ECE 203"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "upper_math"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": null,
+          "source_lines": [
+            533,
+            541
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "technical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "ECE 302"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "technical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": null,
+          "source_lines": [
+            542,
+            550
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "ECE 498"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "humanities_social_science"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "departmental_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "ECE 499"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-mae-standard-1",
+      "name": "Mechanical and Aerospace Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/2320681738e7d7149fb1",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/d1db4bd040da0cb95b1a"
+      ],
+      "degree": "B.S.E.",
+      "variant": "standard-1",
+      "edition": "class of 2029 and later",
+      "url": "https://mae.princeton.edu/sites/g/files/toruqf7696/files/documents/MAE-UG%20HANDBOOK%20Class%202029.pdf",
+      "accessed": "2026-12-26",
+      "locator": "III.B, PDF p.16, lines 459–518. Track tables PDF pp.19,23,26",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "二年级通用示例，工程物理方向可替代。选修与 MAE 305 是同一个槽。",
+      "source_bytes_sha256": null,
+      "couplings": [],
+      "terms": [
+        {
+          "year": 2,
+          "season": "Fall",
+          "source_lines": [
+            467,
+            472
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "math"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 223"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 221"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 305"
+              ],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Spring",
+          "source_lines": [
+            473,
+            479
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "math"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 206"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 222"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 224"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-mae-standard-2",
+      "name": "Mechanical and Aerospace Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/2320681738e7d7149fb1",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/d1db4bd040da0cb95b1a"
+      ],
+      "degree": "B.S.E.",
+      "variant": "standard-2",
+      "edition": "class of 2029 and later",
+      "url": "https://mae.princeton.edu/sites/g/files/toruqf7696/files/documents/MAE-UG%20HANDBOOK%20Class%202029.pdf",
+      "accessed": "2026-12-26",
+      "locator": "III.B, PDF p.16, lines 459–518. Track tables PDF pp.19,23,26",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "二年级通用示例，工程物理方向可替代。选修与 MAE 305 是同一个槽。",
+      "source_bytes_sha256": null,
+      "couplings": [],
+      "terms": [
+        {
+          "year": 2,
+          "season": "Fall",
+          "source_lines": [
+            481,
+            486
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "math"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 223"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 221"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 305"
+              ],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Spring",
+          "source_lines": [
+            487,
+            492
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "math"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 321"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 222"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 224"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-mae-standard-3",
+      "name": "Mechanical and Aerospace Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/2320681738e7d7149fb1",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/d1db4bd040da0cb95b1a"
+      ],
+      "degree": "B.S.E.",
+      "variant": "standard-3",
+      "edition": "class of 2029 and later",
+      "url": "https://mae.princeton.edu/sites/g/files/toruqf7696/files/documents/MAE-UG%20HANDBOOK%20Class%202029.pdf",
+      "accessed": "2026-12-26",
+      "locator": "III.B, PDF p.16, lines 459–518. Track tables PDF pp.19,23,26",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "二年级通用示例，工程物理方向可替代。选修与 MAE 305 是同一个槽。",
+      "source_bytes_sha256": null,
+      "couplings": [],
+      "terms": [
+        {
+          "year": 2,
+          "season": "Fall",
+          "source_lines": [
+            494,
+            499
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "math"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 223"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 221"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 305"
+              ],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Spring",
+          "source_lines": [
+            500,
+            506
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "category",
+              "codes": [],
+              "categories": [
+                "nontechnical_elective"
+              ],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 206"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 321"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 222"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "MAE 224"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-mae-mechanical",
+      "name": "Mechanical and Aerospace Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/2320681738e7d7149fb1",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/d1db4bd040da0cb95b1a"
+      ],
+      "degree": "B.S.E.",
+      "variant": "mechanical",
+      "edition": "class of 2029 and later",
+      "url": "https://mae.princeton.edu/sites/g/files/toruqf7696/files/documents/MAE-UG%20HANDBOOK%20Class%202029.pdf",
+      "accessed": "2026-12-26",
+      "locator": "III.B, PDF p.16, lines 459–518. Track tables PDF pp.19,23,26",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "系方方向样表。三年级第二列表头缺季节，全年保留。论文须配对，项目与个人方向不可混搭。",
+      "source_bytes_sha256": null,
+      "couplings": [
+        {
+          "year": 4,
+          "allowed_pairs": [
+            [
+              "MAE 498",
+              "MAE 499"
+            ],
+            [
+              "MAE 498G",
+              "MAE 499G"
+            ]
+          ],
+          "lines": [
+            550,
+            554
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "year": 2,
+          "season": "Fall",
+          "source_lines": [
+            579,
+            583
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAE 221"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 223"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 305"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "HIS 225"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "PHI 202"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Spring",
+          "source_lines": [
+            579,
+            583
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAE 321"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 206"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 222"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 224"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "THR 385"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": null,
+          "source_lines": [
+            585,
+            589
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "AAS 201"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "COS 217"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 322"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 323"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "MAE 324"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "ENE 422"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "code",
+              "codes": [
+                "MAE 433"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "code",
+              "codes": [
+                "GER 211"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "code",
+              "codes": [
+                "SPI 365"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Fall",
+          "source_lines": [
+            591,
+            594
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAE 423"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 421"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 345"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 498",
+                "MAE 498G"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Spring",
+          "source_lines": [
+            591,
+            594
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "ECE 304"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MUS 350"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 426"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 499",
+                "MAE 499G"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-mae-aerospace",
+      "name": "Mechanical and Aerospace Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/2320681738e7d7149fb1",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/d1db4bd040da0cb95b1a"
+      ],
+      "degree": "B.S.E.",
+      "variant": "aerospace",
+      "edition": "class of 2029 and later",
+      "url": "https://mae.princeton.edu/sites/g/files/toruqf7696/files/documents/MAE-UG%20HANDBOOK%20Class%202029.pdf",
+      "accessed": "2026-12-26",
+      "locator": "III.B, PDF p.16, lines 459–518. Track tables PDF pp.19,23,26",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "系方方向样表。三年级第二列表头缺季节，全年保留。论文须配对，项目与个人方向不可混搭。",
+      "source_bytes_sha256": null,
+      "couplings": [
+        {
+          "year": 4,
+          "allowed_pairs": [
+            [
+              "MAE 498",
+              "MAE 499"
+            ],
+            [
+              "MAE 498G",
+              "MAE 499G"
+            ]
+          ],
+          "lines": [
+            550,
+            554
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "year": 2,
+          "season": "Fall",
+          "source_lines": [
+            719,
+            723
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "AST 250"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 221"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 223"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 305"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "VIS 263"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Spring",
+          "source_lines": [
+            719,
+            723
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAE 206"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 222"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 224"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 321"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "THR 385"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": null,
+          "source_lines": [
+            725,
+            729
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "COM 351"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "ART 214"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 322"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "ENG 275"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "MAE 324"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "MAE 426"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "code",
+              "codes": [
+                "PSY 254"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "code",
+              "codes": [
+                "MAE 323"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "code",
+              "codes": [
+                "REL 280"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 10,
+              "kind": "code",
+              "codes": [
+                "NEU 202"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Fall",
+          "source_lines": [
+            731,
+            734
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAE 335"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 341"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 433"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 498",
+                "MAE 498G"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Spring",
+          "source_lines": [
+            731,
+            734
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAE 342"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "PSY 255"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "CLA 226"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 499",
+                "MAE 499G"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "princeton-mae-joint",
+      "name": "Mechanical and Aerospace Engineering",
+      "school_id": "princeton.edu",
+      "program_id": "princeton.edu/p/2320681738e7d7149fb1",
+      "unit_ids": [
+        "princeton.edu/u/338826eef41285493391",
+        "princeton.edu/u/d1db4bd040da0cb95b1a"
+      ],
+      "degree": "B.S.E.",
+      "variant": "joint",
+      "edition": "class of 2029 and later",
+      "url": "https://mae.princeton.edu/sites/g/files/toruqf7696/files/documents/MAE-UG%20HANDBOOK%20Class%202029.pdf",
+      "accessed": "2026-12-26",
+      "locator": "III.B, PDF p.16, lines 459–518. Track tables PDF pp.19,23,26",
+      "status": "reference_only",
+      "scope": "department_example",
+      "note": "系方方向样表。三年级第二列表头缺季节，全年保留。论文须配对，项目与个人方向不可混搭。",
+      "source_bytes_sha256": null,
+      "couplings": [
+        {
+          "year": 4,
+          "allowed_pairs": [
+            [
+              "MAE 498",
+              "MAE 499"
+            ],
+            [
+              "MAE 498G",
+              "MAE 499G"
+            ]
+          ],
+          "lines": [
+            550,
+            554
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "year": 2,
+          "season": "Fall",
+          "source_lines": [
+            830,
+            834
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "ENV 377"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 221"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 223"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAT 202"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "PHI 202"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "season": "Spring",
+          "source_lines": [
+            830,
+            834
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "CLA 219"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 206"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 222"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 224"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "MAE 321"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": null,
+          "source_lines": [
+            836,
+            840
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "ART 233"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 323"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 305"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "code",
+              "codes": [
+                "MAE 427"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 5,
+              "kind": "code",
+              "codes": [
+                "MAE 324"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 6,
+              "kind": "code",
+              "codes": [
+                "NEU 325"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 7,
+              "kind": "code",
+              "codes": [
+                "MAE 335"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 8,
+              "kind": "code",
+              "codes": [
+                "PSY 309"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 9,
+              "kind": "code",
+              "codes": [
+                "REL 280"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Fall",
+          "source_lines": [
+            842,
+            845
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "MAE 322"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "MAE 341"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 433"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 498",
+                "MAE 498G"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": "Spring",
+          "source_lines": [
+            842,
+            845
+          ],
+          "items": [
+            {
+              "position": 1,
+              "kind": "code",
+              "codes": [
+                "CBE 260"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 2,
+              "kind": "code",
+              "codes": [
+                "CLA 226"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 3,
+              "kind": "code",
+              "codes": [
+                "MAE 342"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            },
+            {
+              "position": 4,
+              "kind": "one_of",
+              "codes": [
+                "MAE 499",
+                "MAE 499G"
+              ],
+              "categories": [],
+              "unresolved_suffix": null,
+              "units": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,29 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第五个恢复点
+
+[目录汇总第八版](university/catalogs/pathways/reach8/README.md)按固定原目录 4,332 个项目 ID 有 3,912 个证据链接，420 个待补。新发现的停办、硕士和新设项目分别核对。不能把有证据视为可以完成培养要求审查。新入库的 Princeton 另待合并。用于全校验收的真实名册、选课权限、可用工时和房间批准仍不齐。所有留出校期的真实结果继续保留待核。
+
+- `7214e7b`、`92ee493`、`aac4d9c`、`61d0a9f` 依次提交了分组目标、重新联排与固定教学安排的调剂对照。完整人数不变不代表每个学生都保留名额。默认保护原完整者。
+- `fcc142e` 启动第一轮 USC 试验，`300d190` 保留 90 份重放记录并启动第二轮，`00cb8b1` 将第一轮接入工作台。[换室与增额档案](university/viterbi/README.md)分为 30 组原容量及 33 组另批容量。两轮只有仿真意义，保护休息的固定名册试验均未产生额外改进。
+- 当前 Homewood 仍按第四个恢复点继续。受限基线在 `output/dec26/rooms-01`，检查 `output/dec26/continuity-01` 的全量 192 组后才可归档。初步诊断中相同冲突关系的时间块可压缩，但容量分配不一定能还原为同一教室贯穿整学期的排法。须逐日复核。不得把缺房时段当作未获配学生。
+
+~~~sh
+git rev-parse HEAD
+git ls-remote origin refs/heads/codex/top40-undergrad-scheduling
+python -m university.progress --check
+python -m university.catalogs.pathways.reach8.coverage --deep
+python -m university.directory --out output/research/directory-v8
+python -m university.diagrams.transfer verify
+python -m university.diagrams.transfer_ledger --xlsx output/research/group-exchange.xlsx
+python -m university.viterbi.run verify
+python -m university.viterbi.room_run verify
+python -m university.viterbi.ledger --xlsx output/research/usc-ise-v1.xlsx
+python -m university.viterbi.room_ledger --xlsx output/research/usc-rooms-v2.xlsx
+python -m university.web
+~~~
+
 ## 12 月 26 日第四个恢复点
 
 提交 `f62cbdc` 记录 192 组固定场地的逐日复核。其 Windows 和 Ubuntu 工作流均因两份 Harvard 汇总 CSV 被忽略而失败。`ab570a7` 逐表核准后补齐两个依赖并通过两端 CI。该提交也提供分层联合排课。提交 `935861e` 保留 [24 个计算单元](university/diagrams/README.md)和原容量下的 [Homewood 重排登记](university/homewood/README.md)。深度组合测试的获配不等于真实全校可行率。需要另核原 95% 与 94.99% 例子中的最差专业以及个人得失。

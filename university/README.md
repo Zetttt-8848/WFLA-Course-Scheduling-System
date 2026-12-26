@@ -148,3 +148,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [USC 第一轮完整分班档案](viterbi/README.md)含合计 200/202、目标组 36/38 的反例。UCSD 的[历史书院与专业统计](census/faculty_detail/extension/ucsd_college.md)分别校验入学类型、学院和院系边际，未将新生身份当成年级。
 
 [USC 工作台](web/README.md)可直接重放 30 个条件下的三种排法，查看两个分母、时段变动和缺额。培养证据[第八版](catalogs/pathways/reach8/README.md)另核对 Penn、Cornell 及 Michigan LSA 的原目录。新增 [Wake Forest 学籍统计](census/faculty_detail/extension/wake_standing.md)、[Berkeley 数学课](policies/BERKELEY_MATH.md)与[跨系考试预约](policies/BERKELEY_WINDOWS.md)。
+
+[USC 同室错时与报名上限](viterbi/README.md)分原有名额和假设增额逐项验证。新增 [Princeton 本科要求](catalogs/pathways/princeton/README.md)、[Berkeley Economics 课程表](policies/BERKELEY_ECON.md)和 [Tufts 学士项目交叉](census/faculty_detail/extension/tufts_program.md)。
