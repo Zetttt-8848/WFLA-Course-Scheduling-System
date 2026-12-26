@@ -92,6 +92,8 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
         assert {t["scenario_id"] for t in item["confirmation"]}==set(scenarios())
         assert all(t["pass_95"] is None and t["K"] is t["N"] is None for t in item["confirmation"])
         assert item["normal"] and item["scale"] and item["sources"]
+        assert sum(item["entry"]["totals"]) == item["entry"]["undergraduates"]
+        assert len(item["entry"]["all"]) == 4
         assert len(item["programs"])==item["catalog"]["verified_programs"]
         assert sum(item["bands"]["section_counts"])==item["bands"]["sections"]
         assert sum(bool(p["links"][0]) for p in item["programs"])==item["curriculum"]["evidence"]

@@ -152,7 +152,7 @@ def research():
                    for s in sources if s["school_id"]==k)
         panel[k]=dict(info=school_info(k),headcount=ins[k],calendar=p["calendar"],
                       rules=p["rules"],calendar_gaps=p["gaps"],templates=len(p["templates"]),
-                    curriculum=curriculum[k]["counts"],programs=curriculum[k]["programs"],
+                    curriculum=curriculum[k]["counts"],programs=curriculum[k]["programs"],entry=curriculum[k]["entry"],
                     bands=curriculum[k]["band"],offerings=list(offerings[k]["datasets"]),
                     reference=indices(offerings[k],("anchor_dataset","anchor_key_basis","anchor_ids",
                                       "anchor_ids_with_clock","comparable_sources","incomparable_sources",

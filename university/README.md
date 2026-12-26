@@ -158,3 +158,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Homewood 第三轮结果](homewood/README.md)覆盖 180 个停楼情景的四种处理结果。新增 [Berkeley 先修和并修](policies/BERKELEY_REQUIREMENTS.md)、[跨课考试](policies/BERKELEY_EXAMS.md)及 [31 校 CDS 入学身份](census/faculty_detail/extension/cds_entry.md)和[其余 10 校核对](census/faculty_detail/extension/cds_more.md)。
 
 [UCLA 2026–27 本科培养结构](catalogs/pathways/westwood/README.md)核对 145 个目录页，将 141 份课程树中的版本差异与正式选课资格分开。
+
+[第九版专业核验](catalogs/pathways/reach9/README.md)在原目录 4,332 个 ID 上保留 11,972 条证据关联。运行 `python -m university.directory --out output/research/directory-v9` 可重建明细、来源和入学身份九张表，同时输出 `program-coverage.jsonl` 与 `entry.jsonl`。工作台在院校证据中同步读取这些本地数据。[Berkeley 工院 2026 秋](census/faculty_detail/extension/berkeley_college.md)的 4,268 名本科生和 4,328 次专业归属分开存放。[数理课与实验](policies/BERKELEY_EXTENSION.md)区分明列与推断联选。

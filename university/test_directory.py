@@ -40,3 +40,24 @@ def test_single_panel_coverage_does_not_join_ai_specialty_fragments():
     assert flags(ai)[-3:]==[True,True,False]
     assert any("AI_Curriculum" in url for url in ai["urls"])
     assert sheets(by_school())["阅读说明"][1][1]==reach.VERSION
+
+def test_entry_groups_are_not_assumed_to_be_class_years_or_rounded():
+    import pytest
+    from .census.entry import check
+    snapshot = by_school()
+    b = snapshot["berkeley.edu"]["entry"]
+    assert b["all"] == [6687, 254, 26179, 393] and b["undergraduates"] == 33513
+    assert b["uc_delta"] == -391 and b["degree_delta"] == 2
+    assert snapshot["nyu.edu"]["entry"]["all"] == [None] * 4
+    j = snapshot["jhu.edu"]["entry"]
+    assert j["part_time"][:2] == [None, None] and j["all"][:2] == [None, None]
+    assert sum(v["entry"]["unknown"] for v in snapshot.values()) == 56
+    assert sum(v["entry"]["unknown"] == 0 for v in snapshot.values()) == 24
+    assert {k for k, v in snapshot.items() if v["entry"]["term"] == "Fall 2024"} == {"bc.edu", "virginia.edu"}
+    book = sheets(snapshot)
+    assert len(book["CDS 核对明细"]) == 1 + len(snapshot) * 8
+    assert len(book["CDS 本科分项"]) == 1 + len(snapshot)
+    with pytest.raises(ValueError, match="Mixed attendance"):
+        check({**j, "all": [1389, 3, *j["all"][2:]]})
+    with pytest.raises(ValueError, match="population mismatch"):
+        check({**b, "totals": [b["totals"][0] - 1, b["totals"][1]]})

@@ -9,7 +9,8 @@ from pathlib import Path
 
 from .baseline.replay import population
 from .catalogs.model import BASE, read_json,read_rows,packed
-from .catalogs.pathways.reach8 import coverage as reach
+from .catalogs.pathways.reach9 import coverage as reach
+from .census import entry
 from .census.faculty_detail.extension.i3_latest import latest
 from .reports import export_book
 
@@ -31,6 +32,7 @@ def by_school():
     bands={row["school_id"]:row for row in latest()}
     ipeds={r["school_id"]:r for r in read_json(TOP/"census"/"institutions.json")}
     scope={s["domain"]:s for s in population()}
+    enrollment=entry.panels()
     out={}
     for item in reach.prior.reach.schools():
         k=item.school
@@ -72,8 +74,8 @@ def by_school():
         band={col:v for col,v in bands[k].items() if col!="source_file"}
         out[k]=dict(school_id=k,rank=scope[k]["rank"],name=scope[k]["en"],counts=row["counts"],
                     programs=sorted(programs,key=lambda x:(x["name"].casefold(),x["id"])),
-                    coverage=row,catalog=directory[k],band=band,staff=ipeds[k])
-    if not set(out)==set(scope)==set(coverage)==set(directory)==set(bands)==set(ipeds):
+                    coverage=row,catalog=directory[k],band=band,staff=ipeds[k],entry=enrollment[k])
+    if not set(out)==set(scope)==set(coverage)==set(directory)==set(bands)==set(ipeds)==set(enrollment):
         raise ValueError("Incomplete population")
     return out
 
@@ -93,6 +95,9 @@ def sheets(schools):
              ["专业口径","方向、联合学位、衔接路线等均按校方目录本地标识。参测标签与全专业建模分开。"],
              ["组织归属","逐项目单位列为目录名。扩展组织关联另外纳入后续学院或学科线索，不能直接推断授课关系。"],
              ["学生教师","IPEDS 总数按报告单位和表列年份。不可据此假定每一名学生有需求或每位教师均可排入。"],
+             ["入学身份","CDS B1 按两种时制和四类身份分列。两种时制都有明数才合计该项。不能由身份推断学籍年级或选课需求。"],
+             ["同年核对","UC 同年校区人数与 CDS 全体或攻读学位人数分别比较。同期 IPEDS 差只展示另行核过的同年对照。"],
+             ["数据方式","published_archive 和 direct 为原表摘录，official_pdf_text_transcription 为人工转录，totals_only_earlier_review 只有此前核对的总量。"],
              ["班量","每校取最新可核七档主班分布。附属班不同年不挪用，学期题头与题干不一致另列。"],
              ["来源","目录网页见目录和原始索引页。培养证据各批日期及范围保留在对应文件中。班量链接指向 I3。"],
              ["缺口","学期模拟只表示假设资源下的一次实验。应按获准的真实全体需求、可用资源和独立留出学期验收。"]]
@@ -133,7 +138,7 @@ def sheets(schools):
         origins.append([src["school_id"],src["source_id"],src["table"],src["term"],src["accessed"],
                         src["fields"],src["method"],src["url"]])
     return {"阅读说明":opening,"逐校缺口":totals,"师生与主班":public,"专业明细":rows,"培养证据":evidence,
-            "目录来源":origins,"培养批次":layers}
+            "目录来源":origins,"培养批次":layers,**entry.worksheets(schools)}
 
 
 def build(dest):
@@ -141,6 +146,9 @@ def build(dest):
     dest.mkdir(exist_ok=True,parents=True)
     contents=sheets(data)
     export_book(dest/"program-coverage.xlsx",contents)
+    with (dest/"entry.jsonl").open("w",encoding="utf8",newline="\n") as f:
+        for k,row in data.items():
+            f.write(packed(dict(school_id=k,**row["entry"]))+"\n")
     with (dest/"program-coverage.jsonl").open("w",encoding="utf8",newline="\n") as f:
         for k,row in data.items():
             for item in row["programs"]:

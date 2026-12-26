@@ -232,6 +232,25 @@ function advancePanel(p){
       <p class="sub">常态下，与上一轮备用方案配对，${fmt(base.instructor_better)} 位教师的单日峰值降低，${fmt(base.instructor_worse)} 位升高。双方主要指标同时改善 ${mark(base.both_primary_improved)}。</p>
     </details></section>`
 }
+function enrollment(b){
+  const labels=['首次入学一年级','其他一年级','其他攻读学位','其他修学分']
+  const modes={published_archive:'原表摘录',direct:'原表摘录',official_pdf_text_transcription:'校方 PDF 转录',
+    totals_only_earlier_review:'此前仅核实总量'}
+  const rows=labels.map((label,i)=>[label,fmt(b.full_time[i]),fmt(b.part_time[i]),fmt(b.all[i])])
+  rows.push(['本科合计',...b.totals.map(x=>fmt(x)),fmt(b.undergraduates)])
+  const delta=b.uc_delta==null?'':`<p class="sub">同期 UC 校区统计减去 B1 全体为 ${sign(b.uc_delta)} 人，减去攻读学位人数为 ${sign(b.degree_delta)} 人。两种口径分别保留。</p>`
+  return `<section id="cds-entry" class="card stack">
+    ${colHead('本科入学身份',badge(h(b.term)))}
+    <p class="sub">Common Data Set · B1 · ${L(modes,b.mode)}。与上方 IPEDS 分期列示。</p>
+    ${table(['身份','全日制','非全日制','合计'],rows)}
+    <p class="sub">${b.unknown?`8 个分项中有 ${b.unknown} 个未核到，保留空值。分项合计须两种时制都有数字。`:'两种时制下的四个分项均有数字。'}入学身份不能直接确定学籍年级或选课请求。</p>
+    ${delta}
+    <details><summary>核对口径与原始来源</summary>
+      ${facts([['学校表格',link(b.url,b.locator)],['核读日期',h(b.accessed)],['统计期',h(b.note)],
+        ['攻读学位',fmt(b.degree)],['本科合计减同年 IPEDS',b.ipeds_delta==null?'未单列':sign(b.ipeds_delta)]])}
+    </details>
+  </section>`
+}
 export function research(){
   const db=view.research
   if(!db)return empty('正在核对本地进度表…')
@@ -264,6 +283,7 @@ export function research(){
       <details><summary>逐场景查看真实验收状态</summary>
       ${table(['学期','情景','K','N','验证'],p.confirmation.map(x=>[h(x.term),sc(x.scenario_id),fmt(x.K),fmt(x.N),mark(x.pass_95,'通过','未通过','尚无法验证')]))}</details>
     </section>
+    ${enrollment(p.entry)}
     <section class="card stack">
       ${colHead('专业与培养路径',badge(h(cat.term)))}
       <p>${h(cat.scope)}</p>

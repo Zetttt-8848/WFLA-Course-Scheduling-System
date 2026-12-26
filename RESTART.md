@@ -2,6 +2,29 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第六个恢复点
+
+真实全校仍未通过验证。当前 41 校在同一协议下各有 22 个待核单元，没有一份完整的学校授权名册、需求、审批、教学工时、教室占用和席位使用权可以充当验收输入。早期参考数、匿名外部基准、下列课表投影与模拟排班均须分别解释。
+
+- `516378e` 增加 USC 两轮档案选择，`2114547` 在第三轮结束前登记第四轮，`9bbc59c` 提交第三轮全部 192 组和 732 条策略结果。原始时段逐日重放与运行摘要一致，哈希为 `63542f296f49ea12cc5e47abc11c4e5597aab3b48fc25026a736a6196fcd75b6`。全部 180 组停楼在不动无关项时均有局部恢复上界低于 95%。放开换房条件后需独立核算。
+- [第九版目录](university/catalogs/pathways/reach9/README.md)保留 4,332 个原 ID，4,101 个能关联补充资料，559 个有同一份前四年都有具体课号的示例。没有将课程证据当作实际资格。[学生核对](university/census/faculty_detail/extension/cds_more.md)为 41 校 328 项，56 项缺数，保留年版差异。权威完整榜单仍未独立核实。
+- 官方 [UniTime 历史基准](https://www.unitime.org/sct_datasets.php)只有匿名请求，发布方预先去除了部分冲突，且无法甄别本科身份。仅可另做求解器结构测试，不得作为任何目标学校或真实本科生结果。
+
+~~~sh
+python -m university.catalogs.pathways.reach9.coverage --deep
+python -m university.directory --out output/research/directory-v9
+python -m university.homewood.recovery_ledger --xlsx output/research/homewood-recovery.xlsx
+python -m university.progress --check
+python -m university.web --port 5058
+~~~
+
+第四轮按 [原注册](university/homewood/bands.json)逐项保留正常方案和关楼起点，未获验证的输出不得入表。先检查本机实验目录和进程，再决定是否使用下列恢复命令。只有相同摘要的原始投影和旧方案才能继续。公开重放见[实验文档](university/homewood/README.md)。
+
+~~~sh
+python -m university.homewood.band_trial resume --source tmp/policies/jhu27 --baseline output/dec26/continuity-01 --folder output/dec26/blocks-01
+python -m university.homewood.band_trial collect --source tmp/policies/jhu27 --baseline output/dec26/continuity-01 --folder output/dec26/blocks-01 --archive output/dec26/blocks-01.json
+~~~
+
 ## 12 月 26 日第五个恢复点
 
 [目录汇总第八版](university/catalogs/pathways/reach8/README.md)按固定原目录 4,332 个项目 ID 有 3,912 个证据链接，420 个待补。新发现的停办、硕士和新设项目分别核对。不能把有证据视为可以完成培养要求审查。新入库的 Princeton 另待合并。用于全校验收的真实名册、选课权限、可用工时和房间批准仍不齐。所有留出校期的真实结果继续保留待核。
