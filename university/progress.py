@@ -74,6 +74,9 @@ from .madison import day_ledger as fig_times
 from .madison import rest_trials as fig_rest
 from .policies import hopkins_cs
 from .policies import hopkins, hopkins_rooms
+from .policies import hopkins_rules
+from .homewood import observation as homewood
+from .catalogs.pathways.dornsife import records as dornsife_pathways
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
 from .census.faculty_detail.extension import berkeley_physics
 from .census.faculty_detail.extension import duke_focus
@@ -310,7 +313,8 @@ def records():
                    madison_rooms, fig_scores, duke_focus, virginia, reach4_degrees, bu_teams, usc_witnesses,
                    fig_reassignments, usc_partitions, boston_spaces, annarbor, yale_studies,
                    berkeley_bio, hopkins_shuttle, tufts_pathways, reach5_degrees, fig_times,
-                   hopkins_cs, berkeley_physics, hopkins, hopkins_rooms, berkeley_data, berkeley_eecs):
+                   hopkins_cs, berkeley_physics, hopkins, hopkins_rooms, berkeley_data, berkeley_eecs,
+                   hopkins_rules, homewood, dornsife_pathways):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

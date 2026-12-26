@@ -1,0 +1,48 @@
+{
+  "version": "homewood-space-v1",
+  "registered_utc": "2026-12-26T02:25:19Z",
+  "school_id": "jhu.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "sources": [
+    "https://courses.jhu.edu/?terms=Fall+2026",
+    "https://studentaffairs.jhu.edu/registrar/general-pool-classrooms/",
+    "https://classrooms.johnshopkins.edu/classroom-search/",
+    "https://registrar.jhu.edu/academic-calendar/"
+  ],
+  "accessed": "2026-12-26",
+  "building_locator": "Homewood Registrar / General Pool Classrooms / Classrooms. Strip the final Hall suffix from this page's labels only. This is building-level evidence, not confirmation of each room's use, status or availability.",
+  "building_labels": [
+    "Ames Hall",
+    "Bloomberg Hall",
+    "Croft Hall",
+    "Gilman Hall",
+    "Greenhouse",
+    "Hodson Hall",
+    "Krieger Hall",
+    "Latrobe Hall",
+    "Maryland Hall",
+    "Mergenthaler Hall",
+    "Mudd Hall",
+    "Olin Hall",
+    "Remsen Hall",
+    "Shaffer Hall",
+    "Shriver Hall"
+  ],
+  "class_fields_sha256": "485c9da1aa6e449fadaca3bb1accfb5e2514fed497d46cba333c828a7c479ed5",
+  "room_fields_sha256": "c752c13492501497904565fd059a6e248716da678a103f81bddd05d06fcb7622",
+  "scope": "Every dated and capacity-screened Homewood undergraduate key in both requested levels combining Krieger and Whiting. All meetings and confirmed calendar exclusions as observed. Report every excluded search key and reason by aggregate. No permission or headcounts inferred. Other campuses, unknown status, cross-listed physical identities, unscreened classes, graduate demand, unavailable rooms and specialist requirements remain unresolved.",
+  "scenarios": [
+    "separate",
+    "joint_lectures"
+  ],
+  "scenario_rules": "Separate treats every distinct published section by component interval as a distinct venue request. Joint combines different sections of the same course only at identical dated lecture and seminar intervals, summing all their posted section caps, while preserving every other meeting. These are alternative conditional identities. Do not infer actual room demand or change a seat limit.",
+  "room_pools": [
+    "registrar_buildings",
+    "technology_index"
+  ],
+  "room_rule": "Exclude the renovation notice in all arms. Only rooms in registrar-listed buildings in the primary pool. The technology index arm includes every remaining indexed label. The scenario temporarily assumes capacity alone and full availability and does not certify equipment, authorization or travel. All sections are retained even if no room fits.",
+  "stress": "Run normal and every one-building closure separately on each room pool, over the same dates and fixed sections. Exact snapshot capacity shortfalls from all observed concurrent sets and all distinct seat thresholds, including simultaneity irrespective of size. Independently verify maximum shortage by one-room-one-meeting matching. No combination of instantaneous matchings is credited as a semester plan.",
+  "limits": "Offline deterministic enumeration of the full finite input. No stochastic choices, no adjudication deadline or pass rate. Save elapsed wall time, environment and counts. Nominal seat capacity is an upper scenario load, not an enrollment count.",
+  "privacy": "Do not redistribute full search rows, names or schedules. Publish reproducible code, aggregate witnesses, source pointers and field hashes only."
+}
