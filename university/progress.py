@@ -73,9 +73,9 @@ from .madison import ledger as fig_reassignments
 from .census.faculty_detail.extension import duke_focus
 from .census.faculty_detail.extension import bu_teams
 from .policies import usc_witnesses
-from .policies import usc_partitions,boston_spaces
+from .policies import usc_partitions,boston_spaces,hopkins_shuttle
 from .catalogs.pathways.annarbor import records as annarbor
-from .census.faculty_detail.extension import yale_studies
+from .census.faculty_detail.extension import yale_studies,berkeley_bio
 from .catalogs.pathways.virginia import records as virginia
 from .policies import level_audit
 from .catalogs.pathways.duke import records as duke
@@ -300,7 +300,8 @@ def records():
                    vanderbilt, usc_dialogs, reach3_degrees, usc_focus, usc_crosswalk,
                    wisconsin_figs, wisconsin_history, bc_pairs, level_audit, duke, bc_current, fig_design,
                    madison_rooms, fig_scores, duke_focus, virginia, reach4_degrees, bu_teams, usc_witnesses,
-                   fig_reassignments, usc_partitions, boston_spaces, annarbor, yale_studies):
+                   fig_reassignments, usc_partitions, boston_spaces, annarbor, yale_studies,
+                   berkeley_bio, hopkins_shuttle):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

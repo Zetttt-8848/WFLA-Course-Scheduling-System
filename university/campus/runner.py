@@ -132,7 +132,13 @@ def execute(doc,*,mode="coverage",variant="development",manifest=None,seconds_le
     limits=m["limits"].copy()
     if seconds_left is not None:
         limits["seconds"]=max(0,min(limits["seconds"],seconds_left))
-    raw=solve(doc,mode=mode,seed=m["seed"],**limits,**config)
+    if mode=="retime":
+        from .retime import solve as retime
+        if not config.get("before") or set(config)-{"before","weights"}:
+            raise Invalid("A checked existing timetable and optional weights are required for retiming")
+        raw=retime(doc,seed=m["seed"],**limits,**config)
+    else:
+        raw=solve(doc,mode=mode,seed=m["seed"],**limits,**config)
     raw["peak_mib"]=peak_mib()
     before_check=monotonic()
     results,status=signpost(doc,m,raw,affected=config.get("affected",()))

@@ -73,3 +73,15 @@ python -m university.madison.experiments output/fig-01 --collate output/fig-01.j
 基准只变更 F006 和 F178。第 2 组的两门相邻课程可以同在 Van Hise 104，第 48 组把研讨移到 14:30 并换房，两个组各恢复 20 人。其余 22 组仍遇到时间或设备证据缺口。35 分钟条件下两种方法在独立上界 860、880 以下，后一种下第 15、16、18 组尚未完整，单组能排不保证可同时排。
 
 18 次的双方峰值 P95 同时改善数为 0。统一强度条件的两次保护检查均失败。原获配者的峰值和相邻高负荷没变，但新加入的第 2 组周四共 250 分钟，个人峰值 750，令总体最大值超过原来的 720。不能从基准改善人数推断负荷改善。
+
+### 固定名册的时段实验
+
+[事先登记](redistribute_days.json)覆盖上轮 18 份解，在两个基准上各加两组权重。校方 [UW-6057](https://policy.wisc.edu/library/UW-6057) 对单日 50 分钟讨论课提出分散到非高峰时段的指导。此处假设可以在平日选取 07:45、15:30 和 16:35，同时必须保留相同的教学次数。基准有 78 个符合筛选条件的班，其他班及 27 个未开班时刻锁定。所有教室、教师和选班保持不变。日期变更许可、岗位和需求均为模拟条件。参见[目标与个人保护](../campus/README.md)。
+
+~~~sh
+python -m university.madison.day_trials run --folder output/fig-times
+python -m university.madison.day_trials collect --folder output/fig-times --archive output/fig-times/all.jsonl --xlsx output/fig-times/results.xlsx
+python -m university.madison.day_trials verify --archive output/fig-times/all.jsonl
+~~~
+
+中断后用原目录执行 `resume`。已记录的候选逐一复核，结果只写入新文件。不合并多次试验的成功者。

@@ -112,3 +112,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [同资源重排复测](madison/README.md)在原有教室和师资中重新选择地点。基准 840/1,320 提升到 880/1,320。18 次局部仿真均未达到 95%，统一强度下新增学生的周四峰值仍超保护线。
 
 [工作台联选视图](web/README.md)从完整分配记录还原每个组的申请与结果，按组号切换周课表。另见 [Yale Directed Studies](census/faculty_detail/extension/yale_studies.md)、[Michigan 工程学期序列](catalogs/pathways/annarbor/README.md)、[Boston University 教室](policies/BOSTON_SPACES.md)及 [USC 001 与 014 分区](policies/USC_PARTITIONS.md)。
+
+[固定名册后调课](campus/README.md)保留每人的班号，分别保护师生个人峰值和相邻高负荷次数。[Berkeley 生物课](census/faculty_detail/extension/berkeley_bio.md)核对 2026 春联选关系、人数与实验容量异常。[Johns Hopkins 班车](policies/HOPKINS_SHUTTLE.md)按方向和候车时间核对跨校区转场。
