@@ -140,3 +140,29 @@ python -m university.berkeley.headroom_run verify --archive output/berkeley/room
 ~~~
 
 [体验复查](burden.json)冻结每次恢复的具体名单、名额成本和受影响范围。另对[讲授调时](retime.json)登记原时刻与全部历史时段组合，保持课时、容量与考试边界。二者都是看过此前失败后的开发实验。
+
+## 恢复同一批人后还能让谁轻松一点
+
+[登记的两组对照](burden.json)沿用名额实验选中的每个人、同一总增额和未恢复名册。第一种锁定每个班的增额。第二种允许在不增加总额的情况下调剂到其他有物理余量的讨论班。两个版本都需另获校方批准。各班课堂与已知署名时段均不变，没有把新增批改工作记为零。
+
+|恢复目标|可否调剂|撤班后的恢复名单不变|负荷恶化人数下降的情景|负荷恶化人次，优化前 → 后|与最低增额方案比，峰值下降 / 上升人次|
+|---|---|---:|---:|---:|---:|
+|95%|否|3,114|40|23,346 → 23,150|212 / 68|
+|95%|是|3,114|762|23,346 → 17,899|5,453 / 2,409|
+|100%|否|3,114|40|24,049 → 23,849|224 / 68|
+|100%|是|3,114|754|24,049 → 18,415|5,646 / 2,183|
+
+恶化指与撤班前相比，个人单日峰值或紧邻长课增加，任一项恶化只计一次。表的最后一列另与最低增额方案直接比较。计数跨独立事件，不能当作独立学生人数。每种目标 242 次无人受损，2,872 次有受损，2,850 次至少恢复一人。允许调剂时，1,197 次实际改动增额去向，137 次消除全部主要恶化。仍有 1,262 次存在个人恶化。两种方法保持前批结果中的目标不可达、未恢复人数与未获配学生，不靠换人改变负荷。两人交换导致一人获益、一人恶化时也逐项记账。
+
+**检验。** [12,456 份结果](burden_results.json)以相对最低增额方案的差异储存。每位恢复者向一个选项送一单位流。接收班将流量分给免费和需申请两端，后者总流量固定。在优先压低主要恶化人数后，按登记顺序减少个人峰值上升人数、超出分钟、额外相邻次数、其余七项恶化数，最后减少相对前案的改动。每一层的权重都大于下层能改善的总量。[独立检查器](burden_check.py)还原允许的课程组合，按六元整数向量对残差网络检查负环。如果存在严格更好的分配，两份流量之差是环流，必有负费用环。仅凭求解器标记不足以通过。每次额外求解及复核均在 30 秒内完成，最慢约 0.134 秒。
+
+~~~sh
+python -m university.berkeley.burden_run verify
+python -m university.berkeley.burden_ledger --xlsx output/research/berkeley-burden-v2b.xlsx
+python -m pytest -q university/berkeley/test_burden.py
+python -m university.berkeley.burden_run run --folder output/berkeley/burden
+python -m university.berkeley.burden_run collect --folder output/berkeley/burden --archive output/berkeley/burden.json
+python -m university.berkeley.burden_run verify --archive output/berkeley/burden.json
+~~~
+
+[个人保护对照](no_regress.json)另行冻结两项与九项不退化要求，基准设为原最低增额方案。

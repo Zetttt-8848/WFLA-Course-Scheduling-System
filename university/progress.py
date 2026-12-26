@@ -108,6 +108,11 @@ from .policies import berkeley_engineering, berkeley_machine_structures
 from .policies import berkeley_cbtf, berkeley_room_audit, berkeley_cbtf_bound
 from .berkeley import headroom_ledger
 from .homewood import fleet_ledger
+from .homewood import portfolio_ledger
+from .berkeley import burden_ledger
+from .catalogs.pathways.uva_engineering import records as uva_engineering
+from .catalogs.pathways.uva_chemical import records as uva_chemical
+from .census.faculty_detail.extension import virginia_engineering, virginia_link, virginia_arts
 from .catalogs.pathways.uva_education import records as uva_education
 from .census.faculty_detail.extension import abet_class, gss_support
 from .census.faculty_detail.extension import berkeley_college
@@ -439,7 +444,9 @@ def records():
                    color_ledger, drama, berkeley_joint_courses, berkeley_econ_finals, berkeley_econ_match,
                    cancel_ledger, thornton, reach10_degrees, cmu_units, cmu_entry, emory_term,
                    berkeley_engineering, berkeley_machine_structures, berkeley_cbtf, berkeley_room_audit,
-                   berkeley_cbtf_bound, uva_education, abet_class, gss_support, fleet_ledger, headroom_ledger):
+                   berkeley_cbtf_bound, uva_education, abet_class, gss_support, fleet_ledger, headroom_ledger,
+                   portfolio_ledger, burden_ledger, uva_engineering, uva_chemical,
+                   virginia_engineering, virginia_link, virginia_arts):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

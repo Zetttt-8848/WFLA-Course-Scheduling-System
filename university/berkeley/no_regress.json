@@ -1,0 +1,36 @@
+{
+  "version": "berkeley-economics-v2c",
+  "registered_utc": "2026-12-26T07:21:57Z",
+  "prior": "7c538c938e50898e877b65a34a0013a8e775ee8e36cf745bc1bf8fdf75b6520a",
+  "evidence_type": "public_simulation",
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "scope": "Post-v2b comparison after 2409 and 2183 person-event peak increases versus v2a under paid seat transfers. All 18 matched demand panels and 173 cancellations per panel. Preserve exactly the original v2a identities, administrative increment cost, frozen registrations, lecture and other course, N and unrecovered outcomes at each 95 and 100 recovery target. Observe the same budget variant with movable increments. No extra teaching or physical supply. No actual administrative or staffing approval.",
+  "targets": [
+    95,
+    100
+  ],
+  "modes": {
+    "two": [
+      "peak",
+      "adjacent"
+    ],
+    "nine": [
+      "peak",
+      "adjacent",
+      "continuous",
+      "long_gaps",
+      "missed_lunch",
+      "building_changes",
+      "days",
+      "outside_9_17",
+      "distinct_daily_courses"
+    ]
+  },
+  "methods": "For each recipient exclude any legal route that increases any protected measure relative to that person's v2a schedule. First minimize the number whose peak or adjacent long classes exceed the pre-incident values, then the other v2b criteria in the same order. At equal v2b primary costs include total peak and adjacent pairs before number of changed IDs so that reducing positive load remains attractive. Retain the v2a identity route for every person as a feasible option. For all metrics publish changes against v2a and pre-incident and count every worsening separately. No preference for fewer campus days can be inferred for real people.",
+  "validation": "Verify original and guarded eligibility and charge from public simulation, exact protected IDs, residual optimality and all load deltas. Check the damage count at v2b same_budget ≤ two ≤ nine ≤ v2a. No combining assignments across variants.",
+  "workers": 1,
+  "seed": 261238,
+  "attempts": 1,
+  "seconds_per_run": 30
+}

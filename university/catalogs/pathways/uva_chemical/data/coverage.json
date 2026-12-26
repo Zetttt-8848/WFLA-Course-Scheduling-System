@@ -1,0 +1,527 @@
+{
+  "version": "uva-chemical-v1",
+  "reviewed": "2026-12-26",
+  "school_id": "virginia.edu",
+  "summary": {
+    "positions": 30,
+    "slots": 163,
+    "with_exact_codes": 132,
+    "explicit_slot_units": 60,
+    "variants": 19,
+    "linked_programs": 1,
+    "templates_including_guidance": 4,
+    "pre_med_guidance": 1,
+    "sources": 4,
+    "prerequisite_editions": 2,
+    "changed_rule_rows": 3,
+    "named_chemistry_routes": 6,
+    "by_metric": {
+      "evidence": 1,
+      "named_list": 1,
+      "sample": 1,
+      "sample_with_year_code": 1,
+      "sample_with_four_year_codes": 1
+    }
+  },
+  "plans": [
+    {
+      "id": "uva-chem-accelerated",
+      "source": "chem",
+      "basis": "ordinal_only",
+      "prior_units": 29,
+      "guidance_only": false,
+      "positions": 6,
+      "slots": 34,
+      "with_exact_codes": 26,
+      "explicit_slot_units": 34,
+      "variants": 1,
+      "review_in_all_variants": {},
+      "first_variant_diagnostics": [
+        {
+          "edition": "guide_2023",
+          "co_mode": "prior_or_same",
+          "checks": {
+            "before": 29,
+            "co": 6,
+            "co_earlier_credit": 2
+          },
+          "review": [],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "guide_2023",
+          "co_mode": "same_only",
+          "checks": {
+            "before": 29,
+            "co": 6
+          },
+          "review": [
+            {
+              "code": "CHE 2202",
+              "position": 2,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2120"
+              ]
+            },
+            {
+              "code": "CHE 2216",
+              "position": 2,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2130"
+              ]
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "web_undated",
+          "co_mode": "prior_or_same",
+          "checks": {
+            "before": 29,
+            "co": 6,
+            "co_earlier_credit": 2
+          },
+          "review": [],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "web_undated",
+          "co_mode": "same_only",
+          "checks": {
+            "before": 29,
+            "co": 6
+          },
+          "review": [
+            {
+              "code": "CHE 2202",
+              "position": 2,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2120"
+              ]
+            },
+            {
+              "code": "CHE 2216",
+              "position": 2,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2130"
+              ]
+            }
+          ],
+          "status": "partial_template_screen"
+        }
+      ]
+    },
+    {
+      "id": "uva-chem-general",
+      "source": "chegen",
+      "basis": "year_season",
+      "prior_units": null,
+      "guidance_only": false,
+      "positions": 8,
+      "slots": 43,
+      "with_exact_codes": 32,
+      "explicit_slot_units": 9,
+      "variants": 6,
+      "review_in_all_variants": {
+        "special_topic_requires_review": 2
+      },
+      "first_variant_diagnostics": [
+        {
+          "edition": "guide_2023",
+          "co_mode": "prior_or_same",
+          "checks": {
+            "before": 29,
+            "co": 6,
+            "co_earlier_credit": 2
+          },
+          "review": [
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "guide_2023",
+          "co_mode": "same_only",
+          "checks": {
+            "before": 29,
+            "co": 6
+          },
+          "review": [
+            {
+              "code": "CHE 2202",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2120"
+              ]
+            },
+            {
+              "code": "CHE 2216",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2130"
+              ]
+            },
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "web_undated",
+          "co_mode": "prior_or_same",
+          "checks": {
+            "before": 29,
+            "co": 6,
+            "co_earlier_credit": 2
+          },
+          "review": [
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "web_undated",
+          "co_mode": "same_only",
+          "checks": {
+            "before": 29,
+            "co": 6
+          },
+          "review": [
+            {
+              "code": "CHE 2202",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2120"
+              ]
+            },
+            {
+              "code": "CHE 2216",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2130"
+              ]
+            },
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            }
+          ],
+          "status": "partial_template_screen"
+        }
+      ]
+    },
+    {
+      "id": "uva-chem-biotechnology",
+      "source": "chemap",
+      "basis": "year_season",
+      "prior_units": null,
+      "guidance_only": false,
+      "positions": 8,
+      "slots": 43,
+      "with_exact_codes": 36,
+      "explicit_slot_units": 9,
+      "variants": 6,
+      "review_in_all_variants": {
+        "special_topic_requires_review": 2,
+        "standing_or_permission_unconfirmed": 6
+      },
+      "first_variant_diagnostics": [
+        {
+          "edition": "guide_2023",
+          "co_mode": "prior_or_same",
+          "checks": {
+            "before": 34,
+            "co": 8,
+            "co_earlier_credit": 2
+          },
+          "review": [
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            },
+            {
+              "code": "CHE 4456",
+              "position": 8,
+              "issue": "standing_or_permission_unconfirmed",
+              "phase": "before",
+              "alternatives": [
+                "year4plus_chem_or_bme",
+                "permission"
+              ]
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "guide_2023",
+          "co_mode": "same_only",
+          "checks": {
+            "before": 34,
+            "co": 8
+          },
+          "review": [
+            {
+              "code": "CHE 2202",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2120"
+              ]
+            },
+            {
+              "code": "CHE 2216",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2130"
+              ]
+            },
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            },
+            {
+              "code": "CHE 4456",
+              "position": 8,
+              "issue": "standing_or_permission_unconfirmed",
+              "phase": "before",
+              "alternatives": [
+                "year4plus_chem_or_bme",
+                "permission"
+              ]
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "web_undated",
+          "co_mode": "prior_or_same",
+          "checks": {
+            "before": 34,
+            "co": 8,
+            "co_earlier_credit": 2
+          },
+          "review": [
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            },
+            {
+              "code": "CHE 4456",
+              "position": 8,
+              "issue": "standing_or_permission_unconfirmed",
+              "phase": "before",
+              "alternatives": [
+                "year4plus_chem_or_bme",
+                "permission"
+              ]
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "web_undated",
+          "co_mode": "same_only",
+          "checks": {
+            "before": 34,
+            "co": 8
+          },
+          "review": [
+            {
+              "code": "CHE 2202",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2120"
+              ]
+            },
+            {
+              "code": "CHE 2216",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2130"
+              ]
+            },
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            },
+            {
+              "code": "CHE 4456",
+              "position": 8,
+              "issue": "standing_or_permission_unconfirmed",
+              "phase": "before",
+              "alternatives": [
+                "year4plus_chem_or_bme",
+                "permission"
+              ]
+            }
+          ],
+          "status": "partial_template_screen"
+        }
+      ]
+    },
+    {
+      "id": "uva-chem-pre_med_guidance",
+      "source": "premed",
+      "basis": "year_season",
+      "prior_units": null,
+      "guidance_only": true,
+      "positions": 8,
+      "slots": 43,
+      "with_exact_codes": 38,
+      "explicit_slot_units": 8,
+      "variants": 6,
+      "review_in_all_variants": {
+        "special_topic_requires_review": 2
+      },
+      "first_variant_diagnostics": [
+        {
+          "edition": "guide_2023",
+          "co_mode": "prior_or_same",
+          "checks": {
+            "before": 29,
+            "co": 6,
+            "co_earlier_credit": 2
+          },
+          "review": [
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "guide_2023",
+          "co_mode": "same_only",
+          "checks": {
+            "before": 29,
+            "co": 6
+          },
+          "review": [
+            {
+              "code": "CHE 2202",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2120"
+              ]
+            },
+            {
+              "code": "CHE 2216",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2130"
+              ]
+            },
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "web_undated",
+          "co_mode": "prior_or_same",
+          "checks": {
+            "before": 29,
+            "co": 6,
+            "co_earlier_credit": 2
+          },
+          "review": [
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            }
+          ],
+          "status": "partial_template_screen"
+        },
+        {
+          "edition": "web_undated",
+          "co_mode": "same_only",
+          "checks": {
+            "before": 29,
+            "co": 6
+          },
+          "review": [
+            {
+              "code": "CHE 2202",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2120"
+              ]
+            },
+            {
+              "code": "CHE 2216",
+              "position": 4,
+              "issue": "co_in_earlier_position",
+              "phase": "co",
+              "alternatives": [
+                "APMA 2130"
+              ]
+            },
+            {
+              "code": "CHE 4561",
+              "position": 5,
+              "issue": "special_topic_requires_review"
+            }
+          ],
+          "status": "partial_template_screen"
+        }
+      ]
+    }
+  ],
+  "directory_sha256": "646e7ab3f283f4aa2f0324a15d5b0a3fa47b2a34c5bb3e8a360333eab9f2e1e5",
+  "files": {
+    "sources.json": "63c110123b0cfde74a3141dcd9e25ae4ad4820012e2302f83f040e2e62d38835",
+    "conditions.json": "c5c8ffb112b53d68844f5e04ca1990ae5ff7d1aad836480631a0eb89a541e90b",
+    "plans.jsonl": "59f4861e1d3243dd5ad97960dbd4c620405d636339c9c4146ad1adad6a1164bc"
+  }
+}

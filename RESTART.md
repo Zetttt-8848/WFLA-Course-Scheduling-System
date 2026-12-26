@@ -2,6 +2,14 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第十个恢复点
+
+未完成。开发分支 `a21b8b2032ef6e47ddb6aaeb05a6b89d070e005a` 的 Linux 和 Windows 测试通过。41 校的 902 项正式验证仍缺完整需求、权限及可核验教学资源。两项条件实验均不得计为全校成绩。
+
+- `python -m university.berkeley.burden_run verify` 从公开输入逐人复算 12,456 次分配。95% 目标下调剂 762 场降低受损计数，另有 2,409 人次的日峰值高于原最低增额方案。下一步沿用 [两项与九项个人保护](university/berkeley/no_regress.json) 对全部情景作配对复测。
+- `python -m university.homewood.portfolio_ledger --xlsx output/research/homewood-portfolio-v8a.xlsx` 重建 17 间的条件下界与见证。七轮联合切割将 637 提高到 647，180 个受损时段恢复目标全部重验。详见[复现步骤及原始资料要求](university/homewood/README.md)。
+- `python -m pytest -q university/catalogs/pathways/uva_engineering university/catalogs/pathways/uva_chemical university/census/faculty_detail/extension/test_virginia_link.py` 核对新模板与年级统计。没有用年级人数生成个人真实意愿。
+
 ## 12 月 26 日第九个恢复点
 
 未完成。上次已核对的版本为 `e89f85e`。41 校真实分母和 902 项正式验收均未取得授权数据。新增的 ABET 本科年级、Virginia 教育专业、Berkeley 教室占用和机考窗口均是局部证据，GSS 助教资助没有给本科系统增加教师。

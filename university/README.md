@@ -200,3 +200,9 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Berkeley 讨论名额](berkeley/)按相同模拟请求和已冻结的撤班逐项核对，保留原资源结果、假设申请的最低增额与即使批准仍达不到的事件。[Homewood 备用室](homewood/)的 180 种停楼在每次仅发生一种情景时，18 间共 1,047 座可以恢复全部此前已排、后来受损的授课时段。在限定模型中达到了必要下界。学生实际复课数量未知。
 
 新增 [Berkeley 调课房间](policies/BERKELEY_ROOM_AUDIT.md)、[机考预约](policies/BERKELEY_CBTF.md)、[日级机考上限](policies/BERKELEY_CBTF_BOUND.md)、[Virginia 教育专业](catalogs/pathways/uva_education/)及[按实际层级列示的工程人数](census/faculty_detail/extension/abet_class.md)。[教学助理金旁证](census/faculty_detail/extension/gss_support.md)仅用于核对统计口径，未计入可排教学员工。
+
+### 资源与个人负荷的复核
+
+[Homewood 第八轮后续](homewood/)在固定 17 间且只发生单项停楼时，达到全部 180 次条件的 95% 受损时段恢复，最低合计 647 个假设座位。[Berkeley 相同名单和增额复盘](berkeley/)验证全部 12,456 个处理。调剂预算能缓解部分人的集中上课，也可能使其他学生恶化，按两套基准分别披露。
+
+[Virginia 工程](catalogs/pathways/uva_engineering/)与[化工](catalogs/pathways/uva_chemical/)已与[专业年级](census/faculty_detail/extension/virginia_engineering.md)作[逐 ID 配对](census/faculty_detail/extension/virginia_link.md)。11 个项目中 7 个能连接到模板。学年、转入与样例不一致，保持独立证据。另列[文理学院人数与学分](census/faculty_detail/extension/virginia_arts.md)。
