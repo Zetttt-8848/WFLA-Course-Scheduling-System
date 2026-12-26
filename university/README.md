@@ -130,3 +130,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Homewood 固定教室实验](homewood/README.md)逐件核验每周重复班在每个教学日的实际占用。另见 [Johns Hopkins 共修语义](policies/HOPKINS_COREQS.md)及 [Berkeley EECS 工作量](census/faculty_detail/extension/berkeley_load.md)。
 
 [固定教室复核结果](homewood/README.md)含原容量未安排量和单独的额外空间最小间数。另见 [Harvard 专业要求与跨校替代](catalogs/pathways/harvard/README.md)、[Michigan 年级之外的注册分母](census/faculty_detail/extension/umich_audit.md)及 [Johns Hopkins 新生选课资格](policies/HOPKINS_FOUNDATION.md)。
+
+[分层选课](diagrams/README.md)将同一组大量学生的选择表示为整数流，可在工作台或命令行以 `flow` 运行。跨院校准另见 [Illinois 校园 IU](census/faculty_detail/extension/illinois_connections.md)与 [Berkeley 开课和授课单位](census/faculty_detail/extension/berkeley_credit.md)。

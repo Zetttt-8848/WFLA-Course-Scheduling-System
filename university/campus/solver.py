@@ -236,7 +236,7 @@ def _forced_capacity_bound(inst):
 
 
 def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
-             max_routes,affected,partial,change_ceiling=None,retain=False,physical=False):
+             max_routes,affected,partial,change_ceiling=None,retain=False,physical=False,flow=False):
     faculty=_resource_constraints(model,inst,opened)
     stages=[]
     if staff_only:
@@ -265,10 +265,34 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
         from .physical import PhysicalModel
         generator=PhysicalModel(inst,model,opened)
         inst.physical=generator
-    for members in inst.groups(expand=expand,preserve=preserve,affected=affected,match_before=inst.match_before):
+    if flow:
+        from .flow import Compiler
+        generator=Compiler(inst,model,permits,usage,max_routes)
+        inst.diagram=generator
+    # Flow groups include prior allocations. This lets each path track the
+    # exact cost of a changed package without enumerating all paths.
+    for members in inst.groups(expand=expand,preserve=preserve,affected=affected,
+                               match_before=inst.match_before and not flow):
         uid=members[0]
         person=inst.people[uid]
         size=len(members)
+        if flow:
+            paths=generator.compile(members,must_complete=uid in preserve,partial=partial)
+            routes_total+=paths.paths
+            grouped.append((members,paths))
+            served=sum(paths.complete)
+            complete.append(served)
+            if person.get("graduating"):
+                graduating.append(served)
+            if uid in affected:
+                affected_complete.append(served)
+            if uid in inst.new_entries:
+                entrant_complete.append(served)
+            obligatory.extend(paths.required)
+            first.extend(paths.preferred)
+            reassignments.extend(paths.changes)
+            cost_people+=size
+            continue
         paths=[]
         good=[]
         offers=[]
@@ -392,6 +416,9 @@ def _decode(inst,solver,opened,grouped):
     selected={sid:oid for (sid,oid),v in opened.items() if solver.value(v)}
     assignments={}
     for uids,paths in grouped:
+        if hasattr(inst,"diagram"):
+            assignments.update(paths.decode(solver,uids))
+            continue
         if inst.match_before:
             allocations=(route.allocation for v,route in paths for _ in range(solver.value(v)))
             assignments.update(match_assignments(uids,allocations,inst.before["assignments"]))
@@ -444,7 +471,7 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
     deadline=start+seconds
     log=dict(mode=mode,seed=seed,workers=workers,seconds=seconds,memory_mib=memory_mib,
              weights=list(weights),stages=[],candidate_s=None,plan=None,complete_search=False)
-    if mode not in ("coverage","physical","balanced","published","decomposed","supply"):
+    if mode not in ("coverage","physical","flow","balanced","published","decomposed","supply"):
         raise Invalid("Unknown optimization mode")
     minimums={}
     if entrant_target:
@@ -454,7 +481,7 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
             raise Invalid("Incumbents cannot be marked as new demand")
         log["entrant_target"]=len(set(entrant_target))
     if carry_mandatory:
-        if (not before or mode not in ("balanced","coverage","physical") or not retain or not match_before or
+        if (not before or mode not in ("balanced","coverage","physical","flow") or not retain or not match_before or
                 change_ceiling is not None or affected or fixed or locked_people or readiness or not partial
                 or doc.get("history") or doc.get("incident") or
                 tuple(weights) not in ((1,1),(2,1),(1,2))):
@@ -473,13 +500,13 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
                            proof_type="seats_and_zero_edits")
                 return log
     if change_ceiling is not None:
-        if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","physical","balanced"):
+        if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","physical","flow","balanced"):
             raise Invalid("An incident with a verified starting timetable and integer edit limit is required")
         log.update(change_ceiling=change_ceiling)
     if retain:
         log["retain_incumbents"]=True
     if match_before:
-        if before is None or mode not in ("coverage","physical","balanced"):
+        if before is None or mode not in ("coverage","physical","flow","balanced"):
             raise Invalid("Matching requires a previous allocation and a joint mode")
         log["package_matching"]=True
     if readiness:
@@ -520,8 +547,15 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         stages,grouped,num=_compile(inst,model,opened,balanced=mode=="balanced",weights=weights,
                                     preserve=set(preserve),expand=expand,staff_only=mode=="supply",
                                     max_routes=max_routes,affected=set(affected),partial=partial,
-                                    change_ceiling=change_ceiling,retain=retain,physical=mode=="physical")
+                                    change_ceiling=change_ceiling,retain=retain,physical=mode=="physical",flow=mode=="flow")
         log.update(groups=len(grouped),routes=num,options=len(opened),build_s=monotonic()-start)
+        if mode=="flow":
+            log.update(flow_arcs=inst.diagram.arcs,flow_nodes=sum(g.nodes for _,g in grouped),
+                       max_flow_width=max((g.width for _,g in grouped),default=0))
+            if num>=1<<53:
+                # Preserve the exact count as text instead of rounding it in a browser.
+                log.update(routes=None,represented_paths=str(num) if num.bit_length()<=13000 else None,
+                           path_count_bits=num.bit_length())
         if mode=="physical":
             log.update(placement_pairs=len(inst.physical.pairs),pair_constraints=inst.physical.constraints)
         for label,objective in stages:

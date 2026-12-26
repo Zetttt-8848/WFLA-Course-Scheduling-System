@@ -52,7 +52,8 @@ export function upload(){
 }
 export function solve(){
   const d=view.d
-  const variants={balanced:'联合排课 · 师生均衡',coverage:'联合排课 · 覆盖优先',physical:'联合排课 · 按班号合并时段选项',decomposed:'分步排课'}
+  const variants={balanced:'联合排课 · 师生均衡',coverage:'联合排课 · 覆盖优先',physical:'联合排课 · 按班号合并时段选项',
+    flow:'联合排课 · 分层选课',decomposed:'分步排课'}
   if(d.has_published)variants.published='固定原有时段再分班'
   if(d.stats?.valid)variants.retime='固定名册 · 调整上课时间'
   if(d.stats?.valid)variants.rest='固定名册 · 保护课间休息'
@@ -71,7 +72,7 @@ export function solve(){
 export function updateMode(){
   const mode=$('#solve-mode').value
   $('#weight-box').hidden=!['balanced','readiness','retime','rest'].includes(mode)
-  $('#keep-box').hidden=!view.d.stats?.valid||!['coverage','physical','balanced','readiness'].includes(mode)
+  $('#keep-box').hidden=!view.d.stats?.valid||!['coverage','physical','flow','balanced','readiness'].includes(mode)
   $('#keep-note').textContent=mode==='readiness'?'机动余量模式仅保留原完整者。必修得失按人另查。':
     '同时保护每位学生各项必修的既有获配数量。服务目标相同时，减少班次和个人变化优先于舒适度。'
   $('#solve-explain').textContent={
@@ -80,6 +81,7 @@ export function updateMode(){
     rest:'固定原班号、师资和教室，同时保护每个人的峰值、连堂、用餐、长空档、碎片化间隔、通勤与已登记偏好。保留每班上课次数。未指定到校天数偏好时，天数仍可改变。',
     coverage:'在许可组合内联合确定开班、教师、时段、教室和人员分配，以完整获配为首要目标。',
     physical:'同一班的多种日期、师资和教室共用一条分班记录。求解器同时决定实际安排，逐人检查可用时间和通勤。适合班号少而可选安排多的课表。',
+    flow:'适合每门课有多种班次、组合数很大的情形。依次处理课程，把后续可选条件相同的路径合并。所有组共用师资、场地和席位。优先完整获配，求解后可用保护课间休息继续调课。',
     published:'保留输入中的原教学安排，仅在原开班中重新分配。若原时段违反硬约束，可能没有方案。',
     decomposed:'先安排教学资源，再分配学生。两步共享最终核验器，第一步的时段选择会限制后续分班。',
     readiness:'在现有预算内测试各等价请求组同时多容纳一份完整课包的可能性。探针不计入真实分配与分母。'
@@ -127,6 +129,10 @@ export function meta(){
       ['候选用时',fmt(s?.log.candidate_s,3)+' 秒'],['进程峰值',fmt(s?.log.peak_mib)+' MiB'],
       ['预算',s?fmt(s.limits.seconds)+' 秒 · '+fmt(s.limits.memory_mib)+' MiB':'—'],
       ['方案状态',L(modes,s?.log.status)],['样本与预算线',mark(s?.threshold,'达到','未达','未评估')],['真实全校验收','尚无法验证']])}
+    ${s?.log.flow_nodes!=null?'<h3>分层选课</h3>'+facts([
+      ['相同需求组',fmt(s.log.groups)],['中间节点与起点',fmt(s.log.flow_nodes)],['决策边',fmt(s.log.flow_arcs)],['最宽一层',fmt(s.log.max_flow_width)],
+      ['组内路径数合计',s.log.routes!=null?fmt(s.log.routes):s.log.represented_paths?h(s.log.represented_paths):fmt(s.log.path_count_bits)+' 位二进制']
+    ])+'<p class="sub">路径包括部分获配和未选课选项。不同组之间还需协调共享资源。路径总数不能当作全校可行课表数量。</p>':''}
     <small>输入 SHA-256</small><code>${h(m.input_hash)}</code><small>需求 SHA-256</small><code>${h(m.demand_hash)}</code>
     ${d.identity.revision?'<small>初始样例运行版本</small><code>'+h(d.identity.revision)+'</code>':''}
     <p class="sub">只计完整取得要求组合的独立学生。逐校单独比较 100K 与 95N，不能用显示的百分数判定。</p></div>`)

@@ -1,0 +1,27 @@
+{
+  "id": "decision-diagram-v1",
+  "registered_utc": "2026-12-26T02:59:00Z",
+  "development": true,
+  "evidence": "synthetic",
+  "methods": ["coverage", "physical", "flow"],
+  "scope": "identical two-week demand profiles, shared instructors and rooms, one binding course, no extrapolation",
+  "variant": "stress",
+  "seed": 260902,
+  "limits": {"seconds": 120, "workers": 1, "memory_mib": 1152},
+  "expansion_cap": 30000,
+  "cap_units": "per run either enumerated student routes, physical paths, or flow arcs (also per-group eligible package cap for flow)",
+  "trials_per_cell": 1,
+  "failure_handling": "Record every registered method. Preserve time or generation limit as UNKNOWN without a candidate. Report the best verified plan within this single run and remaining bound.",
+  "retention": true,
+  "preference": "original course only; no replacements",
+  "cases": [
+    {"id":"small","N":48,"modules":4,"sections":4,"limit":46,"tracks":1,"shift":false},
+    {"id":"reorder","N":48,"modules":4,"sections":3,"limit":45,"tracks":2,"shift":true},
+    {"id":"joint","N":480,"modules":6,"sections":10,"limit":480,"tracks":4,"shift":true},
+    {"id":"mid","N":4096,"modules":8,"sections":8,"limit":3800,"tracks":2,"shift":false},
+    {"id":"wide","N":10000,"modules":6,"sections":32,"limit":10000,"tracks":4,"shift":false},
+    {"id":"below","N":10000,"modules":6,"sections":32,"limit":9499,"tracks":4,"shift":false},
+    {"id":"at","N":10000,"modules":6,"sections":32,"limit":9500,"tracks":4,"shift":false},
+    {"id":"deep","N":10000,"modules":20,"sections":8,"limit":10000,"tracks":1,"shift":false}
+  ]
+}
