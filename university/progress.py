@@ -102,6 +102,11 @@ from .catalogs.pathways.reach7 import coverage as reach7_degrees
 from .catalogs.pathways.reach8 import coverage as reach8_degrees
 from .catalogs.pathways.reach9 import coverage as reach9_degrees
 from .catalogs.pathways.reach10 import coverage as reach10_degrees
+from .catalogs.pathways.reach11 import coverage as reach11_degrees
+from .catalogs.pathways.uva_math import records as uva_math
+from .catalogs.pathways.uva_architecture import records as uva_architecture
+from .census.faculty_detail.extension import virginia_assistance, chicago_entry
+from .policies import austin, austin_notes
 from .catalogs.pathways.thornton import records as thornton
 from .census.faculty_detail.extension import cmu_units, cmu_entry, emory_term
 from .policies import berkeley_engineering, berkeley_machine_structures
@@ -446,7 +451,8 @@ def records():
                    berkeley_engineering, berkeley_machine_structures, berkeley_cbtf, berkeley_room_audit,
                    berkeley_cbtf_bound, uva_education, abet_class, gss_support, fleet_ledger, headroom_ledger,
                    portfolio_ledger, burden_ledger, uva_engineering, uva_chemical,
-                   virginia_engineering, virginia_link, virginia_arts):
+                   virginia_engineering, virginia_link, virginia_arts, uva_math, uva_architecture,
+                   reach11_degrees, virginia_assistance, chicago_entry, austin, austin_notes):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

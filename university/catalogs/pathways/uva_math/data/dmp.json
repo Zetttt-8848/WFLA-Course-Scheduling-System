@@ -1,0 +1,908 @@
+{
+  "scope": "modeled_subset_no_actual_request_or_year_assignment",
+  "terms": [
+    "2026_fall",
+    "2027_spring"
+  ],
+  "variants": [
+    {
+      "id": "v1",
+      "alternative": "MATH 4330",
+      "assumed_prior": [
+        "MATH 1310",
+        "MATH 1320",
+        "MATH 2310",
+        "MATH 3310",
+        "MATH 3351",
+        "MATH 3354"
+      ],
+      "no_matrix_row": [
+        "MATH 4840"
+      ],
+      "assume_proof_background": true,
+      "terms": [
+        {
+          "term": "2026_fall",
+          "class_ids": [
+            "11617",
+            "11706",
+            "10700",
+            "11824"
+          ],
+          "courses": [
+            "MATH 3340",
+            "MATH 4310",
+            "MATH 4651",
+            "MATH 4770"
+          ],
+          "units": 12,
+          "week_by_day": {
+            "T": 150,
+            "R": 150,
+            "M": 150,
+            "W": 150
+          },
+          "weekly_minutes": 600,
+          "idle_minutes": 60,
+          "minutes_after_1700": 0
+        },
+        {
+          "term": "2027_spring",
+          "class_ids": [
+            "11061",
+            "10891",
+            "11062"
+          ],
+          "courses": [
+            "MATH 4652",
+            "MATH 4330",
+            "MATH 4840"
+          ],
+          "units": 9,
+          "week_by_day": {
+            "T": 150,
+            "R": 150,
+            "F": 135
+          },
+          "weekly_minutes": 435,
+          "idle_minutes": 30,
+          "minutes_after_1700": 0
+        }
+      ],
+      "transitions": [
+        {
+          "term": "2026_fall",
+          "day": "T",
+          "a": "11617",
+          "b": "11706",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "R",
+          "a": "11617",
+          "b": "11706",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "M",
+          "a": "10700",
+          "b": "11824",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "W",
+          "a": "10700",
+          "b": "11824",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "T",
+          "a": "11061",
+          "b": "10891",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "R",
+          "a": "11061",
+          "b": "10891",
+          "gap": 15
+        }
+      ],
+      "min_gap": 15,
+      "objectives": {
+        "peak_week_minutes": 600,
+        "peak_day_minutes": 150,
+        "sum_profile_idle": 90,
+        "sum_profile_after_1700": 0
+      }
+    },
+    {
+      "id": "v2",
+      "alternative": "MATH 4330",
+      "assumed_prior": [
+        "MATH 1310",
+        "MATH 1320",
+        "MATH 2310",
+        "MATH 3310",
+        "MATH 3351",
+        "MATH 3354"
+      ],
+      "no_matrix_row": [
+        "MATH 4840"
+      ],
+      "assume_proof_background": true,
+      "terms": [
+        {
+          "term": "2026_fall",
+          "class_ids": [
+            "11617",
+            "11706",
+            "11824"
+          ],
+          "courses": [
+            "MATH 3340",
+            "MATH 4310",
+            "MATH 4770"
+          ],
+          "units": 9,
+          "week_by_day": {
+            "T": 150,
+            "R": 150,
+            "M": 75,
+            "W": 75
+          },
+          "weekly_minutes": 450,
+          "idle_minutes": 30,
+          "minutes_after_1700": 0
+        },
+        {
+          "term": "2027_spring",
+          "class_ids": [
+            "11214",
+            "11061",
+            "10891",
+            "11062"
+          ],
+          "courses": [
+            "MATH 4651",
+            "MATH 4652",
+            "MATH 4330",
+            "MATH 4840"
+          ],
+          "units": 12,
+          "week_by_day": {
+            "M": 75,
+            "W": 75,
+            "T": 150,
+            "R": 150,
+            "F": 135
+          },
+          "weekly_minutes": 585,
+          "idle_minutes": 30,
+          "minutes_after_1700": 150
+        }
+      ],
+      "transitions": [
+        {
+          "term": "2026_fall",
+          "day": "T",
+          "a": "11617",
+          "b": "11706",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "R",
+          "a": "11617",
+          "b": "11706",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "T",
+          "a": "11061",
+          "b": "10891",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "R",
+          "a": "11061",
+          "b": "10891",
+          "gap": 15
+        }
+      ],
+      "min_gap": 15,
+      "objectives": {
+        "peak_week_minutes": 585,
+        "peak_day_minutes": 150,
+        "sum_profile_idle": 60,
+        "sum_profile_after_1700": 150
+      }
+    },
+    {
+      "id": "v3",
+      "alternative": "MATH 4330",
+      "assumed_prior": [
+        "MATH 1310",
+        "MATH 1320",
+        "MATH 2310",
+        "MATH 3310",
+        "MATH 3351",
+        "MATH 3354"
+      ],
+      "no_matrix_row": [
+        "MATH 4840"
+      ],
+      "assume_proof_background": true,
+      "terms": [
+        {
+          "term": "2026_fall",
+          "class_ids": [
+            "11706",
+            "10700",
+            "11824"
+          ],
+          "courses": [
+            "MATH 4310",
+            "MATH 4651",
+            "MATH 4770"
+          ],
+          "units": 9,
+          "week_by_day": {
+            "T": 75,
+            "R": 75,
+            "M": 150,
+            "W": 150
+          },
+          "weekly_minutes": 450,
+          "idle_minutes": 30,
+          "minutes_after_1700": 0
+        },
+        {
+          "term": "2027_spring",
+          "class_ids": [
+            "10184",
+            "11061",
+            "10891",
+            "11062"
+          ],
+          "courses": [
+            "MATH 3340",
+            "MATH 4652",
+            "MATH 4330",
+            "MATH 4840"
+          ],
+          "units": 12,
+          "week_by_day": {
+            "M": 75,
+            "W": 75,
+            "T": 150,
+            "R": 150,
+            "F": 135
+          },
+          "weekly_minutes": 585,
+          "idle_minutes": 30,
+          "minutes_after_1700": 0
+        }
+      ],
+      "transitions": [
+        {
+          "term": "2026_fall",
+          "day": "M",
+          "a": "10700",
+          "b": "11824",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "W",
+          "a": "10700",
+          "b": "11824",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "T",
+          "a": "11061",
+          "b": "10891",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "R",
+          "a": "11061",
+          "b": "10891",
+          "gap": 15
+        }
+      ],
+      "min_gap": 15,
+      "objectives": {
+        "peak_week_minutes": 585,
+        "peak_day_minutes": 150,
+        "sum_profile_idle": 60,
+        "sum_profile_after_1700": 0
+      }
+    },
+    {
+      "id": "v4",
+      "alternative": "MATH 4330",
+      "assumed_prior": [
+        "MATH 1310",
+        "MATH 1320",
+        "MATH 2310",
+        "MATH 3310",
+        "MATH 3351",
+        "MATH 3354"
+      ],
+      "no_matrix_row": [
+        "MATH 4840"
+      ],
+      "assume_proof_background": true,
+      "terms": [
+        {
+          "term": "2026_fall",
+          "class_ids": [
+            "11706",
+            "11824"
+          ],
+          "courses": [
+            "MATH 4310",
+            "MATH 4770"
+          ],
+          "units": 6,
+          "week_by_day": {
+            "T": 75,
+            "R": 75,
+            "M": 75,
+            "W": 75
+          },
+          "weekly_minutes": 300,
+          "idle_minutes": 0,
+          "minutes_after_1700": 0
+        },
+        {
+          "term": "2027_spring",
+          "class_ids": [
+            "10184",
+            "11214",
+            "11061",
+            "10891",
+            "11062"
+          ],
+          "courses": [
+            "MATH 3340",
+            "MATH 4651",
+            "MATH 4652",
+            "MATH 4330",
+            "MATH 4840"
+          ],
+          "units": 15,
+          "week_by_day": {
+            "M": 150,
+            "W": 150,
+            "T": 150,
+            "R": 150,
+            "F": 135
+          },
+          "weekly_minutes": 735,
+          "idle_minutes": 60,
+          "minutes_after_1700": 150
+        }
+      ],
+      "transitions": [
+        {
+          "term": "2027_spring",
+          "day": "M",
+          "a": "10184",
+          "b": "11214",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "W",
+          "a": "10184",
+          "b": "11214",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "T",
+          "a": "11061",
+          "b": "10891",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "R",
+          "a": "11061",
+          "b": "10891",
+          "gap": 15
+        }
+      ],
+      "min_gap": 15,
+      "objectives": {
+        "peak_week_minutes": 735,
+        "peak_day_minutes": 150,
+        "sum_profile_idle": 60,
+        "sum_profile_after_1700": 150
+      }
+    },
+    {
+      "id": "v5",
+      "alternative": "MATH 4720",
+      "assumed_prior": [
+        "MATH 1310",
+        "MATH 1320",
+        "MATH 2310",
+        "MATH 3250",
+        "MATH 3310",
+        "MATH 3351",
+        "MATH 3354"
+      ],
+      "no_matrix_row": [
+        "MATH 4840"
+      ],
+      "assume_proof_background": true,
+      "terms": [
+        {
+          "term": "2026_fall",
+          "class_ids": [
+            "11617",
+            "11706",
+            "10700",
+            "11824",
+            "14117"
+          ],
+          "courses": [
+            "MATH 3340",
+            "MATH 4310",
+            "MATH 4651",
+            "MATH 4770",
+            "MATH 4720"
+          ],
+          "units": 15,
+          "week_by_day": {
+            "T": 225,
+            "R": 225,
+            "M": 150,
+            "W": 150
+          },
+          "weekly_minutes": 750,
+          "idle_minutes": 90,
+          "minutes_after_1700": 0
+        },
+        {
+          "term": "2027_spring",
+          "class_ids": [
+            "11061",
+            "11062"
+          ],
+          "courses": [
+            "MATH 4652",
+            "MATH 4840"
+          ],
+          "units": 6,
+          "week_by_day": {
+            "T": 75,
+            "R": 75,
+            "F": 135
+          },
+          "weekly_minutes": 285,
+          "idle_minutes": 0,
+          "minutes_after_1700": 0
+        }
+      ],
+      "transitions": [
+        {
+          "term": "2026_fall",
+          "day": "T",
+          "a": "11617",
+          "b": "11706",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "T",
+          "a": "11706",
+          "b": "14117",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "R",
+          "a": "11617",
+          "b": "11706",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "R",
+          "a": "11706",
+          "b": "14117",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "M",
+          "a": "10700",
+          "b": "11824",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "W",
+          "a": "10700",
+          "b": "11824",
+          "gap": 15
+        }
+      ],
+      "min_gap": 15,
+      "objectives": {
+        "peak_week_minutes": 750,
+        "peak_day_minutes": 225,
+        "sum_profile_idle": 90,
+        "sum_profile_after_1700": 0
+      }
+    },
+    {
+      "id": "v6",
+      "alternative": "MATH 4720",
+      "assumed_prior": [
+        "MATH 1310",
+        "MATH 1320",
+        "MATH 2310",
+        "MATH 3250",
+        "MATH 3310",
+        "MATH 3351",
+        "MATH 3354"
+      ],
+      "no_matrix_row": [
+        "MATH 4840"
+      ],
+      "assume_proof_background": true,
+      "terms": [
+        {
+          "term": "2026_fall",
+          "class_ids": [
+            "11617",
+            "11706",
+            "11824",
+            "14117"
+          ],
+          "courses": [
+            "MATH 3340",
+            "MATH 4310",
+            "MATH 4770",
+            "MATH 4720"
+          ],
+          "units": 12,
+          "week_by_day": {
+            "T": 225,
+            "R": 225,
+            "M": 75,
+            "W": 75
+          },
+          "weekly_minutes": 600,
+          "idle_minutes": 60,
+          "minutes_after_1700": 0
+        },
+        {
+          "term": "2027_spring",
+          "class_ids": [
+            "11214",
+            "11061",
+            "11062"
+          ],
+          "courses": [
+            "MATH 4651",
+            "MATH 4652",
+            "MATH 4840"
+          ],
+          "units": 9,
+          "week_by_day": {
+            "M": 75,
+            "W": 75,
+            "T": 75,
+            "R": 75,
+            "F": 135
+          },
+          "weekly_minutes": 435,
+          "idle_minutes": 0,
+          "minutes_after_1700": 150
+        }
+      ],
+      "transitions": [
+        {
+          "term": "2026_fall",
+          "day": "T",
+          "a": "11617",
+          "b": "11706",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "T",
+          "a": "11706",
+          "b": "14117",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "R",
+          "a": "11617",
+          "b": "11706",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "R",
+          "a": "11706",
+          "b": "14117",
+          "gap": 15
+        }
+      ],
+      "min_gap": 15,
+      "objectives": {
+        "peak_week_minutes": 600,
+        "peak_day_minutes": 225,
+        "sum_profile_idle": 60,
+        "sum_profile_after_1700": 150
+      }
+    },
+    {
+      "id": "v7",
+      "alternative": "MATH 4720",
+      "assumed_prior": [
+        "MATH 1310",
+        "MATH 1320",
+        "MATH 2310",
+        "MATH 3250",
+        "MATH 3310",
+        "MATH 3351",
+        "MATH 3354"
+      ],
+      "no_matrix_row": [
+        "MATH 4840"
+      ],
+      "assume_proof_background": true,
+      "terms": [
+        {
+          "term": "2026_fall",
+          "class_ids": [
+            "11706",
+            "10700",
+            "11824",
+            "14117"
+          ],
+          "courses": [
+            "MATH 4310",
+            "MATH 4651",
+            "MATH 4770",
+            "MATH 4720"
+          ],
+          "units": 12,
+          "week_by_day": {
+            "T": 150,
+            "R": 150,
+            "M": 150,
+            "W": 150
+          },
+          "weekly_minutes": 600,
+          "idle_minutes": 60,
+          "minutes_after_1700": 0
+        },
+        {
+          "term": "2027_spring",
+          "class_ids": [
+            "10184",
+            "11061",
+            "11062"
+          ],
+          "courses": [
+            "MATH 3340",
+            "MATH 4652",
+            "MATH 4840"
+          ],
+          "units": 9,
+          "week_by_day": {
+            "M": 75,
+            "W": 75,
+            "T": 75,
+            "R": 75,
+            "F": 135
+          },
+          "weekly_minutes": 435,
+          "idle_minutes": 0,
+          "minutes_after_1700": 0
+        }
+      ],
+      "transitions": [
+        {
+          "term": "2026_fall",
+          "day": "T",
+          "a": "11706",
+          "b": "14117",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "R",
+          "a": "11706",
+          "b": "14117",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "M",
+          "a": "10700",
+          "b": "11824",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "W",
+          "a": "10700",
+          "b": "11824",
+          "gap": 15
+        }
+      ],
+      "min_gap": 15,
+      "objectives": {
+        "peak_week_minutes": 600,
+        "peak_day_minutes": 150,
+        "sum_profile_idle": 60,
+        "sum_profile_after_1700": 0
+      }
+    },
+    {
+      "id": "v8",
+      "alternative": "MATH 4720",
+      "assumed_prior": [
+        "MATH 1310",
+        "MATH 1320",
+        "MATH 2310",
+        "MATH 3250",
+        "MATH 3310",
+        "MATH 3351",
+        "MATH 3354"
+      ],
+      "no_matrix_row": [
+        "MATH 4840"
+      ],
+      "assume_proof_background": true,
+      "terms": [
+        {
+          "term": "2026_fall",
+          "class_ids": [
+            "11706",
+            "11824",
+            "14117"
+          ],
+          "courses": [
+            "MATH 4310",
+            "MATH 4770",
+            "MATH 4720"
+          ],
+          "units": 9,
+          "week_by_day": {
+            "T": 150,
+            "R": 150,
+            "M": 75,
+            "W": 75
+          },
+          "weekly_minutes": 450,
+          "idle_minutes": 30,
+          "minutes_after_1700": 0
+        },
+        {
+          "term": "2027_spring",
+          "class_ids": [
+            "10184",
+            "11214",
+            "11061",
+            "11062"
+          ],
+          "courses": [
+            "MATH 3340",
+            "MATH 4651",
+            "MATH 4652",
+            "MATH 4840"
+          ],
+          "units": 12,
+          "week_by_day": {
+            "M": 150,
+            "W": 150,
+            "T": 75,
+            "R": 75,
+            "F": 135
+          },
+          "weekly_minutes": 585,
+          "idle_minutes": 30,
+          "minutes_after_1700": 150
+        }
+      ],
+      "transitions": [
+        {
+          "term": "2026_fall",
+          "day": "T",
+          "a": "11706",
+          "b": "14117",
+          "gap": 15
+        },
+        {
+          "term": "2026_fall",
+          "day": "R",
+          "a": "11706",
+          "b": "14117",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "M",
+          "a": "10184",
+          "b": "11214",
+          "gap": 15
+        },
+        {
+          "term": "2027_spring",
+          "day": "W",
+          "a": "10184",
+          "b": "11214",
+          "gap": 15
+        }
+      ],
+      "min_gap": 15,
+      "objectives": {
+        "peak_week_minutes": 585,
+        "peak_day_minutes": 150,
+        "sum_profile_idle": 60,
+        "sum_profile_after_1700": 150
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "break_minutes": 0,
+      "feasible": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "pareto": [
+        "v3"
+      ]
+    },
+    {
+      "break_minutes": 15,
+      "feasible": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "pareto": [
+        "v3"
+      ]
+    },
+    {
+      "break_minutes": 16,
+      "feasible": [],
+      "pareto": []
+    }
+  ]
+}

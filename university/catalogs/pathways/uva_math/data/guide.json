@@ -1,0 +1,863 @@
+{
+  "policy": {
+    "policy": {
+      "lines": [
+        22,
+        30,
+        32,
+        34
+      ],
+      "major_gpa_course_count": 9,
+      "math_prefix_minimum": 6,
+      "apma_for": {
+        "APMA 2130": "MATH 3250",
+        "APMA 3080": "MATH 3351",
+        "APMA 3100": "MATH 3100",
+        "APMA 3120": "STAT 3120"
+      },
+      "apma_counts_toward_prefix": false,
+      "double_count_other_college_major_max": 2,
+      "interdisciplinary_possible": 3
+    },
+    "dmp": {
+      "status": "optional_track",
+      "application": {
+        "line": 14,
+        "by_year": 3,
+        "by_season": "spring",
+        "declare_and_choose_concentration": true,
+        "recommended_required_courses_done": 2,
+        "letters": 2
+      },
+      "courses": {
+        "lines": [
+          20,
+          34
+        ],
+        "gpa_min": 3.4,
+        "grade_min": "B-",
+        "required": [
+          "MATH 3340",
+          "MATH 4310",
+          "MATH 4651",
+          "MATH 4652",
+          "MATH 4770"
+        ],
+        "one_of": [
+          "MATH 4330",
+          "MATH 4720"
+        ],
+        "additional_electives_min": 2,
+        "elective_level_min": 4000,
+        "research": "MATH 4840",
+        "approved_substitution_possible": true
+      },
+      "thesis": {
+        "line": 40,
+        "year": 4,
+        "terms": [
+          {
+            "season": "fall",
+            "course": "MATH 4900",
+            "units": 3
+          },
+          {
+            "season": "spring",
+            "course": "MATH 4901",
+            "units": 3
+          }
+        ]
+      }
+    },
+    "guide": {
+      "lines": [
+        10,
+        68,
+        70,
+        71,
+        72,
+        74,
+        78,
+        79,
+        127
+      ],
+      "proof_background": {
+        "options": [
+          "MATH 3000",
+          "MATH 3310",
+          "MATH 3354"
+        ],
+        "or_comparable_experience": true,
+        "explicit_flag_partial": true
+      },
+      "preparation": {
+        "recommended_without_proofs": "MATH 3000",
+        "suggested_before": [
+          "MATH 3310",
+          "MATH 3354",
+          "MATH 4000+"
+        ],
+        "with_or_just_after": "MATH 2310",
+        "formal_dependency": false
+      },
+      "advanced_sequence": [
+        "MATH 2315",
+        "MATH 3315"
+      ],
+      "covers_much_of_not_equivalent_to": [
+        "MATH 2310",
+        "MATH 3250",
+        "MATH 3351"
+      ]
+    }
+  },
+  "courses": [
+    {
+      "course": "MATH 3351",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 16,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 86,
+      "edges": [
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 3354",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 17,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 87,
+      "edges": [
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "strongly_recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4040",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 18,
+      "notation": "F",
+      "rotation": [
+        "fall"
+      ],
+      "rule_line": 88,
+      "edges": [
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3100",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": true
+    },
+    {
+      "course": "MATH 4452",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 19,
+      "notation": "TBD",
+      "rotation": [],
+      "rule_line": 89,
+      "edges": [
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4651",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 20,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 90,
+      "edges": [
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "strongly_recommended"
+        }
+      ],
+      "proof_background": true
+    },
+    {
+      "course": "MATH 4652",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 21,
+      "notation": "S",
+      "rotation": [
+        "spring"
+      ],
+      "rule_line": 91,
+      "edges": [
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4660",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 22,
+      "notation": "TBD",
+      "rotation": [],
+      "rule_line": 92,
+      "edges": [
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 5653",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 23,
+      "notation": "F26",
+      "rotation": [
+        "2026_fall"
+      ],
+      "rule_line": 93,
+      "edges": [
+        {
+          "course": "MATH 3351",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 5657",
+      "topic": null,
+      "subject_group": "algebra",
+      "rotation_line": 24,
+      "notation": "TBD",
+      "rotation": [],
+      "rule_line": 94,
+      "edges": [
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 4651",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 4652",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 3100",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 30,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 99,
+      "edges": [
+        {
+          "course": "MATH 1310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 2310",
+          "kind": "strongly_recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 3250",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 31,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 100,
+      "edges": [
+        {
+          "course": "MATH 1310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 3310",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 32,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 101,
+      "edges": [
+        {
+          "course": "MATH 1310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 2310",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 3340",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 33,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 102,
+      "edges": [
+        {
+          "course": "MATH 1310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 2310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3310",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4110",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 34,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 103,
+      "edges": [
+        {
+          "course": "MATH 3100",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3310",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4140",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 35,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": 104,
+      "edges": [
+        {
+          "course": "MATH 3100",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3310",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 4110",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": true
+    },
+    {
+      "course": "MATH 4220",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 36,
+      "notation": "F",
+      "rotation": [
+        "fall"
+      ],
+      "rule_line": 105,
+      "edges": [
+        {
+          "course": "MATH 3250",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4250",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 37,
+      "notation": "S",
+      "rotation": [
+        "spring"
+      ],
+      "rule_line": 106,
+      "edges": [
+        {
+          "course": "MATH 3250",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 4310",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4300",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 38,
+      "notation": "F26/S27",
+      "rotation": [
+        "2026_fall",
+        "2027_spring"
+      ],
+      "rule_line": 107,
+      "edges": [
+        {
+          "course": "MATH 1310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3250",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3310",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4310",
+      "topic": null,
+      "subject_group": "analysis_probability",
+      "rotation_line": 39,
+      "notation": "F",
+      "rotation": [
+        "fall"
+      ],
+      "rule_line": 108,
+      "edges": [
+        {
+          "course": "MATH 3310",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4330",
+      "topic": null,
+      "subject_group": "geometry_topology",
+      "rotation_line": 45,
+      "notation": "S",
+      "rotation": [
+        "spring"
+      ],
+      "rule_line": 113,
+      "edges": [
+        {
+          "course": "MATH 2310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 4310",
+          "kind": "strongly_recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4559",
+      "topic": "topological_data_analysis",
+      "subject_group": "geometry_topology",
+      "rotation_line": 46,
+      "notation": "TBD",
+      "rotation": [],
+      "rule_line": null,
+      "edges": null,
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4720",
+      "topic": null,
+      "subject_group": "geometry_topology",
+      "rotation_line": 47,
+      "notation": "F26",
+      "rotation": [
+        "2026_fall"
+      ],
+      "rule_line": 114,
+      "edges": [
+        {
+          "course": "MATH 2310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3250",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3310",
+          "kind": "strongly_recommended"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4750",
+      "topic": null,
+      "subject_group": "geometry_topology",
+      "rotation_line": 48,
+      "notation": "TBD",
+      "rotation": [],
+      "rule_line": 115,
+      "edges": [
+        {
+          "course": "MATH 2310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4770",
+      "topic": null,
+      "subject_group": "geometry_topology",
+      "rotation_line": 49,
+      "notation": "F",
+      "rotation": [
+        "fall"
+      ],
+      "rule_line": 116,
+      "edges": [
+        {
+          "course": "MATH 2310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 4310",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 5700",
+      "topic": null,
+      "subject_group": "geometry_topology",
+      "rotation_line": 50,
+      "notation": "S",
+      "rotation": [
+        "spring"
+      ],
+      "rule_line": 117,
+      "edges": [
+        {
+          "course": "MATH 2310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 3354",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 2315",
+      "topic": null,
+      "subject_group": "other",
+      "rotation_line": 56,
+      "notation": "F",
+      "rotation": [
+        "fall"
+      ],
+      "rule_line": null,
+      "edges": null,
+      "proof_background": null
+    },
+    {
+      "course": "MATH 3000",
+      "topic": null,
+      "subject_group": "other",
+      "rotation_line": 57,
+      "notation": "FS",
+      "rotation": [
+        "fall",
+        "spring"
+      ],
+      "rule_line": null,
+      "edges": null,
+      "proof_background": null
+    },
+    {
+      "course": "MATH 3315",
+      "topic": null,
+      "subject_group": "other",
+      "rotation_line": 58,
+      "notation": "S",
+      "rotation": [
+        "spring"
+      ],
+      "rule_line": null,
+      "edges": null,
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4559",
+      "topic": "sequence_analysis",
+      "subject_group": "other",
+      "rotation_line": 59,
+      "notation": "TBD",
+      "rotation": [],
+      "rule_line": 122,
+      "edges": [
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 4040",
+          "kind": "recommended"
+        }
+      ],
+      "proof_background": null
+    },
+    {
+      "course": "MATH 4840",
+      "topic": null,
+      "subject_group": "other",
+      "rotation_line": 60,
+      "notation": "S",
+      "rotation": [
+        "spring"
+      ],
+      "rule_line": null,
+      "edges": null,
+      "proof_background": null
+    },
+    {
+      "course": "MATH 5080",
+      "topic": null,
+      "subject_group": "other",
+      "rotation_line": 61,
+      "notation": "S26",
+      "rotation": [
+        "2026_spring"
+      ],
+      "rule_line": 123,
+      "edges": [
+        {
+          "course": "MATH 1310",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 1320",
+          "kind": "prerequisite"
+        },
+        {
+          "course": "MATH 2310",
+          "kind": "recommended"
+        },
+        {
+          "course": "MATH 3351",
+          "kind": "prerequisite"
+        }
+      ],
+      "proof_background": true
+    },
+    {
+      "course": "MATH 5559",
+      "topic": null,
+      "subject_group": "other",
+      "rotation_line": 62,
+      "notation": "TBD",
+      "rotation": [],
+      "rule_line": null,
+      "edges": null,
+      "proof_background": null
+    }
+  ]
+}

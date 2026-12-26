@@ -1,0 +1,1244 @@
+{
+  "schema": "program-reach-41-v11",
+  "directory": {
+    "primary": 4332,
+    "expanded_unit": 4178,
+    "no_link_in_scope": 167,
+    "evidence_without_sample": 2787,
+    "mixing_caveats": {
+      "emory_route_not_independent_major": 1,
+      "georgetown_ids_with_only_flagged_pages": 4,
+      "tufts_index_only": 0
+    }
+  },
+  "summary": {
+    "evidence": {
+      "checked_schools": 41,
+      "positive_schools": 41,
+      "program_ids": 4165
+    },
+    "named_list": {
+      "checked_schools": 35,
+      "positive_schools": 34,
+      "program_ids": 2966
+    },
+    "sample": {
+      "checked_schools": 35,
+      "positive_schools": 28,
+      "program_ids": 1378
+    },
+    "sample_with_year_code": {
+      "checked_schools": 35,
+      "positive_schools": 26,
+      "program_ids": 1032
+    },
+    "sample_with_four_year_codes": {
+      "checked_schools": 35,
+      "positive_schools": 21,
+      "program_ids": 586
+    }
+  },
+  "schools": [
+    {
+      "school_id": "mit.edu",
+      "primary": 55,
+      "expanded_unit": 49,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 55,
+        "named_list": 55,
+        "sample": null,
+        "sample_with_year_code": null,
+        "sample_with_four_year_codes": null,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 55
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "requirements/mit-data"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "princeton.edu",
+      "primary": 38,
+      "expanded_unit": 6,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "departments",
+        "princeton"
+      ],
+      "counts": {
+        "evidence": 38,
+        "named_list": 36,
+        "sample": 4,
+        "sample_with_year_code": 4,
+        "sample_with_four_year_codes": 2,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 34
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "2026-27 planned",
+          "artifact": "university/catalogs/pathways/departments/data.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/princeton/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "harvard.edu",
+      "primary": 50,
+      "expanded_unit": 50,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "departments",
+        "harvard"
+      ],
+      "counts": {
+        "evidence": 50,
+        "named_list": 50,
+        "sample": 1,
+        "sample_with_year_code": 1,
+        "sample_with_four_year_codes": 1,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 49
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "Fall 2021 requirements",
+          "artifact": "university/catalogs/pathways/departments/data.json"
+        },
+        {
+          "period": "2026-27",
+          "artifact": "university/catalogs/pathways/harvard/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "yale.edu",
+      "primary": 81,
+      "expanded_unit": 81,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 81,
+        "named_list": 0,
+        "sample": 0,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 81
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "caltech.edu",
+      "primary": 26,
+      "expanded_unit": 25,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 26,
+        "named_list": null,
+        "sample": 21,
+        "sample_with_year_code": 21,
+        "sample_with_four_year_codes": 3,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 5
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "pathways/data/caltech.edu"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "stanford.edu",
+      "primary": 67,
+      "expanded_unit": 67,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "additional"
+      ],
+      "counts": {
+        "evidence": 67,
+        "named_list": 67,
+        "sample": null,
+        "sample_with_year_code": null,
+        "sample_with_four_year_codes": null,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 67
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "pathways/stanford/data"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "upenn.edu",
+      "primary": 212,
+      "expanded_unit": 197,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial",
+        "wharton",
+        "penn"
+      ],
+      "counts": {
+        "evidence": 211,
+        "named_list": 184,
+        "sample": 43,
+        "sample_with_year_code": 43,
+        "sample_with_four_year_codes": 14,
+        "no_link_in_scope": 1,
+        "evidence_without_sample": 168
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "supplements": [
+        {
+          "period": "undated + selected 2026-27 rules",
+          "artifact": "university/catalogs/pathways/wharton/data/coverage.json"
+        },
+        {
+          "period": "Fall 2026",
+          "artifact": "university/catalogs/pathways/wharton_sections/data/coverage.json"
+        },
+        {
+          "period": "Spring 2027",
+          "artifact": "university/catalogs/pathways/wharton_sections/data/coverage.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/penn/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "duke.edu",
+      "primary": 56,
+      "expanded_unit": 42,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "departments",
+        "duke"
+      ],
+      "counts": {
+        "evidence": 56,
+        "named_list": 46,
+        "sample": 6,
+        "sample_with_year_code": 6,
+        "sample_with_four_year_codes": 6,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 50
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "Fall 2026",
+          "artifact": "university/catalogs/pathways/departments/data.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/duke/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "jhu.edu",
+      "primary": 89,
+      "expanded_unit": 89,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 89,
+        "named_list": 71,
+        "sample": 68,
+        "sample_with_year_code": 66,
+        "sample_with_four_year_codes": 32,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 21
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "northwestern.edu",
+      "primary": 82,
+      "expanded_unit": 82,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 82,
+        "named_list": 76,
+        "sample": 0,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 82
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "uchicago.edu",
+      "primary": 58,
+      "expanded_unit": 58,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "chicago",
+        "hydepark"
+      ],
+      "counts": {
+        "evidence": 58,
+        "named_list": 22,
+        "sample": 13,
+        "sample_with_year_code": 11,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 45
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "Summer 2026",
+          "artifact": "university/catalogs/pathways/chicago/data/coverage.json"
+        },
+        {
+          "period": "Autumn 2026",
+          "artifact": "university/catalogs/pathways/chicago/data/coverage.json"
+        },
+        {
+          "period": "Winter 2027",
+          "artifact": "university/catalogs/pathways/chicago/data/coverage.json"
+        },
+        {
+          "period": "Spring 2027",
+          "artifact": "university/catalogs/pathways/chicago/data/coverage.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/hydepark/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "columbia.edu",
+      "primary": 182,
+      "expanded_unit": 182,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 182,
+        "named_list": 131,
+        "sample": 0,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 182
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "dartmouth.edu",
+      "primary": 53,
+      "expanded_unit": 49,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 53,
+        "named_list": null,
+        "sample": null,
+        "sample_with_year_code": null,
+        "sample_with_four_year_codes": null,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 53
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "pathways/data/dartmouth.edu"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "cmu.edu",
+      "primary": 75,
+      "expanded_unit": 75,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 58,
+        "named_list": 54,
+        "sample": 17,
+        "sample_with_year_code": 15,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 17,
+        "evidence_without_sample": 41
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "pathways/branches/data/cmu.edu"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "cornell.edu",
+      "primary": 91,
+      "expanded_unit": 91,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "engineering",
+        "cornell"
+      ],
+      "counts": {
+        "evidence": 90,
+        "named_list": 82,
+        "sample": 16,
+        "sample_with_year_code": 2,
+        "sample_with_four_year_codes": 2,
+        "no_link_in_scope": 1,
+        "evidence_without_sample": 74
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "entry-fall-2026",
+          "artifact": "university/catalogs/pathways/engineering/data/coverage.json"
+        },
+        {
+          "period": "2026-27_index_mixed_or_undated_programs",
+          "artifact": "university/catalogs/pathways/cornell/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "brown.edu",
+      "primary": 89,
+      "expanded_unit": 80,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 89,
+        "named_list": 80,
+        "sample": 0,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 89
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "rice.edu",
+      "primary": 116,
+      "expanded_unit": 116,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 116,
+        "named_list": 116,
+        "sample": 2,
+        "sample_with_year_code": 1,
+        "sample_with_four_year_codes": 1,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 114
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "vanderbilt.edu",
+      "primary": 69,
+      "expanded_unit": 46,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "engineering",
+        "vanderbilt"
+      ],
+      "counts": {
+        "evidence": 54,
+        "named_list": 52,
+        "sample": 9,
+        "sample_with_year_code": 9,
+        "sample_with_four_year_codes": 9,
+        "no_link_in_scope": 15,
+        "evidence_without_sample": 45
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "2026-2027",
+          "artifact": "university/catalogs/pathways/engineering/data/coverage.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/vanderbilt/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "wustl.edu",
+      "primary": 118,
+      "expanded_unit": 118,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 118,
+        "named_list": 99,
+        "sample": 0,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 118
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "berkeley.edu",
+      "primary": 109,
+      "expanded_unit": 109,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "additional"
+      ],
+      "counts": {
+        "evidence": 107,
+        "named_list": null,
+        "sample": 13,
+        "sample_with_year_code": 12,
+        "sample_with_four_year_codes": 6,
+        "no_link_in_scope": 2,
+        "evidence_without_sample": 94
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "pathways/discovery/data"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "ucla.edu",
+      "primary": 143,
+      "expanded_unit": 143,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "additional",
+        "tassels",
+        "westwood"
+      ],
+      "counts": {
+        "evidence": 142,
+        "named_list": 137,
+        "sample": 46,
+        "sample_with_year_code": 46,
+        "sample_with_four_year_codes": 16,
+        "no_link_in_scope": 1,
+        "evidence_without_sample": 96
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "pathways/samueli/data"
+      ],
+      "supplements": [
+        {
+          "period": "Fall 2024",
+          "artifact": "university/catalogs/pathways/tassels/data/coverage.json"
+        },
+        {
+          "period": "2026-27",
+          "artifact": "university/catalogs/pathways/westwood/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "nd.edu",
+      "primary": 67,
+      "expanded_unit": 67,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 67,
+        "named_list": 41,
+        "sample": 18,
+        "sample_with_year_code": 16,
+        "sample_with_four_year_codes": 8,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 49
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "emory.edu",
+      "primary": 104,
+      "expanded_unit": 104,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "transitions",
+        "emory"
+      ],
+      "counts": {
+        "evidence": 78,
+        "named_list": 67,
+        "sample": null,
+        "sample_with_year_code": null,
+        "sample_with_four_year_codes": null,
+        "no_link_in_scope": 26,
+        "evidence_without_sample": 78
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "2026-02-handbook",
+          "artifact": "university/catalogs/pathways/transitions/crosswalk.json"
+        },
+        {
+          "period": "2026-27",
+          "artifact": "university/catalogs/pathways/emory/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "georgetown.edu",
+      "primary": 67,
+      "expanded_unit": 67,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "georgetown"
+      ],
+      "counts": {
+        "evidence": 65,
+        "named_list": 61,
+        "sample": 4,
+        "sample_with_year_code": 3,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 2,
+        "evidence_without_sample": 61
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "2026-27",
+          "artifact": "university/catalogs/pathways/georgetown/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "umich.edu",
+      "primary": 128,
+      "expanded_unit": 128,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "michigan",
+        "annarbor",
+        "lsa"
+      ],
+      "counts": {
+        "evidence": 90,
+        "named_list": 78,
+        "sample": 19,
+        "sample_with_year_code": 1,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 38,
+        "evidence_without_sample": 71
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "undated_examples_and_2025-26_bulletin",
+          "artifact": "university/catalogs/pathways/michigan/plans.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/annarbor/coverage.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/lsa/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "virginia.edu",
+      "primary": 87,
+      "expanded_unit": 72,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "departments",
+        "virginia",
+        "uva_education",
+        "uva_engineering",
+        "uva_chemical",
+        "uva_architecture",
+        "uva_math"
+      ],
+      "counts": {
+        "evidence": 87,
+        "named_list": 72,
+        "sample": 26,
+        "sample_with_year_code": 19,
+        "sample_with_four_year_codes": 11,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 61
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "undated_and_2024-08-01",
+          "artifact": "university/catalogs/pathways/departments/data.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/virginia/data/coverage.json"
+        },
+        {
+          "period": "undated_and_2026_27_transfer",
+          "artifact": "university/catalogs/pathways/uva_education/data/coverage.json"
+        },
+        {
+          "period": "mixed_2023_undated_2029_2030",
+          "artifact": "university/catalogs/pathways/uva_engineering/data/coverage.json"
+        },
+        {
+          "period": "undated_and_2023_11",
+          "artifact": "university/catalogs/pathways/uva_chemical/data/coverage.json"
+        },
+        {
+          "period": "undated_and_historical",
+          "artifact": "university/catalogs/pathways/uva_architecture/data/coverage.json"
+        },
+        {
+          "period": "fall_2026_and_spring_2027",
+          "artifact": "university/catalogs/pathways/uva_math/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "unc.edu",
+      "primary": 96,
+      "expanded_unit": 83,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 96,
+        "named_list": 94,
+        "sample": 42,
+        "sample_with_year_code": 42,
+        "sample_with_four_year_codes": 22,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 54
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "usc.edu",
+      "primary": 207,
+      "expanded_unit": 207,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "viterbi",
+        "viterbi26",
+        "dornsife",
+        "marshall",
+        "drama",
+        "thornton"
+      ],
+      "counts": {
+        "evidence": 161,
+        "named_list": 32,
+        "sample": 146,
+        "sample_with_year_code": 146,
+        "sample_with_four_year_codes": 92,
+        "no_link_in_scope": 46,
+        "evidence_without_sample": 15
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "2025-26",
+          "artifact": "university/catalogs/pathways/viterbi/data/coverage.json"
+        },
+        {
+          "period": "2026-06-sheets",
+          "artifact": "university/catalogs/pathways/viterbi26/README.md"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/dornsife/data/coverage.json"
+        },
+        {
+          "period": "multiple_cohorts",
+          "artifact": "university/catalogs/pathways/marshall/data/coverage.json"
+        },
+        {
+          "period": "undated",
+          "artifact": "university/catalogs/pathways/drama/data/coverage.json"
+        },
+        {
+          "period": "2026-27_and_2025-26_organ",
+          "artifact": "university/catalogs/pathways/thornton/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "gatech.edu",
+      "primary": 43,
+      "expanded_unit": 43,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial",
+        "transitions"
+      ],
+      "counts": {
+        "evidence": 42,
+        "named_list": 42,
+        "sample": 0,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 1,
+        "evidence_without_sample": 42
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "pathways/branches/data/gatech.edu"
+      ],
+      "supplements": [
+        {
+          "period": "2026-27-and-undated",
+          "artifact": "university/catalogs/pathways/transitions/crosswalk.json"
+        }
+      ]
+    },
+    {
+      "school_id": "ucsd.edu",
+      "primary": 165,
+      "expanded_unit": 165,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 164,
+        "named_list": null,
+        "sample": null,
+        "sample_with_year_code": null,
+        "sample_with_four_year_codes": null,
+        "no_link_in_scope": 1,
+        "evidence_without_sample": 164
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "pathways/data/ucsd.edu"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "bc.edu",
+      "primary": 55,
+      "expanded_unit": 55,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "additional"
+      ],
+      "counts": {
+        "evidence": 55,
+        "named_list": null,
+        "sample": 5,
+        "sample_with_year_code": 5,
+        "sample_with_four_year_codes": 3,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 50
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "pathways/boston/data"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "nyu.edu",
+      "primary": 175,
+      "expanded_unit": 175,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 175,
+        "named_list": 174,
+        "sample": 175,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 0
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "tufts.edu",
+      "primary": 83,
+      "expanded_unit": 83,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "engineering",
+        "tufts"
+      ],
+      "counts": {
+        "evidence": 83,
+        "named_list": 64,
+        "sample": 3,
+        "sample_with_year_code": 3,
+        "sample_with_four_year_codes": 2,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 80
+      },
+      "directory_term": null,
+      "prior_sources": [],
+      "supplements": [
+        {
+          "period": "class-of-2026-to-2030",
+          "artifact": "university/catalogs/pathways/engineering/data/coverage.json"
+        },
+        {
+          "period": "mixed_editions",
+          "artifact": "university/catalogs/pathways/tufts/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "bu.edu",
+      "primary": 202,
+      "expanded_unit": 199,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "additional"
+      ],
+      "counts": {
+        "evidence": 202,
+        "named_list": null,
+        "sample": null,
+        "sample_with_year_code": null,
+        "sample_with_four_year_codes": null,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 202
+      },
+      "directory_term": null,
+      "prior_sources": [
+        "pathways/data/bu.edu"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "utexas.edu",
+      "primary": 144,
+      "expanded_unit": 127,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 141,
+        "named_list": 141,
+        "sample": 140,
+        "sample_with_year_code": 140,
+        "sample_with_four_year_codes": 103,
+        "no_link_in_scope": 3,
+        "evidence_without_sample": 1
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "pathways/branches/data/utexas.edu"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "ucdavis.edu",
+      "primary": 125,
+      "expanded_unit": 125,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 125,
+        "named_list": 118,
+        "sample": 1,
+        "sample_with_year_code": 1,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 124
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "uci.edu",
+      "primary": 86,
+      "expanded_unit": 86,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 85,
+        "named_list": 83,
+        "sample": 45,
+        "sample_with_year_code": 42,
+        "sample_with_four_year_codes": 29,
+        "no_link_in_scope": 1,
+        "evidence_without_sample": 40
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "ufl.edu",
+      "primary": 160,
+      "expanded_unit": 159,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 160,
+        "named_list": 91,
+        "sample": 112,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 48
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "illinois.edu",
+      "primary": 194,
+      "expanded_unit": 193,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial",
+        "grainger",
+        "illinois"
+      ],
+      "counts": {
+        "evidence": 182,
+        "named_list": 173,
+        "sample": 178,
+        "sample_with_year_code": 176,
+        "sample_with_four_year_codes": 124,
+        "no_link_in_scope": 12,
+        "evidence_without_sample": 4
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "supplements": [
+        {
+          "period": "mixed catalog years through 2025-26 and undated",
+          "artifact": "university/catalogs/pathways/grainger/data/coverage.json"
+        },
+        {
+          "period": "2026-2027",
+          "artifact": "university/catalogs/pathways/illinois/data/coverage.json"
+        }
+      ]
+    },
+    {
+      "school_id": "wisc.edu",
+      "primary": 223,
+      "expanded_unit": 223,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 223,
+        "named_list": 217,
+        "sample": 205,
+        "sample_with_year_code": 201,
+        "sample_with_four_year_codes": 100,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 18
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "plans"
+      ],
+      "supplements": []
+    },
+    {
+      "school_id": "wfu.edu",
+      "primary": 62,
+      "expanded_unit": 62,
+      "modeled_programs": null,
+      "tested_programs": null,
+      "layers": [
+        "initial"
+      ],
+      "counts": {
+        "evidence": 62,
+        "named_list": 60,
+        "sample": 0,
+        "sample_with_year_code": 0,
+        "sample_with_four_year_codes": 0,
+        "no_link_in_scope": 0,
+        "evidence_without_sample": 62
+      },
+      "directory_term": "2026–27",
+      "prior_sources": [
+        "requirements/leaf/programs",
+        "requirements/leaf/grids"
+      ],
+      "supplements": []
+    }
+  ]
+}

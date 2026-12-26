@@ -2,6 +2,14 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第十二个恢复点
+
+未完成。工作台 `abddf4a3ae94f1ee5831f45d8b35507ef5cbbc6e` 已核对远端。真实需求、席位与资格尚未齐备。
+
+- `python -m university.directory --out output/research/directory-v11` 重建 4,332 行目录和 12,310 行培养依据。Virginia 此次新增 23 个关联、13 个样表、3 个同表四年 ID。目录 ID 与去重学生不能混用。UT Austin、Virginia 及 Chicago 这批 31 项测试通过。
+- `python -m pytest -q university/policies/test_austin.py university/policies/test_austin_notes.py` 检查[打印版](university/policies/AUSTIN_PRINT.md)和[学段与合班候选](university/policies/AUSTIN_NOTES.md)。有合法版本时同时设置两个环境变量即可逐班核对。下一步对已知房间和教学标签作有日期的重叠检查。当前不提供实时教学供给承诺。
+- [逐人不退化试验](university/berkeley/no_regress.json) 使用本机 `output/dec26/guard-01` 断点，先检查代码和输入哈希。后续发布独立验证入口。
+
 ## 12 月 26 日第十一个恢复点
 
 未完成。上一批研究证据与个人保护协议写入 `0a41e36470b8acca79b1e30ea077bfff6d8d5343`。统一台账重建与核对均为 42,262 行，其中正式留出未核验仍有 902 项。

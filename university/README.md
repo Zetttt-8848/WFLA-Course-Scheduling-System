@@ -210,3 +210,11 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 ### 逐人复盘讨论班撤销
 
 [本机工作台](web/README.md)的「撤班复盘」覆盖 Berkeley 的 3,114 个公开课表仿真事件。切换同修比例、跨楼间隔、容量口径、取消班号和恢复目标，查看六种处理、被波及者、名额成本及个人课表。只读复盘和当前工作区分开，正式验收结果不受影响。
+
+### 目录第十一版与逐班占用风险
+
+[第十一版专业对照](catalogs/pathways/reach11/)保持同一批目录 ID。4,332 项中 4,165 项有关联资料，1,378 项有样表，586 项有同一张表连续四个年级的课号。167 项尚未关联，另有 2,787 项已关联但暂缺样表。培养图上的年级标签不能直接推断学生的在读年级。
+
+`python -m university.directory --out output/research/directory-v11` 重建 41 校逐项表、12,310 条证据及来源。Virginia 的[建筑](catalogs/pathways/uva_architecture/)、[数学两季班表](catalogs/pathways/uva_math/)和[助教安排](census/faculty_detail/extension/virginia_assistance.md)分别保留适用范围。另列 [Chicago 预注册](census/faculty_detail/extension/chicago_entry.md)。
+
+UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本科编号。用于判断跨层级共享占用的所有 11,659 个独立注册号按页复核。结合[日期区间和联上备注](policies/AUSTIN_NOTES.md)保留 4,104 对候选共用课段，不直接合并选课权、师资或容量。原打印版用于复现，后续实时变化和审批未确认。
