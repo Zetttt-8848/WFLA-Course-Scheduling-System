@@ -1,0 +1,1876 @@
+{
+  "version": "chicago-college-2026-v1",
+  "school_id": "uchicago.edu",
+  "accessed": "2026-12-26",
+  "term": "mixed_editions",
+  "status": "real_partial_reference_only",
+  "source": "https://college.uchicago.edu/academics/programs-study",
+  "files": {
+    "menu.json": "963b6874275782b40b30a3131c8ff70738e08e750a4859a8002cb751e9fa0be4",
+    "fields.jsonl": "d0b7504a60bc51d5952ac9891fc629200de1f700a1ee23310c4c427090cd576d",
+    "sources.json": "b0448dde9dd6ecf69b372e8a8f610fe1eba1b3b271bed21044e6ad5c4c0067d3"
+  },
+  "directory_sha256": "475321db55806ea5d7202b7a84e1d2ac77093a366f3f2cfec1d4d557917dfd6e",
+  "summary": {
+    "directory_ids": 58,
+    "page_reported": [
+      69,
+      68
+    ],
+    "menu_rows": 82,
+    "menu_tags": {
+      "Major": 56,
+      "Minor": 53,
+      "Interdisciplinary": 4,
+      "Joint Degree": 16
+    },
+    "menu_links": {
+      "exact": 53,
+      "name_alias": 2,
+      "nested_option": 2
+    },
+    "menu_major_titles_without_old_id": [
+      "Geographic Information Science"
+    ],
+    "source_windows": 48,
+    "indexed_pages": 47,
+    "program_specific_windows": 46,
+    "selector_only": [
+      "Applied Mathematics",
+      "Cognitive Science"
+    ],
+    "ids_with_advising": 20,
+    "reviewed_program_fragments": 20,
+    "projected_rows": 1077,
+    "direct_course_labels": 244,
+    "distinct_program_ids": {
+      "evidence": 58,
+      "named_list": 21,
+      "sample": 13,
+      "sample_with_year_code": 11,
+      "sample_with_four_year_codes": 0
+    },
+    "templates": 19,
+    "guidance_only": 7,
+    "first_quarter": 16,
+    "first_quarter_with_major": 9,
+    "possible_major_links": 13,
+    "first_quarter_slots": 55,
+    "first_quarter_distinct_codes": 32,
+    "load_only_examples": 0,
+    "joined_sections": 5,
+    "lab_row_occurrences": 25,
+    "climate_four_row_choices": {
+      "science": 210,
+      "policy": 5985,
+      "finance": 126
+    }
+  },
+  "field_columns": [
+    "line",
+    "direct_labels",
+    "range_starts_and_ends",
+    "mentions",
+    "course_count_mentions",
+    "unit_mentions"
+  ],
+  "review_lines": {
+    "First-quarter guidance": {
+      "Political Science": [
+        21
+      ],
+      "History": [
+        21
+      ],
+      "Sociology": [
+        21
+      ],
+      "Chemistry": [
+        36
+      ],
+      "Physics": [
+        36
+      ],
+      "Molecular Engineering": [
+        36
+      ],
+      "Mathematics": [
+        37
+      ],
+      "Computer Science": [
+        37,
+        38,
+        56
+      ],
+      "Statistics": [
+        38
+      ],
+      "Biological Sciences": [
+        39,
+        49,
+        50
+      ],
+      "Economics": [
+        55
+      ],
+      "Data Science": [
+        57
+      ]
+    },
+    "Physical and biological core": {
+      "Astrophysics": [
+        28
+      ],
+      "Biological Chemistry": [
+        29,
+        46
+      ],
+      "Biological Sciences": [
+        30,
+        47
+      ],
+      "Chemistry": [
+        31
+      ],
+      "Climate and Sustainable Growth": [
+        32,
+        48
+      ],
+      "Computational and Applied Mathematics": [
+        33
+      ],
+      "Computer Science": [
+        34
+      ],
+      "Environmental Science": [
+        35,
+        49
+      ],
+      "Geophysical Sciences": [
+        36,
+        50
+      ],
+      "History, Philosophy, and Social Studies of Science and Medicine": [
+        37
+      ],
+      "Mathematics": [
+        38
+      ],
+      "Molecular Engineering": [
+        39,
+        51
+      ],
+      "Neuroscience": [
+        40,
+        52
+      ],
+      "Physics": [
+        41
+      ]
+    }
+  },
+  "guidance": {
+    "Physical and biological core": {
+      "physical_science_review": [
+        27,
+        41
+      ],
+      "biology_review": [
+        45,
+        53
+      ],
+      "biology_min": 2,
+      "biology_min_units": 200,
+      "biology_year_one": {
+        "line": 54,
+        "typical": "Winter",
+        "advanced": "Autumn"
+      }
+    },
+    "First-quarter guidance": {
+      "humanities": {
+        "line": 17,
+        "first_quarter": true,
+        "summer_transfer_exception": true
+      },
+      "physical_science": {
+        "lines": [
+          37,
+          38
+        ],
+        "sequence": [
+          "General Chemistry",
+          "Physics"
+        ],
+        "required_not_necessarily_in_year_1": [
+          "Mathematics",
+          "Computer Science BS"
+        ],
+        "not_prescribed": [
+          "Computer Science BA",
+          "Statistics"
+        ]
+      },
+      "BIOS 10602": {
+        "line": 47,
+        "placement": "MATH 15300"
+      },
+      "biology": {
+        "lines": [
+          49,
+          50
+        ],
+        "audience": [
+          "Biological Sciences",
+          "pre_health"
+        ],
+        "advanced_autumn": {
+          "code": "BIOS 20234",
+          "ap_biology": [
+            4,
+            5
+          ],
+          "chemistry_additional": true,
+          "other_requirements_review": true
+        },
+        "typical_winter_choices": [
+          "BIOS 20153",
+          "BIOS 20170"
+        ]
+      },
+      "ECON 20000": {
+        "line": 55,
+        "term": "Autumn 2026",
+        "incoming_transfer_only": true,
+        "math_background_review": true
+      },
+      "CMSC 14100": {
+        "line": 56,
+        "any": [
+          {
+            "placement": "MATH 15100"
+          },
+          {
+            "completed": "MATH 13100"
+          }
+        ],
+        "new_coder_first_quarter_advised_load": 3
+      },
+      "DATA 11800": {
+        "line": 57,
+        "new_coder_first_quarter_advised_load": 3,
+        "deferral_option": true
+      }
+    }
+  },
+  "conditions": {
+    "Anthropology": {
+      "lines": [
+        15,
+        27
+      ],
+      "courses": 12,
+      "units": 1200,
+      "theory": "ANTH 21107",
+      "methods_any": [
+        "ANTH 21420",
+        "ANTH 28400",
+        "ANTH 29500"
+      ],
+      "approved_alternative_possible": true,
+      "other_required_any": [
+        "ANTH 10100",
+        "regular_200_level"
+      ],
+      "requirements_advised_by_year": 3,
+      "anthropology_electives": 7,
+      "additional_electives": 2
+    },
+    "Archaeology": {
+      "lines": [
+        15,
+        21
+      ],
+      "reported_foundations": [
+        "intro",
+        "theory",
+        "data_sets",
+        "world"
+      ],
+      "shared_major_minor": true,
+      "year": "Fall 2025"
+    },
+    "Biological Sciences": {
+      "lines": [
+        10,
+        16
+      ],
+      "bs_beyond_ba_upper_level": 3,
+      "research": "BIOS 28900",
+      "biology_research_honors_alternative": {
+        "code": "BIOS 00296",
+        "quarters": 2
+      }
+    },
+    "Comparative Human Development": {
+      "lines": [
+        14,
+        15
+      ],
+      "applies": "honors_only",
+      "major_gpa_min": 3.5,
+      "gpa_min": 3.25,
+      "honors_paper": true,
+      "required": [
+        [
+          3,
+          "Spring",
+          "CHDV 29800"
+        ],
+        [
+          4,
+          "Autumn",
+          "CHDV 29900"
+        ]
+      ]
+    },
+    "Computational and Applied Mathematics": {
+      "lines": [
+        18,
+        23
+      ],
+      "related_computational_electives": 3,
+      "excluded_sequence": "ECON 20000",
+      "approval_review": true
+    },
+    "Creative Writing": {
+      "lines": [
+        17,
+        18
+      ],
+      "standard_courses": 11,
+      "intensive_courses": 14,
+      "intensive_thesis_year": 4,
+      "intensive_required_for_honors": true,
+      "legacy_option_if_entered_through": "2025-26"
+    },
+    "English Language and Literature": {
+      "lines": [
+        18,
+        20
+      ],
+      "standard_courses": 12,
+      "intensive_courses": 14,
+      "from_entry": "2025-26",
+      "older_students_opt_in": true
+    },
+    "Fundamentals: Issues and Texts": {
+      "lines": [
+        23,
+        30
+      ],
+      "courses": 13,
+      "units": 1500,
+      "junior_paper": "FNDL 29901",
+      "senior_exam": "FNDL 29902"
+    },
+    "Gender and Sexuality Studies": {
+      "lines": [
+        15,
+        49
+      ],
+      "later_version_option_entries": [
+        2023,
+        2024,
+        2025
+      ],
+      "by_entry": [
+        {
+          "entries": [
+            2023,
+            2024
+          ],
+          "courses": 13,
+          "lines": [
+            20,
+            28
+          ]
+        },
+        {
+          "entries": [
+            2025
+          ],
+          "courses": 11,
+          "lines": [
+            30,
+            38
+          ]
+        },
+        {
+          "entries": [
+            2026
+          ],
+          "courses": 11,
+          "lines": [
+            40,
+            49
+          ],
+          "required": [
+            "GNSE 19501",
+            "GNSE 29501"
+          ],
+          "first_by_year": 3,
+          "prior": {
+            "GNSE 29501": [
+              "GNSE 19501"
+            ]
+          },
+          "capstone_typical_years": [
+            3,
+            4
+          ],
+          "distribution": [
+            "non_western",
+            "historical"
+          ],
+          "electives": 7,
+          "optional_two_elective_bundle": [
+            "GNSE 29800",
+            "GNSE 29900"
+          ],
+          "pass_fail_electives_max": 1
+        }
+      ]
+    },
+    "Global Studies": {
+      "lines": [
+        9,
+        32
+      ],
+      "intro_sequence": [
+        "GLST 23101",
+        "GLST 23102"
+      ],
+      "methods": 1,
+      "within_one_track": 4,
+      "electives": 3,
+      "other_requirements_review": true,
+      "published_totals_by_block": [
+        [
+          18,
+          25,
+          1200
+        ],
+        [
+          26,
+          32,
+          1000
+        ]
+      ]
+    },
+    "Human Rights": {
+      "lines": [
+        77,
+        83
+      ],
+      "published_courses": 12,
+      "published_credits": 1100,
+      "electives": 6,
+      "within_stream": 4,
+      "workshop_quarters": 2,
+      "sample_workshop_not_split": true
+    },
+    "Philosophy": {
+      "lines": [
+        14,
+        32
+      ],
+      "standard_min": 10,
+      "intensive": 13,
+      "standard_history_pick": 2,
+      "standard_history_options": [
+        25000,
+        26000,
+        27000
+      ],
+      "standard_logic": 20100,
+      "standard_fields_allowed": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "standard_extra": 4
+    },
+    "Psychology": {
+      "lines": [
+        16,
+        18
+      ],
+      "required": "PSYC 20200",
+      "by_year": 3,
+      "order_advisory": true,
+      "statistics_any": [
+        "PSYC 20250",
+        "STAT 22000"
+      ],
+      "stat_ap_exclusion_from_class": 2019,
+      "ap_substitution_review": true
+    },
+    "Public Policy": {
+      "lines": [
+        49,
+        53
+      ],
+      "graded": true,
+      "typical_calculus_pairs": [
+        [
+          "MATH 13100",
+          "MATH 13200"
+        ],
+        [
+          "MATH 15100",
+          "MATH 15200"
+        ]
+      ],
+      "statistics_any": [
+        "STAT 22000",
+        "STAT 23400"
+      ],
+      "new_statistics_option": "PBPL 21000",
+      "planned_from": "Spring 2027"
+    },
+    "Race, Diaspora, and Indigeneity": {
+      "lines": [
+        23,
+        27
+      ],
+      "courses": 13,
+      "critical": 3,
+      "foundational_areas": 4,
+      "electives": 4,
+      "project_related": 2
+    },
+    "Sociology": {
+      "line": 24,
+      "advised_stages": [
+        [
+          "introduction"
+        ],
+        [
+          "theory",
+          "quantitative",
+          "qualitative"
+        ],
+        [
+          "logic"
+        ],
+        [
+          "ba_project"
+        ]
+      ],
+      "electives_any_stage": 4,
+      "no_double_count": true
+    },
+    "South Asian Languages and Civilizations": {
+      "lines": [
+        14,
+        30
+      ],
+      "language_courses": 3,
+      "other_courses": 6,
+      "total_units": 1100,
+      "civilization_pairs": [
+        [
+          "SALC 20100",
+          "SALC 20200"
+        ],
+        [
+          "SOSC 23004",
+          "SOSC 23005"
+        ]
+      ],
+      "language_level_min": 2,
+      "civilization_sequence_core_overlap": false,
+      "external_or_exam_language_credit": false
+    },
+    "Theater and Performance Studies": {
+      "lines": [
+        155,
+        168
+      ],
+      "units": 1300,
+      "electives": 11,
+      "year_4": [
+        "TAPS 29801",
+        "TAPS 29802"
+      ]
+    },
+    "Visual Arts": {
+      "lines": [
+        16,
+        23
+      ],
+      "courses": 12,
+      "intro_any": [
+        "ARTV 10100",
+        "ARTV 10200",
+        "ARTV 10300"
+      ],
+      "studio": 6,
+      "electives": 2,
+      "art_history": 1,
+      "studio_project": 2
+    },
+    "Climate and Sustainable Growth": {
+      "lines": [
+        280,
+        372
+      ],
+      "tracks": {
+        "science_communication": {
+          "title_only": true,
+          "required_line": 288,
+          "pick": 3,
+          "rows": [
+            292,
+            297
+          ]
+        },
+        "science": {
+          "pick": 4,
+          "rows": [
+            301,
+            310
+          ],
+          "review_meng_prerequisites": true
+        },
+        "policy": {
+          "pick": 4,
+          "clusters": [
+            [
+              319,
+              323
+            ],
+            [
+              326,
+              332
+            ],
+            [
+              335,
+              343
+            ]
+          ],
+          "free_mix": true
+        },
+        "finance": {
+          "picks": [
+            1,
+            1,
+            2
+          ],
+          "blocks": [
+            [
+              348,
+              350
+            ],
+            [
+              352,
+              354
+            ],
+            [
+              356,
+              362
+            ]
+          ]
+        }
+      },
+      "capstone_typical_year": 4,
+      "seminar": "Autumn",
+      "project_through": "Spring",
+      "september_term_separate": true
+    }
+  },
+  "examples": [
+    {
+      "id": "hydepark-autumn-78",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/3996d92aaaac1005c52b",
+        "uchicago.edu/p/425ceb78d5c2b6d6343b"
+      ],
+      "potential_majors": [
+        "Economics",
+        "Public Policy"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 78,
+              "kind": "code",
+              "codes": [
+                "HUMA 12300"
+              ],
+              "units": null
+            },
+            {
+              "line": 79,
+              "kind": "code",
+              "codes": [
+                "MATH 15100"
+              ],
+              "units": null
+            },
+            {
+              "line": 80,
+              "kind": "code",
+              "codes": [
+                "GRMN 12001"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-83",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/f8087a112d7f1dc2f480"
+      ],
+      "potential_majors": [
+        "Psychology"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 83,
+              "kind": "code",
+              "codes": [
+                "HUMA 11500"
+              ],
+              "units": null
+            },
+            {
+              "line": 84,
+              "kind": "code",
+              "codes": [
+                "MATH 13100"
+              ],
+              "units": null
+            },
+            {
+              "line": 85,
+              "kind": "code",
+              "codes": [
+                "FREN 10100"
+              ],
+              "units": null
+            },
+            {
+              "line": 86,
+              "kind": "code",
+              "codes": [
+                "PSYC 20600"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-90",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/cfcb959a60766e362bee",
+        "uchicago.edu/p/c1387ff0defa4f70fa1d"
+      ],
+      "potential_majors": [
+        "English Language and Literature",
+        "Art History"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 90,
+              "kind": "code",
+              "codes": [
+                "HUMA 14000"
+              ],
+              "units": null
+            },
+            {
+              "line": 91,
+              "kind": "code",
+              "codes": [
+                "FREN 20100"
+              ],
+              "units": null
+            },
+            {
+              "line": 92,
+              "kind": "code",
+              "codes": [
+                "MATH 11200"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-95",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/01e6ce907db889b50bd2",
+        "uchicago.edu/p/902c1aad2a68f2173f3b"
+      ],
+      "potential_majors": [
+        "Political Science",
+        "History"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 95,
+              "kind": "code",
+              "codes": [
+                "HUMA 16000"
+              ],
+              "units": null
+            },
+            {
+              "line": 96,
+              "kind": "code",
+              "codes": [
+                "STAT 20000"
+              ],
+              "units": null
+            },
+            {
+              "line": 97,
+              "kind": "code",
+              "codes": [
+                "ARAB 10101"
+              ],
+              "units": null
+            },
+            {
+              "line": 98,
+              "kind": "code",
+              "codes": [
+                "PHSC 10800"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-103",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/87a7e597be404dcc5609"
+      ],
+      "potential_majors": [
+        "Physics"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 103,
+              "kind": "code",
+              "codes": [
+                "HUMA 12050"
+              ],
+              "units": null
+            },
+            {
+              "line": 104,
+              "kind": "code",
+              "codes": [
+                "PHYS 14100"
+              ],
+              "units": null
+            },
+            {
+              "line": 105,
+              "kind": "code",
+              "codes": [
+                "MATH 18300"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-109",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/38add8bb2792c30c10be",
+        "uchicago.edu/p/87a7e597be404dcc5609"
+      ],
+      "potential_majors": [
+        "Mathematics",
+        "Physics"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 109,
+              "kind": "code",
+              "codes": [
+                "HUMA 17000"
+              ],
+              "units": null
+            },
+            {
+              "line": 110,
+              "kind": "code",
+              "codes": [
+                "MATH 16100"
+              ],
+              "units": null
+            },
+            {
+              "line": 111,
+              "kind": "code",
+              "codes": [
+                "PHYS 13100"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-115",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/9c7c312bc0adbc6cb0d6"
+      ],
+      "potential_majors": [
+        "Chemistry"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 115,
+              "kind": "code",
+              "codes": [
+                "HUMA 18000"
+              ],
+              "units": null
+            },
+            {
+              "line": 116,
+              "kind": "code",
+              "codes": [
+                "MATH 15200"
+              ],
+              "units": null
+            },
+            {
+              "line": 117,
+              "kind": "code",
+              "codes": [
+                "CHEM 11100"
+              ],
+              "units": null
+            },
+            {
+              "line": 118,
+              "kind": "code",
+              "codes": [
+                "SPAN 10100"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-121",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/83f13f012c4c8509d1ad"
+      ],
+      "potential_majors": [
+        "Computer Science"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 121,
+              "kind": "code",
+              "codes": [
+                "HUMA 11000"
+              ],
+              "units": null
+            },
+            {
+              "line": 122,
+              "kind": "code",
+              "codes": [
+                "MATH 15200"
+              ],
+              "units": null
+            },
+            {
+              "line": 123,
+              "kind": "code",
+              "codes": [
+                "CMSC 14100"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-127",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/83f13f012c4c8509d1ad"
+      ],
+      "potential_majors": [
+        "Computer Science"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 127,
+              "kind": "code",
+              "codes": [
+                "HUMA 16000"
+              ],
+              "units": null
+            },
+            {
+              "line": 128,
+              "kind": "code",
+              "codes": [
+                "MATH 15300"
+              ],
+              "units": null
+            },
+            {
+              "line": 129,
+              "kind": "code",
+              "codes": [
+                "BIOS 10602"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-134",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [],
+      "potential_majors": [],
+      "guidance_only": "pre_health",
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 134,
+              "kind": "code",
+              "codes": [
+                "HUMA 12300"
+              ],
+              "units": null
+            },
+            {
+              "line": 135,
+              "kind": "code",
+              "codes": [
+                "CHEM 11100"
+              ],
+              "units": null
+            },
+            {
+              "line": 136,
+              "kind": "code",
+              "codes": [
+                "MATH 15100"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-140",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [],
+      "potential_majors": [],
+      "guidance_only": "pre_health",
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 140,
+              "kind": "code",
+              "codes": [
+                "HUMA 18000"
+              ],
+              "units": null
+            },
+            {
+              "line": 141,
+              "kind": "code",
+              "codes": [
+                "MATH 15200"
+              ],
+              "units": null
+            },
+            {
+              "line": 142,
+              "kind": "code",
+              "codes": [
+                "CHEM 11100"
+              ],
+              "units": null
+            },
+            {
+              "line": 143,
+              "kind": "code",
+              "codes": [
+                "BIOS 20234"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-147",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [],
+      "potential_majors": [],
+      "guidance_only": "pre_health",
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 147,
+              "kind": "code",
+              "codes": [
+                "HUMA 11000"
+              ],
+              "units": null
+            },
+            {
+              "line": 148,
+              "kind": "code",
+              "codes": [
+                "MATH 15200"
+              ],
+              "units": null
+            },
+            {
+              "line": 149,
+              "kind": "code",
+              "codes": [
+                "CHEM 11100"
+              ],
+              "units": null
+            },
+            {
+              "line": 150,
+              "kind": "code",
+              "codes": [
+                "SPAN 20100"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-155",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [],
+      "potential_majors": [],
+      "guidance_only": "exploring_humanities_social_sciences",
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 155,
+              "kind": "code",
+              "codes": [
+                "HUMA 16000"
+              ],
+              "units": null
+            },
+            {
+              "line": 156,
+              "kind": "code",
+              "codes": [
+                "MATH 13100"
+              ],
+              "units": null
+            },
+            {
+              "line": 157,
+              "kind": "code",
+              "codes": [
+                "ARAB 10101"
+              ],
+              "units": null
+            },
+            {
+              "line": 158,
+              "kind": "code",
+              "codes": [
+                "PHSC 10800"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-162",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [],
+      "potential_majors": [],
+      "guidance_only": "exploring_humanities_social_sciences",
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 162,
+              "kind": "code",
+              "codes": [
+                "HUMA 14000"
+              ],
+              "units": null
+            },
+            {
+              "line": 163,
+              "kind": "code",
+              "codes": [
+                "STAT 20000"
+              ],
+              "units": null
+            },
+            {
+              "line": 164,
+              "kind": "code",
+              "codes": [
+                "BASQ 12000"
+              ],
+              "units": null
+            },
+            {
+              "line": 165,
+              "kind": "code",
+              "codes": [
+                "CHDV 20000"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-168",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [],
+      "potential_majors": [],
+      "guidance_only": "exploring_stem",
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 168,
+              "kind": "code",
+              "codes": [
+                "HUMA 12050"
+              ],
+              "units": null
+            },
+            {
+              "line": 169,
+              "kind": "code",
+              "codes": [
+                "PHYS 13100"
+              ],
+              "units": null
+            },
+            {
+              "line": 170,
+              "kind": "code",
+              "codes": [
+                "MATH 15200"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-autumn-174",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "First-quarter guidance",
+      "url": "https://college.uchicago.edu/new-student-advising/first-quarter-schedules",
+      "scope": "institutional_example",
+      "program_ids": [],
+      "potential_majors": [],
+      "guidance_only": "exploring_stem",
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 1,
+          "season": "Autumn",
+          "items": [
+            {
+              "line": 174,
+              "kind": "code",
+              "codes": [
+                "HUMA 17000"
+              ],
+              "units": null
+            },
+            {
+              "line": 175,
+              "kind": "code",
+              "codes": [
+                "MATH 18300"
+              ],
+              "units": null
+            },
+            {
+              "line": 176,
+              "kind": "code",
+              "codes": [
+                "CMSC 14100"
+              ],
+              "units": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-languages",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "South Asian Languages and Civilizations",
+      "url": "https://salc.uchicago.edu/undergraduate/major-program-requirements",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/968d56c513e1d81f93b1"
+      ],
+      "potential_majors": [
+        "South Asian Languages and Civilizations"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": null,
+          "season": null,
+          "items": [
+            {
+              "line": 35,
+              "units": 200,
+              "kind": "sequence",
+              "codes": [
+                "SALC 20100",
+                "SALC 20200"
+              ]
+            },
+            {
+              "line": 36,
+              "units": 300,
+              "kind": "sequence",
+              "codes": [
+                "TBTN 20100",
+                "TBTN 20200",
+                "TBTN 20300"
+              ]
+            },
+            {
+              "line": 37,
+              "units": 100,
+              "kind": "code",
+              "codes": [
+                "ANTH 25500"
+              ]
+            },
+            {
+              "line": 38,
+              "units": 100,
+              "kind": "code",
+              "codes": [
+                "SALC 20800"
+              ]
+            },
+            {
+              "line": 39,
+              "units": 100,
+              "kind": "code",
+              "codes": [
+                "SALC 28700"
+              ]
+            },
+            {
+              "line": 40,
+              "units": 300,
+              "kind": "sequence",
+              "codes": [
+                "URDU 10100",
+                "URDU 10200",
+                "URDU 10300"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-civilization",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "South Asian Languages and Civilizations",
+      "url": "https://salc.uchicago.edu/undergraduate/major-program-requirements",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/968d56c513e1d81f93b1"
+      ],
+      "potential_majors": [
+        "South Asian Languages and Civilizations"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": null,
+          "season": null,
+          "items": [
+            {
+              "line": 44,
+              "units": 200,
+              "kind": "sequence",
+              "codes": [
+                "SALC 20100",
+                "SALC 20200"
+              ]
+            },
+            {
+              "line": 45,
+              "units": 300,
+              "kind": "sequence",
+              "codes": [
+                "BANG 30100",
+                "BANG 30200",
+                "BANG 30300"
+              ]
+            },
+            {
+              "line": 46,
+              "units": 100,
+              "kind": "code",
+              "codes": [
+                "ANTH 21401"
+              ]
+            },
+            {
+              "line": 47,
+              "units": 100,
+              "kind": "code",
+              "codes": [
+                "SALC 20400"
+              ]
+            },
+            {
+              "line": 48,
+              "units": 200,
+              "kind": "sequence",
+              "codes": [
+                "SALC 20901",
+                "SALC 20902"
+              ]
+            },
+            {
+              "line": 51,
+              "units": 100,
+              "kind": "code",
+              "codes": [
+                "SALC 25302"
+              ]
+            },
+            {
+              "line": 52,
+              "units": 100,
+              "kind": "code",
+              "codes": [
+                "SALC 23104"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydepark-rights",
+      "school_id": "uchicago.edu",
+      "accessed": "2026-12-26",
+      "edition": null,
+      "source": "Human Rights",
+      "url": "https://humanrights.uchicago.edu/students/undergraduate-opportunities/human-rights-major",
+      "scope": "institutional_example",
+      "program_ids": [
+        "uchicago.edu/p/20037c1db554861e604c"
+      ],
+      "potential_majors": [
+        "Human Rights"
+      ],
+      "guidance_only": null,
+      "source_bytes_sha256": null,
+      "status": "reference_only",
+      "terms": [
+        {
+          "year": 2,
+          "season": null,
+          "items": [
+            {
+              "line": 123,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "law_practice"
+            },
+            {
+              "line": 124,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "humanities_foundation"
+            },
+            {
+              "line": 125,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "social_science_foundation"
+            },
+            {
+              "line": 126,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "elective"
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": null,
+          "items": [
+            {
+              "line": 130,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "fieldwork_course"
+            },
+            {
+              "line": 131,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "elective"
+            },
+            {
+              "line": 131,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "elective"
+            },
+            {
+              "line": 131,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "elective"
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "season": "Summer",
+          "items": [
+            {
+              "line": 132,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "fieldwork_experience"
+            }
+          ]
+        },
+        {
+          "year": 4,
+          "season": null,
+          "items": [
+            {
+              "line": 136,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "elective"
+            },
+            {
+              "line": 136,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "elective"
+            },
+            {
+              "line": 137,
+              "units": null,
+              "kind": "category",
+              "codes": [],
+              "category": "essay_or_capstone_workshop"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "supply": {
+    "source": "../chicago/data/sections.jsonl",
+    "scenario": "Autumn 2026 label check only",
+    "rows": [
+      {
+        "section": 11001,
+        "row": 11,
+        "templates": [
+          "hydepark-autumn-121",
+          "hydepark-autumn-174"
+        ]
+      },
+      {
+        "section": 11002,
+        "row": 12,
+        "templates": [
+          "hydepark-autumn-121",
+          "hydepark-autumn-174"
+        ]
+      },
+      {
+        "section": 11003,
+        "row": 13,
+        "templates": [
+          "hydepark-autumn-121",
+          "hydepark-autumn-174"
+        ]
+      },
+      {
+        "section": 11004,
+        "row": 14,
+        "templates": [
+          "hydepark-autumn-121",
+          "hydepark-autumn-174"
+        ]
+      },
+      {
+        "section": 11005,
+        "row": 15,
+        "templates": [
+          "hydepark-autumn-121",
+          "hydepark-autumn-174"
+        ]
+      }
+    ],
+    "join_sha256": "f9e838ccd1bd85cda419ea13ecc22d25f4d078bf85949b9653cbc4b0f34c3cc2"
+  }
+}

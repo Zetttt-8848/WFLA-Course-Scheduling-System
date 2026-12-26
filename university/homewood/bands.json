@@ -1,0 +1,30 @@
+{
+  "version": "homewood-blocks-v4",
+  "registered_utc": "2026-12-26T04:36:00Z",
+  "reference_registration": {
+    "study": "932f1c1cc0a80719c61da12f04748a5a1a666bb0f5514f7804f37b557d5b8669",
+    "code": "f1271404aeaf3fb4db3ef1a69c8acae58564bc097987e9d342e2e272f385850d"
+  },
+  "role": "Development regression on all 192 pre-existing v3 panels. After reviewing early v3 failures, piloted on both cleared/index normal and Krieger panels with their fixed denominators. No service certification for an institution or for a student.",
+  "scope": "No added rooms, no relabelled sections, no removed demands. All dated periods, approvals left unverified. Cap is listed, not enrollment. For each of 180 closures freeze the corresponding v3 normal assignment and affected, unaffected and pre-existing unsupported sets. Never replace that start with an improved v4 normal witness.",
+  "cells": 192,
+  "normal": 12,
+  "closures": 180,
+  "candidates": "Preserve each v3 rollback, local, protected and unrestricted plan. For each policy permit fewer changed unaffected periods by simultaneous returns to old rooms. Add a protected option, then an unrestricted option if it can improve the loss bound. Also compare a restoration-first choice among the investigated options with no new losses. No new factual permissions or target changes.",
+  "ordering": "Protected and global first minimize missing periods then previously unaffected losses, then affected periods still unsupported, unaffected rooms changed, missing minutes. Recovery first minimizes unrecovered periods, then missing, unaffected changes, missing minutes, forbidding unrelated losses. Retain all prior plans on ties by stable order.",
+  "budgets": "At most two certified dual LPs, two capacity guides, and at most two integer repairs per guide. Each guide tries its floor/ceiling choices plus warm options in fractional groups, then a union with incumbent counts and neighboring supplies. No solve when the lower bound already holds. Retain the old valid witness when no improvement materializes. All stages single thread. Time per optimizer, not a university response guarantee.",
+  "dual_seconds": 8,
+  "guide_seconds": 15,
+  "color_seconds": 8,
+  "memory_mib": 768,
+  "workers": 1,
+  "seed": 261226,
+  "attempts": 1,
+  "thresholds": {
+    "affected_pct": 95,
+    "unaffected_moved": 0,
+    "unaffected_lost": 0
+  },
+  "proof": "Use v3 independently checked lower bound on total missing. For protected service, repeat the integer cut certificate after removing the fixed variables and projecting out the existing unsupported set only for a second independent bound on affected recovery. Check both against the source roster before reporting equivalence. Bounds concern only the conditional rooms represented.",
+  "encoding": "Same closed conflict neighborhoods permit assignment of an unordered set of rooms per block. All dated capacity limits remain those of v3 where modeled. LP solutions and restricted failures are never timetable claims. Concrete unique rooms, actual days, protected choices and unchanged denominators are verified independently. No optimality for room changes or the upper bound unless stated for a certified subproblem."
+}

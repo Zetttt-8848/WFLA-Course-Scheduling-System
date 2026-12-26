@@ -152,3 +152,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [USC 同室错时与报名上限](viterbi/README.md)分原有名额和假设增额逐项验证。新增 [Princeton 本科要求](catalogs/pathways/princeton/README.md)、[Berkeley Economics 课程表](policies/BERKELEY_ECON.md)和 [Tufts 学士项目交叉](census/faculty_detail/extension/tufts_program.md)。
 
 工作台支持切换 USC 同一组原始请求的[固定教室、共用教室与单列增额](web/README.md)。[Berkeley 跨系时段](policies/BERKELEY_STAFF.md)仅把相同教学署名当作待核线索。Boston University 的[工学院](census/faculty_detail/extension/bu_engineering.md)和[生物医学工程](census/faculty_detail/extension/bu_bme.md)按不同统计时点分别核算。
+
+[Homewood 第四轮](homewood/README.md)保持关楼前已登记课表，增加保护组缺口证书和同一教室的跨日核验。[UChicago 探索与专业样表](catalogs/pathways/hydepark/README.md)、[Berkeley 学分和组件](policies/BERKELEY_CATALOG.md)、[Cornell 历史学籍](census/faculty_detail/extension/cornell_standing.md)分期记录。
