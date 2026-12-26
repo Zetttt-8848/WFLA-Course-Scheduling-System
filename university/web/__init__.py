@@ -112,6 +112,17 @@ def create_app():
     def evidence():
         return jsonify(research())
 
+    @app.get("/api/economics")
+    def economics():
+        from .economics import project
+        if any(k not in ("tag","ccn","target") or len(request.args.getlist(k))!=1 for k in request.args):
+            return failure("请使用情景、讨论班和目标选择器",422)
+        target=request.args.get("target","95")
+        if target not in ("95","100"):
+            return failure("未知恢复目标",422)
+        return jsonify(project(request.args.get("tag","econ-050-walk00-isolate"),
+                               request.args.get("ccn","21857"),int(target)))
+
     def send(desk,model,replace=True):
         response=jsonify(version=desk.version+int(replace),view=board(model))
         if replace:

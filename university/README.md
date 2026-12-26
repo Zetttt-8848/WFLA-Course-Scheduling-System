@@ -206,3 +206,7 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Homewood 第八轮后续](homewood/)在固定 17 间且只发生单项停楼时，达到全部 180 次条件的 95% 受损时段恢复，最低合计 647 个假设座位。[Berkeley 相同名单和增额复盘](berkeley/)验证全部 12,456 个处理。调剂预算能缓解部分人的集中上课，也可能使其他学生恶化，按两套基准分别披露。
 
 [Virginia 工程](catalogs/pathways/uva_engineering/)与[化工](catalogs/pathways/uva_chemical/)已与[专业年级](census/faculty_detail/extension/virginia_engineering.md)作[逐 ID 配对](census/faculty_detail/extension/virginia_link.md)。11 个项目中 7 个能连接到模板。学年、转入与样例不一致，保持独立证据。另列[文理学院人数与学分](census/faculty_detail/extension/virginia_arts.md)。
+
+### 逐人复盘讨论班撤销
+
+[本机工作台](web/README.md)的「撤班复盘」覆盖 Berkeley 的 3,114 个公开课表仿真事件。切换同修比例、跨楼间隔、容量口径、取消班号和恢复目标，查看六种处理、被波及者、名额成本及个人课表。只读复盘和当前工作区分开，正式验收结果不受影响。

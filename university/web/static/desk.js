@@ -3,9 +3,10 @@ import {schedule,section,cluster,daily,diagnostics} from './schedule.js'
 import {analysis,research,filterPrograms} from './analysis.js'
 import {incident,choiceDetails,incidentValues} from './incident.js'
 import * as forms from './forms.js'
+import {economics,openEconomics} from './economics.js'
 
 const key=$('meta[name=desk]').content
-const tab=()=>['schedule','groups','incident','research'].includes(location.hash.slice(1))?location.hash.slice(1):'schedule'
+const tab=()=>['schedule','groups','incident','research','economics'].includes(location.hash.slice(1))?location.hash.slice(1):'schedule'
 const holder=$('#workspace')
 let lastFile=null, timer, busy=false
 function say(text,isError=false){
@@ -74,9 +75,10 @@ function draw(){
     if(node.dataset.nav===active)node.setAttribute('aria-current','page')
     else node.removeAttribute('aria-current')
   }
-  document.title=({schedule:'课表工作台',groups:'分组与负荷',incident:'应急重排',research:'院校证据'})[active]+' · WFLA'
-  const render=({schedule,groups:analysis,incident,research})[active]
-  holder.innerHTML=(active==='research'?'':top())+render()
+  document.title=({schedule:'课表工作台',groups:'分组与负荷',incident:'应急重排',research:'院校证据',economics:'撤班复盘'})[active]+' · WFLA'
+  const render=({schedule,groups:analysis,incident,research,economics})[active]
+  holder.innerHTML=(['research','economics'].includes(active)?'':top())+render()
+  if(active==='economics')openEconomics(api,draw,say)
   if(active==='incident'&&$('#event'))choiceDetails()
   if(active==='research'&&!view.research)loadData()
 }
@@ -85,7 +87,7 @@ async function loadData(){
     view.research=await api('research')
     if(tab()==='research')draw()
   }catch(err){
-    holder.innerHTML='<div class="empty">'+h(err.message)+'<br>'+btn('retry','重试')+'</div>'
+    if(tab()==='research')holder.innerHTML='<div class="empty">'+h(err.message)+'<br>'+btn('retry','重试')+'</div>'
   }
 }
 function navigate(name){

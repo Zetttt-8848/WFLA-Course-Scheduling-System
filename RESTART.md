@@ -2,6 +2,13 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第十一个恢复点
+
+未完成。上一批研究证据与个人保护协议写入 `0a41e36470b8acca79b1e30ea077bfff6d8d5343`。统一台账重建与核对均为 42,262 行，其中正式留出未核验仍有 902 项。
+
+- `python -m university.web --port 5058` 进入[撤班复盘](http://127.0.0.1:5058/#economics)。本地浏览器检查 4 种宽度并逐校检查证据。17 项工作台测试通过。保留原输入并独立重验每个选中的事件，数据均为公开课表仿真。界面不重复添加运行记录。
+- `python -m pytest -q university/web` 核对六种方式、目标切换、零受损、错误参数与会话隔离。下一步将个人不退化复核纳入同样的逐人比较。
+
 ## 12 月 26 日第十个恢复点
 
 未完成。开发分支 `a21b8b2032ef6e47ddb6aaeb05a6b89d070e005a` 的 Linux 和 Windows 测试通过。41 校的 902 项正式验证仍缺完整需求、权限及可核验教学资源。两项条件实验均不得计为全校成绩。
