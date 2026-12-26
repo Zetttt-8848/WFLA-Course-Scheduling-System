@@ -13,7 +13,7 @@
 
 ## 能回答哪些通勤问题
 
-`transfer` 仅对给出的方向返回明确估算。校园图第 1 页图框标明 Mason Hall 至 Homewood Field 为 0.5 英里、步行约 12 分钟。搜索摘要曾把时长识别为 11 分钟，以核对过的原图及 PDF 文本层为准。[2025 暑期学院手册第 17 页](https://www.bme.jhu.edu/wp-content/uploads/2025/06/2025-JHU-ISPEED-Homewood-Campus-Handbook.pdf#page=17)给出 Wolman Hall 至 Clark Hall 约 5–10 分钟。[2023 手册第 17 页](https://ei.jhu.edu/wp-content/uploads/2023/06/JHU-ISPEED-Homewood-Campus-Handbook-2023.pdf#page=17)同样给出 Scott-Bates Commons 至 Clark Hall 约 5–10 分钟。两条都属于当年暑期项目，不能外推到任意教学楼对。没有把旧手册中的图号挪到新图。
+`transfer` 仅对给出的方向返回明确估算。校园图第 1 页图框标明 Mason Hall 至 Homewood Field 为 0.5 英里、步行约 12 分钟。搜索摘要曾把时长识别为 11 分钟，以 PDF 文本层为准。[2025 暑期学院手册第 17 页](https://www.bme.jhu.edu/wp-content/uploads/2025/06/2025-JHU-ISPEED-Homewood-Campus-Handbook.pdf#page=17)给出 Wolman Hall 至 Clark Hall 约 5–10 分钟。[2023 手册第 17 页](https://ei.jhu.edu/wp-content/uploads/2023/06/JHU-ISPEED-Homewood-Campus-Handbook-2023.pdf#page=17)同样给出 Scott-Bates Commons 至 Clark Hall 约 5–10 分钟。两条都属于当年暑期项目，不能外推到任意教学楼对。没有把旧手册中的图号挪到新图。
 
 `gap_minus_estimate` 只是给定间隙减去上述估算的范围。没有单独计入走廊、楼梯、电梯、无障碍出入口、施工、出发准备或迟到容忍。`verified_feasible` 一律留空。网格不用来推导距离或速度。具体路径应在[校方指路平台](https://jhfre.jhu.edu/about/maps-directions/wayfinding-app/)另核，采集端 TLS 校验未通过，未调低安全设置。跨校区另见[接驳车证据](HOPKINS_SHUTTLE.md)。
 

@@ -2,6 +2,19 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第三个恢复点
+
+第 71 批 `9fa0dac` 更新 4,332 个目录标识，第 72 批 `7fd609e` 交付 66 个 Wisconsin 休息保护实验与 68 个旧版 Homewood 压力实验。第 73 批 `f691868` 提供修正口径下的整学期固定教室求解器。所有 192 个事先登记的场地情景已运行并从本地对应表逐日复核，汇总摘要 `4f68f72588187380d77bc61f5676b1e8d83d47b49c408c4a4a4c0f74bca6c6e9`。原预算仍然缺房，额外空间只用于上界构造。下一步在原预算内缩小未放置量与数学下界的差距，并实测停楼后的改动数。下一条指令仅在本机有源材料时可重放。其余指令可在新克隆运行。
+
+~~~sh
+python -m university.homewood.semester verify --source tmp/policies/jhu27 --folder output/dec26/rooms-01
+python -m pytest -q university/homewood university/catalogs/pathways/harvard
+python -m university.madison.rest_trials verify --xlsx output/research/madison-rest.xlsx
+python -m university.progress --check
+~~~
+
+哈佛专业培养要求和历史申报明细、Michigan 本科年级分母以及 JHU 新生课程保留规则单独接入。真实全校 K、N 仍不可验证。不得使用公开课表推断学生需求。
+
 ## 12 月 26 日第二个恢复点
 
 第 68 批 `dfe9d14` 归档 22 次不换班、不换房的调课实验。对应代码 `9c09d2d`。峰值保护均通过，20 次全体学生 P95 下降，教师端 22 次持平。第 69 批 `92b2093` 登记并实现 66 次新增休息保护及改换讲课日实验，临时输出 `output/dec26/rest-01`。已有记录必须先验签，同一目录用 `resume`，先查看是否已生成 `university/madison/rest.jsonl`。第 70 批 `b0efbc8` 登记 Homewood 68 种容量条件，本地只读来源 `tmp/policies/jhu27`，受限整表不公开。后查的院系取消、合列和空间变化需独立复核。旧登记仅为现场资料不完整时的条件模拟。

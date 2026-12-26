@@ -128,3 +128,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Wisconsin 休息保护](madison/README.md)完成 66 次固定分班比较，用工作日子集下界解释教师 P95 持平的原因。参见 [Homewood 原容量结果与新登记](homewood/README.md)、[JHU 跨列复核](policies/HOPKINS_LINKS.md)和 [Berkeley 化学登记交集界限](census/faculty_detail/extension/berkeley_chem.md)。
 
 [Homewood 固定教室实验](homewood/README.md)逐件核验每周重复班在每个教学日的实际占用。另见 [Johns Hopkins 共修语义](policies/HOPKINS_COREQS.md)及 [Berkeley EECS 工作量](census/faculty_detail/extension/berkeley_load.md)。
+
+[固定教室复核结果](homewood/README.md)含原容量未安排量和单独的额外空间最小间数。另见 [Harvard 专业要求与跨校替代](catalogs/pathways/harvard/README.md)、[Michigan 年级之外的注册分母](census/faculty_detail/extension/umich_audit.md)及 [Johns Hopkins 新生选课资格](policies/HOPKINS_FOUNDATION.md)。

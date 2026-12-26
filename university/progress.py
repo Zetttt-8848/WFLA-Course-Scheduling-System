@@ -87,6 +87,10 @@ from .homewood import review as homewood_review
 from .census.faculty_detail.extension import berkeley_chem
 from .census.faculty_detail.extension import berkeley_load
 from .policies import hopkins_coreqs
+from .policies import hopkins_foundation
+from .catalogs.pathways.harvard import records as harvard_requirements
+from .census.faculty_detail.extension import umich_audit
+from .homewood import semester_ledger
 from .census.faculty_detail.extension import virginia_engagements,virginia_space
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
 from .census.faculty_detail.extension import berkeley_physics
@@ -327,7 +331,8 @@ def records():
                    hopkins_cs, berkeley_physics, hopkins, hopkins_rooms, berkeley_data, berkeley_eecs,
                    hopkins_rules, homewood, dornsife_pathways, hopkins_map, virginia_engagements, virginia_space,
                    dornsife_fall, reach6_degrees, hopkins_links, rest_ledger, homewood_scores,
-                   homewood_review, berkeley_chem, berkeley_load, hopkins_coreqs):
+                   homewood_review, berkeley_chem, berkeley_load, hopkins_coreqs,
+                   hopkins_foundation, harvard_requirements, umich_audit, semester_ledger):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
