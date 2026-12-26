@@ -138,3 +138,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [第七版目录](catalogs/pathways/reach7/README.md)将 Harvard 和 Illinois 的新增资料纳入全校逐专业索引。[分层选课](diagrams/README.md)增加 `fair_flow` 选项，在满足前序服务目标的方案中精确提高最差组覆盖比例。另见 [Berkeley EECS 场地与班号](policies/BERKELEY_SPACE.md)。
 
 [最差组复测与个人得失](diagrams/README.md)提供同资源下八组备选方案。另见 [UW–Madison 四级注册学分](census/faculty_detail/extension/wisconsin_credits.md)、[Berkeley 同堂核查](policies/BERKELEY_JOINT.md)、[联选与候补](policies/BERKELEY_ENROLLMENT.md)及 [USC 工业工程时刻修复登记](viterbi/README.md)。
+
+工作台加入[固定教学安排的组间调剂](diagrams/README.md)，用两套完整分班记录互换的方式比较尚未公布的备选方案。另见 [Penn 培养路径与学分模板](catalogs/pathways/penn/README.md)及 [UCSD 数学与考试预约](policies/TORREY_TESTING.md)。

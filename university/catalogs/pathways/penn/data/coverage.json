@@ -1,0 +1,977 @@
+{
+  "school_id": "upenn.edu",
+  "version": "penn-ug-2026-v1",
+  "accessed": "2026-12-26",
+  "evidence": "public_catalog_index_and_official_supplements",
+  "status": "real_partial_reference_only",
+  "originals_sha256": null,
+  "queries": {
+    "1": "\"Fall of 2026\" \"Course Units\"",
+    "2": "\"Plan of Study\" \"Year\"",
+    "3": "\"{directory_title}\" \"Course Units\"",
+    "4": "Course Units",
+    "5": "\"Plan of Study Grid\" \"Fourth Year\"",
+    "6": "\"sample\" \"degree requirements\" \"fall\"",
+    "7": "\"Plan of Study Grid\"",
+    "8": "\"Sample Plan of Study\" \"Fall\"",
+    "9": "\"Degree Requirements\" \"Plan of Study Grid\"",
+    "10": "\"Plan of Study Grid\" \"Freshman\""
+  },
+  "files": {
+    "fields-01.jsonl": "08357b09f2fe0d7cf9b34eb376b4c34e81ecd4bfa6b2d3212b8f6721e5d6bb2a",
+    "fields-02.jsonl": "07e19452238bdd487c98d4be7c4615ce37f785c38a6208a17343372c10af934d",
+    "communication.json": "303ed0cdbbcf539e6b7947d22cff1ac041ba27c1da1453b16cadef66c75ef1da"
+  },
+  "evidence_sha256": "be4f6679d070b989c7f5550277ca0530ffa76b9b53617a8b19a84e6682902483",
+  "summary": {
+    "primary": 212,
+    "scope": {
+      "catalog": 196,
+      "interdisciplinary": 10,
+      "communication": 4,
+      "partial_language_rule": 1,
+      "unresolved": 1
+    },
+    "catalog_page_years": {
+      "Fall 2026 onward": 179,
+      "undated": 15,
+      "2026-27": 2
+    },
+    "policies_by_page": {
+      "capstone_fall_2027": 16,
+      "engineering_2020": 2,
+      "restricted_statistics_2021": 7,
+      "vic_start_2027": 2,
+      "dmd_last_2026": 1
+    },
+    "ids": {
+      "evidence": 211,
+      "named_list": 184,
+      "sample": 43,
+      "sample_with_year_code": 43,
+      "sample_with_four_year_codes": 14
+    },
+    "rules_rows": 5205,
+    "rules_codes": 1888,
+    "authored_samples": 42,
+    "authored_terms": 338,
+    "authored_1_to_4_ordered_eight": 41,
+    "authored_with_first_four": 13,
+    "authored_cu_checked": 40,
+    "authored_term_balance": {
+      "exact": 336,
+      "unknown": 2
+    },
+    "authored_rows": 1154,
+    "authored_coded_rows": 510,
+    "authored_codes": 208,
+    "authored_bundle_types": {
+      "one": 340,
+      "open": 575,
+      "options": 40,
+      "review": 14,
+      "together": 4,
+      "menu": 4
+    },
+    "retrospective_only": {
+      "url": "https://www.viper.upenn.edu/academics/sample-schedules",
+      "term": "historical_undated",
+      "evidence": "retrospective_page_counts_only",
+      "templates": 2,
+      "templates_with_year_code": 2,
+      "templates_with_first_four": 2,
+      "terms": 16
+    },
+    "load_only_ids": 152,
+    "load_only_templates": 160,
+    "load_only_terms": 1195,
+    "load_only_eight": 143,
+    "load_only_verified_cu": 160,
+    "communication_entries": 80,
+    "communication_codes": 52,
+    "communication_advertised": {
+      "Spring 2027": 21,
+      "Spring 2026": 18,
+      "Fall 2026": 19,
+      "Fall 2025": 20
+    },
+    "communication_standard_three_course_subsets": {
+      "upenn.edu/p/2d09d25a2631c37768e2": 2600,
+      "upenn.edu/p/17dbb6d75aa17f8aa41d": 77,
+      "upenn.edu/p/9d75fd3bbaedf7b6fa51": 390,
+      "upenn.edu/p/6170d52b8e366f8a3703": 880
+    }
+  },
+  "supplement": {
+    "interdisciplinary": [
+      {
+        "program_id": "upenn.edu/p/eacb0f08c367636fc431",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-submatriculation-programs/",
+        "section": 1,
+        "term": "2026-27",
+        "pairing": "BA+JD",
+        "facts": {
+          "normally_apply_year": 3,
+          "normally_apply_term": 1,
+          "cu_at_application": [
+            "16",
+            "23.99"
+          ],
+          "law_start_year": 4
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/1c9e3f7d18002f58adcd",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-submatriculation-programs/",
+        "section": 2,
+        "term": "2026-27",
+        "pairing": "BSN+JD",
+        "facts": {
+          "apply_during_bsn": true,
+          "tracks": [
+            "traditional",
+            "accelerated"
+          ]
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/5a0059ef557b7a7eb4c7",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-submatriculation-programs/",
+        "section": 3,
+        "term": "2026-27",
+        "pairing": "BAS/BSE+JD",
+        "facts": {
+          "apply_year": 3,
+          "law_start_year": 4,
+          "years": [
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/3d2026b1e1daf6f400ee",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-submatriculation-programs/",
+        "section": 4,
+        "term": "2026-27",
+        "pairing": "MLS",
+        "facts": {
+          "start_year": 1,
+          "years": 4,
+          "options": [
+            "double_science",
+            "masters"
+          ]
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/39e188cbe554ca844a8c",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-submatriculation-programs/",
+        "section": 5,
+        "term": "2026-27",
+        "pairing": "Wharton+JD",
+        "facts": {
+          "apply_year": 3,
+          "law_start_year": 4,
+          "years": [
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/d3827f65ed653cf521da",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-dual-degree/",
+        "section": 1,
+        "term": "undated",
+        "pairing": "BA+BS(Econ)",
+        "facts": {
+          "years": 4,
+          "language_options": 11
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/3f16986b84e1fdf03c8b",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-dual-degree/",
+        "section": 2,
+        "term": "undated",
+        "pairing": "BAS/BSE+BS(Econ)",
+        "facts": {
+          "concurrent": true
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/485aa669caeb7e699a0b",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-dual-degree/",
+        "section": 3,
+        "term": "undated",
+        "pairing": "BSN+BS(Econ)",
+        "facts": {
+          "concurrent": true,
+          "years": 5
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/4ca6390e14bca79898b4",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-dual-degree/",
+        "section": 4,
+        "term": "undated",
+        "pairing": "BA+BS(Econ)",
+        "facts": {
+          "approx_annual_intake": 25
+        }
+      },
+      {
+        "program_id": "upenn.edu/p/b0549706e8d27d4f1db5",
+        "url": "https://catalog.upenn.edu/undergraduate/interdisciplinary/coordinated-dual-degree/",
+        "section": 5,
+        "term": "undated",
+        "pairing": "BA+BSE",
+        "facts": {
+          "concurrent": true
+        }
+      }
+    ],
+    "communication": {
+      "url": "https://www.asc.upenn.edu/undergraduate-program/communication-major-requirements/concentrations",
+      "locator": "Concentration Requirements",
+      "optional": true,
+      "declare_by": "last_add_deadline_final_semester",
+      "major_courses": 14,
+      "approved_courses_within_major": 5,
+      "communication": 3,
+      "other": 2,
+      "minimum_advanced_communication": 2,
+      "advanced_numbers": [
+        3000,
+        4999
+      ],
+      "with_department_permission": {
+        "max": 1,
+        "options": [
+          "COMM 3999",
+          "COMM 4797"
+        ]
+      }
+    },
+    "arabic": {
+      "program_id": "upenn.edu/p/2bdc02bb17909d1fd595",
+      "term": "Fall 2026 onward",
+      "url": "https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-arabic-language-literature-ba/middle-eastern-languages-cultures-arabic-language-literature-ba.pdf#page=1",
+      "degree_cu": "34",
+      "scope": "partial_language_rule",
+      "basic_and_intermediate_span": "ARAB 0100-0400",
+      "advanced_count": 3,
+      "examples": [
+        "ARAB 4040",
+        "ARAB 4050",
+        "ARAB 4070",
+        "ARAB 4080",
+        "ARAB 4090"
+      ]
+    },
+    "historical_unlinked": {
+      "program_id": null,
+      "term": "2025-26",
+      "as_printed": "2025-08-06",
+      "scope": "no_prior_knowledge",
+      "url": "https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaica-studies-ba/middle-eastern-languages-cultures-hebrew-judaica-studies-ba.pdf#page=1",
+      "degree_cu": "34",
+      "language_cu": "6",
+      "link_status": "withheld_title_and_edition_change",
+      "groups": [
+        [
+          "HEBR 0100",
+          "JWST 0100"
+        ],
+        [
+          "HEBR 0200",
+          "JWST 0200"
+        ],
+        [
+          "HEBR 0300",
+          "JWST 0300"
+        ],
+        [
+          "HEBR 0400",
+          "JWST 0400"
+        ],
+        [
+          "HEBR 1000",
+          "JWST 1000"
+        ],
+        [
+          "MELC 0303",
+          "JWST 0370"
+        ]
+      ]
+    },
+    "viper_page_counts": {
+      "url": "https://www.viper.upenn.edu/academics/sample-schedules",
+      "term": "historical_undated",
+      "evidence": "retrospective_page_counts_only",
+      "templates": 2,
+      "templates_with_year_code": 2,
+      "templates_with_first_four": 2,
+      "terms": 16
+    },
+    "nhcm": {
+      "url": "https://www.nursing.upenn.edu/live/files/2387-nhcm-pos-fall-2023-and-laterpdf",
+      "program_id": "upenn.edu/p/485aa669caeb7e699a0b",
+      "id": "https://www.nursing.upenn.edu/live/files/2387-nhcm-pos-fall-2023-and-laterpdf#sample",
+      "cohort": "Fall 2022 onward on page 1",
+      "filename_scope": "Fall 2023 onward",
+      "temporal_review": true,
+      "cu": "51.5",
+      "includes_language": true,
+      "rules": {
+        "locator": "page 3, ** through ****",
+        "fundamentals_include": [
+          "STAT 1010",
+          "STAT 1020",
+          "ACCT 1010",
+          "ACCT 1020",
+          "BEPP 2500",
+          "FNCE 1000",
+          "FNCE 1010",
+          "MGMT 1010",
+          "MKTG 1010",
+          "OIDD 1010"
+        ],
+        "fulfills": {
+          "NURS 3300": [
+            "LGST 1000",
+            "LGST 1010"
+          ],
+          "NURS 4000": "Wharton senior capstone"
+        },
+        "printed_offering": {
+          "NURS 4000": {
+            "season": "spring",
+            "calendar_year_parity": "odd"
+          }
+        },
+        "approval_required": {
+          "NURS 3890": "Technology Innovation and Analytics"
+        }
+      },
+      "verified_cu": true,
+      "balance": "exact",
+      "terms": [
+        {
+          "year": 1,
+          "season": "fall",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "BEPP 1000"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 2,
+              "codes": [
+                "MATH 1400"
+              ],
+              "cu": "1",
+              "markers": [
+                "math"
+              ],
+              "part": null,
+              "kind": "unresolved_alternative"
+            },
+            {
+              "position": 3,
+              "codes": [
+                "WH 1010"
+              ],
+              "cu": "0.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 4,
+              "codes": [
+                "NURS 0061"
+              ],
+              "cu": "0.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 5,
+              "codes": [
+                "NURS 0068"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 6,
+              "codes": [
+                "NURS 1010"
+              ],
+              "cu": "0.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 7,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "language"
+              ],
+              "part": null,
+              "kind": "if_needed"
+            }
+          ],
+          "cu": "5.5",
+          "page": 1,
+          "balance": "exact"
+        },
+        {
+          "year": 1,
+          "season": "spring",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 0065"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 2,
+              "codes": [
+                "NURS 1630"
+              ],
+              "cu": "2",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 3,
+              "codes": [
+                "NURS 1020"
+              ],
+              "cu": "0.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 4,
+              "codes": [
+                "STAT 1010"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 5,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "language"
+              ],
+              "part": null,
+              "kind": "if_needed"
+            }
+          ],
+          "cu": "5.5",
+          "page": 1,
+          "balance": "exact"
+        },
+        {
+          "year": 2,
+          "season": "fall",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 1030"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 2,
+              "codes": [
+                "NURS 1640"
+              ],
+              "cu": "2",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 3,
+              "codes": [
+                "STAT 1020"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 4,
+              "codes": [
+                "BEPP 2500"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 5,
+              "codes": [
+                "WH 2010"
+              ],
+              "cu": "0.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            }
+          ],
+          "cu": "5.5",
+          "page": 1,
+          "balance": "exact"
+        },
+        {
+          "year": 2,
+          "season": "spring",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 1650"
+              ],
+              "cu": "2",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 2,
+              "codes": [
+                "HCMG 1010"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 3,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_fundamental"
+              ],
+              "part": null,
+              "kind": "open"
+            }
+          ],
+          "cu": "4",
+          "page": 1,
+          "balance": "exact"
+        },
+        {
+          "year": 3,
+          "season": "fall",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 3300",
+                "PHIL 1342",
+                "NURS 5250",
+                "BIOE 4010",
+                "BIOE 6010",
+                "BIOE 4020"
+              ],
+              "cu": "1",
+              "markers": [
+                "health_ethics"
+              ],
+              "part": null,
+              "kind": "examples_only"
+            },
+            {
+              "position": 2,
+              "codes": [
+                "MGMT 3010"
+              ],
+              "cu": "0.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 3,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "health_care_management"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 4,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_fundamental"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 5,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_fundamental"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 6,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "humanities_social_cross_cultural"
+              ],
+              "part": null,
+              "kind": "open"
+            }
+          ],
+          "cu": "5.5",
+          "page": 2,
+          "balance": "exact"
+        },
+        {
+          "year": 3,
+          "season": "spring",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 2150"
+              ],
+              "cu": "1.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 2,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "health_care_management"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 3,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_fundamental"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 4,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_fundamental"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 5,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "humanities_social_cross_cultural"
+              ],
+              "part": null,
+              "kind": "open"
+            }
+          ],
+          "cu": "5.5",
+          "page": 2,
+          "balance": "exact"
+        },
+        {
+          "year": 4,
+          "season": "fall",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 2450",
+                "NURS 2550"
+              ],
+              "cu": "3",
+              "markers": [
+                "nursing"
+              ],
+              "part": null,
+              "kind": "joint_cell"
+            },
+            {
+              "position": 2,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_fundamental"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 3,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "humanities_social_cross_cultural"
+              ],
+              "part": null,
+              "kind": "open"
+            }
+          ],
+          "cu": "5",
+          "page": 2,
+          "balance": "exact"
+        },
+        {
+          "year": 4,
+          "season": "spring",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 2250",
+                "NURS 2350"
+              ],
+              "cu": "3",
+              "markers": [
+                "nursing"
+              ],
+              "part": null,
+              "kind": "joint_cell"
+            },
+            {
+              "position": 2,
+              "codes": [
+                "NURS 4000"
+              ],
+              "cu": "1",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 3,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_fundamental"
+              ],
+              "part": null,
+              "kind": "open"
+            }
+          ],
+          "cu": "5",
+          "page": 2,
+          "balance": "exact"
+        },
+        {
+          "year": 5,
+          "season": "fall",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 3820"
+              ],
+              "cu": "1.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 2,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_fundamental"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 3,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "health_care_management"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 4,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_breadth"
+              ],
+              "part": null,
+              "kind": "open"
+            }
+          ],
+          "cu": "4.5",
+          "page": 2,
+          "balance": "exact"
+        },
+        {
+          "year": 5,
+          "season": "spring",
+          "items": [
+            {
+              "position": 1,
+              "codes": [
+                "NURS 3900"
+              ],
+              "cu": "3",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 2,
+              "codes": [
+                "NURS 3890"
+              ],
+              "cu": "0.5",
+              "markers": [],
+              "part": null,
+              "kind": "one"
+            },
+            {
+              "position": 3,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "humanities_social_cross_cultural"
+              ],
+              "part": null,
+              "kind": "open"
+            },
+            {
+              "position": 4,
+              "codes": [],
+              "cu": "1",
+              "markers": [
+                "business_breadth_global"
+              ],
+              "part": null,
+              "kind": "open"
+            }
+          ],
+          "cu": "5.5",
+          "page": 2,
+          "balance": "exact"
+        }
+      ],
+      "kind": "coded",
+      "fragments": [],
+      "ordered_eight": false,
+      "repeated_term_label": false,
+      "years_with_codes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "policy_definitions": {
+      "capstone_fall_2027": {
+        "effective_offering": "Fall 2027",
+        "target": "senior_capstone",
+        "prior_groups": [
+          "all_business_fundamentals",
+          "leadership_journey",
+          "other_prerequisites"
+        ]
+      },
+      "dmd_last_2026": {
+        "last_admission": "Fall 2026"
+      },
+      "vic_start_2027": {
+        "target": "https://catalog.upenn.edu/undergraduate/programs/visual-interactive-computing-bse/",
+        "first_admission": "Fall 2027",
+        "supersedes": "https://catalog.upenn.edu/undergraduate/programs/digital-media-design-bse/"
+      },
+      "restricted_statistics_2021": {
+        "effective": "Fall 2021",
+        "only_free_electives": [
+          "STAT 4050",
+          "STAT 4220"
+        ]
+      },
+      "engineering_2020": {
+        "specific_program_entry": "Fall 2020 onward"
+      }
+    }
+  },
+  "unmatched": [
+    {
+      "school_id": "upenn.edu",
+      "program_id": "upenn.edu/p/8e6ab95e5c4479d2323f",
+      "unit_ids": [
+        "upenn.edu/u/0adc4c0419f1134a236e"
+      ],
+      "degree": "BA",
+      "directory": "https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/",
+      "source": null,
+      "named_source": null,
+      "scope": "unresolved"
+    }
+  ],
+  "needs_cu_review": [
+    "https://catalog.upenn.edu/undergraduate/programs/chemical-biomolecular-engineering-bse/",
+    "https://catalog.upenn.edu/undergraduate/programs/computer-engineering-bse/"
+  ]
+}

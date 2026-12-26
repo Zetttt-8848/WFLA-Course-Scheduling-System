@@ -21,7 +21,7 @@ export const method = {
   'same-building-days-11':'同楼调配后调课 · 均衡','same-building-days-21':'同楼调配后调课 · 学生优先',
   'same-building-days-12':'同楼调配后调课 · 教师优先','shared-book-days-11':'扩展搜索后调课 · 均衡',
   'shared-book-days-21':'扩展搜索后调课 · 学生优先','shared-book-days-12':'扩展搜索后调课 · 教师优先',
-  published:'固定原排课',coverage:'覆盖优先',physical:'班号合并',flow:'分层选课',fair_flow:'最差组优先',decomposed:'分步排课',balanced:'师生均衡',
+  published:'固定原排课',coverage:'覆盖优先',physical:'班号合并',flow:'分层选课',fair_flow:'最差组优先',exchange:'同条件调剂',decomposed:'分步排课',balanced:'师生均衡',
   'balanced-1-1':'师生均衡','balanced-2-1':'学生优先','balanced-1-2':'教师优先',
   'retime-1-1':'固定名册调课','retime-2-1':'固定名册 · 学生优先','retime-1-2':'固定名册 · 教师优先',
   'rest-1-1':'保护课间休息','rest-2-1':'保护休息 · 学生优先','rest-1-2':'保护休息 · 教师优先',

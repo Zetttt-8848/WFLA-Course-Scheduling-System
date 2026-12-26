@@ -29,6 +29,18 @@ python -m university.diagrams.run collect --folder output/diagram-batch --archiv
 python -m university.diagrams.run verify --archive output/diagram-new.json
 ~~~
 
+## 教学安排固定的调剂
+
+工作台中选择「固定开班 · 发布前组间调剂」。保护开关默认为开，因完整人数和学生套餐总数都固定，此时保留原分配。只有比较未发布草案时，才可用关闭保护的模式研究取舍。在历史课表和事故处理中禁用。已保护、毕业、锁班、信息不完整和续读中的学生均保持原分配。
+
+将除标识及统计分组（年级、专业、学科）外全部字段相同的学生划为一个可交换集合。使用前应确认资格和保留席位全部写入实际约束，不能只通过报表标签表达。所有人仍保留原请求。集合内完整者人数固定，按不同报表分组组合设置整数获配人数。目标依次是最大化精确最低组比例、最小化低于 95% 的分组条数、最少原完整者转出。原组有 a 人完整，调整后有 b 人完整，至少 max(a−b, 0) 人转出。让每个净转出者与一个净转入者交换整份分配即可取等，且所有班次、教师和教室保持原样。跨组得失不能相互冲销。课表核验之后再逐个检查套餐多重集、逐人保护和师生得失。
+
+~~~sh
+python -m university.diagrams.transfer run --folder output/diagram-transfer
+python -m university.diagrams.transfer collect --folder output/diagram-transfer --archive output/diagram-transfer.json
+python -m university.diagrams.transfer verify --archive output/diagram-transfer.json
+~~~
+
 ## 最差组复测
 
 [8 组逐人结果](balanced.json)均保持完整人数和必修获配量，全部达到等大单专业分区给出的独立最差比例上界。若 \(q\) 个专业各有 \(n\) 人且互斥，最多完整 \(K^*\) 人，那么至少一组不超过 \(\lfloor K^*/q\rfloor/n\)。该上界只在这里的合成分区成立。

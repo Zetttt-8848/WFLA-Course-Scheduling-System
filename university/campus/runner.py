@@ -132,7 +132,12 @@ def execute(doc,*,mode="coverage",variant="development",manifest=None,seconds_le
     limits=m["limits"].copy()
     if seconds_left is not None:
         limits["seconds"]=max(0,min(limits["seconds"],seconds_left))
-    if mode in ("retime","rest"):
+    if mode=="exchange":
+        from .exchange import solve as exchange
+        if not config.get("before") or set(config)-{"before","protect"}:
+            raise Invalid("A checked prior allocation and optional protection are required")
+        raw=exchange(doc,seed=m["seed"],**limits,**config)
+    elif mode in ("retime","rest"):
         from .retime import solve as retime
         if not config.get("before") or set(config)-{"before","weights"}:
             raise Invalid("A checked existing timetable and optional weights are required for retiming")
@@ -142,6 +147,10 @@ def execute(doc,*,mode="coverage",variant="development",manifest=None,seconds_le
     raw["peak_mib"]=peak_mib()
     before_check=monotonic()
     results,status=signpost(doc,m,raw,affected=config.get("affected",()))
+    if mode=="exchange" and results and results["valid"]:
+        from .exchange import verify as verify_exchange
+        raw["exchange_audit"]=verify_exchange(doc,config["before"],raw["plan"],
+                                        protect=config.get("protect",False),review=results)
     if mode=="rest" and results and results["valid"]:
         from .rest import losses
         from .metrics import measure

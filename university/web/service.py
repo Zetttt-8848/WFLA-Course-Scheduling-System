@@ -23,7 +23,7 @@ DEMOS={"joint":("师资与教室冲突",joint_demo),"capacity":("90 席与 100 �
        "linked":("跨列课与必选实验",cross_listed),"comfort":("高负荷课程分散",concentration),
        "registration":("整组注册与资格限制",registration_demo),
        "redistribute":("相同总名额 · 授权调剂",lambda:registration_budget(redistribute=True))}
-STRATEGIES={"published","coverage","physical","flow","fair_flow","decomposed","balanced","readiness","retime","rest"}
+STRATEGIES={"published","coverage","physical","flow","fair_flow","decomposed","balanced","readiness","retime","rest","exchange"}
 
 
 def require(ok,message):
@@ -166,12 +166,15 @@ def optimize(state,options):
     protect=bool(options.get("protect"))
     ready=mode=="readiness"
     require(not ready or d["evidence_type"] in ("synthetic","public_simulation"),"额外需求探针仅用于仿真")
-    require(not protect or (old and old["plan"] and mode in ("balanced","coverage","physical","flow","fair_flow","readiness")),
+    require(not protect or (old and old["plan"] and mode in ("balanced","coverage","physical","flow","fair_flow","readiness","exchange")),
             "请先建立有效对照并选择联合排课模式")
     prior=old["plan"] if protect and not ready else None
     guarded=[k for k,o in old["audit"]["outcomes"].items() if o["complete"]] if protect else []
     m=freeze(d,variant="interactive")
-    if mode in ("retime","rest"):
+    if mode=="exchange":
+        require(old and old["plan"] and old["audit"]["valid"],"组间调剂需要一份有效的备选课表")
+        b=execute(d,mode=mode,variant="interactive",manifest=m,before=old["plan"],protect=protect)
+    elif mode in ("retime","rest"):
         require(old and old["plan"] and old["audit"]["valid"],"请先生成或载入有效常态课表")
         b=execute(d,mode=mode,variant="interactive",manifest=m,weights=tuple(weights),before=old["plan"])
     else:

@@ -14,7 +14,7 @@ from ..policies import level_audit
 SCALARS=("required","required_met","required_rate","primary_rate","alternative_rate","teachers_used",
          "choice_total","first_choices","approved_alternatives","open_count","candidate_sections")
 FLAGS=("status","runtime_s","candidate_s","peak_mib","groups","routes","complete_search","scope","limit_reason",
-       "flow_nodes","flow_arcs","max_flow_width","represented_paths","path_count_bits","ratio_scale")
+       "flow_nodes","flow_arcs","max_flow_width","represented_paths","path_count_bits","ratio_scale","exchange_audit")
 
 
 def indices(v,keys):

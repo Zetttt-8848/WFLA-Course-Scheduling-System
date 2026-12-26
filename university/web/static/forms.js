@@ -57,6 +57,7 @@ export function solve(){
   if(d.has_published)variants.published='固定原有时段再分班'
   if(d.stats?.valid)variants.retime='固定名册 · 调整上课时间'
   if(d.stats?.valid)variants.rest='固定名册 · 保护课间休息'
+  if(d.stats?.valid)variants.exchange='固定开班 · 发布前组间调剂'
   if(['synthetic','public_simulation'].includes(d.evidence_type))variants.readiness='联合排课 · 预置余量'
   modal('求解设置',`<div class="stack">
     <div class="row">${scopeTitle(d)} · ${fmt(d.meta.N)} 人 · ${fmt(d.sections.length)} 个候选班</div>
@@ -72,11 +73,13 @@ export function solve(){
 export function updateMode(){
   const mode=$('#solve-mode').value
   $('#weight-box').hidden=!['balanced','readiness','retime','rest'].includes(mode)
-  $('#keep-box').hidden=!view.d.stats?.valid||!['coverage','physical','flow','fair_flow','balanced','readiness'].includes(mode)
+  $('#keep-box').hidden=!view.d.stats?.valid||!['coverage','physical','flow','fair_flow','balanced','readiness','exchange'].includes(mode)
   $('#keep-note').textContent=mode==='readiness'?'机动余量模式仅保留原完整者。必修得失按人另查。':
+    mode==='exchange'?'总量固定时，保护全部原完整者将保留原方案。只有在比较未公布的备选草案时才可取消保护。':
     '同时保护每位学生各项必修的既有获配数量。服务目标相同时，减少班次和个人变化优先于舒适度。'
   $('#solve-explain').textContent={
     balanced:'在硬约束、完整获配、必修等服务目标基础上优化高负荷集聚。分别比较共同人群与全体师生。',
+    exchange:'只在请求、资格和可用时间等条件完全相同的人之间交换整份分班结果。先提高最差组比例，再减少低于 95% 的分组数，最后尽量减少个人变动。总获配人数、每班人数和师资场地不变。变动者可能失去原完整安排，务必查看配对结果。',
     retime:'锁定全部学生的班号、教室、师资、席位和总课时。只用原有时段选项，先压低最高负荷，再考虑师生 P95 和改班数。每个人的峰值和相邻高负荷次数均不得上升。用餐、空档和早晚课仍须单独查看。',
     rest:'固定原班号、师资和教室，同时保护每个人的峰值、连堂、用餐、长空档、碎片化间隔、通勤与已登记偏好。保留每班上课次数。未指定到校天数偏好时，天数仍可改变。',
     coverage:'在许可组合内联合确定开班、教师、时段、教室和人员分配，以完整获配为首要目标。',
@@ -134,6 +137,10 @@ export function meta(){
       ['相同需求组',fmt(s.log.groups)],['中间节点与起点',fmt(s.log.flow_nodes)],['决策边',fmt(s.log.flow_arcs)],['最宽一层',fmt(s.log.max_flow_width)],
       ['组内路径数合计',s.log.routes!=null?fmt(s.log.routes):s.log.represented_paths?h(s.log.represented_paths):fmt(s.log.path_count_bits)+' 位二进制']
     ])+'<p class="sub">路径包括部分获配和未选课选项。不同组之间还需协调共享资源。路径总数不能当作全校可行课表数量。</p>':''}
+    ${s?.log.exchange_audit?'<h3>发布前组间调剂</h3>'+facts([
+      ['调剂前低于线的组',fmt(s.log.exchange_audit.prior_below)],['调剂后低于线的组',fmt(s.log.exchange_audit.below)],
+      ['新完整获配',fmt(s.log.exchange_audit.gained)],['失去完整获配',fmt(s.log.exchange_audit.lost)],
+      ['分班改变人数',fmt(s.log.exchange_audit.changed)]])+ '<p class="sub">分组有重叠。已复核每班占用和所有教学安排不变。</p>':''}
     <small>输入 SHA-256</small><code>${h(m.input_hash)}</code><small>需求 SHA-256</small><code>${h(m.demand_hash)}</code>
     ${d.identity.revision?'<small>初始样例运行版本</small><code>'+h(d.identity.revision)+'</code>':''}
     <p class="sub">只计完整取得要求组合的独立学生。逐校单独比较 100K 与 95N，不能用显示的百分数判定。</p></div>`)
