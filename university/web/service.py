@@ -23,7 +23,7 @@ DEMOS={"joint":("师资与教室冲突",joint_demo),"capacity":("90 席与 100 �
        "linked":("跨列课与必选实验",cross_listed),"comfort":("高负荷课程分散",concentration),
        "registration":("整组注册与资格限制",registration_demo),
        "redistribute":("相同总名额 · 授权调剂",lambda:registration_budget(redistribute=True))}
-STRATEGIES={"published","coverage","physical","decomposed","balanced","readiness"}
+STRATEGIES={"published","coverage","physical","decomposed","balanced","readiness","retime"}
 
 
 def require(ok,message):
@@ -134,6 +134,28 @@ def upload(data):
     return workspace(d,dict(kind="local",key=d["school_id"],title=d["school_id"],case=d["scenario_id"]))
 
 
+def check_retime(d,old,new):
+    left,right=old["plan"],new["plan"]
+    require(left["open"].keys()==right["open"].keys() and left["assignments"]==right["assignments"],
+            "调课不得改变开班或学生分班")
+    for section in d["sections"]:
+        sid=section["id"]
+        if left["open"].get(sid)==right["open"].get(sid):
+            continue
+        options={x["id"]:x for x in section["options"]}
+        a,b=(options[t["open"][sid]] for t in (left,right))
+        require(not section.get("occupied") and
+                all(a.get(k)==b.get(k) for k in ("room","capacity","teachers")),
+                "受保护岗位、席位或教室发生变动")
+        minutes=lambda plan:sum(t[2]-t[1] for t in plan["audit"]["events"][sid])
+        require(minutes(old)==minutes(new),"课时变化未获批准")
+    for role in ("student","instructor"):
+        a,b=(n["loads"][role]["people"] for n in (old,new))
+        require(a.keys()==b.keys() and all(a[u]["class_minutes"]==b[u]["class_minutes"] and
+                a[u]["peak"]>=b[u]["peak"] and a[u]["adjacent_high"]>=b[u]["adjacent_high"]
+                for u in a),"调课后个人负荷保护未通过")
+
+
 def optimize(state,options):
     require(not state["incident"],"事故处理中，请先完成恢复或切换数据集")
     d=state["doc"]
@@ -149,16 +171,22 @@ def optimize(state,options):
     prior=old["plan"] if protect and not ready else None
     guarded=[k for k,o in old["audit"]["outcomes"].items() if o["complete"]] if protect else []
     m=freeze(d,variant="interactive")
-    b=execute(d,mode="balanced" if ready else mode,variant="interactive",manifest=m,
-              weights=tuple(weights),preserve=guarded,before=prior,match_before=bool(prior),
-              retain=True,readiness=ready,carry_mandatory=bool(prior))
+    if mode=="retime":
+        require(old and old["plan"] and old["audit"]["valid"],"请先生成或载入有效常态课表")
+        b=execute(d,mode=mode,variant="interactive",manifest=m,weights=tuple(weights),before=old["plan"])
+    else:
+        b=execute(d,mode="balanced" if ready else mode,variant="interactive",manifest=m,
+                  weights=tuple(weights),preserve=guarded,before=prior,match_before=bool(prior),
+                  retain=True,readiness=ready,carry_mandatory=bool(prior))
     raw=b["solver"]
-    label=mode if mode not in ("balanced","readiness") else f"{mode}-{weights[0]}-{weights[1]}"
+    label=mode if mode not in ("balanced","readiness","retime") else f"{mode}-{weights[0]}-{weights[1]}"
     if not raw.get("plan") or not b.get("audit") or not b["audit"]["valid"]:
         return dict(state,attempt=dict(mode=label,status=raw["status"],reason=raw.get("limit_reason"),
                    runtime=raw["runtime_s"],excluded=raw.get("excluded_options",{}),
                    errors=(b["audit"] or {}).get("errors",[])[:50]),action="no_candidate")
     new=candidate(d,m,raw["plan"],label=label,log=raw,summary=b["summary"])
+    if mode=="retime":
+        check_retime(d,old,new)
     if ready:
         from ..campus.readiness import check_packages
         new["probe"]=check_packages(d,new["plan"],raw["spare"],preserve=guarded)

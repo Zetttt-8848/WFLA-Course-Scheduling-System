@@ -70,6 +70,9 @@ from .madison import registration as fig_design
 from .policies import madison as madison_rooms
 from .madison import results as fig_scores
 from .madison import ledger as fig_reassignments
+from .madison import day_ledger as fig_times
+from .policies import hopkins_cs
+from .census.faculty_detail.extension import berkeley_physics
 from .census.faculty_detail.extension import duke_focus
 from .census.faculty_detail.extension import bu_teams
 from .policies import usc_witnesses
@@ -101,6 +104,8 @@ from .catalogs.pathways.emory import records as emory_degrees
 from .catalogs.pathways.expanded import coverage as expanded_degrees
 from .catalogs.pathways.reach3 import coverage as reach3_degrees
 from .catalogs.pathways.reach4 import coverage as reach4_degrees
+from .catalogs.pathways.reach5 import coverage as reach5_degrees
+from .catalogs.pathways.tufts import records as tufts_pathways
 from .policies import san_diego
 from .policies import usc_campus
 from .census.faculty_detail.extension import brown_overlap
@@ -301,7 +306,8 @@ def records():
                    wisconsin_figs, wisconsin_history, bc_pairs, level_audit, duke, bc_current, fig_design,
                    madison_rooms, fig_scores, duke_focus, virginia, reach4_degrees, bu_teams, usc_witnesses,
                    fig_reassignments, usc_partitions, boston_spaces, annarbor, yale_studies,
-                   berkeley_bio, hopkins_shuttle):
+                   berkeley_bio, hopkins_shuttle, tufts_pathways, reach5_degrees, fig_times,
+                   hopkins_cs, berkeley_physics):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

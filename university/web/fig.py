@@ -9,7 +9,11 @@ from ..madison.registration import SCHOOL,cases,arms
 from ..madison.instance import build
 from ..madison.experiments import replay,unpack
 from ..madison.results import load
-from ..madison.ledger import records
+from ..madison.ledger import records,weights
+from ..madison.day_ledger import archived
+from ..madison.day_options import extend
+from ..madison.day_trials import trial
+from ..campus.audit import audit
 from ..madison.reassign import CONFIG,prepare,panel
 from ..madison.neighbors import crosswalk,relaxed
 
@@ -21,7 +25,9 @@ def label(mode,ws,wt):
 def choices():
     return [dict(key=SCHOOL,case=c["id"],N=c["each"]*len(_labels()),each=c["each"],
                  transfer=c["interbuilding_minutes"],optional=c["optional"],intensity=c["intensity"],
-                 methods=[label(*a) for a in arms(c)]+CONFIG["arms"]) for c in cases()]
+                 methods=[label(*a) for a in arms(c)]+CONFIG["arms"]+
+                         [f"{arm}-days-{ws}{wt}" for arm in CONFIG["arms"] for ws,wt in weights(c)])
+            for c in cases()]
 
 
 @lru_cache(maxsize=1)
@@ -34,6 +40,7 @@ def _labels():
 def _archive():
     sets={(c["id"],label(m,w,t)):(row,m,w,t) for c,m,w,t,row in load()}
     sets.update({(c["id"],a):(row,a,None,None) for c,a,row in records()})
+    sets.update({(c["id"],f"{a}-days-{w}{t}"):(row,a,w,t) for c,a,(w,t),row in archived()})
     if set(sets)!={(item["case"],method) for item in choices() for method in item["methods"]}:
         raise Invalid("本地 FIG 试验清单不完整")
     return sets
@@ -49,11 +56,21 @@ def open_workspace(key,case,method):
     src,*settings=table[case,"published"]
     first,old,_=replay(base,src,*settings)
     row,mode,w,t=table[case,method]
+    prior_label="published"
     if mode in CONFIG["arms"]:
         protected=sorted(u for u,p in old["outcomes"].items() if p["complete"])
-        panel(base,first,old,protected,mode,item=row)
+        origin=table[case,mode][0]
+        panel(base,first,old,protected,mode,item=origin)
         doc,_,before=prepare(base,first,old,mode)
-        plan=unpack(doc,row["plan"])
+        plan=unpack(doc,origin["plan"])
+        if w is not None:
+            prior_label=mode
+            doc,before=extend(doc,plan)
+            prior=audit(doc,before)
+            if not prior["valid"]:
+                raise Invalid("原有的分班或教室选择未通过复核")
+            trial((doc["fig"]["case"],mode,origin,doc,before,prior,old),[w,t],stored=row)
+            plan=None if row["edits"] is None else dict(before,open={**before["open"],**row["edits"]})
     else:
         doc=base
         before=first
@@ -64,11 +81,11 @@ def open_workspace(key,case,method):
     checked=candidate(doc,manifest,plan,label=method,summary=row["summary"],log=row["solver"])
     state=workspace(doc,dict(kind="fig",key=key,title="UW–Madison FIG",case=case,method=method,
                               revision=row["environment"]["commit"],methods=options["methods"]),checked)
-    state["fig_bounds"]=relaxed(base,doc)
+    state["fig_bounds"]=relaxed(base if prior_label=="published" else doc,doc)
     if method!="published" and plan is not None:
         # The parent solver's timing and eligibility statistics describe the
         # original input. Only an independent audit is reused on an expanded input.
-        prev=candidate(doc,manifest,before,label="published")
+        prev=candidate(doc,manifest,before,label=prior_label)
         state.update(previous=prev,comparison=comparison(prev["audit"],checked["audit"],prev["loads"],checked["loads"]))
     return state
 

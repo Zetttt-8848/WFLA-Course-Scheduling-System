@@ -183,6 +183,22 @@ def test_day_and_comparison_have_a_stable_cohort(desk):
     assert verify(export("bundle.zip"))["valid"]
 
 
+def test_retiming_keeps_each_assignment_and_supports_reversion(desk):
+    _,_,post,export=desk
+    post("import",export_xlsx(concentration()))
+    post("solve",dict(mode="retime"),422)
+    initial=post("solve",dict(mode="published"))
+    baseline=json.loads(export("plan.json"))
+    after=post("solve",dict(mode="retime",weights=[2,1]))
+    plan=json.loads(export("plan.json"))
+    assert plan["assignments"]==baseline["assignments"] and plan["open"]!=baseline["open"]
+    assert after["stats"]["K"]==initial["stats"]["K"]==12
+    assert after["paired"]["both_primary_improved"] and after["stats"]["label"]=="retime-2-1"
+    assert verify(export("bundle.zip"))["K"]==12
+    assert post("previous")["stats"]==initial["stats"]
+    assert json.loads(export("plan.json"))==baseline
+
+
 def test_local_incident_needs_explicit_scope_and_new_students_remain_in_N(desk):
     _,_,post,export=desk
     doc=capacity_demo()

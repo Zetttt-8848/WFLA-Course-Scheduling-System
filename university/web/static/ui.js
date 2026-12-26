@@ -18,8 +18,12 @@ export const week0 = x => add(x,-weekday(x))
 export const wkdays = ['周一','周二','周三','周四','周五','周六','周日']
 export const method = {
   'same-building':'同楼调配 · 保护原完整者','shared-book':'扩大教室搜索 · 保护原完整者',
+  'same-building-days-11':'同楼调配后调课 · 均衡','same-building-days-21':'同楼调配后调课 · 学生优先',
+  'same-building-days-12':'同楼调配后调课 · 教师优先','shared-book-days-11':'扩展搜索后调课 · 均衡',
+  'shared-book-days-21':'扩展搜索后调课 · 学生优先','shared-book-days-12':'扩展搜索后调课 · 教师优先',
   published:'固定原排课',coverage:'覆盖优先',physical:'班号合并',decomposed:'分步排课',balanced:'师生均衡',
   'balanced-1-1':'师生均衡','balanced-2-1':'学生优先','balanced-1-2':'教师优先',
+  'retime-1-1':'固定名册调课','retime-2-1':'固定名册 · 学生优先','retime-1-2':'固定名册 · 教师优先',
   'readiness-1-1':'预留机动空间','readiness-2-1':'机动 · 学生优先','readiness-1-2':'机动 · 教师优先',
   none:'仅撤下失效安排',local:'局部修复',global:'全局重排',imported:'外部方案',stable:'稳定优先','stable-balanced':'稳定与均衡'}
 export const eventLabel = {instructor_absence:'教师请假',lab_closure:'实验室关闭',building_closure:'整栋楼停用',

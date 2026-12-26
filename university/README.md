@@ -114,3 +114,7 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [工作台联选视图](web/README.md)从完整分配记录还原每个组的申请与结果，按组号切换周课表。另见 [Yale Directed Studies](census/faculty_detail/extension/yale_studies.md)、[Michigan 工程学期序列](catalogs/pathways/annarbor/README.md)、[Boston University 教室](policies/BOSTON_SPACES.md)及 [USC 001 与 014 分区](policies/USC_PARTITIONS.md)。
 
 [固定名册后调课](campus/README.md)保留每人的班号，分别保护师生个人峰值和相邻高负荷次数。[Berkeley 生物课](census/faculty_detail/extension/berkeley_bio.md)核对 2026 春联选关系、人数与实验容量异常。[Johns Hopkins 班车](policies/HOPKINS_SHUTTLE.md)按方向和候车时间核对跨校区转场。
+
+[第五版专业索引](catalogs/pathways/reach5/README.md)纳入 Michigan Engineering 和 [Tufts](catalogs/pathways/tufts/README.md)。4,332 条中 3,274 条有关联资料，2,198 条具名，1,024 条有培养样例，687 条给出年级课号，381 条在一份样表中覆盖四年。有 1,058 条尚缺资料关联，不能据此推算真实需求。运行 `python -m university.directory --out output/research/directory-v5` 导出 Excel 和 JSON Lines。
+
+[22 份同班调课](madison/README.md)及原先 56 份对照已接入[工作台](web/README.md)。另见 [Berkeley 物理关联登记](census/faculty_detail/extension/berkeley_physics.md)及 [Johns Hopkins CS 院系复核](policies/HOPKINS_CS.md)。
