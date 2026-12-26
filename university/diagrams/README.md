@@ -29,6 +29,19 @@ python -m university.diagrams.run collect --folder output/diagram-batch --archiv
 python -m university.diagrams.run verify --archive output/diagram-new.json
 ~~~
 
+## 分层选课的最差组目标
+
+在新方案中选 `fair_flow`。固定前序目标后，依次统计团队中每个校区、年级、学科、专业及专业与年级交叉组的完整获配人数。双专业学生在两个相应分组各计一次，全校仍以本人为单位。令各组人数为 \(n_i\)，最大组为 \(M\)。指标网格 \(D\) 为各组人数的最小公倍数和 \(M^2\) 中较小者。加入 \(D K_i \ge n_i z\)，最大化整数 \(z\)。公倍数网格可以精确表示所有可能的组比例。另一情形中，不同有理数的间距至少为 \(1/M^2\)，因此向下取整后的顺序仍严格一致。复核直接用原始整数分子分母。课程首选和开班数在最差组之后优化。
+
+以停用个体保护的新方案与原来的未公布草案比较时，实验另加完整人数和必修单位总数的硬下界。逐人对照完整获配者进出、必修损失与增加，以及共同人群的师生负荷。原有个人保护另有独立入口。在保护已公布方案的模式中，个人与班次变动优先于组别目标。组别不平衡若来自明确的席位上限且坚持原完整者全保留，单靠重排无法改善。
+
+~~~sh
+python -m university.campus demo joint --mode fair_flow --out output/diagram-fair
+python -m university.diagrams.equity run --folder output/diagram-equity
+python -m university.diagrams.equity collect --folder output/diagram-equity --archive output/diagram-adjusted.json
+python -m university.diagrams.equity verify --archive output/diagram-adjusted.json
+~~~
+
 首次运行先冻结所有输入摘要。中断时使用相同代码和路径并将 run 换成 resume。collect 只读已经完成的检查点，按冻结名册逐人恢复分配，重验可行性、选课口径、各分组、硬约束和师生负荷。导出目录须使用新名称。试验分开复核，禁止用多次成功学生的并集报告结果。
 
 ## 第一轮实测

@@ -98,6 +98,8 @@ from .policies import torrey_math, madison_fig
 from .census.faculty_detail.extension import gatech_standing, gatech_credit
 from .census.faculty_detail.extension import florida_load
 from .catalogs.pathways.illinois import records as uiuc_curriculum
+from .catalogs.pathways.reach7 import coverage as reach7_degrees
+from .policies import berkeley_space
 from .census.faculty_detail.extension import illinois_connections, berkeley_credit
 from .census.faculty_detail.extension import virginia_engagements,virginia_space
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
@@ -342,7 +344,8 @@ def records():
                    homewood_review, berkeley_chem, berkeley_load, hopkins_coreqs,
                    hopkins_foundation, harvard_requirements, umich_audit, semester_ledger,
                    diagram_grid, illinois_connections, berkeley_credit, diagram_results, continuity_grid,
-                   torrey_math, madison_fig, gatech_standing, gatech_credit, florida_load, uiuc_curriculum):
+                   torrey_math, madison_fig, gatech_standing, gatech_credit, florida_load, uiuc_curriculum,
+                   reach7_degrees, berkeley_space):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

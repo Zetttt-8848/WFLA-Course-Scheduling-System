@@ -236,7 +236,8 @@ def _forced_capacity_bound(inst):
 
 
 def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
-             max_routes,affected,partial,change_ceiling=None,retain=False,physical=False,flow=False):
+             max_routes,affected,partial,change_ceiling=None,retain=False,physical=False,flow=False,
+             fair=False,service_minimum=None):
     faculty=_resource_constraints(model,inst,opened)
     stages=[]
     if staff_only:
@@ -291,6 +292,9 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
             obligatory.extend(paths.required)
             first.extend(paths.preferred)
             reassignments.extend(paths.changes)
+            if fair:
+                for key in _quality_groups(person):
+                    floor_counts[key].append((size,served))
             cost_people+=size
             continue
         paths=[]
@@ -360,6 +364,9 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
         model.add(sum(complete)<=_forced_capacity_bound(inst))
     if inst.mandatory_minimum:
         model.add(sum(obligatory)<=inst.mandatory_upper)
+    if service_minimum is not None:
+        model.add(sum(complete)>=service_minimum["K"])
+        model.add(sum(obligatory)>=service_minimum["required_met"])
     stages.append(("full_students",-sum(complete)))
     if entrant_complete:
         stages.append(("incoming_full_students",-sum(entrant_complete)))
@@ -394,6 +401,10 @@ def _compile(inst,model,opened,*,balanced,weights,preserve,expand,staff_only,
             stages[0]=("service_then_full_students",-((cost_people+1)*met+sum(complete)))
     if "seat_expansion" in inst.raw:
         stages.append(("extra_authorized_seats",inst.expense))
+    if fair and floor_counts:
+        from .coverage_floor import attach
+        floor,inst.ratio_scale=attach(model,floor_counts)
+        stages.append(("worst_group_scaled",-floor))
     if balanced and floor_counts:
         floor=model.new_int_var(0,10000,"group floor")
         for terms in floor_counts.values():
@@ -465,14 +476,21 @@ class _Incumbents(cp_model.CpSolverSolutionCallback):
 def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
           before=None,fixed=None,locked_people=(),preserve=(),affected=(),
           weights=(1,1),expand=False,max_routes=120000,partial=True,change_ceiling=None,
-          retain=False,match_before=False,readiness=False,carry_mandatory=False,entrant_target=()):
+          retain=False,match_before=False,readiness=False,carry_mandatory=False,entrant_target=(),
+          service_minimum=None):
     """Return one complete witness and a log. A timeout is not an infeasibility claim."""
     start=monotonic()
     deadline=start+seconds
     log=dict(mode=mode,seed=seed,workers=workers,seconds=seconds,memory_mib=memory_mib,
              weights=list(weights),stages=[],candidate_s=None,plan=None,complete_search=False)
-    if mode not in ("coverage","physical","flow","balanced","published","decomposed","supply"):
+    if mode not in ("coverage","physical","flow","fair_flow","balanced","published","decomposed","supply"):
         raise Invalid("Unknown optimization mode")
+    if service_minimum is not None:
+        from .coverage_floor import ensure_floor
+        if mode!="fair_flow" or before is not None:
+            raise Invalid("Aggregate service floors require a fresh fair_flow allocation")
+        service_minimum=ensure_floor(service_minimum)
+        log["service_minimum"]=service_minimum
     minimums={}
     if entrant_target:
         if not before or change_ceiling is None or not doc.get("incident") or carry_mandatory:
@@ -481,7 +499,7 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
             raise Invalid("Incumbents cannot be marked as new demand")
         log["entrant_target"]=len(set(entrant_target))
     if carry_mandatory:
-        if (not before or mode not in ("balanced","coverage","physical","flow") or not retain or not match_before or
+        if (not before or mode not in ("balanced","coverage","physical","flow","fair_flow") or not retain or not match_before or
                 change_ceiling is not None or affected or fixed or locked_people or readiness or not partial
                 or doc.get("history") or doc.get("incident") or
                 tuple(weights) not in ((1,1),(2,1),(1,2))):
@@ -500,13 +518,13 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
                            proof_type="seats_and_zero_edits")
                 return log
     if change_ceiling is not None:
-        if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","physical","flow","balanced"):
+        if before is None or type(change_ceiling) is not int or change_ceiling<0 or mode not in ("coverage","physical","flow","fair_flow","balanced"):
             raise Invalid("An incident with a verified starting timetable and integer edit limit is required")
         log.update(change_ceiling=change_ceiling)
     if retain:
         log["retain_incumbents"]=True
     if match_before:
-        if before is None or mode not in ("coverage","physical","flow","balanced"):
+        if before is None or mode not in ("coverage","physical","flow","fair_flow","balanced"):
             raise Invalid("Matching requires a previous allocation and a joint mode")
         log["package_matching"]=True
     if readiness:
@@ -547,9 +565,12 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
         stages,grouped,num=_compile(inst,model,opened,balanced=mode=="balanced",weights=weights,
                                     preserve=set(preserve),expand=expand,staff_only=mode=="supply",
                                     max_routes=max_routes,affected=set(affected),partial=partial,
-                                    change_ceiling=change_ceiling,retain=retain,physical=mode=="physical",flow=mode=="flow")
+                                    change_ceiling=change_ceiling,retain=retain,physical=mode=="physical",
+                                    flow=mode in ("flow","fair_flow"),fair=mode=="fair_flow",service_minimum=service_minimum)
         log.update(groups=len(grouped),routes=num,options=len(opened),build_s=monotonic()-start)
-        if mode=="flow":
+        if mode in ("flow","fair_flow"):
+            if mode=="fair_flow":
+                log["ratio_scale"]=getattr(inst,"ratio_scale",None)
             log.update(flow_arcs=inst.diagram.arcs,flow_nodes=sum(g.nodes for _,g in grouped),
                        max_flow_width=max((g.width for _,g in grouped),default=0))
             if num>=1<<53:
@@ -613,6 +634,7 @@ def solve(doc,*,mode="coverage",seconds=20,seed=260901,workers=1,memory_mib=768,
             raise Invalid("Mandatory request units were lost during continuation")
         log["unchanged_witness"]=log["plan"]==before
     log["runtime_s"]=monotonic()-start
-    restricted=mode in ("decomposed","published","supply") or fixed or locked_people or preserve or not partial or carry_mandatory
+    restricted=(mode in ("decomposed","published","supply") or fixed or locked_people or preserve or
+                not partial or carry_mandatory or service_minimum is not None)
     log["scope"]="restricted" if restricted else "joint"
     return log

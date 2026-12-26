@@ -23,7 +23,7 @@ DEMOS={"joint":("师资与教室冲突",joint_demo),"capacity":("90 席与 100 �
        "linked":("跨列课与必选实验",cross_listed),"comfort":("高负荷课程分散",concentration),
        "registration":("整组注册与资格限制",registration_demo),
        "redistribute":("相同总名额 · 授权调剂",lambda:registration_budget(redistribute=True))}
-STRATEGIES={"published","coverage","physical","flow","decomposed","balanced","readiness","retime","rest"}
+STRATEGIES={"published","coverage","physical","flow","fair_flow","decomposed","balanced","readiness","retime","rest"}
 
 
 def require(ok,message):
@@ -166,7 +166,7 @@ def optimize(state,options):
     protect=bool(options.get("protect"))
     ready=mode=="readiness"
     require(not ready or d["evidence_type"] in ("synthetic","public_simulation"),"额外需求探针仅用于仿真")
-    require(not protect or (old and old["plan"] and mode in ("balanced","coverage","physical","flow","readiness")),
+    require(not protect or (old and old["plan"] and mode in ("balanced","coverage","physical","flow","fair_flow","readiness")),
             "请先建立有效对照并选择联合排课模式")
     prior=old["plan"] if protect and not ready else None
     guarded=[k for k,o in old["audit"]["outcomes"].items() if o["complete"]] if protect else []

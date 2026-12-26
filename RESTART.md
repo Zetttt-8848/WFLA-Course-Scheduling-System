@@ -2,6 +2,24 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第四个恢复点
+
+提交 `f62cbdc` 记录 192 组固定场地的逐日复核。其 Windows 和 Ubuntu 工作流均因两份 Harvard 汇总 CSV 被忽略而失败。`ab570a7` 逐表核准后补齐两个依赖并通过两端 CI。该提交也提供分层联合排课。提交 `935861e` 保留 [24 个计算单元](university/diagrams/README.md)和原容量下的 [Homewood 重排登记](university/homewood/README.md)。深度组合测试的获配不等于真实全校可行率。需要另核原 95% 与 94.99% 例子中的最差专业以及个人得失。
+
+~~~sh
+python -m university.diagrams.run verify
+python -m university.diagrams.ledger --xlsx output/research/diagrams-v1.xlsx
+python -m university.directory --out output/research/directory-v7
+python -m university.catalogs.pathways.reach7.coverage --deep
+python -m university.web
+~~~
+
+从 `935861e` 启动 Homewood 第三轮，受限输入仍在本机。检查 `output/dec26/homes76.log` 和 `university/homewood/recovery.json`，不要覆盖现有结果。未归档且原进程停止时执行下列恢复命令，完成后将 resume 改为 collect。计时环境会同时记录在研的 campus 目录状态，实际求解代码摘要另行冻结。
+
+~~~sh
+python -m university.homewood.continuity resume --source tmp/policies/jhu27 --baseline output/dec26/rooms-01 --folder output/dec26/continuity-01
+~~~
+
 ## 12 月 26 日第三个恢复点
 
 第 71 批 `9fa0dac` 更新 4,332 个目录标识，第 72 批 `7fd609e` 交付 66 个 Wisconsin 休息保护实验与 68 个旧版 Homewood 压力实验。第 73 批 `f691868` 提供修正口径下的整学期固定教室求解器。所有 192 个事先登记的场地情景已运行并从本地对应表逐日复核，汇总摘要 `4f68f72588187380d77bc61f5676b1e8d83d47b49c408c4a4a4c0f74bca6c6e9`。原预算仍然缺房，额外空间只用于上界构造。下一步在原预算内缩小未放置量与数学下界的差距，并实测停楼后的改动数。下一条指令仅在本机有源材料时可重放。其余指令可在新克隆运行。
