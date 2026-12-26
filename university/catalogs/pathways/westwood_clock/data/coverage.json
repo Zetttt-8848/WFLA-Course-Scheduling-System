@@ -1,0 +1,168 @@
+{
+  "version": "westwood-clock-v1",
+  "reviewed": "2026-12-26",
+  "school_id": "ucla.edu",
+  "term": "2026-27",
+  "status": "department_clocks_and_partial_template_comparison",
+  "pic": {
+    "scope": "Program in Computing, prefix normalization only",
+    "department": "https://www.pic.ucla.edu/schedule.html",
+    "registrar": "https://registrar.ucla.edu/faculty-staff/courses-and-programs/department-and-subject-area-codes",
+    "registrar_index_line": 252,
+    "explicit_example": "https://casb.ucla.edu/wp-content/uploads/sites/12/2024/07/2024-CASB-Orientation-Packet-Freshmen_7_15_24-2.pdf#page=8",
+    "example": [
+      "PIC 10A",
+      "COMPTNG 10A"
+    ],
+    "reviewed": "2026-12-26",
+    "method": "index_review",
+    "source_sha256": null
+  },
+  "term_keys": {
+    "26F": "2026-fall",
+    "27W": "2027-winter",
+    "27S": "2027-spring"
+  },
+  "grouping": "term_course_section_then_distinct_clock",
+  "days": "MTWRF",
+  "minimize": [
+    "peak_span",
+    "weekly_gap",
+    "edge_minutes"
+  ],
+  "edges_minutes_from_midnight": [
+    540,
+    1020
+  ],
+  "inputs": {
+    "westwood_load": "6e260a96de58c2e0dc97965df5fd0a809b74284580c36d466e4934a7d19d281d",
+    "cs31_candidates": "9e31cc638ca245ee5294197ca8acaa879f294845af412aa06b3ccd8e7b44cf30"
+  },
+  "scenario_inputs": "b36efce1ace82cf6b428d266cb27d27e4b13d63f8f6ec3d34067bfffe407aea9",
+  "files": {
+    "tables.jsonl": "364979a95707689aaf9b498a83cb8fb8dd4b5d35d4aef81676835ca9140de291",
+    "comparisons.jsonl": "783c1dbe928be43c0f50f479bf9ba742dee03c1abaae817213097ae994bc9656"
+  },
+  "summary": {
+    "all": {
+      "source_rows": 296,
+      "statuses": {
+        "timed": 266,
+        "cancelled": 9,
+        "variable": 21
+      },
+      "distinct_codes": 96,
+      "timed_codes": 91,
+      "timed_section_keys": 255,
+      "distinct_clocks_per_section_sum": 257,
+      "same_clock_repetitions": 9,
+      "sections_with_multiple_clocks": 2
+    },
+    "by_term": {
+      "2026-fall": {
+        "source_rows": 104,
+        "statuses": {
+          "timed": 87,
+          "variable": 16,
+          "cancelled": 1
+        },
+        "distinct_codes": 59,
+        "timed_codes": 53,
+        "timed_section_keys": 81,
+        "distinct_clocks_per_section_sum": 82,
+        "same_clock_repetitions": 5,
+        "sections_with_multiple_clocks": 1
+      },
+      "2027-winter": {
+        "source_rows": 99,
+        "statuses": {
+          "timed": 86,
+          "cancelled": 8,
+          "variable": 5
+        },
+        "distinct_codes": 59,
+        "timed_codes": 53,
+        "timed_section_keys": 82,
+        "distinct_clocks_per_section_sum": 83,
+        "same_clock_repetitions": 3,
+        "sections_with_multiple_clocks": 1
+      },
+      "2027-spring": {
+        "source_rows": 93,
+        "statuses": {
+          "timed": 93
+        },
+        "distinct_codes": 62,
+        "timed_codes": 62,
+        "timed_section_keys": 92,
+        "distinct_clocks_per_section_sum": 92,
+        "same_clock_repetitions": 1,
+        "sections_with_multiple_clocks": 0
+      }
+    },
+    "by_source": {
+      "lower": {
+        "source_rows": 86,
+        "statuses": {
+          "timed": 81,
+          "cancelled": 2,
+          "variable": 3
+        },
+        "distinct_codes": 23,
+        "timed_codes": 21,
+        "timed_section_keys": 78,
+        "distinct_clocks_per_section_sum": 80,
+        "same_clock_repetitions": 1,
+        "sections_with_multiple_clocks": 2
+      },
+      "upper": {
+        "source_rows": 175,
+        "statuses": {
+          "timed": 153,
+          "cancelled": 4,
+          "variable": 18
+        },
+        "distinct_codes": 65,
+        "timed_codes": 62,
+        "timed_section_keys": 145,
+        "distinct_clocks_per_section_sum": 145,
+        "same_clock_repetitions": 8,
+        "sections_with_multiple_clocks": 0
+      },
+      "pic": {
+        "source_rows": 35,
+        "statuses": {
+          "timed": 32,
+          "cancelled": 3
+        },
+        "distinct_codes": 8,
+        "timed_codes": 8,
+        "timed_section_keys": 32,
+        "distinct_clocks_per_section_sum": 32,
+        "same_clock_repetitions": 0,
+        "sections_with_multiple_clocks": 0
+      }
+    },
+    "template_columns": 13,
+    "templates": 7,
+    "program_ids": 5,
+    "distinct_cases": 8,
+    "codes_in_cases": [
+      "COM SCI 31",
+      "COMPTNG 10A",
+      "MATH 115A",
+      "MATH 31A",
+      "MATH 31B",
+      "MATH 32A",
+      "MATH 32B",
+      "MATH 33A",
+      "MATH 33B",
+      "MATH 61"
+    ],
+    "combinations": 88,
+    "with_overlap": 13,
+    "without_observed_overlap": 75,
+    "cases_without_nonoverlap": 0,
+    "frontier_combinations": 19
+  }
+}

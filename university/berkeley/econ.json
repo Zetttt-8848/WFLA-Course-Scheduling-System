@@ -1,0 +1,78 @@
+{
+  "version": "berkeley-economics-v1",
+  "registered_utc": "2026-12-26T05:21:50Z",
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "role": "Development only. The displayed class margins, inconsistent limits and the seat-only audit were examined before defining this experiment. This is not a holdout or a degree plan for any person.",
+  "enrollment": "berkeley_econ_current.json",
+  "lecture_count": 27,
+  "discussion_count": 173,
+  "expected_registrations": 5431,
+  "expected_child_enrollments": 4507,
+  "expected_credit_units": 21589,
+  "lecture_only": 6,
+  "program_source": "https://econ.berkeley.edu/sites/default/files/2026-04/26-27%20Transfer%20Student%20Advising%20Handout.pdf#page=2",
+  "program_scope": "Academic year 2026–27, transfer example semester two pairs an intermediate theory course with econometrics. Apply just these combinations in autumn as a conditional slice, not a claim this was the intended calendar or actual transfer count. No eligibility inferred from a class number.",
+  "theory": [
+    "ECON 100A",
+    "ECON 101A",
+    "ECON 100B",
+    "ECON 101B"
+  ],
+  "metrics": [
+    "ECON 140",
+    "ECON 141"
+  ],
+  "pair_shares": [
+    0,
+    50,
+    100
+  ],
+  "travel_minutes": [
+    0,
+    10,
+    15
+  ],
+  "room_policy": [
+    "isolate",
+    "lower_reported"
+  ],
+  "registration_policy": "Unchanged enrollment demands. One academic request per observed lecture registration, jointly consuming one of its associated discussions if listed. A single CCN is never enlarged to its roster count. Preserve all 27 lectures, 173 linked discussions and all zero and negative open-seat observations. Six courses without observed discussion are modeled as lecture-only. Zero classes added or retimed. The benchmark models all registrations as hypothetical eligible undergraduate requests. Actual undergraduate identity, concurrent demand, approvals and external consumption are not known.",
+  "pairing": "For each scenario roster, pair the floor of the stated percentage of all econometrics registrations with theory registrations. Apportion by largest remainder across econometrics course sizes, then proportionally across theory course sizes for each econometrics row independently. Use design order for ties. Within each course permute the complete pool of observed discussion tokens by a deterministic key before matching, without using clocks, load, caps or success. Unpaired tokens remain single-course demands. Synthetic pair IDs do not represent observed links. Original discussion labels are comparison information only, not eligibility or a guaranteed feasible plan.",
+  "seed": 261228,
+  "meeting_assumptions": "Model full regular teaching weeks on the institutional calendar. Use section-specific ranges when recorded, full regular term for missing dates as a stress assumption. Check holidays and all dated intersections. Reserve rooms to the next half-hour for :29 and :59 SIS endings. Model in-person attendance after usual ten-minute transition, online synchronous from published start. Across different buildings require the entire scenario travel time. Online transitions use the same conservative different-location test. No exam coverage implied. No unobserved weekly work imputed.",
+  "resource_assumptions": "All posted teaching events fixed. Model printed instructor credits as potential shared teaching commitments within Economics. Missing credits have no movable capacity and imply no extra instructors. Listed common physical rooms cannot overlap. Isolate suspends use of ambiguous room counts. Lower_reported is a separate sensitivity using the smallest published number, never an assertion of availability. Nominal room and displayed registration caps both enforced. Online uses no physical room. Conditions exclude any cross-department teaching or space permissions not observable in this slice.",
+  "unresolved_rooms": {
+    "Wheeler 102": {
+      "maximum": 60,
+      "standard": 64,
+      "rtl": 69,
+      "refreshed": "2021-07",
+      "odac": "https://odac.berkeley.edu/navigating-berkeley/classrooms/wheeler-102",
+      "source": "https://classrooms.berkeley.edu/classroom-database/wheeler-0102"
+    },
+    "Wheeler 120": {
+      "maximum": 40,
+      "standard": 45,
+      "rtl": 40,
+      "refreshed": "2017-07",
+      "odac": "https://odac.berkeley.edu/navigating-berkeley/classrooms/wheeler-120",
+      "source": "https://classrooms.berkeley.edu/classroom-database/wheeler-0120"
+    }
+  },
+  "source_reviewed_utc": "2026-12-26",
+  "source_fields": "ODAC Maximum Capacity and Standard Capacity, RTL Seats and Last Refreshed, same exact building-room label, unresolved where counts differ. These are not dated teaching grants.",
+  "normal_policies": [
+    "coverage",
+    "balance",
+    "protected"
+  ],
+  "objective": "All-or-none service of original one/two-course requests. Optimize complete people first, then worst rate among observed single and pair course-request groups at this K, then preserve maximum paired service. Compare coverage versus group protection. Freeze exact fully served IDs of the resulting balanced plan for a classroom-load improvement, with no increase in any personal daily peak or tightly adjacent long classes. Do not reallocate tutors or seats. Do not treat different successful students as a union.",
+  "comfort": "Full regular semester. Per student daily minutes in required attendance intervals, constant unit intensity in the absence of course-level measurements. Adjacent long classes each last at least 75 minutes with less than 20 minutes in between. Optimize sum of peaks, then adjacency, within fixed individual guards. All instructor teaching events remain fixed. Separately report actual timing versus missing identity, no faculty or workload gain claimed. Staff duty hours, nonclasswork and personal preferences are not observed.",
+  "slots": "Frozen enrollment counters are versioned by the two public artifacts and enrollment data. Physical-room observations use the P61 nominal field plus the separate two-room review above. Booking times use P68. No classroom or course moves in v1. Archive exactly one run per cell and full verification records, report all infeasible or unknown cases.",
+  "solver_seconds_per_call": 30,
+  "memory_mib": 768,
+  "workers": 1,
+  "attempts": 1
+}

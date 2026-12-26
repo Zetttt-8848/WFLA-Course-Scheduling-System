@@ -164,3 +164,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Berkeley 工程示例课表](census/faculty_detail/extension/berkeley_paths.md)保留 12 条路径的 46 个秋季年级组合，另查 [Gateway 教室与 CS 170 活动](policies/BERKELEY_GATEWAY.md)及[排课时刻和审批例外](policies/BERKELEY_BOOKING.md)。[Homewood 第五轮登记](homewood/reserve.json)另列局部恢复的两档假设备用室预算，不更改零增量对照。
 
 [UCLA 每周课程负荷](catalogs/pathways/westwood_load/README.md)从 339 个课页提取活动，课内和课外时数分开，无法定位到日期的课外学习不分摊到上课日。[备用室搜索与复核](homewood/README.md)以相同受损范围量化两档恢复目标的额外资源需求。
+
+[Berkeley 经济系联合分班登记](berkeley/README.md)保留 5,431 次讲授登记和 4,507 次讨论登记，并按三种同修程度分别冻结合成名册。[MATH 53 和 54](policies/BERKELEY_DISCUSSIONS.md)增加 60 个正式小班关联和[逐班日期](policies/BERKELEY_MATH_DATES.md)。[UCLA 数学与计算机组合](catalogs/pathways/westwood_clock/README.md)对比不同时刻的空档和早晚时段。
