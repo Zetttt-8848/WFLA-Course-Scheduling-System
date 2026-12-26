@@ -1,0 +1,109 @@
+{
+  "version": "usc-thornton-v1",
+  "school_id": "usc.edu",
+  "reviewed": "2026-12-26",
+  "summary": {
+    "directory_ids": 16,
+    "matched_ids": 12,
+    "index_tables": 27,
+    "index_links": 55,
+    "distinct_pdfs": 35,
+    "overall": {
+      "plans": 18,
+      "sheets": 17,
+      "program_ids": 12,
+      "terms": 144,
+      "slots": 968,
+      "kind": {
+        "course": 632,
+        "category": 284,
+        "slash_review": 14,
+        "milestone": 27,
+        "one_of": 6,
+        "conditional_choice": 1,
+        "menu_with_approval": 2,
+        "paired_choice": 2
+      },
+      "at_least_two_named_slots": 137,
+      "printed_unit_checks": 144,
+      "milestones_no_number": 14,
+      "individual_instruction": 110,
+      "biennial_prescribed": 17,
+      "groups": 148,
+      "semester_rows": 420,
+      "prerequisite_rows": 29,
+      "sheet_biennial_rows": 8
+    },
+    "catalogue_year": {
+      "2025": {
+        "plans": 1,
+        "sheets": 1,
+        "program_ids": 1,
+        "terms": 8,
+        "slots": 53,
+        "kind": {
+          "course": 32,
+          "category": 20,
+          "milestone": 1
+        },
+        "at_least_two_named_slots": 8,
+        "printed_unit_checks": 8,
+        "milestones_no_number": 0,
+        "individual_instruction": 8,
+        "biennial_prescribed": 0,
+        "groups": 8,
+        "semester_rows": 23,
+        "prerequisite_rows": 1,
+        "sheet_biennial_rows": 0
+      },
+      "2026": {
+        "plans": 17,
+        "sheets": 16,
+        "program_ids": 11,
+        "terms": 136,
+        "slots": 915,
+        "kind": {
+          "course": 600,
+          "category": 264,
+          "slash_review": 14,
+          "milestone": 26,
+          "one_of": 6,
+          "conditional_choice": 1,
+          "menu_with_approval": 2,
+          "paired_choice": 2
+        },
+        "at_least_two_named_slots": 129,
+        "printed_unit_checks": 136,
+        "milestones_no_number": 14,
+        "individual_instruction": 102,
+        "biennial_prescribed": 17,
+        "groups": 140,
+        "semester_rows": 397,
+        "prerequisite_rows": 28,
+        "sheet_biennial_rows": 8
+      }
+    },
+    "signals": {
+      "group_headers_vs_degree": 2,
+      "semester_sum_vs_degree": 1,
+      "single_season_mismatch": 7,
+      "consecutive_years_under_biennial_note": 1
+    },
+    "manual_rules": 23
+  },
+  "missing": [
+    "Choral Music (BA)*",
+    "Music (BA)*",
+    "Music Industry (BM)",
+    "Performance (Studio Guitar) (BM)"
+  ],
+  "status": "paired_sample_and_partial_requirements",
+  "directory_sha256": "76050e93ec0159e470cba82868be9d0885fb454641656e31b97b18111eed13fb",
+  "files": {
+    "sources.json": "31ba1a0809ed0342f52e141b5da69197de81163fe9252961495dd79a56a2a168",
+    "conditions.json": "f286e3dc00fa9197aba78f81b6d7521e1880d92023a0ecfd7fccda8de0f7511d",
+    "plans.jsonl": "9dd4255df11456d1fe2c4a0cddaf1e3cbef8f125909caf176ac279dc1ff2c2d6",
+    "sheets.jsonl": "11b3038c20a52b6c64a08c9406a488f20c2d81c353e56861c2d96f675528da06",
+    "audit.json": "d6ba9b0299c4993694e05de0c3e896d9319a5f7c0d5c165327a0c1f2bbab13e0"
+  }
+}

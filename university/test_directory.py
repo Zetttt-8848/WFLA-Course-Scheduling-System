@@ -41,6 +41,15 @@ def test_single_panel_coverage_does_not_join_ai_specialty_fragments():
     assert any("AI_Curriculum" in url for url in ai["urls"])
     assert sheets(by_school())["阅读说明"][1][1]==reach.VERSION
 
+
+def test_three_usc_schools_do_not_duplicate_joint_degrees_or_replace_unknowns():
+    data=by_school()["usc.edu"]
+    assert len(data["programs"])==207
+    totals=[sum(bool(flags(p)[j]) for p in data["programs"]) for j in range(len(METRICS))]
+    assert totals[0]>=161 and totals[1]>=32 and totals[2]>=146 and totals[-1]>=92
+    assert sum(bool(p["links"][-1]) for p in data["programs"] if "Music" in p["name"])>0
+    assert data["coverage"]["modeled_programs"] is data["coverage"]["tested_programs"] is None
+
 def test_entry_groups_are_not_assumed_to_be_class_years_or_rounded():
     import pytest
     from .census.entry import check

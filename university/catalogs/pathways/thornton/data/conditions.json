@@ -1,0 +1,469 @@
+{
+  "music_industry": [
+    {
+      "file": "BS-MUIN-4-year-plan-20263.pdf",
+      "page": 1,
+      "y": 602,
+      "kind": "reverse_in_year_one",
+      "year": 1,
+      "ordered_seasons": [
+        "fall",
+        "spring"
+      ],
+      "items": [
+        "MTEC 176",
+        "musicianship"
+      ]
+    },
+    {
+      "file": "BS-Music-Industry-Req.-List-263.pdf",
+      "page": 1,
+      "y": 504,
+      "kind": "musicianship_menu",
+      "units": 6,
+      "groups": {
+        "composition": [
+          "MUCO 101",
+          "MUCO 130ab"
+        ],
+        "piano": [
+          "MPKS 150ab",
+          "MPPM 250"
+        ],
+        "guitar": [
+          "MPGU 120abc",
+          "MPGU 121"
+        ],
+        "drums": [
+          "MPPM 240",
+          "MPPM 340"
+        ],
+        "voice": [
+          "MPVA 141",
+          "MPVA 241",
+          "MPPM 370"
+        ],
+        "songwriting": [
+          "MUSC 255",
+          "MUSC 355",
+          "MUSC 455"
+        ]
+      }
+    },
+    {
+      "file": "BS-Music-Industry-Req.-List-263.pdf",
+      "page": 1,
+      "y": 161,
+      "kind": "choose_one",
+      "codes": [
+        "ECON 203g",
+        "ECON 205g"
+      ],
+      "units": 4
+    },
+    {
+      "file": "BS-Music-Industry-Req.-List-263.pdf",
+      "page": 1,
+      "y": 395,
+      "kind": "industry_menu",
+      "units": 12,
+      "codes": [
+        "MUIN 280",
+        "MUIN 430",
+        "MUIN 443",
+        "MUIN 444",
+        "MUIN 450",
+        "MUIN 460",
+        "MUIN 461",
+        "MUIN 462",
+        "MUIN 463",
+        "MUIN 464",
+        "MUIN 465",
+        "MUIN 467",
+        "MUIN 475",
+        "MUIN 490",
+        "MUIN 496"
+      ],
+      "prerequisites": {
+        "MUIN 443": [
+          "MUIN 360"
+        ],
+        "MUIN 444": [
+          "MUIN 360"
+        ],
+        "MUIN 475": [
+          "MUIN 425"
+        ]
+      },
+      "maximum": {
+        "MUIN 450": 8
+      }
+    },
+    {
+      "file": "BS-Music-Industry-Req.-List-263.pdf",
+      "page": 1,
+      "y": 438,
+      "kind": "technology_menu",
+      "units": 8,
+      "codes": [
+        "MTEC 245",
+        "MTEC 246",
+        "MTEC 275",
+        "MTEC 378",
+        "MTEC 440",
+        "MTEC 443",
+        "MTEC 444",
+        "MTEC 445",
+        "MTEC 446ab",
+        "MTEC 474ab",
+        "MTEC 477",
+        "MTEC 478",
+        "MTEC 479"
+      ],
+      "default_units": 2,
+      "overrides": {
+        "MTEC 275": 4
+      },
+      "prerequisites": {
+        "MTEC 275": [
+          "MTEC 175",
+          "MTEC 176"
+        ],
+        "MTEC 477": [
+          "MTEC 275"
+        ],
+        "MTEC 478": [
+          "MTEC 446a"
+        ],
+        "MTEC 479": [
+          "MTEC 275"
+        ]
+      }
+    },
+    {
+      "file": "BS-Music-Industry-Req.-List-263.pdf",
+      "page": 1,
+      "y": 568,
+      "kind": "musicology_menu",
+      "units": 4,
+      "codes": [
+        "MPPM 350",
+        "MUHL 250",
+        "MUHL 350",
+        "MUHL 351",
+        "MUJZ 350",
+        "MUSC 102",
+        "MUSC 115",
+        "MUSC 200",
+        "MUSC 210",
+        "MUSC 250",
+        "MUSC 320",
+        "MUSC 371",
+        "MUSC 372",
+        "MUSC 373",
+        "MUSC 374",
+        "MUSC 460"
+      ]
+    },
+    {
+      "file": "BS-Music-Industry-Req.-List-263.pdf",
+      "page": 1,
+      "y": 700,
+      "kind": "marketing_routes",
+      "minimum_units": 4,
+      "any_of": [
+        [
+          "MUIN 410",
+          "MUIN 420"
+        ],
+        [
+          "BUAD 307"
+        ]
+      ]
+    },
+    {
+      "file": "BS-Music-Industry-Req.-List-263.pdf",
+      "page": 1,
+      "y": 716,
+      "kind": "musicology_GE_A_choices",
+      "codes": [
+        "MUSC 102gp",
+        "MUSC 115gp",
+        "MUSC 200mgw",
+        "MUSC 210g",
+        "MUSC 250mgw",
+        "MUSC 320mgw",
+        "MUSC 371g",
+        "MUSC 372g",
+        "MUSC 373g",
+        "MUSC 374g"
+      ]
+    }
+  ],
+  "composition": [
+    {
+      "file": "BM-MUCO-Req.-List-263.pdf",
+      "page": 1,
+      "y": 200,
+      "kind": "choose_one",
+      "codes": [
+        "MPKS 250a",
+        "MPKS 250b",
+        "MPKS 301"
+      ],
+      "units": 2,
+      "prerequisites": {
+        "MPKS 250b": [
+          "MPKS 250a"
+        ]
+      },
+      "test_out": {
+        "MPKS 301": "MPKS 250ab"
+      }
+    },
+    {
+      "file": "BM-MUCO-Req.-List-263.pdf",
+      "page": 1,
+      "y": 493,
+      "kind": "choose_one",
+      "codes": [
+        "MTEC 474a",
+        "MTEC 474b",
+        "MTEC 301"
+      ],
+      "units": 2
+    }
+  ],
+  "vocal_arts": [
+    {
+      "file": "BM-MPVA-Req.-List-263.pdf",
+      "page": 1,
+      "y": 682,
+      "kind": "ensemble_limits",
+      "transfer_allowed": false,
+      "codes": [
+        "MUEN 310",
+        "MUEN 311",
+        "MUEN 312"
+      ],
+      "subject_from_row_y": 349
+    }
+  ],
+  "popular_music": [
+    {
+      "file": "BM-Pop-Music-Req.-List-263.pdf",
+      "page": 1,
+      "y": 733,
+      "kind": "substitute_proficiency",
+      "applies": [
+        "drums",
+        "keyboard"
+      ],
+      "one_from": [
+        "guitar",
+        "voice"
+      ]
+    },
+    {
+      "file": "BM-Pop-Music-Req.-List-263.pdf",
+      "page": 1,
+      "y": 756,
+      "kind": "history_by_semester",
+      "terms": [
+        [
+          2,
+          "fall",
+          "MUHL 250g"
+        ],
+        [
+          3,
+          "fall",
+          "MPPM 350g"
+        ],
+        [
+          3,
+          "spring",
+          "history_choice"
+        ]
+      ],
+      "history_choice": [
+        "MUHL 350",
+        "MUHL 351",
+        "MUJZ 350",
+        "MUSC 102",
+        "MUSC 115",
+        "MUSC 200",
+        "MUSC 210",
+        "MUSC 250",
+        "MUSC 320",
+        "MUSC 371",
+        "MUSC 372",
+        "MUSC 373",
+        "MUSC 374",
+        "MUSC 460",
+        "MUSC 465"
+      ]
+    },
+    {
+      "file": "BM-Pop-Music-Req.-List-263.pdf",
+      "page": 1,
+      "y": 790,
+      "kind": "songwriting_sequence",
+      "ordered": [
+        "MUSC 255",
+        "MUSC 355",
+        "MUSC 455"
+      ],
+      "semesters": 3,
+      "units": 6,
+      "note_elective_change": [
+        21,
+        17
+      ]
+    },
+    {
+      "file": "BM-Pop-Music-SONG-4-year-plan-20263.pdf",
+      "page": 1,
+      "y": 658,
+      "kind": "placement_songwriter_guitarists",
+      "codes": [
+        "MPGU 145",
+        "MPPM 153"
+      ]
+    }
+  ],
+  "production": [
+    {
+      "file": "BM-Production-4-year-plan-20263.pdf",
+      "page": 1,
+      "y": 660,
+      "kind": "substitute_keyboardists",
+      "choices": [
+        "drums",
+        "guitar",
+        "voice",
+        "other_preapproved"
+      ]
+    },
+    {
+      "file": "BM-Production-4-year-plan-20263.pdf",
+      "page": 1,
+      "y": 681,
+      "kind": "electives",
+      "subjects": [
+        "MTEC",
+        "MUIN"
+      ],
+      "numbers": [
+        200,
+        499
+      ],
+      "units": 8
+    },
+    {
+      "file": "BM-Production-Req.-List-263.pdf",
+      "page": 1,
+      "y": 624,
+      "kind": "history_choice",
+      "units": 4,
+      "codes": [
+        "MUHL 351",
+        "MUSC 102",
+        "MUSC 115",
+        "MUSC 200",
+        "MUSC 210",
+        "MUSC 250",
+        "MUSC 320",
+        "MUSC 371",
+        "MUSC 372",
+        "MUSC 373",
+        "MUSC 374",
+        "MUSC 460",
+        "MUSC 465"
+      ]
+    }
+  ],
+  "winds": [
+    {
+      "file": "BM-Wind-Percussion-Req.-List-263.pdf",
+      "page": 1,
+      "y": 443,
+      "kind": "choose_one",
+      "codes": [
+        "MUCD 340",
+        "MUCD 443"
+      ],
+      "units": 2
+    }
+  ],
+  "jazz_guitar": [
+    {
+      "file": "BM-Jazz-Guitar-Req.-List-263.pdf",
+      "page": 1,
+      "y": 385,
+      "kind": "guitar_menu",
+      "codes": [
+        "MPGU 420",
+        "MPGU 460",
+        "MPGU 462"
+      ],
+      "units": 4
+    }
+  ],
+  "jazz_technology": [
+    {
+      "file": "BM-Jazz-4-year-plan-20263.pdf",
+      "page": 1,
+      "y": 714,
+      "kind": "technology_menu",
+      "units": 4,
+      "codes": [
+        "MTEC 245",
+        "MTEC 246",
+        "MTEC 446a",
+        "MTEC 446b",
+        "MTEC 443",
+        "MTEC 444",
+        "MTEC 445",
+        "MTEC 474a"
+      ],
+      "other_needs_approval": true
+    },
+    {
+      "file": "BM-Jazz-Guitar-4-year-plan-EVEN-20263.pdf",
+      "page": 1,
+      "y": 676,
+      "kind": "technology_menu",
+      "units": 4,
+      "codes": [
+        "MTEC 245",
+        "MTEC 246",
+        "MTEC 446a",
+        "MTEC 446b",
+        "MTEC 443",
+        "MTEC 444",
+        "MTEC 445",
+        "MTEC 474a"
+      ],
+      "other_needs_approval": true
+    },
+    {
+      "file": "BM-Jazz-Voice-4-year-plan-EVEN-20263.pdf",
+      "page": 1,
+      "y": 702,
+      "kind": "technology_menu",
+      "units": 4,
+      "codes": [
+        "MTEC 245",
+        "MTEC 246",
+        "MTEC 446a",
+        "MTEC 446b",
+        "MTEC 443",
+        "MTEC 444",
+        "MTEC 445",
+        "MTEC 474a"
+      ],
+      "other_needs_approval": true
+    }
+  ]
+}

@@ -2,6 +2,13 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第八个恢复点
+
+未完成。开发分支 `d1dcf0b` 已核对远端，工作流 96 通过。前述 902 个真实全校单元依然缺少可核验的需求与资源。供给条件在下列两个新实验中独立记录。不得以其结果更改之前的任何失败。
+
+- `python -m university.catalogs.pathways.reach10.coverage --deep` 重建前版与 USC 三学院新增项。累计 4,142 个可关联 ID 及 583 个同表四年 ID。还有 190 个目录 ID 缺本层资料。用 `python -m university.directory --out output/research/directory-v10` 生成工作簿和逐项 JSONL。CMU 两期与 Emory 明细独立保留在 `university/census/faculty_detail/extension/`，禁止跨年相加。
+- 已登记的讨论课名额分析和整学期备用室组合分别用 `output/dec26/head-01` 和 `output/dec26/fleet-01` 暂存。不得上传受限排房明细。公开代码、摘要和复核命令随下一批证书更新。
+
 ## 12 月 26 日第七个恢复点
 
 仍未完成。41 校 × 22 个真实全校单元缺少完整、核准且对应封存学期的输入，学生分母与通过状态均未验证。沿用开发分支，勿改 main。先用 `git status -sb` 和 `git ls-remote origin refs/heads/codex/top40-undergrad-scheduling` 比较，工作树可能有后续冻结的独立研究文件，勿重置。

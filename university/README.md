@@ -188,3 +188,9 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Berkeley 的 3,114 次独立取消](berkeley/)全部保留原获配者和失败名册。2,872 个有直接受损者，644 个全局恢复达标，另有 2,228 个在保护与课程时刻不变时有恢复上界证据。[Homewood 追加教室数](homewood/)全部 360 项已取得上下界相等的见证。此处分别按仿真学生和授课时段计，不代表任何大学的真实验收。
 
 [跨系工程样表](policies/BERKELEY_JOINT_COURSES.md)、[经济学期末](census/faculty_detail/extension/berkeley_econ_finals.md)、[两秋同课核对](census/faculty_detail/extension/berkeley_econ_match.md)、[USC 戏剧学院](catalogs/pathways/drama/)分别补充学分、考期、历史登记与专业届别信息。
+
+### 目录第十版与独立学期统计
+
+运行 `python -m university.directory --out output/research/directory-v10`。浏览器与可筛选工作簿均按[第十版](catalogs/pathways/reach10/)重建 4,332 行。关联资料 4,142 个 ID 中有 1,365 个具备示例，583 个有同表四年明确课号。余下 190 个未关联。本科目录 ID 与已完整建模的专业分列。新增[音乐学院](catalogs/pathways/thornton/)的季节、届别、方向和条件，保留按到课时长与按学分的差异。
+
+[CMU 2024 年地点与单位](census/faculty_detail/extension/cmu_units.md)、[2026 年入学身份](census/faculty_detail/extension/cmu_entry.md)、[Emory 2022–24 年学生与学分](census/faculty_detail/extension/emory_term.md)均单列。Berkeley 的[工程课程注册与实际教学](policies/BERKELEY_ENGINEERING.md)和[CS 61C、EE 105 机考和工位](policies/BERKELEY_MACHINE_STRUCTURES.md)区分占位号、实际出勤和登记权限。

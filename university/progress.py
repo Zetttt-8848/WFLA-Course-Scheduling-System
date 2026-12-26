@@ -101,6 +101,10 @@ from .catalogs.pathways.illinois import records as uiuc_curriculum
 from .catalogs.pathways.reach7 import coverage as reach7_degrees
 from .catalogs.pathways.reach8 import coverage as reach8_degrees
 from .catalogs.pathways.reach9 import coverage as reach9_degrees
+from .catalogs.pathways.reach10 import coverage as reach10_degrees
+from .catalogs.pathways.thornton import records as thornton
+from .census.faculty_detail.extension import cmu_units, cmu_entry, emory_term
+from .policies import berkeley_engineering, berkeley_machine_structures
 from .census.faculty_detail.extension import berkeley_college
 from .policies import berkeley_extension
 from .policies import berkeley_gateway, berkeley_booking
@@ -428,7 +432,8 @@ def records():
                    econ_follow, band_ledger, reserve_ledger, protect_ledger, berkeley_alternative,
                    marshall, marshall_fall, berkeley_econ_history,
                    color_ledger, drama, berkeley_joint_courses, berkeley_econ_finals, berkeley_econ_match,
-                   cancel_ledger):
+                   cancel_ledger, thornton, reach10_degrees, cmu_units, cmu_entry, emory_term,
+                   berkeley_engineering, berkeley_machine_structures):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
