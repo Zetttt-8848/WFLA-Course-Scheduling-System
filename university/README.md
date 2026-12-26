@@ -160,3 +160,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [UCLA 2026–27 本科培养结构](catalogs/pathways/westwood/README.md)核对 145 个目录页，将 141 份课程树中的版本差异与正式选课资格分开。
 
 [第九版专业核验](catalogs/pathways/reach9/README.md)在原目录 4,332 个 ID 上保留 11,972 条证据关联。运行 `python -m university.directory --out output/research/directory-v9` 可重建明细、来源和入学身份九张表，同时输出 `program-coverage.jsonl` 与 `entry.jsonl`。工作台在院校证据中同步读取这些本地数据。[Berkeley 工院 2026 秋](census/faculty_detail/extension/berkeley_college.md)的 4,268 名本科生和 4,328 次专业归属分开存放。[数理课与实验](policies/BERKELEY_EXTENSION.md)区分明列与推断联选。
+
+[Berkeley 工程示例课表](census/faculty_detail/extension/berkeley_paths.md)保留 12 条路径的 46 个秋季年级组合，另查 [Gateway 教室与 CS 170 活动](policies/BERKELEY_GATEWAY.md)及[排课时刻和审批例外](policies/BERKELEY_BOOKING.md)。[Homewood 第五轮登记](homewood/reserve.json)另列局部恢复的两档假设备用室预算，不更改零增量对照。

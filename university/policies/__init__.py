@@ -1,6 +1,7 @@
 """Local-clock fall teaching calendars. Policy data never confer enrolment rights."""
 
 from datetime import date, timedelta
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -143,14 +144,19 @@ def validate(profile):
                     raise ValueError("Invalid TR period")
 
 
-def load_profiles():
-    """Return fresh records. IDs are institutional domains, independent of rank."""
-    profiles = json.loads(DATA.read_text(encoding="utf-8"))
-    for school_id, profile in profiles.items():
+@lru_cache(maxsize=2)
+def _checked_document(raw):
+    """Only share the immutable input. A change, even of equal byte length, is revalidated."""
+    for school_id, profile in json.loads(raw).items():
         if profile["school_id"] != school_id:
             raise ValueError("Inconsistent school identifier")
         validate(profile)
-    return profiles
+    return raw
+
+
+def load_profiles():
+    """Return fresh records. IDs are institutional domains, independent of rank."""
+    return json.loads(_checked_document(DATA.read_text(encoding="utf-8")))
 
 
 def teaching_dates(profile, days, first=None, last=None, *, start=None, end=None,

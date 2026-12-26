@@ -1,0 +1,26 @@
+{
+  "version": "homewood-reserve-v5",
+  "registered_utc": "2026-12-26T05:03:30Z",
+  "prior": "63542f296f49ea12cc5e47abc11c4e5597aab3b48fc25026a736a6196fcd75b6",
+  "prior_commit": "9bbc59c4245fba5a1caf7cdc2db2230c1118add6",
+  "purpose": "Diagnose all 180 v3 closure failures with certified resource bounds. Strict local continuity only. V4 changes to previously unaffected placements are excluded. No student roster or institutional access implied.",
+  "closures": 180,
+  "recovery_pct": [
+    95,
+    100
+  ],
+  "additional_capacity": 460,
+  "baseline": "All v3 normal periods and all observed resources preserved before each shutdown. After closure, retain the zero-extra v3 local witness separately. Previously unplaced periods remain in the ledger and untouched. All unrelated placements must keep their room. Any moved, newly lost or newly placed unrelated period invalidates the complete plan.",
+  "counterfactual": "Explicit expansion experiment only. Each hypothetical room is available for all dates, capped at 460 like the v2 recovery inventory. All periods require exactly one room covering every date, with unchanged seat thresholds. At most as many hypothetical rooms as distinct closed rooms previously in use. Those rooms alone would allow a constructive replacement for every affected period.",
+  "objective": "Minimize the number of additional rooms needed for each predeclared affected-period threshold, independently of the number of students. Among feasible candidates prefer more directly restored, then fewer uses of overflow, then smaller required capacities. Report the largest demand assigned to each additional room as an attained capacity profile without a seat optimality claim.",
+  "evidence": "An independently replayed collection of simultaneous Hall cuts over authorized-in-model host choices and all affected periods proves a lower bound. Every displayed upper bound needs an independently verified concrete full-date placement. Only equality proves minimum room count. Restricted failures, timeouts and LP feasibility are not treated as exact results.",
+  "search": "A single pass. Derive simultaneous Hall subsets with the matching and no-edge cuts. Encode disjoint room use for all projected dates. Test every integer inventory from the certified lower bound up to the first constructed recovery or the fallback. No cross-incident pooling or budget reinterpretation.",
+  "seconds_per_cp": 6,
+  "seconds_per_lp": 5,
+  "memory_mib": 768,
+  "workers": 1,
+  "seed": 261227,
+  "denominator_precision": 1000000,
+  "attempts": 1,
+  "domains": "All previously scheduled periods in the building closed before the semester for the corresponding condition, independently for both demand variants, both identity conventions, all inventory assumptions and all original closures. Unaffected moves and new losses are both prohibited. No hard change to a production campus timetable."
+}

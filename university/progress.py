@@ -103,6 +103,9 @@ from .catalogs.pathways.reach8 import coverage as reach8_degrees
 from .catalogs.pathways.reach9 import coverage as reach9_degrees
 from .census.faculty_detail.extension import berkeley_college
 from .policies import berkeley_extension
+from .policies import berkeley_gateway, berkeley_booking
+from .census.faculty_detail.extension import berkeley_paths
+from .homewood import reserve_grid
 from .policies import berkeley_space
 from .diagrams import equity_ledger
 from .viterbi import grid as ise_grid
@@ -391,7 +394,8 @@ def records():
                    berkeley_econ, berkeley_staff, bu_engineering, bu_bme,
                    chicago_schedules, cornell_standing, berkeley_catalog, band_grid,
                    recovery_ledger, cds_entry, cds_more, berkeley_requirements, berkeley_exams, ucla_curricula,
-                   reach9_degrees, berkeley_college, berkeley_extension):
+                   reach9_degrees, berkeley_college, berkeley_extension,
+                   berkeley_paths, berkeley_gateway, berkeley_booking, reserve_grid):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
