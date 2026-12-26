@@ -1,0 +1,611 @@
+{
+  "admission": {
+    "url": "https://education.virginia.edu/admission/undergraduate-admission/admission-current-uva-undergrads",
+    "audience": "current_UVA_undergrads",
+    "approval_lists_complete": false,
+    "shared_crosswalk": {
+      "lines": [
+        154,
+        186
+      ],
+      "for": [
+        "speech",
+        "kinesiology",
+        "youth",
+        "esl",
+        "secondary",
+        "special"
+      ],
+      "math_natural_science_prefixes": [
+        "ASTR",
+        "BIOL",
+        "CHEM",
+        "EVSC",
+        "PHYS",
+        "MATH"
+      ],
+      "data": {
+        "prefix": "STAT",
+        "option": "EDLF 2080"
+      },
+      "cultural_examples": [
+        "EDHS 4310",
+        "EDIS 3017",
+        "EDIS 3060",
+        "EDLF 3240",
+        "EDLF 3460",
+        "EDLF 3610",
+        "EDLF 4610"
+      ]
+    },
+    "early_elementary": {
+      "lines": [
+        188,
+        238
+      ],
+      "for": [
+        "early",
+        "elementary"
+      ],
+      "second_writing": "EDIS 2800",
+      "distinct": [
+        "mathematics",
+        "data"
+      ],
+      "mathematics": {
+        "units": 3,
+        "subjects": [
+          "MATH",
+          "STAT"
+        ],
+        "recommended": [
+          "MATH 1150",
+          "MATH 1160"
+        ]
+      },
+      "data": {
+        "units": 3,
+        "prefix": "STAT",
+        "option": "EDLF 2080"
+      },
+      "natural_science": {
+        "units": 6,
+        "distinct_departments": 2,
+        "options": [
+          "ASTR",
+          "BIOL",
+          "CHEM",
+          "EVSC",
+          "PHYS"
+        ]
+      },
+      "humanities": {
+        "units": 6,
+        "courses": 2,
+        "area": [
+          "AIP",
+          "humanities"
+        ]
+      },
+      "US_history": {
+        "units": 3,
+        "approval": true,
+        "options": [
+          "HIUS",
+          "PLAP"
+        ]
+      },
+      "world_history": {
+        "units": 3,
+        "other_approved": true,
+        "subjects": [
+          "HIAF",
+          "HIEA",
+          "HIEU",
+          "HILA",
+          "HIME",
+          "HISA"
+        ]
+      },
+      "child_development": {
+        "units": 3,
+        "early": [
+          "EDIS 3040"
+        ],
+        "elementary": [
+          "PSYC 2700",
+          "EDLF 3150"
+        ]
+      },
+      "nonwestern_cultural": {
+        "units": 3,
+        "examples": [
+          "EDHS 4310",
+          "EDIS 3017",
+          "EDIS 3060",
+          "EDLF 3240",
+          "EDLF 3460",
+          "EDLF 3610",
+          "EDLF 4610"
+        ],
+        "study_abroad_while_enrolled": true
+      }
+    },
+    "study_abroad_exclusion": {
+      "for": [
+        "early",
+        "elementary",
+        "esl",
+        "secondary",
+        "special"
+      ],
+      "line": 238,
+      "years": [
+        3,
+        4
+      ],
+      "seasons": [
+        "fall",
+        "spring"
+      ]
+    }
+  },
+  "secondary": {
+    "lines": [
+      137,
+      190
+    ],
+    "content_corequisites": {
+      "english": {
+        "line": 139,
+        "topics": [
+          "advanced_writing",
+          "american_lit",
+          "british_lit",
+          "media_studies",
+          "world_lit",
+          "english_elective"
+        ]
+      },
+      "mathematics": {
+        "line": 146,
+        "topics": [
+          "calculus_1_2_3",
+          "probability_stats",
+          "algebra",
+          "linear_algebra",
+          "geometry",
+          "discrete_math"
+        ]
+      },
+      "social_studies": {
+        "line": 154,
+        "topics": [
+          "US_history_1_2",
+          "world_history_1_2",
+          "US_government",
+          "economics_prefer_micro",
+          "physical_and_cultural_geography"
+        ]
+      },
+      "biology": {
+        "line": 161,
+        "topics": [
+          "biology_1_2_labs",
+          "ecology",
+          "botany",
+          "zoology",
+          "anatomy_physiology",
+          "biochem_molecular_bio",
+          "integrated_science"
+        ]
+      },
+      "chemistry": {
+        "line": 169,
+        "topics": [
+          "chemistry_1_2_labs",
+          "organic",
+          "inorganic",
+          "physical",
+          "analytical",
+          "biochem",
+          "integrated_science"
+        ]
+      },
+      "earth_science": {
+        "line": 178,
+        "topics": [
+          "structural_geology_lab",
+          "paleontology",
+          "petrology",
+          "oceanography",
+          "meteorology",
+          "astronomy_space_science",
+          "integrated_science"
+        ]
+      },
+      "physics": {
+        "line": 186,
+        "topics": [
+          "physics_1_2_labs",
+          "modern_physics",
+          "integrated_science"
+        ]
+      }
+    },
+    "before_admission_required": false,
+    "target_by_end_year": 3,
+    "unlisted_prerequisites_possible": true
+  },
+  "esl": {
+    "line": 130,
+    "english_linguistics_course": true,
+    "before_admission_required": false
+  },
+  "speech": {
+    "lines": [
+      144,
+      169
+    ],
+    "general_education_units": 36,
+    "distribution": {
+      "first_writing": 3,
+      "second_writing": 3,
+      "cultural": 3,
+      "data": 3,
+      "math_science": 9,
+      "humanities": 6,
+      "social": 9
+    },
+    "math_science_includes": [
+      [
+        "physical_science",
+        "chemistry"
+      ],
+      [
+        "biology"
+      ]
+    ],
+    "social_includes": [
+      [
+        "psychology",
+        "sociology"
+      ]
+    ],
+    "major_units": {
+      "core": 21,
+      "special_min": 12,
+      "developmental_min": 12
+    }
+  },
+  "youth": {
+    "entry_examples": {
+      "lines": [
+        131,
+        136
+      ],
+      "codes": [
+        "EDHS 1120",
+        "EDLF 2050",
+        "EDLF 3170",
+        "EDLF 3150",
+        "EDLF 3000"
+      ],
+      "advised_minimum": 1,
+      "completion_possible_starting_year": 3,
+      "core_options": [
+        [
+          "EDHS 1120"
+        ],
+        [
+          "EDLF 3170",
+          "EDLF 3150"
+        ],
+        [
+          "EDLF 3000"
+        ]
+      ],
+      "elective_example": "EDLF 2050"
+    },
+    "major": {
+      "lines": [
+        161,
+        167
+      ],
+      "major_requirement_number": 24,
+      "elective_min_units": 12,
+      "elective_courses": 4
+    },
+    "capstone": {
+      "line": 177,
+      "final_year": true,
+      "courses": 2,
+      "seasons": [
+        "fall",
+        "spring"
+      ]
+    },
+    "practice": {
+      "line": 190,
+      "approximate_hours": 135,
+      "preapproval": true,
+      "strongly_recommended": [
+        "EDHS 2840",
+        "EDHS 1120",
+        "EDLF 3000"
+      ]
+    },
+    "optional_concentration_examples": [
+      {
+        "field": "applied_child_youth_development",
+        "title_line": 213,
+        "lines": [
+          228,
+          229
+        ],
+        "codes": [
+          "EDLF 3620",
+          "EDLF 3450"
+        ]
+      },
+      {
+        "field": "education_culture_society",
+        "title_line": 231,
+        "lines": [
+          246,
+          247,
+          248
+        ],
+        "codes": [
+          "EDLF 3240",
+          "EDLF 3220",
+          "EDLF 3490"
+        ]
+      },
+      {
+        "field": "policy_data_analysis",
+        "title_line": 250,
+        "lines": [
+          265,
+          266,
+          267
+        ],
+        "codes": [
+          "EDLF 3700",
+          "EDLF 3701",
+          "EDLF 4110"
+        ]
+      },
+      {
+        "field": "program_design",
+        "title_line": 271,
+        "lines": [
+          288
+        ],
+        "codes": [
+          "EDLF 2050"
+        ]
+      },
+      {
+        "field": "youth_mental_health",
+        "title_line": 290,
+        "lines": [
+          306,
+          307,
+          308
+        ],
+        "codes": [
+          "EDHS 2895",
+          "EDHS 3110",
+          "EDHS 3130"
+        ]
+      }
+    ]
+  },
+  "kinesiology": {
+    "lines": [
+      166,
+      171
+    ],
+    "advisory_areas": [
+      "medical_science_and_clinical",
+      "sports_medicine",
+      "exercise_science_nutrition",
+      "adapted_PE_school_health"
+    ],
+    "degree_specific_course_list_obtained": false
+  },
+  "transfer": {
+    "key": "transfer",
+    "scope": "VCCS_AS_health_sciences",
+    "term_basis": "relative_to_transfer",
+    "seasons": [
+      "fall",
+      "spring",
+      "fall",
+      "spring"
+    ],
+    "season_lines": [
+      16,
+      33,
+      36,
+      76
+    ],
+    "pre_transfer": {
+      "lines": [
+        127,
+        144
+      ],
+      "credit_range": [
+        60,
+        62
+      ],
+      "competitive_junior_transferable": [
+        54,
+        60
+      ],
+      "competitive_gpa_minimum": 3,
+      "example_equivalence": [
+        "EDU 250",
+        "EDIS 3020"
+      ],
+      "nontransferable": [
+        "MTH 161",
+        "MTH 162",
+        "MTH 167"
+      ]
+    },
+    "catalogue_year": "2026-27",
+    "core": [
+      {
+        "code": "EDHS 2450",
+        "line": 16,
+        "transfer_semesters": [
+          1,
+          2
+        ],
+        "suggested": false,
+        "units": 3
+      },
+      {
+        "code": "EDHS 4020",
+        "line": 20,
+        "transfer_semesters": [
+          1
+        ],
+        "suggested": true,
+        "units": 3
+      },
+      {
+        "code": "EDHS 4050",
+        "line": 22,
+        "transfer_semesters": [
+          1
+        ],
+        "suggested": true,
+        "units": 3
+      },
+      {
+        "code": "EDHS 4030",
+        "line": 28,
+        "transfer_semesters": [
+          2
+        ],
+        "suggested": true,
+        "units": 3
+      },
+      {
+        "code": "EDHS 4040",
+        "line": 33,
+        "transfer_semesters": [
+          2
+        ],
+        "suggested": true,
+        "units": 3
+      },
+      {
+        "code": "EDHS 4230",
+        "line": 36,
+        "transfer_semesters": [
+          1,
+          3
+        ],
+        "suggested": true,
+        "units": 3
+      },
+      {
+        "code": "EDHS 4150",
+        "line": 75,
+        "transfer_semesters": [
+          4
+        ],
+        "suggested": false,
+        "units": 3
+      }
+    ],
+    "prior": {
+      "course": "EDHS 4150",
+      "requires_all": [
+        "EDHS 4030",
+        "EDHS 4040",
+        "EDHS 4050"
+      ],
+      "lines": [
+        75,
+        78
+      ]
+    },
+    "second_writing": {
+      "line": 87,
+      "semester": 4,
+      "units": 3,
+      "example": "PSYC 4110",
+      "alternatives": true
+    },
+    "menus": [
+      {
+        "category": "special_populations",
+        "minimum": 12,
+        "labels": [
+          "EDHS 2460",
+          "EDHS 3110",
+          "EDHS 4010",
+          "EDHS 4210",
+          "EDIS 3020",
+          "EDIS 4100",
+          "EDIS 4110",
+          "EDIS 4120"
+        ],
+        "lines": [
+          41,
+          50
+        ]
+      },
+      {
+        "category": "developmental",
+        "minimum": 12,
+        "labels": [
+          "EDLF 3150",
+          "EDLF 3180",
+          "PSYC 2700",
+          "EDIS 4040",
+          "EDIS 3160",
+          "EDHS 3220",
+          "EDHS 4300",
+          "EDHS 4310",
+          "EDHS 4993",
+          "PSYC 4110"
+        ],
+        "maximum": {
+          "EDHS 4993": 3
+        },
+        "slash_group_review": [
+          "EDLF 3150",
+          "EDLF 3180",
+          "PSYC 2700"
+        ],
+        "lines": [
+          55,
+          68
+        ]
+      }
+    ],
+    "elective_units": 15,
+    "post_transfer_minimum": 60,
+    "minimum_each_term": 12,
+    "credit_lines": [
+      94,
+      98
+    ],
+    "needs_evenings": true,
+    "access_lines": [
+      179,
+      180
+    ],
+    "catalogue_anchor": "first_community_college_term_after_high_school",
+    "anchor_lines": [
+      176,
+      177
+    ]
+  }
+}

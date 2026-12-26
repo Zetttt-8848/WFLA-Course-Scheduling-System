@@ -116,3 +116,27 @@ python -m university.berkeley.cancel_bounds build --folder output/berkeley/cance
 ~~~
 
 [名额增量对照](headroom.json)单独登记。固定其他课与时段，仅在已有室容内考虑假设批准的登记增量，不得代替原预算结论。
+
+## 只替换被撤的讨论班需要多少名额
+
+[预登记](headroom.json)固定所有未受损者、已失败名册、主班和每个人原有的另一门课。不同于允许改变另一门课的第二轮方案。第一步只用已有空位，第二步允许申请超出原班注册上限的位次，但不超过原有名义房间容量。网络课无增额，两间公布值不一致的房间沿用各自隔离或保守上限。实际获批、师资承载和批改工时均未知。不能替代原预算或整校验收。
+
+|受损恢复目标|无需增加|须增加才可达|增额中位数 / 最大|仍不可达|可达且模拟总 K/N 达到 95%|
+|---|---:|---:|---:|---:|---:|
+|95%|628|1,692|21 / 48|552|1,730|
+|100%|628|1,674|22 / 50|570|1,726|
+
+每行分母 2,872 次有受损的事件，242 次无人受损，恢复率和最低费用不适用。两个目标共用一次匹配计算，不能叠加计时或相加人数。最慢一次含独立验证约 0.105 秒，未计一次性建表与写盘。另有 1,377 次 95% 目标方案中至少一名共同获配者的峰值变高，170 次有人相邻长课增加。两列可能交叠，不以恢复达标代替体验改善。
+
+**可复核的最小值。** 每人只可换到完整课堂组合仍合格的同课讨论班。受损人数 A，任意受损子集 H，只能使用其相邻班的剩余席位。总恢复人数至多为 A − |H| 加相邻剩余席位总和。[记录](headroom_results.json)逐例给出两套匹配与达到相同上界的 H。若两次最大匹配数为 F₀、F₁，目标人数 T 超过 F₁ 则不可达。否则最少新增 max(0,T−F₀) 席。删去所有超额注册后必须是原容量下的匹配，证明下界。增广路只在终点增加一个人，原有免费席位数保持最大，按需删去多余的付费位次即可取等。不可达时保留人数最优解，单独列其增额，目标费用留空。
+
+~~~sh
+python -m university.berkeley.headroom_run verify
+python -m university.berkeley.headroom_ledger --xlsx output/research/berkeley-headroom-v2a.xlsx
+python -m pytest -q university/berkeley/test_headroom.py
+python -m university.berkeley.headroom_run run --folder output/berkeley/room
+python -m university.berkeley.headroom_run collect --folder output/berkeley/room --archive output/berkeley/room.json
+python -m university.berkeley.headroom_run verify --archive output/berkeley/room.json
+~~~
+
+[体验复查](burden.json)冻结每次恢复的具体名单、名额成本和受影响范围。另对[讲授调时](retime.json)登记原时刻与全部历史时段组合，保持课时、容量与考试边界。二者都是看过此前失败后的开发实验。

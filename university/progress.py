@@ -105,6 +105,11 @@ from .catalogs.pathways.reach10 import coverage as reach10_degrees
 from .catalogs.pathways.thornton import records as thornton
 from .census.faculty_detail.extension import cmu_units, cmu_entry, emory_term
 from .policies import berkeley_engineering, berkeley_machine_structures
+from .policies import berkeley_cbtf, berkeley_room_audit, berkeley_cbtf_bound
+from .berkeley import headroom_ledger
+from .homewood import fleet_ledger
+from .catalogs.pathways.uva_education import records as uva_education
+from .census.faculty_detail.extension import abet_class, gss_support
 from .census.faculty_detail.extension import berkeley_college
 from .policies import berkeley_extension
 from .policies import berkeley_gateway, berkeley_booking
@@ -433,7 +438,8 @@ def records():
                    marshall, marshall_fall, berkeley_econ_history,
                    color_ledger, drama, berkeley_joint_courses, berkeley_econ_finals, berkeley_econ_match,
                    cancel_ledger, thornton, reach10_degrees, cmu_units, cmu_entry, emory_term,
-                   berkeley_engineering, berkeley_machine_structures):
+                   berkeley_engineering, berkeley_machine_structures, berkeley_cbtf, berkeley_room_audit,
+                   berkeley_cbtf_bound, uva_education, abet_class, gss_support, fleet_ledger, headroom_ledger):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

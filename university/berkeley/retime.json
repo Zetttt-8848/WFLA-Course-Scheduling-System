@@ -1,0 +1,20 @@
+{
+  "version": "berkeley-economics-v3",
+  "registered_utc": "2026-12-26T06:58:59Z",
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "scope": "Post-v1 development after observing the ECON 101A × 140 clash. All 18 protected v1 rosters with identical demand and ceilings. Assess common lecture moves before the term. No extension of staff hours, change of instructor/room/capacity, new sections, displaced originals, deletion of requests, expansion of exam rooms, or hard conflict allowed. Unobserved cross-program commitments, enrollment permission, student year, final seating and approval of retiming remain unverified.",
+  "pool": "All products of posted ECON 101A (21868) and ECON 140 (21852) with each of their 2023-spring to 2026-spring historical 001 clock patterns, 7 by 6 including posted. Do not use future terms. Tabulate every exclusion. Maintain exactly the frequency, weekly and cumulative term teaching minutes, room, regular dated calendar, all other classes and instructor credits. Forbid conflicts with known classroom holds and public teaching commitments. Every request needs a complete dated conflict-free route. If a discussion overlaps its own lecture it is not usable, and the unchanged-resources time criterion still applies. Check all available course final times. Hold common final 140 fixed, assign regular moves to current exam guidance in the same exam rooms and reject known collisions. No actual final availability implied.",
+  "baselines": "Posted control retained. Repeat each physically surviving pair with all original travel times and room policies. Record per-student full coverage, worst groups, teacher and student load deltas. Protect every complete v1 ID in these two runs, never trade away an existing member to gain service. Static eligibility and N unchanged. For a repeat using an unchanged schedule the original assignment is a feasible incumbent.",
+  "policies": [
+    "continuity",
+    "load_guard"
+  ],
+  "objective": "Maximize new completions, then minimize additional harmed students (peak or adjacent long pairs above their own original), then changed discussion components. For load_guard additionally impose no student or recorded instructor increase in personal peak or adjacent long pairs relative to v1. Both exclude faculty time clashes and extra booked contact minutes. Guard failure retained. Check candidate routes, service, days, room, teacher and published examination use from raw records. Compare added seats and worst groups by exact integer tests. Retain the per-clock controls and all failed outcomes. Classify evidence as hypothetical public simulation.",
+  "budget": "One deterministic solve per time pair, case, policy using aggregated original IDs of identical type. Up to 60 s CP-SAT each, separate independent audit. For both policies combined, select no preferred time when a different clock is better in a different context. Keep the full grid.",
+  "seed": 261237,
+  "workers": 1,
+  "solver_seconds": 60,
+  "memory_mib": 1024
+}

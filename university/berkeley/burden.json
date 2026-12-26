@@ -1,0 +1,24 @@
+{
+  "version": "berkeley-economics-v2b",
+  "registered_utc": "2026-12-26T06:58:59Z",
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "prior": "eb06faeddd422a2be1ca0d86edfde2ef5a77e2917dad9e5e936eac8ca3b9583a",
+  "scope": "Post-v2a development. Every 18 × 173 discussion cancellation with its separate 95 and 100 percent cost-minimal v2a plans, including zero exposure and unattainable targets. At 95%, 1377 exposures have at least one student peak increase and 170 have at least one adjacency increase. Preserve exactly the IDs recovered in each witness, N, original unrecovered people, unaffected placements, all lectures, any companion course, cancellations and room rules. No invented staff time or actual approvals.",
+  "targets": [
+    95,
+    100
+  ],
+  "policies": [
+    "same_limits",
+    "same_budget"
+  ],
+  "methods": "Keep exactly the v2a additional registration allocation in each discussion for same_limits. In same_budget, reallocate that same number of hypothetical additional registrations within the physical bounds. Use the exact v2a target cost even if the target was unattainable. Minimize lexicographically the number whose daily peak or adjacent long pairs rise above their own pre-incident levels, peak increases counted by people, total excess peak minutes, total extra adjacent long pairs, the number of increases across the other seven metrics and the number of changed recipients relative to the v2a witness. Report every dimension separately, including regressions. Record paired observations against the pre-incident state and v2a. Existing printed instructor clocks are fixed and grading work unknown.",
+  "checks": "Rebuild eligibility, capacity, target and added costs from the source case. Verify min-cost assignment independently using nonnegative reduced costs on residual arcs or an equivalent check for absence of a negative cost cycle. Keep every timed record and any failure. Do not claim optimality without verifying the certificate. One indexed setup per protected normal scenario.",
+  "seed": 261235,
+  "workers": 1,
+  "attempts": 1,
+  "policy_wall_seconds": 30,
+  "resource": "Deterministic integer min-cost flow, one solve per policy where recovered people exist. One incident at a time. All conditional results separate from original limits."
+}

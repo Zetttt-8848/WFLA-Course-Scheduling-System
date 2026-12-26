@@ -2,6 +2,13 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第九个恢复点
+
+未完成。上次已核对的版本为 `e89f85e`。41 校真实分母和 902 项正式验收均未取得授权数据。新增的 ABET 本科年级、Virginia 教育专业、Berkeley 教室占用和机考窗口均是局部证据，GSS 助教资助没有给本科系统增加教师。
+
+- `python -m university.berkeley.headroom_run verify` 复核 [Berkeley 讨论撤销的名额条件](university/berkeley/README.md)。归档 `eb06faeddd422a2be1ca0d86edfde2ef5a77e2917dad9e5e936eac8ca3b9583a` 共有 3,114 个事件和 6,228 个目标。额外申请仍使 552 个 95% 目标无法达到。固定名额成本和名单后，后续同时查验[负荷和改班](university/berkeley/burden.json)与[调时对照](university/berkeley/retime.json)。
+- `python -m university.homewood.fleet_ledger --xlsx output/research/homewood-fleet-v8.xlsx` 重建第八轮。当地完整验证依次调用 `fleet_bounds verify` 与 `fleet_trial verify`，按[说明](university/homewood/README.md)使用 `output/dec26/fleet-01` 和 `output/dec26/fleet-trial-01`。归档 `10ecc478ad27197ce2ece6e26394a323ea5c14b383e8876eb189af63ea7c646b`。18 间的完全恢复最低 1,047 座。17 间的 95% 至少 637 座，13 项仍需联合界限，已登记[后续实验](university/homewood/portfolio.json)。只发布汇总。
+
 ## 12 月 26 日第八个恢复点
 
 未完成。开发分支 `d1dcf0b` 已核对远端，工作流 96 通过。前述 902 个真实全校单元依然缺少可核验的需求与资源。供给条件在下列两个新实验中独立记录。不得以其结果更改之前的任何失败。

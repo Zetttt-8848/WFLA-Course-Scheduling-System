@@ -194,3 +194,9 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 运行 `python -m university.directory --out output/research/directory-v10`。浏览器与可筛选工作簿均按[第十版](catalogs/pathways/reach10/)重建 4,332 行。关联资料 4,142 个 ID 中有 1,365 个具备示例，583 个有同表四年明确课号。余下 190 个未关联。本科目录 ID 与已完整建模的专业分列。新增[音乐学院](catalogs/pathways/thornton/)的季节、届别、方向和条件，保留按到课时长与按学分的差异。
 
 [CMU 2024 年地点与单位](census/faculty_detail/extension/cmu_units.md)、[2026 年入学身份](census/faculty_detail/extension/cmu_entry.md)、[Emory 2022–24 年学生与学分](census/faculty_detail/extension/emory_term.md)均单列。Berkeley 的[工程课程注册与实际教学](policies/BERKELEY_ENGINEERING.md)和[CS 61C、EE 105 机考和工位](policies/BERKELEY_MACHINE_STRUCTURES.md)区分占位号、实际出勤和登记权限。
+
+### 教室与审批预算的边界
+
+[Berkeley 讨论名额](berkeley/)按相同模拟请求和已冻结的撤班逐项核对，保留原资源结果、假设申请的最低增额与即使批准仍达不到的事件。[Homewood 备用室](homewood/)的 180 种停楼在每次仅发生一种情景时，18 间共 1,047 座可以恢复全部此前已排、后来受损的授课时段。在限定模型中达到了必要下界。学生实际复课数量未知。
+
+新增 [Berkeley 调课房间](policies/BERKELEY_ROOM_AUDIT.md)、[机考预约](policies/BERKELEY_CBTF.md)、[日级机考上限](policies/BERKELEY_CBTF_BOUND.md)、[Virginia 教育专业](catalogs/pathways/uva_education/)及[按实际层级列示的工程人数](census/faculty_detail/extension/abet_class.md)。[教学助理金旁证](census/faculty_detail/extension/gss_support.md)仅用于核对统计口径，未计入可排教学员工。

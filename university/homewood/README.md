@@ -212,3 +212,32 @@ python -m pytest -q university/homewood/test_color.py university/homewood/test_c
 python -m university.homewood.color_trial run --source output/jhu --baseline output/rooms-recovery --folder output/color
 python -m university.homewood.color_trial collect --source output/jhu --baseline output/rooms-recovery --folder output/color --archive output/color.json
 ~~~
+
+## 第八轮 · 一套备用教室该有多少座
+
+[预登记](fleet.json)冻结第七轮的每一种停楼。每次只发生一种情形，保持未受损的同一批课在原地，原缺排不挪出分母。每个受损的重复时段整学期只可用一间教室。房间是假想的通用资源，未核实校方房屋、设备、通勤或使用许可。不能将恢复时段数当作学生或教师人数。
+
+|受损时段目标|固定最少间数|前版足够座数|各容量下界合计|本次足够座数|下界配置可直接复用旧排法|改排至下界|仍需旧排法|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|95%|17|2,075|637|1,830|111|56|13|
+|100%|18|1,787|1,047|1,047|146|34|0|
+
+完全恢复所需的最小组合依座数排列为 460、180、63、40、36、35、30、30、30、20、18、17、16、16、16、15、14、11。每一位均有下界支持。17 间的 637 只是逐列下界。13 项首试未达到，改用第七轮见证构造共用上界。不能据此声称追求 95% 必然比追求 100% 贵。
+
+每个阈值 q 分别核算。对某日某时刻、需求至少 q 座的受损子集，扣去所有可用本地教室后，仍缺的部分必须由足够大的备用室或缺排承担。对多个子集按非负整数系数相加，按允许缺排数扣除被重复计价最高的若干时段，向上取整得到大于等于 q 座的最低间数。[全部下界摘要](fleet_bounds.json)记录阈值次数、证书摘要与每次必要容量。跨情景逐列取最大后再试排。
+
+[完整结果](fleet_results.json)逐次记录是否沿用旧方案、分阶段用时、回退、任课时段恢复与未安排量。主模型对每个同时集合按所需座数设置分层上限，第二步求整学期一致的房间编号。只有不能着色的集合有不可行证据时才排除整组。每次按实际日期重建教室占用。摘要可离线复查，全量见证需本地原始数据和前轮方案。
+
+~~~sh
+python -m pytest -q university/homewood/test_fleet_bounds.py university/homewood/test_fleet_search.py
+python -m university.homewood.fleet_ledger --xlsx output/research/homewood-fleet-v8.xlsx
+~~~
+
+本地验证时 `SOURCE` 指向原始课表目录，`V3`、`V5`、`V7` 指向前轮当地保留方案，`FLOOR`、`TRIAL` 指向两次独立计算目录。下列两行分别以 `run`、`collect` 顺序在空目录重做。复核既有中间文件时改用 `verify`，不要覆盖冻结归档。
+
+~~~sh
+python -m university.homewood.fleet_bounds run --source SOURCE --baseline V3 --folder FLOOR --archive output/research/new-floors.json
+python -m university.homewood.fleet_trial run --source SOURCE --baseline V3 --reserve V5 --color V7 --folder TRIAL --archive output/research/new-trial.json
+~~~
+
+新的运行环境和耗时不会与旧文件逐字节相同。第二条的候选从仓库内已核对的下界读取。[后续联合下界](portfolio.json)改为在同一次停楼内共享不同容量档的缺排预算，保留未解决记录。
