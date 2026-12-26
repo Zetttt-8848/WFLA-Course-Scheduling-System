@@ -45,7 +45,8 @@ def periods(rows,identity):
                 raise ValueError("Unexpected capacity, date or meeting length")
             merge=identity=="joint_lectures" and t["component"] in {"Lecture","Seminar"}
             marker=None if merge else (i,j)
-            key=r["course"],t["component"],start,end,dates,marker
+            physical=r.get("co_listed",r["course"]) if merge else r["course"]
+            key=physical,t["component"],start,end,dates,marker
             registry[key].append((i,j))
     values=[]
     for (_,_,start,end,dates,_),members in registry.items():

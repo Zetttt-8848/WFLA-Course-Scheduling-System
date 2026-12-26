@@ -1,0 +1,156 @@
+{
+  "term": "2026-fall",
+  "edition": "2026-27",
+  "checked": "2026-12-26",
+  "observations": 2529,
+  "flagged_keys": 69,
+  "flagged_courses": 37,
+  "course_semantics": {
+    "review": 1,
+    "exclude": 6,
+    "require": 30
+  },
+  "key_semantics": {
+    "exclude": 19,
+    "require": 45,
+    "review": 5
+  },
+  "source_fields": [
+    "Corequisite(s)",
+    "Prerequisite(s)",
+    "course",
+    "section",
+    "section_max",
+    "intervals"
+  ],
+  "source_pages": [
+    "https://courses.jhu.edu/?levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=15&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=17&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=18&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=2&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=20&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=21&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=23&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=24&levels=Lower+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=25&levels=Lower+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=28&levels=Lower+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=29&levels=Lower+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=30&levels=Lower+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=32&levels=Lower+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=32&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=33&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=34&levels=Upper+Level+Undergraduate&terms=Fall+2026",
+    "https://courses.jhu.edu/?page=6&levels=Lower+Level+Undergraduate&terms=Fall+2026"
+  ],
+  "cases": [
+    {
+      "root": "EN.510.311",
+      "options": 5,
+      "status": {
+        "time_compatible": 3,
+        "overlap": 2
+      },
+      "reachable_nominal_by_course": {
+        "EN.510.311": 38,
+        "AS.171.102": 72
+      },
+      "simultaneous_packages_at_most": 38,
+      "if_fully_requested_root": 38,
+      "additional_complete_packages_needed_at_least_for_95": 0,
+      "real_demand": null,
+      "confirmed_available": null
+    },
+    {
+      "root": "EN.510.428",
+      "options": 2,
+      "status": {
+        "time_compatible": 2
+      },
+      "reachable_nominal_by_course": {
+        "EN.510.428": 18,
+        "EN.510.315": 20,
+        "EN.510.313": 18
+      },
+      "simultaneous_packages_at_most": 18,
+      "if_fully_requested_root": 18,
+      "additional_complete_packages_needed_at_least_for_95": 0,
+      "real_demand": null,
+      "confirmed_available": null
+    },
+    {
+      "root": "EN.520.230",
+      "options": 4,
+      "status": {
+        "time_compatible": 4
+      },
+      "reachable_nominal_by_course": {
+        "EN.520.230": 95,
+        "EN.520.231": 96
+      },
+      "simultaneous_packages_at_most": 95,
+      "if_fully_requested_root": 95,
+      "additional_complete_packages_needed_at_least_for_95": 0,
+      "real_demand": null,
+      "confirmed_available": null
+    },
+    {
+      "root": "EN.530.111",
+      "options": 5,
+      "status": {
+        "time_compatible": 5
+      },
+      "reachable_nominal_by_course": {
+        "EN.530.111": 105,
+        "EN.530.115": 90
+      },
+      "simultaneous_packages_at_most": 90,
+      "if_fully_requested_root": 105,
+      "additional_complete_packages_needed_at_least_for_95": 10,
+      "real_demand": null,
+      "confirmed_available": null
+    },
+    {
+      "root": "EN.530.231",
+      "options": 1,
+      "status": {
+        "unresolved": 1
+      },
+      "reachable_nominal_by_course": null,
+      "simultaneous_packages_at_most": null,
+      "if_fully_requested_root": null,
+      "additional_complete_packages_needed_at_least_for_95": null,
+      "real_demand": null,
+      "confirmed_available": null
+    },
+    {
+      "root": "EN.530.329",
+      "options": 1,
+      "status": {
+        "unresolved": 1
+      },
+      "reachable_nominal_by_course": null,
+      "simultaneous_packages_at_most": null,
+      "if_fully_requested_root": null,
+      "additional_complete_packages_needed_at_least_for_95": null,
+      "real_demand": null,
+      "confirmed_available": null
+    },
+    {
+      "root": "EN.580.231",
+      "options": 4,
+      "status": {
+        "time_compatible": 4
+      },
+      "reachable_nominal_by_course": {
+        "EN.580.231": 120,
+        "EN.580.233": 120
+      },
+      "simultaneous_packages_at_most": 120,
+      "if_fully_requested_root": 120,
+      "additional_complete_packages_needed_at_least_for_95": 0,
+      "real_demand": null,
+      "confirmed_available": null
+    }
+  ]
+}

@@ -44,3 +44,17 @@ python -m university.homewood.experiment --folder output/jhu --archive output/jh
 ## 改版登记
 
 [修订试验](adjusted.json)另列 192 项。原先 1,610 个键中 1 个后查明确取消，19 个其余争议单列。分别考虑保留 1,609 个或只用 1,590 个无当前争议的键。采用注册处楼名范围，分别用技术目录标示、两版较低值或隔离五间容量不符教室。每组对照常态与每一栋楼停用。另研究全学期每一组件固定房间，容量不足时将临时空间作为另列的假设预算，不改动原资源。
+
+## 学期固定教室的运行方法
+
+~~~sh
+python -m university.homewood.semester run --source output/jhu --folder output/room-terms
+python -m university.homewood.semester collect --source output/jhu --folder output/room-terms --archive output/room-terms.json --xlsx output/room-terms.xlsx
+python -m university.homewood.semester verify --source output/jhu --folder output/room-terms --archive output/room-terms.json
+~~~
+
+每一项把原班号投影为须共同出席的时段。新一轮中，同课合班条件还纳入院系明确交叉列示的两个本科记录，按两个原分母之和作场地压力，不把同列研究生人数加进本科需求。只要两项在同一天有任何重叠，它们就不能共用同一间教室。先保留逐时下界，再用不同排序依次选房。每个原容量候选都单独检查，按未放置的组件时段数和分钟数选出一份原预算课表。导出时保留未安排的每一项。它并未证明原预算最多能安排多少班。
+
+另一个账户只用于计算最少追加多少间同类空间。给每间假设房间相同的 460 个名义座位。若构造仍高于下界，按最少可选房间优先再做一次配色，仍有差距时用单线程 CP-SAT 在下界直接检查可行性。对同一时段集合应用 AllDifferent，每项的教室只能从容量足够的连续编号范围中选。超时仍保留上下界。校验从源登记行和教学日重新展开，对每一间房逐日检查实际起止与容量。所有额外房间只在假设预算内出现，不能作为学校真实资源。
+
+本地目录中的每个方案都附有冻结标识和两个独立的课表数组。中断时 `resume` 恢复，已写结果只复核。公开结果仅含汇总和摘要。五个班在五个日期两两相接组成奇环的测试说明，即使同时只需两间房，全学期保持同一间房也可能需要三间。

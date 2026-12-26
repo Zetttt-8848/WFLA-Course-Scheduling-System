@@ -1,0 +1,96 @@
+{
+  "school_id": "berkeley.edu",
+  "term": "Policy amended through 2004, application year not specified",
+  "source": "EECS Heaven Point Formula, numbered provisions 1–18",
+  "unit": "Teaching workload credit, not weekly clock capacity. Quotas settle over the academic year.",
+  "missing": [
+    "individual assignments",
+    "final grade list enrollment",
+    "appointment and leave fractions",
+    "cross-list deduplication",
+    "approved workload exceptions",
+    "current applicability of undated rules"
+  ],
+  "facts": {
+    "adopted": 1981,
+    "amended": [
+      1982,
+      1990,
+      2004
+    ],
+    "full_time_annual": {
+      "faculty": 8,
+      "lecturer": 18
+    },
+    "course_ceiling": 8,
+    "lab_add_once": "7/20",
+    "no_assigned_lecture_hours": "3/4",
+    "each_additional_section_multiplier": "3/5",
+    "all_present_ug_over_100_multiplier": "4/3",
+    "grade_list_count": true,
+    "spring_week_five_permitted": true,
+    "cross_list_requires_combined_students": true,
+    "undergraduate": [
+      [
+        0,
+        5,
+        "0"
+      ],
+      [
+        6,
+        9,
+        "N/10"
+      ],
+      [
+        11,
+        30,
+        "1"
+      ],
+      [
+        31,
+        null,
+        "1+(N-30)/200"
+      ]
+    ],
+    "graduate": [
+      [
+        1,
+        4,
+        "N/5"
+      ],
+      [
+        6,
+        30,
+        "1"
+      ],
+      [
+        31,
+        null,
+        "1+(N-30)/200"
+      ]
+    ],
+    "unlisted_integer_cases": {
+      "undergraduate": [
+        10
+      ],
+      "graduate": [
+        0,
+        5
+      ]
+    },
+    "summary": "Primary credit is weighted weekly lecture hours plus a once-only lab adjustment inside the weight. Team assignments share a course. No automatic discussion teaching credit.",
+    "approved_leave": {
+      "research_industry": "proportional",
+      "sabbatical_for_whole_period": "zero"
+    }
+  },
+  "sources": {
+    "formula": {
+      "url": "https://eecs.berkeley.edu/resources/faculty-staff/academic-personnel/heaven-point/",
+      "accessed_utc": "2026-12-26",
+      "bytes": 163022,
+      "observed_sha256": "92c7eb8a47600a3b959918b0f85907621f58cc6751b4d967e639570b63c53499",
+      "selected_sha256": "e363bf8fb85bd0abe1098808967c3286e3bd8a995eb82566624ba48a1fbeec48"
+    }
+  }
+}

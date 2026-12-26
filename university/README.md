@@ -126,3 +126,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [第六版专业证据](catalogs/pathways/reach6/README.md)增加 93 个 USC 目录 ID。按相同主索引，3,367 条有关联，1,117 条有培养样例，780 条有年级课号，433 条有同表四年课号。另见 [Dornsife 秋季时刻交叉核对](catalogs/pathways/dornsife_fall/README.md)，[UVA Engagements](census/faculty_detail/extension/virginia_engagements.md)、[UVA 历史房间统计](census/faculty_detail/extension/virginia_space.md)及 [Homewood 班表容量检验](homewood/README.md)。
 
 [Wisconsin 休息保护](madison/README.md)完成 66 次固定分班比较，用工作日子集下界解释教师 P95 持平的原因。参见 [Homewood 原容量结果与新登记](homewood/README.md)、[JHU 跨列复核](policies/HOPKINS_LINKS.md)和 [Berkeley 化学登记交集界限](census/faculty_detail/extension/berkeley_chem.md)。
+
+[Homewood 固定教室实验](homewood/README.md)逐件核验每周重复班在每个教学日的实际占用。另见 [Johns Hopkins 共修语义](policies/HOPKINS_COREQS.md)及 [Berkeley EECS 工作量](census/faculty_detail/extension/berkeley_load.md)。

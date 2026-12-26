@@ -23,7 +23,8 @@ def reassemble(rows,identity):
     for i,r in enumerate(rows):
         for j,t in enumerate(r["intervals"]):
             if identity=="joint_lectures" and t["component"] in ("Seminar","Lecture"):
-                k=(r["course"],t["component"],t["start"],t["end"],frozenset(t["calendar_dates"]))
+                label=" / ".join(r["co_listed"]) if r.get("co_listed") else r["course"]
+                k=(label,t["component"],t["start"],t["end"],frozenset(t["calendar_dates"]))
             else:
                 k=(i,j)
             if k not in panels:
