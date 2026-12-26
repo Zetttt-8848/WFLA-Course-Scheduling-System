@@ -159,3 +159,18 @@ python -m university.homewood.reserve_trial run --source output/jhu --baseline o
 python -m university.homewood.reserve_trial collect --source output/jhu --baseline output/rooms-recovery --folder output/room-reserve --archive output/room-reserve.json
 python -m university.homewood.reserve_trial verify --source output/jhu --baseline output/rooms-recovery --folder output/room-reserve --archive output/room-reserve.json
 ~~~
+
+## 第四轮对照与复核结果
+
+[完整汇总与日志](block_results.json)包含全部 192 个情景、552 条策略记录。用 `python -m university.homewood.band_ledger --xlsx output/research/homewood-blocks-v4.xlsx` 可离线生成表格。使用本地原始记录的全程重建见上方 `band_trial`。第三轮的常态、停楼受损组和所有未获配项均保留。下列比较中，全局对第三轮全局，保护和恢复优先均对第三轮保护。
+
+| 场景及策略 | 总遗漏减少 | 全局下界取等 | 无新增损失下界取等 | 恢复数增 / 减 | 出现连带损失 |
+|---|---:|---:|---:|---:|---:|
+| 12 常态，全局 | 11 | 11 | 不适用 | 不适用 | 不适用 |
+| 180 停楼，全局 | 164 | 163 | 10 | 85 / 80 | 167 |
+| 180 停楼，保护 | 109 | 3 | 125 | 101 / 3 | 0 |
+| 180 停楼，恢复优先 | 106 | 3 | 122 | 101 / 0 | 0 |
+
+两列下界可能同时取等，不能求和。全局与带保护的取等都只表示总遗漏这一项。恢复优先保留第三轮可行见证，所以不会出现恢复数倒退。无新增损失时，即使允许其他已安排班次换房，180 个情景的受损恢复上限也全部小于 95%。全局方案在 167 个情景下让原本完好的班次落空，不能作为无损恢复。未达到下界、限域失败、超时均不证明原模型无解。
+
+例如 cleared、index、separate 的 2,026 个重复授课时段，在常态 85 间房条件下遗漏从 515 到 455 再到 446，最后一个数与下界相等。若 Krieger 关闭，仍以第三轮常态为起点，246 项受损。保护策略遗漏数从 619 降到 606，恢复数从 82 升至 91，另有 319 项无关授课换房但没有新增损失。已证最多可恢复 94 项。全局方案虽只遗漏 584 项并恢复 158 项，却损失 49 项原本完好的时段。这里不含实际注册、教师、教室许可和学生课表。

@@ -1,0 +1,33 @@
+{
+  "version": "berkeley-economics-v2",
+  "registered_utc": "2026-12-26T05:47:58Z",
+  "prior": "e1a3cfdda760cbdd5e0c772d65d4941c7f597da0fc498c256dc4518ff1065412",
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "scope": "Development cancellation census. After seeing all v1 normal outcomes and the earlier seat-only bounds. Pre-term intervention before any instruction. All v1 projected dates and assumptions held fixed for comparability. No campus rights or identities inferred.",
+  "start": "Use every v1 independently replayed protected plan. In each of the 18 cells withdraw each of the 173 discussion CCNs separately including unused, already isolated and low-capacity events. This means 3,114 independent shutdowns. No combined denominator and no re-selection by performance. Lectures fixed, no replacement class or new room. Keep every request, unsatisfied person and prior absence in the record.",
+  "measures": "Affected = previously complete and assigned to the canceled CCN. Recovered = same IDs with a complete replacement. No case with zero affected is assessed on recovery. Measure unrelated previously complete IDs moved and newly unserved separately from admissions from the previously unserved. Re-evaluate fixed group counts, complete IDs, staff commitments, paired burden and timing. A single demand group's example need not represent all populations.",
+  "methods": [
+    "withdrawn",
+    "local",
+    "global"
+  ],
+  "withdrawn": "Remove exactly those invalidated packages, keeping everyone else.",
+  "local": "Maximize recovered subject to all others fixed. No person previously without a complete request is admitted locally. Minimize number of discussion components changed among recovered people where possible.",
+  "global": "Maximize direct recovery, then total complete, then minimize unrelated student reassignments. Protect every undamaged complete person from losing service. All changed and new routes must be complete. Keep unaffected resource components unchanged when justified by independence and the v1 maximum. The original plans and local solutions are available as fallbacks. Never subtract previously unserved people from N.",
+  "pruning": "Use exact separate components of the course request graph, capacity bounds and matching for one-course components. The common fixed meetings have no assignment-dependent staff or room decisions. A locally best plan reaching both count upper bounds without unrelated moves also proves a global optimum. Otherwise run aggregate integer packing with exact count-preserving decoding, retaining the best verified fallback on timeout.",
+  "targets": {
+    "recovery_pct": 95,
+    "overall_pct": 95,
+    "max_unrelated_lost": 0,
+    "max_unrelated_move_pct": 2,
+    "policy_wall_seconds": 30
+  },
+  "budget": "Per policy wall time from pre-indexed baseline to independent delta replay. Log cold setup separately. Each local or global solver call single thread using at most the stated solver limit. Hard failures and late results cannot pass the operational test. No institutional service claims. Missing external staff data and additional personal constraints remain unresolved.",
+  "seed": 261230,
+  "solver_seconds": 8,
+  "workers": 1,
+  "memory_mib": 768,
+  "attempts": 1
+}

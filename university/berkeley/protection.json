@@ -1,0 +1,65 @@
+{
+  "version": "berkeley-economics-v1b",
+  "registered_utc": "2026-12-26T05:47:58Z",
+  "prior": "e1a3cfdda760cbdd5e0c772d65d4941c7f597da0fc498c256dc4518ff1065412",
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "scope": "Development follow-up after knowing all v1 fixed-timetable comparisons. No changes to the roster, section capacities, clocks, teachers or definition of service. Compare every new allocation with the v1 balanced witness for all 18 cells. No preference inference for particular people.",
+  "primary": "Keep the very same complete people and groups. Never increase any individual's daily peak or tight long-class adjacencies. Additional guards specify how much other burden is allowed. Count all outcomes and any deterioration on unguarded indicators. Teaching assignments are identical.",
+  "goals": "For each protection set, minimize total peak minutes, then total adjacent long-class count, then number of changed complete students, lexicographically. For the all-measures guards also test two alternative secondary priorities by minimizing total days or building changes before peak, adjacency and moves. Report improvements, harm and tradeoffs separately. Date count includes online attendance. No unobserved preferences assumed.",
+  "guards": {
+    "days": [
+      "peak",
+      "adjacent",
+      "days"
+    ],
+    "transitions": [
+      "peak",
+      "adjacent",
+      "days",
+      "continuous",
+      "building_changes",
+      "long_gaps"
+    ],
+    "all": [
+      "peak",
+      "adjacent",
+      "continuous",
+      "long_gaps",
+      "missed_lunch",
+      "building_changes",
+      "days",
+      "outside_9_17",
+      "distinct_daily_courses"
+    ]
+  },
+  "tests": [
+    [
+      "days",
+      "peak"
+    ],
+    [
+      "transitions",
+      "peak"
+    ],
+    [
+      "all",
+      "peak"
+    ],
+    [
+      "all",
+      "days"
+    ],
+    [
+      "all",
+      "building_changes"
+    ]
+  ],
+  "budget": "One deterministic CP optimization per criterion per arm, use previous feasible candidate for a timeout and stop after any unproven stage. Each model is allowed up to the declared seconds. Retain status logs even where no improvement was found.",
+  "seed": 261229,
+  "workers": 1,
+  "memory_mib": 768,
+  "seconds": 12,
+  "attempts": 1
+}

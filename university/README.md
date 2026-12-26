@@ -172,3 +172,7 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [经济学对照与重放](berkeley/)按已登记的 18 个情景保留 54 套可重建模拟分班。全部有固定课表下的整数上界和同数可行见证，5 个情景原条件下不能达到模拟总体 95%，16 个仍有组别低于该值。分组、席位、未获配原因、学生配对值和可见教师负荷可用 `python -m university.berkeley.econ_ledger --xlsx output/research/berkeley-econ-v1.xlsx` 导出。
 
 其他新增材料包括[四课同季组件](policies/BERKELEY_TABLE44.md)、[授课与考试分开核对](policies/BERKELEY_PHYSICS_LINKS.md)、[UCLA 有日期的交付与晚间考试](catalogs/pathways/westwood_dates/)、[Georgetown 和 Notre Dame 的学院分项](census/faculty_detail/extension/college_units.md)与[Notre Dame 工程项目年级数](census/faculty_detail/extension/nd_engineering.md)。没有将专业分项填入未观察到的学生名册。
+
+### 重复授课时段、日期与策略复核
+
+[Homewood 第四轮](homewood/)对比了第三轮同一批常态和停楼，174/192 个全局策略得到最少遗漏时段的独立证书。180 个停楼情景在未受损项不能丢失时均有低于 95% 的受损时段恢复上限。项目不将时段转换成人数。[Berkeley 新登记](berkeley/)含 90 组个人负荷对照和 3,114 次独立讨论取消。[工程样表场地](policies/BERKELEY_CAPACITY.md)与[课程作业、考试和组队](policies/BERKELEY_LOAD.md)保留冲突和未知项。[WashU 第 4 和第 10 周](census/faculty_detail/extension/washu_term.md)按同一学期两次快照对照，人数净变化不当作退出人数。
