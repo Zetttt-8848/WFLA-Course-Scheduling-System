@@ -132,3 +132,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [固定教室复核结果](homewood/README.md)含原容量未安排量和单独的额外空间最小间数。另见 [Harvard 专业要求与跨校替代](catalogs/pathways/harvard/README.md)、[Michigan 年级之外的注册分母](census/faculty_detail/extension/umich_audit.md)及 [Johns Hopkins 新生选课资格](policies/HOPKINS_FOUNDATION.md)。
 
 [分层选课](diagrams/README.md)将同一组大量学生的选择表示为整数流，可在工作台或命令行以 `flow` 运行。跨院校准另见 [Illinois 校园 IU](census/faculty_detail/extension/illinois_connections.md)与 [Berkeley 开课和授课单位](census/faculty_detail/extension/berkeley_credit.md)。
+
+[三种求解方法的 24 次合成比较](diagrams/README.md)含逐人分配和枚举上限记录。[Homewood 停楼恢复](homewood/README.md)登记原场地预算下的缺口下界与修复实验。新增 [Illinois 学期和非四年培养表](catalogs/pathways/illinois/README.md)、[Georgia Tech 学籍](census/faculty_detail/extension/gatech_standing.md)与[课程学分](census/faculty_detail/extension/gatech_credit.md)、[Florida 学业负荷](census/faculty_detail/extension/florida_load.md)、[UCSD 数学课表](policies/TORREY_MATH.md)和 [Wisconsin 班次时刻缺口](policies/MADISON_FIG.md)。

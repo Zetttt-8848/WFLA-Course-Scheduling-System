@@ -92,6 +92,12 @@ from .catalogs.pathways.harvard import records as harvard_requirements
 from .census.faculty_detail.extension import umich_audit
 from .homewood import semester_ledger
 from .diagrams import design as diagram_grid
+from .diagrams import ledger as diagram_results
+from .homewood import continuity_grid
+from .policies import torrey_math, madison_fig
+from .census.faculty_detail.extension import gatech_standing, gatech_credit
+from .census.faculty_detail.extension import florida_load
+from .catalogs.pathways.illinois import records as uiuc_curriculum
 from .census.faculty_detail.extension import illinois_connections, berkeley_credit
 from .census.faculty_detail.extension import virginia_engagements,virginia_space
 from .census.faculty_detail.extension import berkeley_data, berkeley_eecs
@@ -335,7 +341,8 @@ def records():
                    dornsife_fall, reach6_degrees, hopkins_links, rest_ledger, homewood_scores,
                    homewood_review, berkeley_chem, berkeley_load, hopkins_coreqs,
                    hopkins_foundation, harvard_requirements, umich_audit, semester_ledger,
-                   diagram_grid, illinois_connections, berkeley_credit):
+                   diagram_grid, illinois_connections, berkeley_credit, diagram_results, continuity_grid,
+                   torrey_math, madison_fig, gatech_standing, gatech_credit, florida_load, uiuc_curriculum):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

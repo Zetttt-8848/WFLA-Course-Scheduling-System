@@ -71,3 +71,23 @@ python -m university.homewood.semester verify --source output/jhu --folder outpu
 | 计入待定，合并 | 1,609 | 1,657 | 236 | 47 | 47 |
 
 十二种常态和一百八十种整楼停用情景均构造到对应的下界。停楼时的追加间数落在 47–94。每一项原容量候选仍有缺口，表内未放置数仅是已找到方案的结果。班号、组件时段、日历上的每次课和实际选课人数是四个不同口径。本模型没有学校全体场地清单、占用与使用权、设备要求、实际到课规模或逐人需求，不能由该结果推断校方需要添建教室或真实学生获配率。
+
+## 原预算与停楼恢复
+
+[第三轮登记](continuity.json)保留上述 192 项。每个时刻、每个座位门槛，超过可用教室数的那部分需求必然有遗漏。不能把各时刻的缺口直接相加，同一项遗漏可能同时解释多个缺口。
+
+令每个同时段集合为 \(C_j\)，其缺口为 \(b_j\)，每项未安排指示量为 \(z_i\)。对正缺口有 \(\sum_{i\in C_j} z_i \ge b_j\)。给各式任意非负整数权重 \(w_j\)，选整数分母 \(D\)。因每个指示量至多为 1，未安排量至少为
+
+\[
+\left\lceil \frac{\sum_j w_j b_j - \sum_i \max(0, \sum_{j:i\in C_j} w_j-D)}{D} \right\rceil.
+\]
+
+线性规划仅生成乘数建议。独立检查逐条按源日期、时刻和容量门槛重新找集合，以整数运算扣掉重复贡献。容量松弛的选择只有经过同一教室覆盖全学期的构造和逐日核验，才记作可服务量。上界和下界相等时只能说未安排组件时段数最少，其他目标的最优性另行判断。
+
+停楼前以新的常态方案固定受损、未受损、原本未安排三组。局部修复只恢复第一组，保护性全局调整可以换房但要保留第二组，另保存不设该保护的全局对照。指标单位是跨学期重复的组件时段。没有实际整数学生名册时，任何指标都不计入全校通过率。必须先有同一处原始课程投影及第二轮本地方案。
+
+~~~sh
+python -m university.homewood.continuity run --source output/jhu --baseline output/room-terms --folder output/rooms-recovery
+python -m university.homewood.continuity collect --source output/jhu --baseline output/room-terms --folder output/rooms-recovery --archive output/rooms-recovery.json
+python -m university.homewood.continuity verify --source output/jhu --baseline output/room-terms --folder output/rooms-recovery --archive output/rooms-recovery.json
+~~~

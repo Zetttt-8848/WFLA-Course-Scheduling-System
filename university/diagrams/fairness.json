@@ -1,0 +1,15 @@
+{
+  "id": "diagram-group-coverage-v2",
+  "registered_utc": "2026-12-26T03:10:00Z",
+  "prior_code": "ab570a7a549e1101cc05f26b03c9562e8306d56f",
+  "phase": "development regression after inspecting group imbalances on the grid",
+  "inputs": "Every case of decision-diagram-v1, with identical demand, course offerings, tracks, faculty, rooms, seed, cap and one fresh process per case.",
+  "policy": "New allocation before publication, no withdrawals from signed schedules. Optimize complete headcount, graduation, mandatory units and all affected counts as before. Additionally keep at least the aggregate complete and required-unit coverage of the corresponding original flow solution. Then maximize the minimum exact enrolled share across every campus, year, major, discipline and major-year, before preference and opening count. Report individual exchanges across alternatives and matched comfort outcomes.",
+  "baseline": "Original flow. Also report whether it is mathematically possible to transfer any full slot from an incumbent to a different group while requiring all originally complete students to remain complete at a proven K upper bound.",
+  "limits": {"seconds":120,"memory_mib":1152,"workers":1},
+  "cap": 30000,
+  "attempts": 1,
+  "seed": 260902,
+  "failure": "All eight rows retained. Exact loss of coverage or required units is a failed regression. Keep UNKNOWN for exhausted limits. Independent raw-input per-person rescoring is required.",
+  "interpretation": "Synthetic computational stress. Whole-school pass_95 remains null. A local threshold at 9500 is distinct from every group passing."
+}
