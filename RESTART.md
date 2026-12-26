@@ -2,6 +2,14 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 12 月 26 日第十四个恢复点
+
+未完成。开发分支 `a57fb8b21cf6eb6fb337c63c42bb52afdf808f64` 已核对，工作流 102 的 Windows 和 Linux 均通过。真实全校 902 个评测单元的分母和资源仍未确认。
+
+- [UT Austin 逐日场地证据](university/longhorn/README.md)另有独立的分钟复核。当前覆盖 7,806 个本科打印号、38 间传播学院教室。第一遍用静态教室估得 615 个号与其他层级同室相交，加入轮换后两种日历均为 620 个。重复登记和合班不能仅靠时刻区分。P85 的 14 周候选日期仍须用当季课程大纲逐组校对，无法据此断言实际开课。
+- `python -m pytest -q university/longhorn university/catalogs/pathways/uva_pairs`。新增登记见 [17 学分路径](university/longhorn/neuro.json)、[场地关闭](university/longhorn/interruption.json)。两者只涉及有条件的公开课表仿真。大纲索引缺项保留，不能当作退班。
+- `python -m university.progress --check` 对照 54,834 行。Berkeley 仍待重排两个冲突的讲课时段及核对个人上课日限制。教材、学生资格和实际教学授权的空值仍须独立补证。
+
 ## 12 月 26 日第十三个恢复点
 
 未完成。第十一版目录所在开发分支提交 `28a52ac035878be77e6aa995465cd0cf0182ac11` 已核对远端文件树。第 99、100 次工作流均通过。真实全校的 902 项仍无可核验的完整留出数据。

@@ -1,0 +1,192 @@
+{
+  "school_id": "jhu.edu",
+  "facts": {
+    "ca": {
+      "pay_period_caption": [
+        "2026-fall",
+        "2027-spring"
+      ],
+      "regular_typical_hours": [
+        8,
+        10
+      ],
+      "lead_approx_hours": [
+        10,
+        12
+      ],
+      "head_average_hours": 15,
+      "includes_reading_and_exams": true,
+      "minimum_gpa": "3.0",
+      "head_minimum_gpa": "3.2",
+      "minimum_standing": "sophomore",
+      "no_concurrent_enrollment": true,
+      "prior_course_high_grade": "threshold_unspecified",
+      "head_expected_upper_level_and_prior_ca": true,
+      "named_lead_course": "Mathematical Foundations for Computer Science",
+      "actual_staff_count": null,
+      "observed_hours": null,
+      "uncommitted_hours": null
+    },
+    "catalog": {
+      "credits": {
+        "EN.601.104": 1,
+        "EN.601.124": 3,
+        "EN.601.164": 3,
+        "EN.601.220": 4,
+        "EN.601.226": 4,
+        "EN.601.229": 3,
+        "EN.601.230": 4
+      },
+      "lead_example_code": "EN.601.230",
+      "prior_enrollment_bar": [
+        "EN.601.231",
+        "EN.601.431"
+      ],
+      "bar_applies_to": "EN.601.230",
+      "course_specific_number_of_assistants": null
+    },
+    "plan": {
+      "degree": "BS",
+      "entry_cohort": "Fall 2026",
+      "sample_pages": [
+        5,
+        6
+      ],
+      "science_terms": 2,
+      "associated_labs": true,
+      "exam_lab_waiver_without_credit": [
+        "Biology",
+        "Physics"
+      ],
+      "nonunique_mfcs_path": true,
+      "examples": [
+        [
+          1,
+          1,
+          [
+            "EN.500.112"
+          ]
+        ],
+        [
+          1,
+          2,
+          [
+            "EN.601.124",
+            "EN.601.164"
+          ]
+        ],
+        [
+          1,
+          2,
+          [
+            "EN.601.220"
+          ]
+        ],
+        [
+          2,
+          1,
+          [
+            "EN.601.226"
+          ]
+        ],
+        [
+          2,
+          1,
+          [
+            "EN.601.230"
+          ]
+        ],
+        [
+          2,
+          2,
+          [
+            "EN.601.229"
+          ]
+        ]
+      ]
+    }
+  },
+  "sources": {
+    "ca": {
+      "url": "https://cs.jhu.edu/course-assistants",
+      "accessed_utc": "2026-12-26",
+      "bytes": 117762,
+      "observed_sha256": "9ebb1e93d2fd16cc62acbb0bc64e2817e73e52d82ab307af5bd64e9d29b253bf",
+      "selected_sha256": "49b8aff8fded9767ca9141fc05a01480e2046b7f293d85a42e58489dad569f3e"
+    },
+    "catalog": {
+      "url": "https://e-catalogue.jhu.edu/course-descriptions/computer_science_601/",
+      "accessed_utc": "2026-12-26",
+      "bytes": 679196,
+      "observed_sha256": "b6548e334abb64d5de42c81f53e9537ec1daa84dde0fa84361be3a70c2b3a011",
+      "selected_sha256": "bb70e31464b5aaa98280f7e993b2b4fd56703ddbd09ee4c7e1c5470d8fbdbd31"
+    },
+    "plan": {
+      "url": "https://e-catalogue.jhu.edu/engineering/full-time-residential-programs/degree-programs/computer-science/computer-science-bs/computer-science-bs.pdf",
+      "accessed_utc": "2026-12-26",
+      "bytes": 158413,
+      "observed_sha256": "309d1b970d071da6c00e8bab3e5392599a227760fd8420da6ff783d5dc682176",
+      "selected_sha256": "a647a77c15404089c6cccb1b034d2275dccd5136058c7099dd09a601ab3acdd0"
+    }
+  },
+  "local": {
+    "counts": {
+      "lower": {
+        "source": {
+          "ticket_count": 21,
+          "interval_labels": 27,
+          "distinct_course_periods": 22,
+          "ticket_minutes": 3660,
+          "one_per_course_period_minutes": 2910
+        },
+        "excluding_struck": {
+          "ticket_count": 20,
+          "interval_labels": 26,
+          "distinct_course_periods": 21,
+          "ticket_minutes": 3570,
+          "one_per_course_period_minutes": 2820
+        },
+        "screened": {
+          "ticket_count": 18,
+          "interval_labels": 24,
+          "distinct_course_periods": 19,
+          "ticket_minutes": 3120,
+          "one_per_course_period_minutes": 2370
+        }
+      },
+      "reviewed": {
+        "source": {
+          "ticket_count": 83,
+          "interval_labels": 92,
+          "distinct_course_periods": 76,
+          "ticket_minutes": 13375,
+          "one_per_course_period_minutes": 11000
+        },
+        "excluding_struck": {
+          "ticket_count": 80,
+          "interval_labels": 89,
+          "distinct_course_periods": 74,
+          "ticket_minutes": 12985,
+          "one_per_course_period_minutes": 10760
+        },
+        "screened": {
+          "ticket_count": 60,
+          "interval_labels": 68,
+          "distinct_course_periods": 55,
+          "ticket_minutes": 9670,
+          "one_per_course_period_minutes": 7745
+        }
+      }
+    },
+    "lower_sha256": "257eb991454ae974170444b4f2c955f2bcf9368387bc5d23634db93848e0a8f3",
+    "annotation_sha256": "20204d1b577ee3309da9b9fbcfbab45612e319712ca02360a256b433eb4df5e8",
+    "ay_bs_by_year": {
+      "1": 54,
+      "2": 74,
+      "3": 111,
+      "4": 124
+    },
+    "actual_requests": null,
+    "qualified_ca_count": null
+  }
+}

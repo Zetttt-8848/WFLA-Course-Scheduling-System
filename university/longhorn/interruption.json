@@ -1,0 +1,33 @@
+{
+  "version": "austin-moody-v1",
+  "registered_utc": "2026-12-26T08:17:06Z",
+  "school_id": "utexas.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "observations": "38 rooms hosting 576 undergraduate print components in CMA, CMB and DMC, 35 with one noncontradictory physical capacity, no verified authority for moves or complete inventory. Reference uses all printed occupied times at all levels for interference only. No chairs, staff, new teaching minutes or rooms added. Historical 2013 list excluded.",
+  "scope": "Screen each of 38 rooms individually and each whole building individually over a one-day, one-school-week and remainder-of-term disruption from Monday October 12. Keep past dates and all other classes frozen. Always include each registered incident. Only time and space continuity for scheduled UG activities is assessed. No K/N, attendance counts or actual student recovery inferred.",
+  "start": "2026-10-12",
+  "through": [
+    "2026-10-12",
+    "2026-10-18",
+    "2026-12-07"
+  ],
+  "buildings": [
+    "CMA",
+    "CMB",
+    "DMC"
+  ],
+  "selection": "One affected unit is one occupied source room interval per date containing at least one undergraduate component. Fuse only overlapping printed spans into a closure bundle, preserving every registration and earlier hold, never adding their nominal seats or inferring joint credit. Keep every co-occupant together. Existing occupancy outside a closure is never released, including graduate and unresolved special candidate days. Incomplete clocks with room prevent reuse of that room. Closures with zero damage are not applicable. Validate the two P85 phases have identical occupancy restricted to these buildings.",
+  "resources": "Exact same posted room use interval. Candidate requires one comparable unambiguous capacity >= original, same classroom type and seating unit, preservation of listed projection, board, computer workstations and the same recorded accessibility category with sufficient recorded positions. Exclude specialized studios, unknown accessibility, conflicting counts, layout variants and unlabeled capacity as both sources and destinations for moves, preserving all in denominator. No equipment equivalence, ADA suitability or campus approval asserted.",
+  "policies": {
+    "none": "No reallocation",
+    "local": "Same building only",
+    "campus": "Any of the audited buildings as a conditional room-only upper scenario. People routes not held, 0 transfer assumed, cross-building count exposed. No inference of operational reachability."
+  },
+  "objective": "Maximize covered bundle-dates, then minimize relocated undergraduate component-dates across buildings. Disallow overlapping replacement rooms. Independent minute-level and source check, report subset at least 95 percent of bundle-dates, unserved activity, crossing moves and possible changes in instructor labels. Count unresolved sources as lost. End-to-end transfers and student choices are not validated.",
+  "seed": 261252,
+  "workers": 1,
+  "seconds": 30,
+  "attempts": 1,
+  "memory_mib": 1024
+}

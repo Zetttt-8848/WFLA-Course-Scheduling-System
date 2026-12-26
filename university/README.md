@@ -224,3 +224,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [Berkeley 个人保护复盘](berkeley/README.md)保留相同的最低增额和名单。保护日峰值、紧邻长课后在 95% 恢复目标下保留了 99.78% 的减负收益。这个比例没有用于真实全校验收。
 
 [UT Austin 九份 CS 样表](policies/AUSTIN_CNS.md)对应 74 学期、355 项建议。另有[化学实验逐周轮换](policies/AUSTIN_ROTATION.md)、[Virginia 两季时段](catalogs/pathways/uva_register/)、[NYU Tandon 六组秋季项目](census/faculty_detail/extension/tandon.md)与[入学届至二年级申报](census/faculty_detail/extension/tandon_cohort.md)。[Johns Hopkins CS](census/faculty_detail/extension/hopkins_cs.md) 的 2026–27 BS 主修年级分别为 54、74、111、124，合计 363。口径不含 BA、第二主修和辅修。2023–24 分项与总数不符，已隔离。
+
+### 日期、用房与实际授课线索
+
+[UT Austin](longhorn/README.md)按印刷注册号、日历和轮换房间逐分钟复核 685 间教室、1,926 个有时刻的教学标签，并匹配 38 间 Moody 教室设施。另保留[大纲索引差异](policies/AUSTIN_HB.md)、[自冲突复核](policies/AUSTIN_REVISIONS.md)及[资格](policies/AUSTIN_NEURO.md)。
+
+[Virginia 工程两季](catalogs/pathways/uva_pairs/)与[培养行对应关系](census/faculty_detail/extension/virginia_register.md)分别保存。[Harvard SEAS](census/faculty_detail/extension/harvard_seas.md)、[Rice 六项目](census/faculty_detail/extension/rice_abet.md)、[Johns Hopkins 工程年级](census/faculty_detail/extension/hopkins_census.md)及[课程助理](census/faculty_detail/extension/hopkins_roles.md)均标注统计单位。课程助理工作量上限不能反推出实际人数。

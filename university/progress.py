@@ -111,6 +111,11 @@ from .policies import austin_cns, austin_rotation
 from .catalogs.pathways.uva_register import records as uva_register
 from .census.faculty_detail.extension import tandon, tandon_cohort, hopkins_cs as hopkins_cs_census
 from .berkeley import guard_ledger
+from .catalogs.pathways.uva_pairs import records as uva_pairs
+from .census.faculty_detail.extension import virginia_register, harvard_seas, rice_abet
+from .census.faculty_detail.extension import hopkins_roles, hopkins_census
+from .policies import austin_neuro, austin_hb, austin_revisions
+from .longhorn import occupancy as ut_occupancy, moody as ut_moody
 from .catalogs.pathways.thornton import records as thornton
 from .census.faculty_detail.extension import cmu_units, cmu_entry, emory_term
 from .policies import berkeley_engineering, berkeley_machine_structures
@@ -458,7 +463,9 @@ def records():
                    virginia_engineering, virginia_link, virginia_arts, uva_math, uva_architecture,
                    reach11_degrees, virginia_assistance, chicago_entry, austin, austin_notes,
                    guard_ledger, tandon, tandon_cohort, hopkins_cs_census,
-                   uva_register, austin_cns, austin_rotation):
+                   uva_register, austin_cns, austin_rotation, uva_pairs,
+                   virginia_register, harvard_seas, rice_abet, hopkins_roles, hopkins_census,
+                   austin_neuro, austin_hb, austin_revisions, ut_occupancy, ut_moody):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

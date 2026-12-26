@@ -1,0 +1,62 @@
+{
+  "version": "austin-neuro-v1",
+  "registered_utc": "2026-12-26T08:17:06Z",
+  "school_id": "utexas.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "scope": "First autumn of the published CNS Neuroscience and Computer Science sample. Full six-slot, 17-credit test. All eight course codes and all 703 print numbers plus P87 outer join retained for reconciliation. No assertion about actual enrollment, availability, exam coverage, section admissions or instructor identity.",
+  "slots": [
+    [
+      "C S 312"
+    ],
+    [
+      "M 408C",
+      "M 408N"
+    ],
+    [
+      "CH 301"
+    ],
+    [
+      "CH 104M"
+    ],
+    [
+      "BIO 311C"
+    ],
+    [
+      "UGS 302",
+      "UGS 303"
+    ]
+  ],
+  "base_profiles": "Every request in a given test has all six mandatory choices. CNS at UT in first year, no special access or prior credit, UTMA 70, chemistry assessment passed. This is the stated demand stratum. No one is dropped for noncoverage. Hold all timetable hours and labels unchanged, add no times or speculative registrations to the print edition. Model verified dates and candidate term ranges only, omit incomplete or ambiguous places from the selectable set, retain unresolved timing as unavailable. Conservative reservation to printed end, including standard intervals. When a late CS exam conflicts with a timed component, that number may not be selected. Unposted obligations, exam time for BIO on Dec 10 and UGS attendance outside class unresolved, so only conditional results. Do not treat possible retakes as substitutes.",
+  "editions": {
+    "print": "P82 + P83 + P85 with P86 restrictions and known CS evening exam holds.",
+    "direct": "As print, only complete direct P88 corrections with unchanged component counts. No interpretation of missing HB match as cancellation.",
+    "index": "As direct restricted to numbers also found under the exact code in the public P87 document index. No assertion of actual registration."
+  },
+  "approach": "First count every internally compatible six-course combination, by available choice sets, with a compressed state representation checked independently. Keep print-only and document-only counts separate. Then solve jointly for a cohort sharing fixed capacity pools. Run all tiers. Never infer that one combination means service for many people. A person uses one number per slot, all linked components, and one registration per principal. Each selected registration draws from a shared physical room and time budget wherever any of its dated component intervals intersect. The capacity budget stands for hypothetical net releases after all earlier uses, never actual capacity. No presumed substitution across codes. Model existing staff as fixed teaching commitments with no new sections, no inference of free teacher or room. Report interference with unrelated holds separately.",
+  "rotation": [
+    "calendar_week",
+    "meeting_index"
+  ],
+  "transfer_after_printed_end": [
+    0,
+    10,
+    15
+  ],
+  "simulated_net_seats_per_number_and_shared_room_interval": [
+    1,
+    8,
+    16
+  ],
+  "cohort_sizes": [
+    12,
+    48,
+    120
+  ],
+  "criteria": "Exact number of complete people first. Retain all incumbents in a matched second workload comparison. No harm to the peak or adjacent long classes for any incumbent, minimize their total peak then adjacent count. Report all other paired changes. High-load proxy is reserved minutes, long class at least 75 minutes, adjacent if interval under 20 minutes. Not contact minutes. Separate fixed faculty and unknowns. Independently check every chosen dated attendance, same-course restrictions, pooled and number seats, numerator, unchanged identities, group results and upper bounds. Timing is an input to count and packing, not the source of extra seats. All failures retained. No institutional scoring.",
+  "workers": 1,
+  "seed": 261251,
+  "attempts": 1,
+  "seconds_per_solve": 60,
+  "memory_mib": 1024
+}
