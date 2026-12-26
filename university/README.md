@@ -136,3 +136,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [三种求解方法的 24 次合成比较](diagrams/README.md)含逐人分配和枚举上限记录。[Homewood 停楼恢复](homewood/README.md)登记原场地预算下的缺口下界与修复实验。新增 [Illinois 学期和非四年培养表](catalogs/pathways/illinois/README.md)、[Georgia Tech 学籍](census/faculty_detail/extension/gatech_standing.md)与[课程学分](census/faculty_detail/extension/gatech_credit.md)、[Florida 学业负荷](census/faculty_detail/extension/florida_load.md)、[UCSD 数学课表](policies/TORREY_MATH.md)和 [Wisconsin 班次时刻缺口](policies/MADISON_FIG.md)。
 
 [第七版目录](catalogs/pathways/reach7/README.md)将 Harvard 和 Illinois 的新增资料纳入全校逐专业索引。[分层选课](diagrams/README.md)增加 `fair_flow` 选项，在满足前序服务目标的方案中精确提高最差组覆盖比例。另见 [Berkeley EECS 场地与班号](policies/BERKELEY_SPACE.md)。
+
+[最差组复测与个人得失](diagrams/README.md)提供同资源下八组备选方案。另见 [UW–Madison 四级注册学分](census/faculty_detail/extension/wisconsin_credits.md)、[Berkeley 同堂核查](policies/BERKELEY_JOINT.md)、[联选与候补](policies/BERKELEY_ENROLLMENT.md)及 [USC 工业工程时刻修复登记](viterbi/README.md)。

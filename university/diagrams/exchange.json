@@ -1,0 +1,14 @@
+{
+  "id": "equal-demand-swaps-v3",
+  "registered_utc": "2026-12-26T03:28:00Z",
+  "purpose": "Development comparison on every v1 synthetic case, following review of v2 group results. The original allocation remains available. No signed timetable is altered.",
+  "source": "9d639864da546e55a8fbc9eb2752cd644dc95f59a12c2d91cefee12e1c8bcb4d",
+  "cases": "All eight original flow results, same frozen inputs, outputs and student IDs. Compare with v2. Evaluate strict protection of every current beneficiary separately.",
+  "permissions": "Prepublication only. Exchange entire verified packages between students with equal request, qualification, availability, preferences, campus, tags and all other solver-affecting fields. Ignore only student ID and reporting labels major, level and discipline. No incident, history or protected individual can be changed.",
+  "objectives": ["retain all opening, occupancy and service totals within each equivalence class", "maximize the exact worst group share", "minimize the count of published demographic rows below 95", "minimize the number of complete students who lose complete service", "realize by pairwise package swaps"],
+  "report": "Raw-input audit and paired load metrics, people changing assignments, threshold hits, worst group and separate strict no-loss assessment. In the strict regime every baseline recipient is retained and the initial optimum K fixes the complete roster.",
+  "limits": {"seconds":120,"memory_mib":1152,"workers":1},
+  "attempts": 1,
+  "seed": 260902,
+  "evidence": "synthetic"
+}
