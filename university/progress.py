@@ -69,6 +69,7 @@ from .census.faculty_detail.extension import bc_current
 from .madison import registration as fig_design
 from .policies import madison as madison_rooms
 from .madison import results as fig_scores
+from .madison import ledger as fig_reassignments
 from .census.faculty_detail.extension import duke_focus
 from .census.faculty_detail.extension import bu_teams
 from .policies import usc_witnesses
@@ -295,7 +296,8 @@ def records():
                    san_diego, usc_campus, brown_overlap, irvine_ease, tassels, viterbi26,
                    vanderbilt, usc_dialogs, reach3_degrees, usc_focus, usc_crosswalk,
                    wisconsin_figs, wisconsin_history, bc_pairs, level_audit, duke, bc_current, fig_design,
-                   madison_rooms, fig_scores, duke_focus, virginia, reach4_degrees, bu_teams, usc_witnesses):
+                   madison_rooms, fig_scores, duke_focus, virginia, reach4_degrees, bu_teams, usc_witnesses,
+                   fig_reassignments):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

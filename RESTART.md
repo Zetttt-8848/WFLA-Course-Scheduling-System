@@ -1,6 +1,18 @@
 # 大学排课研究恢复记录 · 未完成
 
-截至 2026-12-20。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
+截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
+
+## 12 月 26 日恢复点
+
+恢复时本地和远端同为 `8ed4637`，主分支为 `b6983b4`。提交 `8fef7de` 归档 38 次 Wisconsin 首年 FIG 仿真并登记同资源复测。提交 `1fd0008` 是 18 次复测的求解代码，名册、候选生成和逐人分配见 [Madison](university/madison/README.md)。基准 840→880，人数 1,320。缺少实验室和时刻的 22 组留在分母。继续检查统一强度条件的峰值和跨楼 35 分钟时 3 个低于独立上界的组。另见 [USC 时刻冲突](university/policies/USC_PRESSURE.md)和 [BU 注册同组限制](university/census/faculty_detail/extension/bu_teams.md)。所有已看结果只可用于开发回归。
+
+~~~sh
+python -m university.catalogs.pathways.reach4.coverage --deep
+python -m university.directory --out output/research/directory-v4
+python -m university.madison.results --xlsx output/research/madison-fig.xlsx
+python -m university.madison.reassign --xlsx output/research/madison-neighbors.xlsx
+python -m university.progress --check
+~~~
 
 ## 恢复与检查
 

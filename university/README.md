@@ -108,3 +108,5 @@ results 下文件名的两个数字依次指学校 id 和科目数。first_ref_f
 [Wisconsin FIG 运行记录](madison/results.jsonl)完整保留 38 次局部仿真。执行 `python -m university.madison.results --xlsx output/research/madison-fig.xlsx` 可逐人复核并生成课程组合、负荷、排课变动与教室缺口表。
 
 [BU 联选规则](census/faculty_detail/extension/bu_teams.md)保留院内同组和院外选修的边界。[USC 工业工程与数学](policies/USC_PRESSURE.md)按 29 个班号核对教学日期，并列出三门课组合同时不可行的实际冲突。
+
+[同资源重排复测](madison/README.md)在原有教室和师资中重新选择地点。基准 840/1,320 提升到 880/1,320。18 次局部仿真均未达到 95%，统一强度下新增学生的周四峰值仍超保护线。
