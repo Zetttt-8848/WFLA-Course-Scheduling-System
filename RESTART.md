@@ -2,6 +2,13 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 预约可靠性与既有资源授权，未完成
+
+最近核验远端 `720f4a705a4534adc294957205752bb696f61f77`，第 131 次远端 Ubuntu 与 Windows 通过。新增 2 条 Georgia Tech 的公开局部来源，累计 84,807 行。缺少真实全校需求与资源权限，41 校 902 项常态及应急验收均无法记分。
+
+- [房间周表](university/provenance/atlanta_bookings/) 99 页摘要复核相同，8 项测试通过。9 月 334 间房间的 2,338 个房间日均显示全天空闲，但与数学系周课对照的 135 个可匹配房间日没有足够的 Class 分钟，另有 33 个无法匹配。不能直接据此开新班。[三版荣誉指南](university/provenance/atlanta_honors/)共 59 个班号，49 个三版共有。须联选的 10 组名额每版合计 244，不能按两个组件翻倍。后续保留不同版本、开课校区、课时冲突及未明权限。
+- [假设授权比较](university/windows/)保留原 94 项参照和全部历史。先用单组 10 人课程逐项穷举，8 项测试通过。新命令 `python -m university.windows.experiment run --out output/dec27/windows-1`，启动后同路径续算。新增教师容量证明、实际排课变化的离线独立重建，不得把更换标识当作改变上课时间。
+
 ## 2026-12-27 · 逐人保护和 28 组负荷取舍，未完成
 
 专用分支最近核验 `67a8b51516dc6238d5f967ba923af97a6d3525b5`。第 130 次交付 Linux 3.12 和 Windows 3.13 均已通过。本轮新增 28 条合成记录，统一进度表 84,805 行。真实全校 41 校 902 单元仍缺完整原始请求、授课权限、可用场地和时段，不能记分。

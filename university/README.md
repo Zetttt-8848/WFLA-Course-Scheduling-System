@@ -342,3 +342,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [Seven choices on each roster](coordination/WELFARE.md) compare the original, fresh, protected, weighted and room-exchange schedules for 800–50,000 students. No protected personal metric deteriorates in the default. Both roles' peak loads also stay unchanged. The equal-weight experiment moves all 350,000 adjacent high-intensity pairs at the largest size, creating 87,500 early meetings and 262,500 long gaps. The pairs count student occurrences across dates. Unobserved faculty preparation and grading minutes stay unknown.
 
 The [resource decomposition](coordination/connected_offerings.py) tests an alternative first-stage construction after a failed start at 50,000. [A separate workload bound](coordination/duty_envelope.py) checks which temporary changes to teaching permission might suffice on the original incident scenarios. Neither change rewrites the measured controls.
+
+### Can those appointments actually be used?
+
+[Georgia Tech room calendars](provenance/atlanta_bookings/) and [three Honors guides](provenance/atlanta_honors/) show why a displayed free day or a second component code can overstate capacity. Only 295 of the 443 equipment-directory rooms have identical identifiers in the 334-room weekly view. Ten paired course requirements carry 244 printed places per edition. Adding each component's share a second time would double count the published entitlement.
+
+[The authorization experiment](windows/) implements a separate 112-cell synthetic comparison of pre-event class separation and changing permission to use existing rooms. [Faculty cuts](coordination/faculty_cut.py) bound unavoidable losses from missing teachers. [Physical changes](coordination/physical_changes.py) distinguish a different option identifier from a changed appointment or personal schedule.
