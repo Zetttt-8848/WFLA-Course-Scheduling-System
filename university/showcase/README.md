@@ -2,7 +2,7 @@
 
 [Illustrated study](../../showcase/) · [Static source](../../showcase/src/) · [Evidence projection](data.py) · [Institutional table](../../showcase/schools.md)
 
-The public edition is a read-only replay. It needs no credentials, hosted database, external fonts or network calls. Only following a citation opens a website. Saving a selected event writes a local JSON file.
+The public edition is a read-only replay. It needs no credentials, hosted database, external fonts or network calls. Only following a citation opens a website. Both the cancellation and the university comparison can be saved as local JSON files.
 
 ## Build and verify
 
@@ -27,7 +27,17 @@ node university/showcase/browser.cjs output/dec27/showcase
 - The [demand grid](../berkeley/econ_grid.py) holds 5,431 registrations fixed. Assigning 0, 303 or 606 econometrics registrations to people also taking theory produces 5,431, 5,128 or 4,825 distinct synthetic students. Each is counted once throughout a given panel. The other axes are transfer times of 0, 10 or 15 minutes and two treatments of ambiguous room limits.
 - [The course replay](../web/economics.py) checks the archived assignments for the opening example. The builder compares all 23 restored identities across the initial approval and the two protected alternatives. It independently counts instruction minutes by date for the illustrated student and checks that the matched group shares these peaks and dates. No individual identifier is in the public page.
 - The first comparison uses `econ-050-walk15-isolate-cancel-26166`. The nine protected measures in the [workload study](../berkeley/days.json) hold each student's initial approved assignment as the reference. The eight-measure alternative allows a change in class dates. Neither policy asserts a real student's preferences.
-- The institutional snapshot joins the [working ranking](../baseline/ranking.json), [IPEDS counts](../census/institutions.json), [calendar profiles](../policies/profiles.json) and [program directory](../catalogs/pathways/reach12/coverage.json) by domain. An unknown count remains distinct from a reported zero. If the full-campus ledger gains measured evidence, this edition must be reviewed before regeneration.
+- The institutional snapshot joins the [working ranking](../baseline/ranking.json), [IPEDS counts](../census/institutions.json), [calendar profiles](../policies/profiles.json), [program directory](../catalogs/pathways/reach13/coverage.json) and [source atlas](../provenance/ATLAS.md) by domain. An unknown count remains distinct from a reported zero. If the full-campus ledger gains measured evidence, this edition must be reviewed before regeneration.
+
+## Compare two universities
+
+The two menus cover all 41 institutions. Choosing the same university on the opposite side swaps the pair. The bars share a calendar-day axis from August through December 2026. They connect published boundaries, including any breaks in between. The University of Chicago has only a verified start in the study, so its display uses one mark and its exported end date stays null. Use the date links to check each calendar. Expand the statistics to compare reporting years and program coverage.
+
+The directory has 4,217 linked entries among 4,332 undergraduate admissions identifiers. [The latest additions](../catalogs/pathways/reach13/evidence.md) include 17 entries with 2026–27 evidence, nine supported only by earlier material, and one future program. These dates apply only to the additions. An entry with supporting material can still lack a term-by-term plan.
+
+The selected university’s source panel explains specific data gaps. The [English notes](source_notes.json) are project summaries of the archived observations. Each annotation is bound to the atlas digest, school, source ID and topic by [the publisher](sources.py). The publisher checks all 202 original HTTPS addresses and 203 observations. Michigan’s LARC page serves two topics and appears once. The 28 observations on registration measures are a supplementary review of 13 schools. Their absence elsewhere says nothing about a university’s own data. The browser test checks all 1,640 ordered pairs, both downloads, the unknown end date, keyboard access, narrow screens and the absence of automatic network requests.
+
+**Save comparison** exports both institutions with every reviewed page, including collapsed notes, the scenario list and directory version. Each school’s `formal` fields for demand, students served, hard violations and the 95% decision remain null. These public observations cannot establish permission to use student-level records or confirm a complete resource inventory.
 
 ## Read an exported case
 

@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from base64 import b64encode
 from hashlib import sha256
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -50,6 +51,8 @@ def publish(data):
                   PANELS=len(data["matrix"]["panels"]), EMPTY=data["totals"]["empty"],
                   EXPOSED=f"{data['totals']['exposed']:,}", SCHOOLS=len(data["scope"]["schools"]),
                   CELLS=f"{data['scope']['unverified']:,}", SNAPSHOT=data["scope"]["directory"],
+                  PAGES=data["scope"]["atlas"]["urls"], NOTES=data["scope"]["atlas"]["observations"],
+                  CHECKED=data["scope"]["atlas"]["checked"],
                   LABELS=data["example"]["staff_labels"], MISSING=data["example"]["missing"])
     template = text(SOURCES / "page.html")
     slot = r"@@([A-Z_]+)@@"
@@ -74,6 +77,11 @@ def school_table(scope):
     schools = scope["schools"]
     systems = sum(s["system"] == "quarter" for s in schools)
     suffix = scope["directory"]
+    review = scope["atlas"]
+    labels = review["topics"]
+    period = scope["added_program_editions"]
+    covered = sum(s["links"] for s in schools)
+    listed = sum(s["entries"] for s in schools)
     require({s["staff_year"] for s in schools} == {2024} == {s["enrollment_year"] for s in schools},
             "IPEDS dates changed")
     header = f"""# Undergraduate scheduling research across {len(schools)} institutions
@@ -84,11 +92,15 @@ The study includes all ties through 40th place in a working reconstruction of th
 
 **Formal verification is pending for all {len(schools)} institutions.** The {scope["unverified"]:,} university and scenario combinations have no verified full-campus denominator. No student-level requests or teaching assignments can be inferred from these counts.
 
+[Read the campus notes](#campus-notes) to see which requests, rooms and teaching assignments are still missing. The [source atlas](../university/provenance/ATLAS.md) records {review["observations"]} observations from {review["urls"]} official URLs reviewed on {review["checked"]}. One Michigan page serves two purposes. An official request form cannot guarantee access.
+
 ## A calendar is only one constraint
 
 {systems} universities use quarters and {len(schools) - systems} use semesters in this study. Select an institution for its IPEDS reporting unit. Follow an instruction date to check the university source. Some sources describe one part of an institution or the nearest calendar boundary. [Calendar notes](../university/policies/profiles.json) retain those qualifications.
 
 Headcounts use 2024 reporting units, while instruction dates are for fall 2026. Instructional staff can teach at multiple levels. A directory entry may describe a major, a concentration or a joint program. A link or sample plan provides evidence of a program, without establishing a student's actual requirements.
+
+The [current directory](../university/catalogs/pathways/{suffix}/) links **{covered:,} of {listed:,} entries** to material spanning several editions. Of the new links, {period["current"]} entries have 2026–27 evidence, {period["historical_only"]} rely on earlier records and {period["future_only"]} describes a future program. [Review the additions by source](../university/catalogs/pathways/{suffix}/evidence.md).
 
 | Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans |
 |---|---|---|---:|---:|---:|---:|"""
@@ -105,6 +117,18 @@ Headcounts use 2024 reporting units, while instruction dates are for fall 2026. 
         require(all("|" not in item for item in row), "Unexpected Markdown delimiter")
         result.append("| " + " | ".join(row) + " |")
     result.append("\nDates use month-day format. Unknown values stay distinct from observed zeros. Counts of sample plans refer to directory entries with sample-plan evidence in the frozen snapshot.")
+    result.extend(["", "## Campus notes", "",
+                   "Expand a university for its calendar boundary, unresolved questions and official sources. "
+                   "These are project summaries of the reviewed pages. Publication dates, levels and access rules vary. "
+                   "Some links require university sign-in."])
+    for s in schools:
+        result.extend(["", "<details>", f"<summary>{escape(s['name'])}</summary>", "",
+                       f"**Fall calendar.** {s['timing']}", "", f"**Still unverified.** {s['need']}", ""])
+        for page in s["pages"]:
+            topics = " and ".join(labels[n["area"]] for n in page["notes"])
+            description = " ".join(n["text"] for n in page["notes"])
+            result.append(f"- [{topics}](<{page['url']}>) — {description}")
+        result.extend(["", "</details>"])
     return "\n".join(result) + "\n"
 
 

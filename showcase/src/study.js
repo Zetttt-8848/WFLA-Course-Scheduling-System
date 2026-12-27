@@ -225,16 +225,19 @@
     const id = e.target.closest('button')?.dataset.example
     if (id) preset(id)
   })
-  byId('save-replay').addEventListener('click', () => {
-    const data = new Blob([JSON.stringify(current, null, 2) + '\n'], {type:'application/json'})
+  function saveJSON(value,filename) {
+    const data = new Blob([JSON.stringify(value, null, 2) + '\n'], {type:'application/json'})
     const url = URL.createObjectURL(data)
     const a = put('a')
     a.href = url
-    a.download = current.scenario_id + '-ccn' + current.section.id + '-target' + current.target_for_extra_seats + '.json'
+    a.download = filename
     document.body.append(a)
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+  byId('save-replay').addEventListener('click', () => {
+    saveJSON(current, current.scenario_id + '-ccn' + current.section.id + '-target' + current.target_for_extra_seats + '.json')
   })
   function showDistribution() {
     const entries = [['local','Reassign affected only'],['global','Allow others to move'],['r95','Allow extra seats']]
@@ -273,9 +276,85 @@
       return set
     }]
   ]
-  function compare() {
-    const pair = campusKeys.map(k => schools[byId(k).value])
-    pair.forEach((s,i) => label('school-' + (i+1), s.name))
+  // Use actual calendar days. An unknown end date never becomes the end of the axis.
+  const day = date => Date.parse(date + 'T00:00:00Z') / 86400000
+  const axisStart = day('2026-08-01')
+  const axisDays = day('2027-01-01') - axisStart
+  const axisPct = days => (100 * days / axisDays) + '%'
+  const selected = () => campusKeys.map(k => schools[byId(k).value])
+  const systemName = s => s.system === 'semester' ? 'Semester' : 'Quarter'
+  const institution = s => s.name.replace(' - ', ' – ')
+  const sourceKey = key => 'read-' + key
+  let previous = ['berkeley.edu','stanford.edu']
+
+  function termRow(s) {
+    const group = put('div', null, 'term-row')
+    const top = put('div', null, 'term-labels')
+    const title = put('h4',institution(s))
+    title.append(put('span',systemName(s)))
+    const dates = put('span',null,'term-dates')
+    const range = formatDate(s.first) + ' – ' + formatDate(s.last)
+    if (s.calendar.length === 1) {
+      dates.append(anchor(s.calendar[0], range + ' ↗'))
+    } else {
+      dates.append(anchor(s.calendar[0],formatDate(s.first)), ' – ', anchor(s.calendar[1],formatDate(s.last) + ' ↗'))
+    }
+    for (const a of dates.children) {
+      a.setAttribute('aria-label',s.name + ' calendar, ' + a.textContent.replace('↗','').trim())
+    }
+    top.append(title,dates)
+    const rail = put('div',null,'term-track')
+    rail.setAttribute('aria-hidden','true')
+    const ink = put('span', null, s.last ? 'term-span' : 'start-mark')
+    ink.style.left = axisPct(day(s.first) - axisStart)
+    if (s.last) ink.style.width = axisPct(day(s.last) - day(s.first))
+    rail.append(ink)
+    group.append(top,rail,put('p',s.timing))
+    return group
+  }
+
+  function sourceLine(page) {
+    const entry = put('div',null,'source-entry')
+    const head = put('div',null,'source-heading')
+    const areas = page.notes.map(x => scope.atlas.topics[x.area])
+    const host = new URL(page.url).hostname.replace(/^www\./,'')
+    const cite = anchor(page.url, host + ' ↗')
+    cite.setAttribute('aria-label',areas.join(' and ') + ' on ' + host + '. ' + page.notes[0].text)
+    head.append(put('strong',areas.join(' + ')),cite)
+    entry.append(head,...page.notes.map(note => put('p', note.text)))
+    return entry
+  }
+
+  function readSources(index) {
+    const s = selected()[index]
+    campusKeys.forEach((k,i) => byId(sourceKey(k)).setAttribute('aria-pressed',String(i === index)))
+    label('source-name',institution(s))
+    label('open-question','What remains unverified')
+    label('evidence-gap',s.need)
+    label('campus-checks',number(scope.scenarios.length) + ' campus-wide checks pending. Both the number of students needing a schedule and the number fully served are unknown.')
+    const extra = p => p.notes.every(n => n.area === 'Measures')
+    const more = s.pages.filter(extra)
+    choose('source-pages',s.pages.filter(p => !extra(p)).map(sourceLine))
+    byId('extra-sources').open = false
+    byId('extra-sources').hidden = !more.length
+    label('extra-title','More on registration · ' + noun(more.length,'source'))
+    choose('measure-pages',more.map(sourceLine))
+  }
+
+  function compare(index) {
+    // If an institution is already selected on the opposite side, swap the pair.
+    if (byId('first').value === byId('second').value) {
+      byId(campusKeys[1-index]).value = previous[index]
+    }
+    const pair = selected()
+    previous = pair.map(s => s.id)
+    pair.forEach((s,i) => {
+      label('school-' + (i+1), s.name)
+      label(sourceKey(campusKeys[i]),institution(s))
+    })
+    const gap = Math.abs(day(pair[0].first) - day(pair[1].first))
+    label('start-difference',gap ? 'Classes start ' + noun(gap,'day') + ' apart.' : 'Classes start on the same day.')
+    choose('date-ranges', pair.map(termRow))
     choose('comparison', campusRows.map(([title,value]) => {
       const tr = put('tr')
       const th = put('th',title)
@@ -288,13 +367,31 @@
       })
       return tr
     }))
+    const added = scope.added_program_editions
+    label('directory-note','Of the ' + (added.current + added.historical_only + added.future_only) +
+      ' entries newly linked across the study, ' + added.current + ' have 2026–27 evidence, ' + added.historical_only +
+      ' rely on earlier material and ' + added.future_only + ' describes a future program.')
+    readSources(index)
   }
+
   campusKeys.forEach((id,i) => {
     chooseList(id,Object.keys(schools),key => schools[key].name)
-    byId(id).value = i ? 'stanford.edu' : 'berkeley.edu'
-    byId(id).addEventListener('change',compare)
+    byId(id).value = previous[i]
+    byId(id).addEventListener('change',() => compare(i))
+    byId(sourceKey(id)).addEventListener('click',() => readSources(i))
   })
-  compare()
+  byId('save-comparison').addEventListener('click', () => {
+    const pair = selected()
+    const payload = {
+      type: 'institutional_comparison', term: scope.term, directory: scope.directory,
+      evidence_type: scope.atlas.evidence_type, status: 'unverified', pass_95: null,
+      source_review: scope.atlas, added_program_editions: scope.added_program_editions,
+      required_scenarios: scope.scenarios, schools: pair,
+      note: 'Campus demand and resource availability remain unverified. Directory entries can span editions. Calendar boundaries do not imply daily meetings.'
+    }
+    saveJSON(payload,'comparison-' + pair.map(s => s.id).join('-') + '.json')
+  })
+  compare(0)
   showWeek('compact')
   preset('highlight')
   showDistribution()

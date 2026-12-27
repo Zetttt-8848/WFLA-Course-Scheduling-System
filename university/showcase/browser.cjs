@@ -102,6 +102,64 @@ async function verifySchools(page) {
   return pairs
 }
 
+async function verifySourceAtlas(page) {
+  return page.evaluate(() => {
+    const get = id => document.getElementById(id)
+    const {scope} = JSON.parse(get('evidence').textContent)
+    const rangeRows = get('date-ranges').children
+    const loaded = new Set(), addresses = new Set()
+    let notes = 0, pairs = 0
+    for (const s of scope.schools) {
+      for (const other of scope.schools) {
+        if (s.id === other.id) continue
+        get('first').value = s.id
+        get('second').value = other.id
+        get('second').dispatchEvent(new Event('change',{bubbles:true}))
+        const gap = Math.abs(Date.parse(s.first)-Date.parse(other.first)) / 86400000
+        const expected = !gap ? 'on the same day' : gap + (gap===1?' day':' days') + ' apart'
+        if (!get('start-difference').textContent.includes(expected)) throw Error('Calendar gap')
+        ;[s,other].forEach((school,i)=>{
+          const row = rangeRows[i]
+          if (!row.textContent.includes(school.timing) ||
+              row.querySelector('a').getAttribute('href') !== school.calendar[0]) throw Error('Calendar note')
+          const bar = row.querySelector('.term-track span')
+          const pos = 100*(Date.parse(school.first)-Date.parse('2026-08-01'))/86400000/153
+          const days = (Date.parse(school.last)-Date.parse(school.first))/86400000
+          if (Math.abs(parseFloat(bar.style.left)-pos)>.001 || (!school.last && bar.style.width) ||
+              (school.last && Math.abs(parseFloat(bar.style.width)-100*days/153)>.001)) throw Error('Term scale')
+        })
+        if (get('read-second').getAttribute('aria-pressed')!=='true' ||
+            get('evidence-gap').textContent!==other.need) throw Error('Wrong active campus')
+        pairs++
+        if (loaded.has(s.id)) continue
+        loaded.add(s.id)
+        get('read-first').click()
+        const pages = [...get('school-evidence').querySelectorAll('.source-entry')]
+        if (pages.length!==s.pages.length || get('evidence-gap').textContent!==s.need ||
+            !get('campus-checks').textContent.includes(String(scope.scenarios.length))) throw Error('Campus scope')
+        for (const src of s.pages) {
+          const entry = pages.find(e=>e.querySelector('a').getAttribute('href')===src.url)
+          if (!entry || addresses.has(src.url)) throw Error('Source loss or duplicate')
+          addresses.add(src.url)
+          const anchor = entry.querySelector('a')
+          if (anchor.protocol!=='https:' || anchor.target!=='_blank' ||
+              !anchor.relList.contains('noreferrer') || !anchor.relList.contains('noopener')) throw Error('Unsafe link')
+          const findings = [...entry.querySelectorAll('p')]
+          if (src.notes.length!==findings.length) throw Error('Wrong observation count')
+          src.notes.forEach((note,j)=>{
+            if (note.text!==findings[j].textContent ||
+                !entry.textContent.includes(scope.atlas.topics[note.area])) throw Error('Misplaced observation')
+            notes++
+          })
+        }
+      }
+    }
+    if (pairs!==scope.schools.length*(scope.schools.length-1) || notes!==scope.atlas.observations ||
+        addresses.size!==scope.atlas.urls) throw Error('Incomplete pair verification')
+    return {orderedPairs:pairs,pages:addresses.size,observations:notes}
+  })
+}
+
 async function geometry(page) {
   const defects = await page.evaluate(() => {
     const found = []
@@ -211,6 +269,40 @@ async function main() {
     assert.equal(exported.outcomes[3].extra,24)
     await go('#campuses')
     await snap('school-comparison')
+    await go('#source-review')
+    await snap('school-sources')
+    await page.locator('#read-second').focus()
+    await page.keyboard.press('Space')
+    assert.match(await page.locator('#source-name').innerText(),/Stanford/)
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Enter')
+    assert.match(await page.locator('#source-name').innerText(),/Berkeley/)
+    await page.locator('#extra-title').press('Enter')
+    assert.equal(await page.locator('#measure-pages .source-entry:visible').count(),7)
+    await choice('first','umich.edu')
+    await choice('second','uchicago.edu')
+    assert.equal(await page.locator('.start-mark').count(),1)
+    await page.locator('#read-first').click()
+    await go('#source-review')
+    await snap('school-michigan')
+    const savingSchools = page.waitForEvent('download')
+    await page.locator('#save-comparison').click()
+    const filePair = await savingSchools
+    assert.equal(filePair.suggestedFilename(),'comparison-umich.edu-uchicago.edu.json')
+    const specific = JSON.parse(await readFile(await filePair.path(),'utf8'))
+    const sourceData = await page.evaluate(()=>JSON.parse(document.getElementById('evidence').textContent).scope)
+    assert.deepEqual(specific.schools,['umich.edu','uchicago.edu'].map(key=>sourceData.schools.find(s=>s.id===key)))
+    assert.deepEqual(specific.required_scenarios,sourceData.scenarios)
+    assert.equal(specific.status,'unverified')
+    assert.equal(specific.pass_95,null)
+    assert.equal(specific.directory,'reach13')
+    assert.equal(specific.schools[1].last,null)
+    assert.equal(specific.schools[0].pages.filter(x=>x.notes.length===2).length,1)
+    await choice('first','uchicago.edu')
+    assert.equal(await page.inputValue('#second'),'umich.edu')
+    await choice('first','berkeley.edu')
+    await choice('second','stanford.edu')
+    await page.locator('#read-first').click()
     const widths = [1440,1280,1091,1090,1024,891,890,768,721,720,550,530,430,390,375,360,320]
     await preset('highlight')
     for (const width of widths) {
@@ -228,6 +320,11 @@ async function main() {
         await snap('results-' + width)
         await go('#campuses')
         await snap('schools-' + width)
+        await go('#source-review')
+        await snap('sources-' + width)
+        await page.locator('#extra-title').press('Enter')
+        await geometry(page)
+        await page.locator('#extra-title').press('Space')
       }
     }
     await page.setViewportSize({width:390,height:844})
@@ -237,14 +334,18 @@ async function main() {
     await page.locator('.compare-box summary').click()
     await page.locator('#method summary').click()
     assert.equal(await page.locator('details[open]').count(),2)
+    await geometry(page)
+    await go('#campus-statistics')
+    await snap('school-counts')
     await page.setViewportSize({width:1280,height:900})
     await go('#method')
     await snap('methods')
     const campuses = await verifySchools(page)
+    const atlas = await verifySourceAtlas(page)
     const events = await verifyAllCases(page)
     assert.deepEqual(errors,[])
     assert.deepEqual(outside,[])
-    const summary = {events,campuses,widths,browser:browser.version(),networkRequests:outside.length,errors}
+    const summary = {events,campuses,atlas,widths,browser:browser.version(),networkRequests:outside.length,errors}
     await writeFile(join(output,'browser-summary.json'),JSON.stringify(summary,null,2)+'\n')
     console.log(JSON.stringify(summary))
   } finally {

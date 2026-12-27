@@ -66,7 +66,9 @@ Use class 21890 with the same assumptions as the seat shortage example.
 
 ## From one department to a university
 
-The [institutional table](schools.md) compares calendars, undergraduate and instructional staff counts, and program evidence for 41 universities including ties. Calendars and headcounts describe scale. They do not reveal individual course requests, teaching availability or permission to allocate a room.
+The [institutional table](schools.md) compares calendars, undergraduate and instructional staff counts, and program evidence for 41 universities including ties. In the [offline study](index.html), choose two campuses to compare teaching dates and open a source for each constraint. Save the comparison to keep both schools’ evidence and the questions that remain open.
+
+**Can an empty waitlist hide unmet demand?** [Berkeley's published course data](../university/provenance/berkeley_demand/README.md) show that 20 of the selected course entries in fall 2024 and 19 in spring 2025 had no one on the waitlist but recorded unsuccessful registration attempts. A student can try several classes, so adding these counts would not yield a campus-wide number of people.
 
 Use the [campus source directory](../university/provenance/ATLAS.md) to trace classroom rules, teaching roles and registration definitions at the institutions studied. Its [Excel edition](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx) has filters for all 202 sources.
 

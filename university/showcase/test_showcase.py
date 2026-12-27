@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 from bs4 import BeautifulSoup
 import pytest
 
-from . import data
+from . import data, sources
 from .__main__ import PUBLIC, artifacts, literal, script_hash
 
 
@@ -86,7 +86,10 @@ def test_do_not_promote_simulations_or_partially_observed_campuses(published, mo
     assert sum(s["system"] == "quarter" for s in schools) == 9
     assert [s["id"] for s in schools if not s["last"]] == ["uchicago.edu"]
     assert sum(s["entries"] for s in schools) == 4332
-    assert sum(s["links"] for s in schools) == 4190
+    assert scope["directory"] == "reach13"
+    assert sum(s["links"] for s in schools) == 4217
+    assert sum(s["samples"] or 0 for s in schools) == 1409
+    assert sum(s["four_year"] or 0 for s in schools) == 607
     assert sum(s["samples"] is None for s in schools) == 6
     assert sum(s["samples"] == 0 for s in schools) == 7
     result = PUBLIC.joinpath("schools.md").read_text(encoding="utf-8")
@@ -120,6 +123,50 @@ def test_self_contained_html_and_safe_inline_json(published):
     assert all(soup.find("label", attrs={"for": t["id"]}) for t in soup.select("select"))
     example = {"probe": "</script><img src=evil>&"}
     assert "<" not in literal(example) and json.loads(literal(example)) == example
+
+
+def test_source_review_preserves_all_original_addresses_and_exact_scopes(published):
+    scope = published["scope"]
+    report = sources.atlas.build()
+    sources.atlas.verify(report)
+    assert scope["atlas"]["urls"] == len(report["sources"]) == 202
+    assert scope["atlas"]["observations"] == len(report["observations"]) == 203
+    assert scope["atlas"]["status"] == "reference_only"
+    assert scope["atlas"]["evidence_type"] == "real_partial"
+    assert scope["added_program_editions"] == dict(current=17, historical_only=9, future_only=1,
+                                                   current_with_older_source=5, program_url_pairs=32)
+    actual = set()
+    links = []
+    markdown = (PUBLIC / "schools.md").read_text(encoding="utf-8")
+    assert markdown.count("<details>") == len(scope["schools"]) == markdown.count("</details>")
+    for school in scope["schools"]:
+        assert school["timing"] in markdown and school["need"] in markdown
+        assert school["formal"] == dict(N=None, K=None, hard_violations=None, pass_95=None)
+        assert school["status"] == ("confirmed" if school["last"] else "partial")
+        for page in school["pages"]:
+            links.append(page["url"])
+            assert data.link(page["url"]) == page["url"] and "(<" + page["url"] + ">)" in markdown
+            if len(page["notes"]) > 1:
+                assert page["url"] == sources.atlas.LARC and school["id"] == "umich.edu"
+            for note in page["notes"]:
+                assert note["text"] in markdown and not re.search("[\u4e00-\u9fff]", note["text"])
+                actual.add((school["id"], page["source_id"], page["url"], note["area"]))
+    assert len(set(links)) == len(links) == 202
+    assert actual == {(x["school_id"], x["source_id"], x["url"], x["area"]) for x in report["observations"]}
+
+
+def test_stale_or_unattributed_notes_fail_closed():
+    report = sources.atlas.build()
+    captions = json.loads(sources.NOTES.read_text(encoding="utf-8"))
+    captions["schools"]["berkeley.edu"]["notes"].popitem()
+    with pytest.raises(ValueError, match="annotation"):
+        sources.project(report, captions, data.link)
+    captions["atlas"] = "earlier"
+    with pytest.raises(ValueError, match="captions"):
+        sources.project(report, captions, data.link)
+    report["sources"][0]["url"] = "https://example.org/"
+    with pytest.raises(ValueError, match="atlas changed"):
+        sources.project(report, captions, data.link)
 
 
 def test_figures_have_descriptions_correct_bounds_and_no_external_content():

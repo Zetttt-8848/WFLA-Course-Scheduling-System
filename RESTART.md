@@ -2,6 +2,10 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 英语双校对照与来源导出，全校验收仍未完成
+
+已核对 aa3b4e47540a394d1113776d5c7b07b7052cef1a。入口 [showcase/README](showcase/README.md) 和 [schools.md](showcase/schools.md) 可直接在 GitHub 阅读。交互文件 352,229 字节，SHA-256 0a5423fb3bec32d0fe390680e6c3df69eea4d5e78acbfcdc39d1f7e747de84c2。运行 `python -m university.showcase --check` 和 `node university/showcase/browser.cjs output/showcase-browser`。自动化在 17 个宽度、1,640 个有序院校组合、6,228 个事件目标及两类导出中未观察到自动外连或页面错误。15 项相关测试通过。203 条观察只作说明，保持同一 83,092 行进度表。真实全校常态和突发项仍待核验。
+
 ## 2026-12-27 · 保留 Linux 失败并隔离有内存指标的测试
 
 远端 [第 116 次检查](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/runs/52097359255) 的 Linux 任务中，一例得到 K=95、改 1 个班但综合条件为假。日志没有资源明细，未证实唯一原因。独立进程重做原例峰值约 101.6 MiB，95 人恢复且守时。相同方案的受控元数据试验显示 768 MiB 可过本地线，768.0001 MiB 不可过。峰值包含进程内前序作业。现以全新进程执行同一组断言并补超限负例、资源日志。运行 `python -m pytest -q university/trials/test_cuts.py` 本地 3 项通过。原判定函数、时间和内存限制不变。待检查修复后两个远端任务的完整结果。

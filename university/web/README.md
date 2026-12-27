@@ -94,7 +94,7 @@ python -m university.web.verify output/research/web/bundle.zip
 
 ### 专业目录与适用学年
 
-工作台默认使用[第十三版目录](../catalogs/pathways/reach13/README.md)。4,332 个项目 ID 中，4,217 个有相关来源，1,409 个有培养样表。英文离线展示页保留[第十二版](../catalogs/pathways/reach12/README.md)的 4,190 个已关联 ID。两个版本沿用同一目录分母。以上数值均不能表示学校真实的排课结果。
+工作台与英文离线展示页使用[第十三版目录](../catalogs/pathways/reach13/README.md)。4,332 个项目 ID 中，4,217 个有相关来源，1,409 个有培养样表。[第十二版](../catalogs/pathways/reach12/README.md)可单独导出，保留 4,190 个已关联 ID。两个版本沿用同一目录分母。以上数值均不能表示学校真实的排课结果。
 
 选 CMU 或 Vanderbilt，展开「检索目录记录与来源」，按项目名、单位或年份搜索。本期新增的 27 项中，17 项有 2026–27 依据、9 项只有旧版、1 项最早到 2027 秋才可入学。年份筛选仅适用于[本次新增及单独核查的项目](../catalogs/pathways/reach13/evidence.md)。选择「含 2026–27 依据」仍会保留同一项目的历史来源，方便对照。CMU 的「归属待核」另列五项未确认的对应关系。每份资料只显示一次，超出两份的来源可用回车或空格展开，再用 Tab 逐项访问。
 

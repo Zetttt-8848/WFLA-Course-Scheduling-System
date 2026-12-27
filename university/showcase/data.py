@@ -19,9 +19,10 @@ from ..berkeley.econ_grid import DESIGN, cases, evidence
 from ..campus.protocol import at_least, scenarios
 from ..campus.runner import read
 from ..ledger import lines
+from . import sources as campus_sources
 
 ROOT = Path(__file__).resolve().parents[1]
-DIR_VERSION = "reach12"
+DIR_VERSION = "reach13"
 BASE = "berkeley-economics-"
 # Never infer assignment for an untested parameter combination, even on a page preview.
 MODES = ("v2-withdrawn", "v2-local", "v2-global", "v2a-target95", "v2a-target100",
@@ -83,13 +84,15 @@ def study():
 
 
 def directory(gaps):
+    notes, atlas = campus_sources.build(link)
     people = {d["school_id"]: d for d in read(ROOT / "census" / "institutions.json")}
     calendar = read(ROOT / "policies" / "profiles.json")
     sources = read(ROOT / "catalogs" / "pathways" / DIR_VERSION / "coverage.json")
     by_id = {d["school_id"]: d for d in sources["schools"]}
     university = {s["domain"]: s["en"] for s in population()}
     required = set(scenarios())
-    require(set(gaps) == set(university) == set(people) == set(calendar) == set(by_id),
+    require(set(gaps) == set(university) == set(people) == set(calendar) == set(by_id) == set(notes)
+            and atlas["term"] == DESIGN["term"],
             "Targets do not match")
     schools = []
     for domain, name in sorted(university.items(), key=lambda item: item[1]):
@@ -98,6 +101,11 @@ def directory(gaps):
         term = site["calendar"]
         link_ids = dict.fromkeys([term["source"], term.get("last_source", term["source"])])
         counts = paths["counts"]
+        note = notes[domain]
+        require(note["unit"] == str(stats["unitid"]) and term["first"] and
+                all("2026-08-01" <= d <= "2026-12-31" for d in (term["first"], term["last"]) if d)
+                and (not term["last"] or term["last"] >= term["first"]),
+                "Review the campus identity or date-axis bounds")
         require(site["term"] == DESIGN["term"] and site["system"] in {"semester", "quarter"}
                 and 0 <= counts["evidence"] <= paths["primary"] and
                 counts["evidence"] + counts["no_link_in_scope"] == paths["primary"],
@@ -109,11 +117,13 @@ def directory(gaps):
             enrollment_year=stats["enrollment_year"], undergrads=stats["undergraduates"],
             staff_year=stats["staff_year"], instructors=stats["instructional_total"],
             entries=paths["primary"], links=counts["evidence"], samples=counts["sample"],
-            four_year=counts["sample_with_four_year_codes"], real_rate=None))
+            four_year=counts["sample_with_four_year_codes"], real_rate=None, timing=note["timing"],
+            pages=note["pages"], need=note["need"], formal=note["formal"]))
     require(sum(s["entries"] for s in schools) == sources["directory"]["primary"]
             and sum(s["links"] for s in schools) == sources["summary"]["evidence"]["program_ids"],
             "Directory totals changed")
-    return dict(schools=schools, directory=DIR_VERSION, term=DESIGN["term"],
+    return dict(schools=schools, directory=DIR_VERSION, atlas=atlas, term=DESIGN["term"],
+                added_program_editions=sources["added_program_editions"],
                 scenarios=sorted(required), unverified=sum(map(len, gaps.values())))
 
 
