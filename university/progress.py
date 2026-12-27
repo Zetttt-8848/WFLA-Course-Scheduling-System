@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .windows import publication as calendar_windows
 from .coordination import connected_offerings_study, duty_expansion_progress
 from .provenance.illinois_assessments import review as illinois_assessments
 from .catalogs.pathways.usc_arch_load.studio import progress as studio_windows
@@ -552,7 +553,8 @@ def records():
                    historical_mit, atlanta_oscar,
                    duty_progress, atlanta_exams,
                    studio_windows,
-                   connected_offerings_study, duty_expansion_progress, illinois_assessments):
+                   connected_offerings_study, duty_expansion_progress, illinois_assessments,
+                   calendar_windows):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

@@ -1,5 +1,13 @@
 # What changes if a school authorizes different hours?
 
+[See the 112 measured policy scenarios and their costs](RESULTS.md) · [Reconstruct the comparisons](comparison.py) · [Check all 224 rows](publication.py)
+
+The [post-trial room-time check](hall.py) accounts for obligations sharing a single replacement room. It retains the original searches, loose upper bounds and every invalid or empty outcome in the archive. Its extra proof changes no timetable. A single command verifies the compact publication without a fresh optimization.
+
+~~~sh
+python -m university.windows.publication
+~~~
+
 Four **synthetic** policies cross two possible scheduling permissions with two opening timetables. The [registration](../relief/windows.json) was written after the [94 original measurements](../relief/FINDINGS.md). Every original result stays intact. The identifiers in this experiment refer to synthetic participants only.
 
 | Policy | Additional rights on the same physical inventory | Opening before any shock |

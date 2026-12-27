@@ -374,3 +374,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 完整联合求解和独立检查
 
 [新排 50,000 名合成学生](coordination/CONNECTED-OFFERINGS.md)从同一批无提示输入得到 4,000 个班、150,000 项首选和零硬违规。原 UNKNOWN 保留。[假设授课额度](coordination/DUTY-SENSITIVITY.md)另列恢复人数、额外分钟和个人代价。[Illinois 考试预约证据](provenance/illinois_assessments/)解释为什么取消数、预约数和最终考试组合需要分别计数。真实全校单元仍缺有效输入。
+
+### 防止损失与事故后恢复
+
+[112 个合成情景](windows/RESULTS.md)固定真实验收字段为空。把高负荷课程分日可减少转场失效和连续上课时间，代价是到校日增加。每个情景均展示有上限与取消上限的对照。额外 4 个实验室改动均附房间时段证据。
