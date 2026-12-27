@@ -81,3 +81,11 @@ python -m university.champaign.priced verify --archive output/illinois-remap/v3-
 ```
 
 每个目录仅一套试验。中断恢复会核对已有结果和运行环境。新测量请指定不同的目录和归档。全校获配率、个人需求和教授出勤在此都无法识别。
+
+## 第三轮完整结果
+
+[41 栋楼的损失、代价与界](CERTIFIED.md) · [全部 1,053 份安排及证书](priced-results.json) · [计时时代码](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/9fa6c1e13df89c5cb770dfcc0ae071bc97cf2f8e)
+
+用 `python -m university.champaign.priced_ledger --full` 重算每份安排和代价界。41 次分别封楼时，允许校内换楼的 2,675 个移动单元保持第二轮相同的占用分钟和换楼次数。对有竞争的 258 个部分，检查了 291 个优化阶段，计入 2,577 组相斥约束，覆盖 24,662 个针对具体房间的两两冲突。David Kinley Hall 和 Gregory Hall 的容量差分别再减少 13 和 1。Armory 的旧安排已经达到最后一层最优。18 栋搜索较慢。本次最久搜索 3.485 秒，最长总计 4.387 秒，同机另有离线核对。
+
+644 个受损单元未找到替代，其中 148 个缺少同类且足够大的教室，359 个受已排课程占用，31 个同类候选被关闭或不在范围。余下 106 个在所选联合最优解中落空，其他最优解可能保护不同的单元。固定日期和教室类型使这些结论不能外推到改变时段、允许特殊审批的场景，也不能衡量学生本人。

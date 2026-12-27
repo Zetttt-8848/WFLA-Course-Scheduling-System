@@ -2,6 +2,17 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 41 校选课证据、联合分班与教室代价证书，未完成
+
+进度表已重建为 84,288 行。另用 `python -m pytest -q university/coordination/test_attribution.py` 检查 6 项[群体归因](university/coordination/ATTRIBUTION.md)，可导出分组 CSV 和 JSON。4,000 人合成实例的直接方案虽有 3,913 人完整获配，仍有 14 个专业和 42 个专业年级组低于 95%。
+
+已核验代码 9fa6c1e13df89c5cb770dfcc0ae071bc97cf2f8e。从远端单独克隆 e94cddf 并新建虚拟环境，pip check 无异常，pytest 1,943 通过、28 跳过、3 条上游警告。GitHub 的 [117](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/runs/52098455150) 和 [118](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/runs/52098744641) 两个系统均成功，不撤回 116 的 Linux 失败。
+
+- [41 校来源核对](university/provenance/registration_signals/README.md)在原资料之外查到 37 页、2 份 PDF 正文和 2 条索引摘录，其中 4 个网址与原清单重叠。在本组仅 MIT 和 Berkeley 两项有历史获配或拒绝数字。用 `python -m university.provenance.registration_signals` 重建统计，登记为 41 条口径资料。
+- [102 组比较](university/coordination/PLACEMENTS.md)从 102 个检查点重放，24 组合成和 78 组公开资料仿真，压缩还原核对每个原档指纹。5 万人初排两种方法都未得有效解，双重撤离离线只能恢复 150/300，两种方法均错过 20 秒。用 `python -m university.coordination.placement_hosts verify` 和 `python -m university.coordination.placement_ledger verify` 重查，远端不要求复现相同计时。
+- [Illinois 第三轮](university/champaign/CERTIFIED.md)的记录摘要 9241905cfed1abe6f1608c0d05a351b8295c42c489cfbef32b6345297f550c81。用 `python -m university.champaign.priced_ledger --full` 复核全部 1,053 份结果。另跑本轮 16 个定向测试。全四层的可行解和下界重合，整楼测试下仍损失 1,114,505 分钟。合并这些进度用 `python -m university.progress --check`，实际验收单元仍缺完整名册、资格、资源与未使用学期。
+- 另已在相同提交执行 `python -m university.confirmation demo --full --out output/confirmation/exercise-100-v1`，不同哈希种子单独重读 71 个行动成功。下一步重算合成受损组、失配原因和资源上界。原试验目录不可重复作为新输出。
+
 ## 2026-12-27 · 登记试验代码与原始缺口，正式验收未完成
 
 远端已核对 0797ae05b5876d1c9d5d5f1c4e4a953b66185d53。匿名获取 GitHub 两个展示页和交互文件均成功，下载字节与本机相符。运行 `python -m university.catalogs.pathways.reach14.cohort` 逐项重算 4,332 个登记标识中仍待查的 115 项，清单同时保留目录版本。运行 `python -m pytest -q university/champaign/test_price.py university/coordination/test_welfare.py`，11 项通过。包含 512 个小匹配图、96 组穷举、按日复核和证书篡改测试。未增加正式或实验行，进度仍为 83,092 行。

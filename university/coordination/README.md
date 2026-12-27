@@ -1,6 +1,6 @@
 # Shared academic choices and group coverage
 
-These experiments use **fictional requests and resources**. Every formal `pass_95` field stays null. No result establishes operational feasibility at a real institution. 学生、选课和资源均为合成数据，未达真实全校验收条件。
+These experiments use **synthetic enrollments**. Selected program exercises also use published course or room information under explicit assumptions. Every formal `pass_95` field stays null. No result establishes operational feasibility at a real institution. 这里使用合成选课需求，部分案例结合公开课程与设施资料，均未达到真实全校验收条件。
 
 ## What changed
 
@@ -113,3 +113,33 @@ python -m university.coordination.scale_study verify --out tmp/dec27/coordinatio
 ```
 
 The compact verification reconstructs the existing synthetic baselines, all transfer decisions and full student assignments. It independently checks every reused package, preference status, excess peak, overlapping group, and conservative upper bound. To build an alternate archive and table from a new run, use `python -m university.coordination.scale_ledger export --from-dir tmp/dec27/coordination/new-scale --archive tmp/dec27/coordination/new-scale.json --table tmp/dec27/coordination/new-scale.md`.
+
+### Multiple physical appointments for one course
+
+[All 102 observations](PLACEMENTS.md) compare two representations of exactly the same authorized options. The shared representation merges student-facing arcs only when one section's effective dates, times, building, campus, contact, synchronous status and accessibility features agree. The physical decisions retain every room, capacity, instructor, qualification, load, reserve, dated conflict and walking rule. Decoding still identifies one specific appointment. The [registered design](placements-protocol.json) and [conditional resource bounds](placement-cuts.md) describe the finite search. The two methods use identical solver limits. The table distinguishes solver seconds from emergency delivery times.
+
+* In the 4,000-person fresh case, the direct model produced a verified roster for 3,913 people. The shared representation produced a complete roster for all 4,000. At 10,000 the direct method returned UNKNOWN and the shared method supplied a complete feasible witness. At 50,000 neither supplied a fresh witness under the budget. The direct formulation exhausted 120,000 flow arcs. Search in the shared formulation reached its time limit.
+* In the 50,000-person single-outage case, both methods eventually restored every affected registration and retained all 49,850 intact awards. Both missed 20 seconds. Their by-deadline recovery count is zero. Each double outage retains all 300 affected people in the denominator.
+* In the UW–Madison FIG reference exercise, two room moves increased complete synthetic awards from 840 to 880 of 1,320 while retaining the incumbent enrollments, instructor duties, meeting times and previous walking limits. Every one of the 30 zero-increment USC panels kept its earlier full count, including background registrations when present. These program-level experiments share some underlying data and must be read separately.
+
+Each released [compact record](placement-results.json) contains losslessly compressed timetable and solver data. The companion [host registry](placement-hosts.json) restores the observed environment for each run and checks the digest of each original checkpoint. This batch ran during other development on the same computer. The recorded Git revision can differ across observations. Its working-tree indicator covers the campus package and policy entry point only. Use the registered method digests to check the code. Single-host timings support no general speed claim.
+
+Verify the historical record without rerunning timed search. The second command replays the complete original incidents and rosters, including a cold reconstruction of affected people. It may take several minutes.
+
+```sh
+python -m university.coordination.placement_hosts verify
+python -m university.coordination.placement_ledger verify
+```
+
+For a fresh run, use an empty destination. Existing checkpoints are checked on resume. A new host can produce different times and bounded-search outcomes. The archive comparison tests the released witnesses directly without depending on a timing match.
+
+```sh
+python -m university.coordination.placement_study run --out tmp/dec27/coordination/new-placements
+python -m university.coordination.placement_study verify --out tmp/dec27/coordination/new-placements
+python -m university.coordination.placement_ledger export --from-dir tmp/dec27/coordination/new-placements --archive tmp/dec27/coordination/new-placements.json --table tmp/dec27/coordination/new-placements.md
+python -m university.coordination.placement_hosts export --from-dir tmp/dec27/coordination/new-placements --archive tmp/dec27/coordination/new-placements.json --hosts tmp/dec27/coordination/new-hosts.json
+python -m university.coordination.placement_hosts verify --archive tmp/dec27/coordination/new-placements.json --hosts tmp/dec27/coordination/new-hosts.json
+python -m university.coordination.placement_ledger verify --archive tmp/dec27/coordination/new-placements.json --table tmp/dec27/coordination/new-placements.md
+```
+
+[Rebuild group-level results](ATTRIBUTION.md) for any placement pair. The four examples include a solution meeting the overall count while missing 14 major targets and an unresolved 10,000-person comparison. CSV and JSON outputs reconcile overlapping memberships by distinct person.

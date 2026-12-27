@@ -133,7 +133,10 @@ from .champaign import ledger as champaign_ledger
 from .coordination import bounds_ledger, capacity as capacity_study
 from .provenance import room_ledger, teaching
 from .provenance.berkeley_demand import metrics as historical_rejections
+from .provenance.registration_signals import review as registration_observations
+from .coordination import placement_ledger
 from .champaign import paired_ledger as paired_rooms
+from .champaign import priced_ledger as priced_rooms
 from .census.faculty_detail.extension import section_roles, ta_guides
 from .policies import austin_cs312, austin_chemistry
 from .catalogs.pathways.usc_media import records as usc_media
@@ -503,7 +506,8 @@ def records():
                    neuro_ledger, access_registry, coordinated, coordinated_scale,
                    aggregation_study, measure_ledger, champaign_ledger,
                    bounds_ledger, capacity_study, room_ledger, teaching, paired_rooms,
-                   nashville_paths, reach13_degrees, historical_rejections):
+                   nashville_paths, reach13_degrees, historical_rejections,
+                   registration_observations, placement_ledger, priced_rooms):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
