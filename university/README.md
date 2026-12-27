@@ -306,3 +306,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 - [合成应急交付计时](coordination/ONLINE.md)的 16 次对照覆盖 800 至 50,000 人。固定教学历史时两起停用需共用备班资源，两个方法均最多让 150/300 人恢复。单次停用在 1 万人规模下使用预建索引通过 20 秒本地目标，在 5 万人规模下仍超时。另登记[师资边界](coordination/duty-protocol.json)和[假设授权对照](coordination/duty-expansion-protocol.json)。
 
 [第十四版项目说明](../showcase/schools.md)已接入英文离线页和本机工作台。可以逐条核查 115 个先前无资料关联的编号、对应年级学期和具体缺项。另见[中途恢复上界与最少改动的验证方法](relief/README.md)及[教师授课上界预登记](coordination/duty-protocol.json)。
+
+### Reconstruct an enrollment and read real teaching clocks
+
+[Fresh assignments](coordination/FRESH.md) compare three methods on four synthetic sizes. A trial with 50,000 students, 150,000 first choices and no prior student awards returned all 50,000 complete. The physical timetable was available to the algorithm. [Timing context](coordination/FRESH-HOST.md) and [a preregistered test without the suggested placement](coordination/new-offerings-protocol.json) explain that boundary.
+
+[The Cornell clock audit](provenance/cornell_clocks/) keeps the 2019 and 2026 weekday, time and session evidence separate from [anonymous realized registrations](provenance/cornell_enrollment/). In the 2026 UG / MAIN / ITH slice, 327 rows match an ambiguous midday slot. Of the 4,305 records matching unambiguous patterns, 169 touch protected time. Neither observation grants permission to move a class.

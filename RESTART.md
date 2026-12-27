@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 首次配班与 Cornell 两期时段，未完成
+
+开发分支上次已核 `232a184051b15d4aefc04302be8140bd2d7a8d9e`。本轮加入 4 行合成首次配班、2 行局部课表观察，进度表增至 84,514 行。指定 3 个测试文件 14 项通过。真实逐校分母仍未知。
+
+- [首次配班](university/coordination/FRESH.md)沿用原始资源和物理提示，800、4,000、10,000、50,000 人四档全员完整，零硬违规。50,000 人原两法均 UNKNOWN。构造与分配 33.758 秒，独立审查 40.382 秒，端到端 75.482 秒。共享机记录见 FRESH-HOST.md。已复核原始输入与人次。后续先按登记测试只读排课，再对去除建议方案的同一批输入另算。
+- [Cornell 时段](university/provenance/cornell_clocks/)按 182 个 2019 秋学科分别查验，历史缓存与 2026 秋档案均已复放。2019 秋 4,878 条明确时间中 4,272 条与 2018 年参考表兼容。分阶段实施、短学期差异、受保护时间与例外许可仍须核实。匿名选课无连接键，严禁交叉还原。
+- 已登记的 94 个开发试验完成一次计时，另行交付。重放命令为 `python -m university.coordination.fresh_study verify` 和 `python -B -S -m university.provenance.cornell_clocks`。全量重取历史课表见该目录 README。下次先运行 `python -m university.progress --check`，仅在指定机器空档执行新计时。
+
 ## 2026-12-27 · 项目证据界面与恢复算法登记，未完成
 
 沿用开发分支 `codex/top40-undergrad-scheduling`。上次已核远端 `9bdd868fc4e06c4806fb8a22a0dc17d8d0768f19`。本机 `python -m university.progress --check` 复核 84,508 行，`output/dec27/progress-125.xlsx` 4 张筛选表分别有 902、2,395、74,408、6,803 条。此提交只展示既有记录与冻结下一次执行代码，无新增正式成绩。
