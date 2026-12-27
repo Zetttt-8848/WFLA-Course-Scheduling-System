@@ -19,11 +19,13 @@ from ..berkeley.econ_grid import DESIGN, cases, evidence
 from ..campus.protocol import at_least, scenarios
 from ..campus.runner import read
 from ..catalogs.pathways.reach14 import decisions
+from ..catalogs.pathways.reach15 import decisions as followup
 from ..ledger import lines
 from . import sources as campus_sources
+from .architecture import profiles as architecture_profiles
 
 ROOT = Path(__file__).resolve().parents[1]
-DIR_VERSION = "reach14"
+DIR_VERSION = "reach15"
 BASE = "berkeley-economics-"
 # Never infer assignment for an untested parameter combination, even on a page preview.
 MODES = ("v2-withdrawn", "v2-local", "v2-global", "v2a-target95", "v2a-target100",
@@ -84,15 +86,22 @@ def study():
     return gaps, selected
 
 
-def program_reviews(expected):
+def program_reviews(snapshot):
     """Publish only credited links and bounded observations, preserving unresolved entries."""
     rows = decisions.index()
+    checked = followup.verify()
+    school_plans = architecture_profiles(snapshot)
     notes = read(ROOT / "showcase" / "program_notes.json")
-    require(set(notes) == set(rows) and decisions.summary(rows) == expected, "Refresh the program notes")
+    require(set(notes) == set(rows) and school_plans.keys() <= rows.keys() and
+            checked.keys() == {k for k, r in rows.items() if not r["references"]} and
+            followup.summary(checked) == snapshot["added_program_editions"], "Refresh the program notes")
     result = defaultdict(list)
     periods = {"current": "Fall 2026 or 2026–27", "historical": "Earlier edition",
                "cohort": "Entry cohort", "future": "Future program", "undated": "Undated"}
-    for pid, item in rows.items():
+    for pid, original in rows.items():
+        item = {**original, **checked.get(pid, {})}
+        require(all(item[k] == original[k] for k in ("name", "school_id", "program_id", "url")),
+                "Review does not match the admission ID")
         refs = []
         for ref in item["references"]:
             edition = ref["edition"]
@@ -107,9 +116,33 @@ def program_reviews(expected):
         duplicate = sum(other["school_id"] == item["school_id"] and other["name"] == item["name"]
                         for other in rows.values()) > 1
         name = item["name"] + (" · " + (item["degree"] or item["identity"]) if duplicate else "")
-        result[item["school_id"]].append(dict(id=pid, name=name, directory=link(item["url"]),
-            status=item["status"], caption=notes[pid], references=refs))
-    return {domain: sorted(group, key=lambda x: (x["name"].casefold(), x["id"])) for domain, group in result.items()}
+        record = dict(id=pid, name=name, directory=link(item["url"]), status=item["status"],
+                      caption=notes[pid], references=refs)
+        if pid in checked:
+            review = checked[pid]["review"]
+            record["caption"] = review["note"]
+            if not refs:
+                record["candidate"] = dict(url=link(review["url"]), access=review["access"])
+        if pid in school_plans:
+            plan = school_plans[pid]
+            link(plan["source"])
+            if seasonal := plan.get("fall"):
+                for key in ("source", "policy", "bands"):
+                    link(seasonal[key])
+                for row in seasonal["examples"]:
+                    link(row["url"])
+            record["semester_check"] = plan
+        result[item["school_id"]].append(record)
+    grouped = {domain: sorted(group, key=lambda x: (x["name"].casefold(), x["id"]))
+               for domain, group in result.items()}
+    all_programs = [p for group in grouped.values() for p in group]
+    review = dict(reviewed=len(all_programs), schools=len(grouped),
+                  linked=sum(bool(p["references"]) for p in all_programs),
+                  current=sum(any(r["period"] == "current" for r in p["references"]) for p in all_programs),
+                  future=sum(any(r["period"] == "future" for r in p["references"]) for p in all_programs))
+    require(review["reviewed"] - review["linked"] == snapshot["directory"]["no_link_in_scope"],
+            "Remaining gaps do not match the published directory")
+    return grouped, review
 
 
 def directory(gaps):
@@ -118,7 +151,7 @@ def directory(gaps):
     calendar = read(ROOT / "policies" / "profiles.json")
     sources = read(ROOT / "catalogs" / "pathways" / DIR_VERSION / "coverage.json")
     by_id = {d["school_id"]: d for d in sources["schools"]}
-    programs = program_reviews(sources["added_program_editions"])
+    programs, cohort = program_reviews(sources)
     require(programs.keys() <= by_id.keys(), "Unknown program campus")
     university = {s["domain"]: s["en"] for s in population()}
     required = set(scenarios())
@@ -154,7 +187,7 @@ def directory(gaps):
             and sum(s["links"] for s in schools) == sources["summary"]["evidence"]["program_ids"],
             "Directory totals changed")
     return dict(schools=schools, directory=DIR_VERSION, atlas=atlas, term=DESIGN["term"],
-                added_program_editions=sources["added_program_editions"],
+                added_program_editions=sources["added_program_editions"], review_cohort=cohort,
                 scenarios=sorted(required), unverified=sum(map(len, gaps.values())))
 
 

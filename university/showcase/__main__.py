@@ -79,7 +79,7 @@ def school_table(scope):
     suffix = scope["directory"]
     review = scope["atlas"]
     labels = review["topics"]
-    period = scope["added_program_editions"]
+    period = scope["review_cohort"]
     covered = sum(s["links"] for s in schools)
     listed = sum(s["entries"] for s in schools)
     require({s["staff_year"] for s in schools} == {2024} == {s["enrollment_year"] for s in schools},
@@ -100,7 +100,9 @@ The study includes all ties through 40th place in a working reconstruction of th
 
 Headcounts use 2024 reporting units, while instruction dates are for fall 2026. Instructional staff can teach at multiple levels. A directory entry may describe a major, a concentration or a joint program. A link or sample plan provides evidence of a program, without establishing a student's actual requirements.
 
-The [current directory](../university/catalogs/pathways/{suffix}/) links **{covered:,} of {listed:,} entries** to material spanning several editions. The latest [review of {period["reviewed"]} gaps](../university/catalogs/pathways/{suffix}/evidence.md) found direct sources for {period["status"]["linked"]}. Of those, {period["by_period"]["current"]["evidence"]} have fall 2026 or 2026–27 evidence and {period["by_period"]["future"]["evidence"]} describe future programs. Open a campus below to see the latest review where applicable. Sample courses illustrate timing only.
+The [current directory](../university/catalogs/pathways/{suffix}/) links **{covered:,} of {listed:,} entries** to material spanning several editions. The [initial review](../university/catalogs/pathways/reach14/evidence.md) and [follow-up](../university/catalogs/pathways/{suffix}/evidence.md) found direct sources for {period["linked"]} of {period["reviewed"]} previously unlinked entries. Of those, {period["current"]} have fall 2026 or 2026–27 evidence and {period["future"]} describe future programs. Open a campus below to see the sources and unresolved cases.
+
+**Try one example.** Two classes in a USC architecture plan appear [ten minutes apart on Monday](../university/catalogs/pathways/{suffix}/fall.md). Room locations and student permissions remain unknown. [Comparing three degrees](../university/catalogs/pathways/{suffix}/college.md) also uncovers two semesters where the printed units exceed the listed amounts by one.
 
 | Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans |
 |---|---|---|---:|---:|---:|---:|"""
@@ -135,6 +137,13 @@ The [current directory](../university/catalogs/pathways/{suffix}/) links **{cove
             links = [f'[{ref["label"]}](<{ref["url"]}>)' for ref in item["references"]]
             sources = ", ".join(links) or "No direct link confirmed"
             result.append(f'- [{title}](<{item["directory"]}>) · {sources}. {item["caption"]}')
+            if pending := item.get("candidate"):
+                result.append(f'  - [Candidate source](<{pending["url"]}>) · Excluded from evidence counts. '
+                              'Indexed documents may have moved or expired.')
+            if plan := item.get("semester_check"):
+                result.append(f'  - [Separate {plan["edition"]} unit comparison](<{plan["source"]}>) · '
+                              f'{len(plan["terms"])} numbered semesters, {plan["units"]} printed units. '
+                              'The school uses ordinal labels. No seasons were assigned.')
             for ref in item["references"]:
                 if ref["sample"]:
                     cells = [f"Year {year} {term} · {code}" for year, term, code in ref["sample"]]

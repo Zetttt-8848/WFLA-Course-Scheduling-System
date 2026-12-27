@@ -2,6 +2,13 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 读者互动与工作台的第十五版培养目录，未完成
+
+已核验远端专用分支 `c09d0bb4cfd6a944a85e57b78b2fb0c433e0cc0a`。本次把同一进度表和第 15 版目录投影到两套界面，不重复计入已有实验，仍为 84,807 行。真实全校验收未完成。
+
+- [招生阅读入口](showcase/README.md)及[学校索引](showcase/schools.md)无需启动后端。下载 [HTML](showcase/index.html) 后离线打开，选择 USC 可调整步行时间，比较样例学期学分与秋季实际公开时段。英文展示 17 宽度，6,228 个案例、1,640 组校园比较、3 份学位表 26 个学期均已回放，零外网请求。中文工作台复核 4 种宽度，已单独标出示例第四年第一学期和同周一两场课的条件，避免混入第二学期示例。
+- 目录、展示、师资证明、工作台及公开荣誉资料联合测试 62 项通过，布局微调后另重跑工作台浏览器。下一条生成验证命令 `python -m pytest -q university/test_directory.py university/showcase university/web`。按[离线说明](university/showcase/README.md)复核页面。未合并、未部署。
+
 ## 2026-12-27 · 预约可靠性与既有资源授权，未完成
 
 最近核验远端 `720f4a705a4534adc294957205752bb696f61f77`，第 131 次远端 Ubuntu 与 Windows 通过。新增 2 条 Georgia Tech 的公开局部来源，累计 84,807 行。缺少真实全校需求与资源权限，41 校 902 项常态及应急验收均无法记分。

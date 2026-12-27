@@ -325,9 +325,139 @@
     return entry
   }
 
+  // A displayed interval cannot establish that the student can enroll or make the trip.
+  let walkAssumption = null
+  function transferStudy(plan,program) {
+    const {gap,source,policy,bands,summary,courses} = plan
+    const study = put('div')
+    study.id = 'transfer-study'
+    study.setAttribute('role','group')
+    study.setAttribute('aria-labelledby','transfer-title')
+    const title = put('h5','Could you make the next class?')
+    title.id = 'transfer-title'
+    title.tabIndex = -1
+    const times = put('div',null,'transfer-times')
+    for (const [time,description] of [[gap.end,gap.before + ' ends'],[gap.start,gap.after + ' starts']]) {
+      const [hour,minute] = time.split(':')
+      const stamp = put('time',(Number(hour)%12 || 12) + ':' + minute + (Number(hour) < 12 ? ' am' : ' pm'))
+      stamp.dateTime = time
+      const part = put('p')
+      part.append(stamp,description)
+      times.append(part)
+    }
+    const group = put('div',null,'switch')
+    group.setAttribute('role','group')
+    group.setAttribute('aria-label','Assumed walking time')
+    const verdict = put('p')
+    verdict.id = 'transfer-text'
+    verdict.setAttribute('role','status')
+    const update = (duration,button) => {
+      const left = gap.minutes - duration
+      walkAssumption = {program, assumed_minutes:duration, displayed_minutes:gap.minutes,
+        remaining_minutes:left, actual_transfer:null, enrollment_permission:null}
+      selectButton(group,button)
+      verdict.textContent = (left === 0 ? 'No time to spare' :
+        noun(Math.abs(left),'minute') + (left > 0 ? ' to spare' : ' short')) + ' with a ' + duration + '-minute walk.'
+      verdict.className = left < 0 ? 'short' : ''
+    }
+    for (const duration of [5,10,15]) {
+      const button = put('button',duration + ' min')
+      button.type = 'button'
+      button.dataset.uscWalk = duration
+      button.setAttribute('aria-controls','transfer-text')
+      button.onclick = () => update(duration,button)
+      group.append(button)
+    }
+    update(10,group.children[1])
+    const links = put('p',null,'study-links')
+    links.append(anchor(source,'Fall 2026 schedule'),' · ',anchor(bands,'Course numbers'),' · ',anchor(policy,'Handbook, p. 69'))
+    const matches = put('details')
+    matches.append(put('summary',summary.with_fall_display + ' of ' + summary.printed_architecture_numbers +
+      ' architecture numbers match the fall listing'))
+    const list = put('ul')
+    for (const course of courses.filter(row => row.section)) {
+      const row = put('li')
+      row.append(put('b',course.code),' · ' + course.section + ' · ' + course.schedule)
+      list.append(row)
+    }
+    const other = courses.filter(row => !row.section).map(row => row.code)
+    matches.append(put('p','Exact course numbers only. Each match shows a section and the published weekly time.'),list,
+      put('strong','No exact match in this display'),
+      put('p',other.join(', ') + '.','unmatched'),
+      put('p','A missing number may appear in a different term or under a different suffix.'))
+    study.append(put('p','USC · Fall 2026','eyebrow'),title,
+      put('p','These courses appear together in year ' + gap.year + ', semester ' + gap.semester +
+        ' of the sample plan. If both meet on the same Monday, the fall listing leaves ' + gap.minutes + ' minutes between them.'),
+      times,put('strong','Try a walking time'),group,verdict,
+      put('p','Room locations require sign-in. The walking time is an assumption.'),
+      put('p',gap.before + ' is a graduate course. Undergraduate credit requires the instructor’s permission, prior approval from the major chair, written notice to Registration and a cumulative USC GPA of at least 2.0. ' +
+        gap.after + ' shows a clearance symbol. Approvals and seats remain unverified.'),links,matches)
+    return study
+  }
+
+  function unitStudy(plan) {
+    const {degree,edition,units,terms,source} = plan
+    const study = put('div',null,'unit-study')
+    const heading = put('h5','Do the semester totals add up?')
+    const intro = put('p')
+    intro.append(anchor(source,degree + ' · ' + edition + ' plan'),
+      ' lists ' + units + ' units. Semester numbers do not specify fall or spring.')
+    const table = put('table')
+    table.createCaption().textContent = 'Published units by year and semester'
+    const headers = table.createTHead().insertRow()
+    for (const text of ['Year','Sem. 1','Sem. 2','Total']) {
+      const h = put('th',text)
+      h.scope = 'col'
+      headers.append(h)
+    }
+    const rows = table.createTBody()
+    const findings = []
+    for (const year of new Set(terms.map(t => t.year))) {
+      const semesters = terms.filter(t => t.year === year)
+      const cells = rows.insertRow()
+      const label = put('th',year)
+      label.scope = 'row'
+      cells.append(label)
+      for (const t of semesters) {
+        const cell = put('td',t.printed)
+        cells.append(cell)
+        if (t.check === 'equal') continue
+        const name = 'Year ' + t.year + ', semester ' + t.semester
+        const detail = t.check === 'within_range' ?
+          ' falls within the elective range of ' + t.minimum + '–' + t.maximum + ' units.' :
+          ' has ' + t.minimum + ' units on the course lines. The heading says ' + t.printed + '. The difference remains unresolved.'
+        const note = put('p',name + detail,t.check === 'within_range' ? 'range' : 'discrepancy')
+        note.id = 'finding-' + year + '-' + t.semester
+        cell.className = note.className
+        cell.setAttribute('aria-describedby',note.id)
+        findings.push(note)
+      }
+      cells.append(put('td',semesters.reduce((sum,t) => sum + t.printed,0)))
+    }
+    if (!findings.length) findings.push(put('p','All ' + terms.length + ' semester totals match the listed course units.'))
+    study.append(heading,intro,table,...findings)
+    if (plan.fall) {
+      const examples = put('details')
+      const list = put('ol',null,'sample-numbers')
+      for (const item of plan.fall.examples) {
+        const row = put('li')
+        row.append('Year ' + item.year + ', sem. ' + item.semester + ' · ',anchor(item.url,'ARCH ' + item.number))
+        list.append(row)
+      }
+      examples.append(put('summary','See one example course per semester'),
+        put('p','These numbers come from the sample plan. A link cannot establish when a course will run.'),list)
+      study.append(examples)
+    }
+    return study
+  }
+
   function programReview(s) {
     const box = byId('program-review')
     const menu = byId('program-choice')
+    const extra = byId('semester-review')
+    walkAssumption = null
+    extra.hidden = true
+    extra.replaceChildren()
     box.open = false
     box.hidden = !s.programs.length
     choose('program-evidence',[])
@@ -339,8 +469,13 @@
       const p = s.programs[menu.selectedIndex]
       const parts = [put('strong',p.name),put('p',p.caption),anchor(p.directory,'Original listing')]
       if (!p.references.length) parts.push(put('p','No direct curriculum link confirmed.'))
+      if (p.candidate) {
+        const note = put('p',null,'unconfirmed-link')
+        note.append(anchor(p.candidate.url,'Unconfirmed lead'),' · Excluded from coverage. Access may vary.')
+        parts.push(note)
+      }
       for (const ref of p.references) {
-        const line = put('p')
+        const line = put('p',null,'credited-link')
         line.append(anchor(ref.url,ref.label + ' · ' + new URL(ref.url).hostname))
         parts.push(line)
         if (ref.sample.length) {
@@ -353,10 +488,24 @@
         }
       }
       choose('program-evidence',parts)
+      walkAssumption = null
+      extra.replaceChildren()
+      const plan = p.semester_check
+      extra.hidden = !plan
+      if (plan?.fall) extra.append(transferStudy(plan.fall,p.id))
+      if (plan) {
+        const back = put('button','Choose another USC program ↑','back-program')
+        back.type = 'button'
+        back.setAttribute('aria-controls','program-choice')
+        back.onclick = () => {
+          menu.focus()
+          menu.scrollIntoView({block:'start'})
+        }
+        extra.append(unitStudy(plan),back)
+      }
     }
     menu.onchange()
   }
-
   function readSources(index) {
     const s = selected()[index]
     programReview(s)
@@ -400,11 +549,10 @@
       })
       return tr
     }))
-    const added = scope.added_program_editions
-    label('directory-note','Across ' + added.reviewed_schools + ' campuses, the latest review found direct material for ' +
-      added.status.linked + ' of ' + added.reviewed + ' previously unlinked entries. Of these, ' +
-      added.by_period.current.evidence + ' have fall 2026 or 2026–27 evidence and ' +
-      added.by_period.future.evidence + ' describe future programs.')
+    const added = scope.review_cohort
+    label('directory-note','Across ' + added.schools + ' campuses, the review found direct material for ' +
+      added.linked + ' of ' + added.reviewed + ' previously unlinked entries. Of these, ' +
+      added.current + ' have fall 2026 or 2026–27 evidence and ' + added.future + ' describe future programs.')
     readSources(index)
   }
 
@@ -414,12 +562,28 @@
     byId(id).addEventListener('change',() => compare(i))
     byId(sourceKey(id)).addEventListener('click',() => readSources(i))
   })
+  byId('try-usc').addEventListener('click', () => {
+    const school = schools['usc.edu']
+    const active = selected().indexOf(school)
+    if (active < 0) {
+      byId('first').value = school.id
+      compare(0)
+    } else readSources(active)
+    const menu = byId('program-choice')
+    menu.value = school.programs.find(p => p.semester_check?.fall).id
+    menu.onchange()
+    byId('program-review').open = true
+    byId('transfer-title').focus({preventScroll:true})
+    byId('transfer-study').scrollIntoView({block:'start'})
+  })
   byId('save-comparison').addEventListener('click', () => {
     const pair = selected()
     const payload = {
       type: 'institutional_comparison', term: scope.term, directory: scope.directory,
       evidence_type: scope.atlas.evidence_type, status: 'unverified', pass_95: null,
       source_review: scope.atlas, added_program_editions: scope.added_program_editions,
+      review_cohort: scope.review_cohort,
+      conditional_walk: byId('program-review').open ? walkAssumption : null,
       required_scenarios: scope.scenarios, schools: pair,
       note: 'Campus demand and resource availability remain unverified. Directory entries can span editions. Calendar boundaries do not imply daily meetings.'
     }

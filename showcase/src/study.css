@@ -208,6 +208,45 @@ h4{margin-bottom:4px}
 #program-evidence ol{margin:9px 0;padding:0;display:grid;gap:2px 16px;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;font-size:.875rem;font-variant-numeric:tabular-nums}
 @media(max-width:814px){#program-evidence ol{grid-template-columns:1fr}}
 #program-evidence strong{display:block}
+.try-case{margin-top:26px;padding-top:14px;border-top:1px solid var(--edge)}
+.try-case button{color:var(--teal);font-weight:650;min-height:44px;text-align:left;line-height:1.35}
+.try-case button:hover{text-decoration:underline;text-underline-offset:4px}
+.try-case p{font-size:14px;line-height:1.5;color:var(--muted)}
+#program-choice{scroll-margin-top:45px}
+#semester-review{font-size:15px;line-height:1.5}
+#semester-review h5{font:400 clamp(26px,2.7vw,33px)/1.12 var(--display);letter-spacing:-.028em;text-wrap:balance;margin:0}
+#semester-review p:not(.eyebrow){margin:12px 0;text-wrap:pretty}
+#transfer-study,.unit-study{margin-top:24px;padding-top:22px;border-top:1px solid var(--edge)}
+#transfer-study .eyebrow{margin-bottom:8px}
+.transfer-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--tint);
+  border-block:1px solid #c3dfd9;text-align:center;color:var(--sea);margin:17px 0 19px;font-size:14px}
+.transfer-times p+p{border-left:1px solid #a3c9bf}
+.transfer-times time{display:block;font:400 clamp(26px,2.6vw,35px)/1.13 var(--display);
+  font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-bottom:3px}
+#transfer-study .switch{margin-top:7px;max-width:360px;border:1px solid var(--edge);background:var(--paper)}
+#transfer-study .switch button{min-height:43px}
+#transfer-text{font-weight:650;color:var(--sea)}
+#transfer-text.short,.unit-study .discrepancy{color:var(--amber)}
+.study-links,.unit-study caption{font-size:14px}
+#transfer-study ul{list-style:none;padding:0;margin:10px 0;font-variant-numeric:tabular-nums}
+#transfer-study li{padding:6px 0;border-top:1px solid var(--rule)}
+.unmatched{font-variant-numeric:tabular-nums;color:var(--muted)}
+.sample-numbers{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:4px 12px}
+.sample-numbers li{padding:6px 0}
+.back-program{display:block;min-height:44px;color:var(--teal);font-weight:600;text-align:left;
+  margin-top:10px;text-decoration:underline;text-underline-offset:4px}
+.back-program:hover{text-decoration-thickness:2px}
+.unit-study table{table-layout:fixed;font-variant-numeric:tabular-nums}
+.unit-study caption{text-align:left;font-weight:600;padding-bottom:9px}
+.unit-study th,.unit-study td{padding:9px 2px;text-align:center}
+.unit-study td:last-child{font-weight:650}
+.unit-study td.discrepancy{font-weight:650;background:#fff0df}
+.unit-study td.range{font-weight:650;color:var(--sea);background:var(--tint)}
+.unit-study p.range{color:var(--sea)}
+@media(max-width:390px){
+  .transfer-times{font-size:13px}
+  .transfer-times time{font-size:23px}
+}
 #extra-sources[hidden]{display:none}
 #extra-sources summary{padding:14px 0}
 #extra-sources[open] summary{border-bottom:1px solid var(--edge)}

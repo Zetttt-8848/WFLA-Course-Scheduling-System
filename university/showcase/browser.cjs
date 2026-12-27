@@ -109,6 +109,7 @@ async function verifySourceAtlas(page) {
     const rangeRows = get('date-ranges').children
     const loaded = new Set(), addresses = new Set()
     let notes = 0, pairs = 0
+    let programs = 0, references = 0, leads = 0, worksheets = 0, semesters = 0
     for (const s of scope.schools) {
       for (const other of scope.schools) {
         if (s.id === other.id) continue
@@ -134,6 +135,44 @@ async function verifySourceAtlas(page) {
         if (loaded.has(s.id)) continue
         loaded.add(s.id)
         get('read-first').click()
+        const menu = get('program-choice')
+        if (menu.options.length !== s.programs.length || get('program-review').hidden !== !s.programs.length)
+          throw Error('Stale or missing program choices')
+        for (const p of s.programs) {
+          menu.value = p.id
+          menu.dispatchEvent(new Event('change',{bubbles:true}))
+          const evidence = get('program-evidence')
+          const extra = get('semester-review')
+          if (evidence.querySelector('strong').textContent !== p.name || !evidence.textContent.includes(p.caption) ||
+              extra.hidden === !!p.semester_check || (!p.semester_check && extra.childElementCount))
+            throw Error('Wrong program attached to the comparison')
+          const links = [...evidence.querySelectorAll('.credited-link a')].map(a => a.getAttribute('href'))
+          const lead = evidence.querySelector('.unconfirmed-link a')
+          if (links.length !== p.references.length || p.references.some((r,i)=>r.url !== links[i]) ||
+              !!lead === !!links.length || lead?.getAttribute('href') !== p.candidate?.url)
+            throw Error('Program source not matched to its actual status')
+          for (const a of get('program-review').querySelectorAll('a')) {
+            if (a.protocol!=='https:' || a.target!=='_blank' || !a.relList.contains('noreferrer') ||
+                !a.relList.contains('noopener')) throw Error('Unexpected program link')
+          }
+          if (p.semester_check) {
+            const plan = p.semester_check
+            const values = [...extra.querySelectorAll('tbody tr')].flatMap(row => {
+              const [year,one,two,sum] = [...row.children].map(x => Number(x.textContent))
+              if (one + two !== sum) throw Error('Incorrect units')
+              return [[year,1,one],[year,2,two]]
+            })
+            if (values.length !== plan.terms.length || values.some(([year,sem,value],i) => {
+              const term = plan.terms[i]
+              return term.year!==year || term.semester!==sem || term.printed!==value
+            }) || !!plan.fall !== !!get('transfer-study')) throw Error('Stale study or wrong semester')
+            worksheets++
+            semesters += values.length
+          }
+          programs++
+          references += links.length
+          if (lead) leads++
+        }
         const pages = [...get('school-evidence').querySelectorAll('.source-entry')]
         if (pages.length!==s.pages.length || get('evidence-gap').textContent!==s.need ||
             !get('campus-checks').textContent.includes(String(scope.scenarios.length))) throw Error('Campus scope')
@@ -156,7 +195,9 @@ async function verifySourceAtlas(page) {
     }
     if (pairs!==scope.schools.length*(scope.schools.length-1) || notes!==scope.atlas.observations ||
         addresses.size!==scope.atlas.urls) throw Error('Incomplete pair verification')
-    return {orderedPairs:pairs,pages:addresses.size,observations:notes}
+    if (programs!==115 || references!==123 || leads!==9 || worksheets!==3 || semesters!==26)
+      throw Error('Missing program checks')
+    return {orderedPairs:pairs,pages:addresses.size,observations:notes,programs,references,leads,worksheets,semesters}
   })
 }
 
@@ -295,11 +336,69 @@ async function main() {
     assert.deepEqual(specific.required_scenarios,sourceData.scenarios)
     assert.equal(specific.status,'unverified')
     assert.equal(specific.pass_95,null)
-    assert.equal(specific.directory,'reach14')
-    await choice('first','usc.edu')
-    await page.locator('#program-title').press('Enter')
+    assert.equal(specific.directory,'reach15')
+    assert.equal(specific.conditional_walk,null)
+    assert.deepEqual(specific.review_cohort,{reviewed:115,schools:14,linked:106,current:21,future:3})
+    assert.match(await page.textContent('#directory-note'),/106 of 115/)
+    await page.locator('#try-usc').press('Enter')
+    assert.equal(await page.inputValue('#first'),'usc.edu')
+    assert.equal(await page.inputValue('#second'),'uchicago.edu')
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'transfer-title')
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.uscWalk),'5')
     assert.equal(await page.locator('#program-choice option').count(),38)
+    const architecture = sourceData.schools.find(s=>s.id==='usc.edu').programs.filter(p=>p.semester_check)
+    const degree = key => architecture.find(p=>p.semester_check.degree===key).id
+    assert.equal(await page.inputValue('#program-choice'),degree('BSA+IT'))
+    assert.match(await page.innerText('#transfer-text'),/^No time to spare/)
+    assert.match(await page.innerText('#transfer-study'),/12:50 pm/)
+    assert.match(await page.innerText('#transfer-study'),/1:00 pm/)
+    assert.equal(await page.locator('#transfer-study li').count(),8)
+    assert.match(await page.innerText('.unit-study'),/All 8 semester totals match/)
+    for (const width of [1280,390,320]) {
+      await page.setViewportSize({width,height:width<600?844:900})
+      for (const [duration,answer] of [[5,/5 minutes to spare/],[10,/No time to spare/],[15,/5 minutes short/]]) {
+        const walk = page.locator('[data-usc-walk="'+duration+'"]')
+        await walk.press(duration===10?'Space':'Enter')
+        assert.equal(await walk.getAttribute('aria-pressed'),'true')
+        assert.match(await page.innerText('#transfer-text'),answer)
+      }
+      await go('#transfer-study')
+      await snap('usc-gap-'+width)
+      await geometry(page)
+      await page.locator('#transfer-study summary').press('Enter')
+      assert.equal(await page.locator('#transfer-study li:visible').count(),8)
+      assert.equal((await page.innerText('#transfer-study .unmatched')).split(', ').length,13)
+      assert.match(await page.innerText('#transfer-study .unmatched'),/ARCH 105AL/)
+      await geometry(page)
+      await page.locator('#transfer-study summary').press('Space')
+      await page.locator('.unit-study summary').press('Space')
+      assert.equal(await page.locator('.sample-numbers a:visible').count(),8)
+      assert.match(await page.innerText('.sample-numbers'),/470B/)
+      await geometry(page)
+      await page.locator('.unit-study summary').press('Enter')
+    }
+    await page.locator('.back-program').press('Space')
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'program-choice')
+    const walking = page.waitForEvent('download')
+    await page.locator('#save-comparison').click()
+    const walkingRecord = JSON.parse(await readFile(await (await walking).path(),'utf8'))
+    assert.deepEqual(walkingRecord.conditional_walk,{program:degree('BSA+IT'),assumed_minutes:15,
+      displayed_minutes:10,remaining_minutes:-5,actual_transfer:null,enrollment_permission:null})
+    assert.equal(walkingRecord.pass_95,null)
+    for (const key of ['BSAS','BArch']) {
+      await choice('program-choice',degree(key))
+      assert.equal(await page.locator('#transfer-study').count(),0)
+      assert.equal(await page.locator('.unit-study tbody tr').count(),key==='BSAS'?4:5)
+      assert.match(await page.innerText('.unit-study p.discrepancy'),key==='BSAS'?/14 units/:/15 units/)
+      assert.equal(await page.locator('.unit-study td.range').count(),key==='BSAS'?0:1)
+      await geometry(page)
+    }
+    await go('.unit-study')
+    await snap('usc-credits-320')
+    await page.setViewportSize({width:1280,height:900})
     await page.locator('#program-choice').selectOption({label:'Dance (BFA)'})
+    assert.equal(await page.locator('#semester-review:visible').count(),0)
     assert.equal(await page.locator('#program-evidence li').count(),8)
     assert.match(await page.innerText('#program-evidence'),/Year 4 spring · DANC 485/)
     await go('#program-review')
@@ -310,6 +409,14 @@ async function main() {
     await geometry(page)
     await page.locator('#program-title').press('Space')
     assert.equal(await page.locator('#program-choice:visible').count(),0)
+    await choice('second','usc.edu')
+    await page.locator('#try-usc').press('Space')
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'transfer-title')
+    assert.equal(await page.inputValue('#second'),'usc.edu')
+    assert.equal(await page.inputValue('#first'),'uchicago.edu')
+    assert.equal(await page.inputValue('#program-choice'),degree('BSA+IT'))
+    assert.match(await page.innerText('#transfer-text'),/^No time to spare/)
+    await choice('first','usc.edu')
     await page.setViewportSize({width:1280,height:900})
     await choice('first','umich.edu')
     assert.equal(specific.schools[1].last,null)

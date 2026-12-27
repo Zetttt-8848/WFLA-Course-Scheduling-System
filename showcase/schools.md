@@ -1,6 +1,6 @@
 # Undergraduate scheduling research across 41 institutions
 
-[Back to the case study](README.md) · [Ranking and ties](../university/baseline/ranking.json) · [Campus data](../university/census/institutions.json) · [Program coverage](../university/catalogs/pathways/reach14/coverage.json)
+[Back to the case study](README.md) · [Ranking and ties](../university/baseline/ranking.json) · [Campus data](../university/census/institutions.json) · [Program coverage](../university/catalogs/pathways/reach15/coverage.json)
 
 The study includes all ties through 40th place in a working reconstruction of the 2027 U.S. News National Universities list. Two secondary sources agreed. Direct verification of the full original list remains open.
 
@@ -14,7 +14,9 @@ The study includes all ties through 40th place in a working reconstruction of th
 
 Headcounts use 2024 reporting units, while instruction dates are for fall 2026. Instructional staff can teach at multiple levels. A directory entry may describe a major, a concentration or a joint program. A link or sample plan provides evidence of a program, without establishing a student's actual requirements.
 
-The [current directory](../university/catalogs/pathways/reach14/) links **4,322 of 4,332 entries** to material spanning several editions. The latest [review of 115 gaps](../university/catalogs/pathways/reach14/evidence.md) found direct sources for 105. Of those, 20 have fall 2026 or 2026–27 evidence and 3 describe future programs. Open a campus below to see the latest review where applicable. Sample courses illustrate timing only.
+The [current directory](../university/catalogs/pathways/reach15/) links **4,323 of 4,332 entries** to material spanning several editions. The [initial review](../university/catalogs/pathways/reach14/evidence.md) and [follow-up](../university/catalogs/pathways/reach15/evidence.md) found direct sources for 106 of 115 previously unlinked entries. Of those, 21 have fall 2026 or 2026–27 evidence and 3 describe future programs. Open a campus below to see the sources and unresolved cases.
+
+**Try one example.** Two classes in a USC architecture plan appear [ten minutes apart on Monday](../university/catalogs/pathways/reach15/fall.md). Room locations and student permissions remain unknown. [Comparing three degrees](../university/catalogs/pathways/reach15/college.md) also uncovers two semesters where the printed units exceed the listed amounts by one.
 
 | Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans |
 |---|---|---|---:|---:|---:|---:|
@@ -51,7 +53,7 @@ The [current directory](../university/catalogs/pathways/reach14/) links **4,322 
 | [University of North Carolina - Chapel Hill](https://nces.ed.gov/collegenavigator/?id=199120) | Semester | [08-17](<https://catalog.unc.edu/academic-calendar/>) – [12-02](<https://catalog.unc.edu/academic-calendar/>) | 20,885 | 2,648 | 96 / 96 | 42 |
 | [University of Notre Dame](https://nces.ed.gov/collegenavigator/?id=152080) | Semester | [08-24](<https://registrar.nd.edu/calendars/>) – [12-09](<https://registrar.nd.edu/calendars/>) | 8,880 | 1,534 | 67 / 67 | 18 |
 | [University of Pennsylvania](https://nces.ed.gov/collegenavigator/?id=215062) | Semester | [08-25](<https://catalog.upenn.edu/undergraduate/academic-resources/calendar/>) – [12-07](<https://catalog.upenn.edu/undergraduate/academic-resources/calendar/>) | 11,478 | 2,551 | 211 / 212 | 43 |
-| [University of Southern California](https://nces.ed.gov/collegenavigator/?id=123961) | Semester | [08-24](<https://arr.usc.edu/registration-calendar/>) – [12-04](<https://arr.usc.edu/registration-calendar/>) | 20,630 | 4,025 | 206 / 207 | 154 |
+| [University of Southern California](https://nces.ed.gov/collegenavigator/?id=123961) | Semester | [08-24](<https://arr.usc.edu/registration-calendar/>) – [12-04](<https://arr.usc.edu/registration-calendar/>) | 20,630 | 4,025 | 207 / 207 | 154 |
 | [University of Texas - Austin](https://nces.ed.gov/collegenavigator/?id=228778) | Semester | [08-24](<https://registrar.utexas.edu/calendars/26-27>) – [12-07](<https://registrar.utexas.edu/calendars/26-27>) | 43,165 | 3,464 | 144 / 144 | 140 |
 | [University of Virginia](https://nces.ed.gov/collegenavigator/?id=234076) | Semester | [08-25](<https://registrar.virginia.edu/calendar/academic/2026-2027>) – [12-08](<https://registrar.virginia.edu/calendar/academic/2026-2027>) | 17,885 | 2,728 | 87 / 87 | 26 |
 | [University of Wisconsin - Madison](https://nces.ed.gov/collegenavigator/?id=240444) | Semester | [09-02](<https://secfac.wisc.edu/academic-calendar/>) – [12-09](<https://secfac.wisc.edu/academic-calendar/>) | 38,040 | 5,218 | 223 / 223 | 205 |
@@ -138,11 +140,14 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 **Program review** · Previously unlinked entries at this campus
 
-- [Applied Multilingual Studies](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/modern-languages#modern-languages>) · No direct link confirmed. Three older BA requirement links returned 404. The remaining minor cannot establish the BA requirements.
+- [Applied Multilingual Studies](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/modern-languages#modern-languages>) · No direct link confirmed. The search index retains the former major. The earlier check returned 404 for the linked files. A surviving minor does not establish the major's curriculum.
+  - [Candidate source](<https://www.cmu.edu/dietrich/lcal/academics/undergraduate/major-minor-pdfs/ams-major-requirements-2024.pdf#page=1>) · Excluded from evidence counts. Indexed documents may have moved or expired.
 - [Environmental Policy](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences#interdepartmental>) · [Undated](<https://www.cmu.edu/admission/majors-programs/undergraduate-program-finder>). Students take this as an additional major. It draws on the humanities and arts, social sciences, and natural science and technology.
 - [Global Studies](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/history#global-studies>) · [Earlier edition · 2018 fall](<https://www.cmu.edu/dietrich/history/news-old/2019/projects-tackle-challenges.html>). A department report describes independent capstone projects completed by seniors in fall 2018. Full degree requirements remain open.
-- [Mathematical and Statistical Sciences](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences#intercollege-programs>) · No direct link confirmed. The indexed copy of a 2008–10 catalog was unavailable for direct review. The admissions listing alone could not confirm the old sequence.
-- [Social and Political History](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/history#social-political-history>) · No direct link confirmed. The prior listing included BA and BS options. A later history BA and a separate arts concentration do not establish the same rules.
+- [Mathematical and Statistical Sciences](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences#intercollege-programs>) · No direct link confirmed. The university library identifies an edition. Its catalog record cannot verify the program table on page 101 of a separately indexed university-hosted copy.
+  - [Candidate source](<https://digitalcollections.library.cmu.edu/node/393255>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [Social and Political History](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/history#social-political-history>) · No direct link confirmed. This concentration belongs to the BHA. Neither its requirements nor a general History BA can be assigned to the original BA or BS without an explicit crosswalk.
+  - [Candidate source](<https://www.cmu.edu/interdisciplinary/assets/bha-history.pdf#page=2>) · Excluded from evidence counts. Indexed documents may have moved or expired.
 
 </details>
 
@@ -175,7 +180,8 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 **Program review** · Previously unlinked entries at this campus
 
-- [Business Analytics (BANA-MS)](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/>) · No direct link confirmed. This directory entry describes a graduate program. It stays in the original count and receives no undergraduate evidence credit.
+- [Business Analytics (BANA-MS)](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/>) · No direct link confirmed. Cornell describes a master's degree. The original ID stays in the denominator, with no undergraduate curriculum credit.
+  - [Candidate source](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/>) · Excluded from evidence counts. Indexed documents may have moved or expired.
 
 </details>
 
@@ -234,7 +240,8 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [BBA / Master of Science in Business Analytics](<https://apply.emory.edu/academics/degrees-programs/bba-master-science-business-analytics>) · [Undated](<https://goizueta.emory.edu/undergraduate-business-degree/academic-pathways/dual-degrees>). The combined business analytics route takes four and a half years under the school's published plan.
 - [BS/MS in Cancer Biology and Translational Oncology](<https://apply.emory.edu/academics/degrees-programs/bsms-cancer-biology-and-translational-oncology>) · [Earlier edition · 2025](<https://biomed.emory.edu/programs/ms-cbto/documents/cbto4%2B1-guidelines-2025-07-15.pdf#page=2>). The research component begins in the fourth undergraduate year. Graduate research and coursework have separate credit requirements.
 - [BS/MS in Environmental Sciences](<https://apply.emory.edu/academics/degrees-programs/bsms-environmental-sciences>) · [Earlier edition · 2016-17](<https://gs.emory.edu/_includes/documents/sections/academics/policies-progress/dissertation/lgs-handbook-2016-17-watermarked.pdf#page=14>). The earlier five-year option connects senior undergraduate study with a fifth year of graduate work.
-- [BS/MS in Environmental Sciences and Environmental Health](<https://apply.emory.edu/academics/degrees-programs/bsms-environmental-sciences-and-environmental-health>) · No direct link confirmed. The title says MS while the degree field and admissions page point to an MPH. The conflicting entry remains unresolved.
+- [BS/MS in Environmental Sciences and Environmental Health](<https://apply.emory.edu/academics/degrees-programs/bsms-environmental-sciences-and-environmental-health>) · No direct link confirmed. The undergraduate office pairs an environmental sciences BS with an MPH in environmental health. The directory title specifies MS. The other MPH entry has its own ID.
+  - [Candidate source](<https://oue.college.emory.edu/dual-degree/extended-degree/index.html>) · Excluded from evidence counts. Indexed documents may have moved or expired.
 - [Business across Disciplinary Boundaries](<https://apply.emory.edu/academics/degrees-programs/business-across-disciplinary-boundaries>) · [2026-27](<https://goizueta.emory.edu/undergraduate/concentration/cross-boundaries.pdf#page=1>). At least one of two additional electives must fall outside the student's major. The core menu also depends on that major.
 - [Business Administration](<https://apply.emory.edu/academics/degrees-programs/business-administration>) · [Undated](<https://goizueta.emory.edu/undergraduate-business-degree/curriculum>). BUS 380 belongs in the first term of the business program. That term can differ from the student's first term at the university.
 - [Distance Accelerated Bachelor of Science in Nursing](<https://apply.emory.edu/academics/degrees-programs/distance-accelerated-bachelor-science-nursing>) · [2026-27](<https://nursing.catalog.emory.edu/degreeprograms/gened>). The accelerated route has general education and prerequisite requirements. Its availability for a particular intake remains unconfirmed.
@@ -564,8 +571,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 **Program review** · Previously unlinked entries at this campus
 
-- [Agricultural & Biological Engineering Sciences](<https://catalog.illinois.edu/undergraduate/eng_aces/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag/>) · No direct link confirmed. The program name and second degree differ across the directory and degree page. These sources do not establish a single BS route.
-- [Art & Design](<https://catalog.illinois.edu/undergraduate/faa/academic-units/school-art-design/foundation/>) · No direct link confirmed. A college-wide foundation curriculum cannot establish a separate BFA with this exact title.
+- [Agricultural & Biological Engineering Sciences](<https://catalog.illinois.edu/undergraduate/eng_aces/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag/>) · No direct link confirmed. The historical path adds Agricultural Engineering Sciences at ACES in year five. This cannot verify a standalone BS under the directory's different title.
+  - [Candidate source](<https://catalog.illinois.edu/pdf/2018-19.pdf#page=13>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [Art & Design](<https://catalog.illinois.edu/undergraduate/faa/academic-units/school-art-design/foundation/>) · No direct link confirmed. Several majors share first-year work, and undecided students later declare a major. The shared material cannot identify a separate Art & Design BFA.
+  - [Candidate source](<https://art.illinois.edu/programs-and-applying/admissions-funding/apply-to-an-undergraduate-program/freshman-admissions/>) · Excluded from evidence counts. Indexed documents may have moved or expired.
 - [Computer Engineering](<https://catalog.illinois.edu/undergraduate/engineering/computer-electrical-engineering-bs-meng/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21110_FINAL_20210426.pdf#page=7>). An archived combined-degree record lists 120 undergraduate hours and 32 further graduate hours. Current admissions remain unconfirmed.
 - [Consumer Economics & Finance](<https://catalog.illinois.edu/undergraduate/aces/consumer-economics-finance-bs/>) · [Future program · 2027 spring](<https://www.senate.illinois.edu/2025-2026/20260406senate/EP26133_FINAL_20260406.pdf#page=13>). The spring 2027 proposal sets a minimum of 120 hours. Actual course offerings remain unconfirmed.
 - [Electrical Engineering](<https://catalog.illinois.edu/undergraduate/engineering/electrical-computer-engineering-bs-meng/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21109_FINAL_20210426.pdf#page=7>). The historical combined pathway reduced the undergraduate component to 120 hours. A separate graduate component called for 32 hours.
@@ -575,7 +584,8 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Materials Science & Engineering · BS-MENG](<https://catalog.illinois.edu/undergraduate/engineering/materials-engineering-bs-meng/>) · [Earlier edition · 2023](<https://www.senate.illinois.edu/2022-2023/20230403senate/EP23047_FINAL_20230403.pdf#page=5>). The old plan lists 120 undergraduate hours. The graduate heading and text disagree on the hours needed, so that figure remains unresolved.
 - [Materials Science & Engineering · BS-MS](<https://catalog.illinois.edu/undergraduate/engineering/materials-engineering-bs-ms/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21102_FINAL_20210426.pdf#page=6>). The archived route specifies 120 undergraduate hours, including nine in advanced work. Graduate coursework and thesis hours are separate.
 - [Physics](<https://catalog.illinois.edu/undergraduate/engineering/engineering-physics-bs-energy-systems-meng/>) · [Earlier edition · 2022](<https://www.senate.illinois.edu/2021-2022/20220404senate/EP22127_FINAL_20220404.pdf#page=4>). The phaseout document describes a plan with 124 undergraduate hours and 32 additional graduate hours.
-- [Urban Planning](<https://catalog.illinois.edu/undergraduate/faa/sustainable-design-bs-art-design-responsible-innovation-mfa/>) · No direct link confirmed. The original degree link opens a sustainable design page. The intended urban planning combination could not be verified.
+- [Urban Planning](<https://catalog.illinois.edu/undergraduate/faa/sustainable-design-bs-art-design-responsible-innovation-mfa/>) · No direct link confirmed. The school describes a BS in Sustainable Design leading to an MUP. The directory ID combines Urban Planning with an MFA. Both the field and the second degree differ.
+  - [Candidate source](<https://faa.illinois.edu/units/sustainable-design/accelerated-graduate-programs/accelerated-mup-program/>) · Excluded from evidence counts. Indexed documents may have moved or expired.
 
 </details>
 
@@ -667,7 +677,8 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 **Program review** · Previously unlinked entries at this campus
 
-- [Middle Eastern Languages & Cultures, BA: Hebrew and Judaic Studies](<https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/>) · No direct link confirmed. The earlier BA used the wording “Hebrew & Judaica Studies.” The review could not confirm that the revised title carries the same requirements.
+- [Middle Eastern Languages & Cultures, BA: Hebrew and Judaic Studies](<https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/>) · No direct link confirmed. The department uses Hebrew & Judaica for the concentration. Hebrew and Judaic Studies also appears as a breadth area. These labels alone cannot prove that the earlier concentration satisfies the newer BA.
+  - [Candidate source](<https://melc.sas.upenn.edu/undergraduate/major/>) · Excluded from evidence counts. Indexed documents may have moved or expired.
 
 </details>
 
@@ -687,8 +698,11 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 - [Animation and Digital Arts (BFA)](<https://www.usc.edu/majors-minors/page/2/>) · [Undated](<https://animation.usc.edu/program-bfa/>), [Earlier edition · 2021 fall](<https://cinema.usc.edu/admissions/documents/Fall2021Animation_FirstSemester.pdf#page=1>). An overview places the capstone in year four. An earlier document provides a first-term example only.
 - [Architectural Studies (BS)](<https://www.usc.edu/majors-minors/page/3/>) · [Earlier edition · 2013-14](<https://cataloguepubs.usc.edu/cat2013/schools/architecture/undergraduate-bsas.html>). The four-year curriculum includes ARCH 470 among 25 professional elective units.
+  - [Separate 2026-27 unit comparison](<https://arch.usc.edu/bachelor-of-science-architectural-studies>) · 8 numbered semesters, 128 printed units. The school uses ordinal labels. No seasons were assigned.
 - [Architecture (BArch)](<https://www.usc.edu/majors-minors/page/3/>) · [Earlier edition · 2013-14](<https://cataloguepubs.usc.edu/cat2013/schools/architecture/undergraduate.html>). The old architecture curriculum lists design and communication courses by semester number. It does not specify calendar seasons.
-- [Architecture and Inventive Technologies (BS)](<https://www.usc.edu/majors-minors/page/3/>) · No direct link confirmed. The school lists the degree separately from Architectural Studies. The review could not confirm its course requirements.
+  - [Separate 2026-27 unit comparison](<https://arch.usc.edu/bachelor-of-architecture>) · 10 numbered semesters, 160 printed units. The school uses ordinal labels. No seasons were assigned.
+- [Architecture and Inventive Technologies (BS)](<https://www.usc.edu/majors-minors/page/3/>) · [2026-27](<https://arch.usc.edu/bachelor-of-science-in-architecture-and-inventive-technologies>). The school labels the curriculum 2026–27. All eight semester totals reconcile with the standard degree's 128 units. The USC Catalogue has final authority.
+  - [Separate 2026-27 unit comparison](<https://arch.usc.edu/bachelor-of-science-in-architecture-and-inventive-technologies>) · 8 numbered semesters, 128 printed units. The school uses ordinal labels. No seasons were assigned.
 - [Art (BA)\*](<https://www.usc.edu/majors-minors/page/4/>) · [Undated](<https://roski.usc.edu/the-babfa-art-and-bfa-design-degree-program/>). The BA requires three terms of language study in addition to general education.
 - [Arts, Technology and the Business of Innovation (BS)](<https://www.usc.edu/majors-minors/page/4/>) · [Undated](<https://iovine-young.usc.edu/learn/undergraduate/bs-arts-technology-and-the-business-of-innovation>). The 128 units comprise 52 core units, 36 major electives and 40 university requirements.
 - [Biopharmaceutical Sciences (BA)](<https://www.usc.edu/majors-minors/page/7/>) · [Undated](<https://dornsife.usc.edu/overseas-studies/pharmacy-and-pharmaceutical-sciences/>). At most two courses or eight units may count toward specified parts of the major through study abroad.

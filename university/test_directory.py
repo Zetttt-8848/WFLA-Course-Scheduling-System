@@ -114,14 +114,14 @@ def test_new_edition_links_match_metric_and_year_for_all_new_projects():
             assert all(r["period"]=="current" or "sample" not in r["metrics"] for r in note["references"])
 
 
-def test_current_replays_both_earlier_exports_and_binds_115_reviews_by_id():
-    from .directory import v13, previous, RELEASES
+def test_release_14_replays_both_earlier_exports_and_binds_115_reviews_by_id():
+    from .directory import v13, v14, previous, RELEASES
     from .catalogs.pathways.reach14 import decisions
     import pytest
     assert RELEASES["previous"] is RELEASES["reach12"] is previous
-    assert RELEASES["reach13"] is v13 and RELEASES["reach14"] is reach
-    current, older = by_school(), by_school("reach13")
-    assert all(row["directory_version"]==reach.VERSION for row in current.values())
+    assert RELEASES["reach13"] is v13 and RELEASES["reach14"] is v14
+    current, older = by_school("reach14"), by_school("reach13")
+    assert all(row["directory_version"]==v14.VERSION for row in current.values())
     assert all(row["directory_version"]==v13.VERSION for row in older.values())
     assert [sum(row["counts"][m] or 0 for row in older.values()) for m in METRICS]==[4217,3017,1409,1062,607]
     assert [sum(row["counts"][m] or 0 for row in current.values()) for m in METRICS]==[4322,3069,1416,1069,611]
@@ -143,8 +143,8 @@ def test_current_replays_both_earlier_exports_and_binds_115_reviews_by_id():
         sheets({**current,"cmu.edu":older["cmu.edu"]})
 
 
-def test_current_workbook_separates_credits_from_exclusions_and_future_dates():
-    book=sheets(by_school())
+def test_release_14_workbook_separates_credits_from_exclusions_and_future_dates():
+    book=sheets(by_school("reach14"))
     dated, log=book["逐项年版"],book["复核依据"]
     assert len(log)==244 and len(dated)==165
     rows=[dict(zip(dated[0],row,strict=True)) for row in dated[1:]]
@@ -157,3 +157,45 @@ def test_current_workbook_separates_credits_from_exclusions_and_future_dates():
                if r["读取方式"] in {"http_404","index"})
     assert all(r["核对说明"] for r in credit)
     assert all(r["材料学年或日期"] for r in credit)
+
+
+def test_release_15_separates_rechecks_and_ordinal_plans():
+    from .directory import RELEASES, followup, v14
+    assert RELEASES["current"] is RELEASES["reach15"] is RELEASES[reach.VERSION] is reach
+    assert RELEASES["reach14"] is RELEASES[v14.VERSION] is v14
+    current, prior = by_school(), by_school("reach14")
+    assert all(s["directory_version"]==reach.VERSION for s in current.values())
+    assert {k for k in current if current[k]["counts"]!=prior[k]["counts"]}=={"usc.edu"}
+    assert [sum(row["counts"][m] or 0 for row in current.values()) for m in METRICS]==[4323,3070,1416,1069,611]
+    assert all("semester_check" not in p for s in prior.values() for p in s["programs"])
+    totals=Counter()
+    for s in current.values():
+        totals.update(s.get("new_editions",{}))
+    assert [totals[k] for k in ("reviewed","added","followup","newly_linked","semester_checks")]==[115,106,10,1,3]
+    updates={p["id"]:p for s in current.values() for p in s["programs"]
+             if p.get("edition",{}).get("batch")=="reach15"}
+    assert updates.keys()==followup.index().keys()
+    assert all(p["edition"]["review"]==followup.index()[pid]["review"] for pid,p in updates.items())
+    target=updates[followup.usc.PID]
+    assert flags(target)==[True,True,False,False,False]
+    assert target["semester_check"]["fall"]["gap"]["minutes"]==10
+    assert sum(bool(p["urls"]) for p in updates.values())==1
+    assert len([p for p in updates.values() if p["edition"].get("reason")])==9
+
+
+def test_release_15_workbook_preserves_all_observations_and_conditional_permissions():
+    latest=sheets(by_school())
+    prior=sheets(by_school("reach14"))
+    assert "学期学分核对" not in prior and "秋季课号核查" not in prior
+    assert len(latest["逐项年版"])==165 and len(latest["复核依据"])==254
+    traces=latest["复核依据"]
+    assert [r for r in traces if r[3]!="reach15"]==prior["复核依据"]
+    assert len([r for r in traces if r[3]=="reach15" and r[-2]])==1
+    terms=latest["学期学分核对"][1:]
+    assert len(terms)==26 and Counter(r[-2] for r in terms)=={"相符":23,"差异待核":2,"在区间内":1}
+    assert {r[2] for r in terms}=={"BArch","BSAS","BSA+IT"}
+    rows=latest["秋季课号核查"][1:]
+    assert len(rows)==21 and sum(bool(r[6]) for r in rows)==8
+    assert all(r[9:12]==[None,None,None] for r in rows)
+    assert {r[5] for r in rows if r[-1]}=={"ARCH 581","ARCH 521","ARCH 588"}
+    assert all(len(row)==len(tab[0]) for tab in latest.values() for row in tab)

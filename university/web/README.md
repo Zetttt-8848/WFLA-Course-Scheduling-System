@@ -94,18 +94,24 @@ python -m university.web.verify output/research/web/bundle.zip
 
 ### 专业目录与适用学年
 
-工作台与英文离线展示页使用[第十四版目录](../catalogs/pathways/reach14/README.md)。4,332 个项目 ID 中，4,322 个有相关来源，1,416 个有培养样表。保留[第十三版](../catalogs/pathways/reach13/README.md)的 4,217 个关联 ID 和[第十二版](../catalogs/pathways/reach12/README.md)的 4,190 个关联 ID，三版沿用同一分母。以上数值均不能表示学校真实的排课结果。
+工作台与英文离线展示页使用[第十五版目录](../catalogs/pathways/reach15/README.md)。4,332 个招生项目 ID 中，4,323 个有相关资料，1,416 个有按季节列出的培养样表。各版沿用同一分母。[第十四版](../catalogs/pathways/reach14/README.md)、[第十三版](../catalogs/pathways/reach13/README.md)和[第十二版](../catalogs/pathways/reach12/README.md)分别关联 4,322、4,217 和 4,190 个项目。资料关联数量不能表示学校真实的排课结果。
 
-选择 USC，展开「检索目录记录与来源」，搜索 `DANC 485`。舞蹈学位可展开四个年级八个学期的示例课号。这份资料未注明适用年份，不能直接作为当前入学要求。资料超过两份时可用回车或空格展开，再用 Tab 访问。按年份筛选时，同一项目的其他年版仍可查阅。
+选择 USC，展开「检索目录记录与来源」，按「另列学分表」查看[三个建筑学位](../catalogs/pathways/reach15/college.md)。26 个学期中 23 个学分合计与表头相符，1 个在选修区间内，2 个相差 1 学分。学校使用学期序号，未指定秋春。这三份资料单独呈现，不改变按季节统计的培养样表数。
 
-第十四版[复核了此前缺少直接依据的 115 项](../catalogs/pathways/reach14/evidence.md)，105 项补到官方资料。其中 20 项有 2026 秋或 2026–27 年依据，3 项仅有未来项目资料。余下 10 项保留归属待核、仅有索引或本科范围外的具体原因。[第十三版新增的 27 项](../catalogs/pathways/reach13/evidence.md)单独标注。年份筛选限于有逐项复核记录的批次，不能推断早期其他材料的适用年份。
+搜索 `ARCH 588` 可查到[周一只隔十分钟的两个班次](../catalogs/pathways/reach15/fall.md)。2026 秋季班表中，学院样例的 21 个建筑课程号码有 8 个精确匹配。未匹配的号码不能直接判为停开。两个班次是否在同一周授课、跨教室通勤、剩余席位和研究生课号的本科审批均未核实。
+
+搜索 `DANC 485` 可以展开舞蹈学位四个年级八个学期的示例课号。这份资料未注明适用年份，不能直接作为当前入学要求。资料超过两份时可用回车或空格展开，再用 Tab 访问。按年份筛选时，同一项目的其他年版仍可查阅。
+
+[第十四版复核的 115 项](../catalogs/pathways/reach14/evidence.md)中，105 项补到校方资料。[第十五版再核余下 10 项](../catalogs/pathways/reach15/evidence.md)，新增 1 项，共有 106 项关联。其中 21 项有 2026 秋或 2026–27 年依据，3 项仅有未来项目资料。其余 9 项保留待核或排除理由。[第十三版新增的 27 项](../catalogs/pathways/reach13/evidence.md)单独标注。年份筛选限于有逐项复核记录的批次，不能推断早期其他材料的适用年份。
 
 方向检索仅使用[分支目录](../catalogs/pathways/branches/)里能按院校、项目 ID 与 URL 一起核对的标签。同一方向的别名也可搜索。以 Georgia Tech 的 Computer Science (BS) 为例，39 份来源中有 38 个可核标签。检索 `Systems and Architecture & Theory` 会把对应资料移到首位，仍按一个招生项目计数。
 
-在仓库根目录可分别导出两个版本的工作簿和 JSONL。新版「新增年版」表列出 32 条项目与来源配对和 5 项待核原因。旧版保留原有字段和工作表。
+在仓库根目录可分别导出各版工作簿和 JSONL。第十五版的「学期学分核对」含 26 行，「秋季课号核查」含 21 行。旧版保留原有字段和工作表。为兼容旧命令，`previous` 固定指第十二版。
 
 ```console
 python -m university.directory --version current --out output/research/directory-current
+python -m university.directory --version reach14 --out output/research/directory-14
+python -m university.directory --version reach13 --out output/research/directory-13
 python -m university.directory --version previous --out output/research/directory-previous
 ```
 

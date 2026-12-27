@@ -123,9 +123,39 @@ function termLabel(ref){
   if(ref.period==='cohort')return ref.edition.replace('-fall-onward',' 秋起')
   return ref.edition||'未标学年'
 }
+function semesterCheck(plan){
+  if(!plan)return ''
+  const fall=plan.fall
+  const rows=plan.terms.map((x,i)=>{
+    const detail=x.check==='unexplained'?'列项 '+x.minimum+'，差异待核':
+      x.check==='within_range'?'范围 '+x.minimum+'–'+x.maximum:'相符'
+    const url=fall?.examples[i]
+    const sample=url?link(url.url,url.number):''
+    return `<li><span>第${x.year}年 · 第${x.semester}学期</span><b>${x.printed} 学分</b>
+      <span class="${x.check==='equal'?'':'unit-alert'}">${detail}</span>${sample}</li>`
+  }).join('')
+  const n=plan.terms.filter(t=>t.check==='unexplained').length
+  const gap=fall?.gap
+  const example=fall?`<div class="transfer-observation">
+    <strong>培养示例 · 第${gap.year}年 · 第${gap.semester}学期</strong>
+    <p>样表把 ${h(gap.before)} 和 ${h(gap.after)} 列在同一学期，未指定季节。</p>
+    <strong>2026 秋班表 · 周一间隔 ${gap.minutes} 分钟</strong>
+    <p>若两班同一周上课，${h(gap.before)} 在 ${h(gap.end)} 结束，${h(gap.after)} 在 ${h(gap.start)} 开始。
+    教室位置未知，通勤仍待核实。</p>
+    <p>ARCH 588 属研究生号段，本科计分所需的任课教师同意、主修系批准、书面通知与 GPA 条件均未核实。</p>
+    ${link(fall.source,'秋季班表')} · ${link(fall.bands,'课号说明')} · ${link(fall.policy,'手册第 69 页')}</div>
+    <p class="program-note">下表每学期列一个课号示例。另用样表中全部 ${fall.summary.printed_architecture_numbers}
+    个建筑课号核对秋季班表，${fall.summary.with_fall_display} 个精确匹配。</p>`:''
+  return `<details class="program-more unit-review"><summary>学期学分核对 · ${h(plan.edition)}${n?' · '+n+' 期待核':''}</summary>
+    <p class="program-note">${link(plan.source,'校方学分表')} · 表头合计 ${plan.units} 学分。
+    学期序号不推为秋春，也不计入上方培养样表统计。</p>
+    ${example}<ol>${rows}</ol></details>`
+}
 function programSources(p,query){
   if(!p.urls.length){
-    return p.edition?.reason?`<span class="source-gap">${gaps[p.edition.status]||'归属待核'}</span><small>${h(p.edition.reason)}</small>`:
+    const candidate=p.edition?.review
+    const citation=candidate?link(candidate.url,candidate.access==='index'?'候选索引 · 未计入':'候选资料 · 未计入'):''
+    return p.edition?.reason?`<span class="source-gap">${gaps[p.edition.status]||'归属待核'}</span><small>${h(p.edition.reason)}</small>${citation}`:
       p.links[0]===null?'本项尚未核验':'本轮未找到资料'
   }
   const list=p.edition?.references.map(ref=>p.urls.indexOf(ref.url))??p.urls.map((_,i)=>i)
@@ -148,7 +178,7 @@ function programSources(p,query){
     const trace=cells?.length?`<details class="program-more plan-trace"><summary>查看 ${cells.length} 个学期课号</summary>
       <ol>${cells.map(x=>'<li>'+h(x)+'</li>').join('')}</ol></details>`:''
     return `<div class="program-ref">${link(url,name)}<span>${h(label)}</span>
-      ${ref?.observation?`<p class="program-note">${h(ref.observation)}</p>`:''}${trace}</div>`
+      ${ref?.observation&&ref.observation!==p.edition.finding?`<p class="program-note">${h(ref.observation)}</p>`:''}${trace}</div>`
   }
   return list.slice(0,2).map(source).join('')+(list.length>2?
     `<details class="program-more"><summary>另有 ${list.length-2} 份资料</summary>${list.slice(2).map(source).join('')}</details>`:'')
@@ -156,10 +186,11 @@ function programSources(p,query){
 function programList(programs,query=''){
   return table(['招生项目与目录单位','校方来源与支持范围'],programs.map(p=>{
     const units=p.units.length?`<span>${join(p.units,' · ')}</span>`:''
-    const status=p.edition?.scope!=='excluded'&&editionNames[p.edition?.scope]
+    const status=p.semester_check&&p.edition?.scope==='historical_only'?'目录关联仅旧版':
+      p.edition?.scope!=='excluded'&&editionNames[p.edition?.scope]
     const note=p.edition?.finding&&p.urls.length?`<p class="program-note">${h(p.edition.finding)}</p>`:''
     return [`<div class="program-name">${link(p.page,p.name)}${status?badge(status,'amber'):''}</div>${units}${note}
-      <small class="program-id">${h(p.id)}</small>`,programSources(p,query)]
+      <small class="program-id">${h(p.id)}</small>`,programSources(p,query)+semesterCheck(p.semester_check)]
   }),'没有符合条件的目录记录。可清空关键词或切换筛选条件。','limit-table program-rows')
 }
 export function filterPrograms(){
@@ -169,8 +200,11 @@ export function filterPrograms(){
   const period=$('program-period')?.value||'all'
   const programs=view.research.schools[view.school].programs
   const matches=programs.filter(p=>{
-    if(period==='added'&&!(p.edition?.batch==='reach14'&&p.edition.references.length))return false
-    if(period==='reviewed'&&p.edition?.batch!=='reach14')return false
+    const reviewed=['reach14','reach15'].includes(p.edition?.batch)
+    if(period==='added'&&!(reviewed&&p.edition.references.length))return false
+    if(period==='reviewed'&&!reviewed)return false
+    if(period==='followup'&&p.edition?.batch!=='reach15')return false
+    if(period==='ordinal'&&!p.semester_check)return false
     if(period==='prior'&&p.edition?.batch!=='reach13')return false
     if(editionNames[period]&&p.edition?.scope!==period)return false
     if(condition==='absent'&&p.links[0]?.length!==0)return false
@@ -182,7 +216,10 @@ export function filterPrograms(){
       if(period==='current'&&!p.edition.references.some(ref=>ref.period==='current'&&positions.includes(p.urls.indexOf(ref.url))))return false
     }
     const refs=p.edition?.references.flatMap(r=>[r.label,r.edition,termLabel(r),r.section,r.observation,...(r.codes??[])])??[]
-    return [p.id,p.name,p.code,p.degree,p.campus,...p.units,p.edition?.finding,...refs,...(p.source_titles?.flat()??[])]
+    const plan=p.semester_check
+    const courses=plan?.fall?.courses.flatMap(c=>[c.code,c.section])??[]
+    return [p.id,p.name,p.code,p.degree,p.campus,...p.units,p.edition?.finding,...refs,
+      plan?.title,plan?.degree,plan?.edition,...courses,...(p.source_titles?.flat()??[])]
       .join(' ').toLocaleLowerCase().includes(query)
   })
   $('program-count').textContent=fmt(matches.length)+' / '+fmt(programs.length)
@@ -191,21 +228,25 @@ export function filterPrograms(){
 function programPeriods(info){
   if(!info)return ''
   const choices={all:'全部目录记录'}
-  if(info.reviewed)choices.reviewed='本版复核 · '+info.reviewed
-  if(info.added)choices.added='本版新增 · '+info.added
-  if(info.prior_added)choices.prior='上版新增 · '+info.prior_added
+  if(info.semester_checks)choices.ordinal='另列学分表 · '+info.semester_checks
+  if(info.reviewed)choices.reviewed='原缺口清单 · '+info.reviewed
+  if(info.added)choices.added='补有资料 · '+info.added
+  if(info.followup)choices.followup='本次再核 · '+info.followup
+  if(info.prior_added)choices.prior='第十三版新增 · '+info.prior_added
   for(const [key,name] of Object.entries(editionNames))if(info[key])choices[key]=name+' · '+info[key]
   return `<select id="program-period" aria-label="筛选复核批次或资料学年" aria-controls="program-table">${options(choices,'all')}</select>`
 }
 function programAdditions(info){
   if(!info)return ''
-  const title=info.reviewed?`本版复核 ${info.reviewed} 项，新增 ${info.added} 项关联`:'上版逐项核查'
-  const earlier=info.prior_added?'上版另有 '+info.prior_added+' 项关联。':''
+  const title=info.reviewed?`原先缺少资料的 ${info.reviewed} 项中，${info.added} 项已有依据`:'逐项核查'
+  const earlier=info.prior_added?'第十三版另有 '+info.prior_added+' 项关联。':''
+  const check=info.followup?'本次再核 '+info.followup+' 项，补到 '+info.newly_linked+' 项。':''
+  const terms=info.semester_checks?'选「另列学分表」核对三个建筑学位，含一组周一仅隔 10 分钟的秋季班次。':''
   const caution=info.future_only?'未来项目只计资料链接。':''
   const table=Object.entries(editionNames).filter(([k])=>info[k]).map(([k,name])=>
     `<span>${name} <b>${info[k]}</b></span>`).join('')
   return `<div class="program-update"><strong>${title}</strong>${table}
-    <p>${earlier}学年统计仅含近两版逐项核对的记录。${caution}</p></div>`
+    <p>${check}${earlier}学年筛选只针对目录关联，不含单列的学分表。${caution}${terms}</p></div>`
 }
 function directory(p){
   const choices={all:'全部证据状态',absent:'未关联资料',partial:'有关联但未找到样表',uncertain:'有未核项'}

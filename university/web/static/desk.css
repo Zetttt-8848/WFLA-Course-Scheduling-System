@@ -231,6 +231,14 @@ th .link,td .link{line-height:1.55;font-size:13px}
 .program-ref+.program-ref{margin-top:9px}
 .program-rows .program-note{font-size:13px;line-height:1.65;margin:5px 0 0;color:#304f59;overflow-wrap:anywhere}
 .plan-trace ol{padding-left:1.5em;font:12px/1.85 Consolas,monospace;color:#304f59}
+.unit-review ol{list-style:none;padding:0;margin:8px 0;font-size:12px;font-variant-numeric:tabular-nums}
+.unit-review li{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;padding:5px 0;border-bottom:1px solid #d9e6e6}
+.unit-review li>:first-child{min-width:8em}
+.unit-review li b{min-width:4em}
+.unit-review .unit-alert{color:#9e3e0c;font-weight:600}
+.transfer-observation{margin-top:10px;padding:5px 0 5px 12px;border-left:3px solid #ad562e;color:#344c54;font-size:13px}
+.transfer-observation strong{color:#87380a}
+.transfer-observation p{margin:4px 0 8px}
 .program-more,.program-more[open]{padding:0;border:none;border-radius:0;margin-top:6px}
 .program-more summary{padding:6px 0;font-size:13px;color:var(--sea)}
 .source-gap{font-weight:600;color:var(--amber)}
