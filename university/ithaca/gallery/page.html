@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<meta name="theme-color" content="#143e42">
+<title>Who gains a clear schedule? · WFLA Course Scheduling</title>
+<meta name="description" content="Compare anonymous Fall 2019 Cornell enrollment patterns under hypothetical schedules. Follow people who gain or lose a conflict-free arrangement.">
+<link rel="icon" type="image/svg+xml" href="@@MARK@@">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<a class="skip" href="#people">Skip to the comparison</a>
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" class="wordmark"><img width="34" height="34" src="@@MARK@@" alt=""><span><strong>WFLA</strong> Course Scheduling</span></a>
+    <nav aria-label="Study sections">
+      <a href="#people">People</a>
+      <a href="#groups">Registration load</a>
+      <a href="#capacity">Slot limits</a>
+      <a href="#source">Evidence</a>
+    </nav>
+    <a class="outside" href="@@URL@@/showcase/ithaca.md">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+<noscript><p class="wrap">This offline replay needs JavaScript. The <a href="@@URL@@/showcase/ithaca.md">illustrated story on GitHub</a> works without it.</p></noscript>
+<section id="people" class="wrap hero" aria-labelledby="mainTitle">
+  <div class="left">
+    <p class="tag">Cornell · Fall 2019 <span>Simulated times</span></p>
+    <h1 id="mainTitle">Who gets a<br><em>clear schedule?</em></h1>
+    <p class="lede">Keep the same registrations. Compare a schedule that counts every overlapping pair with one that counts each affected person once.</p>
+    <fieldset><legend>Whose classes enter the model?</legend>
+      <div class="toggle" id="scope">
+        <button type="button" data-scope="joint" aria-pressed="true">All levels</button>
+        <button type="button" data-scope="bracket" aria-pressed="false">Undergraduate group</button>
+      </div>
+    </fieldset>
+    <div class="line"><label for="slots">Available time slots</label><output id="budget" for="slots">20</output></div>
+    <div class="slider"><button type="button" id="less" aria-label="Previous tested slot count">−</button>
+      <input id="slots" type="range" min="0" max="9" step="1" value="3" aria-describedby="slotContext">
+      <button type="button" id="more" aria-label="Next tested slot count">+</button>
+    </div>
+    <p class="muted" id="slotContext">Try 10 settings from 8 to 48. Each class takes one slot of equal length.</p>
+  </div>
+  <figure class="flow" aria-labelledby="flowTitle">
+    <div class="line"><h2 id="flowTitle">Who has a clash?</h2>
+      <label class="filter"><span class="sr">Registrations per person</span>
+        <select id="band" aria-controls="strands narrative"><option value="any">All loads</option><option value="1-3">1–3 classes</option><option value="4-5">4–5 classes</option><option value="6-7">6–7 classes</option><option value="8+">8+ classes</option></select>
+      </label>
+    </div>
+    <div class="ends">
+      <div>Pairs first<strong id="prior">759</strong></div>
+      <div aria-hidden="true" class="arrow">⟶</div>
+      <div>People first<strong id="after">746</strong></div>
+    </div>
+    <svg id="strands" role="img" viewBox="0 0 520 166" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="keys">
+      <div><i class="yes"></i>Clash resolved<b id="gained">123</b></div>
+      <div><i class="same"></i>Clash in both<b id="same">636</b></div>
+      <div><i class="no"></i>New clash<b id="lost">110</b></div>
+    </div>
+    <figcaption id="narrative" role="status" aria-atomic="true"></figcaption>
+    <p class="muted" id="always"></p>
+  </figure>
+</section>
+<div class="notice"><div class="wrap"><strong>Historical registrations · Simulated times</strong><span id="scopeText"></span><a href="#source">What is missing?</a></div></div>
+<section class="wrap split" id="groups" aria-labelledby="groupTitle">
+  <div>
+    <p class="kicker">01 / Personal impact</p>
+    <h2 id="groupTitle">Who still has a conflict?</h2>
+    <p>Compare people by the number of classes they registered for. A lab and a lecture can be separate classes. These counts do not measure course difficulty.</p>
+    <p id="groupText" class="quote"></p>
+    <div class="brief">
+      <h3>What if we omit other levels?</h3>
+      <p id="omission"></p>
+      <p class="muted">The comparison follows the same undergraduate-coded group under the people-first rule. Removing other levels also changes the order of the search.</p>
+    </div>
+  </div>
+  <div>
+    <div class="line caption"><h3 id="ratesTitle">Share with a clash</h3><button type="button" id="reset">All loads</button></div>
+    <p class="muted" id="ratesContext"></p>
+    <div id="rateBars" aria-labelledby="ratesTitle"></div>
+    <p id="onSelect" aria-live="polite" class="muted">Select a row to see its gains and losses. Each bar uses the full headcount of that group.</p>
+    <dl class="pairStats">
+      <div><dt>Overlapping pairs before</dt><dd id="pairA"></dd></div>
+      <div><dt>Overlapping pairs after</dt><dd id="pairB"></dd></div>
+    </dl>
+    <p id="pairText" class="muted"></p>
+  </div>
+</section>
+<section id="capacity" aria-labelledby="limitTitle">
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="kicker">02 / A different search</p><h2 id="limitTitle">How few slots could work?</h2></div>
+      <p id="interval"></p>
+    </div>
+    <div class="panel">
+      <div class="line panelTop"><h3 id="probeTitle">Try a slot limit</h3>
+        <div class="toggle small" id="units">
+          <button type="button" data-unit="registrations" aria-pressed="true">Registrations</button>
+          <button type="button" data-unit="classes" aria-pressed="false">Classes</button>
+        </div>
+      </div>
+      <div id="palettes" class="numbers" role="group" aria-labelledby="probeTitle"></div>
+      <div class="result" id="probeSummary" role="status" aria-atomic="true"></div>
+      <div class="bars" id="occupancy" aria-label="Inspect each slot" role="group"></div>
+      <div class="line lower">
+        <div class="stepper" aria-label="Select a slot" role="group">
+          <button type="button" id="previous" aria-label="Previous slot" aria-controls="detail">←</button>
+          <button type="button" id="next" aria-label="Next slot" aria-controls="detail">→</button>
+          <span id="detail" role="status" aria-atomic="true"></span>
+        </div>
+        <span id="barHint">Use arrow keys to inspect another slot.</span>
+      </div>
+      <p id="meaning"></p>
+      <details>
+        <summary>See the counts for every slot</summary>
+        <table><caption id="tableTitle"></caption><thead><tr><th scope="col">Slot</th><th scope="col">Registrations</th><th scope="col">Classes</th></tr></thead>
+        <tbody id="allSlots"></tbody></table>
+      </details>
+    </div>
+    <div class="note"><span aria-hidden="true">↳</span><p id="controlText"></p></div>
+  </div>
+</section>
+<section id="source" class="wrap split" aria-labelledby="sourceTitle">
+  <div>
+    <p class="kicker">03 / Read the evidence</p>
+    <h2 id="sourceTitle">What can these records tell us?</h2>
+    <p>Anonymous enrollments show which classes shared people. The experiment chooses hypothetical time slots. It retains every registration within each selected group.</p>
+    <p>Unmet requests, teaching permissions, actual meeting patterns, room inventory and travel are missing. A clear slot plan cannot establish a campus-wide assignment rate.</p>
+  </div>
+  <div class="sources">
+    <a href="@@URL@@/university/provenance/cornell_enrollment/README.md">Source, coverage and exclusions <span>↗</span></a>
+    <a href="@@URL@@/university/ithaca/RESULTS.md">Compare the first 72 projections <span>↗</span></a>
+    <a href="@@URL@@/university/ithaca/BOUNDS.md">Review the next 28 attempts <span>↗</span></a>
+    <a href="@@URL@@/university/ithaca/audit.py">Independent enrollment checks <span>↗</span></a>
+    <button type="button" id="download">Save the aggregate data <span>↓ JSON</span></button>
+    <p class="muted">This study runs offline. External links open only when selected. The download contains no individual record.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top">Back to top ↑</a><a href="@@URL@@/showcase/README.md">Berkeley · A canceled class ↗</a><a href="@@URL@@/showcase/illinois.md">Illinois · A closed building ↗</a></div></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+@@JS@@
+</script>
+</body>
+</html>

@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 可交互登记研究、四年级换班和工时边界，未完成
+
+远端已核 `104e36280e92c95f7f7506b4724e0772bf58a239`。新增 112 个合成权限条件和 1 行真实局部观察，统一表 85,233 行。历史登记交互图复用旧结果，不叠加新分母。41 校 902 项完整本科需求未取得。
+
+- [Cornell 图文页](showcase/ithaca.md) 和单文件离线查看器覆盖两个群体、10 个时段预算、5 个登记负荷范围，以及后续 26 种时段限制。20 个宽度逐一核两个口径，100 个比较、52 份负荷图、1,486 根柱、键盘、触控及 JSON 下载均通过，无外部请求。复核 `python -m university.ithaca.gallery --check` 和 `node university/ithaca/gallery/browser.cjs output/ithaca-browser`。
+- [Michigan Ross](university/catalogs/pathways/ross_bba/) 4 版公告和 4 个本科年级注册指南。ACC 300 与 BCOM 250 按 9 组、18 对校方关联核查，换班权限与实际空席分别表达。14 项测试通过。
+- [四档授课上限](university/coordination/DUTY-ENVELOPE.md) 112 个反事实预算中，108 个被必要条件排除，4 个在额外 2 班、学期 360 分钟和每周 60 分钟的组合上有已校验的解。该变化未获批，原事件成绩不变。复核 `python -m university.coordination.duty_envelope_study verify`。[本地核验](university/coordination/LOCAL-REVIEW.md)及迁移限制已附。
+
 ## 2026-12-27 · 先调整开学安排能防住多少事故，未完成
 
 已核对远端 `0c8da75a92e392afd89c00b4fdded9a15cc051bf`。统一表增加 224 行，合计 85,120 行。真实全校 41 校 902 项未获完整资料。

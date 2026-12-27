@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-1B27Yeqnu4NpYEOhyBjI0obI6blcM75/4tM38iJE7Gw=' 'sha256-adiRxVdJQsPVtWYFkGNf0eDSbuaahUzCFe0rDcCrZdg='">
+<meta name="theme-color" content="#143e42">
+<title>Who gains a clear schedule? · WFLA Course Scheduling</title>
+<meta name="description" content="Compare anonymous Fall 2019 Cornell enrollment patterns under hypothetical schedules. Follow people who gain or lose a conflict-free arrangement.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMDk1ZDU0Ii8+CjxnIGZpbGw9IiNlNWY3ZWYiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiByeD0iMSIvPjxyZWN0IHg9IjIwIiB5PSI4IiB3aWR0aD0iMTIiIGhlaWdodD0iNSIgcng9IjEiLz48cmVjdCB4PSI4IiB5PSIyMSIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIHJ4PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjE2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNiIgcng9IjEiLz48L2c+CjxyZWN0IHg9IjI4IiB5PSIxNiIgd2lkdGg9IjQiIGhlaWdodD0iOSIgcng9IjEiIGZpbGw9IiNmZmJjN2QiLz4KPC9zdmc+">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --ink:#143e42;--dark:#11373b;--muted:#496467;--paper:#faf9f4;--rule:#cdd7d1;
+  --good:#13775a;--lost:#a94c26;--same:#788b91;--wash:#eff3eb;
+  --serif:Georgia,"Times New Roman",serif;--body:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-family:var(--body);font-size:16px;line-height:1.54;color:var(--ink);background:var(--paper);
+  font-variant-numeric:tabular-nums
+}
+body,figure,h1,h2,h3,p,dl,dd,fieldset{margin:0}
+body{min-width:280px}
+::selection{background:#cfe3d5;color:#11373b}
+.wrap{width:min(1180px,90%);margin-inline:auto}
+a{color:inherit;text-decoration-color:#779798;text-underline-offset:.26em}
+a:hover{color:var(--good);text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;padding:0;background:none}
+input,button,select,a,summary{touch-action:manipulation}
+button:disabled{cursor:default;opacity:.42}
+:focus-visible{outline:3px solid #a7502d;outline-offset:4px}
+.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.skip:focus{position:fixed;left:10px;top:10px;z-index:4;background:white;padding:12px}
+.bar,.wordmark,nav,.line,.tag,.ends,.slider,.notice .wrap,.intro,footer .wrap,.sources a,.sources button{
+  display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+header{border-bottom:1px solid var(--rule)}
+.bar{min-height:76px}
+.bar a,footer a{text-decoration:none}
+.bar a:hover,footer a:hover{text-decoration:underline}
+.wordmark{gap:12px;justify-content:flex-start;font-family:var(--serif);font-size:21px;letter-spacing:-.65px;line-height:1.12}
+nav{gap:clamp(18px,3vw,48px)}
+nav a,.outside,footer a{font-size:14px;font-weight:600}
+.outside span,.sources a span{color:var(--lost);font-size:18px}
+p{max-width:61ch}
+p+p{margin-top:14px}
+p.muted{color:var(--muted);font-size:14px}
+h1,h2,.ends strong,.quote,.result strong,.pairStats dd{
+  font:normal 48px/1.07 var(--serif);letter-spacing:-.038em;text-wrap:balance
+}
+h3,legend,.line label{font:600 16px/1.4 var(--body)}
+h3{font-size:19px}
+.hero,.split{display:grid;grid-template-columns:1fr 1.22fr;gap:clamp(36px,6vw,104px)}
+.hero{padding-block:clamp(42px,5.2vw,86px);align-items:center}
+.hero>*,.split>*{min-width:0}
+.tag,.kicker,dt{font:650 12px/1.34 var(--body);text-transform:uppercase;letter-spacing:.11em;color:var(--good)}
+.tag{justify-content:flex-start;gap:12px}
+.tag span{padding-left:12px;border-left:1px solid var(--muted);color:var(--muted)}
+h1{font-size:clamp(52px,5.65vw,74px);letter-spacing:-.049em;line-height:1.015;margin:16px 0 20px}
+h1 em{color:var(--good);font-weight:400}
+.lede{font-size:clamp(17px,1.42vw,20px);line-height:1.48;max-width:41ch}
+fieldset{border:0;padding:0;margin-block:26px 15px;min-inline-size:0}
+legend{padding:0;margin-bottom:9px}
+.toggle{display:inline-flex;padding:4px;gap:4px;border-radius:12px;background:#e5ece7;min-width:0}
+.toggle button{min-height:41px;padding:7px 18px;font-weight:600;font-size:15px;line-height:1.18;border-radius:8px;flex-shrink:1}
+.toggle button:not([aria-pressed=true]):hover{background:#d2e2da}
+.toggle button[aria-pressed=true]{color:white;background:var(--ink)}
+.left .line,.slider{max-width:392px}
+#budget{font:normal 34px/1.15 var(--serif);letter-spacing:-.04em}
+.slider{margin:3px 0 8px;gap:14px}
+.slider button{width:38px;height:38px;flex:none;border-radius:50%;background:#fff;border:1px solid #97b2a8;font:23px/1 var(--body)}
+.slider button:enabled:hover{background:var(--wash);border-color:var(--good)}
+input[type=range]{display:block;margin:0;flex:1;min-width:0;width:100%;height:30px;cursor:pointer;accent-color:var(--good)}
+#slotContext{max-width:48ch}
+.flow{background:#fff;padding:clamp(24px,3vw,38px);border:1px solid var(--rule);border-radius:20px;box-shadow:0 10px 26px #15312e05,0 3px 6px #15312e06}
+.flow h2{font-size:clamp(26px,2.45vw,35px)}
+.filter{position:relative}
+.filter select{max-width:100%;border-radius:7px;border:1px solid #a3b8b1;background-color:white;padding:8px 26px 8px 11px;font-size:14px;min-height:39px}
+.ends{margin-top:26px;color:var(--muted);font-weight:600;font-size:14px;line-height:1.2}
+.ends div:last-child{text-align:right}
+.ends strong{color:var(--ink);display:block;margin-top:4px;font-size:clamp(40px,4.1vw,58px)}
+.ends .arrow{font:32px/1 var(--serif);color:#78918d}
+#strands{display:block;width:100%;margin:8px 0 18px;overflow:visible}
+.keys,.pairStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 22px}
+.keys{color:var(--muted);font-size:14px;line-height:1.3}
+.keys div{display:grid;grid-template-columns:10px 1fr;grid-template-rows:1fr auto;gap:3px 8px;align-items:start}
+.keys i{display:block;width:10px;height:10px;margin-top:4px;border-radius:2px}
+.yes{background:var(--good)}.no{background:var(--lost)}.same{background:var(--same)}
+.keys b{display:block;font-weight:650;font-size:22px;grid-column:2;color:var(--ink)}
+figcaption{border-top:1px solid var(--rule);padding-top:17px;margin-top:18px;font-size:17px;font-weight:600;line-height:1.42}
+#always{margin-top:5px}
+#onSelect{min-height:44px}
+#reset:disabled{color:var(--muted);opacity:1;text-decoration:none}
+.notice{background:#e6eee7;border-block:1px solid #d2ded6}
+.notice .wrap{padding-block:19px;font-size:14px}
+.notice strong{font-weight:650}
+.notice span{flex:1;text-align:center}
+.notice a{white-space:nowrap}
+.split,#capacity{padding-block:clamp(62px,7vw,108px)}
+.kicker{margin-bottom:18px}
+h2{font-size:clamp(37px,3.65vw,51px)}
+h2+p{margin-top:20px}
+.split>div>p:not(.muted,.kicker,.quote){font-size:17px}
+.quote{font-size:clamp(25px,2.24vw,32px);line-height:1.2;letter-spacing:-.02em;margin-top:27px;color:var(--good)}
+.brief{border-top:1px solid var(--rule);margin-top:34px;padding-top:21px}
+.brief h3+p{margin-top:8px}
+.caption{margin:6px 0 4px}
+#reset{font-size:14px;color:var(--good);font-weight:650;text-decoration:underline;text-underline-offset:4px;padding:8px 4px}
+#rateBars{margin:14px 0 8px;display:grid;gap:6px}
+.rate{display:block;text-align:left;border:1px solid transparent;border-bottom-color:var(--rule);padding:12px 13px 14px}
+.rate:first-child{border-top-color:var(--rule)}
+.rate:hover{background:#eef3ed}
+.rate[aria-pressed=true]{background:#e0eee5;border:1px solid #407768;border-radius:9px}
+.rate .name{font-size:16px;font-weight:600}
+.rate .score{font-size:14px;line-height:1.24;text-align:right;color:#2e5657}
+.rate .score b{display:inline-block;min-width:69px;font-size:17px;color:var(--ink)}
+.track{display:block;height:8px;border-radius:3px;background:#e1e8e4;box-shadow:inset 0 0 0 1px #193f4209;overflow:hidden;margin-top:8px}
+.rate[aria-pressed=true] .track{background:#c7d8ce}
+.track i{display:block;background:var(--good);height:100%}
+.pairStats{grid-template-columns:1fr 1fr;margin:26px 0 9px;gap:16px}
+.pairStats dt{letter-spacing:.055em}
+.pairStats dd{font-size:36px;margin-top:6px}
+#capacity{background:var(--dark);color:#f6f7ed}
+#capacity .kicker{color:#b1d7bb}
+.intro{align-items:end;margin-bottom:36px}
+.intro p:not(.kicker){max-width:48ch;font-size:17px}
+.panel{background:var(--paper);color:var(--ink);padding:clamp(24px,3vw,42px);border-radius:18px}
+.small button{min-height:35px;padding:6px 14px;font-size:14px}
+.numbers{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:7px;margin:16px 0 30px}
+.numbers button{font-size:17px;line-height:1.27;font-weight:650;border:1px solid #b2bfb6;background:white;padding:9px 0;border-radius:7px}
+.numbers button:hover{border-color:var(--good)}
+.numbers button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.result{line-height:1.5;font-size:17px}
+.result strong{font-size:clamp(25px,2.3vw,36px);display:block;line-height:1.22;margin-bottom:6px}
+.bars{display:flex;align-items:stretch;height:clamp(130px,14.5vw,174px);gap:clamp(1px,.49vw,6px);margin:25px 0 8px;border-bottom:1px solid #8aa399}
+.bars button{background:none;position:relative;flex:1;min-width:0;touch-action:manipulation;border-radius:3px 3px 0 0}
+.bars i{display:block;position:absolute;inset:auto 0 0 0;background:#7baca2;border-radius:3px 3px 0 0}
+.bars button:hover i{background:#428676}
+.bars button[aria-pressed=true] i{background:var(--ink)}
+.bars button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -2px 0;height:4px;background:var(--lost)}
+.lower{font-size:14px;padding-top:7px;align-items:center;flex-wrap:wrap}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{border:1px solid #97b2a8;border-radius:50%;font-size:19px;width:38px;height:38px;flex:none}
+.stepper button:enabled:hover{background:#dfefe6;border-color:var(--good)}
+.stepper #detail{padding-left:6px}
+#detail{font-weight:650}
+#barHint{color:var(--muted);text-align:right}
+#meaning{font-size:16px;max-width:82ch;border-top:1px solid var(--rule);margin-top:19px;padding-top:17px}
+details{margin-top:18px}
+summary{font-weight:650;cursor:pointer;width:fit-content;color:var(--good)}
+table{border-collapse:collapse;max-width:740px;width:100%;text-align:right}
+caption{text-align:left;color:var(--muted);padding:16px 0 8px}
+th,td{padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+tr>:first-child{text-align:left}
+.note{display:flex;align-items:baseline;gap:12px;margin-top:24px}
+.note span{font-size:24px;color:#a3d2b5}
+.note p{max-width:86ch}
+.sources{border-top:1px solid var(--rule)}
+.sources a,.sources button{width:100%;padding:17px 0;border-bottom:1px solid var(--rule);text-align:left;text-decoration:none;font-size:17px;font-weight:600}
+.sources a:hover,.sources button:hover{color:var(--good);text-decoration:underline;text-underline-offset:3px}
+.sources button span{color:var(--good);font-size:14px;white-space:nowrap}
+.sources p{margin-top:17px}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{padding-block:24px;flex-wrap:wrap}
+footer a:first-child{margin-right:auto}
+@media(max-width:1060px){
+  .hero,.split{gap:4vw}
+  .keys{gap:10px}
+  .intro p:not(.kicker){max-width:39ch}
+  .notice .wrap{text-align:left;display:grid;grid-template-columns:1fr auto;row-gap:4px}
+  .notice span{text-align:left;grid-column:1}
+  .notice a{grid-column:2;grid-row:1/3}
+  .toggle button{padding-inline:14px}
+}
+@media(max-width:900px){
+  nav{display:none}
+  .wrap{width:min(700px,89%)}
+  .hero,.split{grid-template-columns:1fr;gap:34px}
+  .hero{padding-bottom:36px}
+  h1{font-size:clamp(54px,8vw,67px)}
+  .lede{max-width:55ch}
+  .left .line,.slider,#slotContext{max-width:510px}
+  .flow{padding:clamp(20px,4vw,36px)}
+  .flow h2{font-size:32px}
+  .ends strong{font-size:50px}
+  .keys{gap:16px}
+  .keys b{font-size:25px}
+  .intro{display:block;margin-bottom:25px}
+  .intro p:not(.kicker){margin-top:13px;max-width:60ch}
+  .numbers{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .split,#capacity{padding-block:54px}
+  footer .wrap{justify-content:flex-start}
+  footer a:first-child{width:100%}
+}
+@media(max-width:570px){
+  .wrap{width:90%}
+  .bar{min-height:64px;gap:5px}
+  .wordmark{gap:7px;font-size:17px;letter-spacing:-.4px}
+  .wordmark img{width:28px;height:28px}
+  .outside,.outside span{font-size:13px;white-space:nowrap}
+  .hero{gap:25px;padding-block:36px 25px}
+  h1{font-size:clamp(42px,11.62vw,56px);margin:14px 0 16px}
+  .tag,.kicker,dt{font-size:11px}
+  .lede{font-size:16px}
+  fieldset{margin:22px 0 12px}
+  .toggle{width:100%}
+  .toggle button{padding:8px 11px;font-size:14px;flex:auto}
+  .slider button{width:40px;height:40px}
+  p.muted{font-size:13px}
+  .flow,.panel{border-radius:14px;padding:19px 16px}
+  .flow .line,.panelTop{flex-wrap:wrap;gap:11px}
+  .flow h2{font-size:25px}
+  .filter select{min-height:36px;font-size:13px;padding:7px}
+  .ends{margin-top:18px;gap:8px;font-size:13px}
+  .ends strong{font-size:39px}
+  .ends .arrow{font-size:26px}
+  #strands{margin:6px 0 14px}
+  .keys{font-size:13px;grid-template-columns:1fr;gap:4px}
+  .keys div{display:flex;align-items:center;gap:7px}
+  .keys i{margin:0}
+  .keys b{margin-left:auto;font-size:17px}
+  figcaption{font-size:16px;margin-top:14px;padding-top:13px}
+  .notice .wrap{display:flex;align-items:flex-start;flex-direction:column;gap:6px}
+  h2{font-size:clamp(31px,8vw,38px)}
+  .split,#capacity{padding-block:42px}
+  .split>div>p:not(.muted,.kicker,.quote),.intro p:not(.kicker),.result{font-size:16px}
+  .rate{padding-inline:7px}
+  .rate .line{gap:7px;flex-wrap:wrap}
+  .rate .name{font-size:15px}
+  .rate .score{font-size:13px}
+  .rate .score b{min-width:57px;font-size:15px}
+  .pairStats dd{font-size:31px}
+  .numbers{gap:5px;margin:13px 0 22px}
+  .numbers button{font-size:14px;padding:10px 0}
+  .result strong{font-size:24px}
+  .bars{gap:1px}
+  .bars button,.bars i{border-radius:0}
+  .lower{display:block}
+  #barHint{display:block;text-align:left;font-size:13px;margin-top:4px}
+  .sources a,.sources button{font-size:16px}
+  .note{font-size:15px}
+  .note span{display:none}
+  table{font-size:14px}
+  td,th{padding-right:4px}
+  footer .wrap{flex-direction:column;gap:12px;align-items:flex-start}
+}
+@media(max-width:360px){
+  .tag{font-size:10px;gap:6px;letter-spacing:.082em}
+  .tag span{padding-left:6px}
+  .wordmark{max-width:176px;line-height:1}
+  .wordmark strong{display:block}
+  .toggle button{padding-inline:6px}
+  .flow .line{display:block}
+  .filter select{margin-top:10px}
+  .numbers{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rate .name{width:100%}
+}
+@media print{
+  .wrap{width:100%;max-width:none}
+  .slider,.bar a.outside,nav,#download,footer,.skip,#barHint{display:none}
+  .flow,.brief,.panel,figure,.pairStats{break-inside:avoid}
+  .hero,.split,#capacity{padding-block:16px}
+  h1{font-size:42px}
+  *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#people">Skip to the comparison</a>
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" class="wordmark"><img width="34" height="34" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMDk1ZDU0Ii8+CjxnIGZpbGw9IiNlNWY3ZWYiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiByeD0iMSIvPjxyZWN0IHg9IjIwIiB5PSI4IiB3aWR0aD0iMTIiIGhlaWdodD0iNSIgcng9IjEiLz48cmVjdCB4PSI4IiB5PSIyMSIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIHJ4PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjE2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNiIgcng9IjEiLz48L2c+CjxyZWN0IHg9IjI4IiB5PSIxNiIgd2lkdGg9IjQiIGhlaWdodD0iOSIgcng9IjEiIGZpbGw9IiNmZmJjN2QiLz4KPC9zdmc+" alt=""><span><strong>WFLA</strong> Course Scheduling</span></a>
+    <nav aria-label="Study sections">
+      <a href="#people">People</a>
+      <a href="#groups">Registration load</a>
+      <a href="#capacity">Slot limits</a>
+      <a href="#source">Evidence</a>
+    </nav>
+    <a class="outside" href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/showcase/ithaca.md">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+<noscript><p class="wrap">This offline replay needs JavaScript. The <a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/showcase/ithaca.md">illustrated story on GitHub</a> works without it.</p></noscript>
+<section id="people" class="wrap hero" aria-labelledby="mainTitle">
+  <div class="left">
+    <p class="tag">Cornell · Fall 2019 <span>Simulated times</span></p>
+    <h1 id="mainTitle">Who gets a<br><em>clear schedule?</em></h1>
+    <p class="lede">Keep the same registrations. Compare a schedule that counts every overlapping pair with one that counts each affected person once.</p>
+    <fieldset><legend>Whose classes enter the model?</legend>
+      <div class="toggle" id="scope">
+        <button type="button" data-scope="joint" aria-pressed="true">All levels</button>
+        <button type="button" data-scope="bracket" aria-pressed="false">Undergraduate group</button>
+      </div>
+    </fieldset>
+    <div class="line"><label for="slots">Available time slots</label><output id="budget" for="slots">20</output></div>
+    <div class="slider"><button type="button" id="less" aria-label="Previous tested slot count">−</button>
+      <input id="slots" type="range" min="0" max="9" step="1" value="3" aria-describedby="slotContext">
+      <button type="button" id="more" aria-label="Next tested slot count">+</button>
+    </div>
+    <p class="muted" id="slotContext">Try 10 settings from 8 to 48. Each class takes one slot of equal length.</p>
+  </div>
+  <figure class="flow" aria-labelledby="flowTitle">
+    <div class="line"><h2 id="flowTitle">Who has a clash?</h2>
+      <label class="filter"><span class="sr">Registrations per person</span>
+        <select id="band" aria-controls="strands narrative"><option value="any">All loads</option><option value="1-3">1–3 classes</option><option value="4-5">4–5 classes</option><option value="6-7">6–7 classes</option><option value="8+">8+ classes</option></select>
+      </label>
+    </div>
+    <div class="ends">
+      <div>Pairs first<strong id="prior">759</strong></div>
+      <div aria-hidden="true" class="arrow">⟶</div>
+      <div>People first<strong id="after">746</strong></div>
+    </div>
+    <svg id="strands" role="img" viewBox="0 0 520 166" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="keys">
+      <div><i class="yes"></i>Clash resolved<b id="gained">123</b></div>
+      <div><i class="same"></i>Clash in both<b id="same">636</b></div>
+      <div><i class="no"></i>New clash<b id="lost">110</b></div>
+    </div>
+    <figcaption id="narrative" role="status" aria-atomic="true"></figcaption>
+    <p class="muted" id="always"></p>
+  </figure>
+</section>
+<div class="notice"><div class="wrap"><strong>Historical registrations · Simulated times</strong><span id="scopeText"></span><a href="#source">What is missing?</a></div></div>
+<section class="wrap split" id="groups" aria-labelledby="groupTitle">
+  <div>
+    <p class="kicker">01 / Personal impact</p>
+    <h2 id="groupTitle">Who still has a conflict?</h2>
+    <p>Compare people by the number of classes they registered for. A lab and a lecture can be separate classes. These counts do not measure course difficulty.</p>
+    <p id="groupText" class="quote"></p>
+    <div class="brief">
+      <h3>What if we omit other levels?</h3>
+      <p id="omission"></p>
+      <p class="muted">The comparison follows the same undergraduate-coded group under the people-first rule. Removing other levels also changes the order of the search.</p>
+    </div>
+  </div>
+  <div>
+    <div class="line caption"><h3 id="ratesTitle">Share with a clash</h3><button type="button" id="reset">All loads</button></div>
+    <p class="muted" id="ratesContext"></p>
+    <div id="rateBars" aria-labelledby="ratesTitle"></div>
+    <p id="onSelect" aria-live="polite" class="muted">Select a row to see its gains and losses. Each bar uses the full headcount of that group.</p>
+    <dl class="pairStats">
+      <div><dt>Overlapping pairs before</dt><dd id="pairA"></dd></div>
+      <div><dt>Overlapping pairs after</dt><dd id="pairB"></dd></div>
+    </dl>
+    <p id="pairText" class="muted"></p>
+  </div>
+</section>
+<section id="capacity" aria-labelledby="limitTitle">
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="kicker">02 / A different search</p><h2 id="limitTitle">How few slots could work?</h2></div>
+      <p id="interval"></p>
+    </div>
+    <div class="panel">
+      <div class="line panelTop"><h3 id="probeTitle">Try a slot limit</h3>
+        <div class="toggle small" id="units">
+          <button type="button" data-unit="registrations" aria-pressed="true">Registrations</button>
+          <button type="button" data-unit="classes" aria-pressed="false">Classes</button>
+        </div>
+      </div>
+      <div id="palettes" class="numbers" role="group" aria-labelledby="probeTitle"></div>
+      <div class="result" id="probeSummary" role="status" aria-atomic="true"></div>
+      <div class="bars" id="occupancy" aria-label="Inspect each slot" role="group"></div>
+      <div class="line lower">
+        <div class="stepper" aria-label="Select a slot" role="group">
+          <button type="button" id="previous" aria-label="Previous slot" aria-controls="detail">←</button>
+          <button type="button" id="next" aria-label="Next slot" aria-controls="detail">→</button>
+          <span id="detail" role="status" aria-atomic="true"></span>
+        </div>
+        <span id="barHint">Use arrow keys to inspect another slot.</span>
+      </div>
+      <p id="meaning"></p>
+      <details>
+        <summary>See the counts for every slot</summary>
+        <table><caption id="tableTitle"></caption><thead><tr><th scope="col">Slot</th><th scope="col">Registrations</th><th scope="col">Classes</th></tr></thead>
+        <tbody id="allSlots"></tbody></table>
+      </details>
+    </div>
+    <div class="note"><span aria-hidden="true">↳</span><p id="controlText"></p></div>
+  </div>
+</section>
+<section id="source" class="wrap split" aria-labelledby="sourceTitle">
+  <div>
+    <p class="kicker">03 / Read the evidence</p>
+    <h2 id="sourceTitle">What can these records tell us?</h2>
+    <p>Anonymous enrollments show which classes shared people. The experiment chooses hypothetical time slots. It retains every registration within each selected group.</p>
+    <p>Unmet requests, teaching permissions, actual meeting patterns, room inventory and travel are missing. A clear slot plan cannot establish a campus-wide assignment rate.</p>
+  </div>
+  <div class="sources">
+    <a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/provenance/cornell_enrollment/README.md">Source, coverage and exclusions <span>↗</span></a>
+    <a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/ithaca/RESULTS.md">Compare the first 72 projections <span>↗</span></a>
+    <a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/ithaca/BOUNDS.md">Review the next 28 attempts <span>↗</span></a>
+    <a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/ithaca/audit.py">Independent enrollment checks <span>↗</span></a>
+    <button type="button" id="download">Save the aggregate data <span>↓ JSON</span></button>
+    <p class="muted">This study runs offline. External links open only when selected. The download contains no individual record.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top">Back to top ↑</a><a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/showcase/README.md">Berkeley · A canceled class ↗</a><a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/showcase/illinois.md">Illinois · A closed building ↗</a></div></footer>
+<script type="application/json" id="data">{"schema":"enrollment-comparisons-1","evidence_type":"public_simulation","N":null,"K":null,"hard_violations":null,"pass_95":null,"provenance":{"first":"6a3bf271a023920068d37a7658d89b9583e6a9a4b87b1835567a8d1356bd0ed5","comparison":"d901750ac8eaf8780f855a1e488df86c93e9bdeb5e5b302c777fda24927720ff","second":"bdc7bc4f8147387a408ce64f7098d0c29627c2cd30e608abb81f69cb2fa7f0b7"},"budgets":[8,12,16,20,24,28,32,36,40,48],"groups":["any","1-3","4-5","6-7","8+"],"graphs":{"joint":{"population":{"people":22051,"classes":6072,"registrations":118314,"edges":152811,"singletons":114448,"weighted":293101,"largest_basket":21,"levels":{"0":14811,"1":7240}},"paired":{"8":{"any":{"people":22051,"prior":9873,"after":9150,"gained":1955,"lost":1232,"pairs":[14417,15748]},"1-3":{"people":2364,"prior":77,"after":63,"gained":27,"lost":13,"pairs":[79,67]},"4-5":{"people":9784,"prior":3042,"after":2721,"gained":796,"lost":475,"pairs":[3389,3326]},"6-7":{"people":8054,"prior":5037,"after":4694,"gained":1039,"lost":696,"pairs":[6724,7520]},"8+":{"people":1849,"prior":1717,"after":1672,"gained":93,"lost":48,"pairs":[4225,4835]}},"12":{"any":{"people":22051,"prior":4053,"after":3912,"gained":828,"lost":687,"pairs":[4875,5212]},"1-3":{"people":2364,"prior":26,"after":23,"gained":5,"lost":2,"pairs":[26,23]},"4-5":{"people":9784,"prior":1011,"after":1004,"gained":204,"lost":197,"pairs":[1060,1073]},"6-7":{"people":8054,"prior":2051,"after":1951,"gained":460,"lost":360,"pairs":[2284,2335]},"8+":{"people":1849,"prior":965,"after":934,"gained":159,"lost":128,"pairs":[1505,1781]}},"16":{"any":{"people":22051,"prior":1809,"after":1780,"gained":274,"lost":245,"pairs":[2023,2135]},"1-3":{"people":2364,"prior":1,"after":1,"gained":0,"lost":0,"pairs":[1,1]},"4-5":{"people":9784,"prior":400,"after":406,"gained":47,"lost":53,"pairs":[411,421]},"6-7":{"people":8054,"prior":922,"after":895,"gained":151,"lost":124,"pairs":[972,986]},"8+":{"people":1849,"prior":486,"after":478,"gained":76,"lost":68,"pairs":[639,727]}},"20":{"any":{"people":22051,"prior":759,"after":746,"gained":123,"lost":110,"pairs":[820,838]},"1-3":{"people":2364,"prior":5,"after":6,"gained":0,"lost":1,"pairs":[5,6]},"4-5":{"people":9784,"prior":186,"after":183,"gained":25,"lost":22,"pairs":[187,185]},"6-7":{"people":8054,"prior":335,"after":333,"gained":46,"lost":44,"pairs":[345,349]},"8+":{"people":1849,"prior":233,"after":224,"gained":52,"lost":43,"pairs":[283,298]}},"24":{"any":{"people":22051,"prior":347,"after":340,"gained":40,"lost":33,"pairs":[373,378]},"1-3":{"people":2364,"prior":1,"after":1,"gained":0,"lost":0,"pairs":[1,1]},"4-5":{"people":9784,"prior":81,"after":78,"gained":7,"lost":4,"pairs":[82,79]},"6-7":{"people":8054,"prior":148,"after":149,"gained":12,"lost":13,"pairs":[152,158]},"8+":{"people":1849,"prior":117,"after":112,"gained":21,"lost":16,"pairs":[138,140]}},"28":{"any":{"people":22051,"prior":119,"after":119,"gained":9,"lost":9,"pairs":[127,131]},"1-3":{"people":2364,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":9784,"prior":24,"after":24,"gained":1,"lost":1,"pairs":[24,24]},"6-7":{"people":8054,"prior":51,"after":51,"gained":2,"lost":2,"pairs":[51,51]},"8+":{"people":1849,"prior":44,"after":44,"gained":6,"lost":6,"pairs":[52,56]}},"32":{"any":{"people":22051,"prior":32,"after":32,"gained":0,"lost":0,"pairs":[32,32]},"1-3":{"people":2364,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":9784,"prior":8,"after":8,"gained":0,"lost":0,"pairs":[8,8]},"6-7":{"people":8054,"prior":10,"after":10,"gained":0,"lost":0,"pairs":[10,10]},"8+":{"people":1849,"prior":14,"after":14,"gained":0,"lost":0,"pairs":[14,14]}},"36":{"any":{"people":22051,"prior":15,"after":15,"gained":0,"lost":0,"pairs":[16,16]},"1-3":{"people":2364,"prior":1,"after":1,"gained":0,"lost":0,"pairs":[1,1]},"4-5":{"people":9784,"prior":3,"after":3,"gained":0,"lost":0,"pairs":[3,3]},"6-7":{"people":8054,"prior":3,"after":3,"gained":0,"lost":0,"pairs":[3,3]},"8+":{"people":1849,"prior":8,"after":8,"gained":0,"lost":0,"pairs":[9,9]}},"40":{"any":{"people":22051,"prior":1,"after":1,"gained":0,"lost":0,"pairs":[1,1]},"1-3":{"people":2364,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":9784,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"6-7":{"people":8054,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"8+":{"people":1849,"prior":1,"after":1,"gained":0,"lost":0,"pairs":[1,1]}},"48":{"any":{"people":22051,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"1-3":{"people":2364,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":9784,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"6-7":{"people":8054,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"8+":{"people":1849,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]}}},"probes":[{"slots":24,"occupied":24,"people":118,"clear":false,"edges":27,"before":204,"gained":141,"lost":55,"initialEdges":63,"stop":"moves","steps":50000,"peak":4959,"unbalanced":4959,"peakFloor":4930,"even":false,"registrations":[4928,4929,4930,4928,4928,4928,4928,4928,4928,4928,4928,4928,4928,4928,4929,4959,4930,4928,4931,4929,4928,4930,4927,4928],"classes":[231,218,265,287,282,288,245,257,256,293,230,261,262,224,311,95,307,282,333,246,160,221,246,272],"ms":31329},{"slots":25,"occupied":25,"people":117,"clear":false,"edges":14,"before":228,"gained":163,"lost":52,"initialEdges":64,"stop":"moves","steps":50000,"peak":4736,"unbalanced":4736,"peakFloor":4733,"even":false,"registrations":[4735,4732,4732,4732,4732,4732,4733,4732,4732,4734,4731,4732,4736,4736,4731,4732,4735,4731,4733,4731,4732,4735,4731,4731,4731],"classes":[247,210,226,221,219,285,208,248,293,283,263,203,249,240,237,254,254,282,227,229,221,212,272,250,239],"ms":22778},{"slots":26,"occupied":26,"people":69,"clear":false,"edges":9,"before":137,"gained":111,"lost":43,"initialEdges":62,"stop":"moves","steps":50000,"peak":4568,"unbalanced":4568,"peakFloor":4551,"even":false,"registrations":[4555,4551,4548,4558,4550,4554,4549,4548,4548,4547,4552,4553,4547,4547,4568,4547,4550,4558,4547,4552,4547,4547,4547,4550,4547,4547],"classes":[248,295,237,194,207,210,245,229,269,233,237,241,225,244,167,183,270,214,248,247,209,256,234,242,241,247],"ms":17478},{"slots":27,"occupied":27,"people":17,"clear":false,"edges":10,"before":168,"gained":154,"lost":3,"initialEdges":64,"stop":"moves","steps":50000,"peak":4396,"unbalanced":4396,"peakFloor":4382,"even":false,"registrations":[4388,4396,4380,4380,4380,4380,4380,4380,4380,4387,4380,4392,4384,4380,4380,4381,4380,4380,4380,4380,4380,4380,4379,4383,4385,4379,4380],"classes":[243,235,170,218,248,203,259,262,275,240,234,182,189,265,218,191,236,227,200,185,206,227,242,232,266,181,238],"ms":16921},{"slots":28,"occupied":28,"people":48,"clear":false,"edges":5,"before":118,"gained":98,"lost":28,"initialEdges":37,"stop":"moves","steps":50000,"peak":4252,"unbalanced":4252,"peakFloor":4226,"even":false,"registrations":[4233,4228,4249,4226,4222,4227,4222,4222,4222,4233,4221,4221,4223,4222,4221,4221,4221,4221,4221,4231,4221,4221,4221,4221,4228,4221,4222,4252],"classes":[218,203,229,189,218,216,234,231,189,191,224,212,215,199,208,232,191,227,270,232,234,212,177,229,199,243,195,255],"ms":11620},{"slots":29,"occupied":29,"people":8,"clear":false,"edges":2,"before":102,"gained":102,"lost":8,"initialEdges":30,"stop":"moves","steps":50000,"peak":4105,"unbalanced":4105,"peakFloor":4080,"even":false,"registrations":[4077,4078,4077,4077,4077,4078,4078,4077,4077,4077,4077,4090,4084,4077,4077,4105,4077,4090,4081,4077,4077,4077,4078,4077,4077,4085,4077,4082,4076],"classes":[210,192,212,268,234,219,187,210,226,199,234,233,173,237,189,202,205,69,194,182,230,216,210,258,232,213,262,213,163],"ms":8953},{"slots":30,"occupied":30,"people":7,"clear":false,"edges":1,"before":65,"gained":61,"lost":3,"initialEdges":17,"stop":"moves","steps":50000,"peak":3974,"unbalanced":3974,"peakFloor":3944,"even":false,"registrations":[3941,3941,3974,3965,3941,3941,3942,3941,3941,3941,3941,3947,3941,3943,3941,3949,3941,3941,3950,3941,3941,3942,3941,3944,3941,3941,3941,3940,3940,3940],"classes":[221,178,179,236,169,206,250,227,198,186,214,188,169,203,240,174,207,217,194,226,232,188,192,226,177,195,168,198,216,198],"ms":8010},{"slots":31,"occupied":31,"people":0,"clear":true,"edges":0,"before":8,"gained":8,"lost":0,"initialEdges":4,"stop":"clear","steps":867,"peak":3817,"unbalanced":3861,"peakFloor":3817,"even":true,"registrations":[3817,3817,3817,3817,3817,3817,3817,3817,3817,3817,3816,3816,3816,3816,3816,3816,3816,3816,3816,3817,3817,3817,3817,3817,3816,3816,3817,3816,3817,3817,3816],"classes":[206,194,185,203,202,179,206,198,206,216,199,208,179,229,202,191,190,201,185,191,233,173,207,177,171,199,187,181,198,183,193],"ms":1750},{"slots":32,"occupied":32,"people":0,"clear":true,"edges":0,"before":22,"gained":22,"lost":0,"initialEdges":5,"stop":"clear","steps":686,"peak":3698,"unbalanced":3740,"peakFloor":3698,"even":true,"registrations":[3697,3697,3698,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3698,3698,3698,3698,3698,3697,3698,3698,3697,3697,3698,3697,3697,3698,3697],"classes":[186,169,176,209,201,187,206,158,177,210,161,196,168,202,200,192,187,193,187,219,163,212,176,225,163,183,182,192,176,210,205,201],"ms":1903},{"slots":33,"occupied":33,"people":0,"clear":true,"edges":0,"before":37,"gained":37,"lost":0,"initialEdges":10,"stop":"clear","steps":1059,"peak":3586,"unbalanced":3612,"peakFloor":3586,"even":true,"registrations":[3586,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3586,3586,3586,3585,3585,3585,3585,3586,3585,3586,3586,3585,3586,3585,3586],"classes":[178,229,166,172,174,185,183,200,179,181,179,151,155,218,139,186,171,213,210,163,173,205,187,231,189,198,183,182,188,190,160,163,191],"ms":1952},{"slots":36,"occupied":36,"people":0,"clear":true,"edges":0,"before":0,"gained":0,"lost":0,"initialEdges":0,"stop":"clear","steps":0,"peak":3287,"unbalanced":3337,"peakFloor":3287,"even":true,"registrations":[3287,3287,3287,3287,3287,3287,3286,3286,3286,3286,3286,3286,3286,3286,3286,3286,3287,3287,3287,3286,3287,3287,3286,3287,3286,3287,3286,3287,3286,3287,3287,3287,3286,3287,3286,3286],"classes":[156,140,165,191,193,156,170,149,158,153,173,185,148,156,140,194,185,160,149,183,176,168,165,173,159,175,186,173,175,167,191,207,181,186,159,127],"ms":1645},{"slots":40,"occupied":40,"people":0,"clear":true,"edges":0,"before":0,"gained":0,"lost":0,"initialEdges":0,"stop":"clear","steps":0,"peak":2958,"unbalanced":2980,"peakFloor":2958,"even":true,"registrations":[2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2957,2958,2958,2957,2958,2957,2957,2958,2958,2958,2957,2957],"classes":[162,158,160,152,153,145,150,156,151,156,133,153,150,140,155,157,134,154,182,165,138,146,165,152,154,145,148,168,164,156,160,137,127,151,147,154,149,150,123,172],"ms":1626},{"slots":48,"occupied":48,"people":0,"clear":true,"edges":0,"before":0,"gained":0,"lost":0,"initialEdges":0,"stop":"clear","steps":0,"peak":2465,"unbalanced":2494,"peakFloor":2465,"even":true,"registrations":[2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2464,2465,2465,2464,2464,2464,2464,2465,2465,2464,2465],"classes":[116,125,109,134,127,116,145,126,133,123,132,127,140,127,101,110,114,141,153,115,134,149,138,142,128,129,131,136,110,121,113,139,119,121,154,159,125,132,129,111,108,90,114,141,135,110,115,125],"ms":2197}],"lower":24,"upper":31},"bracket":{"population":{"people":14811,"classes":4209,"registrations":83024,"edges":120573,"singletons":94409,"weighted":201409,"largest_basket":12,"levels":{"0":14811}},"paired":{"8":{"any":{"people":14811,"prior":7343,"after":6854,"gained":1530,"lost":1041,"pairs":[9500,10454]},"1-3":{"people":206,"prior":14,"after":13,"gained":5,"lost":4,"pairs":[14,13]},"4-5":{"people":7082,"prior":2393,"after":2213,"gained":602,"lost":422,"pairs":[2638,2657]},"6-7":{"people":6683,"prior":4161,"after":3885,"gained":864,"lost":588,"pairs":[5425,6008]},"8+":{"people":840,"prior":775,"after":743,"gained":59,"lost":27,"pairs":[1423,1776]}},"12":{"any":{"people":14811,"prior":2974,"after":2880,"gained":576,"lost":482,"pairs":[3297,3473]},"1-3":{"people":206,"prior":9,"after":8,"gained":2,"lost":1,"pairs":[9,8]},"4-5":{"people":7082,"prior":854,"after":839,"gained":158,"lost":143,"pairs":[888,905]},"6-7":{"people":6683,"prior":1696,"after":1638,"gained":340,"lost":282,"pairs":[1870,1968]},"8+":{"people":840,"prior":415,"after":395,"gained":76,"lost":56,"pairs":[530,592]}},"16":{"any":{"people":14811,"prior":1352,"after":1317,"gained":166,"lost":131,"pairs":[1430,1453]},"1-3":{"people":206,"prior":2,"after":2,"gained":0,"lost":0,"pairs":[2,2]},"4-5":{"people":7082,"prior":388,"after":361,"gained":45,"lost":18,"pairs":[397,379]},"6-7":{"people":6683,"prior":748,"after":744,"gained":95,"lost":91,"pairs":[787,821]},"8+":{"people":840,"prior":214,"after":210,"gained":26,"lost":22,"pairs":[244,251]}},"20":{"any":{"people":14811,"prior":474,"after":474,"gained":39,"lost":39,"pairs":[483,491]},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":7082,"prior":131,"after":131,"gained":8,"lost":8,"pairs":[132,132]},"6-7":{"people":6683,"prior":261,"after":257,"gained":22,"lost":18,"pairs":[264,261]},"8+":{"people":840,"prior":82,"after":86,"gained":9,"lost":13,"pairs":[87,98]}},"24":{"any":{"people":14811,"prior":212,"after":211,"gained":4,"lost":3,"pairs":[215,216]},"1-3":{"people":206,"prior":1,"after":1,"gained":0,"lost":0,"pairs":[1,1]},"4-5":{"people":7082,"prior":67,"after":67,"gained":0,"lost":0,"pairs":[67,67]},"6-7":{"people":6683,"prior":124,"after":124,"gained":3,"lost":3,"pairs":[127,129]},"8+":{"people":840,"prior":20,"after":19,"gained":1,"lost":0,"pairs":[20,19]}},"28":{"any":{"people":14811,"prior":68,"after":68,"gained":0,"lost":0,"pairs":[69,69]},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":7082,"prior":28,"after":28,"gained":0,"lost":0,"pairs":[28,28]},"6-7":{"people":6683,"prior":32,"after":32,"gained":0,"lost":0,"pairs":[32,32]},"8+":{"people":840,"prior":8,"after":8,"gained":0,"lost":0,"pairs":[9,9]}},"32":{"any":{"people":14811,"prior":16,"after":16,"gained":0,"lost":0,"pairs":[16,16]},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":7082,"prior":7,"after":7,"gained":0,"lost":0,"pairs":[7,7]},"6-7":{"people":6683,"prior":5,"after":5,"gained":0,"lost":0,"pairs":[5,5]},"8+":{"people":840,"prior":4,"after":4,"gained":0,"lost":0,"pairs":[4,4]}},"36":{"any":{"people":14811,"prior":2,"after":2,"gained":0,"lost":0,"pairs":[2,2]},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"6-7":{"people":6683,"prior":2,"after":2,"gained":0,"lost":0,"pairs":[2,2]},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]}},"40":{"any":{"people":14811,"prior":1,"after":1,"gained":0,"lost":0,"pairs":[1,1]},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"6-7":{"people":6683,"prior":1,"after":1,"gained":0,"lost":0,"pairs":[1,1]},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]}},"48":{"any":{"people":14811,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"6-7":{"people":6683,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0,"pairs":[0,0]}}},"probes":[{"slots":15,"occupied":15,"people":2234,"clear":false,"edges":584,"before":2449,"gained":1578,"lost":1363,"initialEdges":1233,"stop":"wall","steps":22912,"peak":7758,"unbalanced":7758,"peakFloor":5535,"even":false,"registrations":[4780,7557,7478,5345,5429,4888,4780,4779,4779,7758,4794,4778,4963,6137,4779],"classes":[497,172,164,158,156,175,430,466,588,205,187,405,184,182,240],"ms":108487},{"slots":16,"occupied":16,"people":1278,"clear":false,"edges":293,"before":2258,"gained":1650,"lost":670,"initialEdges":1035,"stop":"wall","steps":31104,"peak":7695,"unbalanced":7695,"peakFloor":5189,"even":false,"registrations":[4263,7459,7695,4381,4900,4263,6743,4265,4262,4341,5680,4479,4315,4366,4263,7349],"classes":[798,157,149,164,158,237,149,605,459,178,191,152,169,186,263,194],"ms":108471},{"slots":17,"occupied":17,"people":637,"clear":false,"edges":149,"before":1959,"gained":1814,"lost":492,"initialEdges":926,"stop":"moves","steps":50000,"peak":7447,"unbalanced":7447,"peakFloor":4884,"even":false,"registrations":[3857,7447,6711,4762,4174,3857,6432,4198,5904,3857,4805,3856,3857,3856,4005,7330,4116],"classes":[659,156,139,141,147,284,161,168,191,752,150,293,190,226,196,187,169],"ms":90091},{"slots":18,"occupied":18,"people":878,"clear":false,"edges":188,"before":1157,"gained":911,"lost":632,"initialEdges":570,"stop":"wall","steps":49280,"peak":7238,"unbalanced":7238,"peakFloor":4613,"even":false,"registrations":[3920,6914,7101,4075,4469,4249,3943,3921,3920,3921,5070,4683,3920,3920,3920,7238,3920,3920],"classes":[374,128,143,126,132,164,132,193,448,570,144,136,236,307,361,172,219,224],"ms":108357},{"slots":19,"occupied":19,"people":408,"clear":false,"edges":72,"before":189,"gained":119,"lost":338,"initialEdges":110,"stop":"moves","steps":50000,"peak":6100,"unbalanced":6100,"peakFloor":4370,"even":false,"registrations":[3943,5211,6100,3944,3943,3943,5768,3944,4800,3943,4201,4121,3943,3943,3943,5505,3943,3943,3943],"classes":[313,80,79,126,275,247,96,237,105,392,104,122,196,336,597,102,157,232,413],"ms":43291},{"slots":20,"occupied":20,"people":411,"clear":false,"edges":72,"before":190,"gained":119,"lost":340,"initialEdges":126,"stop":"moves","steps":50000,"peak":6225,"unbalanced":6225,"peakFloor":4152,"even":false,"registrations":[3760,4031,6133,3786,4194,3759,5405,3759,3759,6225,4108,3978,3759,3759,3759,3759,3759,3759,3758,3815],"classes":[165,92,79,148,73,292,83,281,200,109,83,134,296,183,304,472,422,180,511,102],"ms":48806},{"slots":21,"occupied":21,"people":294,"clear":false,"edges":47,"before":78,"gained":32,"lost":248,"initialEdges":53,"stop":"moves","steps":50000,"peak":4815,"unbalanced":4815,"peakFloor":3954,"even":false,"registrations":[3818,3817,3818,3818,3817,3817,4749,3817,3817,3817,3831,3817,3817,3817,3817,4815,3863,3817,3817,3817,4691],"classes":[282,178,229,191,224,248,80,260,290,316,74,214,223,215,226,81,101,217,375,124,61],"ms":32083},{"slots":24,"occupied":24,"people":26,"clear":false,"edges":10,"before":28,"gained":4,"lost":2,"initialEdges":11,"stop":"moves","steps":50000,"peak":3628,"unbalanced":3628,"peakFloor":3460,"even":false,"registrations":[3452,3452,3452,3452,3452,3452,3451,3452,3454,3451,3451,3451,3454,3451,3451,3451,3628,3452,3451,3451,3452,3459,3451,3451],"classes":[177,104,88,324,197,219,178,129,98,218,187,195,137,176,228,146,49,193,238,167,143,190,199,229],"ms":11411},{"slots":28,"occupied":28,"people":0,"clear":true,"edges":0,"before":0,"gained":0,"lost":0,"initialEdges":0,"stop":"clear","steps":0,"peak":2966,"unbalanced":2970,"peakFloor":2966,"even":true,"registrations":[2965,2965,2965,2965,2965,2965,2965,2965,2965,2965,2966,2965,2965,2965,2965,2965,2965,2965,2965,2965,2965,2966,2965,2965,2965,2966,2965,2966],"classes":[142,148,146,143,164,142,157,122,154,155,170,142,152,149,160,137,140,160,184,146,138,142,141,153,144,172,142,164],"ms":1140},{"slots":32,"occupied":32,"people":0,"clear":true,"edges":0,"before":0,"gained":0,"lost":0,"initialEdges":0,"stop":"clear","steps":0,"peak":2595,"unbalanced":2608,"peakFloor":2595,"even":true,"registrations":[2595,2595,2595,2595,2595,2595,2595,2595,2595,2594,2594,2594,2595,2594,2595,2594,2594,2594,2594,2594,2594,2594,2595,2594,2594,2594,2595,2594,2595,2595,2595,2594],"classes":[139,109,100,125,120,139,143,143,129,143,128,121,125,133,145,139,120,141,155,137,145,109,114,137,137,148,146,121,143,130,120,125],"ms":1049},{"slots":36,"occupied":36,"people":0,"clear":true,"edges":0,"before":0,"gained":0,"lost":0,"initialEdges":0,"stop":"clear","steps":0,"peak":2307,"unbalanced":2317,"peakFloor":2307,"even":true,"registrations":[2306,2306,2306,2306,2306,2306,2306,2306,2306,2306,2306,2306,2306,2307,2307,2306,2306,2307,2307,2307,2307,2307,2306,2306,2306,2307,2306,2306,2306,2306,2306,2306,2306,2306,2306,2306],"classes":[126,104,105,111,129,111,133,101,118,106,117,137,111,117,108,134,112,105,127,109,111,112,110,122,138,104,141,131,129,111,126,116,120,103,102,112],"ms":1027},{"slots":40,"occupied":40,"people":0,"clear":true,"edges":0,"before":0,"gained":0,"lost":0,"initialEdges":0,"stop":"clear","steps":0,"peak":2076,"unbalanced":2087,"peakFloor":2076,"even":true,"registrations":[2076,2076,2076,2076,2076,2076,2076,2076,2076,2076,2076,2076,2076,2075,2076,2075,2076,2075,2075,2076,2075,2075,2075,2076,2076,2075,2075,2075,2076,2075,2075,2075,2076,2075,2075,2076,2075,2076,2076,2076],"classes":[123,96,84,102,88,96,86,131,93,112,121,107,107,98,115,115,118,103,120,93,99,101,92,96,93,111,104,104,118,88,116,116,121,110,99,86,96,95,123,133],"ms":1058},{"slots":48,"occupied":48,"people":0,"clear":true,"edges":0,"before":0,"gained":0,"lost":0,"initialEdges":0,"stop":"clear","steps":0,"peak":1730,"unbalanced":1750,"peakFloor":1730,"even":true,"registrations":[1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1729,1729,1729,1729,1729,1730,1730,1729,1729,1729,1729,1729,1730,1730,1730,1730,1730,1729,1730,1730,1730,1729,1730,1730,1730,1729,1729,1729,1730,1730,1729,1730],"classes":[100,93,73,90,89,72,75,88,99,95,79,110,81,82,97,86,64,89,80,109,96,95,66,96,110,91,87,101,79,93,94,84,107,89,87,85,79,90,73,79,105,64,95,81,76,83,98,75],"ms":1220}],"lower":15,"upper":21}},"removal":{"greedy/8":{"any":{"people":14811,"prior":8365,"after":7888,"gained":2925,"lost":2448},"1-3":{"people":206,"prior":27,"after":12,"gained":24,"lost":9},"6-7":{"people":6683,"prior":4698,"after":4473,"gained":1346,"lost":1121},"8+":{"people":840,"prior":787,"after":781,"gained":46,"lost":40},"4-5":{"people":7082,"prior":2853,"after":2622,"gained":1509,"lost":1278}},"pairs/8":{"any":{"people":14811,"prior":7910,"after":7343,"gained":3029,"lost":2462},"1-3":{"people":206,"prior":25,"after":14,"gained":22,"lost":11},"6-7":{"people":6683,"prior":4410,"after":4161,"gained":1428,"lost":1179},"8+":{"people":840,"prior":775,"after":775,"gained":53,"lost":53},"4-5":{"people":7082,"prior":2700,"after":2393,"gained":1526,"lost":1219}},"people/8":{"any":{"people":14811,"prior":7332,"after":6854,"gained":2995,"lost":2517},"1-3":{"people":206,"prior":22,"after":13,"gained":20,"lost":11},"6-7":{"people":6683,"prior":4130,"after":3885,"gained":1484,"lost":1239},"8+":{"people":840,"prior":763,"after":743,"gained":80,"lost":60},"4-5":{"people":7082,"prior":2417,"after":2213,"gained":1411,"lost":1207}},"greedy/12":{"any":{"people":14811,"prior":3590,"after":3388,"gained":2226,"lost":2024},"1-3":{"people":206,"prior":8,"after":8,"gained":7,"lost":7},"6-7":{"people":6683,"prior":2073,"after":1919,"gained":1267,"lost":1113},"8+":{"people":840,"prior":463,"after":457,"gained":171,"lost":165},"4-5":{"people":7082,"prior":1046,"after":1004,"gained":781,"lost":739}},"pairs/12":{"any":{"people":14811,"prior":3223,"after":2974,"gained":2145,"lost":1896},"1-3":{"people":206,"prior":6,"after":9,"gained":5,"lost":8},"6-7":{"people":6683,"prior":1864,"after":1696,"gained":1236,"lost":1068},"8+":{"people":840,"prior":425,"after":415,"gained":183,"lost":173},"4-5":{"people":7082,"prior":928,"after":854,"gained":721,"lost":647}},"people/12":{"any":{"people":14811,"prior":3127,"after":2880,"gained":2084,"lost":1837},"1-3":{"people":206,"prior":6,"after":8,"gained":5,"lost":7},"6-7":{"people":6683,"prior":1773,"after":1638,"gained":1174,"lost":1039},"8+":{"people":840,"prior":424,"after":395,"gained":193,"lost":164},"4-5":{"people":7082,"prior":924,"after":839,"gained":712,"lost":627}},"greedy/16":{"any":{"people":14811,"prior":1617,"after":1550,"gained":1261,"lost":1194},"1-3":{"people":206,"prior":0,"after":1,"gained":0,"lost":1},"6-7":{"people":6683,"prior":949,"after":889,"gained":750,"lost":690},"8+":{"people":840,"prior":245,"after":238,"gained":152,"lost":145},"4-5":{"people":7082,"prior":423,"after":422,"gained":359,"lost":358}},"pairs/16":{"any":{"people":14811,"prior":1438,"after":1352,"gained":1148,"lost":1062},"1-3":{"people":206,"prior":0,"after":2,"gained":0,"lost":2},"6-7":{"people":6683,"prior":848,"after":748,"gained":679,"lost":579},"8+":{"people":840,"prior":218,"after":214,"gained":152,"lost":148},"4-5":{"people":7082,"prior":372,"after":388,"gained":317,"lost":333}},"people/16":{"any":{"people":14811,"prior":1421,"after":1317,"gained":1125,"lost":1021},"1-3":{"people":206,"prior":0,"after":2,"gained":0,"lost":2},"6-7":{"people":6683,"prior":828,"after":744,"gained":657,"lost":573},"8+":{"people":840,"prior":216,"after":210,"gained":143,"lost":137},"4-5":{"people":7082,"prior":377,"after":361,"gained":325,"lost":309}},"greedy/20":{"any":{"people":14811,"prior":633,"after":551,"gained":581,"lost":499},"1-3":{"people":206,"prior":1,"after":0,"gained":1,"lost":0},"6-7":{"people":6683,"prior":360,"after":306,"gained":334,"lost":280},"8+":{"people":840,"prior":82,"after":101,"gained":68,"lost":87},"4-5":{"people":7082,"prior":190,"after":144,"gained":178,"lost":132}},"pairs/20":{"any":{"people":14811,"prior":569,"after":474,"gained":520,"lost":425},"1-3":{"people":206,"prior":2,"after":0,"gained":2,"lost":0},"6-7":{"people":6683,"prior":308,"after":261,"gained":282,"lost":235},"8+":{"people":840,"prior":79,"after":82,"gained":66,"lost":69},"4-5":{"people":7082,"prior":180,"after":131,"gained":170,"lost":121}},"people/20":{"any":{"people":14811,"prior":558,"after":474,"gained":513,"lost":429},"1-3":{"people":206,"prior":2,"after":0,"gained":2,"lost":0},"6-7":{"people":6683,"prior":305,"after":257,"gained":280,"lost":232},"8+":{"people":840,"prior":74,"after":86,"gained":63,"lost":75},"4-5":{"people":7082,"prior":177,"after":131,"gained":168,"lost":122}},"greedy/24":{"any":{"people":14811,"prior":279,"after":233,"gained":264,"lost":218},"1-3":{"people":206,"prior":1,"after":1,"gained":1,"lost":1},"6-7":{"people":6683,"prior":148,"after":147,"gained":141,"lost":140},"8+":{"people":840,"prior":52,"after":20,"gained":49,"lost":17},"4-5":{"people":7082,"prior":78,"after":65,"gained":73,"lost":60}},"pairs/24":{"any":{"people":14811,"prior":265,"after":212,"gained":250,"lost":197},"1-3":{"people":206,"prior":1,"after":1,"gained":1,"lost":1},"6-7":{"people":6683,"prior":142,"after":124,"gained":134,"lost":116},"8+":{"people":840,"prior":45,"after":20,"gained":42,"lost":17},"4-5":{"people":7082,"prior":77,"after":67,"gained":73,"lost":63}},"people/24":{"any":{"people":14811,"prior":258,"after":211,"gained":243,"lost":196},"1-3":{"people":206,"prior":1,"after":1,"gained":1,"lost":1},"6-7":{"people":6683,"prior":143,"after":124,"gained":135,"lost":116},"8+":{"people":840,"prior":41,"after":19,"gained":38,"lost":16},"4-5":{"people":7082,"prior":73,"after":67,"gained":69,"lost":63}},"greedy/28":{"any":{"people":14811,"prior":81,"after":71,"gained":76,"lost":66},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":52,"after":35,"gained":48,"lost":31},"8+":{"people":840,"prior":8,"after":8,"gained":7,"lost":7},"4-5":{"people":7082,"prior":21,"after":28,"gained":21,"lost":28}},"pairs/28":{"any":{"people":14811,"prior":79,"after":68,"gained":74,"lost":63},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":47,"after":32,"gained":43,"lost":28},"8+":{"people":840,"prior":10,"after":8,"gained":9,"lost":7},"4-5":{"people":7082,"prior":22,"after":28,"gained":22,"lost":28}},"people/28":{"any":{"people":14811,"prior":79,"after":68,"gained":74,"lost":63},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":46,"after":32,"gained":42,"lost":28},"8+":{"people":840,"prior":11,"after":8,"gained":10,"lost":7},"4-5":{"people":7082,"prior":22,"after":28,"gained":22,"lost":28}},"greedy/32":{"any":{"people":14811,"prior":18,"after":18,"gained":18,"lost":18},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":10,"after":7,"gained":10,"lost":7},"8+":{"people":840,"prior":0,"after":4,"gained":0,"lost":4},"4-5":{"people":7082,"prior":8,"after":7,"gained":8,"lost":7}},"pairs/32":{"any":{"people":14811,"prior":18,"after":16,"gained":18,"lost":16},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":10,"after":5,"gained":10,"lost":5},"8+":{"people":840,"prior":0,"after":4,"gained":0,"lost":4},"4-5":{"people":7082,"prior":8,"after":7,"gained":8,"lost":7}},"people/32":{"any":{"people":14811,"prior":18,"after":16,"gained":18,"lost":16},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":10,"after":5,"gained":10,"lost":5},"8+":{"people":840,"prior":0,"after":4,"gained":0,"lost":4},"4-5":{"people":7082,"prior":8,"after":7,"gained":8,"lost":7}},"greedy/36":{"any":{"people":14811,"prior":7,"after":2,"gained":7,"lost":2},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":3,"after":2,"gained":3,"lost":2},"8+":{"people":840,"prior":1,"after":0,"gained":1,"lost":0},"4-5":{"people":7082,"prior":3,"after":0,"gained":3,"lost":0}},"pairs/36":{"any":{"people":14811,"prior":7,"after":2,"gained":7,"lost":2},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":3,"after":2,"gained":3,"lost":2},"8+":{"people":840,"prior":1,"after":0,"gained":1,"lost":0},"4-5":{"people":7082,"prior":3,"after":0,"gained":3,"lost":0}},"people/36":{"any":{"people":14811,"prior":7,"after":2,"gained":7,"lost":2},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":3,"after":2,"gained":3,"lost":2},"8+":{"people":840,"prior":1,"after":0,"gained":1,"lost":0},"4-5":{"people":7082,"prior":3,"after":0,"gained":3,"lost":0}},"greedy/40":{"any":{"people":14811,"prior":0,"after":1,"gained":0,"lost":1},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":0,"after":1,"gained":0,"lost":1},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0}},"pairs/40":{"any":{"people":14811,"prior":0,"after":1,"gained":0,"lost":1},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":0,"after":1,"gained":0,"lost":1},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0}},"people/40":{"any":{"people":14811,"prior":0,"after":1,"gained":0,"lost":1},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":0,"after":1,"gained":0,"lost":1},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0}},"greedy/48":{"any":{"people":14811,"prior":0,"after":0,"gained":0,"lost":0},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":0,"after":0,"gained":0,"lost":0},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0}},"pairs/48":{"any":{"people":14811,"prior":0,"after":0,"gained":0,"lost":0},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":0,"after":0,"gained":0,"lost":0},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0}},"people/48":{"any":{"people":14811,"prior":0,"after":0,"gained":0,"lost":0},"1-3":{"people":206,"prior":0,"after":0,"gained":0,"lost":0},"6-7":{"people":6683,"prior":0,"after":0,"gained":0,"lost":0},"8+":{"people":840,"prior":0,"after":0,"gained":0,"lost":0},"4-5":{"people":7082,"prior":0,"after":0,"gained":0,"lost":0}}}}</script>
+<script>
+'use strict';
+
+// No lookup by person or class. Every number below is an aggregate published by the two studies.
+(() => {
+  const $ = id => document.getElementById(id);
+  const text = (id, copy) => { $(id).textContent = copy; };
+  const make = (tag, cls, value) => {
+    const item = document.createElement(tag);
+    if (cls) item.className = cls;
+    if (value !== undefined) item.textContent = value;
+    return item;
+  };
+  const fmt = n => n.toLocaleString('en-US');
+  const pct = (a,b) => (100*a/b).toFixed(2)+'%';
+  const people = n => fmt(n)+(n===1 ? ' person' : ' people');
+  const count = n => fmt(n)+(n===1 ? ' class' : ' classes');
+  const caption = id => id === 'any' ? 'All loads' : id.replace('-','–')+' classes';
+  const study = JSON.parse($('data').textContent);
+  const {budgets, graphs, groups} = study;
+  const state = {scope:'joint', band:'any', limit:budgets.indexOf(20), unit:'registrations', probe:31, active:0};
+  const source = () => graphs[state.scope];
+  const entry = () => source().paired[budgets[state.limit]];
+  const probe = () => source().probes.find(p => p.slots === state.probe);
+  const press = (field, key) => $(field).querySelectorAll('button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset[key] === state[key])));
+
+  function svg(tag, attrs, copy) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (copy!==undefined) node.textContent=copy;
+    return node;
+  }
+
+  function strands(r) {
+    const root=$('strands');
+    const {gained:g,lost:l,prior,after}=r;
+    const both=prior-g;
+    const total=prior+l;
+    const sentence=fmt(g)+' gained a clear schedule, '+fmt(both)+' had a clash in both, and '+
+      fmt(l)+' lost a clear schedule.';
+    root.setAttribute('aria-label',sentence);
+    root.replaceChildren(svg('title',{},sentence));
+    if (!total) {
+      root.append(svg('path',{d:'M 0 83 H 117 M 403 83 H 520',stroke:'#94b5a9','stroke-width':1.5}),
+        svg('text',{x:260,y:91,fill:'#13775a','text-anchor':'middle','font-size':23,
+          'font-family':'Georgia,serif'},'No clashes in either plan'));
+      return;
+    }
+
+    // On the left, gains and persistent conflicts form the affected bar.
+    // On the right, only persistent conflicts and losses form that bar.
+    // Each strip has the exact same scale on both sides.
+    const unit = 132/total;
+    const gap=24;
+    const left = [5, 5+g*unit, 5+prior*unit+gap];
+    const right = [5, 5+g*unit+gap, 5+prior*unit+gap];
+    const weights = [g,both,l];
+    const colors=['#178163','#7b969b','#b35a31'];
+    const defs=svg('defs',{});
+    root.append(defs);
+    for (let i=0; i<3; i++) {
+      const a=left[i], b=right[i], h=unit*weights[i];
+      if (!weights[i]) continue;
+      const id='tint-'+i;
+      const grad=svg('linearGradient',{id,x1:'0%',x2:'100%',y1:'0%',y2:'0%'});
+      const opacity=[[0.53,0.97],[0.49,0.64],[0.92,0.55]][i];
+      opacity.forEach((alpha,n) => grad.append(svg('stop',{offset:n*100+'%',
+        'stop-color':colors[i],'stop-opacity':alpha})));
+      defs.append(grad);
+      const path='M 9 '+a+' C 207 '+a+' 313 '+b+' 511 '+b+' V '+(b+h)+
+        ' C 313 '+(b+h)+' 207 '+(a+h)+' 9 '+(a+h)+' Z';
+      root.append(svg('path',{d:path,fill:'url(#'+id+')'}));
+    }
+    const segments=[
+      [0,5,prior,'#153e43'], [0,left[2],l,colors[2]],
+      [511,5,g,colors[0]], [511,right[1],after,'#153e43']
+    ];
+    for (const [x,y,v,fill] of segments) {
+      if (v) root.append(svg('rect',{x,y,width:9,height:v*unit,fill,rx:Math.min(2,v*unit/2)}));
+    }
+    const label = (x,y,align,value,color) => root.append(svg('text',{
+      x,y,'text-anchor':align,fill:color,'font-family':'Arial,sans-serif',
+      'font-size':14,'font-weight':600},value));
+    if (g) label(518,5+g*unit+16,'end','Now clear','#106648');
+    if (l) label(2,5+prior*unit+16,'start','Was clear','#98421f');
+  }
+
+  function compare() {
+    const {band,limit,scope}=state;
+    const graph=source(), pop=graph.population;
+    const records=entry(), r=records[band], n=budgets[limit];
+    const net=r.prior-r.after, always=r.people-r.prior-r.lost;
+    $('slots').value=String(limit);
+    $('slots').setAttribute('aria-valuetext',n+' time slots, test '+(limit+1)+' of '+budgets.length);
+    $('less').disabled=limit===0;
+    $('more').disabled=limit===budgets.length-1;
+    $('band').value=band;
+    $('reset').disabled=band==='any';
+    press('scope','scope');
+    text('budget',n);
+    for (const field of ['prior','after','gained','lost']) text(field,fmt(r[field]));
+    text('same',fmt(r.prior-r.gained));
+    strands(r);
+    const change = net===0 ? 'The same number of people have a clash.' :
+      fmt(Math.abs(net))+(net>0?' fewer':' more')+
+      (Math.abs(net)===1?' person has':' people have')+' a clash.';
+    const switched = r.gained+r.lost;
+    text('narrative',change+' '+(switched?people(switched)+' changed status.':'Nobody changed status.'));
+    text('always',fmt(always)+' of '+people(r.people)+' stayed clear in both plans.'+
+      (r.prior+r.lost?' Only people with a clash in either plan appear in the flows.':''));
+    text('scopeText',fmt(pop.registrations)+' registrations · '+people(pop.people)+' · '+
+      count(pop.classes)+(scope==='joint'?' across all levels':', including pre-baccalaureate continuing education'));
+
+    const worst=groups.slice(1).reduce((w,key) =>
+      records[key].after*records[w].people>records[w].after*records[key].people ? key:w,groups[1]);
+    const target=records[worst];
+    text('groupText',records.any.after ?
+      'At '+n+' slots, '+pct(target.after,target.people)+' of those with '+caption(worst)+
+      ' still have a clash. Across all loads, the share is '+pct(records.any.after,records.any.people)+'.' :
+      'The people-first plan leaves no clash across any of the four registration groups at '+n+' slots.');
+    text('ratesContext','People first · '+n+' slots · '+(scope==='joint'?'all levels':'undergraduate group'));
+    $('rateBars').querySelectorAll('button').forEach(button=>{
+      const k=button.dataset.band, row=records[k];
+      button.setAttribute('aria-pressed', String(k===band));
+      button.querySelector('.ratio').textContent=fmt(row.after)+' / '+fmt(row.people);
+      button.querySelector('b').textContent=pct(row.after,row.people);
+      button.querySelector('i').style.width=100*row.after/row.people+'%';
+    });
+    const omit=study.removal['people/'+n][band];
+    text('omission',caption(band)+' · With all levels present, '+fmt(omit.prior)+' of '+people(omit.people)+
+      ' have a clash. With other levels removed, '+fmt(omit.after)+' remain affected. '+
+      fmt(omit.gained)+' gain a clear plan and '+fmt(omit.lost)+' lose one.');
+    text('pairA',fmt(r.pairs[0]));
+    text('pairB',fmt(r.pairs[1]));
+    text('onSelect',band==='any'?
+      'Select a row to see its gains and losses. Each bar uses the full headcount of that group.':
+      caption(band)+' · '+fmt(r.gained)+' gained a clear schedule. '+fmt(r.lost)+' lost one. '+
+      fmt(r.prior-r.gained)+' had a clash in both plans.');
+    text('pairText',caption(band)+' · A person with three simultaneous classes contributes three pairs. '+
+      'That person counts just once in the affected headcount. Neither search proves an optimum.');
+  }
+
+  function rates() {
+    for (const key of groups.slice(1)) {
+      const button = make('button','rate');
+      button.type='button';
+      button.dataset.band=key;
+      button.setAttribute('aria-controls','strands narrative pairA pairB omission');
+      const line=make('span','line'), value=make('span','score');
+      value.append(make('span','ratio'),document.createTextNode(' '),make('b'));
+      line.append(make('span','name',caption(key)),value);
+      const background=make('span','track');
+      background.append(make('i'));
+      button.append(line,background);
+      button.addEventListener('click',()=>{
+        state.band = state.band===key?'any':key;
+        compare();
+      });
+      $('rateBars').append(button);
+    }
+  }
+
+  function focusSlot(index, focus=false) {
+    const p=probe();
+    state.active=Math.min(p.slots-1,Math.max(0,index));
+    $('previous').disabled=state.active===0;
+    $('next').disabled=state.active===p.slots-1;
+    [...$('occupancy').children].forEach((b,i)=>{
+      const current=i===state.active;
+      b.tabIndex=current?0:-1;
+      b.setAttribute('aria-pressed',String(current));
+      if (focus && current) b.focus({preventScroll:true});
+    });
+    text('detail','Slot '+(state.active+1)+' · '+fmt(p.registrations[state.active])+
+      ' registrations · '+count(p.classes[state.active]));
+  }
+
+  function occupancy() {
+    const p=probe(), arr=p[state.unit], n=p.slots, scale=Math.max(...arr);
+    press('units','unit');
+    $('occupancy').replaceChildren();
+    const label=state.unit==='classes'?'classes':'registrations';
+    text('tableTitle',n+' time slots · '+(state.scope==='joint'?'All levels':'Undergraduate group'));
+    $('allSlots').replaceChildren();
+    for (let i=0;i<n;i++) {
+      const button=make('button'), ink=make('i');
+      button.type='button';
+      const name='Slot '+(i+1)+', '+fmt(p.registrations[i])+' registrations and '+count(p.classes[i]);
+      button.setAttribute('aria-label',name);
+      button.title=name;
+      button.addEventListener('click',()=>focusSlot(i));
+      button.addEventListener('focus',()=>focusSlot(i));
+      button.addEventListener('pointerenter',e=>{
+        if (e.pointerType==='mouse' && !$('occupancy').contains(document.activeElement)) focusSlot(i);
+      });
+      button.addEventListener('keydown',event=>{
+        const targets={ArrowRight:i+1,ArrowLeft:i-1,ArrowDown:i+1,ArrowUp:i-1,Home:0,End:n-1};
+        if (Object.hasOwn(targets,event.key)) {
+          event.preventDefault();
+          focusSlot(targets[event.key],true);
+        }
+      });
+      ink.style.height=(100*arr[i]/scale)+'%';
+      button.append(ink);
+      $('occupancy').append(button);
+      const tr=make('tr'), k=make('th','',i+1);
+      k.scope='row';
+      tr.append(k,make('td','',fmt(p.registrations[i])),make('td','',fmt(p.classes[i])));
+      $('allSlots').append(tr);
+    }
+    focusSlot(arr.indexOf(scale));
+    text('barHint',n+' slots · Bar height shows '+label+'.');
+    let notes;
+    if (state.unit==='registrations') {
+      notes='Splitting all registrations evenly needs at least '+fmt(p.peakFloor)+
+        ' in one slot. The busiest slot went from '+fmt(p.unbalanced)+' to '+fmt(p.peak)+'. '+
+        (p.even?'The largest and smallest slots differ by at most one registration.':
+         'Some slots carry more registrations than others.');
+    } else {
+      notes='The busiest slot holds '+count(scale)+'. Their enrollments can differ. '+
+        'The search tries to spread registrations, so class counts can remain uneven.';
+    }
+    text('meaning',notes+' Each bar starts at zero and scales to this run’s peak. '+
+      'A slot is an abstract label, with no room or instructor assigned.');
+  }
+
+  function renderProbe() {
+    const p = probe(), g = source(), joint=state.scope==='joint';
+    text('interval','For '+(joint?'all levels':'the undergraduate group')+', the smallest conflict-free '+
+      'schedule found uses '+g.upper+' slots. At least '+g.lower+' are necessary because that many '+
+      'classes all share people pairwise. The exact minimum remains open.');
+    for (const b of $('palettes').children) {
+      b.setAttribute('aria-pressed',String(Number(b.dataset.n)===state.probe));
+    }
+    const result=make('strong','',p.clear?
+      'All '+people(g.population.people)+' are clear in this projection.' :
+      people(p.people)+(p.people===1?' still has':' still have')+' a clash in this run.');
+    $('probeSummary').replaceChildren(result,document.createTextNode(
+      'Overlapping class pairs went from '+fmt(p.initialEdges)+' to '+fmt(p.edges)+
+      '. '+fmt(p.gained)+' gained a clear schedule and '+fmt(p.lost)+' lost one.'+
+      (p.clear?'':' A remaining clash does not rule out a better schedule.')));
+    const jointNote = 'With 30 slots, the search stopped with one clashing class pair affecting seven people. '+
+      'At 31 slots, it found a clear arrangement. These two runs alone do not prove that 31 is necessary.';
+    const bracketNote = 'The first search found a clear arrangement in 21 slots for this group. In the '+
+      'second search, 21 slots left 294 people with clashes, and even 24 left 26. A different ordering can '+
+      'lose a solution already in hand. Both results are preserved.';
+    text('controlText',joint?jointNote:bracketNote);
+    occupancy();
+  }
+
+  function palettes() {
+    const container=$('palettes');
+    container.replaceChildren();
+    for (const item of source().probes) {
+      const button=make('button','',item.slots);
+      button.type='button';
+      button.dataset.n=item.slots;
+      button.setAttribute('aria-label',item.slots+' slots, '+fmt(item.people)+' affected');
+      button.addEventListener('click',()=>{
+        state.probe=item.slots;
+        renderProbe();
+      });
+      container.append(button);
+    }
+    renderProbe();
+  }
+
+  function changeLimit(index) {
+    state.limit=Math.max(0,Math.min(budgets.length-1,index));
+    compare();
+  }
+  $('less').addEventListener('click',()=>changeLimit(state.limit-1));
+  $('previous').addEventListener('click',()=>focusSlot(state.active-1));
+  $('next').addEventListener('click',()=>focusSlot(state.active+1));
+  $('more').addEventListener('click',()=>changeLimit(state.limit+1));
+  $('slots').min=0;
+  $('slots').max=budgets.length-1;
+  $('slots').addEventListener('input',event=>changeLimit(+event.target.value));
+  $('scope').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    if (state.scope===b.dataset.scope) return;
+    state.scope=b.dataset.scope;
+    state.probe=source().upper;
+    compare();
+    palettes();
+  }));
+  $('units').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    state.unit=b.dataset.unit;
+    occupancy();
+  }));
+  $('band').addEventListener('change',event=>{
+    state.band=event.target.value;
+    compare();
+  });
+  $('reset').addEventListener('click',()=>{
+    state.band='any';
+    compare();
+  });
+  $('download').addEventListener('click',()=>{
+    const a=make('a');
+    const blob=new Blob([JSON.stringify(study,null,2)+'\n'],{type:'application/json'});
+    a.href=URL.createObjectURL(blob);
+    a.download='cornell-registration-comparisons.json';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  });
+  rates();
+  compare();
+  palettes();
+})();
+</script>
+</body>
+</html>

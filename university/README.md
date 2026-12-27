@@ -378,3 +378,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 防止损失与事故后恢复
 
 [112 个合成情景](windows/RESULTS.md)固定真实验收字段为空。把高负荷课程分日可减少转场失效和连续上课时间，代价是到校日增加。每个情景均展示有上限与取消上限的对照。额外 4 个实验室改动均附房间时段证据。
+
+### 把一次冲突追踪到同一人
+
+[在浏览器查看 Cornell](../showcase/ithaca.md)比较 22,051 名历史登记者和其中的本科编码组。学生人数不变时仍可能有人获益、有人受损。[Michigan Ross](catalogs/pathways/ross_bba/)分列四个本科年级的注册规则。[教师工时边界](coordination/DUTY-ENVELOPE.md)覆盖 800 至 50,000 人。[本机预检](coordination/LOCAL-REVIEW.md)说明如何核实去标识申请以及无法从表格确认的字段。

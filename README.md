@@ -1,6 +1,6 @@
 # WFLA Course Scheduling System
 
-**[A canceled class](showcase/README.md)** · **[A building closes](showcase/illinois.md)** · [Compare 41 universities](showcase/schools.md) · [Browse 202 sources](university/provenance/ATLAS.md) · [Download the source atlas](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx)
+**[A canceled class](showcase/README.md)** · **[A building closes](showcase/illinois.md)** · **[Who gets a clear schedule?](showcase/ithaca.md)** · [Compare 41 universities](showcase/schools.md) · [Browse 202 sources](university/provenance/ATLAS.md)
 
 When a discussion section closes, who can keep their courses? This project schedules classes, allocates shared places, and checks each student’s assignments again after a disruption.
 
@@ -20,6 +20,20 @@ In a simulated closure of David Kinley Hall at Illinois, 344 of 350 teaching blo
 [![The destinations of 350 teaching blocks in a simulated closure at Illinois. Six remain without a room.](showcase/illinois-flow.svg)](showcase/illinois.md)
 
 [Read the Illinois case](showcase/illinois.md) · [Download the offline explorer](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/illinois.html) · [Check the three searches](university/champaign/CERTIFIED.md) · [Read actual university notices](university/provenance/disruptions/README.md)
+
+## Who gets a clear schedule?
+
+Start with the same 118,314 historical registrations from Cornell. Assign the classes to 20 hypothetical time slots. One change in how the solver counts conflicts leaves 13 fewer people with clashes. **123 people gain a clear schedule and 110 lose one.** The original enrollment archive omits unmet requests, so the experiment cannot measure university-wide registration success.
+
+[![A flow diagram shows 759 affected people before and 746 after. The same 636 people have a clash in both schedules.](showcase/ithaca-flow.svg)](showcase/ithaca.md)
+
+[Read the Cornell case](showcase/ithaca.md) · [Download the offline comparison](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/ithaca.html) · [Download the source atlas](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx)
+
+## Can it build a new timetable?
+
+With **50,000 synthetic students**, the first attempt without a prior timetable ran out of time. A second method split the placement step into 125 groups, then checked every assignment against shared resources. All 50,000 students received complete schedules with 150,000 first choices and zero hard violations. The solve took 34.29 seconds. The first checked delivery took 65.20 seconds. [See all four sizes and the original timeout](university/coordination/CONNECTED-OFFERINGS.md).
+
+The same scale exposes a weakness. When two instructors and their rooms become unavailable, 49,850 of 50,000 retain or recover complete schedules, yet only 150 of 300 directly affected students recover. [Check the staffing limit](university/coordination/DUTIES.md) · [See what changes with timing permissions](university/windows/RESULTS.md) · [Verify a local input](university/coordination/LOCAL-REVIEW.md).
 
 ## WFLA 校园运筹与排课系统
 
