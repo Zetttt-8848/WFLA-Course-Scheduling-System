@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 五万人无提示联合排课与授课权限代价，未完成
+
+前置远端 `5bd7b17e39d3defbc42712c2c4e61ec084f66a54`。进度表新增 32 行合成研究、1 行真实局部统计，累计 84,896 行。41 校 902 个真实全校单元仍缺完整原始申请和资源权限。
+
+- [无提示排课](university/coordination/CONNECTED-OFFERINGS.md) 沿用旧四批合成输入。原五万人 UNKNOWN 保留。新方法对 4,000 个班先暂缓 250 个可替代位置，分成 125 个 32 班子问题，分班与最终核查回到完整全表。求解 34.288 秒，交付 65.198 秒，重查原输入另用 26.781 秒，385.004 MiB。50,000 人全部获配、150,000 项首选，硬违规 0。两次核对使用同一个独立于优化器的检查模块。复核 `python -m university.coordination.connected_offerings_study verify`。
+- [权限敏感性](university/coordination/DUTY-SENSITIVITY.md) 800 人双故障固定受损 300 人。原批准额度仅恢复 150 人。28 个假设预算中有 1 个同时满足两组目标，需要额外 2 项授课班次许可、学期 360 分钟和每周 60 分钟。200 人时刻变化、100 人新增早课和 3 名教师峰值上升。假设额度不计入原成绩。复核 `python -m university.coordination.duty_expansion_study verify`。
+- [Illinois](university/provenance/illinois_assessments/) 三份公开研究，54 个数值和文件摘要核对，7 项测试通过。预约取消率和从未改约的学生与考试组合比例分母不同。复核 `python -m university.provenance.illinois_assessments`。
+
 ## 2026-12-27 · 反向转场和师生个人保护，未完成
 
 上次远端核对 `c5916ce0ece5e9f1944f35be4fa117973580bc3e`。统一表增加 1 行真实局部观察，累计 84,863 行。真实全校 902 项原始数据缺口未解除。

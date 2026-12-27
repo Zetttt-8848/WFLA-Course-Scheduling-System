@@ -1,0 +1,111 @@
+{
+  "schema": "illinois_exam_choices_v1",
+  "school_id": "illinois.edu",
+  "campus": "Urbana-Champaign",
+  "term": "Fall 2015",
+  "documents": {
+    "lats2016": {
+      "url": "https://zilles.cs.illinois.edu/papers/cbtf_scheduling_LatS_2016.pdf",
+      "first_checked": "2026-12-27T13:52:26+00:00",
+      "confirmed": "2026-12-27T13:53:34+00:00",
+      "pages": 4,
+      "sha256": "18ae3b85c047934d8bb1351ed4f69b721cb990d6b0fad9b1ab12a7d280784890"
+    },
+    "asee2016": {
+      "url": "https://zilles.cs.illinois.edu/papers/cbtf_scheduling_asee_2016.pdf",
+      "first_checked": "2026-12-27T13:52:46+00:00",
+      "confirmed": "2026-12-27T13:53:42+00:00",
+      "pages": 10,
+      "sha256": "d83645cf8ec29c7d570a9de61d8bf6eaab1db176a78b7965909fb5c66da9da08"
+    },
+    "asee2017": {
+      "url": "https://lagrange.mechse.illinois.edu/pubs/BaWeZi2017/BaWeZi2017.pdf",
+      "first_checked": "2026-12-27T13:52:54+00:00",
+      "confirmed": "2026-12-27T13:53:50+00:00",
+      "pages": 14,
+      "sha256": "f123f61bf376e433d9d736010a45fde2168ca7d3c7f9298d81259248a5dfe2b8"
+    }
+  },
+  "abstract": "https://experts.illinois.edu/en/publications/measuring-revealed-student-scheduling-preferences-using-constrain/",
+  "semester_context_asee2016": {
+    "pages": [3, 4],
+    "courses_large": 8,
+    "departments": 3,
+    "unique_students_gt": 3000,
+    "exams_taken_gt": 20000,
+    "general_seats": 49,
+    "separate_reduced_distraction_seats": 4,
+    "finals_week_temporary": 40,
+    "part_time_proctors": 7,
+    "typical_days_per_exam": [3, 5],
+    "daily_planning_ceiling_pct": 85
+  },
+  "behavior_asee2016": {
+    "pages": [4, 5],
+    "scheduler_from": "2015-09-01",
+    "scheduler_through": "2015-12-12",
+    "change_cutoff_hours": 1,
+    "reported_pct": {
+      "cancelled_reservations": 42,
+      "student_exam_instances_unchanged": 58
+    },
+    "strictly_over_pct": {
+      "reservations_within_24h": 23,
+      "reservations_within_3d": 50,
+      "rescheduling_actions_within_24h": 55
+    }
+  },
+  "capacity_lats2016": {
+    "pages": [1, 2, 4],
+    "courses_large": 9,
+    "normalizer": 45,
+    "pct_per_slot": {
+      "uniform": {
+        "rmse": "21.3",
+        "mae": "14.5",
+        "median_ae": "9.6"
+      },
+      "full": {
+        "rmse": "11.8",
+        "mae": "7.2",
+        "median_ae": "3.7"
+      }
+    }
+  },
+  "aggregate_asee2017": {
+    "pages": [2],
+    "terms": ["Spring 2015", "Fall 2015", "Spring 2016"],
+    "approx_reservations": 50000
+  },
+  "fit_asee2017": {
+    "pages": [8, 9],
+    "columns": ["uniform", "days_remaining_only", "hour_of_week_only", "full"],
+    "slot": {
+      "rmse": ["9.567", "8.748", "7.075", "5.300"],
+      "mae": ["6.526", "5.564", "4.575", "3.237"],
+      "median_ae": ["4.304", "2.981", "2.647", "1.658"]
+    },
+    "day": {
+      "rmse": ["61.58", "50.56", "52.54", "31.76"],
+      "mae": ["39.54", "34.44", "35.78", "17.79"],
+      "median_ae": ["22.38", "26.22", "27.40", "5.81"]
+    }
+  },
+  "resampling_asee2017": {
+    "pages": [11],
+    "random_splits": 16,
+    "train_pct": 70,
+    "test_pct": 30,
+    "columns": ["uniform_mean", "uniform_sd", "full_mean", "full_sd"],
+    "slot": {
+      "rmse": ["3.349", "0.04454", "2.930", "0.1027"],
+      "mae": ["2.254", "0.02226", "1.768", "0.04346"],
+      "median_ae": ["1.437", "0.08095", "0.9138", "0.04186"]
+    },
+    "day": {
+      "rmse": ["19.12", "0.5253", "13.74", "0.7631"],
+      "mae": ["12.35", "0.3037", "7.749", "0.4301"],
+      "median_ae": ["6.992", "0.8363", "2.939", "0.4564"]
+    }
+  }
+}

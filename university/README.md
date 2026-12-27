@@ -370,3 +370,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 两天的转场方向
 
 [USC 双向换课示例](catalogs/pathways/usc_arch_load/studio/)把 74 行培养示例对应到秋季课程。对照周二和周四可以看到，把一节课整体延后会缩短另一天的转场窗口。两个教学示例共用同一对课，具体教室和个人许可待核实。
+
+### 完整联合求解和独立检查
+
+[新排 50,000 名合成学生](coordination/CONNECTED-OFFERINGS.md)从同一批无提示输入得到 4,000 个班、150,000 项首选和零硬违规。原 UNKNOWN 保留。[假设授课额度](coordination/DUTY-SENSITIVITY.md)另列恢复人数、额外分钟和个人代价。[Illinois 考试预约证据](provenance/illinois_assessments/)解释为什么取消数、预约数和最终考试组合需要分别计数。真实全校单元仍缺有效输入。
