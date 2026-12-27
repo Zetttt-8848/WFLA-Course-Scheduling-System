@@ -158,6 +158,8 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .ithaca import second as ithaca_refinement
+from .catalogs.pathways.usc_arch_load import progress as usc_windows
 from .provenance.atlanta_bookings import review as atlanta_displays
 from .provenance.atlanta_honors import review as atlanta_honors
 from .census.faculty_detail.extension import section_roles, ta_guides
@@ -538,7 +540,8 @@ def records():
                    repair_frontier, berkeley_events, readonly_study, archive_screen,
                    ithaca_baskets, reach15_degrees, reach15_evidence, new_offerings_study,
                    welfare_study,
-                   atlanta_displays, atlanta_honors):
+                   atlanta_displays, atlanta_honors,
+                   ithaca_refinement, usc_windows):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

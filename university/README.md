@@ -352,3 +352,9 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### A ten-minute transfer at USC
 
 [Read the school comparison on GitHub](../showcase/schools.md) or [download and open the single-file study](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/index.html). Select USC to try a five-, ten- or fifteen-minute walk between two Monday classes. The official sample plan and the Fall 2026 schedule are distinct observations. Two unverified room locations and an approval requirement make the connection conditional. The analyst view in [the local workbench](web/README.md) uses the same audited course, plan and term identifiers.
+
+### What improved, who lost and what stays locked
+
+[Compare the two Cornell projections](ithaca/BOUNDS.md). The joint graph fits in 31 abstract slots with a peak of 3,817 registrations. In another case the number of clashing class pairs fell by six and 216 more people had a conflict. [The next lower-bound check](ithaca/fractional.json) and [a separate repair design](ithaca/clusters.json) preserve both results.
+
+[USC's catalog links](catalogs/pathways/usc_arch_load/) produce different matches depending on the use of printed or linked course numbers. [The local assignment interface](coordination/LOCAL-ROUTING.md) separates approval-preserving supplementation from a new joint schedule. Existing closures and incomplete awards stay fixed in the first operation.

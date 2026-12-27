@@ -1,0 +1,32 @@
+{
+  "id": "ithaca-repair-3",
+  "registered_utc": "2026-12-27T13:30:59Z",
+  "basis": {
+    "first": "6a3bf271a023920068d37a7658d89b9583e6a9a4b87b1835567a8d1356bd0ed5",
+    "second": "bdc7bc4f8147387a408ce64f7098d0c29627c2cd30e608abb81f69cb2fa7f0b7",
+    "scopes": [
+      "joint",
+      "bracket"
+    ],
+    "intervals": [
+      [
+        24,
+        31
+      ],
+      [
+        15,
+        21
+      ]
+    ]
+  },
+  "evidence_type": "public_simulation",
+  "N": null,
+  "K": null,
+  "hard_violations": null,
+  "pass_95": null,
+  "question": "Can full reassignment of conflict clusters resolve the remaining cases while avoiding individual harm from simply counting clashing class pairs? The second study left 7 people with conflicts on the joint graph at 30 slots. At 21 slots for the smaller graph reducing the edge count from 53 to 47 increased affected people from 78 to 294 despite an earlier successful coloring. Preserve those observations.",
+  "cases": "Both graphs with the full original person, node and registration sets for that scope. For joint run 24 through 31 inclusive. For bracket run 15 through 21 inclusive and 24, also retaining the previously successful 21-slot upper endpoint. No pooling or replacing earlier solutions. Any proof from the fractional experiment is separate. Attempt every one of the 16 cases even if the lower bound improves.",
+  "method": "Single independent search at each budget with seed 260904 on one worker, with at most 1,500,000 recoloring steps and 160 generations. Start with deterministic full saturation and degree proposals. Use independent-set partitions, a mixture of seeded saturation or greedy orderings, tabu moves, and partition crossover for diversification. Reuse no appointments from another budget, trial or earlier full graph. Retain a complete witness only when checked against every original basket. Temporary partials or a conflicting proposal receive no feasibility credit.",
+  "priorities": "Evaluate candidate checkpoints by distinct people with at least one clash, then clashes weighted by shared people, then edge count, then peak simultaneous registrations and dispersion. A candidate harming more people than the deterministic initial control must not displace it. Keep paired benefits and losses even if the number with clashes is unchanged. Within the search, local moves may use the less costly edge count or weighted conflict count. When a clear assignment exists attempt to balance simultaneous registrations while retaining separation. Show results for all registration loads and both levels where applicable, and the maximum concurrent classes separately from registrations.",
+  "implementation": "A local native JavaScript worker using typed arrays is permitted. Keep all sensitive intermediate data in parent and worker memory. No external transport or user identifiers. Record both processes' peak memory conservatively by summing their reported high-water marks. Cap each case at 180 s and 1024 MiB including proposal transfer, independent basket audit and serialized delivery. Record any seed or iteration cutoff to reproduce the same final choices. Common acquisition, data and graph validation are timed separately. All failures and open bounds stay visible. No evidence concerning weekly class clocks, permissions, unmet demand, faculty or real room limits is asserted."
+}
