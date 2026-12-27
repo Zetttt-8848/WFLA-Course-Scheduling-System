@@ -2,6 +2,13 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 授课量边界和期末考试日历，未完成
+
+远端前置提交 `563427ab01aedee33b1a25e70e0d180227ddf704` 已核对。本轮 8 项合成上界、1 条真实局部日历，总表 84,862 行，正式 41 校 902 个单元没有新增实测通过。
+
+- [授课边界](university/coordination/DUTIES.md) 逐一重建 8 张原表和事故后的解。双故障在允许未来课任意改时并去除教室竞争的宽松上界下，受损 300 人仍仅能恢复 150 人，距 285 差 135。至少另需 2 个授课班次许可，必要性不等于足够。5 万人两例的原始重放各逾 247 秒，上界求证各不足 0.25 秒，原时限成绩不变。复核 `python -m university.coordination.duty_study verify`。
+- [Georgia Tech](university/provenance/atlanta_exams/) 两版矩阵与五份课纲核对。405 个数学 CRN 有 151 个能映射候选考试时窗，120 对不同课程首个上课时段错开但候选考试重叠。无实际报名或缓考许可。复核 `python -m university.provenance.atlanta_exams`。
+
 ## 2026-12-27 · 注册口径、在读与合聘，未完成
 
 已核对远端 `7576711e42f91667f0889e4f21881a2ede88bb32` 和两平台测试。进度表新增 17 条真实局部观察，共 84,853 行。41 校 902 个正式单元仍欠完整原始需求与资源权限。

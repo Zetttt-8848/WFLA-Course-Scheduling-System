@@ -362,3 +362,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 人数如何对应到排课
 
 [MIT 历年本科人数、第二专业与合聘](provenance/mit_calendar/)区分同一人在专业表、师资表和课程需求中的出现次数。[Georgia Tech 秋季教学班核对](provenance/atlanta_oscar/)保留 405 个 CRN 和两种联选角色。直接核验与公开索引转录分列。跨表冲突、师资可用时间和原始请求均不以估计覆盖。
+
+### 恢复上限与考试周
+
+[合成授课量证据](coordination/DUTIES.md)分开原时限、离线可行解和授课上界。双故障的受损群体仍差 135 人。[Georgia Tech 期末日历](provenance/atlanta_exams/)保留不同时点的两个版本和 120 对潜在冲突。假设的考试许可单列。
