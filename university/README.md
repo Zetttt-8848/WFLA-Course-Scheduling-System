@@ -366,3 +366,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 恢复上限与考试周
 
 [合成授课量证据](coordination/DUTIES.md)分开原时限、离线可行解和授课上界。双故障的受损群体仍差 135 人。[Georgia Tech 期末日历](provenance/atlanta_exams/)保留不同时点的两个版本和 120 对潜在冲突。假设的考试许可单列。
+
+### 两天的转场方向
+
+[USC 双向换课示例](catalogs/pathways/usc_arch_load/studio/)把 74 行培养示例对应到秋季课程。对照周二和周四可以看到，把一节课整体延后会缩短另一天的转场窗口。两个教学示例共用同一对课，具体教室和个人许可待核实。

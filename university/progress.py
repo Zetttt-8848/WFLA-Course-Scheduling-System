@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .catalogs.pathways.usc_arch_load.studio import progress as studio_windows
 from .coordination import duty_progress
 from .provenance.atlanta_exams import review as atlanta_exams
 from .provenance.mit_calendar import review as historical_mit
@@ -547,7 +548,8 @@ def records():
                    atlanta_displays, atlanta_honors,
                    ithaca_refinement, usc_windows,
                    historical_mit, atlanta_oscar,
-                   duty_progress, atlanta_exams):
+                   duty_progress, atlanta_exams,
+                   studio_windows):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

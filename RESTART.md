@@ -2,6 +2,13 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 反向转场和师生个人保护，未完成
+
+上次远端核对 `c5916ce0ece5e9f1944f35be4fa117973580bc3e`。统一表增加 1 行真实局部观察，累计 84,863 行。真实全校 902 项原始数据缺口未解除。
+
+- [USC](university/catalogs/pathways/usc_arch_load/studio/) 两个本科培养示例 74 行，46 行有院系课程链接，秋季表精确匹配 12 行。ARCH 215 和 ARCH 313 的先后顺序在周二和周四相反，表上各留 10 分钟。175 个条件测试和 3,969 个小组合另列。14 项通过。复核 `python -m university.catalogs.pathways.usc_arch_load.studio`。
+- 保护每名学生和教师的改时算法先用 15 个微例、32 个时间组合检查，20 个符合个人保护约束，5 项通过。实施大规模对照前固定程序。复核 `python -m pytest -q university/coordination/test_protected_clocks.py`。另有 112 组受限和无改动上限的授权重排计时已落盘，逐项冷验与上下界分析中，原始目录 `output/dec27/windows-1` 仅供本地恢复。
+
 ## 2026-12-27 · 授课量边界和期末考试日历，未完成
 
 远端前置提交 `563427ab01aedee33b1a25e70e0d180227ddf704` 已核对。本轮 8 项合成上界、1 条真实局部日历，总表 84,862 行，正式 41 校 902 个单元没有新增实测通过。
