@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 名额临界值、登记口径与本地界面
+
+[e02f853](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/e02f8535ce510e1ea7a039f2d15853fea9f6ddc3) 已在远端核对，两平台自动检查成功。工作台呈现当前样本与真实验收的区别，支持师生峰值周定位、独立复核和只读展示页。运行 `python -m university.web.smoke --all`，16 个公开课表模拟、41 个合成面板和 6 个小案例通过。用正式 Waitress 启动方式在 Chrome 实测 41 校、4 种宽度。较早的开发服务器测试在首次切换时未完成，保留本地记录。
+
+本轮台账 80,825 行，含 11 组聚合改进与 16 条登记定义或历史观察。另有 12 个许可和容量分离的合成反事实、22 个应急资源计算，独立复算分别运行 `python -m university.coordination.capacity verify` 和 `python -m university.coordination.recovery_bounds verify`。仅 5 个标准模拟事件能在限定资源及改动上限内实现全部服务目标。详见[比较与重建命令](university/coordination/README.md)。
+
+下一步核对本地 Illinois 351 事件及[等预算后续实验](university/champaign/followup.json)。此前在三次整楼搜索中发现超时。另有[多资源等价性方案](university/coordination/placements-protocol.json)。真实全校仍需经查证的同一学期全体需求与教学资源，尚无法验收。
+
 ## 2026-12-27 · 联合分配和 Illinois 排课占用
 
 [上一已核验提交 fa48ddc](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/fa48ddc495f9bfac3e87f4a20b2f62cf409a05a8)。以未登录的公开访问核对分支主页、[图文案例](showcase/README.md)、两张 SVG、交互 HTML 和公开来源 Excel。此次台账 80,798 行，含新增 88 条合成分配与 246 条分校分配。原 902 条真实全校记录保持未验证。

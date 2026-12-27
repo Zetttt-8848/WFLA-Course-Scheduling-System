@@ -6,7 +6,13 @@ export const h = value => String(value ?? '—').replace(/[&<>"']/g, c => (
 export const L = (map,k) => Object.hasOwn(map,k) ? h(map[k]) : h(k)
 export const fmt = (x,n=1) => x==null?'—':Number(x).toLocaleString('zh-CN',{maximumFractionDigits:n})
 export const pct = x => x==null?'—':fmt(x*100,2)+'%'
-export const ratio = (a,b) => b && a!=null ? pct(a/b) : '—'
+export const ratio = (a,b) => {
+  if(!b || a==null)return '—'
+  const n=100*a/b
+  // Reserve the displayed threshold for ratios that actually attain it.
+  if(100*a<95*b && n>=94.995)return '低于 95%'
+  return pct(a/b)
+}
 export const sign = x => x==null?'—':(x>0?'+':'')+fmt(x)
 export const join = (xs,sep='、') => xs?.length ? xs.map(h).join(sep) : '—'
 export const uniq = xs => [...new Set(xs.filter(x=>x!=null && x!==''))].sort((a,b)=>String(a).localeCompare(String(b),'zh-CN',{numeric:true}))
@@ -70,9 +76,9 @@ export const options = (map,val) => Object.entries(map).map(([k,v])=>option(k,v,
 export const field = (label,id,inside,extra='') => `<label class="field">${label}<select id="${id}" ${extra}>${inside}</select></label>`
 export const empty = text => `<div class="empty">${text}</div>`
 export const data = s => h(JSON.stringify(s))
-export const table = (head,rows,note='当前条件下没有记录',cls='') =>
+export const table = (head,rows,note='当前条件下没有记录',cls='',stacked=false) =>
   rows.length?`<div class="scroll ${cls}" tabindex="0"><table><thead><tr>${head.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead>
-  <tbody>${rows.map(row=>'<tr>'+row.map(v=>'<td>'+(v??'—')+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`:empty(note)
+  <tbody>${rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(stacked?' data-label="'+h(head[i])+'"':'')+'>'+(v??'—')+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`:empty(note)
 export const facts = pairs => `<dl class="facts">${pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+(v??'—')+'</dd>').join('')}</dl>`
 export const line = (a,b) => `<div class="line"><span>${a}</span><b>${b??'—'}</b></div>`
 const shapes = {

@@ -1,5 +1,5 @@
-import {$,$$,h,L,fmt,view,btn,mark,method,icon,badge,scopeTitle,cases,setup,close,modal} from './ui.js'
-import {schedule,section,cluster,daily,diagnostics} from './schedule.js'
+import {$,$$,h,L,fmt,view,btn,mark,method,icon,badge,scopeTitle,cases,setup,close,modal,weekDates,week0} from './ui.js'
+import {schedule,section,cluster,daily,diagnostics,lookup,filterPeople} from './schedule.js'
 import {analysis,research,filterPrograms} from './analysis.js'
 import {incident,choiceDetails,incidentValues} from './incident.js'
 import * as forms from './forms.js'
@@ -9,7 +9,7 @@ import {openRuns} from './runs.js'
 const key=$('meta[name=desk]').content
 const tab=()=>['schedule','groups','incident','research','economics'].includes(location.hash.slice(1))?location.hash.slice(1):'schedule'
 const holder=$('#workspace')
-let lastFile=null, timer, busy=false
+let lastFile=null, timer, busy=false, peakDate=null
 function say(text,isError=false){
   const box=$('#toast')
   ;($('#modal').open?$('#modal'):document.body).appendChild(box)
@@ -56,7 +56,28 @@ async function waiting(label,fn){
     $('#modal').removeAttribute('aria-busy')
   }
 }
-function top(){
+function workflow(d,active){
+  const valid=Boolean(d.stats?.valid)
+  const context=d.incident?'应急预览':valid?'当前方案':'已冻结输入'
+  const people=valid?'完整获配 '+fmt(d.stats.K)+' / '+fmt(d.meta.N)+' 人':'待排需求 '+fmt(d.meta.N)+' 人'
+  const toggle=d.incident?
+    (active==='incident'?'<a class="flow-action" href="#schedule">'+icon('calendar')+'查看课表</a>':
+      '<a class="flow-action" href="#incident">'+icon('bolt')+'修复方案</a>'):
+    btn('solver',icon('tune')+(valid?'求解设置':'开始排课'),'flow-action'+(valid?'':' next'))
+  return `<section class="workflow" aria-label="当前输入的排课操作" tabindex="-1">
+    <div class="flow-status">
+      <b>${context} · ${people}</b>
+      <span>真实全校尚未验证</span>
+    </div>
+    <div class="flow-actions">
+      ${btn('meta',icon('layers')+'核对输入','flow-action')}
+      ${toggle}
+      ${btn('audit',icon('verify')+'独立复核','flow-action')}
+      ${btn('lookup',icon('user')+'逐人负荷','flow-action',valid?'':'disabled title="取得有效课表后查看"')}
+    </div>
+  </section>`
+}
+function top(active){
   const d=view.d,t=d.term.match(/^(\d{4})-(fall|spring|winter|summer)$/)
   const term=t?t[1]+' '+({fall:'秋季',spring:'春季',winter:'冬季',summer:'夏季'})[t[2]]:h(d.term)
   const name=d.identity.kind==='example'?d.identity.title:d.school?.cn||d.school_id
@@ -67,7 +88,7 @@ function top(){
     <div class="row subtype">${badge(scopeTitle(d),'sky')}<span>${info}</span>${d.school?'<span class="en">'+h(d.school.en)+'</span>':''}
      ${d.incident?badge('应急预览','amber'):''}</div></div>
     <div class="row actions">${btn('import',icon('import')+'导入数据') }${btn('export',icon('export')+'导出','dark')}</div>
-    </div>`
+    </div>${workflow(d,active)}`
 }
 function draw(){
   if(!view.d)return
@@ -78,7 +99,7 @@ function draw(){
   }
   document.title=({schedule:'课表工作台',groups:'分组与负荷',incident:'应急重排',research:'院校证据',economics:'撤班复盘'})[active]+' · WFLA'
   const render=({schedule,groups:analysis,incident,research,economics})[active]
-  holder.innerHTML=(['research','economics'].includes(active)?'':top())+render()
+  holder.innerHTML=(['research','economics'].includes(active)?'':top(active))+render()
   if(active==='economics')openEconomics(api,draw,say)
   if(active==='incident'&&$('#event'))choiceDetails()
   if(active==='research'&&!view.research)loadData()
@@ -92,9 +113,32 @@ async function loadData(){
     if(tab()==='research')holder.innerHTML='<div class="empty">'+h(err.message)+'<br>'+btn('retry','重试')+'</div>'
   }
 }
+function focusMain(){
+  holder.focus({preventScroll:true})
+  window.scrollTo(0,0)
+  if(!peakDate)return
+  const day=peakDate
+  peakDate=null
+  // Keep the requested column visible even when the time gutter is sticky.
+  const head=$$('.day-head [data-date]').find(el=>el.dataset.date===day)
+  const target=$$('.weekgrid [data-date]').find(el=>el.dataset.date===day)
+  if(!head||!target)return
+  const calendar=$('.cal-wrap')
+  const gutter=$('.day-head>small')
+  const start=gutter.getBoundingClientRect().right
+  const width=calendar.getBoundingClientRect().right-start
+  const bounds=head.getBoundingClientRect()
+  calendar.scrollLeft+=bounds.left-start-Math.max(0,(width-bounds.width)/2)
+  head.classList.add('peak')
+  target.classList.add('peak')
+  head.append(' · 峰值日')
+  if(window.innerWidth<=900)$('.timetable').scrollIntoView({block:'start'})
+  calendar.setAttribute('aria-label',day+' 为当前人员最早的峰值日')
+  calendar.focus({preventScroll:true})
+}
 function navigate(name){
   close()
-  if(tab()===name)draw()
+  if(tab()===name){draw();focusMain()}
   else location.hash=name
 }
 function change(route,obj,label,msg,reset=false,where=''){
@@ -103,9 +147,16 @@ function change(route,obj,label,msg,reset=false,where=''){
     close()
     setup(result,reset)
     if(where)navigate(where)
-    else draw()
+    else {
+      draw()
+      if(route==='switch'||route==='incident'){
+        const summary=$('#incident-comparison')
+        summary?.focus({preventScroll:true})
+        summary?.scrollIntoView({block:'start'})
+      }else focusMain()
+    }
     const fail=view.d.action==='no_candidate'
-    say(fail?'没有可核验的新方案，原有记录已保留。':msg,fail)
+    if(fail||!['incident','switch'].includes(route))say(fail?'没有可核验的新方案，原有记录已保留。':msg,fail)
   })
 }
 function file(id){
@@ -115,7 +166,7 @@ function file(id){
   return f
 }
 function person(id,role){
-  return waiting('正在核对个人逐日负荷',async()=>daily(await api('person',{id,role})))
+  return waiting('正在核对个人逐日负荷',async()=>daily(await api('person',{id,role}),role))
 }
 function load(spec){
   return change('demo',spec,'正在重建原始分配与教学日','课表已从原始输入重建',true,'schedule')
@@ -167,6 +218,21 @@ async function act(node){
     case 'cluster':return cluster(value,Number(node.dataset.part))
     case 'daily':return person(view.person,view.mode)
     case 'profile':return person(value,view.role)
+    case 'lookup':return lookup(value||(
+      tab()==='schedule'&&['student','instructor'].includes(view.mode)?view.mode:view.role))
+    case 'lookup-prev':return filterPeople(-1)
+    case 'lookup-next':return filterPeople(1)
+    case 'lookup-day':return person(value,$('#lookup-role').value)
+    case 'peak-week':{
+      const offset=weekDates(view.d).indexOf(week0(node.dataset.day))
+      if(offset<0)return
+      view.offset=offset
+      peakDate=node.dataset.day
+      view.mode=node.dataset.role
+      view.person=value
+      view.kind='week'
+      return navigate('schedule')
+    }
     case 'reset-filter':view.mode='all';view.person='';break
     case 'week':case 'list':view.kind=task;break
     case 'back':view.offset--;break
@@ -185,19 +251,29 @@ async function act(node){
     case 'accept-published':return fromEvidence('published',true)
     default:return
   }
+  const following=new Set(['list','week','role','next','back'])
   draw()
+  if(following.has(task)){
+    const match=$$('[data-do]',holder).find(b=>b.dataset.do===task&&b.dataset.key===value)
+    const target=match?.disabled?$('#week'):match
+    target?.focus({preventScroll:true})
+  }
 }
 document.addEventListener('click',event=>{
+  if(event.target.closest('.skip')){event.preventDefault();return focusMain()}
   const node=event.target.closest('[data-do]')
   if(node&&view.d)act(node).catch(e=>say(e.message,true))
   else if(node?.dataset.do==='retry')start()
 })
 document.addEventListener('input',event=>{
   if(event.target.id==='program-query')filterPrograms()
+  if(event.target.id==='lookup-query')filterPeople()
 })
 document.addEventListener('change',event=>{
   const el=event.target,k=el.id
   if(k==='program-filter')return filterPrograms()
+  if(k==='lookup-role')return filterPeople()
+  if(k==='upload-file')return forms.fileState()
   if(k==='kind'||k==='key'||k==='case')return forms.dataset(k)
   if(k==='audit-file'){
     lastFile=null
@@ -205,7 +281,7 @@ document.addEventListener('change',event=>{
     return
   }
   if(k==='solve-mode')return forms.updateMode()
-  if(k==='event'||k==='manual'||k==='level')return choiceDetails()
+  if(k==='event'||k==='manual'||k==='level')return choiceDetails(k==='level')
   if(k==='restored'){$('[data-do="restore"]').disabled=!el.checked;return}
   if(k==='clear-check'){$('[data-do="clear"]').disabled=!el.checked;return}
   if(k==='mode'){view.mode=el.value;view.person=''}
@@ -223,7 +299,7 @@ $('#modal').addEventListener('close',()=>{
   if($('#modal').contains($('#toast')))document.body.appendChild($('#toast'))
   if(!$('#modal').open)$('#body').replaceChildren()
 })
-window.addEventListener('hashchange',()=>{draw();window.scrollTo(0,0)})
+window.addEventListener('hashchange',()=>{draw();focusMain()})
 async function start(){
   try{
     const [catalog,state]=await Promise.all([api('catalog'),api('state')])

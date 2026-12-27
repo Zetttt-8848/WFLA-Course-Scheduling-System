@@ -53,12 +53,21 @@ export function dataset(changed){
 export const demoSpec=()=>({kind:$('#kind').value,key:$('#key').value,case:$('#case')?.value,method:$('#method')?.value})
 export function upload(){
   modal('导入学校与学期',`<div class="stack">${exitNote()}<p>先在本机将师生信息替换为匿名代号。请勿导入姓名、联系方式、原始学号或未经授权的记录。</p>
+    <p class="notice neutral">导入成功后先冻结需求。请核对人数与资料缺口，再选择求解或载入外部方案。</p>
     <div class="file-box"><label class="field">匿名输入 · campus-1 JSON 或 exchange-1 Excel<input id="upload-file" type="file" accept=".xlsx,.json"></label>
-    <small>最大 48 MiB。工作簿内的公式、宏或外部引用均不接受。</small></div>
+    <small>最大 48 MiB。工作簿内的公式、宏或外部引用均不接受。</small>
+    <div role="status" id="file-state"></div></div>
     <div class="row">${exportLink('blank.xlsx',icon('export')+'空白模板') }
       ${exportLink('baseline.xlsx','当前输入示例')}</div>
     <details><summary>字段与核对方法</summary><p>先配置校历、通勤、教学资源和班次许可，再填写全部学生及获准课程。保留缺资料者与所有难排学生。导入后查看冻结需求、零需求说明及在册差额，再选择排课策略。</p></details>
-    <div class="row between"><a href="/static/guide.html" class="link" target="_blank" rel="noopener">完整填写说明 ↗</a>${btn('upload','检查并导入','primary')}</div></div>`)
+    <div class="row between"><a href="/static/guide.html" class="link" target="_blank" rel="noopener">完整填写说明 ↗</a>${btn('upload','检查并导入','primary','disabled')}</div></div>`)
+}
+export function fileState(){
+  const f=$('#upload-file').files[0]
+  const issue=!f?'请选择本机文件。':!f.size?'文件为空，请重新选择。':
+    f.size>48*1024*1024?'文件超过 48 MiB，请检查输入。':''
+  $('#file-state').textContent=issue||'已选择文件。点击后在本机检查格式和名册。'
+  $('[data-do="upload"]').disabled=Boolean(issue)
 }
 export function solve(){
   const d=view.d
@@ -71,6 +80,7 @@ export function solve(){
   if(['synthetic','public_simulation'].includes(d.evidence_type))variants.readiness='联合排课 · 预置余量'
   modal('求解设置',`<div class="stack">
     <div class="row">${scopeTitle(d)} · ${fmt(d.meta.N)} 人 · ${fmt(d.sections.length)} 个候选班</div>
+    ${d.meta.incomplete || d.meta.unaccounted ? `<p class="notice">资料不完整仍计入 ${fmt(d.meta.incomplete)} 人，在册差额 ${fmt(d.meta.unaccounted)} 人。请先核对输入范围。</p>`:''}
     ${field('排课策略','solve-mode',options(variants,'balanced'))}
     <div id="weight-box">${field('均衡权重 · 学生 / 教师','weights',options({equal:'1 / 1 · 同等权重',student:'2 / 1 · 倾向学生',teacher:'1 / 2 · 倾向教师'},'equal'))}</div>
     <div id="keep-box" ${d.stats?.valid?'':'hidden'}><label class="check"><input type="checkbox" id="protect" ${d.stats?.valid?'checked':''}>保护当前完整获配者</label>
@@ -121,16 +131,22 @@ export function audit(){
   modal('独立复核课表',`<div class="stack"><p class="sub">从输入重新展开教学日期、人员、房间和席位占用。外部文件必须与当前输入哈希一致。无效课表不会替换当前版本。</p>
     ${view.d.stats?.valid?btn('audit-current',icon('verify')+'复核当前方案','primary wide'):''}
     <div class="file-box stack"><label class="field">外部方案 · plan.json<input type="file" id="audit-file" accept=".json"></label>
-    ${btn('audit-external','检查外部方案','wide')}</div><div id="audit-result"></div></div>`)
+    ${btn('audit-external','检查外部方案','wide')}</div><div id="audit-result" role="status" tabindex="-1"></div></div>`)
 }
 export function auditResult(x,isFile){
   $('#audit-result').innerHTML=`<section class="stack">
     <div class="titleline">${mark(x.valid,'独立复核通过','复核未通过')}<span>${fmt(x.hard_violations)} 项硬违规</span></div>
     ${x.valid?line('完整获配',fmt(x.K)+' / '+fmt(x.N)):table(['问题','对象','班号','说明'],x.errors.map(r=>[
         why(r.code),h(r.entity),join(r.sections),h(r.detail)]))}
+    <p class="sub">${x.valid?'该结论仅适用于当前冻结输入和候选课表，真实全校覆盖尚未验证。':
+      '本次复核未通过，工作区保持原样。请按问题清单核对输入与课表。'}</p>
+    ${x.valid&&!isFile?btn('lookup',icon('user')+'查看逐人负荷','wide'):''}
     <small>输入 SHA-256</small><code>${h(x.input_hash)}</code>
     ${isFile&&x.valid&&!view.d.incident?btn('activate','使用已核验方案','primary'):''}
     ${isFile&&view.d.incident?'<p class="sub">事件期间仅可检查，不能替换基线。</p>':''}</section>`
+  const box=$('#audit-result')
+  box.focus({preventScroll:true})
+  box.scrollIntoView({block:'nearest'})
 }
 export function meta(){
   const d=view.d,m=d.meta,s=d.stats

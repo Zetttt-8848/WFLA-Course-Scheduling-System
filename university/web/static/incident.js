@@ -5,7 +5,7 @@ const scenarioFields={
   instructor_absence:'teachers',lab_closure:'rooms',building_closure:'buildings',
   demand_surge:'new_students',section_cancelled:'sections',travel_delay:'minutes'}
 const labels={teachers:'请假教师',rooms:'关闭实验室',buildings:'停用楼宇',sections:'取消班次'}
-export function choiceDetails(){
+export function choiceDetails(levelOnly=false){
   const d=view.d
   const e=$('#event').value,explicit=$('#manual').checked,lev=view.catalog.levels[$('#level').value]
   const required=e==='compound'?Object.values(scenarioFields):[scenarioFields[e]]
@@ -22,9 +22,12 @@ export function choiceDetails(){
   const assumptions=[required.some(k=>Object.hasOwn(labels,k))?'受影响资源比例 '+pct(lev.targeted_share):'',
     required.includes('new_students')?'新增 '+pct(lev.new_share)+' 需求':'',
     required.includes('minutes')?'跨楼增加 '+lev.delay_minutes+' 分钟':''].filter(Boolean)
-  $('#spec').innerHTML=explicit?items:`<p class="sub">按登记种子选择资源。${join(assumptions)}。班次实际变更数按原开班数检查。</p>`
+  // Changing the budget must not erase the hand-entered scope or demand.
+  if(!explicit||!levelOnly)$('#spec').innerHTML=explicit?items:`<p class="sub">按登记种子选择资源。${join(assumptions)}。班次实际变更数按原开班数检查。</p>`
+  const maxChanges=Math.floor(Math.round(lev.max_changed_share*100)*(d.stats?.open_count||0)/100)
+  $('#quick-bounds').textContent='每种策略限时 '+lev.recovery_seconds+' 秒，最多调整 '+maxChanges+' 个班。'
   $('#bounds').innerHTML=[line('恢复时限',lev.recovery_seconds+' 秒 / 策略'),
-    line('改班上限',Math.floor(Math.round(lev.max_changed_share*100)*(d.stats?.open_count||0)/100)+' 班 · '+pct(lev.max_changed_share)),
+    line('改班上限',maxChanges+' 班 · '+pct(lev.max_changed_share)),
     line('新增原未受损者失配上限','0 人')].join('')
 }
 export function incidentValues(){
@@ -42,7 +45,9 @@ function incidentForm(d){
   const choices=view.catalog.events.map(k=>`<option value="${k}" ${k==='lab_closure'&&!d.laboratories.length?'disabled':''}>${eventLabel[k]}${k==='lab_closure'&&!d.laboratories.length?' · 无实验室标识':''}</option>`).join('')
   return `<div class="layout incident-form"><section class="card stack">
     <div class="titleline"><h2>登记突发事件</h2>${badge(local?'本机输入':'模拟事件','sky')}</div>
-    <p class="sub">各策略都从当前已核验的课表独立出发。生效日之前的授课冻结，资源限制持续至本学期结束。</p>
+    <p class="sub">各策略都从同一基线独立出发。生效日前的授课冻结，资源限制持续至学期结束。登记后只生成本机预览。</p>
+    <div class="incident-baseline"><b>事件前完整获配 ${fmt(d.stats.K)} / ${fmt(d.stats.N)} 人</b>
+      <span id="quick-bounds" role="status"></span></div>
     <div class="two">${field('事件类型','event',choices)}${field('事件强度','level',options(levels,'light'))}</div>
     <label class="field">生效日<input type="date" id="cutoff" min="${h(d.calendar.first)}" max="${h(d.calendar.last)}" value="${h(d.calendar.first)}" required></label>
     <label class="check"><input type="checkbox" id="manual" ${local?'checked disabled':''}>指定受影响资源或新增请求</label>
@@ -79,7 +84,8 @@ function outcome(d,z){
     return [`<b>${L(method,key)}</b>`,x.valid?fmt(x.K)+' / '+fmt(x.N):'无有效方案',fmt(x.hard_violations),
       y.affected?fmt(y.recovered)+' / '+fmt(y.affected):'不适用',y.new_N?fmt(y.new_K)+' / '+fmt(y.new_N):'无新增',
       fmt(y.newly_unserved),fmt(y.changed_sections),fmt(y.recovery_s,2),mark(y.combined_threshold,'达到','未达'),
-      key===z.active?badge('当前预览','sky'):find('strategy',key,'查看','compact')]
+      key===z.active?badge('当前预览','sky'):btn('strategy','查看','compact',
+        `data-key="${h(key)}" aria-label="查看${L(method,key)}策略"`)]
   })
   const changes=(c.edits||[]).map(t=>{
     const sec=d.sections.find(x=>x.id===t.section)
@@ -90,7 +96,7 @@ function outcome(d,z){
   const people={affected_ids:'固定受损人群',recovered_ids:'限时恢复',unrecovered_ids:'未及时恢复',newly_unserved_ids:'原本未受损却失配',new_ids:'新增请求人群',
     reallocated_ids:'原名册安排变动',unserved_ids:'当前未完整'}
   return `<div class="stack">
-    <section class="card stack">
+    <section id="incident-comparison" tabindex="-1" class="card stack">
       <div class="titleline"><h2>${L(eventLabel,e.event)} · ${L(levels,e.level)}</h2>${btn('rollback',icon('reset')+'核对与回滚','compact')}</div>
       <p class="sub">${h(e.cutoff)} 起生效 · ${e.basis==='explicit_local'?'手动登记':'仿真'} · 原完整 ${fmt(d.original.K)}/${fmt(d.original.N)}
          · 限时 ${fmt(c.limit_s)} 秒 · 改班上限 ${pct(c.max_changed_share)}</p>
@@ -100,7 +106,8 @@ function outcome(d,z){
       <details><summary>事发后原表的冲突 · ${fmt(z.error_count)} 项</summary>
         ${table(['类型','标识','班号','说明'],z.errors.map(r=>[why(r.code),h(r.entity),join(r.sections),h(r.detail)]),'无原表硬冲突')}
         ${z.error_count>z.errors.length?'<small>只显示前 150 项。</small>':''}</details>
-      ${table(['策略','K / N','硬违规','恢复 / 受损','新增 K / N','新增失配','改班','秒','联合检查','预览'],scores)}
+      <p class="preview-hint" role="status">当前预览为<b>${L(method,z.active)}</b>。切换策略保留原始基线，本机不会发布课表。请核查各方案的违规和缺口。</p>
+      ${table(['策略','完整 / 总数','硬违规','恢复 / 受损','新增完整 / 新增','新增失配','改班','用时（秒）','联合检查','预览'],scores,'暂无策略','strategy-results',true)}
       <p class="sub">联合检查包含总体获配、受损恢复、原完整未受损者保护、改班与预算限制。新人覆盖单列，不能用总体结果代替。</p>
     </section>
     <section class="card stack">

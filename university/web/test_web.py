@@ -1,6 +1,7 @@
 """HTTP regression tests for the isolated, local-only course desk."""
 from io import BytesIO
 from copy import deepcopy
+from pathlib import Path
 import json
 import re
 from zipfile import ZipFile
@@ -50,6 +51,40 @@ def desk():
 
 def sample(key):
     return dict(kind="example",key=key)
+
+
+def test_standalone_showcase_never_enters_the_local_workspace():
+    app=create_app()
+    app.testing=True
+    c=app.test_client()
+    url="/showcase"
+    study=c.get(url)
+    public=Path(__file__).resolve().parents[2]/"showcase"/"index.html"
+    assert study.status_code==200 and study.mimetype=="text/html"
+    assert study.get_data(as_text=True)==public.read_text(encoding="utf-8")
+    assert "Set-Cookie" not in study.headers and b'<meta name="desk"' not in study.data
+    policy=study.headers["Content-Security-Policy"]
+    assert "default-src 'none'" in policy and "script-src 'sha256-" in policy
+    assert "sandbox allow-scripts" in policy and "allow-same-origin" not in policy
+    assert c.get("/api/state").status_code==401
+    assert c.get(url+"?file=other.html").status_code==400
+    assert c.get(url,headers={"Sec-Fetch-Site":"cross-site"}).status_code==403
+    assert c.get(url,environ_overrides={"REMOTE_ADDR":"192.0.2.4"}).status_code==403
+    home=c.get("/")
+    assert b'href="/showcase"' in home.data
+    assert "script-src 'self'" in home.headers["Content-Security-Policy"]
+    assert c.post(url).status_code in (403,405)
+    assert c.get(url+"/README.md").status_code in (403,404)
+
+
+def test_study_is_identical_with_an_active_plan_and_has_no_desk_credential(desk):
+    c,h,post,_=desk
+    initial=c.get("/showcase")
+    active=post("demo",sample("joint"))
+    again=c.get("/showcase")
+    assert initial.data==again.data and h["X-WFLA-Desk"].encode() not in again.data
+    assert active["meta"]["input_hash"].encode() not in again.data
+    assert c.get("/api/state",headers=h).json["view"]["meta"]==active["meta"]
 
 
 def test_ephemeral_sessions_origin_and_versions(desk):

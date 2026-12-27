@@ -61,6 +61,41 @@ The first verification command reconstructs all 88 archived plans against regene
 
 The comparison prints every row, including changes to witnesses, stages and resource measurements. It exits unsuccessfully if any scored outcome changes. Wall-clock cutoffs and solver versions can change incumbent quality or optimal ties. Recorded elapsed times and memory are observations from the original run. Replaying a certificate validates its allocation and score given those observations.
 
+### Follow-up after the zero group floor
+
+For single-major systems with repeated demographic patterns, `from university.coordination.aggregation import execute` enables a second, exact method. It preserves the same course network, faculty and facility constraints. Repeated sets of local integer allocations are counted by multiplicity, then expanded back to all original student IDs. A double-major input or a profile above the enumerator budget uses the original pooled method. The [bound derivation](aggregation-bounds.md) describes the conditional search and fallback. The public [follow-up release](aggregation-results.json) covers all eight normal and three stress inputs. It never overwrites the first study.
+
+| N | Complete | First pooled worst | Follow-up worst | Original campus solver seconds | First pooled seconds | Follow-up seconds | Follow-up groups below 95% |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 940 | 2/3 | 2/3 | 0.58 | 119.76 | 0.23 | 94 |
+| 10,000 | 9,400 | 2/3 | 2/3 | 9.67 | 119.79 | 1.63 | 909 |
+| 50,000 | 47,000 | 0 | 2/3 | 73.42 | 119.83 | 6.06 | 4,505 |
+
+All follow-up solves reported optimality. The independent checker uses exact rational arithmetic to prove that the observed worst share, largest capped deficit and capped sum attain their conditional bounds whenever that shortcut applies. At 50,000 students it reduced 5,000 majors to 18 repeated types and 60 admissible profile patterns. Some three-person groups include one student unavailable for the only permitted meeting, so no schedule can exceed a 2/3 worst share. The 47,000 authorized seats are a hard 94% ceiling. The first pooled solution had only 2,231 groups below target because it concentrated losses in fewer groups, including zero service for some. The improved solution gives worst share priority. These are single-run solver times on the study host and exclude independent audit time.
+
+The initial follow-up run stopped before case four when the fixture named registration shared a checkpoint filename with the suite manifest. The [checkpoint record](checkpoint-note.json) binds all three completed first attempts. They were retained and replayed after disambiguating the filenames.
+
+```sh
+python -m university.coordination.aggregation_study verify
+python -m university.coordination.aggregation_study run --out tmp/dec27/coordination/new-aggregation
+```
+
+### What one more seat changes
+
+The [capacity boundary study](capacity-protocol.json) is a separate counterfactual. With one shared course and a mandatory request per person, a complete timetable cannot serve more than the minimum of individual eligibility, room capacity and approved section size. The [12 audited extensions](capacity-results.json) keep every prior student in exactly the same package. Each attains that upper bound. The two rightmost columns require a **hypothetically larger physical room**. No added capacity is assumed in the original benchmark.
+
+| N | Original | Authorization alone | Physical capacity alone | Both, one authorized seat short | Both at the threshold |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 940 | 940 | 940 | 949 | 950 |
+| 10,000 | 9,400 | 9,400 | 9,400 | 9,499 | 9,500 |
+| 50,000 | 47,000 | 47,000 | 47,000 | 47,499 | 47,500 |
+
+The integer test fails at 47,499 even though rounding the displayed percentage to two decimal places could show 95.00%. Run `python -m university.coordination.capacity verify` to regenerate the rosters, room and authorization changes, prior allocations and raw audits.
+
+### Independent recovery ceiling
+
+[A separate finite calculation](recovery-bounds.json) enumerates all possible linked lecture and lab pairs per cohort, including closures. It carries shared backup instructor assignments, travel and spare-room slots in a dynamic program. Every maximum requires an independently audited matching timetable. The [22 event certificates](recovery-results.json) expose the best attainable K for each edit count, the minimum changes at maximum K, and the best K within the registered edit limit. The two global solvers achieved the maximum and minimum edit count for that maximum in every case. For this specific fixture only five standard events can meet all student goals before timing is considered. Run `python -m university.coordination.recovery_bounds verify` to reconstruct the bounds.
+
 ### Whole-package sensitivity
 
 [Read the 82 school-level comparisons](SCHOOLS.md). The retained baseline is the default in every row. The [compact certificates](scale-results.json) include every exchange pair, losses against each earlier allocation, and the denominators and individual service ceilings of all groups whose ceilings miss their targets.

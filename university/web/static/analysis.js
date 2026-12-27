@@ -46,7 +46,8 @@ function loads(d){
   })
   people.sort((a,b)=>b.load.peak-a.load.peak||b.load.adjacent_high-a.load.adjacent_high||a.id.localeCompare(b.id))
   return `<section class="card stack">
-    ${colHead('师生负荷',`<div class="seg">${['student','instructor'].map(k=>find('role',k,k==='student'?'学生':'教师',role===k?'chosen':'')).join('')}</div>`)}
+    ${colHead('师生负荷',`<div class="seg" role="group" aria-label="负荷角色">${['student','instructor'].map(k=>
+      btn('role',k==='student'?'学生':'教师',role===k?'chosen':'',`data-key="${k}" aria-pressed="${role===k}"`)).join('')}</div>`)}
     <div class="row between"><select aria-label="负荷统计对象" id="compare">${options({active:role==='student'?'完整获配学生':'实际授课教师',all:'名册全体'},view.compare)}</select>
       <span class="sub">共 ${fmt(people.length)} 人</span></div>
     <div class="tiles">${kv('单日峰值 P95',fmt(pop.peak.p95))}${kv('最重单日峰值',fmt(pop.peak.max))}
@@ -64,7 +65,7 @@ function loads(d){
       <details><summary>查看失配与必修退化人员</summary>
       <p>失配 · ${join(pair.lost)}</p><p>必修减少 · ${join(pair.mandatory_losses)}</p></details>`:
       '<p class="sub">保留同一批人员的上一版课表后可查看配对变化。</p>'}
-    <h3>个人明细</h3>
+    <div class="titleline"><h3>个人明细</h3>${find('lookup',role,icon('user')+'查找匿名人员','compact')}</div>
     ${table(['匿名标识','峰值','连续分钟','相邻高负荷','缺用餐窗口','通勤分钟','到校天数','逐日'],people.map(p=>[
       find(role,p.id,h(p.id)),...[p.load.peak,p.load.longest_run,p.load.adjacent_high,p.load.missed_meals,p.load.travel_minutes,p.load.days].map(n=>fmt(n)),
       find('profile',p.id,'查看')]),'当前对象无可用记录','limit-table')}

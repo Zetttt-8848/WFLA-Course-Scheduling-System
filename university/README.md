@@ -262,3 +262,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 联合求解新增[分群整数模型](coordination/engine.py)和[独立枚举器](coordination/oracle.py)。运行 `python -m university.coordination.study run --out output/new-coordination` 和 `python -m university.coordination.study verify --out output/new-coordination`。首次运行需要新的目录，暂停后沿用原目录可恢复。44 个案例对照已在本地跑通并复核。50,000 人模拟中完整获配为 47,000，最差组仍可为零，完整记录单列后续复验。另登记 [Illinois 教室占用和停用实验](champaign/protocol.json)。
 
 [41 校的两组分配对照](coordination/SCHOOLS.md)保留旧版每校完整获配名单，并在同一排课资源下对比两个发布前的转配假设。每校两种仿真的整数 K/N 均达到模拟总体线，但仍有低于目标的分组。原名单全部锁定时，82 组能增加的完整人数上界均为零。部分情景继承假设性扩容。此处没有真实学生、真实资源验收或校方应用记录。[公开时地占用](champaign/README.md)单独按日期复算，以教学分钟表述。
+
+[工作台](web/README.md)已加入逐人负荷、峰值周定位和英语展示页，获配分子旁直接列出证据限制。[登记口径核对](provenance/MEASUREMENTS.md)区分 13 校的初始请求、注册、候补和拒绝。另见[联合分配](coordination/README.md)的第二版分组控制、容量临界值和事件上界。固定名额下，合成 50,000 人例的最差组从 0 提高到 2/3，完整人数仍为 47,000。只有分别满足教学许可和教室容量两项条件，才可能在另一组假设下给 47,500 人同时安排完整课表。

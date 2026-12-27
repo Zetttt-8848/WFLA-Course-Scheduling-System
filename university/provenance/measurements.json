@@ -1,0 +1,272 @@
+{
+  "schema": "registration-measures-v1",
+  "checked": "2026-12-27",
+  "evidence_type": "real_partial",
+  "status": "reference_only",
+  "cards": [
+    {
+      "school_id": "yale.edu",
+      "url": "https://registrar.yale.edu/registration/yale-college-registration/understanding-course-demand-statistics",
+      "locator": "Yale College · Course Demand Statistics",
+      "unit": "course by term and day",
+      "access": "CAS",
+      "observation": "报告区分注册、候补及旁听。跨列共享课程可分代码查看并汇总，未显示人数上限。"
+    },
+    {
+      "school_id": "yale.edu",
+      "url": "https://registrar.yale.edu/registration/discussionlab-sections/understanding-discussionlab-section-statistics",
+      "locator": "Yale · Discussion / Lab Section Statistics",
+      "unit": "discussion or lab section",
+      "access": "CAS",
+      "observation": "讨论与实验课另表列上限、已注册、候补、空位和日时地点。支持导出，但需校内登录。"
+    },
+    {
+      "school_id": "berkeley.edu",
+      "url": "https://calanswers.berkeley.edu/training/dashboards-and-reports/student-curriculum/weekly-enrollment-management-dashboard-job-aid",
+      "locator": "Cal Answers · Data Source and Update Schedule",
+      "unit": "historical week vs census / end-of-term instant",
+      "access": "documentation",
+      "observation": "完整周按周内曾出现的登记聚合。最新周以查询前一晚为准。CEN 和 EOT 则为单一时点。"
+    },
+    {
+      "school_id": "berkeley.edu",
+      "url": "https://calanswers.berkeley.edu/training/dashboards-and-reports/student-curriculum/weekly-enrollment-management-dashboard-job-aid-2",
+      "locator": "Cal Answers · Class Tracking, six metrics",
+      "unit": "class section × registration week",
+      "access": "documentation",
+      "observation": "注册、注册上限、满班比例、候补、候补上限和拒绝分列。无法确认拒绝是否与候补重复。"
+    },
+    {
+      "school_id": "berkeley.edu",
+      "url": "https://calanswers.berkeley.edu/training/dashboards-and-reports/student-curriculum/weekly-enrollment-management-dashboard-job-aid-3",
+      "locator": "Cal Answers · Course Demand Report, Sample Question and Answer",
+      "unit": "course × chosen snapshot",
+      "access": "documentation",
+      "observation": "需求指标是注册加候补。筛选示例仅含数学本科课程和指定周次，不能作当期总量。"
+    },
+    {
+      "school_id": "berkeley.edu",
+      "url": "https://calanswers.berkeley.edu/getting-access-cal-answers/how-request-access",
+      "locator": "Cal Answers · Global Dashboards",
+      "unit": "dashboard authorization",
+      "access": "documentation",
+      "observation": "汇总看板按身份开放，校方提供其他访问申请步骤。说明页不等于研究授权。"
+    },
+    {
+      "school_id": "berkeley.edu",
+      "url": "https://registrar.berkeley.edu/registration/enrollment/",
+      "locator": "Berkeley Registrar · Enrollment Periods",
+      "unit": "student × enrollment phase",
+      "access": "documentation",
+      "observation": "持续在读本科生第一阶段上限 13.5 学分，第二阶段 17.5 学分，候补也占额度。"
+    },
+    {
+      "school_id": "berkeley.edu",
+      "url": "https://econ.berkeley.edu/courses/course-enrollment-policies",
+      "locator": "Economics · Waitlists, Enrollment Restrictions",
+      "unit": "Economics lecture and chosen discussion",
+      "access": "documentation",
+      "observation": "需讲授和所选分班同时有座位。讲授序号只在对应分班有空位时适用。第一阶段有专业限制和明确例外，某些座位另有许可条件。"
+    },
+    {
+      "school_id": "berkeley.edu",
+      "url": "https://gspp.berkeley.edu/programs/course-information",
+      "locator": "Berkeley Goldman School · Spring 2027 registration timeline",
+      "unit": "Goldman School calendar",
+      "access": "documentation",
+      "observation": "页面所列第二阶段为 2026-11-23 至 2027-01-10。该日程提供学校内时间背景，经济系个体预约另核。"
+    },
+    {
+      "school_id": "umich.edu",
+      "url": "https://its.umich.edu/enterprise/administrative-systems/data-warehouse/data-areas/teaching-learning/larc",
+      "locator": "U-M ITS · About LARC, How do I get access?",
+      "unit": "student, student-term, student-class",
+      "access": "application",
+      "observation": "分学生、学期及班级提供历史数据。使用需校方申请并经数据管理方审核，另需 IRB 与 MOU。"
+    },
+    {
+      "school_id": "umich.edu",
+      "url": "https://www.its.umich.edu/data/analytics/m-reports/content-reports/enrollment",
+      "locator": "U-M M-Reports · Enrollment Trend Reports, Access Details",
+      "unit": "course × term or freshman cohort",
+      "access": "application",
+      "observation": "已注册总量可与容量比较，分新生队列查看。报告需通过 OARS 申请。"
+    },
+    {
+      "school_id": "umich.edu",
+      "url": "https://deepblue.lib.umich.edu/bitstream/2027.42/155130/1/ulisrael_1.pdf",
+      "locator": "U-M Deep Blue · U. Israel, 2020, §§2.3–2.4.1, pp. 11–13",
+      "unit": "2011 undergraduate entrants and classmates, historical network",
+      "access": "published_study",
+      "observation": "共课关系基于同一学期实际修读。样本凭毕业或在读状态筛选，外围同学的历次选课观测不全，网络和表 2.1 的截止学期不同。"
+    },
+    {
+      "school_id": "umich.edu",
+      "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/112114/karepker.pdf%3Bsequence%3D1",
+      "locator": "U-M Deep Blue · Analysis of Student Coenrollment Networks, 2015, Tables 1–2",
+      "unit": "2006–2013 entrants, pseudonymous course-taking fields",
+      "access": "published_study",
+      "observation": "表列假名标识、学科、课号、学分与修读学期。公开的字段说明未给出个人完整请求、班号与拒绝记录。"
+    },
+    {
+      "school_id": "wisc.edu",
+      "url": "https://search.data.wisc.edu/specifications/27682",
+      "locator": "UW–Madison · Course Enrollment Counts, Technical Notes",
+      "unit": "course × term × plan",
+      "access": "documentation",
+      "observation": "交叉挂牌课程并入当学期主学科。按计划统计时每项专业或证书各计一次。早于 2006–07 春季的主学院信息另有缺陷。"
+    },
+    {
+      "school_id": "wisc.edu",
+      "url": "https://search.data.wisc.edu/glossary/189681",
+      "locator": "UW–Madison · Wait List Total, Functional Definition",
+      "unit": "class section",
+      "access": "documentation",
+      "observation": "指标为单班候补人数。跨班合计无法直接去重。"
+    },
+    {
+      "school_id": "wisc.edu",
+      "url": "https://search.data.wisc.edu/glossary/180686",
+      "locator": "UW–Madison · Course Enrollment, Functional Definition",
+      "unit": "class section",
+      "access": "documentation",
+      "observation": "课程登记按班统计人数。关联导出器的说明不证明已取得数据。"
+    },
+    {
+      "school_id": "wisc.edu",
+      "url": "https://kb.wisc.edu/registrar/page.php?id=15644",
+      "locator": "UW–Madison · Course Search & Enroll, How many wait lists?",
+      "unit": "student × term × credits",
+      "access": "documentation",
+      "observation": "本科生在秋春学期可候补至 18 学分，暑期 12 学分。不同班次候补记录可能属于同一学生。"
+    },
+    {
+      "school_id": "rice.edu",
+      "url": "https://registrar.rice.edu/students/reg_instructions",
+      "locator": "Rice · ESTHER, Select Requested Courses",
+      "unit": "undergraduate requested section",
+      "access": "documentation",
+      "observation": "向系统提交的 Requested 课表仍须经过分配，不能认定学生已经获得席位。"
+    },
+    {
+      "school_id": "rice.edu",
+      "url": "https://registrar.rice.edu/students/spring-2027-registration-undergraduate-students",
+      "locator": "Rice Registrar · Spring 2027, Request and Add/Drop periods",
+      "unit": "Spring 2027 undergraduate registration",
+      "access": "documentation",
+      "observation": "2026 年 11 月 13 日锁请求，16 日发分配结果，18 日开启增退和候补。课程请求阶段的学生运动员优先安排不沿用至增退阶段。"
+    },
+    {
+      "school_id": "stanford.edu",
+      "url": "https://pwr.stanford.edu/enrolling-pwr",
+      "locator": "Stanford · PWR Enrollment",
+      "unit": "PWR ranked section preferences",
+      "access": "documentation",
+      "observation": "申报七项按序偏好，按第一到第七选择计成七个必修课请求会高估需求。"
+    },
+    {
+      "school_id": "dartmouth.edu",
+      "url": "https://writing.dartmouth.edu/curriculum/registration/first-year-seminar-registration",
+      "locator": "Dartmouth · First-year Seminar Registration",
+      "unit": "first-year seminar",
+      "access": "documentation",
+      "observation": "每班上限 16，未获首选者可在更改期再选，不保留候补名单。没有候补不能证明无未满足首选。"
+    },
+    {
+      "school_id": "brown.edu",
+      "url": "https://registrar.brown.edu/faculty/course-information",
+      "locator": "Brown Registrar · Course Information, Canvas",
+      "unit": "course site registration status",
+      "access": "documentation",
+      "observation": "Canvas 可能同时包含购物车学生和正式注册者，必须单独查看状态。"
+    },
+    {
+      "school_id": "jhu.edu",
+      "url": "https://uis.jhu.edu/sis-help-for-students/my-waitlist-classes/",
+      "locator": "Johns Hopkins · My Waitlist Classes, Pending Enrollment",
+      "unit": "offer and conditional add/drop",
+      "access": "documentation",
+      "observation": "系统区分在队、获要约和附条件替换。后者须以退掉另一门为前提。"
+    },
+    {
+      "school_id": "ufl.edu",
+      "url": "https://registrar.ufl.edu/registration/waitlist",
+      "locator": "Florida Registrar · Waitlist updates",
+      "unit": "Spring 2027 undergraduate registration",
+      "access": "documentation",
+      "observation": "本科候补最多 18 学分。收到名额通知后需及时办理，增退期末系统清除剩余排队状态。"
+    },
+    {
+      "school_id": "nd.edu",
+      "url": "https://registrar.nd.edu/courses-classrooms/classes/using-courseleaf-to-schedule-classes/novo-waitlist/",
+      "locator": "Notre Dame Registrar · NOVO Waitlist",
+      "unit": "class waitlist",
+      "access": "documentation",
+      "observation": "空位出现后不自动从候补名单转入正式选课。旧例中出现的日期不能外推。"
+    },
+    {
+      "school_id": "ucsd.edu",
+      "url": "https://blink.ucsd.edu/instructors/student-reporting/enroll-grades/class-list-statistics.html",
+      "locator": "UCSD · Campus Class List Statistics, Access",
+      "unit": "section, class level, college and term",
+      "access": "application",
+      "observation": "可分班、学院、学期和学生层次统计修读与期末在读，需完成培训及申请。"
+    },
+    {
+      "school_id": "illinois.edu",
+      "url": "https://dair.illinois.edu/administrative-tools/course-information/",
+      "locator": "Illinois DAIR · Course Information",
+      "unit": "section and instructional units by reporting unit",
+      "access": "restricted",
+      "observation": "报表包含课程、班次和教学单位等，限获准雇员使用。不可把报表字段说明当已下载的全校数据。"
+    },
+    {
+      "school_id": "illinois.edu",
+      "url": "https://gfx.grainger.illinois.edu/nsr/course-availability",
+      "locator": "Illinois Grainger · Course Availability Notifications",
+      "unit": "individual section notification",
+      "access": "documentation",
+      "observation": "可以收藏班次以接收空位通知。通知本身不能确认已注册。"
+    }
+  ],
+  "historical": {
+    "michigan_network": {
+      "url": "https://deepblue.lib.umich.edu/bitstream/2027.42/155130/1/ulisrael_1.pdf",
+      "publication": 2020,
+      "period": "2011-fall/2016-fall",
+      "cohort": "2011-fall undergraduate entrants including transfer students, graduated or still enrolled by 2016-winter",
+      "unit": "historical student vertices",
+      "cohort_nodes": 6738,
+      "other_nodes": 62208,
+      "all_nodes": 68946,
+      "course_nodes": 6152
+    },
+    "michigan_table": {
+      "url": "https://deepblue.lib.umich.edu/bitstream/2027.42/155130/1/ulisrael_1.pdf",
+      "locator": "Table 2.1 and §2.4.1",
+      "period": "2011-fall/2016-winter",
+      "unit": "reported enrolled students per course across terms",
+      "selection": "Ten highest degree-centrality courses in this historical network, in published order",
+      "enrolled": {
+        "STATS 250": 20231,
+        "ASTRO 106": 4065,
+        "UC 280": 12632,
+        "ECON 101": 14065,
+        "PSYCH 111": 12516,
+        "DANCE 100": 2761,
+        "ANTHRCUL 101": 8190,
+        "ENGLISH 223": 3184,
+        "SPANISH 232": 7206,
+        "PSYCH 240": 6621
+      }
+    },
+    "berkeley_example": {
+      "url": "https://calanswers.berkeley.edu/training/dashboards-and-reports/student-curriculum/weekly-enrollment-management-dashboard-job-aid-3",
+      "locator": "Sample Question and Answer",
+      "period": "2015-fall/week-05",
+      "unit": "published example of qualifying courses",
+      "selection": "Mathematics, lower or upper division, enrollment > 50 and (enrollment + waitlist) / limit > 85%",
+      "reported_courses": 14
+    }
+  }
+}

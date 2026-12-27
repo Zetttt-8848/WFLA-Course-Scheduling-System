@@ -1,8 +1,11 @@
 """Single-computer, ephemeral university scheduler. No administrative data store."""
 from __future__ import annotations
 from dataclasses import dataclass,field
+from base64 import b64encode
+from hashlib import sha256
 from io import BytesIO
 from ipaddress import ip_address
+from pathlib import Path
 from secrets import token_urlsafe,compare_digest
 from threading import Lock
 from time import monotonic
@@ -50,7 +53,7 @@ def create_app():
         if (request.headers.get("Origin",host)!=host or
                 request.headers.get("Sec-Fetch-Site","none") not in ("same-origin","none")):
             return failure("请从本机工作台打开",403)
-        if request.endpoint in ("static","health"):
+        if request.endpoint in ("static","health","showcase"):
             return
         with guard:
             now=monotonic()
@@ -76,9 +79,11 @@ def create_app():
     def private(response):
         response.headers.update({"Cache-Control":"private, no-store","Referrer-Policy":"no-referrer",
             "X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY",
-            "Cross-Origin-Resource-Policy":"same-origin",
-            "Content-Security-Policy":"default-src 'self'; object-src 'none'; base-uri 'none'; "
-            "script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'"})
+            "Cross-Origin-Resource-Policy":"same-origin"})
+        if request.endpoint!="showcase" or response.status_code!=200:
+            response.headers["Content-Security-Policy"]=(
+                "default-src 'self'; object-src 'none'; base-uri 'none'; "
+                "script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'")
         return response
 
     @app.errorhandler(HTTPException)
@@ -103,6 +108,28 @@ def create_app():
     @app.get("/")
     def home():
         return render_template("index.html",token=g.desk.token)
+
+    @app.get("/showcase",provide_automatic_options=False)
+    def showcase():
+        """Serve only the self-contained public study, outside workspace/session handling."""
+        if request.query_string:
+            return failure("展示页不接受参数",400)
+        target=Path(__file__).resolve().parents[2]/"showcase"/"index.html"
+        if not target.is_file():
+            return failure("未找到公开展示页，请检查项目文件",404)
+        # Normalize CRLF just as the HTML parser does. Only the single compiled
+        # study script may execute. The page also enforces its own digest.
+        page=target.read_text(encoding="utf-8")
+        if page.count("<script>")!=1 or "</script>" not in page.partition("<script>")[2]:
+            return failure("公开展示页格式有误",503)
+        inline=page.partition("<script>")[2].partition("</script>")[0]
+        digest=b64encode(sha256(inline.encode("utf-8")).digest()).decode("ascii")
+        response=app.response_class(page,mimetype="text/html")
+        response.headers["Content-Security-Policy"]=(
+            "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; "
+            "img-src data:; style-src 'unsafe-inline'; script-src 'sha256-"+digest+"'; "
+            "sandbox allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox")
+        return response
 
     @app.get("/api/catalog")
     def catalog():
