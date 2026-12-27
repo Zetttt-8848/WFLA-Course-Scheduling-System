@@ -1,4 +1,20 @@
-# WFLA 校园运筹与排课系统
+# WFLA Course Scheduling System
+
+**[Read the illustrated study on GitHub](showcase/README.md)** · [Compare 41 universities](showcase/schools.md) · [Download the source workbook](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-sources.xlsx)
+
+When a discussion section closes, who can keep their courses? This project schedules classes, allocates shared places, and checks each student’s assignments again after a disruption.
+
+[![Two possible repairs for a simulated economics student. Moving the discussion to Monday gives 40 class dates and a peak of 100 minutes. A Thursday discussion gives 54 dates and a peak of 50 minutes.](showcase/week.svg)](showcase/README.md)
+
+The example uses public UC Berkeley class times and synthetic students. **Under the original limits, none of the 24 displaced students recovered.** Allowing 23 extra registrations in existing rooms gave the same 23 students two options. One schedule uses fewer days. The other cuts the busiest day in half for this course. The whole simulated cohort still falls short of 95%. Real university-wide feasibility remains unverified.
+
+- **Try the [interactive replay](showcase/index.html)** by choosing *Download raw file* and opening the saved HTML file. It includes 3,114 cancellation scenarios and works offline.
+- [Check the data sources](university/provenance/SCHOOL_INDEX.md) · [See how the threshold is tested](university/campus/PROTOCOL.md) · [Reproduce the analysis](university/showcase/README.md)
+- [Run the scheduling workbench](university/web/README.md) to import de-identified requests locally, generate assignments and audit the exported timetable.
+
+## WFLA 校园运筹与排课系统
+
+[图文研究](showcase/README.md) · [逐校统计与证据](university/provenance/README.md) · [研究恢复记录](RESTART.md)
 
 ## 大学研究开发分支
 

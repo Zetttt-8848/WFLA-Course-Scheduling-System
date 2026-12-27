@@ -1,0 +1,73 @@
+# One canceled class. Two ways to repair a week.
+
+A Thursday economics discussion disappears from the timetable. Can the students keep their courses? If they can, how much of their week has to change?
+
+**[Explore the interactive study](index.html)** · [Compare all 41 universities](schools.md) · [Reproduce the results](../university/showcase/README.md)
+
+On GitHub, open `index.html`, choose **Download raw file** and open the downloaded file in a browser. The entire replay works offline. The illustrated version below needs no download.
+
+## Same students, same seats, different weeks
+
+This simulation uses UC Berkeley’s public fall 2026 [ECON C125 lecture](https://classes.berkeley.edu/content/2026-fall-econ-c125-001-lec-001) and [discussion listings](https://classes.berkeley.edu/sections/associated/518212). The cancellation and the students are synthetic. Extra registrations are hypothetical.
+
+Removing discussion 103 displaces 24 students in one scenario. Even moving other students restores **none** under the original limits. A separate experiment asks what would happen if 23 additional registrations were permitted within existing room capacities. Two repairs now serve exactly the same 23 people.
+
+![Two schedules for the same simulated student. A Monday discussion gives 40 class dates and a busiest day of 100 minutes. A Thursday discussion gives 54 dates and a peak of 50 minutes.](week.svg)
+
+- **Fewer days.** Discussion 102 meets Monday at 15:10, after the lecture. This course meets on **40 dates** with **100 minutes** on its busiest day.
+- **Lighter days.** Discussion 106 meets Thursday at 12:10. This course meets on **54 dates** with **50 minutes** on its busiest day.
+
+Every one of the 23 students has that trade-off in the model. Other courses, commuting, homework and preferences remain unknown. Counting dates with this class cannot tell us how many trips to campus a person would save.
+
+### What does 95% mean here?
+
+| Question | Students | Result |
+|---|---:|---:|
+| Who in the canceled discussion got a complete schedule back? | 23 of 24 | **95.8%** |
+| Who in the entire simulated economics cohort has a complete schedule after repair? | 4,684 of 5,128 | **91.3%** |
+| Who in the real undergraduate population has a complete schedule? | Unknown | **Unverified** |
+
+Before cancellation, 4,685 simulated students had complete schedules. One more lost a required discussion. The 443 who were missing something already stay in the denominator.
+
+## Beyond one example
+
+The study tests **all 173 discussion cancellations** under 18 combinations of paired demand, transfer time and room policy. Of 3,114 events, 2,872 displace someone. The remaining 242 have an undefined recovery rate.
+
+![Among 2,872 simulated events with displaced students, 628 reached 95% recovery by changing affected students only, 644 if others could move and 2,320 with hypothetical extra registrations.](recovery.svg)
+
+The first two policies use existing limits. The third permits extra registrations but freezes all other assignments. Even with that permission, **552** of the 2,872 events fall short. These scenario counts describe the registered experiment and do not estimate the probability of a real cancellation.
+
+<details>
+<summary><b>Ripple effect</b> · Can one group keep its seats if another group moves?</summary>
+
+In [ECON 140, discussion 104](https://classes.berkeley.edu/sections/associated/518240), replacing only the 30 displaced students’ assignments restores no one. Moving 30 other students as well restores all 30 without increasing registration limits. No previously unaffected student loses a complete schedule.
+
+Use class 21857, 50% paired requests, zero minutes of transfer time and both ambiguous rooms excluded. The zero-minute assumption is a sensitivity test.
+
+</details>
+
+<details>
+<summary><b>Seat shortage</b> · Can a high overall percentage hide a local failure?</summary>
+
+In [ECON 100A, discussion 102](https://classes.berkeley.edu/sections/associated/518144), even the extra-registration policy restores just 10 of 30 displaced students. Meanwhile, 5,221 of the 5,431 simulated students have complete schedules. A single aggregate rate would hide a severe local shortage.
+
+Use class 21858, no paired requests, zero minutes of transfer time and both ambiguous rooms excluded.
+
+</details>
+
+<details>
+<summary><b>No students displaced</b> · Why is some recovery undefined?</summary>
+
+In [ECON C171, discussion 102](https://classes.berkeley.edu/sections/associated/518278), the initial schedule has no previously complete student assigned to the withdrawn section under these assumptions. Zero divided by zero cannot count as a recovery success.
+
+Use class 21890 with the same assumptions as the seat shortage example.
+
+</details>
+
+## From one department to a university
+
+The [institutional table](schools.md) compares calendars, undergraduate and instructional staff counts, and program evidence for 41 universities including ties. Calendars and headcounts describe scale. They do not reveal individual course requests, teaching availability or permission to allocate a room.
+
+**No university in this release has a verified full-campus result.** Formal evaluation needs a complete undergraduate denominator and an independent audit for every school and scenario. The [acceptance protocol](../university/campus/PROTOCOL.md) keeps these results separate from public simulations.
+
+[Experiment design](../university/berkeley/econ.json) · [Workload comparison](../university/berkeley/days.json) · [Solver and audit code](../university/berkeley/) · [Rebuild the interactive edition](../university/showcase/)

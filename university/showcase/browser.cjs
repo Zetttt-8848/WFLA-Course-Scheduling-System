@@ -1,0 +1,254 @@
+// Local browser regression. Run from the repository root with Playwright available.
+'use strict'
+const {chromium} = require('playwright')
+const {mkdir, copyFile, readFile, writeFile} = require('node:fs/promises')
+const {resolve, join} = require('node:path')
+const {pathToFileURL} = require('node:url')
+const assert = require('node:assert/strict')
+
+async function verifyAllCases(page) {
+  // Check every Cartesian combination in bounded chunks, including the zero-exposure cases.
+  const totals = {cases:0, undefined:0, gains:0, justBelow:0}
+  for (let index = 0; index < 18; index++) {
+    const part = await page.evaluate(i => {
+      const get = id => document.getElementById(id)
+      const {matrix} = JSON.parse(get('evidence').textContent)
+      const p = matrix.panels[i]
+      const counts = {cases:0, undefined:0, gains:0, justBelow:0}
+      get('overlap').value = p.share
+      get('walk').value = p.walk
+      get('rooms').value = p.room
+      const error = detail => { throw Error(p.id + ' / ' + get('class').value + ': ' + detail) }
+      const pair = (n,d) => [n,d].map(x => x.toLocaleString('en-US')).join(' / ')
+      const cell = (el,n,d,goal) => {
+        if (!d) {
+          if (el.textContent !== 'Not applicable') error('undefined percentage')
+          return
+        }
+        const ok = 100*n >= goal*d
+        if (el.querySelector('strong').textContent !== pair(n,d)) error('wrong numerator or denominator')
+        const stamp = el.querySelector('.rate')
+        if (stamp.classList.contains('reached') !== ok) error('rounded pass')
+        const display = Number.parseFloat(stamp.textContent)
+        if (!Number.isFinite(display) || (display >= goal) !== ok || Math.abs(display - 100*n/d) > .05001) {
+          error('misleading percentage')
+        }
+        if (!ok && 100*n/d >= 94.95 && goal === 95) counts.justBelow++
+      }
+      matrix.sections.forEach((s,j) => {
+        get('class').value = s.id
+        const d = Object.fromEntries(matrix.headers.map((k,t) => [k,p.rows[j][t]]))
+        for (const goal of [95,100]) {
+          get('goal').value = goal
+          get('goal').dispatchEvent(new Event('change',{bubbles:true}))
+          const rows = Array.from(get('rows').children)
+          if (!get('outcome-title').textContent.includes(s.course) ||
+              !get('outcome-title').textContent.includes(s.section) ||
+              get('class-source').getAttribute('href') !== s.url || rows.length !== 4) error('wrong event')
+          const plans = [[0,0,0,0], [d.local,0,0,0], [d.global,d.moved,0,d.new],
+            [d['r'+goal],0,d['extra'+goal],0]]
+          plans.forEach(([n,m,extra,gain],r) => {
+            const cols = rows[r].cells
+            cell(cols[1],n,d.affected,r === 3 ? goal : 95)
+            if (cols[2].textContent !== String(m) || cols[3].textContent !== String(extra)) error('wrong cost')
+            cell(cols[4],p.complete - d.affected + n + gain,p.n,95)
+          })
+          if (!d.affected) counts.undefined++
+          if (d.new) counts.gains++
+          if (['bound','paid','changes','population'].some(k => /undefined|NaN|\bnull\b/.test(get(k).textContent))) {
+            error('missing explanation')
+          }
+          counts.cases++
+        }
+      })
+      return counts
+    },index)
+    for (const k of Object.keys(totals)) totals[k] += part[k]
+  }
+  assert.equal(totals.cases, 6228)
+  assert.equal(totals.undefined, 484)
+  assert.equal(totals.gains, 72)
+  assert(totals.justBelow > 0)
+  return totals
+}
+
+async function verifySchools(page) {
+  const pairs = await page.evaluate(() => {
+    const get = id => document.getElementById(id)
+    const {scope} = JSON.parse(get('evidence').textContent)
+    for (let i = 0; i < scope.schools.length; i++) {
+      const a = scope.schools[i], b = scope.schools[(i+1) % scope.schools.length]
+      get('first').value = a.id
+      get('second').value = b.id
+      get('second').dispatchEvent(new Event('change',{bubbles:true}))
+      const rows = get('comparison').children
+      ;[a,b].forEach((s,j) => {
+        const k = j + 1
+        const cell = r => rows[r].cells[k]
+        if (get('school-' + k).textContent !== s.name ||
+            !cell(2).textContent.includes(s.undergrads.toLocaleString('en-US')) ||
+            !cell(3).textContent.includes(s.instructors.toLocaleString('en-US')) ||
+            cell(4).textContent !== s.links + ' / ' + s.entries ||
+            cell(5).textContent !== (s.samples == null ? 'Unknown' : String(s.samples)) ||
+            cell(6).textContent !== 'Unverified' ||
+            !cell(7).lastElementChild.href.endsWith('=' + s.unit) ||
+            cell(7).firstElementChild.getAttribute('href') !== s.calendar[0] ||
+            (!s.last && !cell(1).textContent.includes('Unknown'))) throw Error(s.name)
+      })
+    }
+    return scope.schools.length
+  })
+  assert.equal(pairs, 41)
+  return pairs
+}
+
+async function geometry(page) {
+  const defects = await page.evaluate(() => {
+    const found = []
+    if (document.documentElement.scrollWidth > innerWidth) found.push('viewport overflow')
+    const visible = document.querySelectorAll('header,main,section,article,table,td,th,label,select,button,h1,h2,h3,summary,.meeting,.week-figures')
+    for (const e of visible) {
+      const box = e.getBoundingClientRect()
+      if (!e.clientWidth || (innerWidth <= 720 && e.closest('.results thead'))) continue
+      if (e.scrollWidth > e.clientWidth + 1 || box.left < -1 || box.right > innerWidth + 1) {
+        found.push([e.tagName,e.className,e.id,e.clientWidth,e.scrollWidth])
+      }
+    }
+    const grid = document.querySelector('.week-grid').getBoundingClientRect()
+    const hour = document.querySelector('.grid-row').getBoundingClientRect().height
+    const x = document.querySelector('.week-blocks').getBoundingClientRect()
+    if (Math.abs(grid.height - hour*5) > .5) found.push('hour grid mismatch')
+    for (const block of document.querySelectorAll('.meeting')) {
+      const rect = block.getBoundingClientRect()
+      const date = new Date(block.querySelector('time').dateTime)
+      const top = grid.top + (date.getHours()-11 + date.getMinutes()/60)*hour
+      const midpoint = x.left + (date.getDay()-.5)*x.width/5
+      if (Math.abs(rect.top - top) > .5 || Math.abs(rect.height - hour*50/60) > .5 ||
+          Math.abs((rect.left+rect.right)/2-midpoint) > .5 || rect.bottom > grid.bottom+.5) {
+        found.push(block.title)
+      }
+    }
+    const note = document.querySelector('.resource-note')
+    if (!note.clientHeight || !note.textContent.includes('23 hypothetical extra registrations')) found.push('missing approval')
+    return found
+  })
+  assert.deepEqual(defects, [], JSON.stringify(defects))
+}
+
+async function main() {
+  const output = resolve(process.argv[2] || 'output/dec27/showcase')
+  const solo = join(output,'offline')
+  await mkdir(solo,{recursive:true})
+  const file = join(solo,'index.html')
+  await copyFile(resolve(__dirname,'../../showcase/index.html'),file)
+  const browser = await chromium.launch({headless:true,channel:process.env.WFLA_TEST_BROWSER || undefined})
+  const errors = [], outside = []
+  try {
+    const ctx = await browser.newContext({offline:true,acceptDownloads:true,locale:'en-US',
+      viewport:{width:1280,height:900},timezoneId:'America/Los_Angeles',serviceWorkers:'block'})
+    await ctx.route(/^https?:/,r => {outside.push(r.request().resourceType());return r.abort()})
+    const page = await ctx.newPage()
+    page.setDefaultTimeout(30000)
+    page.on('pageerror',e => errors.push(e.message))
+    page.on('console',m => {if(m.type() === 'error') errors.push(m.text().slice(0,200))})
+    await page.goto(pathToFileURL(file).href)
+    const snap = name => page.screenshot({path:join(output,name+'.png'),animations:'disabled'})
+    const go = async id => page.locator(id).evaluate(e => e.scrollIntoView({block:'start'}))
+    const choice = async (key,value) => page.locator('#'+key).selectOption(String(value))
+    const week = async (key,peak,days) => {
+      const button = page.locator('[data-week="'+key+'"]')
+      await button.click()
+      assert.equal(await button.getAttribute('aria-pressed'),'true')
+      assert.equal(await page.locator('#peak').textContent(),String(peak))
+      assert.equal(await page.locator('#days').textContent(),String(days))
+      await geometry(page)
+    }
+    const preset = async key => page.locator('[data-example="'+key+'"]').click()
+    assert.equal(await page.locator('#class option').count(),173)
+    assert.equal(await page.locator('#first option').count(),41)
+    assert.equal(await page.locator('#second option').count(),41)
+    assert.equal(await page.locator('#class').inputValue(),'26166')
+    assert.equal(await page.locator('#peak').textContent(),'100')
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(() => document.activeElement.className),'skip')
+    await page.keyboard.press('Enter')
+    await page.locator('[data-week="spread"]').focus()
+    await page.keyboard.press('Space')
+    assert.equal(await page.locator('#peak').textContent(),'50')
+    await week('before',50,54)
+    assert.equal(await page.locator('.meeting').count(),4)
+    await week('compact',100,40)
+    assert.equal(await page.locator('.meeting').count(),5)
+    await page.locator('#week-info summary').click()
+    assert((await page.locator('#meetings').innerText()).includes('Social Sciences Building 60'))
+    await page.locator('#week-info summary').click()
+    await go('#top')
+    await snap('desktop')
+    await week('spread',50,54)
+    await snap('week-spread')
+    await page.locator('.action').click()
+    await snap('closures')
+    await preset('ripple')
+    assert.equal(await page.locator('.global td:nth-child(3)').textContent(),'30')
+    assert.equal(await page.locator('.global td strong').first().textContent(),'30 / 30')
+    await preset('shortage')
+    assert.equal(await page.locator('.paid td strong').first().textContent(),'10 / 30')
+    await preset('empty')
+    assert.equal(await page.locator('.paid td').first().textContent(),'Not applicable')
+    await preset('highlight')
+    await choice('goal',100)
+    assert.equal(await page.locator('.paid td strong').first().textContent(),'24 / 24')
+    const waiting = page.waitForEvent('download')
+    await page.locator('#save-replay').click()
+    const download = await waiting
+    assert.equal(download.suggestedFilename(),'econ-050-walk15-isolate-ccn26166-target100.json')
+    const exported = JSON.parse(await readFile(await download.path(),'utf8'))
+    assert.equal(exported.evidence_type,'public_simulation')
+    assert.equal(exported.pass_95,null)
+    assert.equal(exported.outcomes[3].complete,4685)
+    assert.equal(exported.outcomes[3].sample_threshold,false)
+    assert.equal(exported.outcomes[3].recovery_threshold,true)
+    assert.equal(exported.outcomes[3].extra,24)
+    await go('#campuses')
+    await snap('school-comparison')
+    const widths = [1440,1280,1091,1090,1024,891,890,768,721,720,550,530,430,390,375,360,320]
+    await preset('highlight')
+    for (const width of widths) {
+      await page.setViewportSize({width,height:width < 600 ? 844 : 940})
+      await week('compact',100,40)
+      await go('#top')
+      if (width === 390) await snap('mobile')
+      await week('spread',50,54)
+      if (width === 390 || width === 320) {
+        await go('.week')
+        await snap('week-' + width)
+        await go('#closures')
+        await snap('closures-' + width)
+        await go('.brief')
+        await snap('results-' + width)
+        await go('#campuses')
+        await snap('schools-' + width)
+      }
+    }
+    await page.setViewportSize({width:390,height:844})
+    await choice('first','unc.edu')
+    await choice('second','uchicago.edu')
+    await geometry(page)
+    await page.locator('.compare-box summary').click()
+    await page.locator('#method summary').click()
+    assert.equal(await page.locator('details[open]').count(),2)
+    await page.setViewportSize({width:1280,height:900})
+    await go('#method')
+    await snap('methods')
+    const campuses = await verifySchools(page)
+    const events = await verifyAllCases(page)
+    assert.deepEqual(errors,[])
+    assert.deepEqual(outside,[])
+    const summary = {events,campuses,widths,browser:browser.version(),networkRequests:outside.length,errors}
+    await writeFile(join(output,'browser-summary.json'),JSON.stringify(summary,null,2)+'\n')
+    console.log(JSON.stringify(summary))
+  } finally {
+    await browser.close()
+  }
+}
+main().catch(e => {console.error(e);process.exitCode=1})

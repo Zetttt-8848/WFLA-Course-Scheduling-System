@@ -122,6 +122,7 @@ from .census.faculty_detail.extension import duke_roles, hoya_links, nd_acms, nd
 from .policies import austin_signature, austin_events, austin_documents, austin_ugs_dates
 from .policies import austin_bio_flex, austin_exceptions, austin_enrollment
 from .longhorn import neuro_ledger
+from .provenance import registry as access_registry
 from .census.faculty_detail.extension import section_roles, ta_guides
 from .policies import austin_cs312, austin_chemistry
 from .catalogs.pathways.usc_media import records as usc_media
@@ -488,7 +489,7 @@ def records():
                    pittsburgh_paths, duke_roles, hoya_links, nd_acms, nd_support_paths,
                    austin_signature, austin_events, austin_documents, austin_ugs_dates,
                    austin_exceptions, austin_bio_flex, austin_enrollment, ta_guides, section_roles,
-                   neuro_ledger):
+                   neuro_ledger, access_registry):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

@@ -1,0 +1,136 @@
+"""End-to-end checks for the public, offline edition."""
+from collections import Counter
+from itertools import product
+import json
+import re
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+
+from bs4 import BeautifulSoup
+import pytest
+
+from . import data
+from .__main__ import PUBLIC, artifacts, literal, script_hash
+
+
+@pytest.fixture(scope="module")
+def published():
+    return data.build()
+
+
+def test_edition_matches_archive_exactly(published):
+    expected = artifacts(published)
+    assert set(expected) == {"week.svg", "recovery.svg", "schools.md", "index.html"}
+    for name, content in expected.items():
+        assert (PUBLIC / name).read_text(encoding="utf-8") == content, "Run python -m university.showcase"
+        assert not re.search(r"sim-\d{3}-\d{5}|file://|[A-Za-z]:\\|localhost|127\.0\.0\.1", content)
+        assert not re.search(r"@@[A-Z_]+@@", content)
+
+
+def test_every_registered_cancellation_and_both_goals(published):
+    m = published["matrix"]
+    assert m["events"] == 3114
+    assert m["pass_95"] is None and m["evidence_type"] == "public_simulation"
+    assert len(set(s["id"] for s in m["sections"])) == 173
+    assert all(urlsplit(s["url"]).hostname == "classes.berkeley.edu" for s in m["sections"])
+    assert len(m["panels"]) == 18
+    assert {(p["share"], p["walk"], p["room"]) for p in m["panels"]} == set(product(
+        (0, 50, 100), (0, 10, 15), ("isolate", "lower_reported")))
+    reasons, totals = Counter(), Counter()
+    for panel in m["panels"]:
+        assert panel["n"] + panel["paired"] == 5431 and panel["paired"] == panel["share"] * 606 // 100
+        assert len(panel["rows"]) == 173
+        for row in panel["rows"]:
+            r = dict(zip(m["headers"], row, strict=True))
+            reasons[m["reasons"][r["bound_reason"]]] += 1
+            n = r["affected"]
+            assert r["local"] <= r["global"] == r["upper"] <= n
+            assert 0 <= panel["complete"] - n + r["global"] + r["new"] <= panel["n"]
+            assert 0 <= r["r95"] <= r["r100"] == r["max_with_extra"] <= n
+            for label in ("local", "global", "r95"):
+                totals[label] += int(n > 0 and 100 * r[label] >= 95 * n)
+            for goal in ("95", "100"):
+                assert r["extra" + goal] + r["as_is"] == r["r" + goal]
+                assert 0 <= r["ease" + goal] <= r["harm" + goal] <= r["r" + goal]
+    assert reasons == Counter(no_exposure=242, seat_shortfall=1748, timing_or_walk=480, not_proven_below=644)
+    assert published["totals"] == dict(exposed=2872, empty=242, short=552, local=628, **{"global": 644}, r95=2320)
+    assert all(totals[k] == published["totals"][k] for k in totals)
+
+
+def test_same_people_and_different_denominators(published):
+    example = published["example"]
+    panel, row = data.pick(published["matrix"], example["when"])
+    assert (row["affected"], row["r95"], row["extra95"], row["global"]) == (24, 23, 23, 0)
+    assert (panel["complete"], panel["n"]) == (4685, 5128)
+    assert row["harm95"] == row["days95"] == 23 and row["ease95"] == 0
+    assert (panel["complete"] - 24 + 23) * 100 < panel["n"] * 95
+    assert row["r95"] * 100 >= row["affected"] * 95
+    assert example["hashes"]["nine"] == example["hashes"]["approval"] != example["hashes"]["eight"]
+    assert example["variants"] == {
+        "compact": {"peak": 100, "days": 40, "sections": ["26164", "26165"]},
+        "spread": {"peak": 50, "days": 54, "sections": ["26164", "26169"]},
+        "before": {"peak": 50, "days": 54, "sections": ["26164", "26166"]},
+    }
+    for k, values in (("ripple", (30, 0, 30, 30, 29)), ("shortage", (30, 0, 0, 0, 10)),
+                      ("empty", (0, 0, 0, 0, 0))):
+        _, r = data.pick(published["matrix"], published["links"][k])
+        assert tuple(r[f] for f in ("affected", "local", "global", "moved", "r95")) == values
+
+
+def test_do_not_promote_simulations_or_partially_observed_campuses(published, monkeypatch):
+    scope = published["scope"]
+    schools = scope["schools"]
+    assert len(schools) == len(set(s["id"] for s in schools)) == 41
+    assert scope["unverified"] == len(scope["scenarios"]) * len(schools) == 902
+    assert all(s["real_rate"] is None for s in schools)
+    assert sum(s["system"] == "quarter" for s in schools) == 9
+    assert [s["id"] for s in schools if not s["last"]] == ["uchicago.edu"]
+    assert sum(s["entries"] for s in schools) == 4332
+    assert sum(s["links"] for s in schools) == 4190
+    assert sum(s["samples"] is None for s in schools) == 6
+    assert sum(s["samples"] == 0 for s in schools) == 7
+    result = PUBLIC.joinpath("schools.md").read_text(encoding="utf-8")
+    assert result.count("\n| [") == 41
+    for school in schools:
+        assert school["name"] in result and school["calendar"][0] in result
+    invalid = {"school_id":"berkeley.edu", "evidence_type":"real_full", "status":"unverified",
+               "term":scope["term"], "run_id":"evidence-gap-v1", "K":4684, "N":5128, "pass_95":False}
+    monkeypatch.setattr(data, "lines", lambda: [json.dumps(invalid)])
+    with pytest.raises(ValueError, match="full-campus"):
+        data.study()
+
+
+def test_self_contained_html_and_safe_inline_json(published):
+    html = PUBLIC.joinpath("index.html").read_text(encoding="utf-8")
+    soup = BeautifulSoup(html, "html.parser")
+    scripts = soup.find_all("script")
+    assert len(scripts) == 2 and scripts[0]["id"] == "evidence"
+    assert scripts[0]["type"] == "application/json" and json.loads(scripts[0].string) == published
+    assert all(t["src"].startswith("data:image/svg+xml;base64,") for t in soup.select("[src]"))
+    assert not soup.select("script[src],iframe,form,object,embed,video,audio,link[rel=stylesheet]")
+    assert not re.search(r"@import|\burl\(", soup.find("style").string)
+    assert not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage)\b", scripts[1].string)
+    csp = soup.select_one('meta[http-equiv="Content-Security-Policy"]')["content"]
+    assert "default-src 'none'" in csp
+    assert all(script_hash(t.string) in csp for t in scripts)
+    assert script_hash(scripts[1].string + " ") not in csp
+    ids = [t["id"] for t in soup.select("[id]")]
+    assert len(ids) == len(set(ids))
+    assert all(a["href"][1:] in ids for a in soup.select('a[href^="#"]'))
+    assert all(soup.find("label", attrs={"for": t["id"]}) for t in soup.select("select"))
+    example = {"probe": "</script><img src=evil>&"}
+    assert "<" not in literal(example) and json.loads(literal(example)) == example
+
+
+def test_figures_have_descriptions_correct_bounds_and_no_external_content():
+    ns = "{http://www.w3.org/2000/svg}"
+    for stem in ("week", "recovery"):
+        root = ET.parse(PUBLIC / f"{stem}.svg").getroot()
+        assert all(t.tag.removeprefix(ns) in {"svg", "title", "desc", "rect", "line", "text"} for t in root.iter())
+        assert root.find(ns + "title").text and root.find(ns + "desc").text
+        for box in root.findall(ns + "rect"):
+            for origin, size in (("x", "width"), ("y", "height")):
+                assert 0 <= float(box.get(origin)) <= float(box.get(origin)) + float(box.get(size)) <= float(root.get(size))
+    bars = ET.parse(PUBLIC / "recovery.svg").getroot().findall(ns + "rect")
+    for rect, events in zip(bars[2::2], (628, 644, 2320), strict=True):
+        assert float(rect.get("width")) == pytest.approx(535 * events / 2872, abs=.001)

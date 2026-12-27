@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 展示、公开来源与联合分配
+
+上一已核验提交为 [18a9d99](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/18a9d990457fc46042b9d510bbd88be31c429729)。[图文版](showcase/README.md)可以直接由 GitHub 阅读。离线交互版为 `showcase/index.html`，已在 Chromium 验证 17 种宽度、41 校、6,228 次情景与目标切换，无外部请求。命令为 `python -m university.showcase --check`、`python -m pytest -q university/showcase`。
+
+本轮台账加入 41 条公开来源核对记录，共 80,464 条。93 条校方资料和 2,169 条房间记录的统计及证据边界见[七表成品](university/provenance/README.md)。`python -m university.provenance --check` 可核实来源。Michigan 的 CSV 等目录入口实际转登录，未读取校内资料。全程没有向院校提出数据申请。真实 41 校的 902 单元仍未验证。
+
+`python -m university.coordination.study verify --out output/dec27/coordination/campus` 已从本地冻结见证重放 44 例共 88 条合成结果，另有无修复基线。新机器先按[运行命令](university/README.md)重建到新目录。原最差组为零的问题保留，[聚合实验](university/coordination/aggregation-protocol.json)另起版本。下一步核验压缩见证，继续检验公开占用、UT 个人空档和独立封存接口。
+
 ## 2026-12-27 · UT Austin 路线和统一席位上界
 
 上次已核实的远端提交为 [2286a49](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/2286a49a16df62390f24256b6f2e3e99f24272c3)。本轮从本地原始投影重验 432 份方案，24 组时刻条件、216 对对照，逐号复核 25,920 条模拟分配记录。归档摘要、[失败对照及复跑命令](university/longhorn/README.md)已存。更新的四张进度表共 80,423 条，其中 902 条为真实全校未核验单元，K、N 和 pass_95 均无实测。进度表命令为 `python -m university.progress --xlsx output/research/progress.xlsx` 和 `python -m university.progress --check`。

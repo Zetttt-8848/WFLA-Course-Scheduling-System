@@ -254,3 +254,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [UT Austin 17 学分对照](longhorn/README.md)比较 216 组相同需求、相同净余量下的两种分配。独立复核 432 份方案，72 组达到模拟样本线，144 组的共享讲课池上界低于目标。完整获配者的排课峰值降至可证明的下界，长空档可能增加。全校真实验收仍待授权和独立数据。
 
 [Cornell、CMU、Princeton 的课堂岗位](census/faculty_detail/extension/section_roles.md)按 46 个班重新核对，另列 [Wake Forest 和 Emory 的助教工作规则](census/faculty_detail/extension/ta_guides.md)。课堂岗位分钟保留每周口径，未把岗位计数或有薪上限当成可用人力。
+
+## 2026 年 12 月 27 日的展示和审计
+
+[直接看英语图文案例](../showcase/README.md)，或将 [HTML 交互版](../showcase/index.html)下载到本地打开。两版都保留原有教室下的容量限制，明确区分另行假设的注册许可。筛选 41 校时可以同时查[校方权限、学期和来源](provenance/README.md)。93 个校方页面支持资料可用性核查，尚无能将 12 项全校证明核实完整的院校。七表[统计工作簿](provenance/campus-sources.xlsx)另附生成及逐单元检查。
+
+联合求解新增[分群整数模型](coordination/engine.py)和[独立枚举器](coordination/oracle.py)。运行 `python -m university.coordination.study run --out output/new-coordination` 和 `python -m university.coordination.study verify --out output/new-coordination`。首次运行需要新的目录，暂停后沿用原目录可恢复。44 个案例对照已在本地跑通并复核。50,000 人模拟中完整获配为 47,000，最差组仍可为零，完整记录单列后续复验。另登记 [Illinois 教室占用和停用实验](champaign/protocol.json)。

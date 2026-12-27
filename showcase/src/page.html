@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@@SECURITY@@">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="An interactive study of course scheduling. Compare two timetables for the same students, replay discussion cancellations and inspect the limits of the evidence.">
+<meta name="theme-color" content="#173c42">
+<title>WFLA Course Scheduling · A cancellation study</title>
+<link rel="icon" type="image/svg+xml" href="@@MARK@@">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the study</a>
+<header id="top">
+  <div class="nav-shell wrap">
+    <a class="wordmark" href="#top"><img src="@@MARK@@" alt="" width="34" height="34"><span>WFLA <span>Course Scheduling</span></span></a>
+    <nav aria-label="Study sections">
+      <a href="#story">Case study</a>
+      <a href="#closures">Replay</a>
+      <a href="#campuses">Universities</a>
+      <a href="#method">Methods</a>
+    </nav>
+    <a class="repo" href="@@REPO@@" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</header>
+<main>
+<noscript><p class="wrap">Enable JavaScript to use this offline replay. The <a href="@@REPO@@/showcase">illustrated case study on GitHub</a> also works without the interactive controls.</p></noscript>
+<section id="story" class="hero wrap" aria-labelledby="headline">
+  <div class="intro">
+    <p class="kicker"><span>Fall 2026</span>UC Berkeley · Economics</p>
+    <h1 id="headline">One canceled class.<br>Two ways to <em>repair a week.</em></h1>
+    <p class="lede">Both plans find seats for the same 23 of 24 students. One halves the minutes on this course’s busiest day. The other puts it on 14 fewer days.</p>
+    <p class="scope">Public class times, simulated students. Both plans assume 23 extra registrations in existing rooms.</p>
+    <a class="action" href="#closures">Try a different cancellation</a>
+  </div>
+  <article class="week" aria-labelledby="week-title">
+    <div class="week-header">
+      <div><p class="eyebrow">One simulated student</p><h2 id="week-title">ECON C125</h2></div>
+      <span>Sep 14–18, 2026</span>
+    </div>
+    <div class="switch" id="week-switch" role="group" aria-label="Show this student's week">
+      <button type="button" data-week="before" aria-pressed="false">Original</button>
+      <button type="button" data-week="compact" aria-pressed="true">Fewer days</button>
+      <button type="button" data-week="spread" aria-pressed="false">Lighter days</button>
+    </div>
+    <div id="timetable" aria-label="Weekly timetable, Pacific time"></div>
+    <div id="week-text" aria-live="polite" aria-atomic="true">
+      <p id="week-annotation"></p>
+      <dl class="week-figures">
+        <div><dt>Course peak per day</dt><dd><b id="peak"></b> min</dd></div>
+        <div><dt>Days with this course</dt><dd><b id="days"></b> this term</dd></div>
+      </dl>
+      <p class="resource-note">Both repairs require 23 hypothetical extra registrations.</p>
+    </div>
+    <details id="week-info">
+      <summary>Meeting times and rooms</summary>
+      <ul id="meetings"></ul>
+      <p>Only this course is modeled for this student. A day with this class may also include other commitments.</p>
+    </details>
+  </article>
+</section>
+<section class="scale" aria-labelledby="scale-title">
+  <div class="wrap scale-wrap">
+    <div>
+      <p class="eyebrow">Same repair, different questions</p>
+      <h2 id="scale-title">Who counts?</h2>
+      <p>One student still lacks a replacement. Hundreds more were already missing a course before the cancellation.</p>
+    </div>
+    <div class="fraction">
+      <h3>Students in the canceled section</h3>
+      <div><strong>23 <span>/ 24</span></strong><span>95.8%</span></div>
+      <p>Regained every requested component</p>
+    </div>
+    <div class="fraction">
+      <h3>All students in this simulation</h3>
+      <div><strong>@@CORE_K@@ <span>/ @@CORE_N@@</span></strong><span>@@CORE_PCT@@</span></div>
+      <p>Have complete schedules after repair</p>
+    </div>
+  </div>
+</section>
+<section id="closures" class="wrap chapter" aria-labelledby="replay-title">
+  <div class="section-head">
+    <div><p class="eyebrow">01 &nbsp; / &nbsp; Discussion cancellations</p>
+    <h2 id="replay-title">How far can the same seats go?</h2></div>
+    <p>Explore @@EVENTS@@ pre-term simulations. Each removes one of @@SECTIONS@@ discussion sections under one of @@PANELS@@ sets of assumptions. Every student stays in the count.</p>
+  </div>
+  <div class="presets" id="presets" role="group" aria-label="Example cancellations">
+    <span>Examples</span>
+    <button type="button" data-example="highlight">A student’s week</button>
+    <button type="button" data-example="ripple">Ripple effect</button>
+    <button type="button" data-example="shortage">Seat shortage</button>
+    <button type="button" data-example="empty">No one affected</button>
+  </div>
+  <div class="workbench">
+    <div class="controls" id="controls">
+      <label for="class">Canceled discussion<select id="class"></select></label>
+      <label for="overlap">Paired requests<select id="overlap"></select></label>
+      <label for="walk">Transfer time<select id="walk"></select></label>
+      <label for="rooms">Room limits<select id="rooms"></select></label>
+      <label for="goal">Extra-seat goal<select id="goal"><option value="95">Restore 95%</option><option value="100">Restore all</option></select></label>
+    </div>
+    <div class="brief" aria-live="polite" aria-atomic="true">
+      <h3 id="outcome-title"></h3>
+      <p id="outcome-lead"></p>
+    </div>
+    <table class="results">
+      <caption class="sr">Results by repair strategy for this cancellation</caption>
+      <thead><tr><th scope="col">Strategy</th><th scope="col">Restored</th><th scope="col">Others moved</th><th scope="col">Extra seats</th><th scope="col">Complete schedules</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="explanation">
+      <div>
+        <h4>With existing limits</h4>
+        <p id="bound"></p>
+      </div>
+      <div>
+        <h4>With hypothetical approval</h4>
+        <p id="paid"></p>
+      </div>
+    </div>
+    <details>
+      <summary>What changed for students?</summary>
+      <div id="changes"></div>
+    </details>
+    <details>
+      <summary>How the controls work</summary>
+      <div class="body-copy">
+        <p id="population"></p>
+        <p><b>Transfer time</b> sets the minimum interval between buildings or when a student switches to an online meeting.</p>
+        <p><b>Room limits</b> handle conflicting published capacities for Wheeler 102 and 120. Exclude both rooms or assume the lower reported values.</p>
+        <p><b>Extra-seat goal</b> applies only to the last row. It allows more registrations in existing rooms while keeping every other class fixed. The real approval and staffing needed for larger sections are unknown.</p>
+        <p><b>Others moved</b> counts students who still had a complete schedule immediately after cancellation but had to switch sections during repair. In these simulations none lost a complete schedule.</p>
+      </div>
+    </details>
+    <div class="record-tools">
+      <a id="class-source" target="_blank" rel="noopener noreferrer">Berkeley section listing</a>
+      <button id="save-replay" type="button">Save this case as JSON</button>
+    </div>
+  </div>
+  <div class="study-total">
+    <div><p class="eyebrow">Across all cancellations</p>
+      <h3>How often did at least 95% of affected students recover?</h3>
+      <p>@@EXPOSED@@ scenarios displaced at least one student. The other @@EMPTY@@ had no one to restore, so their recovery rate is undefined.</p>
+    </div>
+    <div id="bars" aria-label="Number of exposed scenarios reaching the recovery target"></div>
+  </div>
+  <p class="tail-note">These counts measure recovery in simulated ECON requests. A university-wide test would also need every department, the full undergraduate roster and verified authority to use the resources.</p>
+</section>
+<section id="campuses" aria-labelledby="campus-title">
+  <div class="wrap chapter">
+    <div class="section-head">
+      <div><p class="eyebrow">02 &nbsp; / &nbsp; Institutional research</p>
+        <h2 id="campus-title">Different calendars, different constraints.</h2></div>
+      <p>Compare two of the @@SCHOOLS@@ institutions in the study. Official calendars and federal statistics describe scale. Current course requests and actual teaching availability are still unknown.</p>
+    </div>
+    <div class="compare-box">
+      <div class="university-controls">
+        <label for="first">First institution<select id="first"></select></label>
+        <label for="second">Second institution<select id="second"></select></label>
+      </div>
+      <table class="institutions">
+        <caption class="sr">Institutional source comparison</caption>
+        <thead><tr><th scope="col">Reported measure</th><th scope="col" id="school-1"></th><th scope="col" id="school-2"></th></tr></thead>
+        <tbody id="comparison"></tbody>
+      </table>
+      <details>
+        <summary>What the counts include</summary>
+        <div class="body-copy">
+          <p>IPEDS headcounts use federal reporting units. Instructional staff may teach at several levels. A staff count gives no guarantee of available teaching hours.</p>
+          <p>Directory entries include locally defined majors, concentrations and combined programs. “Linked” means a source was found. A sample plan is stronger evidence but does not establish every degree rule or a student's schedule. “Unknown” means no count was confirmed.</p>
+          <p>The study uses the 2027 National Universities list with all ties through rank 40. Two secondary lists agreed. The full original ranking remains independently unverified.</p>
+          <p><a href="@@REPO@@/university/catalogs/pathways/@@SNAPSHOT@@" target="_blank" rel="noopener noreferrer">Program evidence</a> &nbsp; <a href="@@REPO@@/university/baseline/ranking.json" target="_blank" rel="noopener noreferrer">Sample construction</a></p>
+        </div>
+      </details>
+    </div>
+    <p class="status"><strong>University-wide verification is pending.</strong> The @@CELLS@@ school and scenario checks have no verified full-campus denominator. No school has a formal score in this release.</p>
+  </div>
+</section>
+<section id="method" class="wrap chapter" aria-labelledby="method-title">
+  <div class="section-head">
+    <div><p class="eyebrow">03 &nbsp; / &nbsp; Methods and evidence</p>
+      <h2 id="method-title">What earns a complete schedule?</h2></div>
+    <p>One student counts once, only after every required course, linked section, credit, time, travel and seat condition passes in the same plan.</p>
+  </div>
+  <div class="steps">
+    <div><h3>Preserve every request</h3>
+      <p>Public enrollment totals anchor the Berkeley experiment. Synthetic pairings create one- and two-course requests. Missing a required discussion makes that student’s full request incomplete.</p>
+      <a href="@@REPO@@/university/berkeley/econ_grid.py" target="_blank" rel="noopener noreferrer">Demand construction</a></div>
+    <div><h3>Repair within the limits</h3>
+      <p>The optimizer searches for replacements, protects unaffected students and then limits other moves. A separate run tests hypothetical extra registrations. Neither run adds classrooms.</p>
+      <a href="@@REPO@@/university/berkeley" target="_blank" rel="noopener noreferrer">Solver and experiment records</a></div>
+    <div><h3>Check independently</h3>
+      <p>Each course bundle and shared seat is checked again. The 95% rule uses exact counts with no rounding. Formal acceptance also requires an independent held-out term, zero hard violations and a run within budget.</p>
+      <a href="@@REPO@@/university/campus/PROTOCOL.md" target="_blank" rel="noopener noreferrer">Acceptance protocol</a></div>
+  </div>
+  <details>
+    <summary>Scope and reproducibility</summary>
+    <div class="body-copy">
+      <p>This page replays archived results and includes every discussion cancellation in the registered Berkeley experiment. Lecture and room assignments stay fixed. Only the listed ECON courses and modeled constraints are evaluated.</p>
+      <p>The opening example uses class number 26166, 50% pairing, a 15-minute transfer and two excluded rooms. The displayed week belongs to one simulated student. All 23 recovered students had the same peak and attendance-day trade-off. Their other courses, preferences and actual trips to campus are unknown.</p>
+      <p>“Fewer days” protects nine measures relative to the minimum-extra-seat assignment. “Lighter days” protects eight and allows the number of class days to rise. The measures cover peak minutes, adjacent long classes, continuous minutes, long gaps, lunch, building changes, early or late time, classes per day and days with class.</p>
+      <p>Times use the Berkeley calendar and local Pacific time. In-person instruction starts ten minutes after the published hour. The page counts teaching minutes on modeled dates, excluding holidays.</p>
+      <p>The model tracks @@LABELS@@ public teaching labels. @@MISSING@@ sections lack a modeled instructor label. Office hours, homework, grading and the staff time needed for extra enrollments are unverified.</p>
+      <p><a href="@@REPO@@/university/showcase" target="_blank" rel="noopener noreferrer">Rebuild this page</a> &nbsp; <a href="@@REPO@@/university/berkeley/days.json" target="_blank" rel="noopener noreferrer">Registered workload comparison</a></p>
+    </div>
+  </details>
+</section>
+</main>
+<footer><div class="wrap"><span>WFLA Course Scheduling System</span><a href="#top">Back to top</a></div></footer>
+<script id="evidence" type="application/json">@@DATA@@</script>
+<script>
+@@JS@@
+</script>
+</body>
+</html>
