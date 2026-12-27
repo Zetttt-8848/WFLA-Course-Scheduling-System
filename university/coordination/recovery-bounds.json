@@ -1,0 +1,9 @@
+{
+  "id": "coordination-recovery-ceilings-1",
+  "registered_utc": "2026-12-27T09:57:19Z",
+  "scope": "Post hoc diagnostic over all 21 preregistered campus recovery events and one extreme outage from coordination-development-1. No change to the original input, deadlines, rosters, resources or change ceilings. Results remain synthetic with pass_95 null.",
+  "method": "Independently enumerate both components of every cohort, closure included. Use the raw calendar, explicit eligibility history, resource availability and directional travel rules. All intact completions remain protected. Use a finite dynamic program over shared reserve-faculty teaching times, spare-room times and edit counts, projecting away unshared resources. With each cohort's single linked course, ten identical continuing registrations and no late entry, each feasible pair can admit all ten, otherwise zero. Carry the best complete count for each resource/edit state. Do not call the CP solver. Check the decoded optimum and lower edit bound against both archived global methods for every case.",
+  "outputs": "K and N including all new registrants, individual no-late-entry ceiling, maximum completions with and without the edit ceiling, minimum number of edits at maximum K, number of affected recoverable, whether simultaneous student targets are mathematically possible before deadlines, gaps against both archived methods and all evidence of failed goals. Retain any mismatch and explain whether it is caused by timing, restrictions, or the relaxation. No claim outside this specific synthetic fixture.",
+  "limits": "One worker. Enumerate all at most 49 opening pairs per cohort, all ten cohorts, all 22 fixed events, no early case selection. Bound calculations are offline diagnostics. They do not increase original solver time or change an incident result.",
+  "pass_95": null
+}

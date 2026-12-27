@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 联合分配和 Illinois 排课占用
+
+[上一已核验提交 fa48ddc](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/fa48ddc495f9bfac3e87f4a20b2f62cf409a05a8)。以未登录的公开访问核对分支主页、[图文案例](showcase/README.md)、两张 SVG、交互 HTML 和公开来源 Excel。此次台账 80,798 行，含新增 88 条合成分配与 246 条分校分配。原 902 条真实全校记录保持未验证。
+
+从归档复核 `python -m university.coordination.ledger verify` 及 `python -m university.coordination.scale_ledger verify`，分别覆盖合成 44 例和 82 个分校基准及 164 个反事实对照。后者的转配可使原先部分 v3 获配者失去名额。查看[各校独立记录](university/coordination/SCHOOLS.md)，按默认名单和其他预算分开理解。新登记的[应急上界](university/coordination/recovery-bounds.json)另查失败原因。
+
+[Illinois](university/champaign/README.md)从公开课表逐日复核 3,319 个占用单元与 1,165 对相交记录。预检与小例穷举四项通过。下一条命令 `python -m university.champaign.run run --folder output/illinois-remap/proof --archive output/illinois-remap/trials.json`。时间和资源数据仅适用于本地试验，尚未获得学校分配授权。
+
 ## 2026-12-27 · 展示、公开来源与联合分配
 
 上一已核验提交为 [18a9d99](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/18a9d990457fc46042b9d510bbd88be31c429729)。[图文版](showcase/README.md)可以直接由 GitHub 阅读。离线交互版为 `showcase/index.html`，已在 Chromium 验证 17 种宽度、41 校、6,228 次情景与目标切换，无外部请求。命令为 `python -m university.showcase --check`、`python -m pytest -q university/showcase`。

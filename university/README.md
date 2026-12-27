@@ -260,3 +260,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [直接看英语图文案例](../showcase/README.md)，或将 [HTML 交互版](../showcase/index.html)下载到本地打开。两版都保留原有教室下的容量限制，明确区分另行假设的注册许可。筛选 41 校时可以同时查[校方权限、学期和来源](provenance/README.md)。93 个校方页面支持资料可用性核查，尚无能将 12 项全校证明核实完整的院校。七表[统计工作簿](provenance/campus-sources.xlsx)另附生成及逐单元检查。
 
 联合求解新增[分群整数模型](coordination/engine.py)和[独立枚举器](coordination/oracle.py)。运行 `python -m university.coordination.study run --out output/new-coordination` 和 `python -m university.coordination.study verify --out output/new-coordination`。首次运行需要新的目录，暂停后沿用原目录可恢复。44 个案例对照已在本地跑通并复核。50,000 人模拟中完整获配为 47,000，最差组仍可为零，完整记录单列后续复验。另登记 [Illinois 教室占用和停用实验](champaign/protocol.json)。
+
+[41 校的两组分配对照](coordination/SCHOOLS.md)保留旧版每校完整获配名单，并在同一排课资源下对比两个发布前的转配假设。每校两种仿真的整数 K/N 均达到模拟总体线，但仍有低于目标的分组。原名单全部锁定时，82 组能增加的完整人数上界均为零。部分情景继承假设性扩容。此处没有真实学生、真实资源验收或校方应用记录。[公开时地占用](champaign/README.md)单独按日期复算，以教学分钟表述。
