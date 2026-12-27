@@ -127,6 +127,9 @@ from .coordination import ledger as coordinated
 from .coordination import scale_ledger as coordinated_scale
 from .coordination import aggregation_study
 from .provenance import measure_ledger
+from .champaign import ledger as champaign_ledger
+from .coordination import bounds_ledger, capacity as capacity_study
+from .provenance import room_ledger
 from .census.faculty_detail.extension import section_roles, ta_guides
 from .policies import austin_cs312, austin_chemistry
 from .catalogs.pathways.usc_media import records as usc_media
@@ -494,7 +497,8 @@ def records():
                    austin_signature, austin_events, austin_documents, austin_ugs_dates,
                    austin_exceptions, austin_bio_flex, austin_enrollment, ta_guides, section_roles,
                    neuro_ledger, access_registry, coordinated, coordinated_scale,
-                   aggregation_study, measure_ledger):
+                   aggregation_study, measure_ledger, champaign_ledger,
+                   bounds_ledger, capacity_study, room_ledger):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

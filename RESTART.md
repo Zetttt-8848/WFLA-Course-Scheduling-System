@@ -2,6 +2,12 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 课室重叠与 351 起停用重排
+
+上次远端提交 [789d6d7](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/789d6d7221ee4ddbc799cbb087bebe30490e5bf7)。总台账 81,954 条，包括 Illinois 1 份公开观察、1,053 份重排，41 校教室使用规则、12 个容量对照和 22 项离线应急界。可用 `python -m university.champaign.run verify`、`python -m university.champaign.publish` 与 `python -m pytest -q university/champaign` 从仓库复核第一轮。归档校验摘要为 `a1269d92cdd636e48af0585e044bf59dc354df92fd5ca45fbbb699cccc7f5845`。3 次楼栋搜索超时和 7 次未完成全层最优证明均保留在[图表](university/champaign/BUILDINGS.md)及原始数据。
+
+下一步运行 `python -m university.champaign.paired run --folder output/illinois-remap/v2 --archive output/illinois-remap/v2-trials.json`，复核 `python -m university.champaign.paired verify --archive output/illinois-remap/v2-trials.json`。时间、容量和场地均不放松。对 512 种阻挡关系与 48 个小型重排问题的独立枚举已通过。教学分钟不能替代实际学生完整获配率。
+
 ## 2026-12-27 · 名额临界值、登记口径与本地界面
 
 [e02f853](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/e02f8535ce510e1ea7a039f2d15853fea9f6ddc3) 已在远端核对，两平台自动检查成功。工作台呈现当前样本与真实验收的区别，支持师生峰值周定位、独立复核和只读展示页。运行 `python -m university.web.smoke --all`，16 个公开课表模拟、41 个合成面板和 6 个小案例通过。用正式 Waitress 启动方式在 Chrome 实测 41 校、4 种宽度。较早的开发服务器测试在首次切换时未完成，保留本地记录。
