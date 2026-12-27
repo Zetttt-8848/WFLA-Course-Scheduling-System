@@ -85,3 +85,11 @@ python -m university.confirmation review --case CASE --trust REGISTER
 - `finish` 由观察者签，前项为完整 `start` 收据，结果为完整 `trial.json`。单独写入 `CASE/finish.json`。复核机执行 `review`，重新用原始资料检查所有方案与变化。只有外部独立台账及内容审核都成立，本机受信结果才有相应意义。已知失败不会被其他单元平均抵消。
 
 发布脚本从不搜寻 `CASE` 或将本机结果写进公共进度表。发布汇总前还需审核小群体披露风险。未来若更换算法、数据或规则，封存旧记录为回归集，另取独立学期。
+
+## A complete rehearsal with the original failures
+
+[Read the 100-person study](EXERCISE.md) · [Download its fictional evidence](exercise.json) · [Follow-up specification](frontier.json)
+
+Run `python -m university.confirmation.publication` to rebuild all 71 actions from the archived data. Add `--expand output/exercise-copy` to inspect the input, per-action plans, study manifest and every group in the full report. The exercise contains no real names, signing secrets or university authorizations. The exporter accepts only this simulated input and trial digest. Test keys are public and synthetic. Every acceptance result remains unavailable.
+
+The selected remedies in 14 of the 22 required scenarios missed 95% coverage. Five also exceeded their section-change limits. The normal balanced plan reduced some individual peaks. The 95th percentile stayed at 480 for both groups. One instructor had a higher peak than in the coverage-only proposal. No method earns an overall comfort improvement. The follow-up keeps the existing exercise fixed and records any hypothetical new offerings separately.

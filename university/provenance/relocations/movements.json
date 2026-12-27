@@ -1,0 +1,158 @@
+{
+  "schema": "historic-room-movements-1",
+  "checked": "2026-12-27",
+  "status": "reference_only",
+  "evidence_type": "real_partial",
+  "days": {
+    "davis_0623": {
+      "school_id": "ucdavis.edu",
+      "term": "2008-summer",
+      "date": "2008-06-23",
+      "notice": "2008-06-23T12:10",
+      "url": "https://www.ucdavis.edu/news/chemistry-building-reopened-after-spill-cleanup-other-campus-activities-continuing-normally",
+      "locator": "June 23 class relocations, 12:10 p.m. update",
+      "event": "Chemistry Building evacuation",
+      "level_guide": "https://yellowcluster.ucdavis.edu/faq",
+      "guide_locator": "Lower and upper division courses",
+      "excluded": {
+        "graduate_only_move": 0,
+        "graduate_only_cancel": 0,
+        "unchanged_exam": 0
+      },
+      "moves": 10,
+      "labels": {
+        "L": 6,
+        "U": 4
+      },
+      "duration_minutes": {
+        "50": 1,
+        "100": 5,
+        "110": 2,
+        "125": 1,
+        "150": 1
+      },
+      "concurrent_by_minute": {
+        "0": 20,
+        "1": 260,
+        "2": 165,
+        "3": 85,
+        "4": 50
+      },
+      "from_room_use": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "to_room_use": {
+        "1": 5,
+        "2": 1,
+        "3": 1
+      },
+      "to_buildings": 4,
+      "gaps_minutes": {
+        "5": 1,
+        "20": 1,
+        "140": 1
+      },
+      "origin_collisions": 0,
+      "notice_lead_min": -130,
+      "notice_boundaries": {
+        "past": 3,
+        "same": 3,
+        "future": 4
+      }
+    },
+    "cmu_0911": {
+      "school_id": "cmu.edu",
+      "term": "2018-fall",
+      "date": "2018-09-11",
+      "notice": "2018-09-10T13:24",
+      "url": "https://www.cmu.edu/hub/news-and-alerts/fall-2018/baker-hall-notice-sept10.html",
+      "locator": "Sept 10 update for Tuesday classes",
+      "event": "Baker Hall 136A flooding",
+      "level_guide": "https://www.cmu.edu/es/s3-project/docs/scheduling-guide.pdf",
+      "guide_locator": "September 2023 S3 scheduling guide, pp. 3–4 and 8",
+      "excluded": {
+        "graduate_only_move": 1,
+        "graduate_only_cancel": 1,
+        "unchanged_exam": 0
+      },
+      "moves": 4,
+      "labels": {
+        "M": 2,
+        "S": 2
+      },
+      "duration_minutes": {
+        "80": 3,
+        "170": 1
+      },
+      "concurrent_by_minute": {
+        "0": 330,
+        "1": 410
+      },
+      "from_room_use": {
+        "4": 1
+      },
+      "to_room_use": {
+        "1": 4
+      },
+      "to_buildings": 4,
+      "gaps_minutes": {},
+      "origin_collisions": 0,
+      "notice_lead_min": 1176,
+      "notice_boundaries": {
+        "past": 0,
+        "same": 0,
+        "future": 4
+      }
+    },
+    "cmu_0912": {
+      "school_id": "cmu.edu",
+      "term": "2018-fall",
+      "date": "2018-09-12",
+      "notice": "2018-09-11T14:00",
+      "url": "https://www.cmu.edu/es/alerts/fall-2018/baker-hall-notice-sept11.html",
+      "locator": "Sept 11 update for Wednesday classes",
+      "event": "Baker Hall 136A flooding",
+      "level_guide": "https://www.cmu.edu/es/s3-project/docs/scheduling-guide.pdf",
+      "guide_locator": "September 2023 S3 scheduling guide, pp. 3–4 and 8",
+      "excluded": {
+        "graduate_only_move": 0,
+        "graduate_only_cancel": 0,
+        "unchanged_exam": 1
+      },
+      "moves": 4,
+      "labels": {
+        "S": 4
+      },
+      "duration_minutes": {
+        "50": 3,
+        "140": 1
+      },
+      "concurrent_by_minute": {
+        "0": 90,
+        "1": 290
+      },
+      "from_room_use": {
+        "4": 1
+      },
+      "to_room_use": {
+        "1": 1,
+        "3": 1
+      },
+      "to_buildings": 2,
+      "gaps_minutes": {
+        "10": 1,
+        "70": 1
+      },
+      "origin_collisions": 0,
+      "notice_lead_min": 1140,
+      "notice_boundaries": {
+        "past": 0,
+        "same": 0,
+        "future": 4
+      }
+    }
+  }
+}

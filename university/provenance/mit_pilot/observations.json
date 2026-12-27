@@ -1,0 +1,102 @@
+{
+  "school_id": "mit.edu",
+  "term": "2014-fall",
+  "checked": "2026-12-27",
+  "scope": "MIT undergraduate communication requirement, CI-H including CI-HW",
+  "sources": {
+    "faculty": {
+      "url": "https://web.mit.edu/fnl/volume/272/henderson.html",
+      "reference": "MIT Faculty Newsletter, Vol. XXVII No. 2, November–December 2014",
+      "mirror": "https://web.mit.edu/fnl/volume/272/fnl272.pdf#page=16",
+      "location": "PDF page 16 and the corresponding HTML article. Same publication in two formats."
+    },
+    "news": {
+      "url": "https://news.mit.edu/2014/enrollment-tools-support-communication-instruction-1217",
+      "reference": "MIT News, Office of the Dean for Undergraduate Education, December 17, 2014",
+      "reuse": "https://news.mit.edu/terms-of-use",
+      "location": "Pilot results on placement, waitlists, add date and survey responses."
+    }
+  },
+  "observations": {
+    "tools": {
+      "source": "faculty",
+      "location": "Opening, second paragraph",
+      "measurement": "Used the pilot tools",
+      "base": "Pilot users",
+      "unit": "people",
+      "value": 2184
+    },
+    "first_year": {
+      "source": "faculty",
+      "location": "Opening, second paragraph",
+      "measurement": "First-year students",
+      "base": "Pilot users",
+      "unit": "people",
+      "value": 971
+    },
+    "second_year": {
+      "source": "faculty",
+      "location": "Opening, second paragraph",
+      "measurement": "Second-year students",
+      "base": "Pilot users",
+      "unit": "people",
+      "value": 681
+    },
+    "first_two": {
+      "source": "faculty",
+      "location": "Scheduling algorithm bullet",
+      "measurement": "Received first or second choice",
+      "base": "Fall scheduling group, exact base unspecified",
+      "unit": "percent",
+      "value": 85
+    },
+    "placed": {
+      "source": "news",
+      "location": "Subject Selector results",
+      "measurement": "Scheduled for a primary or alternate selection",
+      "base": "Subject Selector users",
+      "unit": "percent",
+      "value": 89
+    },
+    "one": {
+      "source": "news",
+      "location": "Waitlist participation",
+      "measurement": "Joined one list",
+      "base": "Waitlisted students",
+      "unit": "percent",
+      "value": 54
+    },
+    "two": {
+      "source": "news",
+      "location": "Waitlist participation",
+      "measurement": "Joined two lists",
+      "base": "Waitlisted students",
+      "unit": "percent",
+      "value": 20
+    },
+    "offer": {
+      "source": "news",
+      "location": "Instructor offers",
+      "measurement": "Received an enrollment offer",
+      "base": "Waitlisted students",
+      "unit": "percent",
+      "value": 67
+    },
+    "at_add": {
+      "source": "news",
+      "location": "Add date",
+      "measurement": "Entered through waitlists",
+      "base": "CI-H/HW enrollments at add date",
+      "unit": "percent",
+      "value": 26
+    },
+    "survey": {
+      "source": "news",
+      "location": "Pilot survey",
+      "measurement": "Reported getting desired subject or subjects",
+      "base": "Responding students",
+      "unit": "percent",
+      "value": 84
+    }
+  }
+}

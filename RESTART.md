@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 71 个独立复核行动、名次和历史迁移，正式验收未完成
+
+已核远端 2c5cc4ce780e463a1ab9c77eccc358f6c1f3d067，[119](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/runs/52099435503) 与 [120](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/runs/52100641249) 的 Windows 与 Linux 都通过。102 份联合分班记录的第二遍离线重放全部对上，有效方案 99，未解 3。
+
+1. `python -m university.confirmation.publication --expand output/exercise-copy` 及 `python -m university.confirmation check-demo output/exercise-copy` 独立重放全部合成资料，原目录和解压目录均通过。档案内容摘要 87639e556fdcace11f7e829678f15df411f565422ca319445bfef5019a796ad8，结果摘要 685a862889f68b904728ea444ae5a0f9d9c4cbb5b4ce9c81ca58588470684c11。22 个预指定条件的 14 个低于人数线。中等新增 5 人均未获完整安排，全体仍 100/105。下一步按[原资源与新增授权开班的分项协议](university/confirmation/frontier.json)复算失败原因，原始成绩永久保留。
+2. 重跑 `python -m university.provenance.rank_audit`、`python -m university.provenance.mit_pilot`、`python -m university.provenance.berkeley_linkage`、`python -m university.provenance.relocations`。第三方名单原页 SHA-256 18f12f9547c33418d468b56808cd3acd261a748b24f0dfb556aa974593929418，51 行中截至第 42 名按校名核实，两个边界校不纳入。未取得学生获配名册。原始页面和逐班数据留在本地。另有 25 项轻量核对通过。缺逐人请求、资源、资格与留出学期。未将历史公告推断成恢复结果。
+3. 本次从已复核分块表接入 71 条合成、45 条公开事实，核对增量前后摘要，84,404 条。完整复建应运行 `python -m university.progress --check`，另运行 `python -m pytest -q university/confirmation/test_publication.py`。合成判定不会进入任一真实学校的 902 个正式单元。
+
 ## 2026-12-27 · 41 校选课证据、联合分班与教室代价证书，未完成
 
 进度表已重建为 84,288 行。另用 `python -m pytest -q university/coordination/test_attribution.py` 检查 6 项[群体归因](university/coordination/ATTRIBUTION.md)，可导出分组 CSV 和 JSON。4,000 人合成实例的直接方案虽有 3,913 人完整获配，仍有 14 个专业和 42 个专业年级组低于 95%。

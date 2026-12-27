@@ -137,6 +137,11 @@ from .provenance.registration_signals import review as registration_observations
 from .coordination import placement_ledger
 from .champaign import paired_ledger as paired_rooms
 from .champaign import priced_ledger as priced_rooms
+from .confirmation import publication as witnessed_rehearsal
+from .provenance.rank_audit import review as rank_selection
+from .provenance.mit_pilot import bounds as communication_pilot
+from .provenance.berkeley_linkage import review as linked_waitlists
+from .provenance.relocations import review as room_moves
 from .census.faculty_detail.extension import section_roles, ta_guides
 from .policies import austin_cs312, austin_chemistry
 from .catalogs.pathways.usc_media import records as usc_media
@@ -507,7 +512,9 @@ def records():
                    aggregation_study, measure_ledger, champaign_ledger,
                    bounds_ledger, capacity_study, room_ledger, teaching, paired_rooms,
                    nashville_paths, reach13_degrees, historical_rejections,
-                   registration_observations, placement_ledger, priced_rooms):
+                   registration_observations, placement_ledger, priced_rooms,
+                   witnessed_rehearsal, rank_selection, communication_pilot,
+                   linked_waitlists, room_moves):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
