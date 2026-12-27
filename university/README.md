@@ -278,3 +278,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [本地目录查询](web/README.md)按项目和方向搜索，逐条标记新增材料所支持的学年，保留旧版导出。`python -m university.directory --help` 列出版本选项。新版本工作簿包含 12,557 行依据，和上一版相比增加 90 个项目、网址、指标组合，同一项目可能有多条依据。
 
 [新排求解器](coordination/fresh.py)尝试用原定房间、授课时间和教师安排完成全部学生的选课，同时核对开班和名额下界。它不接收任何原有学生分配。只有上下界均一致时才能确认所测目标已达最优。若原定位置存在冲突，则在余下预算内重新选择位置。六个小例共 408 个候选逐一复核，与[独立枚举](coordination/fresh_audit.py)一致。合成规模比较须另读冻结的原始试验。
+
+[封存研究与本机复核](confirmation/README.md)在审核前后绑定同一学期、完整人口和唯一尝试。运行 `python -m university.confirmation matrix` 查验正式单元的证据缺口。运行 `python -m university.confirmation demo --out output/rehearsal` 和 `python -m university.confirmation check-demo output/rehearsal` 重放 71 个虚构方案。公开数据均无真实全校判定。[证据复查](confirmation/RESEARCH.md)说明教务统计与研究论文各能支持哪些结论。

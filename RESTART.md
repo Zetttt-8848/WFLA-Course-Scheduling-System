@@ -2,6 +2,10 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 独立封存与再校验，尚未取得正式输入
+
+前一提交 5ef4ee9be5f2ece8d2bd81ddc68e53b135e45fee 已核对。安装 `python -m pip install -r requirements-dev.txt`，运行 `python -m pytest -q university/confirmation`，23 项通过。小型集成例完成 71 个动作并跨进程复核。预选的 22 个必测项中 7 个达到演练条件、6 个未满足恢复要求、9 个低于全体阈值。极端恢复另列，演练正式值全为空。运行 `python -m university.confirmation matrix` 与进度表 41 校共 902 个未验证单元一致。没有受信的实际输入、授权台账、审批和全量留出集，不能据此验收。下一条命令为 `python -m university.confirmation demo --full --out output/confirmation/exercise-100-v1`，随后在不同进程运行 `python -m university.confirmation check-demo output/confirmation/exercise-100-v1`。保留全部成败记录与初始教学安排，不重跑挑选。
+
 ## 2026-12-27 · 目录筛选和开班证书，真实全校仍未验证
 
 已核对上一提交 882eb08b98cbed22f14d02506bc02cb1b1297b28。当前目录支持 4,332 项和版本过滤，第 13 版依据对应进度表既有 41 条。目录、工作台、展示页与对应培养资料合计 59 项测试通过，四个宽度试过 41 校的展开列表。用 `python -m pytest -q university/coordination/test_fresh.py` 复查 6 项测试。固定课表因教室、教师或二者冲突而失败的小例，在释放暂定位置后都可达 3/3，真短缺仍为 2/3。临时位置无解不能推出整体无解。保留原始大规模算例，完成原两种方法的 102 个归档后，方可在相同输入上执行 `python -m university.coordination.fresh_study run --out output/coordination/fresh-v1`。另登记 `university/coordination/single-pass-protocol.json`，审查提速必须与原始冷回放逐字段一致，不替换旧计时。
