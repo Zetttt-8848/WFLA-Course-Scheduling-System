@@ -67,3 +67,17 @@ python -m university.champaign.paired verify
 python -m university.champaign.paired_ledger
 python -m pytest -q university/champaign
 ~~~
+
+## 第三轮校验原理与复现
+
+[第三轮预登记](cliques.json)的日期、封楼范围、原容量与设备类型判据、每次搜索 10 秒和总时限 30 秒不变。房间不能重叠使用。同一房间的若干移入单元若两两存在同一日期的时段冲突，至多选一个，即使它们没有共同的上课日也如此。先对 100 至 399 号的占用分钟和全部占用分钟逐级最大化，再对跨楼数和容量差逐级最小化。每对指标用比次要量总幅度大 1 的整数权重合并。分量之间没有互相排斥的选项，故可分开核对。
+
+[搜索](price_search.py)先算可行整数安排和线性松弛。如果不能同时证明，可调用 CP-SAT。[复核](price_review.py)从按日区间重新建立选项、匹配、连通分量和各项成本，不要求复跑线性规划。对于最小化目标，每组互斥选择 C 唯一房间的占用数记作 x(C)。给每条约束加上非负费用 p(C) 乘以 x(C)−1，对任何可行解得到的值只会更小或相等。当先前目标要求收益恰好为 R 时，还可加入任意符号的 λ 乘以 R 减实际收益，这项在可行解上为零。去掉这些约束，按单元单独选择费用最低的去向，可放弃时还要与零比较。由此得到的下界向上取整仍是整数下界。搜索用整数运算，复核另用准确分数，分母为 10¹²。浮点解只提议费用和候选。如果整数安排没有达到这个界，就保留未闭合的差，不用求解器返回的状态代替独立证书。
+
+```sh
+python -m pytest -q university/champaign/test_price.py
+python -m university.champaign.priced run --folder output/illinois-remap/v3 --archive output/illinois-remap/v3-trials.json
+python -m university.champaign.priced verify --archive output/illinois-remap/v3-trials.json
+```
+
+每个目录仅一套试验。中断恢复会核对已有结果和运行环境。新测量请指定不同的目录和归档。全校获配率、个人需求和教授出勤在此都无法识别。

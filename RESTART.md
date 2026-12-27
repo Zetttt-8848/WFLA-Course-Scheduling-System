@@ -2,6 +2,12 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 登记试验代码与原始缺口，正式验收未完成
+
+远端已核对 0797ae05b5876d1c9d5d5f1c4e4a953b66185d53。匿名获取 GitHub 两个展示页和交互文件均成功，下载字节与本机相符。运行 `python -m university.catalogs.pathways.reach14.cohort` 逐项重算 4,332 个登记标识中仍待查的 115 项，清单同时保留目录版本。运行 `python -m pytest -q university/champaign/test_price.py university/coordination/test_welfare.py`，11 项通过。包含 512 个小匹配图、96 组穷举、按日复核和证书篡改测试。未增加正式或实验行，进度仍为 83,092 行。
+
+下一步运行 `python -m university.champaign.priced run --folder output/illinois-remap/v3 --archive output/illinois-remap/v3-trials.json`，对所有事件独立检查，保留原两轮。固定选课的师生研究依赖 fresh_study 同一输入的对照归档，待对照完成后才运行 `python -m university.coordination.welfare_study run --out output/welfare-v1`。现无真实全校授权数据，正式项不填成功率。
+
 ## 2026-12-27 · 英语双校对照与来源导出，全校验收仍未完成
 
 已核对 aa3b4e47540a394d1113776d5c7b07b7052cef1a。入口 [showcase/README](showcase/README.md) 和 [schools.md](showcase/schools.md) 可直接在 GitHub 阅读。交互文件 352,229 字节，SHA-256 0a5423fb3bec32d0fe390680e6c3df69eea4d5e78acbfcdc39d1f7e747de84c2。运行 `python -m university.showcase --check` 和 `node university/showcase/browser.cjs output/showcase-browser`。自动化在 17 个宽度、1,640 个有序院校组合、6,228 个事件目标及两类导出中未观察到自动外连或页面错误。15 项相关测试通过。203 条观察只作说明，保持同一 83,092 行进度表。真实全校常态和突发项仍待核验。

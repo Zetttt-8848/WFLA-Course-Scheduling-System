@@ -286,3 +286,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [只读校验索引](coordination/readonly.py)限制在一次原始验证内复用字典键，不跨请求共享。必须与原始逐人复核完全相同。另有[固定注册下的师生体验协议](coordination/welfare-protocol.json)，将既有时段下不可改的个人峰值与带权取舍区分。两项实验均不得产生真实全校通过值。
 
 [英语招生展示](../showcase/README.md)现在可按两校对比秋季校历，查看 202 个网址、203 项说明与各校缺口，导出不含个人记录的 JSON。浏览器回归遍历 1,640 个有序校对与原有取消事件。展示仍使用[第十三版培养资料](catalogs/pathways/reach13/README.md)及同一进度表，未增加新的全校试验。
+
+[教室停用的可核算下界](champaign/README.md)和[固定选课下的负荷研究](coordination/welfare-protocol.json)将既有资源锁定后，分别检验找不到更优方案的原因和逐人的可能损失。第十三版[目录剩余清单](catalogs/pathways/reach14/cohort.csv)从全部登记标识重算，14 校共 115 项待核。它们仍在原分母中。
