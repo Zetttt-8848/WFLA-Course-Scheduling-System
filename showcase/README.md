@@ -68,6 +68,10 @@ Use class 21890 with the same assumptions as the seat shortage example.
 
 The [institutional table](schools.md) compares calendars, undergraduate and instructional staff counts, and program evidence for 41 universities including ties. Calendars and headcounts describe scale. They do not reveal individual course requests, teaching availability or permission to allocate a room.
 
+Use the [campus source directory](../university/provenance/ATLAS.md) to trace classroom rules, teaching roles and registration definitions at the institutions studied. Its [Excel edition](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx) has filters for all 202 sources.
+
+**What if a whole building closes?** In [41 Illinois simulations](../university/champaign/PAIRED.md), a second search brought three late schedules inside the time limit. All 41 retained the same amount of room time as their first candidate, including those three late candidates. Students’ course requests were unavailable, so these experiments measure time in rooms.
+
 **No university in this release has a verified full-campus result.** Formal evaluation needs a complete undergraduate denominator and an independent audit for every school and scenario. The [acceptance protocol](../university/campus/PROTOCOL.md) keeps these results separate from public simulations.
 
 [Experiment design](../university/berkeley/econ.json) · [Workload comparison](../university/berkeley/days.json) · [Solver and audit code](../university/berkeley/) · [Rebuild the interactive edition](../university/showcase/)

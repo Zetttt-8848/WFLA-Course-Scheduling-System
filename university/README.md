@@ -272,3 +272,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [本科目录第 13 版](catalogs/pathways/reach13/README.md)逐项列出 [CMU 和 Vanderbilt 的新增关联](catalogs/pathways/reach13/evidence.md)。4,332 个招生目录 ID 中 4,217 个有至少一条培养来源，1,409 个有样表，607 个在同一张表的四个年级均有课号。新增 27 个 ID 中，17 个有 2026–27 依据，9 个仅有旧版，1 个面向未来。未取得样表的 2,923 个仍是缺口，不能按 ID 计算全校选课成功率。
 
 [Placement comparison](coordination/placements-protocol.json) keeps distinct physical assignments for instructors and rooms while pooling indistinguishable registration choices. The [timed recovery study](coordination/online_study.py) measures incident preparation separately and includes the complete timetable review and serialization within the online clock. Use new folders for any independent replication.
+
+[校方来源目录](provenance/ATLAS.md)及[可筛选的三表工作簿](provenance/campus-atlas.xlsx)把同一批 41 校访问依据、课表入口、教室权限、教师角色和已查的注册定义按网址去重。保留 203 条观察及 202 个原始链接。它汇总既有记录，进度表不额外增加学院、学生或重复试验。

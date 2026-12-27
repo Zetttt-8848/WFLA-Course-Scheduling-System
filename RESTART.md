@@ -2,6 +2,10 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 202 个校方地址的核对与下载，正式验收未完成
+
+已核实专用分支 319d05a873daddd485d8f2f03481b174b83e0f4d。进度表 83,090 行，来源索引合并已登记资料不重复计数。运行 `python -m university.provenance.atlas --check` 及 `python -m university.provenance.atlas_book --output output/atlas-rebuild.xlsx`，再执行 `python -m pytest -q university/provenance/test_atlas.py university/provenance/test_release.py`。新旧两份工作簿合计 7 项测试通过。新表的 3,847 个非空单元格、497 个公式及缓存、405 处网址关联已核，离线重写与发布文件一致。Michigan LARC 的两条观察共用同一地址。公开页面的权限说明不等同于获准使用真实资料。下一项 `university/coordination/fresh-protocol.json` 预登记 4 个合成规模及 6 个小例，先试已公布时空与教师方案，未达独立界时释放暂定位置。未经认证的输入不得转为正式结果。
+
 ## 2026-12-27 · 冻结两种联合建模与在线重排代码
 
 实施前已发布两份协议。微例运行 `python -m pytest -q university/coordination/test_placements.py university/coordination/test_placement_ledger.py university/coordination/test_online.py`。先保留原 102 项对照结果。随后按 `python -m university.coordination.online_study run --out output/coordination/online-v1` 对 8 个合成事故使用两种方法各一次，计入交付环节，任何逾时不算按时恢复，另需从原始资料复查。尚无真实全校输入。

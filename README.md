@@ -1,6 +1,6 @@
 # WFLA Course Scheduling System
 
-**[Read the illustrated study on GitHub](showcase/README.md)** · [Compare 41 universities](showcase/schools.md) · [Download the source workbook](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-sources.xlsx)
+**[Read the illustrated study on GitHub](showcase/README.md)** · [Compare 41 universities](showcase/schools.md) · [Browse 202 sources](university/provenance/ATLAS.md) · [Download the source atlas](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx)
 
 When a discussion section closes, who can keep their courses? This project schedules classes, allocates shared places, and checks each student’s assignments again after a disruption.
 
@@ -11,6 +11,7 @@ The example uses public UC Berkeley class times and synthetic students. **Under 
 - **Try the [interactive replay](showcase/index.html)** by choosing *Download raw file* and opening the saved HTML file. It includes 3,114 cancellation scenarios and works offline.
 - [Check the data sources](university/provenance/SCHOOL_INDEX.md) · [See how the threshold is tested](university/campus/PROTOCOL.md) · [Reproduce the analysis](university/showcase/README.md)
 - [Run the scheduling workbench](university/web/README.md) to import de-identified requests locally, generate assignments and audit the exported timetable.
+- [See the Illinois building closures](university/champaign/PAIRED.md) to compare how much scheduled room time two searches preserved before the same deadline. [Download the seven-sheet campus workbook](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-sources.xlsx) for institutional headcounts, resource coverage and missing inputs.
 
 ## WFLA 校园运筹与排课系统
 
