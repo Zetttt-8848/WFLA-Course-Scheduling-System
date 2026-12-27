@@ -318,3 +318,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [All 94 synthetic repairs](relief/FINDINGS.md) include six arrival scenarios with separate seat limits, edit ceilings, matched student and faculty load changes and a complete rollback recipe. Among 21 required original incidents, 7 met overall, recovery, no-loss, time and edit targets. Just 5 cleared the group checks too. Equal totals conceal 200 changed beneficiaries in each direction across nine incidents. These comparisons never enter an institutional acceptance cell.
 
 [Berkeley's published transaction totals](provenance/berkeley_events/) separate the actor, the status flag and the outcome. An unexplained count difference remains. The [Cornell development experiment](ithaca/) predefines a second distinction between reducing course clashes and helping the people who experience them.
+
+### What had to be ready before the incident?
+
+[Eight paired synthetic disruptions](coordination/READONLY.md) separate prior preparation, a validated response, and a second unmodified check. The 50,000-person case took 133.41 seconds to prepare. After one incident, all 150 impacted students were restored in 16.846 seconds on the measured machine. With two simultaneous shocks, only 150 of 300 recovered. The pre-event work, timing conditions and the additional offline checks matter. See [the local command for a first timetable](coordination/PRIVATE-OFFERINGS.md).
+
+[Which schools publish usable enrollment records?](provenance/archive_screen/) This screen covers the target list, named sources, anonymous studies, cross-term duplication and limits on access. It has one reproducible set of actual registration links. The initial demand population remains unverified everywhere.

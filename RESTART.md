@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 首次在 20 秒内返回 5 万人单事件模拟修复，未完成
+
+专用分支上次已核 `c0fb70833d0ed6b0e44ae1848139b1dd056ee65f`。上次两个报告和原始合成压缩包通过未登录 HTTP 200 与内容检查。新增 8 条合成响应、41 条资料复核，共 84,659 条。三组共 13 项定向测试通过。所有正式验收均未知。
+
+- [8 个模拟突发响应](university/coordination/READONLY.md)与未修改复核器逐字段一致。50,000 人单事件交付 16.846 秒、恢复 150/150，双事件 15.015 秒、仅 150/300。构造索引和事后复核另计。旧超时与缺口均保留。上一版本使用同一原始输入的两个 50,000 人交付均超时。见 READONLY-HOST.md 记录共享机限制。
+- [档案筛查](university/provenance/archive_screen/)覆盖包含并列的目标名单。未找到第二套能公开重算的、校名可核的逐人登记关联表。登记记录本身不能确认所有原始意愿或资格。可用 `python -B -S -m university.provenance.archive_screen --out output/replication/archive_screen` 复核。
+- [新排命令](university/coordination/PRIVATE-OFFERINGS.md)的输出含本机详细指派，须保存在非公开目录。本轮只提交已测试、未见学校实际数据的工具。下一条压力试验按已登记 new-offerings-protocol.json 执行。
+
 ## 2026-12-27 · 94 个应急前沿处理与匿名课表投影，未完成
 
 专用分支上次已核 `f9d39ab85fa8f64e2030988545545de7949416fa`，第 127 次 GitHub 检查两平台通过。本轮进度表 84,610 条，合成应急 94 条、公开局部交易资料 2 条新增。三组定向测试合计 46 项通过。逐校 902 个正式单元仍无可用的真实学期分母。

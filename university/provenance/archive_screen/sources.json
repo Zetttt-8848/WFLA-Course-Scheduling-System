@@ -1,0 +1,308 @@
+{
+  "schema": "enrollment_archive_screen_v1",
+  "checked": "2026-12-27",
+  "sources": {
+    "cornell": {
+      "url": "https://doi.org/10.17605/OSF.IO/GPJBY",
+      "locator": "Weeden and Cornwell · OSF data release",
+      "field": "2019 Ithaca anonymized enrollment graph and codebook"
+    },
+    "gt": {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0038012124000302",
+      "locator": "Wu et al. · Georgia Tech · Fall 2019",
+      "field": "Publisher’s abstract and data section preview"
+    },
+    "harvard": {
+      "url": "https://dash.harvard.edu/bitstreams/865b58f8-a36d-4874-97e4-2fd7342e7340/download",
+      "locator": "Lee · Harvard College thesis · 2020",
+      "field": "Data description and section 2.1.3, FAS records and validation"
+    },
+    "um": {
+      "url": "https://deepblue.lib.umich.edu/bitstream/2027.42/112114/1/karepker.pdf",
+      "locator": "Epker · Michigan thesis · 2015",
+      "field": "University context, tables 1–2, network construction and Gs graph size"
+    },
+    "berkeley": {
+      "url": "https://doi.org/10.1371/journal.pone.0233207",
+      "locator": "Pardos and Nam · Berkeley · 2020",
+      "field": "Data availability and course preparation, Fall 2008 to Spring 2016"
+    },
+    "ebevents": {
+      "url": "https://www.educationaldatamining.org/edm2024/proceedings/2024.EDM-short-papers.41/",
+      "locator": "Borchers, Xu and Pardos · Berkeley · 2024",
+      "field": "Sections 2.1–2.2, privacy and transaction scope"
+    },
+    "ease": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430422/",
+      "locator": "Solanki et al. · UC Irvine · 2019",
+      "field": "Program design, study sample, table 1 total row"
+    },
+    "ease_current": {
+      "url": "https://undergraduate.bio.uci.edu/get-involved/ease-initiative/",
+      "locator": "UC Irvine · EASE initiative",
+      "field": "First-year cohort rule, seminar and priority access"
+    },
+    "coclass": {
+      "url": "https://reg.uci.edu/enrollment/course_enrollment/co-classes.html",
+      "locator": "UC Irvine · Registrar",
+      "field": "Primary and secondary components during one WebReg session"
+    },
+    "dart": {
+      "url": "https://registrar.dartmouth.edu/sites/registrar/files/2026-08/faculty_guide_0.pdf",
+      "locator": "Dartmouth · 2026–27 registrar’s guide",
+      "field": "Oversubscription reports and data services, including printed p. 13"
+    },
+    "dartthesis": {
+      "url": "https://digitalcommons.dartmouth.edu/cs_senior_theses/30/",
+      "locator": "Gao · Dartmouth College thesis · 2024",
+      "field": "Repository abstract only. Full text unavailable to this review."
+    },
+    "dartsim": {
+      "url": "https://bpb-us-e1.wpmucdn.com/journeys.dartmouth.edu/dist/0/8504/files/2023/05/Math_30_Project.pdf",
+      "locator": "Dartmouth · course election simulation",
+      "field": "Problem statement, Spring 2021 calibration and random students"
+    },
+    "carta": {
+      "url": "https://journals.sagepub.com/doi/10.1177/2332858421991148",
+      "locator": "Chaturapruek et al. · 2021",
+      "field": "Data, methods and figure 2 on course consideration"
+    },
+    "cartameta": {
+      "url": "https://www.icpsr.umich.edu/sites/icpsr/view/studies/130406/versions/V1",
+      "locator": "R. F. Kizilcec · ICPSR 130406",
+      "field": "Indexed version 1 metadata, DOI 10.3886/E130406V1"
+    },
+    "cartahost": {
+      "url": "https://pathways.stanford.edu/project/carta-course-consideration/",
+      "locator": "Stanford Pathways · updated 2023",
+      "field": "Project description and publication link"
+    },
+    "cartadoi": {
+      "url": "https://api.datacite.org/dois/10.3886/E130406V1",
+      "locator": "DataCite · versioned record",
+      "field": "Study DOI resolves to the AERA archive. Formats, sizes and rights lists empty in the checked record."
+    },
+    "pathways": {
+      "url": "https://academic.oup.com/pnasnexus/article/4/10/pgaf210/8194609",
+      "locator": "PNAS Nexus · 2025",
+      "field": "Data availability statement distinguishes the public simulation"
+    },
+    "uci_network": {
+      "url": "https://renzheyu.com/papers/LAK2021_WS.pdf",
+      "locator": "Li and Yu · LAK workshop · 2021",
+      "field": "Sections 4.1–4.2.1, anonymous campus and exclusions"
+    },
+    "oulad": {
+      "url": "https://archive.ics.uci.edu/dataset/349/open%2Buniversity%2Blearning%2Banalytics%2Bdataset",
+      "locator": "UCI Machine Learning Repository · OULAD",
+      "field": "Dataset description and seven selected Open University modules"
+    },
+    "harvardx": {
+      "url": "https://news.harvard.edu/gazette/story/newsplus/harvard-and-mit-release-de-identified-learning-data-from-open-online-courses/",
+      "locator": "Harvard and MIT · edX release",
+      "field": "Release description, online courses in 2012–13"
+    }
+  },
+  "cases": {
+    "cornell": {
+      "school_id": "cornell.edu",
+      "stage": "observed_public_graph",
+      "period": "2019-fall",
+      "sources": [
+        "cornell"
+      ],
+      "limit": "CC0 registration edges represent realized choices. Level zero includes pre-baccalaureate continuing education. Cross-listed and co-meeting sections can be combined. No safe public crosswalk to the roster or original request list.",
+      "values": {
+        "people": 14811,
+        "class_nodes": 4209,
+        "registrations": 83024
+      }
+    },
+    "tech": {
+      "school_id": "gatech.edu",
+      "stage": "article_only",
+      "period": "2019-fall",
+      "sources": [
+        "gt"
+      ],
+      "limit": "The registered-student inputs included classes and their meeting days, times and locations. The accessible preview does not establish a campus-specific undergraduate subset or release permission for the records.",
+      "values": {}
+    },
+    "harvard": {
+      "school_id": "harvard.edu",
+      "stage": "article_only",
+      "period": "2004-spring to 2019-fall",
+      "sources": [
+        "harvard"
+      ],
+      "limit": "FAS system versions overlap in Spring and Fall 2014. Course records use the electronic version when both were available. Final student records are aggregated across years. Detailed input rows remain unverified here.",
+      "values": {
+        "before": {
+          "first": "2004-spring",
+          "last": "2014-fall",
+          "enrollment_rows": 790322
+        },
+        "after": {
+          "first": "2014-spring",
+          "last": "2019-fall",
+          "enrollment_rows": 447891
+        },
+        "raw_2014": {
+          "earlier": 3407,
+          "later": 4047,
+          "both": 2766,
+          "earlier_only": 641,
+          "later_only": 1281
+        },
+        "clean_2014": {
+          "earlier": 2113,
+          "later": 2154,
+          "both": 1611,
+          "earlier_only": 502,
+          "later_only": 543
+        },
+        "student_records_final": 69931
+      }
+    },
+    "mic": {
+      "school_id": "umich.edu",
+      "stage": "article_only",
+      "period": "first-term cohorts 2006–2013",
+      "sources": [
+        "um"
+      ],
+      "limit": "The study names Michigan and describes 18 schools. It reports undirected student pairs sharing a class over the observation period. Ann Arbor-only coverage and simultaneous meeting times are unverified. The thesis is public. No reusable student archive was established.",
+      "values": {
+        "people": 57752,
+        "undirected_pairs": 127163500,
+        "schools": 18
+      }
+    },
+    "berkeley": {
+      "school_id": "berkeley.edu",
+      "stage": "approval_required",
+      "period": "2008-fall to 2016-spring",
+      "sources": [
+        "berkeley"
+      ],
+      "limit": "The registrar restricts the underlying student histories. The analysis includes graduate courses taken by undergraduates and filters nonlecture and low-enrollment offerings. Rare course removal would invalidate a full demand denominator.",
+      "values": {
+        "terms_including_summer": 23,
+        "registrations": 2129810,
+        "undergraduates": 124203,
+        "programs": 163,
+        "course_ids_before": 7997,
+        "course_ids_after": 4349
+      }
+    },
+    "transactions": {
+      "school_id": "berkeley.edu",
+      "stage": "private_study",
+      "period": "2016-fall to 2022-spring",
+      "sources": [
+        "ebevents"
+      ],
+      "limit": "The records were privately held. Published margins and notebooks permit filter checks. Their date range differs from a related 2023 paper. A transaction, swap, drop and failed attempt each require their own unit.",
+      "values": {}
+    },
+    "ease": {
+      "school_id": "uci.edu",
+      "stage": "cohort_summary",
+      "period": "2019 publication, cohort year unverified",
+      "sources": [
+        "ease",
+        "ease_current",
+        "coclass"
+      ],
+      "limit": "First-year biological sciences. Members of a group shared lectures and discussions in biology and chemistry. A majority shared five courses. The seminar was weekly. Current priority and size rules are a separate observation.",
+      "values": {
+        "participants": 388,
+        "other_students": 519,
+        "sample": 907,
+        "printed_share_tenths": 427,
+        "groups": 16,
+        "seminar_minutes": 50,
+        "current_size_cap": 30
+      }
+    },
+    "dartmouth": {
+      "school_id": "dartmouth.edu",
+      "stage": "internal_report",
+      "period": "2026–27 guide and 2024 thesis",
+      "sources": [
+        "dart",
+        "dartthesis"
+      ],
+      "limit": "Reports of courses or sections above the cap go to chairs and administrators before students view schedules. Departments can add capacity at that point. The office excludes student research projects from its own data services. The undergraduate thesis abstract describes assignment work without releasing request records.",
+      "values": {}
+    },
+    "carta": {
+      "school_id": null,
+      "stage": "unverified_files",
+      "period": "Fall 2016 and Fall 2017 entering groups",
+      "sources": [
+        "carta",
+        "cartameta",
+        "cartadoi",
+        "cartahost"
+      ],
+      "limit": "A private U.S. institution is described without a campus name in the methods. The host project alone does not establish attribution. ICPSR metadata say public and CC BY 4.0. The file inventory could not be confirmed. The consideration set combines pre-enrollment views with courses entered without prior views. Later drops are unavailable.",
+      "values": {
+        "admitted": 3336,
+        "fall_course_pool": 531,
+        "approx_mean_considered": 9,
+        "median_enrolled": 3
+      }
+    },
+    "simulated": {
+      "school_id": null,
+      "stage": "simulation",
+      "period": "2025 publication",
+      "sources": [
+        "pathways"
+      ],
+      "limit": "The original records require institutional permission. The public archive uses a simulated model for reproduction. Do not attach it to a university.",
+      "values": {}
+    },
+    "completion": {
+      "school_id": null,
+      "stage": "unattributed",
+      "period": "2015–2020",
+      "sources": [
+        "uci_network"
+      ],
+      "limit": "The institution is unnamed. The study covers full-time students with completed courses and valid grades. Its proposed network filters out additional students, and initial unsuccessful requests remain unknown.",
+      "values": {}
+    },
+    "oulad": {
+      "school_id": null,
+      "stage": "different_population",
+      "period": "2015 citation",
+      "sources": [
+        "oulad"
+      ],
+      "limit": "The UC Irvine repository hosts data on seven Open University modules. Hosting does not locate students at Irvine.",
+      "values": {}
+    },
+    "ox": {
+      "school_id": null,
+      "stage": "different_population",
+      "period": "2012–13",
+      "sources": [
+        "harvardx"
+      ],
+      "limit": "The joint release describes open online classes. Neither university’s residential undergraduate demand is identified.",
+      "values": {}
+    },
+    "auction": {
+      "school_id": null,
+      "stage": "simulation",
+      "period": "2021-spring calibration",
+      "sources": [
+        "dartsim"
+      ],
+      "limit": "Dartmouth enrollment totals inform a simulation of random students. Its simulated bids and assignments cannot be used as observed requests.",
+      "values": {}
+    }
+  }
+}
