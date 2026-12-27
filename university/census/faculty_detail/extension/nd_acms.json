@@ -1,0 +1,360 @@
+{
+  "school_id": "nd.edu",
+  "facts": {
+    "assignment": {
+      "application_term": "Fall 2026",
+      "role_policy_term": null,
+      "ta": [
+        "10140",
+        "30440"
+      ],
+      "grader": [
+        "20220",
+        "20340",
+        "20550",
+        "20620",
+        "20750",
+        "30530",
+        "30540",
+        "30600"
+      ],
+      "per_ta": {
+        "typical_weekly_hours": 5,
+        "weekly_meetings": 2,
+        "minutes": 120,
+        "prep_minutes_per_week": 60,
+        "evening": true,
+        "weekend_possible": true,
+        "room_required": true
+      },
+      "grader_hours": null,
+      "staff_headcount": null
+    },
+    "catalog": {
+      "academic_year": "2026-27",
+      "courses": {
+        "10140": {
+          "half_credit_units": 6,
+          "component": "main",
+          "corequisite": null,
+          "prerequisites_any": [],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "20220": {
+          "half_credit_units": 7,
+          "component": "main",
+          "corequisite": "21220",
+          "prerequisites_any": [
+            {
+              "course": "MATH 10560",
+              "concurrent_explicitly_allowed": true
+            },
+            {
+              "course": "MATH 10092",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10860",
+              "concurrent_explicitly_allowed": true
+            },
+            {
+              "course": "MATH 10360",
+              "concurrent_explicitly_allowed": true
+            },
+            {
+              "course": "MATH 14360",
+              "concurrent_explicitly_allowed": true
+            }
+          ],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "20340": {
+          "half_credit_units": 7,
+          "component": "main",
+          "corequisite": "21340",
+          "prerequisites_any": [
+            {
+              "course": "MATH 10360",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10460",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10560",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10092",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 14360",
+              "concurrent_explicitly_allowed": false
+            }
+          ],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": [
+            "ACMS 20340",
+            "BIOS 40411",
+            "MATH 20340"
+          ]
+        },
+        "20550": {
+          "half_credit_units": 7,
+          "component": "main",
+          "corequisite": "22550",
+          "prerequisites_any": [
+            {
+              "course": "MATH 10560",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10092",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10860",
+              "concurrent_explicitly_allowed": false
+            }
+          ],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "20620": {
+          "half_credit_units": 6,
+          "component": "main",
+          "corequisite": null,
+          "prerequisites_any": [
+            {
+              "course": "MATH 10550",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10091",
+              "concurrent_explicitly_allowed": false
+            }
+          ],
+          "program_filter": [
+            "acms_supplementary",
+            "acms",
+            "statistics",
+            "statistics_supplementary"
+          ],
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "20750": {
+          "half_credit_units": 7,
+          "component": "main",
+          "corequisite": "22750",
+          "prerequisites_any": [
+            {
+              "course": "ACMS 20550",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "PHYS 20451",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 20550",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10093",
+              "concurrent_explicitly_allowed": false
+            }
+          ],
+          "program_filter": [
+            "acms_supplementary",
+            "acms",
+            "statistics",
+            "statistics_supplementary"
+          ],
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "21220": {
+          "half_credit_units": 0,
+          "component": "lab",
+          "corequisite": "20220",
+          "prerequisites_any": [],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "21340": {
+          "half_credit_units": 0,
+          "component": "lab",
+          "corequisite": "20340",
+          "prerequisites_any": [],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "22550": {
+          "half_credit_units": 0,
+          "component": "tutorial",
+          "corequisite": "20550",
+          "prerequisites_any": [],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "22750": {
+          "half_credit_units": 0,
+          "component": "tutorial",
+          "corequisite": "20750",
+          "prerequisites_any": [],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "30440": {
+          "half_credit_units": 6,
+          "component": "main",
+          "corequisite": null,
+          "prerequisites_any": [
+            {
+              "course": "MATH 20550",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10093",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "ACMS 20550",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 20850",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 24550",
+              "concurrent_explicitly_allowed": false
+            }
+          ],
+          "program_filter": null,
+          "college_filter": "engineering",
+          "at_most_one": []
+        },
+        "30530": {
+          "half_credit_units": 6,
+          "component": "main",
+          "corequisite": null,
+          "prerequisites_any": [
+            {
+              "course": "MATH 20550",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 10093",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "ACMS 20550",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 20850",
+              "concurrent_explicitly_allowed": false
+            }
+          ],
+          "program_filter": [
+            "acms_supplementary",
+            "acms",
+            "statistics",
+            "statistics_supplementary"
+          ],
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "30540": {
+          "half_credit_units": 6,
+          "component": "main",
+          "corequisite": null,
+          "prerequisites_any": [
+            {
+              "course": "ACMS 30530",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 30530",
+              "concurrent_explicitly_allowed": false
+            }
+          ],
+          "program_filter": [
+            "acms_supplementary",
+            "acms",
+            "statistics",
+            "statistics_supplementary"
+          ],
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "30600": {
+          "half_credit_units": 7,
+          "component": "main",
+          "corequisite": "31600",
+          "prerequisites_any": [
+            {
+              "course": "ACMS 30440",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "ACMS 30530",
+              "concurrent_explicitly_allowed": false
+            },
+            {
+              "course": "MATH 30530",
+              "concurrent_explicitly_allowed": false
+            }
+          ],
+          "program_filter": [
+            "acms_supplementary",
+            "acms",
+            "statistics",
+            "statistics_supplementary"
+          ],
+          "college_filter": null,
+          "at_most_one": []
+        },
+        "31600": {
+          "half_credit_units": 0,
+          "component": "lab",
+          "corequisite": "30600",
+          "prerequisites_any": [],
+          "program_filter": null,
+          "college_filter": null,
+          "at_most_one": []
+        }
+      }
+    }
+  },
+  "sources": {
+    "assignment": {
+      "url": "https://acms.nd.edu/undergraduate/undergraduate-student-employment/",
+      "accessed_utc": "2026-12-26",
+      "bytes": 20033,
+      "observed_sha256": "6056ec79854155accd6ea87aa90ee3202c7cb907113c449a821f75575e115051",
+      "selected_sha256": "e245032ed1a3a3f5d2c994ebdaa140c96d54b4f0172fb85ef4708d73aeb2229e"
+    },
+    "catalog": {
+      "url": "https://catalog.nd.edu/undergraduate/courses/acms/",
+      "accessed_utc": "2026-12-26",
+      "bytes": 218085,
+      "observed_sha256": "94c93d667311f974bebde93abd810c8e70d7ed32d8c3e6d33eadd6245d839804",
+      "selected_sha256": "07411c56b6dd20f57950fdcaad3119b3945ceeae54ad47227443663a7c32dbfd"
+    }
+  }
+}

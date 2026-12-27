@@ -3,7 +3,9 @@ import {$,h,fmt,ratio,sign,time,badge,option,icon} from './ui.js'
 
 const labels={
   withdrawn:'不修复',local:'仅修复受损者',global:'全局重排',
-  approval:'最低增额',same_limits:'原班增额 · 优化负荷',same_budget:'等额调剂 · 优化负荷'
+  approval:'最低增额',same_limits:'原班增额 · 优化负荷',same_budget:'等额调剂 · 优化负荷',
+  two:'峰值和紧邻长课',protect_days:'两项加上课天数',eight:'八项 · 不限天数',
+  eight_14_days:'八项 · 最多多 14 天',eight_one_day:'八项 · 最多多 1 天',nine:'九项全部保护'
 }
 const notes={
   withdrawn:'撤下失效的整套课表，其他人不动。',
@@ -11,8 +13,16 @@ const notes={
   global:'允许其他人换班，保留所有原已完整获配的未受损者。',
   approval:'只换被撤讨论班。若目标不可达，展示最多可恢复人数及其增额。',
   same_limits:'保留最低增额方案的获配名单和逐班增额，优先减少峰值或相邻长课增加的人数。',
-  same_budget:'保留同一批获配者与增额总数，允许在有余量的讨论班之间重新分配增额。'
+  same_budget:'保留同一批获配者与增额总数，允许在有余量的讨论班之间重新分配增额。',
+  two:'每个人的单日峰值和紧邻长课次数都不能增加。',
+  protect_days:'保护峰值、紧邻长课次数和整学期的上课天数。',
+  eight:'除上课天数外，其余八项均不能变差。',
+  eight_14_days:'保护八项，每人全学期允许增加最多 14 个上课日。',
+  eight_one_day:'保护八项，每人全学期允许增加最多 1 个上课日。',
+  nine:'九项逐人比较，包括上课天数。任何一项均不能增加。'
 }
+const guardOrder=['two','protect_days','eight','eight_14_days','eight_one_day','nine']
+const last=['global','two']
 const days={M:'周一',T:'周二',W:'周三',R:'周四',F:'周五',S:'周六',U:'周日'}
 const policies={isolate:'隔离两间争议教室',lower_reported:'取较小公布容量'}
 const byKey=(map,key)=>Object.hasOwn(map,key)?map[key]:key
@@ -27,6 +37,7 @@ const choices=(items,value)=>items.map(([k,x])=>option(k,x,value)).join('')
 const pick=(id,label,items,value)=>`<label><span>${h(label)}</span><select id="econ-${id}">${choices(items,value)}</select></label>`
 const current=()=>location.hash==='#economics'
 const start={tag:'econ-050-walk00-isolate',ccn:'21857',target:'95'}
+const attendanceExample={tag:'econ-050-walk15-isolate',ccn:'26166',target:'95'}
 let state=null, mode='global', person='', waiting=false, fail='', api, refresh, notify
 let requested=null
 
@@ -73,24 +84,33 @@ function metric(title,reading,subtitle,level=''){
 }
 
 function comparison(d,v){
-  const preview=d.strategies.map((s,j)=>{
+  const safe=!!v.guarded
+  const subset=safe?guardOrder.map(k=>d.strategies.find(s=>s.mode===k)):d.strategies.filter(s=>!s.guarded)
+  const preview=subset.map((s,j)=>{
     const w=d.affected?100*s.recovered/d.affected:0
     const meets=d.affected&&100*s.recovered>=d.target*d.affected
-    return `${j===3?'<div class="ec-group">假设批准增额 · 仅换被撤讨论班</div>':''}
+    return `${!safe&&j===3?'<div class="ec-group">假设批准增额 · 仅换被撤讨论班</div>':''}
       <button data-eco="mode" data-value="${h(s.mode)}" id="ec-view-${s.mode}" aria-pressed="${s===v}"
           class="ec-method">
         <span class="ec-method-name">${h(byKey(labels,s.mode))}</span>
         <span class="ec-rate ${meets?'':'ec-low'}"><b>${d.affected?s.recovered+' / '+d.affected:'不适用'}</b>
           <span class="ec-track"><i style="width:${w}%"></i></span></span>
-        <span>${s.moved}</span><span>${s.extra}</span><span>${s.peak_worse}</span>
+        <span>${safe?s.more_days:s.moved}</span><span>${s.extra}</span><span>${safe?s.primary_after:s.peak_worse}</span>
       </button>`
   }).join('')
   return `<section class="card ec-panel">
-    <div class="ec-row"><h2>六种处理方式</h2>${badge('已逐人核验','sky')}</div>
-    <div class="ec-columns"><span>原登记上限</span><span>受损恢复</span><span>旁人改班</span><span>增额</span><span>峰值升高</span></div>
+    <div class="ec-row"><h2>方案对照</h2>${badge('已逐人核验','sky')}</div>
+    <div class="ec-tabs" role="group" aria-label="方案类别">
+      <button id="ec-base" data-eco="mode" data-value="${last[0]}" aria-pressed="${!safe}">恢复与增额</button>
+      <button id="ec-guard" data-eco="mode" data-value="${last[1]}" aria-pressed="${safe}">个人负荷保护</button>
+    </div>
+    <div class="ec-columns"><span>${safe?'保护条件':'原登记上限'}</span><span>受损恢复</span><span>${safe?'天数增加':'旁人改班'}</span><span>增额</span><span>${safe?'负荷上升':'峰值升高'}</span></div>
     <div id="ec-methods">${preview}</div>
     <div class="ec-explain"><strong>${h(byKey(labels,v.mode))}</strong> · ${h(byKey(notes,v.mode))}
-    <p>旁人改班只计原已获配且未受损者。峰值升高与撤班前共同获配者逐人比较。</p></div>
+    ${safe?`<p>与最低增额方案相比，获配名单和增额总数不变。上课天数增加 ${v.more_days} 人，减少 ${v.fewer_days} 人。天数按整学期计。</p>
+      <p>负荷上升按撤班前的课表比较，指单日峰值或紧邻长课增加的恢复人数。</p>
+      ${d.tag===attendanceExample.tag&&d.ccn===attendanceExample.ccn&&d.target===95?'':'<button class="ec-example" id="ec-example" data-eco="example">查看上课天数有变化的实例 · 26166 →</button>'}`:
+      '<p>旁人改班只计原已获配且未受损者。峰值升高与撤班前共同获配者逐人比较。</p>'}</div>
     <details class="ec-fold"><summary>核对最差请求组与运行记录</summary>
       <dl class="ec-dl">
         <div><dt>最差请求组</dt><dd>${h(v.worst)} · ${v.worst_K}/${v.worst_N}</dd></div>
@@ -118,7 +138,9 @@ function courseCell(d,k,cls){
 function student(d,v){
   if(!v.changes.length)return `<section class="card ec-panel"><h2>逐人复盘</h2><p class="ec-none">原课表中无人持有该班。<br>受损组恢复率不适用。</p></section>`
   const selected=v.changes.find(x=>x.sid===person)||v.changes[0]
-  const before=selected.before, after=selected.now
+  const comparison=v.guarded?d.strategies.find(s=>s.mode==='approval').changes.find(x=>x.sid===selected.sid):null
+  const before=comparison?comparison.now:selected.before, after=selected.now
+  const reference=comparison?'最低增额':'撤班前'
   const extract=(route,g)=>route?.sections.find(k=>d.classroom[k].course===g&&d.classroom[k].kind==='DIS')
   const courses=selected.group.map(g=>{
     const a=extract(before,g),b=extract(after,g)
@@ -141,7 +163,7 @@ function student(d,v){
     <div class="ec-row"><h2>逐人复盘</h2>${badge(selected.direct?'直接受损':selected.before?'联动换班':'原未获配','neutral')}</div>
     <div class="ec-pick">${pick('person','模拟学生',v.changes.map(x=>[x.sid,x.sid+' · '+(x.direct?'受损':x.before?'联动':'新增')]),selected.sid)}
        <div><small>请求组合</small><b>${h(selected.group.join(' + '))}</b></div></div>
-    <div class="ec-slot ec-slot-label"><span>撤班前</span><span></span><span>${h(byKey(labels,v.mode))}</span></div>
+    <div class="ec-slot ec-slot-label"><span>${reference}</span><span></span><span>${h(byKey(labels,v.mode))}</span></div>
     ${courses}
     <div class="ec-micro">
      ${['peak','adjacent','days'].map(k=>`<div><span>${names[k]}</span>
@@ -150,7 +172,7 @@ function student(d,v){
     ${after?'':'<p class="ec-alert">该请求没有恢复，空白负荷不计为改善。</p>'}
     <details class="ec-fold"><summary>完整班号、地点与九项负荷</summary>
       <ul class="ec-routes">${list}</ul>
-      <table class="ec-table"><thead><tr><th>指标</th><th>原课表</th><th>复盘</th><th>变化</th></tr></thead><tbody>${lines}</tbody></table>
+      <table class="ec-table"><thead><tr><th>指标</th><th>${reference}</th><th>复盘</th><th>变化</th></tr></thead><tbody>${lines}</tbody></table>
       <p class="note">授课署名为公开标签的匿名索引。课堂用通常起始时间，逐次日期随复盘文件导出。负荷变化只在两份完整课表间比较。</p>
     </details>
   </section>`
@@ -220,8 +242,13 @@ document.addEventListener('click',e=>{
   const action=button.dataset.eco
   if(action==='retry')return load(requested||start)
   if(action==='download')return download()
+  if(action==='example'){
+    mode=last[1]='eight'
+    return load(attendanceExample,'ec-view-eight')
+  }
   if(action==='mode'){
     mode=button.dataset.value
+    last[guardOrder.includes(mode)?1:0]=mode
     refresh()
     document.getElementById(button.id)?.focus({preventScroll:true})
   }

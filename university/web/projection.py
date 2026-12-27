@@ -181,6 +181,13 @@ def research():
             fields=indices(x,("setting","method","threshold_met","groups_below"))
             if fields.get("groups_below") is None:
                 fields["groups_below"]=x.get("below")
+            if (x.get("proven_loss") is True and r["K"] is None
+                    and type(x.get("before")) is int and type(x.get("retained_upper")) is int
+                    and 0<=x["retained_upper"]<x["before"]):
+                fields["retention"]=dict(original=x["before"],upper=x["retained_upper"],
+                                         minimum_loss=x["before"]-x["retained_upper"])
+            if type(x.get("coverage_upper")) is int and r["K"]==x["coverage_upper"]:
+                fields["coverage_upper"]=x["coverage_upper"]
             item["public"].append(dict(base,term=r["term"],**fields))
         if category!="synthetic":
             continue

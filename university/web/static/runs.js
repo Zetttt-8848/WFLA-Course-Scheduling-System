@@ -1,6 +1,6 @@
 import {h,fmt,view,field,option,badge,table,btn,mark,L,cases,method} from './ui.js'
 
-const outcomes={all:'全部结果',below:'样本低于 95% 或有违规',reached:'样本达到 95%',unknown:'未评估',impact:'存在直接受损者'}
+const outcomes={all:'全部结果',below:'样本低于 95% 或有违规',reached:'样本达到 95%',unknown:'样本未评分',impossible:'已证无法保留全部原获配者',impact:'存在直接受损者'}
 let serial=0
 
 export function runCard(spec){
@@ -21,6 +21,9 @@ export function runCard(spec){
 }
 
 function resultPage(data){
+  const evidence=x=>x.retention?
+    '<small>原获配 '+fmt(x.retention.original)+' 人，最多保留 '+fmt(x.retention.upper)+' 人，至少失去 '+fmt(x.retention.minimum_loss)+' 人</small>':
+    x.coverage_upper!=null?'<small>已达到本次容量上界</small>':''
   const nav=(delta,label)=>btn('public-page',label,'','data-key="'+(data.page+delta)+'" '+
      ((delta<0?data.page<=1:data.page>=data.pages)?'disabled':''))
   const range=data.matches?fmt((data.page-1)*data.page_size+1)+'–'+fmt((data.page-1)*data.page_size+data.rows.length):'0'
@@ -31,7 +34,7 @@ function resultPage(data){
     </div>
     ${table(['学期及场景','方法及版本','K / N','样本线','硬违规','恢复 / 受损','低覆盖组','学生 P95','教师 P95','运行秒'],
       data.rows.map(x=>[
-        '<small>'+h(x.term)+'</small>'+L(cases,x.setting||x.scenario_id)+(x.setting?'<small>'+h(x.scenario_id)+'</small>':''),
+        '<small>'+h(x.term)+'</small>'+L(cases,x.setting||x.scenario_id)+(x.setting?'<small>'+h(x.scenario_id)+'</small>':'')+evidence(x),
         L(method,x.method||x.run_id)+(x.method?'<small>'+h(x.run_id)+'</small>':''),
         fmt(x.K)+' / '+fmt(x.N),mark(x.outcome==='unknown'?null:x.outcome==='reached','达到','未达','未评估'),
         fmt(x.hard_violations),x.affected==null?'—':x.affected===0?'无受损':fmt(x.recovered)+' / '+fmt(x.affected),

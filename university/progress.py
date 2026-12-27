@@ -117,6 +117,9 @@ from .catalogs.pathways.reach12 import coverage as reach12_degrees
 from .catalogs.pathways.smtd import records as smtd_paths
 from .policies import austin_tip, austin_finals, austin_lab_index, austin_updates
 from .census.faculty_detail.extension import brown_roles, brown_labs
+from .catalogs.pathways.pittsburgh import records as pittsburgh_paths
+from .census.faculty_detail.extension import duke_roles, hoya_links, nd_acms, nd_support_paths
+from .policies import austin_signature, austin_events, austin_documents, austin_ugs_dates
 from .policies import austin_cs312, austin_chemistry
 from .catalogs.pathways.usc_media import records as usc_media
 from .catalogs.pathways.usc_price import records as usc_price
@@ -478,7 +481,9 @@ def records():
                    austin_neuro, austin_hb, austin_revisions, ut_occupancy, ut_moody,
                    usc_media, usc_price, columbia_years, penn_recitations, austin_cs312, austin_chemistry,
                    retime_ledger, reach12_degrees, smtd_paths, brown_roles, brown_labs,
-                   austin_tip, austin_finals, austin_lab_index, austin_updates, days_ledger):
+                   austin_tip, austin_finals, austin_lab_index, austin_updates, days_ledger,
+                   pittsburgh_paths, duke_roles, hoya_links, nd_acms, nd_support_paths,
+                   austin_signature, austin_events, austin_documents, austin_ugs_dates):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

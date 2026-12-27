@@ -38,6 +38,11 @@ def test_totals_and_school_scoped_versions_match_every_visible_simulation():
     assert specific["matches"]==18
     failed=page("berkeley.edu",version="berkeley-economics-v3-load_guard",outcome="unknown")
     assert len(failed["rows"])==2 and all(r["K"] is None and r["N"]==5431 for r in failed["rows"])
+    proof=page("berkeley.edu",version="berkeley-economics-v3-load_guard",outcome="impossible")
+    assert proof["rows"]==failed["rows"]
+    for r in proof["rows"]:
+        limit=r["retention"]
+        assert limit["minimum_loss"]==limit["original"]-limit["upper"]==21
 
 
 def test_reader_requires_the_existing_local_desk_and_strict_requested_scope():

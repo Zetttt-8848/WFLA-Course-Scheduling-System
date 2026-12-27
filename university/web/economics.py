@@ -7,6 +7,8 @@ from ..campus.protocol import digest
 from ..campus.runner import read
 from ..policies.berkeley_staff import credits
 from ..berkeley import headroom_run as room, cancel_run as cancel, burden_run as burden
+from ..berkeley import guard_run as guard, days_run as attendance
+from ..berkeley.days_policy import order
 from ..berkeley.burden_check import check as burden_check
 from ..berkeley.cancel_audit import Replay, criteria
 from ..berkeley.econ_check import resources
@@ -36,12 +38,33 @@ def catalog():
     guarded={p["tag"]:p for p in personal["payload"]["panels"]}
     if set(scenarios)!=set(modes) or set(modes)!=set(guarded):
         raise ValueError("Missing scenarios")
-    return scenarios,setup,manifest,modes,guarded,versions
+    protections={}
+    for kind,source,signature in (("personal",guard,guard.identity(paid,personal)),
+                                  ("days",attendance,attendance.identity())):
+        archive=read(source.ARCHIVE)
+        payload=archive["payload"]
+        if (digest(payload)!=archive["hash"] or payload["header"]["inputs"]!=signature
+                or list(source.CFG["targets"])!=list(room.CFG["targets"])
+                or kind=="personal" and archive["hash"]!=attendance.CFG["prior"]):
+            raise ValueError("Invalid personal protection archive")
+        versions[kind]=archive["hash"]
+        if len(payload["panels"])!=len(modes):
+            raise ValueError("Missing protection panel")
+        panels={}
+        for panel in payload["panels"]:
+            tag=panel["tag"]
+            if (tag not in modes or tag in panels or panel["parent"]!=digest(modes[tag])
+                    or [r[0] for r in panel["runs"]]!=setup["inputs"]["ccns"]
+                    or any(len(r[1])!=len(source.MODES)*len(room.CFG["targets"]) for r in panel["runs"])):
+                raise ValueError("Ungrounded personal protection")
+            panels[tag]=dict(panel["runs"])
+        protections[kind]=panels
+    return scenarios,setup,manifest,modes,guarded,versions,protections
 
 
 @lru_cache(maxsize=3)
 def context(tag):
-    cases,head,manifest,modes,guarded,_=catalog()
+    cases,head,manifest,modes,guarded,_,_=catalog()
     if tag not in cases:
         raise ValueError("Not an observed scenario")
     case,source=cases[tag]
@@ -102,20 +125,55 @@ def outcome(audit,ccn,mode,patch,score,time):
             or len(hit)!=sum(v["direct"] for v in rows)):
         raise ValueError("Individual and reconstructed totals disagree")
     awards=score.get("use_increment",{})
+    simple="peak" in score.get("paired",{})
     result=dict(mode=mode,K=score["K"],recovered=score["recovered"],changes=rows,
            additions=awards,extra=sum(awards.values()),elapsed=time,newly_served=score.get("new_complete",0),
            moved=score.get("unrelated_moved",0),lost=score.get("new_losses",0),
-           peak_worse=(score["paired"]["peak"][1] if "paired" in score else score["peak_worse"]),
-           adjacent_worse=(score["paired"]["adjacent"][1] if "paired" in score else score["adjacent_worse"]),
+           peak_worse=(score["paired"]["peak"][1] if simple else score["peak_worse"]),
+           adjacent_worse=(score["paired"]["adjacent"][1] if simple else score["adjacent_worse"]),
            workload_p95=score["student_p95"],teaching_p95=score["instructor_p95"],
            below=score["below"],worst=score["worst"],worst_N=score["worst_N"],worst_K=score["worst_K"],
            assignment_hash=score["assignment_hash"],hard_violations=score["hard_violations"])
     return result,ids
 
 
+def protections_for(audit,tag,ccn,target,selected,network,archive):
+    """Rebuild the exact entries and verify residual costs before showing a policy."""
+    index=room.CFG["targets"].index(target)
+    policies={}
+    witnesses=[]
+    for key,source in (("personal",guard),("days",attendance)):
+        for slot,policy in enumerate(source.MODES):
+            row=archive[key][tag][ccn][index*len(source.MODES)+slot]
+            final=burden.patch(selected,row[0])
+            axes=source.CFG["modes"][policy]
+            margin=(source.CFG["day_increase"][policy] if source is attendance else
+                    0 if "days" in axes else None)
+            if source is guard:
+                result=guard.review(audit,ccn,selected,final,network,axes)
+                vector=guard.changes(result)
+            else:
+                result=attendance.examine(audit,ccn,selected,final,network,axes,margin)
+                vector=attendance.summary(result)
+            if digest(result)!=row[2] or digest(vector)!=digest(row[1]):
+                raise ValueError("Protected plan does not match personal or seat certificates")
+            policies[policy]=result["cost"]
+            patch=changes(audit,ccn,network[0],final)
+            view,sections=outcome(audit,ccn,policy,patch,result,row[-1])
+            days=result["paired"]["approval"]["days"]
+            view.update(primary_before=result["before"][0],primary_after=result["cost"][0],
+                        shifted=result["shifted_approvals"],guarded=axes,day_limit=margin,
+                        more_days=sum(n for d,n in days if d>0),fewer_days=sum(n for d,n in days if d<0),
+                        max_day_increase=max((d for d,_ in days),default=None),
+                        day_sum=sum(d*n for d,n in days))
+            witnesses.append((view,sections))
+    order(policies["two"],policies["nine"],policies)
+    return witnesses
+
+
 @lru_cache(maxsize=8)
 def project(tag,ccn,p):
-    cases,_,_,_,_,versions=catalog()
+    cases,_,_,_,_,versions,protections=catalog()
     if tag not in cases or p not in (95,100):
         raise ValueError("Unsupported example")
     audit,original,expansion,protected=context(tag)
@@ -150,6 +208,9 @@ def project(tag,ccn,p):
         view,sections=outcome(audit,ccn,policy,changes(audit,ccn,places,new),result,row[-1])
         view.update(primary_before=result["starting_cost"][0],primary_after=result["cost"][0],
                     shifted=result["shifted_approvals"])
+        proposals.append(view)
+        ids.update(sections)
+    for view,sections in protections_for(audit,tag,ccn,p,selected,(places,free,cap),protections):
         proposals.append(view)
         ids.update(sections)
     labels=evidence()[0]

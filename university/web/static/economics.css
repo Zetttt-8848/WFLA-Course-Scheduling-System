@@ -1,4 +1,10 @@
 .ec-view{padding-bottom:48px}
+.ec-tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#edf3f2;margin-bottom:16px;padding:3px;border-radius:10px}
+.ec-tabs button{font-size:14px;color:var(--muted);font-weight:550;min-width:0;padding:7px 4px;border:1px solid transparent}
+.ec-tabs button[aria-pressed=true]{background:white;color:var(--sea);box-shadow:0 1px 3px #163a3914;border-color:#d0e1dc}
+.ec-tabs button:hover{color:var(--sea)}
+.ec-example{padding:6px 0;font-size:13px;color:var(--teal);text-align:left;margin-top:4px}
+.ec-example:hover{text-decoration:underline}
 .ec-view .overview{margin-bottom:19px}
 .ec-scope{border:0;min-width:0;display:grid;gap:18px;padding:0;margin:0}
 .ec-filter{display:grid;grid-template-columns:1fr 1fr 1.35fr minmax(256px,1.7fr) 1fr;column-gap:18px;row-gap:12px;padding:16px 20px}

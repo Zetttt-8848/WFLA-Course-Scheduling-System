@@ -1,0 +1,33 @@
+{
+  "id": "coordination-development-1",
+  "registered_utc": "2026-12-27T09:24:49Z",
+  "data_exposure": "Exposed synthetic development cases and newly specified deterministic fixtures. No blind, real, or formal acceptance results.",
+  "pass_95": null,
+  "scope": "One campus-1 input remains authoritative for the full cohort, calendars, approvals, allowed bundles, instructor/room/section placements and capacities. Recompute N, K and all overlapping groups independently with campus.audit and campus.runner.signpost. No change to campus/preregistration.json, campus/solver.py or scale source cohorts.",
+  "algorithm": "Pool students by identical instructional constraints, prior assignment and incident protections. Split integer completion counts by exact demographic memberships without duplicating route graphs. Reconstruct whole flows. Optimize using one CP-SAT worker and only freeze proven-optimal lexicographic tiers. Always report exact worst K/N including unreachable groups. Then minimize largest normalized shortfall from min(individually possible, ceil(.95*N)), then total such shortfall and number of groups missing the unchanged 95% target. Individual limits ignore shared resource competition. They only bound K and never change the actual threshold or denominator.",
+  "priorities": [
+    "When repairing, prefer simultaneous total/affected service within the edit ceiling and protect all intact completions. Maximize K, affected completions and entrant coverage.",
+    "Favor graduating and mandatory requests. In repair minimize section edits and people reassigned before fairness. Minimize any explicitly authorized capacity expansion.",
+    "Optimize group fairness as above. Prefer first choices then reduce open count and offered seats. Subject to all earlier exact tiers, optionally refine student and teacher peaks under fixed service and quality guards."
+  ],
+  "budget": "Inherit joint-v1 development (20 s, 768 MiB, seed 260901), stress (120 s, 1152 MiB, seed 260902), one worker. 120000 route arcs for normal paired comparisons. Identical budgets for each solver. Delivery clock for recovery includes disruption, verification and change accounting under 20 s per method as in service_first. Record observed peak process memory, runtime, status, unverified, invalid and timed-out cases. No rerunning to select a preferred outcome.",
+  "oracle": "All 3×3×5 combinations of two equal-eligibility group sizes 1..3 each, seat cap 1..5, plus one ineligible student with a distinct major and year. Enumerate all award subsets independently. Compare K, worst share, maximum and total capped deficit, and count below threshold. Plus exhaustive joint placements x subsets in a multi-component fixture and incident. Include infeasibility, unknown, changed-ledger and corrupt-witness checks.",
+  "comparisons": [
+    "Current campus.runner.execute(mode='fair_flow')",
+    "coordination.execute(mode='fair_flow')"
+  ],
+  "development": [
+    "capacity_demo()",
+    "joint_demo()",
+    "cross_listed()",
+    "registration_demo()",
+    "registration_budget(0, redistribute=True)",
+    "concentration()",
+    "new pedagogically equivalent cohorts with counts 8,11,17,24, 52 seats, and 4 individually ineligible in their own group",
+    "new shared-resource recovery system below"
+  ],
+  "stress": "Three arms N=1000,10000,50000. capacity_demo(ceil(.94*N),N). Deterministic student i (starting at 0) has major M(i//10), year 1+(i%4), discipline D((i//10)%12). Every 100th student additionally cannot attend the only slot. Same input in both methods. Include every person regardless of eligibility. The scale variable is demographics, not the number of room options.",
+  "recovery": "A single published synthetic timetable with 100 students, 10 groups of 10, a linked lecture plus lab per group, shared authorized backup teacher, rooms and times. Subject every strategy to the same incumbent and all 7×3 standard campus.disrupt.design events at fixed seed 260901, cutoff 2026-09-14, plus the extreme diagnostic. Compare withdrawal, existing fair_flow global service_first and coordination global on that fixed incumbent. Report affected, recovered, previously intact losses, entrants, timing and edit ceiling breaches including impossibilities. No tuning of an event after inspecting its outcome.",
+  "measures": "Record frozen input and output digests, source fingerprint, cohort/group denominators, zero-individual-possibility groups, unserved, K, raw arithmetic 100*K>=95*N, hard violations, A/B objective tiers, solver runtime and arc counts where present. All evidence remains synthetic. No selection of better arm across priorities. Replay independently from witnesses. Fail closed on invalid signatures, reconstructions or missing cells.",
+  "scale_followup": "A separate prospective protocol will bind the existing 41 × 2 guard v3 synthetic records, original protected-award counterfactual and a prepublication assignment analysis. No real-school inference."
+}

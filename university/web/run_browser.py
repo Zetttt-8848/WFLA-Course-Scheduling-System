@@ -34,7 +34,7 @@ def overview():
 def page(school,version="",q="",outcome="all",p="1"):
     if (school not in research()["schools"] or type(p) is not str or not p.isascii() or
             not 1<=len(p)<=6 or not p.isdecimal() or p.startswith("0")
-            or outcome not in ("all","below","reached","unknown","impact")
+            or outcome not in ("all","below","reached","unknown","impact","impossible")
             or len(q)>96 or len(version)>180):
         raise ValueError("Invalid simulation query")
     if version and version not in dict(overview()["schools"][school]["simulations"]["versions"]):
@@ -51,7 +51,10 @@ def page(school,version="",q="",outcome="all",p="1"):
         if term and not any(term in str(r.get(k,"")).casefold() for k in
                 ("term","scenario_id","setting","method","run_id","status")):
             continue
-        if outcome=="impact":
+        if outcome=="impossible":
+            if not r.get("retention"):
+                continue
+        elif outcome=="impact":
             if not r["affected"]:
                 continue
         elif outcome!="all" and ratio_category(r)!=outcome:

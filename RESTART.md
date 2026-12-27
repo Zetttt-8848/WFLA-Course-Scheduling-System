@@ -2,6 +2,29 @@
 
 截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 恢复第十七批本地结果
+
+正式验收仍无已封存全校学期。已重跑 `python -m university.progress --check` 验证 79,983 行。第十七个恢复点的九组资料及 Berkeley 十二方案按白名单纳入。上次暂停前的网页复核保留，开发分支不改主分支。
+
+UT Austin 另批，已从三份本地投影跑完 `python -m university.longhorn.neuro_run verify`，24 组设置、216 次对照和 432 份计划。已修正新测试的槽序及 Excel 导出顺序，合并其他目录、网页和 UT 测试 46 项通过。校方授权、全量请求、教师可用性及共享场地等证据仍缺，局部模拟不得折算。
+
+## 2026-12-26 09:28 UTC · 按用户要求暂停，未完成
+
+暂停前已核对远端 codex/top40-undergrad-scheduling 的 2265ac7db51a280cb2002d5fe913f5b5accb8374，CI 105 通过。下方第十七个恢复点是尚未提交的本地批次，未推送。主分支保持原状。本轮未改变真实验收，902 项尚无法验证。未上传任何受限投影。
+
+1. 先查 `git status -sb -uall`，保留本地未跟踪文件。第十七个恢复点的总表已生成 79,983 行，另一次 `python -m university.progress --check` 因暂停主动中止，恢复时需重跑。已有 79,971 行 Excel 对应上次远端版本。新网页和案例两轮 Chrome 测试通过。仅选择已验收模块提交，勿把研究中的其他模块一起加入。
+2. 本机 output/dec26/neuro-01 共 24 个检查点，university/longhorn/neuro_results.json 收录 216 组 432 份模拟分配，72 组达到样本线。生成时逐组独立审计。另开的完整独立回放在 index / meeting_index / 15 后暂停，须重新运行。设置 WFLA_AUSTIN_PRINT、WFLA_AUSTIN_NOTES、WFLA_AUSTIN_HB 分别为 tmp/policies/ut82-fall.jsonl、ut83-notes.jsonl、ut87-hb.jsonl。执行 `python -m university.longhorn.neuro_run verify`。不要覆盖既有检查点。
+3. 发现一个测试失败，六测通过。test_neuro.py 第 65 行用申请顺序比较了内部搜索顺序。neuro_pack.Paths 输出 CS、CH 301、Math、BIO、CH 104M、UGS，检查器按班号识别项目。先修正测试，检查 neuro_ledger.py 展示顺序与申请顺序，重新生成 output/research/austin-neuro-v1.xlsx 并核对，当前 Excel 中的槽位说明不准确。执行 `python -m pytest -q university/longhorn`。UT 仿真暂未并入总表。neuro_followup.json 后续搜索仅登记，耗时分析在暂停时停止。
+4. 其他未提交工作含 UT P98/P99、ta_guides、Vanderbilt 等，须逐项核对冻结状态。恢复需用户明确指示。没有后台续跑计划。
+
+## 12 月 26 日第十七个恢复点
+
+开发分支 codex/top40-undergrad-scheduling。上一点远端 2265ac7db51a280cb2002d5fe913f5b5accb8374，Actions 105 Windows 和 Linux 通过。本点扩展[复盘界面](university/web/README.md)，并入十二条来源记录。目录主表仍为第十二版。41 校 × 22 个全校情景未验证，禁止沿用仿真替代实际人数与场地许可。
+
+- 本地 `python -m university.web --port 5058`，打开撤班复盘的个人保护，查看 26166 实例。逐项重建原表、批准方案和个人保护方案。23 / 24 是模拟受损恢复，4,684 / 5,128 是同一张局部仿真总表。不同策略的恢复人次不可相加。院校证据页可筛选已证无法保全的 M1500 情形。Chrome 本地断网外链回归两轮，覆盖 41 校、四种屏宽、匿名个人变化、复盘导出和本机工作区隔离。
+- 重跑 `python -m pytest -q university/web/test_economics.py university/web/test_run_browser.py university/catalogs/pathways/pittsburgh`。Duke、Georgetown 与 Notre Dame 新材料在 university/census/faculty_detail/extension。UT 第 94 至 97 组核对时在本机另传 WFLA_AUSTIN_HB、WFLA_AUSTIN_PRINT 和 WFLA_AUSTIN_DIGESTS。只读大纲索引与回执不产生限额。
+- 另保存在本机的 UT 分配求解代码和输出保留。24 个设置的计算检查点在 output/dec26/neuro-01。已设置三个来源变量时可执行 `python -m university.longhorn.neuro_run verify`，再核对 216 组和[后续登记](university/longhorn/neuro_followup.json)。Berkeley 联动讲课讨论时间、UT 传播学院停用及 41 校材料核验继续。所有原始资料、输出和个人数据留本机。
+
 ## 12 月 26 日第十六个恢复点
 
 未完成。前次推送 `cc5d564630852c7cc7c942415f2c8e9d7e5f7905` 已核实远端，工作流 104 两个平台均成功。79,971 行中真实全校 902 项仍无法确认。

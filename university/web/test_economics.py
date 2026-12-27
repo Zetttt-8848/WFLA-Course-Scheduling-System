@@ -2,7 +2,7 @@
 from .test_web import desk, sample
 
 
-def test_economics_six_independently_replayed_choices_keep_the_active_desk(desk):
+def test_economics_twelve_independently_replayed_choices_keep_the_active_desk(desk):
     c,headers,post,_=desk
     post("demo",sample("joint"))
     before=c.get("/api/state",headers=headers).json
@@ -14,7 +14,8 @@ def test_economics_six_independently_replayed_choices_keep_the_active_desk(desk)
     assert (d["N"],d["K"],d["ccn"],d["target"],d["affected"])==(5128,4917,"21857",95,30)
     assert d["required"]==29 and d["target_cost"]==29
     strategies={x["mode"]:x for x in d["strategies"]}
-    assert list(strategies)==["withdrawn","local","global","approval","same_limits","same_budget"]
+    assert list(strategies)==["withdrawn","local","global","approval","same_limits","same_budget",
+                              "two","nine","protect_days","eight","eight_one_day","eight_14_days"]
     for mode,row in strategies.items():
         assert not row["lost"] and not row["hard_violations"]
         assert row["K"]==4887+row["recovered"]+row["newly_served"]
@@ -33,6 +34,9 @@ def test_economics_six_independently_replayed_choices_keep_the_active_desk(desk)
             assert not row["extra"]
         else:
             assert row["recovered"]==row["extra"]==29 and not row["peak_worse"]
+        if "guarded" in row:
+            assert len(row["guarded"])>=2
+            check_personal(strategies["approval"],row)
     assert c.get("/api/state",headers=headers).json==before
 
 
@@ -48,3 +52,31 @@ def test_economics_checks_eligibility_and_keeps_undefined_recovery(desk):
     empty=c.get(url+"?ccn=21917",headers=h).json
     assert empty["affected"]==0 and empty["target_cost"] is empty["target_possible"] is None
     assert all(s["recovered"]==0 and s["extra"]==0 for s in empty["strategies"])
+
+
+def check_personal(baseline,policy):
+    previous={v["sid"]:v["now"]["loads"] for v in baseline["changes"] if v["now"]}
+    current={v["sid"]:v["now"]["loads"] for v in policy["changes"] if v["now"]}
+    assert set(previous)==set(current)
+    days=[]
+    for sid,loads in current.items():
+        for axis in policy["guarded"]:
+            assert loads[axis]<=previous[sid][axis]+(policy["day_limit"] if axis=="days" else 0)
+        days.append(loads["days"]-previous[sid]["days"])
+    assert sum(days)==policy["day_sum"]
+    assert sum(d>0 for d in days)==policy["more_days"]
+    assert sum(d<0 for d in days)==policy["fewer_days"]
+    assert max(days,default=None)==policy["max_day_increase"]
+    assert policy["K"]==baseline["K"] and policy["extra"]==baseline["extra"]
+
+
+def test_identical_recovered_people_shift_days_in_one_scenario(desk):
+    c,h,_,_=desk
+    example=c.get("/api/economics?tag=econ-050-walk15-isolate&ccn=26166&target=95",headers=h).json
+    policies={x["mode"]:x for x in example["strategies"]}
+    for row in policies.values():
+        if "guarded" in row:
+            check_personal(policies["approval"],row)
+    assert policies["eight"]["more_days"]==policies["nine"]["primary_after"]==23
+    assert policies["nine"]["more_days"]==policies["eight"]["primary_after"]==0
+    assert policies["eight_one_day"]["more_days"]==0

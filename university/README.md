@@ -240,3 +240,11 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 `python -m university.directory --out output/research/directory-v12` 生成[第十二版](catalogs/pathways/reach12/README.md) 41 校可筛选工作簿和逐专业 JSONL。固定 4,332 个目录条目，其中 4,190 个有补充证据、2,991 个有具名课程、1,398 个有培养样例，602 个在同一张表中能核到四个年级。仍有 142 个缺关联材料。另有 [Brown](census/faculty_detail/extension/brown_roles.md) 课程与 TA 职位、[UT Austin 联选](policies/AUSTIN_TIP.md)、[实验分组](policies/AUSTIN_LAB_INDEX.md)、[期末](policies/AUSTIN_FINALS.md)和[时段修订](policies/AUSTIN_UPDATES.md)。尚不掌握完整的当季名册、人员工时和教室使用权。
 
 [Berkeley 到校日比较](berkeley/README.md)复核 24,912 项同批学生、同一增额的备选。院校证据新增[版本和场景分页检索](web/README.md)。[UT Austin 六门课研究](longhorn/neuro_evidence.json)保留原 3 个版本，新增同时考虑当期明示修订的第四版，所有版本收紧已核同修和考试条件。先期试算数字须与完整联合排课分开读取。
+
+### 2026 年 12 月 26 日 · 查证教学任务，比较同一名单的不同分配
+
+[Berkeley 撤班复盘](web/README.md)可比较十二种处理方式，其中六种在同样的增额和恢复名单下逐人限制负荷。可按匿名学号复查与最低增额的变化，另列撤班前后的主要负荷。院校证据页新增对不能保留原获配者的证明筛选，保留原人数与可恢复上界。界面不操作学校系统。
+
+- [Carnegie Mellon](catalogs/pathways/pittsburgh/README.md) 新增 12 个目录标识的课程依据。11 个有当前资料，一个只见旧版。七张八学期路径按单元与选项重建，等待下次目录合并再更新总数。
+- [Georgetown](census/faculty_detail/extension/hoya_links.md) 的 38 个联选课号有 33 个在目录出现。登记和候补分开，保留没有匹配的五个号。[Duke](census/faculty_detail/extension/duke_roles.md) 五个实习班的 UTA 安排与 [Notre Dame ACMS](census/faculty_detail/extension/nd_acms.md) 的讨论、批改和[培养样表](census/faculty_detail/extension/nd_support_paths.md)各自保留岗位、工时和联选口径。
+- [UT Austin 新增 UGS](policies/AUSTIN_SIGNATURE.md)、[晚间和周末活动](policies/AUSTIN_EVENTS.md)、[大纲获取核查](policies/AUSTIN_DOCUMENTS.md)与[个别日期](policies/AUSTIN_UGS_DATES.md)保留不同来源。已登记的[后续分配检验](longhorn/neuro_followup.json)将个人长空档和全指标保护与原有分配比较。同一教学标签不能重复产生可用师资，能读到大纲也不能据此推断余位。
