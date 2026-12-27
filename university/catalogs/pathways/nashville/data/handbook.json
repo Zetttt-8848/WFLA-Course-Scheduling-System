@@ -1,0 +1,420 @@
+{
+  "rules": {
+    "basis": {
+      "page": 6,
+      "governing_catalog": [
+        "entry",
+        "graduation"
+      ],
+      "BMus": {
+        "units": 126,
+        "minimum_music": 80
+      },
+      "BMusArts": {
+        "units": 126,
+        "minimum_music": 63,
+        "specific_discipline_outside_music": 18,
+        "detail_page": 27
+      }
+    },
+    "guidance_at_entry": {
+      "pages": [
+        8,
+        9
+      ],
+      "without_keyboard_experience": "MUKH 1130"
+    },
+    "Y1": {
+      "page": 42,
+      "fall": "MUSL 2100",
+      "spring": "MUSL 2200W"
+    },
+    "conducting": {
+      "pages": [
+        15,
+        21,
+        27
+      ],
+      "code": "MCON 3000",
+      "before_all_of": [
+        [
+          "MUKH 1134",
+          "MUKH 2134"
+        ],
+        [
+          "MUTH 2220"
+        ],
+        [
+          "MUTH 2400"
+        ]
+      ]
+    },
+    "jazz": {
+      "page": 21,
+      "aural_IV": "MUTH 2446",
+      "keyboard_last": "MUKH 1135",
+      "review": "conducting_prerequisite_lists_different_keyboard_codes"
+    },
+    "education": {
+      "track": "integrated_teacher_education",
+      "degree": "BMus",
+      "page": 39,
+      "review": {
+        "year": 3,
+        "season": "fall",
+        "due_month_day": "10-01",
+        "gpa_min": 2.5,
+        "min_grade": "C-",
+        "other_liberal_core_courses": 2,
+        "interview": true,
+        "courses": [
+          "EDUC 1220",
+          "SPED 1210",
+          "MUTH 2200",
+          "MUTH 2220",
+          "MUSL 2200W",
+          "MUED 3870"
+        ]
+      },
+      "year_5": {
+        "degree": "MEd",
+        "requires_separate_admission": true,
+        "outside_scope": true
+      },
+      "adjust_electives": {
+        "instrumental_teacher": {
+          "page": 17,
+          "percussion": {
+            "MUSO 1130": 1
+          },
+          "composition": {
+            "performance_terms": 8,
+            "units": 8
+          }
+        },
+        "vocal_teacher": {
+          "page": 20,
+          "composition": {
+            "performance_terms": 8,
+            "units": 8
+          }
+        }
+      }
+    },
+    "owen": {
+      "page": 38,
+      "spring_Y4": "owen_registration",
+      "spring_Y4_owen_hours_apply_to_bmusarts": false
+    }
+  },
+  "rotation": [
+    {
+      "code": "MPED 3110",
+      "y": 232,
+      "last": [
+        "fall",
+        2022
+      ],
+      "next": [
+        "fall",
+        2024
+      ],
+      "cadence": "alternate_fall",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3120",
+      "y": 245,
+      "last": [
+        "fall",
+        2023
+      ],
+      "next": [
+        "fall",
+        2025
+      ],
+      "cadence": "alternate_fall",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3121",
+      "y": 257,
+      "last": [
+        "spring",
+        2022
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "alternate_spring",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3125",
+      "y": 270,
+      "last": [
+        "spring",
+        2023
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "every_spring",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3127",
+      "y": 283,
+      "last": [
+        "fall",
+        2023
+      ],
+      "next": [
+        "fall",
+        2025
+      ],
+      "cadence": "alternate_fall",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3128",
+      "y": 295,
+      "last": [
+        "fall",
+        2023
+      ],
+      "next": [
+        "fall",
+        2025
+      ],
+      "cadence": "alternate_fall",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3129",
+      "y": 308,
+      "last": [
+        "spring",
+        2023
+      ],
+      "next": [
+        "spring",
+        2025
+      ],
+      "cadence": "alternate_spring",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3130",
+      "y": 320,
+      "last": [
+        "fall",
+        2023
+      ],
+      "next": [
+        "fall",
+        2024
+      ],
+      "cadence": "every_fall",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3140",
+      "y": 333,
+      "last": [
+        "spring",
+        2023
+      ],
+      "next": [
+        "spring",
+        2025
+      ],
+      "cadence": "alternate_spring",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3142",
+      "y": 346,
+      "last": [
+        "fall",
+        2022
+      ],
+      "next": [
+        "fall",
+        2023
+      ],
+      "cadence": "every_fall",
+      "instrument": null
+    },
+    {
+      "code": "MPED 3144",
+      "y": 358,
+      "last": [
+        "spring",
+        2023
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "every_spring",
+      "instrument": null
+    },
+    {
+      "code": "MUED 2140",
+      "y": 371,
+      "last": [
+        "spring",
+        2023
+      ],
+      "next": [
+        "spring",
+        2025
+      ],
+      "cadence": "alternate_spring",
+      "instrument": null
+    },
+    {
+      "code": "MREP 2110",
+      "y": 503,
+      "last": [
+        "spring",
+        2023
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "every_spring",
+      "instrument": null
+    },
+    {
+      "code": "MREP 2120",
+      "y": 516,
+      "last": [
+        "spring",
+        2023
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "every_spring",
+      "instrument": null
+    },
+    {
+      "code": "MREP 2121",
+      "y": 528,
+      "last": [
+        "fall",
+        2023
+      ],
+      "next": [
+        "fall",
+        2024
+      ],
+      "cadence": "every_fall",
+      "instrument": null
+    },
+    {
+      "code": "MREP 2130",
+      "y": 541,
+      "last": [
+        "fall",
+        2023
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "every_fall_and_spring",
+      "instrument": "strings"
+    },
+    {
+      "code": "MREP 2130",
+      "y": 554,
+      "last": [
+        "fall",
+        2023
+      ],
+      "next": [
+        "fall",
+        2024
+      ],
+      "cadence": "every_fall",
+      "instrument": "bass"
+    },
+    {
+      "code": "MREP 2140",
+      "y": 566,
+      "last": [
+        "spring",
+        2022
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "alternate_spring",
+      "instrument": null
+    },
+    {
+      "code": "MREP 2141",
+      "y": 579,
+      "last": [
+        "spring",
+        2022
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "alternate_spring",
+      "instrument": null
+    },
+    {
+      "code": "MREP 3310",
+      "y": 592,
+      "last": [
+        "fall",
+        2023
+      ],
+      "next": [
+        "fall",
+        2025
+      ],
+      "cadence": "alternate_fall",
+      "instrument": null
+    },
+    {
+      "code": "MREP 3311",
+      "y": 604,
+      "last": [
+        "fall",
+        2022
+      ],
+      "next": [
+        "fall",
+        2024
+      ],
+      "cadence": "alternate_fall",
+      "instrument": null
+    },
+    {
+      "code": "MREP 3330",
+      "y": 617,
+      "last": [
+        "spring",
+        2022
+      ],
+      "next": [
+        "spring",
+        2024
+      ],
+      "cadence": "alternate_spring",
+      "instrument": null
+    }
+  ]
+}

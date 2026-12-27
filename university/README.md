@@ -268,3 +268,7 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [Illinois 逐栋停用结果](champaign/BUILDINGS.md)把受影响的已知教学分钟、限时内能恢复的分钟和超时候选分开。另核对[41 校教室使用条件](provenance/ROOM_SCOPE.md)。本次按目录统计和推算的均为场地层面资料，未将场地数或教学分钟计入逐生通过条件。
 
 [Teaching roles at each institution](provenance/TEACHING.md) separates fall 2024 IPEDS instructional headcounts, FTE and available graduate assistant figures from the authority to teach in a particular term. [Paired Illinois building trials](champaign/PAIRED.md) show the 41 independent full-building closures before and after pruning. Both versions retain identical room minutes when late plans are included. Neither measures individual enrollment. The [online event protocol](coordination/online-protocol.json) separates advance indexing from measured repair and raw replay on synthetic rosters.
+
+[本科目录第 13 版](catalogs/pathways/reach13/README.md)逐项列出 [CMU 和 Vanderbilt 的新增关联](catalogs/pathways/reach13/evidence.md)。4,332 个招生目录 ID 中 4,217 个有至少一条培养来源，1,409 个有样表，607 个在同一张表的四个年级均有课号。新增 27 个 ID 中，17 个有 2026–27 依据，9 个仅有旧版，1 个面向未来。未取得样表的 2,923 个仍是缺口，不能按 ID 计算全校选课成功率。
+
+[Placement comparison](coordination/placements-protocol.json) keeps distinct physical assignments for instructors and rooms while pooling indistinguishable registration choices. The [timed recovery study](coordination/online_study.py) measures incident preparation separately and includes the complete timetable review and serialization within the online clock. Use new folders for any independent replication.

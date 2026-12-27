@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 冻结两种联合建模与在线重排代码
+
+实施前已发布两份协议。微例运行 `python -m pytest -q university/coordination/test_placements.py university/coordination/test_placement_ledger.py university/coordination/test_online.py`。先保留原 102 项对照结果。随后按 `python -m university.coordination.online_study run --out output/coordination/online-v1` 对 8 个合成事故使用两种方法各一次，计入交付环节，任何逾时不算按时恢复，另需从原始资料复查。尚无真实全校输入。
+
+## 2026-12-27 · 核对第 13 版培养依据，真实全校仍未验证
+
+前一提交 b4803ced37d1586d043e6f21a6fa89394f150d2e 已在专用分支远端验明。运行 `python -m university.catalogs.pathways.reach13.coverage --deep` 和 `python -m university.catalogs.pathways.reach13.inventory --deep`。CMU 与 Vanderbilt 共 27 项新关联，分别核对学年。52 个培养路径模块均已分类。第十二、十三版及两校测试合计 23 项通过。保留 115 个未链接 ID 和 2,808 个已链接但未获样表的 ID。已接入同一进度表，未把专业数或样表数用于学生 K/N。继续分学年查询和来源复核。
+
 ## 2026-12-27 · Illinois 同预算重排与教学依据，尚未完成
 
 已核实前一提交 8575e95a1b87c0993b26d366c19c4667ec6feace。原登记、第一轮迟到方案及 41 校未验证状态保留。第二轮代码在该提交上仅运行一次。执行 `python -m university.champaign.paired verify`，并用 `python -m university.champaign.paired_ledger` 对账。日历交换保留同样时长，整楼 3 次迟到降为 0 次，四层目标仍有 3 个未证最优。受损时段只覆盖已知教室，不能计为学生。下一轮按 `university/champaign/cliques.json` 从零试验。此前并行的同机研究会影响墙钟时间。

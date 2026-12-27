@@ -114,6 +114,8 @@ from .berkeley import guard_ledger
 from .berkeley import retime_ledger
 from .berkeley import days_ledger
 from .catalogs.pathways.reach12 import coverage as reach12_degrees
+from .catalogs.pathways.reach13 import coverage as reach13_degrees
+from .catalogs.pathways.nashville import records as nashville_paths
 from .catalogs.pathways.smtd import records as smtd_paths
 from .policies import austin_tip, austin_finals, austin_lab_index, austin_updates
 from .census.faculty_detail.extension import brown_roles, brown_labs
@@ -499,7 +501,8 @@ def records():
                    austin_exceptions, austin_bio_flex, austin_enrollment, ta_guides, section_roles,
                    neuro_ledger, access_registry, coordinated, coordinated_scale,
                    aggregation_study, measure_ledger, champaign_ledger,
-                   bounds_ledger, capacity_study, room_ledger, teaching, paired_rooms):
+                   bounds_ledger, capacity_study, room_ledger, teaching, paired_rooms,
+                   nashville_paths, reach13_degrees):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
