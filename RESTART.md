@@ -2,6 +2,12 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · Illinois 同预算重排与教学依据，尚未完成
+
+已核实前一提交 8575e95a1b87c0993b26d366c19c4667ec6feace。原登记、第一轮迟到方案及 41 校未验证状态保留。第二轮代码在该提交上仅运行一次。执行 `python -m university.champaign.paired verify`，并用 `python -m university.champaign.paired_ledger` 对账。日历交换保留同样时长，整楼 3 次迟到降为 0 次，四层目标仍有 3 个未证最优。受损时段只覆盖已知教室，不能计为学生。下一轮按 `university/champaign/cliques.json` 从零试验。此前并行的同机研究会影响墙钟时间。
+
+`python -m university.provenance.teaching --out output/research/teaching` 生成逐校教师头数、全职当量、教学助理和规则复核表，3 校助理统计留缺。两个模块 15 项测试通过。新计时对照先核 `university/coordination/online-protocol.json`，执行前冻结代码，不加入同时段重型基准。没有校方授权的全校请求与资源台账。41 校常态、突发的 902 个正式单元继续留空，公开证据核查与实现继续。
+
 ## 2026-12-27 · 课室重叠与 351 起停用重排
 
 上次远端提交 [789d6d7](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/789d6d7221ee4ddbc799cbb087bebe30490e5bf7)。总台账 81,954 条，包括 Illinois 1 份公开观察、1,053 份重排，41 校教室使用规则、12 个容量对照和 22 项离线应急界。可用 `python -m university.champaign.run verify`、`python -m university.champaign.publish` 与 `python -m pytest -q university/champaign` 从仓库复核第一轮。归档校验摘要为 `a1269d92cdd636e48af0585e044bf59dc354df92fd5ca45fbbb699cccc7f5845`。3 次楼栋搜索超时和 7 次未完成全层最优证明均保留在[图表](university/champaign/BUILDINGS.md)及原始数据。

@@ -1,0 +1,9 @@
+{
+  "id": "champaign-calendar-v3",
+  "registered_utc": "2026-12-27T10:23:29Z",
+  "first": "a1269d92cdd636e48af0585e044bf59dc354df92fd5ca45fbbb699cccc7f5845",
+  "second": "7c06e3fada18c595c3cf1ca5eae5abc53dbccb473a817227216caa9e70922c9d",
+  "design": "Third development trial. Same Fall 2026 sources and decisions, indivisible blocks and deadlines as v2. Run all 309 single-room, 41 whole-building and one extreme closure with no action, building only and campus. One attempt each, from scratch. No saved schedules, known optima, pricing or hints from earlier trials. Keep v1 and v2 results and all losses or overruns. No new classroom, seat, time or resource. No student or formal coverage claim.",
+  "hypothesis": "Three of the v2 building cases proved both minute totals but did not close the movement objective. The remaining difficulty concerns classroom size. Model mutually incompatible uses of each destination by cliques. Try a linear relaxation plus integral witness verification before exact integer optimization. Retain safe coverage bounds first, protect undergraduate minutes, total minutes, moves and excess places in the same lexicographic order. Independently verify conflicts from raw intervals. A feasible integer assignment equal to an exactly checked dual bound certifies this component. Count inconclusive certificates separately. Compare with exhaustive tiny cases and corrupt a bound, assignment and clique.",
+  "budget": "One worker, seed 261227, 10 s search, 30 s through calendar audit, 1024 MiB. Include all new reduction, graph building, dual calculation, checking and decoding in the search limit. Same v1 common input preparation timed separately. Per-policy results include all four objective changes and regressions, late and missing counts, timing, proof status and residual bound where available. All school K/N and pass_95 remain null."
+}

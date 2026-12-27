@@ -266,3 +266,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [工作台](web/README.md)已加入逐人负荷、峰值周定位和英语展示页，获配分子旁直接列出证据限制。[登记口径核对](provenance/MEASUREMENTS.md)区分 13 校的初始请求、注册、候补和拒绝。另见[联合分配](coordination/README.md)的第二版分组控制、容量临界值和事件上界。固定名额下，合成 50,000 人例的最差组从 0 提高到 2/3，完整人数仍为 47,000。只有分别满足教学许可和教室容量两项条件，才可能在另一组假设下给 47,500 人同时安排完整课表。
 
 [Illinois 逐栋停用结果](champaign/BUILDINGS.md)把受影响的已知教学分钟、限时内能恢复的分钟和超时候选分开。另核对[41 校教室使用条件](provenance/ROOM_SCOPE.md)。本次按目录统计和推算的均为场地层面资料，未将场地数或教学分钟计入逐生通过条件。
+
+[Teaching roles at each institution](provenance/TEACHING.md) separates fall 2024 IPEDS instructional headcounts, FTE and available graduate assistant figures from the authority to teach in a particular term. [Paired Illinois building trials](champaign/PAIRED.md) show the 41 independent full-building closures before and after pruning. Both versions retain identical room minutes when late plans are included. Neither measures individual enrollment. The [online event protocol](coordination/online-protocol.json) separates advance indexing from measured repair and raw replay on synthetic rosters.
