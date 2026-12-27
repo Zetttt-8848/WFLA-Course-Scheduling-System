@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 94 个应急前沿处理与匿名课表投影，未完成
+
+专用分支上次已核 `f9d39ab85fa8f64e2030988545545de7949416fa`，第 127 次 GitHub 检查两平台通过。本轮进度表 84,610 条，合成应急 94 条、公开局部交易资料 2 条新增。三组定向测试合计 46 项通过。逐校 902 个正式单元仍无可用的真实学期分母。
+
+- [合成重排](university/relief/FINDINGS.md)的独立代码版本 `232a184051b15d4aefc04302be8140bd2d7a8d9e`。一次执行 94 个处理，全部限时送达，原始档 `0187fd40aff3ef292be78094d487cd46fa5cd9eacea76db93afe0308ada8e603`。已完成 `python -m university.relief.experiment verify --recalculate` 与逐人、逐日重建，派生档 `e387765c5d77427052c4cfc1f6a51f069e7e92b88fc0052e4e80bd6f96fe7ad2`。重放可用 `python -m university.relief.ledger --details output/replication/paired`。21 必测中 7 个通过原合成服务标准，全组达标仅 5 个。新增 10 人时单独达标的最少联选对为每班 10 席。不可用过往教学补记学分，复合事件会挤出 20 名原本可恢复的学生。原全局人数和原变动数未被超越。已登记 [112 个授权时段试验](university/relief/windows.json) 和 [师资许可下界](university/coordination/duty-envelope-protocol.json)。
+- [Berkeley 研究](university/provenance/berkeley_events/)复核旧表交集和差分，3,867,184 行差额不可直接解释为未成功需求。两篇论文结束时间口径不同。仅保留匿名表格汇总、网址和复现代码。复取为 `python -B -S -m university.provenance.berkeley_events --fetch`。
+- [Cornell 实验](university/ithaca/)已完成代码与合成反例核对，下一条命令 `python -m university.ithaca.study run --out output/dec27/ithaca-1`，接续必须使用同一目录。按登记只在内存处理公开匿名关系，不落盘任何成员关系、课程指派或个人编号。不得把抽象单时段的无冲突率当作真实全校排课率。
+
 ## 2026-12-27 · 首次配班与 Cornell 两期时段，未完成
 
 开发分支上次已核 `232a184051b15d4aefc04302be8140bd2d7a8d9e`。本轮加入 4 行合成首次配班、2 行局部课表观察，进度表增至 84,514 行。指定 3 个测试文件 14 项通过。真实逐校分母仍未知。

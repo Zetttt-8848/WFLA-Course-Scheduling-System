@@ -312,3 +312,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [Fresh assignments](coordination/FRESH.md) compare three methods on four synthetic sizes. A trial with 50,000 students, 150,000 first choices and no prior student awards returned all 50,000 complete. The physical timetable was available to the algorithm. [Timing context](coordination/FRESH-HOST.md) and [a preregistered test without the suggested placement](coordination/new-offerings-protocol.json) explain that boundary.
 
 [The Cornell clock audit](provenance/cornell_clocks/) keeps the 2019 and 2026 weekday, time and session evidence separate from [anonymous realized registrations](provenance/cornell_enrollment/). In the 2026 UG / MAIN / ITH slice, 327 rows match an ambiguous midday slot. Of the 4,305 records matching unambiguous patterns, 169 touch protected time. Neither observation grants permission to move a class.
+
+### Who actually recovered?
+
+[All 94 synthetic repairs](relief/FINDINGS.md) include six arrival scenarios with separate seat limits, edit ceilings, matched student and faculty load changes and a complete rollback recipe. Among 21 required original incidents, 7 met overall, recovery, no-loss, time and edit targets. Just 5 cleared the group checks too. Equal totals conceal 200 changed beneficiaries in each direction across nine incidents. These comparisons never enter an institutional acceptance cell.
+
+[Berkeley's published transaction totals](provenance/berkeley_events/) separate the actor, the status flag and the outcome. An unexplained count difference remains. The [Cornell development experiment](ithaca/) predefines a second distinction between reducing course clashes and helping the people who experience them.

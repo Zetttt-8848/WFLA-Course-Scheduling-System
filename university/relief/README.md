@@ -1,5 +1,7 @@
 # How many schedules can recover under a limit on edits?
 
+[Read all 94 observations](FINDINGS.md) · [Check the original clock and plans](evidence.json) · [Compare the two populations](analysis.json)
+
 This is a synthetic follow-up to the [published exercise](../confirmation/EXERCISE.md). Its [prior registration](../confirmation/frontier.json) fixes the 100 original people, 20 open sections, original lecture–lab links, past registrations and first-week teaching. All 21 registered incidents and the all-sites closure stay in the comparison. The previous results, including failures, remain unchanged. The extension does not establish a university acceptance result.
 
 ## Two ways to check the answer

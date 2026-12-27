@@ -1,0 +1,133 @@
+{
+  "schema": "berkeley_registration_events_v1",
+  "school_id": "berkeley.edu",
+  "checked": "2026-12-27",
+  "sources": {
+    "edm23": {
+      "url": "https://educationaldatamining.org/edm2023/proceedings/2023.EDM-short-papers.39/index.html",
+      "locator": "Xu and Pardos, EDM 2023, section 3 and tables 1–3",
+      "sha256": "418807803e74f7f411286de1de47f26a8ba7db1f8a2383a25e2aa15dac4f1a3d",
+      "term": [
+        "2016-fall",
+        "2022-summer"
+      ]
+    },
+    "edm23print": {
+      "url": "https://educationaldatamining.org/edm2023/proceedings/2023.EDM-short-papers.39/2023.EDM-short-papers.39.pdf",
+      "locator": "EDM 2023, PDF page 3, tables 1 and 3. Visually matched to the HTML."
+    },
+    "edm24": {
+      "url": "https://www.educationaldatamining.org/edm2024/proceedings/2024.EDM-short-papers.41/",
+      "locator": "Borchers, Xu and Pardos, EDM 2024, sections 2.1–2.2 and table 1",
+      "sha256": "c543290049cb63a790dbd2eaa3a2eed50bc53d46a693590e2e1dea09ee220e15",
+      "term": [
+        "2016-fall",
+        "2022-spring"
+      ]
+    },
+    "jedm25": {
+      "url": "https://jedm.educationaldatamining.org/index.php/JEDM/article/download/826/241",
+      "locator": "Borchers et al., JEDM 17(1), 2025, sections 3.1–3.3.4 and table 1",
+      "term": [
+        "2016-fall",
+        "2022-spring"
+      ]
+    },
+    "trends": {
+      "url": "https://github.com/CAHLR/enrollment-procrastination-edm/blob/6d4ac0bda7dd1bf4f98ef28fecfdd1be5f87edd7/enroll_activities_trends.ipynb",
+      "locator": "Authors’ weekly trends notebook, zero-based cells 3, 5 and 8",
+      "blob": "7d4c6ac523bc3b667a8e26e4f2bd90e451cb094c"
+    },
+    "basket": {
+      "url": "https://github.com/CAHLR/enrollment-procrastination-edm/blob/6d4ac0bda7dd1bf4f98ef28fecfdd1be5f87edd7/student_basket_workload_calculations.ipynb",
+      "locator": "Authors’ course basket notebook, zero-based cells 2, 6 and 8",
+      "blob": "cee112c51111b486ab30156eb70e4be54abb4ca0"
+    },
+    "extensions": {
+      "url": "https://github.com/CAHLR/enrollment-procrastination-edm/blob/6d4ac0bda7dd1bf4f98ef28fecfdd1be5f87edd7/extended-analyses-modeling.ipynb",
+      "locator": "Authors’ extension notebook, zero-based cells 19–20 and 44–46",
+      "blob": "14971830ce99e6867849dcc77a06779fa95260f1"
+    },
+    "institutional": {
+      "url": "https://calanswers.berkeley.edu/student-data",
+      "locator": "UC Berkeley, requirements for access to student data"
+    }
+  },
+  "edm23": {
+    "rows_and_distinct_courses": {
+      "all": [
+        11136719,
+        16686
+      ],
+      "student_and_flag": [
+        9141091,
+        9251
+      ],
+      "E": [
+        2807265,
+        8817
+      ],
+      "ED": [
+        4335464,
+        9025
+      ],
+      "EDW": [
+        5273907,
+        9033
+      ]
+    },
+    "top_courses": 100,
+    "stem_split_percent": {
+      "E": [
+        54,
+        56
+      ],
+      "W": [
+        66,
+        34
+      ],
+      "D": [
+        58,
+        42
+      ]
+    },
+    "declared_removal_percent": 20
+  },
+  "edm24": {
+    "semesters": 18,
+    "total": 11136719,
+    "flag": 10495919,
+    "student": 9457735,
+    "both": 9141091,
+    "percent_tenths": {
+      "flag": 942,
+      "student": 850,
+      "both": 821
+    },
+    "students": 150887,
+    "student_terms": 629200,
+    "mean_hundredths": {
+      "add": 462,
+      "drop": 358,
+      "unique": 344
+    }
+  },
+  "jedm25": {
+    "total": 11136719,
+    "flag": 10495919,
+    "student": 9457735,
+    "both": 9141091,
+    "percent_tenths": {
+      "flag": 942,
+      "student": 850,
+      "both": 821
+    },
+    "students": 150887,
+    "student_terms": 629200,
+    "mean_hundredths": {
+      "add": 462,
+      "drop": 358,
+      "unique": 344
+    }
+  }
+}
