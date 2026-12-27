@@ -1,0 +1,108 @@
+{
+  "schema": "illinois_course_exam_panels_v1",
+  "school_id": "illinois.edu",
+  "campus": "Urbana-Champaign",
+  "term": "Fall 2026",
+  "timezone": "America/Chicago",
+  "observation_date_utc": "2026-12-27",
+  "prefix": "https://courses.illinois.edu/schedule/2026/fall/",
+  "observed_at_utc": {
+    "MATH/221": "14:00",
+    "CS/124": "14:01",
+    "MATH/220": "14:02",
+    "CS/100": "14:02",
+    "ENG/100": "14:02",
+    "RHET/105": "14:03",
+    "ASTR/100": "14:03",
+    "ASTR/121": "14:12",
+    "ASTR/122": "14:12",
+    "ASTR/150": "14:12"
+  },
+  "panel_columns": ["section", "crn", "window", "exam_type", "room_set"],
+  "windows": {
+    "F1": "2026-12-11 19:00-22:00",
+    "M2": "2026-12-14 13:30-16:30",
+    "M3": "2026-12-14 19:00-22:00",
+    "T1": "2026-12-15 08:00-11:00",
+    "R2": "2026-12-17 13:30-16:30",
+    "R1": "2026-12-17 08:00-11:00",
+    "T3": "2026-12-15 19:00-22:00"
+  },
+  "room_sets": {
+    "A": 3,
+    "B": 1,
+    "C": 2,
+    "D": 1,
+    "E": 1,
+    "F": 1,
+    "G": 2,
+    "H": 1,
+    "I": 1,
+    "J": 1,
+    "K": 1,
+    "L": 1
+  },
+  "panels": {
+    "MATH/221": [
+      ["AL1", "46992", "M2", "combined", "A"],
+      ["AL1", "46992", "T1", "conflict", "B"],
+      ["AL2", "47023", "T1", "conflict", "B"],
+      ["EL1", "47002", "T1", "conflict", "D"],
+      ["AL2", "47023", "M2", "combined", "A"],
+      ["EL2", "47013", "T1", "conflict", "D"],
+      ["EL2", "47013", "M3", "combined", "C"],
+      ["EL1", "47002", "M3", "combined", "C"]
+    ],
+    "CS/124": null,
+    "MATH/220": [
+      ["BL2", "35170", "F1", "combined", "E"],
+      ["AL2", "35108", "F1", "combined", "E"],
+      ["ALL", "ALL", "M2", "conflict", "F"],
+      ["AL1", "34494", "F1", "combined", "E"],
+      ["BL1", "33431", "F1", "combined", "E"]
+    ],
+    "CS/100": [
+      ["AL1", "30094", "M2", "arranged", "G"]
+    ],
+    "ENG/100": null,
+    "RHET/105": null,
+    "ASTR/100": null,
+    "ASTR/121": [
+      ["AL1", "37107", "M2", "conflict", "H"],
+      ["AL1", "37107", "R2", "non_combined", "I"]
+    ],
+    "ASTR/122": [
+      ["AL1", "39752", "R1", "non_combined", "J"],
+      ["AL1", "39752", "M2", "conflict", "K"]
+    ],
+    "ASTR/150": [
+      ["KS", "53598", "T3", "non_combined", "L"]
+    ]
+  },
+  "urls": {
+    "catalog": "https://catalog.illinois.edu/undergraduate/engineering/computer-science-bs/",
+    "calendar": "https://registrar.illinois.edu/fall-2026-academic-calendar/",
+    "exam_types": "https://www.registrar.illinois.edu/faculty-staff/final-exam-scheduling/exam-types/",
+    "exam_process": "https://www.registrar.illinois.edu/faculty-staff/final-exam-scheduling/final-process/",
+    "marking": "https://registrar.illinois.edu/faculty-staff/final-exam-scheduling/marking-course/",
+    "fall_instructions": "https://www.registrar.illinois.edu/wp-content/uploads/2026/02/Final-exam-instructions-Fall-2026.pdf",
+    "student_code": "https://www.studentcode.illinois.edu/sites/default/files/2026-06/2026-Student-Code.pdf",
+    "article_201": "https://studentcode.illinois.edu/article3/part2/3-201",
+    "article_202": "https://www.studentcode.illinois.edu/article3/part2/3-202",
+    "science": "https://siebelschool.illinois.edu/academics/undergraduate/degree-program-options/bs-computer-science-engineering/science-electives-cs",
+    "cs124_link": "https://courses.grainger.illinois.edu/CS124/fa2026/",
+    "cs124_syllabus": "https://www.cs124.org/syllabus/Fall2026",
+    "reservation": "https://cbtf.illinois.edu/students/res",
+    "learner_faq": "https://cbtf.illinois.edu/students/faq",
+    "faculty_faq": "https://cbtf.illinois.edu/faculty/FAQ",
+    "hours": "https://cbtf.illinois.edu/about/history",
+    "registrar_fall_2025": "https://blogs.illinois.edu/view/7312/1205309342"
+  },
+  "calendar_posting_label": "2026-10-01",
+  "processing_posting_label": "2026-10-14",
+  "official_guideline_subset": [
+    ["M", "12:00", "R2"],
+    ["M", "10:00", "R1"],
+    ["T", "14:00", "T3"]
+  ]
+}

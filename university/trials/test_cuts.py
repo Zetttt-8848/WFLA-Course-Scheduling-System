@@ -35,10 +35,15 @@ def test_independent_bound_on_three_resource_types():
 
 
 def test_change_budget_precedes_extra_coverage_above_registered_floor():
-    # Process peak RSS includes all previous tests. Give the registered job a
-    # fresh process while keeping the real memory and clock limits in force.
-    subprocess.run([sys.executable, "-m", "university.trials.test_cuts"],
-                   cwd=Path(__file__).resolve().parents[2], check=True, timeout=120)
+    # On Linux the high-water RSS of the test runner's address space at fork
+    # can survive exec. Spawn from a small interpreter so the measured process
+    # starts with a small address space even after a large pytest session.
+    # No reset, subtraction, retries or changes to the registered job limits.
+    launcher = ("import subprocess,sys; "
+                "subprocess.run([sys.executable, '-m', 'university.trials.test_cuts'], "
+                "check=True, timeout=120)")
+    subprocess.run([sys.executable, "-I", "-S", "-c", launcher],
+                   cwd=Path(__file__).resolve().parents[2], check=True, timeout=135)
 
 
 def _check_recovery_in_own_process():

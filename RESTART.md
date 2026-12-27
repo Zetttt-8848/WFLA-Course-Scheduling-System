@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 两校平时与期末冲突、41 校时段试验冻结，未完成
+
+远端已核 `47bbed62b93690f7f0fef2a7632480ff103ffab6`。新增两行局部公开证据，统一表 85,235 行。41 校 902 项正式验收均未取得完整输入。
+
+- [Michigan](university/policies/michigan_winter/) 2027 冬季 CSP 的 56 个班相互比较，1,451 对不同课程中有 242 对平时冲突、30 对另有潜在期末冲突，395 对缺信息，784 对未发现时间重叠。未假定学生有权改考。[Illinois](university/provenance/illinois_finals/) 9 门课的 19 行考试记录显示，CS 100 和 MATH 221 的两个讲座组合即使改考仍存在平时冲突。复核 `python -m university.policies.michigan_winter`、`python -m university.provenance.illinois_finals --out output/illinois-finals`。
+- 冻结 `calendar_routing.py`、`calendar_routing_study.py`、`test_calendar_routing.py` 和后续诊断协议，未计入正式验收。
+- 前一版 Ubuntu CI 的单个恢复回归记录 829.2 MiB，超过 768 MiB，Windows 通过。Linux 可保留启动时继承的地址空间峰值，改从小解释器启动测试，保留全部资源门槛和超限反例。相关 30 项本机通过，CI 另验。
+
 ## 2026-12-27 · 可交互登记研究、四年级换班和工时边界，未完成
 
 远端已核 `104e36280e92c95f7f7506b4724e0772bf58a239`。新增 112 个合成权限条件和 1 行真实局部观察，统一表 85,233 行。历史登记交互图复用旧结果，不叠加新分母。41 校 902 项完整本科需求未取得。

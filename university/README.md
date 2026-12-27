@@ -382,3 +382,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 把一次冲突追踪到同一人
 
 [在浏览器查看 Cornell](../showcase/ithaca.md)比较 22,051 名历史登记者和其中的本科编码组。学生人数不变时仍可能有人获益、有人受损。[Michigan Ross](catalogs/pathways/ross_bba/)分列四个本科年级的注册规则。[教师工时边界](coordination/DUTY-ENVELOPE.md)覆盖 800 至 50,000 人。[本机预检](coordination/LOCAL-REVIEW.md)说明如何核实去标识申请以及无法从表格确认的字段。
+
+### 先查冲突来自哪一天
+
+[Michigan 冬季清单](policies/michigan_winter/) 中，EECS 280 实验和 MATH 115 讲座分属不同工作日，主考时间却可能重合。[Illinois 秋季课表](provenance/illinois_finals/) 展示另一种情况，改考后原有的周四课程仍然撞时。两份记录分列已知时间、未确认信息和假设选择。
