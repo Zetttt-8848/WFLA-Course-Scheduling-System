@@ -325,8 +325,41 @@
     return entry
   }
 
+  function programReview(s) {
+    const box = byId('program-review')
+    const menu = byId('program-choice')
+    box.open = false
+    box.hidden = !s.programs.length
+    choose('program-evidence',[])
+    chooseList('program-choice',s.programs.map(p => p.id),id => s.programs.find(p => p.id === id).name)
+    menu.onchange = null
+    if (box.hidden) return
+    label('program-title','Trace the evidence for ' + noun(s.programs.length,'program entry','program entries'))
+    menu.onchange = () => {
+      const p = s.programs[menu.selectedIndex]
+      const parts = [put('strong',p.name),put('p',p.caption),anchor(p.directory,'Original listing')]
+      if (!p.references.length) parts.push(put('p','No direct curriculum link confirmed.'))
+      for (const ref of p.references) {
+        const line = put('p')
+        line.append(anchor(ref.url,ref.label + ' · ' + new URL(ref.url).hostname))
+        parts.push(line)
+        if (ref.sample.length) {
+          parts.push(put('p','Selected courses by term, drawn from this sample plan.'))
+          const terms = put('ol')
+          for (const [year,term,code] of ref.sample) terms.append(put('li','Year ' + year + ' ' + term + ' · ' + code))
+          parts.push(terms)
+        } else if (ref.codes.length) {
+          parts.push(put('p','Course examples · ' + ref.codes.join(', ')))
+        }
+      }
+      choose('program-evidence',parts)
+    }
+    menu.onchange()
+  }
+
   function readSources(index) {
     const s = selected()[index]
+    programReview(s)
     campusKeys.forEach((k,i) => byId(sourceKey(k)).setAttribute('aria-pressed',String(i === index)))
     label('source-name',institution(s))
     label('open-question','What remains unverified')
@@ -368,9 +401,10 @@
       return tr
     }))
     const added = scope.added_program_editions
-    label('directory-note','Of the ' + (added.current + added.historical_only + added.future_only) +
-      ' entries newly linked across the study, ' + added.current + ' have 2026–27 evidence, ' + added.historical_only +
-      ' rely on earlier material and ' + added.future_only + ' describes a future program.')
+    label('directory-note','Across ' + added.reviewed_schools + ' campuses, the latest review found direct material for ' +
+      added.status.linked + ' of ' + added.reviewed + ' previously unlinked entries. Of these, ' +
+      added.by_period.current.evidence + ' have fall 2026 or 2026–27 evidence and ' +
+      added.by_period.future.evidence + ' describe future programs.')
     readSources(index)
   }
 

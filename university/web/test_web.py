@@ -120,8 +120,10 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
     assert set(r["schools"])=={x["key"] for x in service.catalog()["schools"]}
     assert r["schools"]["vanderbilt.edu"]["new_editions"]["future_only"]==1
     assert r["schools"]["cmu.edu"]["new_editions"]["current_with_older_source"]==5
-    assert r["schools"]["usc.edu"]["new_editions"] is None
-    assert all(s["directory_version"].endswith("-v13") for s in r["schools"].values())
+    assert r["schools"]["usc.edu"]["new_editions"]["added"]==37
+    assert r["schools"]["cmu.edu"]["new_editions"]["excluded"]==3
+    assert sum((s["new_editions"] or {}).get("reviewed",0) for s in r["schools"].values())==115
+    assert all(s["directory_version"].endswith("-v14") for s in r["schools"].values())
     ai,=[p for p in r["schools"]["vanderbilt.edu"]["programs"] if p["name"]=="AI Design and Practice"]
     assert ai["edition"]["scope"]=="future_only" and not any(ai["links"][1:])
     cs,=[p for p in r["schools"]["gatech.edu"]["programs"] if p["name"]=="Computer Science (BS)"]

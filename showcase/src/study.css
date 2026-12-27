@@ -199,6 +199,15 @@ h4{margin-bottom:4px}
 .source-heading a{font-size:14px;overflow-wrap:anywhere}
 .source-entry p{font-size:15px;color:var(--muted);margin-top:4px;line-height:1.5;text-wrap:pretty}
 #extra-sources{border-top:none}
+#program-review[hidden]{display:none}
+#program-review summary{padding:16px 0}
+.program-body{padding:12px 0 22px;min-width:0;overflow-wrap:anywhere}
+.program-body select{display:block;margin:6px 0 14px;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+#program-evidence{font-size:.94rem;line-height:1.55}
+#program-evidence p{margin:9px 0}
+#program-evidence ol{margin:9px 0;padding:0;display:grid;gap:2px 16px;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;font-size:.875rem;font-variant-numeric:tabular-nums}
+@media(max-width:814px){#program-evidence ol{grid-template-columns:1fr}}
+#program-evidence strong{display:block}
 #extra-sources[hidden]{display:none}
 #extra-sources summary{padding:14px 0}
 #extra-sources[open] summary{border-bottom:1px solid var(--edge)}

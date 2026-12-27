@@ -94,9 +94,11 @@ python -m university.web.verify output/research/web/bundle.zip
 
 ### 专业目录与适用学年
 
-工作台与英文离线展示页使用[第十三版目录](../catalogs/pathways/reach13/README.md)。4,332 个项目 ID 中，4,217 个有相关来源，1,409 个有培养样表。[第十二版](../catalogs/pathways/reach12/README.md)可单独导出，保留 4,190 个已关联 ID。两个版本沿用同一目录分母。以上数值均不能表示学校真实的排课结果。
+工作台与英文离线展示页使用[第十四版目录](../catalogs/pathways/reach14/README.md)。4,332 个项目 ID 中，4,322 个有相关来源，1,416 个有培养样表。保留[第十三版](../catalogs/pathways/reach13/README.md)的 4,217 个关联 ID 和[第十二版](../catalogs/pathways/reach12/README.md)的 4,190 个关联 ID，三版沿用同一分母。以上数值均不能表示学校真实的排课结果。
 
-选 CMU 或 Vanderbilt，展开「检索目录记录与来源」，按项目名、单位或年份搜索。本期新增的 27 项中，17 项有 2026–27 依据、9 项只有旧版、1 项最早到 2027 秋才可入学。年份筛选仅适用于[本次新增及单独核查的项目](../catalogs/pathways/reach13/evidence.md)。选择「含 2026–27 依据」仍会保留同一项目的历史来源，方便对照。CMU 的「归属待核」另列五项未确认的对应关系。每份资料只显示一次，超出两份的来源可用回车或空格展开，再用 Tab 逐项访问。
+选择 USC，展开「检索目录记录与来源」，搜索 `DANC 485`。舞蹈学位可展开四个年级八个学期的示例课号。这份资料未注明适用年份，不能直接作为当前入学要求。资料超过两份时可用回车或空格展开，再用 Tab 访问。按年份筛选时，同一项目的其他年版仍可查阅。
+
+第十四版[复核了此前缺少直接依据的 115 项](../catalogs/pathways/reach14/evidence.md)，105 项补到官方资料。其中 20 项有 2026 秋或 2026–27 年依据，3 项仅有未来项目资料。余下 10 项保留归属待核、仅有索引或本科范围外的具体原因。[第十三版新增的 27 项](../catalogs/pathways/reach13/evidence.md)单独标注。年份筛选限于有逐项复核记录的批次，不能推断早期其他材料的适用年份。
 
 方向检索仅使用[分支目录](../catalogs/pathways/branches/)里能按院校、项目 ID 与 URL 一起核对的标签。同一方向的别名也可搜索。以 Georgia Tech 的 Computer Science (BS) 为例，39 份来源中有 38 个可核标签。检索 `Systems and Architecture & Theory` 会把对应资料移到首位，仍按一个招生项目计数。
 

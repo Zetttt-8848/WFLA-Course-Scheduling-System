@@ -86,10 +86,10 @@ def test_do_not_promote_simulations_or_partially_observed_campuses(published, mo
     assert sum(s["system"] == "quarter" for s in schools) == 9
     assert [s["id"] for s in schools if not s["last"]] == ["uchicago.edu"]
     assert sum(s["entries"] for s in schools) == 4332
-    assert scope["directory"] == "reach13"
-    assert sum(s["links"] for s in schools) == 4217
-    assert sum(s["samples"] or 0 for s in schools) == 1409
-    assert sum(s["four_year"] or 0 for s in schools) == 607
+    assert scope["directory"] == "reach14"
+    assert sum(s["links"] for s in schools) == 4322
+    assert sum(s["samples"] or 0 for s in schools) == 1416
+    assert sum(s["four_year"] or 0 for s in schools) == 611
     assert sum(s["samples"] is None for s in schools) == 6
     assert sum(s["samples"] == 0 for s in schools) == 7
     result = PUBLIC.joinpath("schools.md").read_text(encoding="utf-8")
@@ -133,8 +133,18 @@ def test_source_review_preserves_all_original_addresses_and_exact_scopes(publish
     assert scope["atlas"]["observations"] == len(report["observations"]) == 203
     assert scope["atlas"]["status"] == "reference_only"
     assert scope["atlas"]["evidence_type"] == "real_partial"
-    assert scope["added_program_editions"] == dict(current=17, historical_only=9, future_only=1,
-                                                   current_with_older_source=5, program_url_pairs=32)
+    from university.catalogs.pathways.reach14 import decisions
+    entries = decisions.index()
+    assert scope["added_program_editions"] == decisions.summary(entries)
+    programs = [item for school in scope["schools"] for item in school["programs"]]
+    assert {p["id"] for p in programs} == set(entries) and len(programs) == 115
+    assert all(len({p["name"] for p in s["programs"]}) == len(s["programs"]) for s in scope["schools"])
+    assert sum(bool(p["references"]) for p in programs) == 105
+    assert sum(len(p["references"]) for p in programs) == 122
+    assert sum(len(r["sample"]) for p in programs for r in p["references"]) == 41
+    for p in programs:
+        assert not any("\u4e00" <= ch <= "\u9fff" for ch in p["caption"])
+        assert [r["url"] for r in p["references"]] == [r["url"] for r in entries[p["id"]]["references"]]
     actual = set()
     links = []
     markdown = (PUBLIC / "schools.md").read_text(encoding="utf-8")

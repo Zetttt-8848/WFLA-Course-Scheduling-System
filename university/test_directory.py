@@ -75,7 +75,7 @@ def test_entry_groups_are_not_assumed_to_be_class_years_or_rounded():
 def test_new_edition_table_deduplicates_ids_and_keeps_legacy_export_unchanged():
     import pytest
     from .directory import previous
-    data=by_school()
+    data=by_school("reach13")
     archived=by_school("previous")
     assert set(data)==set(archived)
     assert [sum(s["counts"][m] or 0 for s in archived.values()) for m in METRICS]==[4190,2991,1398,1051,602]
@@ -98,7 +98,7 @@ def test_new_edition_table_deduplicates_ids_and_keeps_legacy_export_unchanged():
 
 
 def test_new_edition_links_match_metric_and_year_for_all_new_projects():
-    data=by_school()
+    data=by_school("reach13")
     for key,expected in (("cmu.edu",(11,1,0,5)),("vanderbilt.edu",(6,8,1,0))):
         info=data[key]["new_editions"]
         assert tuple(info[k] for k in ("current","historical_only","future_only","excluded"))==expected
@@ -112,3 +112,48 @@ def test_new_edition_links_match_metric_and_year_for_all_new_projects():
             for m,refs in zip(METRICS,program["links"],strict=True):
                 assert {program["urls"][i] for i in refs}=={s["url"] for s in note["references"] if m in s["metrics"]}
             assert all(r["period"]=="current" or "sample" not in r["metrics"] for r in note["references"])
+
+
+def test_current_replays_both_earlier_exports_and_binds_115_reviews_by_id():
+    from .directory import v13, previous, RELEASES
+    from .catalogs.pathways.reach14 import decisions
+    import pytest
+    assert RELEASES["previous"] is RELEASES["reach12"] is previous
+    assert RELEASES["reach13"] is v13 and RELEASES["reach14"] is reach
+    current, older = by_school(), by_school("reach13")
+    assert all(row["directory_version"]==reach.VERSION for row in current.values())
+    assert all(row["directory_version"]==v13.VERSION for row in older.values())
+    assert [sum(row["counts"][m] or 0 for row in older.values()) for m in METRICS]==[4217,3017,1409,1062,607]
+    assert [sum(row["counts"][m] or 0 for row in current.values()) for m in METRICS]==[4322,3069,1416,1069,611]
+    checked=decisions.index()
+    seen=set()
+    for school in current.values():
+        for p in school["programs"]:
+            if p["id"] not in checked:
+                continue
+            seen.add(p["id"])
+            info=p["edition"]
+            assert info["batch"]=="reach14" and info["finding"]==checked[p["id"]]["finding"]
+            assert bool(info["references"])==(checked[p["id"]]["status"]=="linked")
+            for metric,indices in zip(METRICS,p["links"],strict=True):
+                assert {p["urls"][i] for i in indices or ()}=={x["url"] for x in info["references"] if metric in x["metrics"]}
+    assert seen==checked.keys()
+    assert sum(r.get("new_editions",{}).get("added",0) for r in current.values())==105
+    with pytest.raises(ValueError,match="Mixed or unknown"):
+        sheets({**current,"cmu.edu":older["cmu.edu"]})
+
+
+def test_current_workbook_separates_credits_from_exclusions_and_future_dates():
+    book=sheets(by_school())
+    dated, log=book["逐项年版"],book["复核依据"]
+    assert len(log)==244 and len(dated)==165
+    rows=[dict(zip(dated[0],row,strict=True)) for row in dated[1:]]
+    credit=[row for row in rows if row["核对版本"]=="reach14" and row["校方网址"]]
+    assert len(credit)==122 and len({r["专业 ID"] for r in credit})==105
+    assert len([r for r in rows if r["核对版本"]=="reach13"])==32
+    assert len([r for r in rows if not r["校方网址"]])==10
+    assert sum(r["材料学年或日期"]=="拟 2027 春" for r in credit)==3
+    assert all(r["计入指标"] is None for r in (dict(zip(log[0],row,strict=True)) for row in log[1:])
+               if r["读取方式"] in {"http_404","index"})
+    assert all(r["核对说明"] for r in credit)
+    assert all(r["材料学年或日期"] for r in credit)

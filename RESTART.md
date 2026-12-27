@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 项目证据界面与恢复算法登记，未完成
+
+沿用开发分支 `codex/top40-undergrad-scheduling`。上次已核远端 `9bdd868fc4e06c4806fb8a22a0dc17d8d0768f19`。本机 `python -m university.progress --check` 复核 84,508 行，`output/dec27/progress-125.xlsx` 4 张筛选表分别有 902、2,395、74,408、6,803 条。此提交只展示既有记录与冻结下一次执行代码，无新增正式成绩。
+
+- 英文离线页面和工作台均可追溯第十四版 115 个编号，并保留前版导出。工作台与目录测试 32 项、展示页 8 项通过，`python -m university.showcase --check` 已完成。工作台浏览器覆盖 41 校及 4 个断点。展示页复查 6,228 个干预情形、1,640 组有序学校组合、17 种宽度，未见自动外部请求。已目视检查 USC Dance 的中英文手机及桌面示例。离线主页 SHA-256 `68ed23ae87da9ae44099783253099dea5fa5d1cecbb26f1e5bea3ee475393722`。
+- [中途恢复](university/relief/README.md)和[师资上界](university/coordination/duty-protocol.json)的实现独立于冻结旧版的求解代码。`python -m pytest -q university/relief/test_relief.py university/coordination/test_duty.py` 21 项通过。小例枚举退课、授课历史、转场、附加课程、受损身份与删除或篡改记录。94 个大样例处理尚未运行。扩展申请课程严格单列，所有既有原资源结果保持不变。
+- 下一条 `python -m university.relief.experiment run --out output/dec27/relief-1`，中断时重新运行同一命令，仅继续未开始项。随后 `python -m university.relief.experiment archive --out output/dec27/relief-1` 及 `python -m university.relief.experiment verify --recalculate`。另需八组师资证明、分组负荷、全校申请缺口和独立重放。
+
 ## 2026-12-27 · Cornell 匿名登记、目录第十四版与合成应急交付，未完成
 
 分支 `codex/top40-undergrad-scheduling`，上次公开提交 `5aafbe70d2c224c3ba83ae4e98fb82351d208ba2` 已核对远端。匿名访问分支的 README、[Illinois 案例](showcase/illinois.md)及 HTML 均为 200，下载的交互文件与本机字节一致。此次 `python -m university.progress --xlsx output/dec27/progress-125.xlsx` 的总账重建到 84,508 行，SHA-256 `52a699942365b2e294b06cc2fb5d3cbc1c241340430efcd8dfc1f113ea447a56`。其中 902 行真实全校状态的 N、K、硬违规和通过字段仍为空。

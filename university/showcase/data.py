@@ -18,11 +18,12 @@ from ..baseline.replay import population
 from ..berkeley.econ_grid import DESIGN, cases, evidence
 from ..campus.protocol import at_least, scenarios
 from ..campus.runner import read
+from ..catalogs.pathways.reach14 import decisions
 from ..ledger import lines
 from . import sources as campus_sources
 
 ROOT = Path(__file__).resolve().parents[1]
-DIR_VERSION = "reach13"
+DIR_VERSION = "reach14"
 BASE = "berkeley-economics-"
 # Never infer assignment for an untested parameter combination, even on a page preview.
 MODES = ("v2-withdrawn", "v2-local", "v2-global", "v2a-target95", "v2a-target100",
@@ -83,12 +84,42 @@ def study():
     return gaps, selected
 
 
+def program_reviews(expected):
+    """Publish only credited links and bounded observations, preserving unresolved entries."""
+    rows = decisions.index()
+    notes = read(ROOT / "showcase" / "program_notes.json")
+    require(set(notes) == set(rows) and decisions.summary(rows) == expected, "Refresh the program notes")
+    result = defaultdict(list)
+    periods = {"current": "Fall 2026 or 2026–27", "historical": "Earlier edition",
+               "cohort": "Entry cohort", "future": "Future program", "undated": "Undated"}
+    for pid, item in rows.items():
+        refs = []
+        for ref in item["references"]:
+            edition = ref["edition"]
+            label = periods[ref["period"]]
+            if edition:
+                edition = edition.replace("-fall-onward", " fall onward").replace("-fall", " fall").replace("-spring", " spring")
+                label = (label + " · " if ref["period"] != "current" else "") + edition
+            refs.append(dict(url=link(ref["url"]), period=ref["period"], edition=ref["edition"],
+                             label=label, codes=ref["codes"] if "named_list" in ref["metrics"] else [],
+                             sample=ref["sample"] if "sample" in ref["metrics"] else []))
+        require(bool(notes[pid]) and bool(refs) == (item["status"] == "linked"), "Review scope changed")
+        duplicate = sum(other["school_id"] == item["school_id"] and other["name"] == item["name"]
+                        for other in rows.values()) > 1
+        name = item["name"] + (" · " + (item["degree"] or item["identity"]) if duplicate else "")
+        result[item["school_id"]].append(dict(id=pid, name=name, directory=link(item["url"]),
+            status=item["status"], caption=notes[pid], references=refs))
+    return {domain: sorted(group, key=lambda x: (x["name"].casefold(), x["id"])) for domain, group in result.items()}
+
+
 def directory(gaps):
     notes, atlas = campus_sources.build(link)
     people = {d["school_id"]: d for d in read(ROOT / "census" / "institutions.json")}
     calendar = read(ROOT / "policies" / "profiles.json")
     sources = read(ROOT / "catalogs" / "pathways" / DIR_VERSION / "coverage.json")
     by_id = {d["school_id"]: d for d in sources["schools"]}
+    programs = program_reviews(sources["added_program_editions"])
+    require(programs.keys() <= by_id.keys(), "Unknown program campus")
     university = {s["domain"]: s["en"] for s in population()}
     required = set(scenarios())
     require(set(gaps) == set(university) == set(people) == set(calendar) == set(by_id) == set(notes)
@@ -118,7 +149,7 @@ def directory(gaps):
             staff_year=stats["staff_year"], instructors=stats["instructional_total"],
             entries=paths["primary"], links=counts["evidence"], samples=counts["sample"],
             four_year=counts["sample_with_four_year_codes"], real_rate=None, timing=note["timing"],
-            pages=note["pages"], need=note["need"], formal=note["formal"]))
+            pages=note["pages"], need=note["need"], formal=note["formal"], programs=programs.get(domain, [])))
     require(sum(s["entries"] for s in schools) == sources["directory"]["primary"]
             and sum(s["links"] for s in schools) == sources["summary"]["evidence"]["program_ids"],
             "Directory totals changed")

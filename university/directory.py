@@ -10,7 +10,8 @@ from pathlib import Path
 from .baseline.replay import population
 from .catalogs.model import BASE, read_json,read_rows,packed
 from .catalogs.pathways.reach12 import coverage as previous
-from .catalogs.pathways.reach13 import coverage as reach, editions
+from .catalogs.pathways.reach13 import coverage as v13, editions
+from .catalogs.pathways.reach14 import coverage as reach, decisions
 from .census import entry
 from .census.faculty_detail.extension.i3_latest import latest
 from .reports import export_book
@@ -21,30 +22,41 @@ SCHOOL=("排名","学校 ID","学校")
 SCOPE=("目录口径","发布总数","可与本期逐项同口径核对","核对记录数","扩展组织关联")
 MISSING=("确认整专业建模","整专业参测","完整需求 N","本科可用教师工时","房间实际可用数","真实全校通过")
 TOP=Path(__file__).parent
-RELEASES={"current":reach,"previous":previous,"reach13":reach,"reach12":previous,
-          reach.VERSION:reach,previous.VERSION:previous}
+RELEASES={"current":reach,"previous":previous,"reach14":reach,"reach13":v13,"reach12":previous,
+          reach.VERSION:reach,v13.VERSION:v13,previous.VERSION:previous}
 EDITION_SCOPE={"current":"有 2026–27 依据","historical_only":"仅旧版","future_only":"未来项目",
-               "excluded":"归属待核"}
+               "excluded":"归属待核","undated_only":"未标学年","cohort_only":"指定旧届起",
+               "historical_undated":"历史及未标年","cohort_undated":"旧届起及未标年"}
 EDITION_KIND={"ba_concentration":"专业方向","bfa_specialty":"表演方向","historical_major":"旧版专业",
               "optional_bs_track":"可选方向","exact_admissions_anchor":"招生页对应",
               "official_program_rename":"校方更名","blair_handbook":"Blair 培养样表",
-              "peabody_catalog":"Peabody 课程菜单","future_degree":"未来项目"}
+              "peabody_catalog":"Peabody 课程菜单","future_degree":"未来项目",
+              "program_review":"专业资料","archived_bulletin":"存档本科公告","official_revision":"专业修订文件",
+              "academic_page":"学院培养说明","public_curriculum_json":"院系课程页","degree_history":"旧学位手册"}
+REVIEW_STATUS={"linked":"有直接依据","index_only":"仅索引","excluded":"本科范围外","unresolved":"归属待核"}
 EXCLUSIONS={"indexed_historical_text_no_live_pdf":"旧版索引有记录，原件未能核对",
             "no_current_name_match_bha_concentration_insufficient":"其他学位有同名方向，尚未确认对应关系",
             "different_additional_major_in_catalog":"目录为附加专业，尚未确认对应关系",
             "broad_intercollege_anchor_no_exact_curriculum_match":"跨院页面未定位到具体培养方案"}
 
 
-def _edition(program, info, unresolved):
+def _edition(program, info, unresolved, *, current=False):
     """Attach dated evidence to the exact URLs that support each claim."""
     if info:
         refs=info["references"]
         if info["name"]!=program["name"] or sorted(x["url"] for x in refs)!=sorted(program["urls"]):
             raise ValueError("Program edition does not match the indexed sources")
         for m, positions in zip(METRICS, program["links"], strict=True):
-            if positions is None or {program["urls"][i] for i in positions}!={x["url"] for x in refs if m in x["metrics"]}:
+            if {program["urls"][i] for i in positions or ()}!={x["url"] for x in refs if m in x["metrics"]}:
                 raise ValueError("Program metric does not match the dated sources")
-        return dict(scope=info["scope"],references=[{**ref,"label":EDITION_KIND[ref["basis"]]} for ref in refs])
+        note=dict(scope=info["scope"],references=[{**ref,"label":EDITION_KIND[ref["basis"]]} for ref in refs])
+        if current:
+            note["batch"]="reach14" if "observations" in info else "reach13"
+            if "observations" in info:
+                note.update(finding=info["finding"],overlap=info["overlap"],status=info["status"])
+                if not refs:
+                    note.update(scope="excluded",reason=info["finding"])
+        return note
     if unresolved:
         if program["urls"]:
             raise ValueError("Excluded identifier has acquired a source")
@@ -52,15 +64,39 @@ def _edition(program, info, unresolved):
     return None
 
 
-@lru_cache(maxsize=2)
+def reviewed_summary(programs):
+    notes=[p["edition"] for p in programs if "edition" in p]
+    if not notes:
+        return None
+    counts=Counter(r["scope"] for r in notes)
+    return dict(**{k:counts[k] for k in EDITION_SCOPE},
+                added=sum(r["batch"]=="reach14" and bool(r["references"]) for r in notes),
+                reviewed=sum(r["batch"]=="reach14" for r in notes),
+                prior_added=sum(r["batch"]=="reach13" for r in notes),
+                current_with_older_source=sum({"current","historical"}<={ref["period"] for ref in n["references"]}
+                                              for n in notes))
+
+
+def source_term(ref):
+    if ref["period"]=="future":
+        return "拟 2027 春" if ref["edition"]=="2027-spring" else "最早 2027 秋"
+    if ref["period"]=="cohort":
+        return ref["edition"].replace("-fall-onward"," 秋起")
+    return ref["edition"] or "未标学年"
+
+
+@lru_cache(maxsize=5)
 def by_school(version="current"):
-    """Default to the current ledger. 'previous' reproduces the earlier export schema."""
+    """The original 'previous' alias stays pinned to the release-12 certificate."""
     if version not in RELEASES:
         raise ValueError("Unknown directory release")
     release=RELEASES[version]
     index=read_json(release.SNAPSHOT)
-    indexed=editions.index() if release is reach else {}
-    unresolved=editions.exclusions() if release is reach else {}
+    indexed=editions.index() if release is not previous else {}
+    unresolved=editions.exclusions() if release is v13 else {}
+    recent=decisions.index() if release is reach else {}
+    if indexed.keys() & recent.keys():
+        raise ValueError("Overlapping edition releases")
     if index["schema"]!=release.VERSION or tuple(release.METRICS)!=METRICS:
         raise ValueError("Incompatible directory release")
     coverage={s["school_id"]:s for s in index["schools"]}
@@ -105,8 +141,9 @@ def by_school(version="current"):
                         campus=p.get("campus"),kind=p["kind"],units=[units[u]["name"] for u in p["unit_ids"]],
                         expanded=pid in item.expanded_units,source=p["source_id"],term=src["term"],
                         accessed=src["accessed"],page=p["url"],locator=p["locator"],urls=urls,links=labels))
-            note=_edition(programs[-1],indexed.get(pid),
-                          unresolved.get(p["name"]) if k==editions.pittsburgh.SCHOOL else None)
+            note=_edition(programs[-1],recent.get(pid) or indexed.get(pid),
+                          unresolved.get(p["name"]) if k==editions.pittsburgh.SCHOOL else None,
+                          current=release is reach)
             if note:
                 programs[-1]["edition"]=note
         if any(row["counts"][key] not in (None,totals[key]) for key in METRICS):
@@ -117,17 +154,30 @@ def by_school(version="current"):
         out[k]=dict(school_id=k,rank=scope[k]["rank"],name=scope[k]["en"],counts=row["counts"],
                     programs=sorted(programs,key=lambda x:(x["name"].casefold(),x["id"])),
                     coverage=row,catalog=directory[k],band=band,staff=ipeds[k],entry=enrollment[k])
-        if release is reach:
+        if release is v13:
             additions={pid:indexed[pid] for pid in item.programs if pid in indexed}
             out[k]["directory_version"]=release.VERSION
             if additions:
                 out[k]["new_editions"]=dict(**editions.summary(additions),added=len(additions),
                     excluded=sum(p.get("edition",{}).get("scope")=="excluded" for p in programs))
+        elif release is reach:
+            out[k]["directory_version"]=release.VERSION
+            summary=reviewed_summary(programs)
+            if summary:
+                out[k]["new_editions"]=summary
     if not set(out)==set(scope)==set(coverage)==set(directory)==set(bands)==set(ipeds)==set(enrollment):
         raise ValueError("Incomplete population")
-    if release is reach and (editions.summary(indexed)!=index["added_program_editions"] or
+    if release is v13 and (editions.summary(indexed)!=index["added_program_editions"] or
             sum(v.get("new_editions",{}).get("added",0) for v in out.values())!=len(indexed)):
         raise ValueError("Incomplete new-edition coverage")
+    if release is reach:
+        summary=decisions.summary(recent)
+        total=Counter()
+        for v in out.values():
+            total.update(v.get("new_editions",{}))
+        if (summary!=index["added_program_editions"] or total["added"]!=summary["added"]["evidence"]
+            or total["reviewed"]!=summary["reviewed"] or total["prior_added"]!=len(indexed)):
+            raise ValueError("Incomplete two-release review")
     return out
 
 
@@ -137,7 +187,7 @@ def flags(record):
 
 def sheets(schools):
     versions={d.get("directory_version",previous.VERSION) for d in schools.values()}
-    if len(versions)!=1 or not versions<={previous.VERSION,reach.VERSION}:
+    if len(versions)!=1 or not versions<={previous.VERSION,v13.VERSION,reach.VERSION}:
         raise ValueError("Mixed or unknown directory versions")
     version,=versions
     opening=[["本科专业和供给证据","口径与用法"],
@@ -165,9 +215,16 @@ def sheets(schools):
     origins=[["学校 ID","目录来源 ID","目录表名","版次","取数日期","范围或字段","转换","原始索引页"]]
     layers=[["学校 ID","原目录年份","材料类别","批次","另期资料年份","仓库位置"]]
     dated=[["学校 ID","专业 ID","招生项目","本批项目范围","材料学年或日期","材料角色",*LABELS,"校方网址","保留原因"]]
-    if version==reach.VERSION:
+    if version==v13.VERSION:
         opening.extend([["新增年版","仅含本版新增项目的逐项来源及本批未能确认的项目。按专业 ID 去重。一项可含新旧两份材料。"],
                         ["年份限制","当版按 2026–27 核对。历史、未来与未核年份分别保留。关联资料数不能解释为现行学位数。"]])
+    if version==reach.VERSION:
+        opening.extend([["逐项年版","第十三版新增 27 条。第十四版追查另 115 条，有 105 条关联，10 条尚无可用依据。按专业 ID 去重。"],
+                        ["适用年份","当版限 2026–27 或 2026 秋明示来源。旧届起、未标年和未来提案各自保留。"],
+                        ["复核依据","含第十四版的初查与复核记录。索引、背景、失效与已排除资料不增加任何指标。"]])
+        dated[0].extend(["核对版本","核对说明"])
+        findings=[["学校 ID","专业 ID","招生项目","核对阶段","用途","读取方式","学年或日期","定位",
+                   "观察与限制","计入指标","来源网址"]]
     for k,data in schools.items():
         cat=data["catalog"]
         row=data["coverage"]
@@ -191,11 +248,20 @@ def sheets(schools):
                     evidence.append([k,p["id"],p["name"],LABELS[i],p["urls"][n]])
             if info:=p.get("edition"):
                 base=[k,p["id"],p["name"],EDITION_SCOPE[info["scope"]]]
+                tail=[]
+                if version==reach.VERSION:
+                    tail=[info["batch"],info.get("finding")]
+                    if info["batch"]=="reach14":
+                        if not info["references"]:
+                            base[-1]=REVIEW_STATUS[info["status"]]
+                        for x in decisions.index()[p["id"]]["observations"]:
+                            findings.append([k,p["id"],p["name"],x["phase"],x["use"],x["via"],source_term(x),
+                                x["section"],x["observation"],"、".join(LABELS[METRICS.index(m)] for m in x["metrics"]) or None,x["url"]])
                 if not info["references"]:
-                    dated.append([*base,None,None,*([None]*len(METRICS)),None,info["reason"]])
+                    dated.append([*base,None,None,*([None]*len(METRICS)),None,info["reason"],*tail])
                 for ref in info["references"]:
-                    term="最早 2027 秋" if ref["period"]=="future" else ref["edition"]
-                    dated.append([*base,term,ref["label"],*(key in ref["metrics"] for key in METRICS),ref["url"],None])
+                    term=source_term(ref)
+                    dated.append([*base,term,ref["label"],*(key in ref["metrics"] for key in METRICS),ref["url"],None,*tail])
         for file in row["prior_sources"]:
             layers.append([k,row["directory_term"],"前批"," / ".join(row["layers"]),None,"university/catalogs/"+file])
         for part in row["supplements"]:
@@ -205,8 +271,10 @@ def sheets(schools):
                         src["fields"],src["method"],src["url"]])
     result={"阅读说明":opening,"逐校缺口":totals,"师生与主班":public,"专业明细":rows,"培养证据":evidence,
             "目录来源":origins,"培养批次":layers,**entry.worksheets(schools)}
-    if version==reach.VERSION:
+    if version==v13.VERSION:
         result["新增年版"]=dated
+    if version==reach.VERSION:
+        result.update({"逐项年版":dated,"复核依据":findings})
     return result
 
 

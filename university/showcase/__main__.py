@@ -100,7 +100,7 @@ The study includes all ties through 40th place in a working reconstruction of th
 
 Headcounts use 2024 reporting units, while instruction dates are for fall 2026. Instructional staff can teach at multiple levels. A directory entry may describe a major, a concentration or a joint program. A link or sample plan provides evidence of a program, without establishing a student's actual requirements.
 
-The [current directory](../university/catalogs/pathways/{suffix}/) links **{covered:,} of {listed:,} entries** to material spanning several editions. Of the new links, {period["current"]} entries have 2026–27 evidence, {period["historical_only"]} rely on earlier records and {period["future_only"]} describes a future program. [Review the additions by source](../university/catalogs/pathways/{suffix}/evidence.md).
+The [current directory](../university/catalogs/pathways/{suffix}/) links **{covered:,} of {listed:,} entries** to material spanning several editions. The latest [review of {period["reviewed"]} gaps](../university/catalogs/pathways/{suffix}/evidence.md) found direct sources for {period["status"]["linked"]}. Of those, {period["by_period"]["current"]["evidence"]} have fall 2026 or 2026–27 evidence and {period["by_period"]["future"]["evidence"]} describe future programs. Open a campus below to see the latest review where applicable. Sample courses illustrate timing only.
 
 | Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans |
 |---|---|---|---:|---:|---:|---:|"""
@@ -128,6 +128,17 @@ The [current directory](../university/catalogs/pathways/{suffix}/) links **{cove
             topics = " and ".join(labels[n["area"]] for n in page["notes"])
             description = " ".join(n["text"] for n in page["notes"])
             result.append(f"- [{topics}](<{page['url']}>) — {description}")
+        if s["programs"]:
+            result.extend(["", "**Program review** · Previously unlinked entries at this campus", ""])
+        for item in s["programs"]:
+            title = item["name"].replace("*", r"\*")
+            links = [f'[{ref["label"]}](<{ref["url"]}>)' for ref in item["references"]]
+            sources = ", ".join(links) or "No direct link confirmed"
+            result.append(f'- [{title}](<{item["directory"]}>) · {sources}. {item["caption"]}')
+            for ref in item["references"]:
+                if ref["sample"]:
+                    cells = [f"Year {year} {term} · {code}" for year, term, code in ref["sample"]]
+                    result.append("  - Selected courses (" + ref["label"] + ") · " + " → ".join(cells))
         result.extend(["", "</details>"])
     return "\n".join(result) + "\n"
 

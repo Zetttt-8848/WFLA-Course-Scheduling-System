@@ -304,3 +304,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 - [第十四版核对表](catalogs/pathways/reach14/README.md)逐一复核 14 校此前无关联的 115 个招生项目编号。4,332 个编号中 4,322 个至少关联一份材料，只有 611 个能在同一张样表定位四年的课程代码。含历史版本、未来项目和未注明学年记录，不能由此推断所有专业可以排课。
 - [Cornell 2019 秋匿名登记核验](provenance/cornell_enrollment/README.md)用两条计算路径复核 83,024 条本科层次登记，含学士前继续教育。只发布汇总。[预登记的共选冲突研究](ithaca/protocol.json)会保留出现一次的课程对并分开计数冲突人数和冲突对。
 - [合成应急交付计时](coordination/ONLINE.md)的 16 次对照覆盖 800 至 50,000 人。固定教学历史时两起停用需共用备班资源，两个方法均最多让 150/300 人恢复。单次停用在 1 万人规模下使用预建索引通过 20 秒本地目标，在 5 万人规模下仍超时。另登记[师资边界](coordination/duty-protocol.json)和[假设授权对照](coordination/duty-expansion-protocol.json)。
+
+[第十四版项目说明](../showcase/schools.md)已接入英文离线页和本机工作台。可以逐条核查 115 个先前无资料关联的编号、对应年级学期和具体缺项。另见[中途恢复上界与最少改动的验证方法](relief/README.md)及[教师授课上界预登记](coordination/duty-protocol.json)。

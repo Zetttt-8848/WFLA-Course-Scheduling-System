@@ -1,6 +1,6 @@
 # Undergraduate scheduling research across 41 institutions
 
-[Back to the case study](README.md) · [Ranking and ties](../university/baseline/ranking.json) · [Campus data](../university/census/institutions.json) · [Program coverage](../university/catalogs/pathways/reach13/coverage.json)
+[Back to the case study](README.md) · [Ranking and ties](../university/baseline/ranking.json) · [Campus data](../university/census/institutions.json) · [Program coverage](../university/catalogs/pathways/reach14/coverage.json)
 
 The study includes all ties through 40th place in a working reconstruction of the 2027 U.S. News National Universities list. Two secondary sources agreed. Direct verification of the full original list remains open.
 
@@ -14,7 +14,7 @@ The study includes all ties through 40th place in a working reconstruction of th
 
 Headcounts use 2024 reporting units, while instruction dates are for fall 2026. Instructional staff can teach at multiple levels. A directory entry may describe a major, a concentration or a joint program. A link or sample plan provides evidence of a program, without establishing a student's actual requirements.
 
-The [current directory](../university/catalogs/pathways/reach13/) links **4,217 of 4,332 entries** to material spanning several editions. Of the new links, 17 entries have 2026–27 evidence, 9 rely on earlier records and 1 describes a future program. [Review the additions by source](../university/catalogs/pathways/reach13/evidence.md).
+The [current directory](../university/catalogs/pathways/reach14/) links **4,322 of 4,332 entries** to material spanning several editions. The latest [review of 115 gaps](../university/catalogs/pathways/reach14/evidence.md) found direct sources for 105. Of those, 20 have fall 2026 or 2026–27 evidence and 3 describe future programs. Open a campus below to see the latest review where applicable. Sample courses illustrate timing only.
 
 | Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans |
 |---|---|---|---:|---:|---:|---:|
@@ -22,14 +22,14 @@ The [current directory](../university/catalogs/pathways/reach13/) links **4,217 
 | [Boston University](https://nces.ed.gov/collegenavigator/?id=164988) | Semester | [09-02](<https://www.bu.edu/cgs/resources/student-services/important-dates/>) – [12-10](<https://www.bu.edu/cgs/resources/student-services/important-dates/>) | 18,805 | 4,381 | 202 / 202 | Unknown |
 | [Brown University](https://nces.ed.gov/collegenavigator/?id=217156) | Semester | [09-09](<https://bulletin.brown.edu/academic-calendar/>) – [12-11](<https://bulletin.brown.edu/academic-calendar/>) | 7,910 | 1,164 | 89 / 89 | 0 |
 | [California Institute of Technology](https://nces.ed.gov/collegenavigator/?id=110404) | Quarter | [09-28](<https://catalog.caltech.edu/current/academic-calendar/>) – [12-02](<https://catalog.caltech.edu/current/academic-calendar/>) | 987 | 370 | 26 / 26 | 21 |
-| [Carnegie Mellon University](https://nces.ed.gov/collegenavigator/?id=211440) | Semester | [08-24](<https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf>) – [12-04](<https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf>) | 7,377 | 1,782 | 70 / 75 | 22 |
+| [Carnegie Mellon University](https://nces.ed.gov/collegenavigator/?id=211440) | Semester | [08-24](<https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf>) – [12-04](<https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf>) | 7,377 | 1,782 | 72 / 75 | 22 |
 | [Columbia University](https://nces.ed.gov/collegenavigator/?id=190150) | Semester | [09-08](<https://bulletin.columbia.edu/columbia-college/academic-calendar/>) – [12-14](<https://bulletin.columbia.edu/columbia-college/academic-calendar/>) | 9,164 | 7,319 | 182 / 182 | 0 |
 | [Cornell University](https://nces.ed.gov/collegenavigator/?id=190415) | Semester | [08-24](<https://registrar.cornell.edu/calendars-exams/academic-calendar>) – [12-07](<https://registrar.cornell.edu/calendars-exams/academic-calendar>) | 16,128 | 2,184 | 90 / 91 | 16 |
 | [Dartmouth College](https://nces.ed.gov/collegenavigator/?id=182670) | Quarter | [09-14](<https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026>) – [11-17](<https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026>) | 4,637 | 1,002 | 53 / 53 | Unknown |
 | [Duke University](https://nces.ed.gov/collegenavigator/?id=198419) | Semester | [08-24](<https://registrar.duke.edu/2026-2027-academic-calendar/>) – [12-04](<https://registrar.duke.edu/2026-2027-academic-calendar/>) | 6,523 | 4,506 | 56 / 56 | 6 |
-| [Emory University](https://nces.ed.gov/collegenavigator/?id=139658) | Semester | [08-26](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) – [12-09](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) | 7,407 | 2,060 | 78 / 104 | Unknown |
-| [Georgetown University](https://nces.ed.gov/collegenavigator/?id=131496) | Semester | [08-26](<https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/>) – [12-08](<https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/>) | 7,833 | 2,777 | 65 / 67 | 4 |
-| [Georgia Institute of Technology](https://nces.ed.gov/collegenavigator/?id=139755) | Semester | [08-24](<https://calendar.gatech.edu/event/2026/08/24/fall-2026-first-day-classes>) – [12-08](<https://calendar.gatech.edu/event/2026/12/07/fall-2026-final-instructional-class-days>) | 20,591 | 2,026 | 42 / 43 | 0 |
+| [Emory University](https://nces.ed.gov/collegenavigator/?id=139658) | Semester | [08-26](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) – [12-09](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) | 7,407 | 2,060 | 103 / 104 | Unknown |
+| [Georgetown University](https://nces.ed.gov/collegenavigator/?id=131496) | Semester | [08-26](<https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/>) – [12-08](<https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/>) | 7,833 | 2,777 | 67 / 67 | 4 |
+| [Georgia Institute of Technology](https://nces.ed.gov/collegenavigator/?id=139755) | Semester | [08-24](<https://calendar.gatech.edu/event/2026/08/24/fall-2026-first-day-classes>) – [12-08](<https://calendar.gatech.edu/event/2026/12/07/fall-2026-final-instructional-class-days>) | 20,591 | 2,026 | 43 / 43 | 0 |
 | [Harvard University](https://nces.ed.gov/collegenavigator/?id=166027) | Semester | [09-02](<https://registrar.fas.harvard.edu/calendars>) – [12-04](<https://registrar.fas.harvard.edu/calendars>) | 8,844 | 2,445 | 50 / 50 | 1 |
 | [Johns Hopkins University](https://nces.ed.gov/collegenavigator/?id=162928) | Semester | [08-31](<https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/>) – [12-11](<https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/>) | 6,356 | 4,213 | 89 / 89 | 68 |
 | [Massachusetts Institute of Technology](https://nces.ed.gov/collegenavigator/?id=166683) | Semester | [09-09](<https://registrar.mit.edu/calendar/current-key-dates>) – [12-10](<https://registrar.mit.edu/calendar/current-key-dates>) | 4,535 | 1,710 | 55 / 55 | Unknown |
@@ -39,20 +39,20 @@ The [current directory](../university/catalogs/pathways/reach13/) links **4,217 
 | [Rice University](https://nces.ed.gov/collegenavigator/?id=227757) | Semester | [08-24](<https://registrar.rice.edu/calendars/fall-semester-2026>) – [12-04](<https://registrar.rice.edu/calendars/fall-semester-2026>) | 4,789 | 986 | 116 / 116 | 2 |
 | [Stanford University](https://nces.ed.gov/collegenavigator/?id=243744) | Quarter | [09-22](<https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027>) – [12-04](<https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027>) | 7,904 | 4,977 | 67 / 67 | Unknown |
 | [Tufts University](https://nces.ed.gov/collegenavigator/?id=168148) | Semester | [09-08](<https://students.tufts.edu/family-engagement/about/important-dates>) – [12-14](<https://students.tufts.edu/family-engagement/about/important-dates>) | 7,126 | 1,580 | 83 / 83 | 3 |
-| [University of California - Berkeley](https://nces.ed.gov/collegenavigator/?id=110635) | Semester | [08-26](<https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1>) – [12-04](<https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1>) | 33,070 | 3,133 | 107 / 109 | 13 |
+| [University of California - Berkeley](https://nces.ed.gov/collegenavigator/?id=110635) | Semester | [08-26](<https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1>) – [12-04](<https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1>) | 33,070 | 3,133 | 109 / 109 | 13 |
 | [University of California - Davis](https://nces.ed.gov/collegenavigator/?id=110644) | Quarter | [09-23](<https://registrar.ucdavis.edu/calendar/academic-calendar>) – [12-04](<https://registrar.ucdavis.edu/calendar/academic-calendar>) | 32,273 | 3,262 | 125 / 125 | 1 |
-| [University of California - Irvine](https://nces.ed.gov/collegenavigator/?id=110653) | Quarter | [09-24](<https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf>) – [12-04](<https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf>) | 30,204 | 2,729 | 85 / 86 | 45 |
-| [University of California - Los Angeles](https://nces.ed.gov/collegenavigator/?id=110662) | Quarter | [09-24](<https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1>) – [12-04](<https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1>) | 33,475 | 5,628 | 142 / 143 | 46 |
-| [University of California - San Diego](https://nces.ed.gov/collegenavigator/?id=110680) | Quarter | [09-24](<https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html>) – [12-04](<https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html>) | 34,955 | 3,758 | 164 / 165 | Unknown |
+| [University of California - Irvine](https://nces.ed.gov/collegenavigator/?id=110653) | Quarter | [09-24](<https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf>) – [12-04](<https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf>) | 30,204 | 2,729 | 86 / 86 | 45 |
+| [University of California - Los Angeles](https://nces.ed.gov/collegenavigator/?id=110662) | Quarter | [09-24](<https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1>) – [12-04](<https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1>) | 33,475 | 5,628 | 143 / 143 | 46 |
+| [University of California - San Diego](https://nces.ed.gov/collegenavigator/?id=110680) | Quarter | [09-24](<https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html>) – [12-04](<https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html>) | 34,955 | 3,758 | 165 / 165 | Unknown |
 | [University of Chicago](https://nces.ed.gov/collegenavigator/?id=144050) | Quarter | [09-28](<https://housing.uchicago.edu/dates-and-rates/>) – Unknown | 7,598 | 3,435 | 58 / 58 | 13 |
 | [University of Florida](https://nces.ed.gov/collegenavigator/?id=134130) | Semester | [08-20](<https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/>) – [12-02](<https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/>) | 36,573 | 3,587 | 160 / 160 | 112 |
-| [University of Illinois - Urbana Champaign](https://nces.ed.gov/collegenavigator/?id=145637) | Semester | [08-24](<https://registrar.illinois.edu/fall-2026-academic-calendar/>) – [12-09](<https://registrar.illinois.edu/fall-2026-academic-calendar/>) | 37,140 | 3,014 | 182 / 194 | 178 |
-| [University of Michigan - Ann Arbor](https://nces.ed.gov/collegenavigator/?id=170976) | Semester | [08-31](<https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf>) – [12-11](<https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf>) | 34,454 | 9,062 | 107 / 128 | 34 |
+| [University of Illinois - Urbana Champaign](https://nces.ed.gov/collegenavigator/?id=145637) | Semester | [08-24](<https://registrar.illinois.edu/fall-2026-academic-calendar/>) – [12-09](<https://registrar.illinois.edu/fall-2026-academic-calendar/>) | 37,140 | 3,014 | 191 / 194 | 178 |
+| [University of Michigan - Ann Arbor](https://nces.ed.gov/collegenavigator/?id=170976) | Semester | [08-31](<https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf>) – [12-11](<https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf>) | 34,454 | 9,062 | 128 / 128 | 38 |
 | [University of North Carolina - Chapel Hill](https://nces.ed.gov/collegenavigator/?id=199120) | Semester | [08-17](<https://catalog.unc.edu/academic-calendar/>) – [12-02](<https://catalog.unc.edu/academic-calendar/>) | 20,885 | 2,648 | 96 / 96 | 42 |
 | [University of Notre Dame](https://nces.ed.gov/collegenavigator/?id=152080) | Semester | [08-24](<https://registrar.nd.edu/calendars/>) – [12-09](<https://registrar.nd.edu/calendars/>) | 8,880 | 1,534 | 67 / 67 | 18 |
 | [University of Pennsylvania](https://nces.ed.gov/collegenavigator/?id=215062) | Semester | [08-25](<https://catalog.upenn.edu/undergraduate/academic-resources/calendar/>) – [12-07](<https://catalog.upenn.edu/undergraduate/academic-resources/calendar/>) | 11,478 | 2,551 | 211 / 212 | 43 |
-| [University of Southern California](https://nces.ed.gov/collegenavigator/?id=123961) | Semester | [08-24](<https://arr.usc.edu/registration-calendar/>) – [12-04](<https://arr.usc.edu/registration-calendar/>) | 20,630 | 4,025 | 169 / 207 | 151 |
-| [University of Texas - Austin](https://nces.ed.gov/collegenavigator/?id=228778) | Semester | [08-24](<https://registrar.utexas.edu/calendars/26-27>) – [12-07](<https://registrar.utexas.edu/calendars/26-27>) | 43,165 | 3,464 | 141 / 144 | 140 |
+| [University of Southern California](https://nces.ed.gov/collegenavigator/?id=123961) | Semester | [08-24](<https://arr.usc.edu/registration-calendar/>) – [12-04](<https://arr.usc.edu/registration-calendar/>) | 20,630 | 4,025 | 206 / 207 | 154 |
+| [University of Texas - Austin](https://nces.ed.gov/collegenavigator/?id=228778) | Semester | [08-24](<https://registrar.utexas.edu/calendars/26-27>) – [12-07](<https://registrar.utexas.edu/calendars/26-27>) | 43,165 | 3,464 | 144 / 144 | 140 |
 | [University of Virginia](https://nces.ed.gov/collegenavigator/?id=234076) | Semester | [08-25](<https://registrar.virginia.edu/calendar/academic/2026-2027>) – [12-08](<https://registrar.virginia.edu/calendar/academic/2026-2027>) | 17,885 | 2,728 | 87 / 87 | 26 |
 | [University of Wisconsin - Madison](https://nces.ed.gov/collegenavigator/?id=240444) | Semester | [09-02](<https://secfac.wisc.edu/academic-calendar/>) – [12-09](<https://secfac.wisc.edu/academic-calendar/>) | 38,040 | 5,218 | 223 / 223 | 205 |
 | [Vanderbilt University](https://nces.ed.gov/collegenavigator/?id=221999) | Semester | [08-26](<https://registrar.vanderbilt.edu/calendars/2026-27-academic/>) – [12-10](<https://registrar.vanderbilt.edu/calendars/2026-27-academic/>) | 7,221 | 1,602 | 69 / 69 | 15 |
@@ -136,6 +136,14 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Room assignments](<https://www.cmu.edu/hub/registrar/courses-and-scheduling/classroom-policy.html>) — Classes, exams and review sessions receive priority for central classrooms.
 - [Teaching roles](<https://www.cmu.edu/policies/faculty/appointments-teaching-track.html>) — Teaching is central to education-track appointments and promotion. The policy supplies no instructor-by-course availability.
 
+**Program review** · Previously unlinked entries at this campus
+
+- [Applied Multilingual Studies](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/modern-languages#modern-languages>) · No direct link confirmed. Three older BA requirement links returned 404. The remaining minor cannot establish the BA requirements.
+- [Environmental Policy](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences#interdepartmental>) · [Undated](<https://www.cmu.edu/admission/majors-programs/undergraduate-program-finder>). Students take this as an additional major. It draws on the humanities and arts, social sciences, and natural science and technology.
+- [Global Studies](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/history#global-studies>) · [Earlier edition · 2018 fall](<https://www.cmu.edu/dietrich/history/news-old/2019/projects-tackle-challenges.html>). A department report describes independent capstone projects completed by seniors in fall 2018. Full degree requirements remain open.
+- [Mathematical and Statistical Sciences](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences#intercollege-programs>) · No direct link confirmed. The indexed copy of a 2008–10 catalog was unavailable for direct review. The admissions listing alone could not confirm the old sequence.
+- [Social and Political History](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/history#social-political-history>) · No direct link confirmed. The prior listing included BA and BS options. A later history BA and a separate arts concentration do not establish the same rules.
+
 </details>
 
 <details>
@@ -164,6 +172,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Class listings](<https://classes.cornell.edu/content/FA26/faq>) — The roster lists prerequisites and registration details. Open, closed and waitlist states change over time.
 - [Room assignments](<https://scheduling.cornell.edu/academic-scheduling/policies-and-guiding-principles>) — Room preferences use building tiers. A five-minute proximity rule cannot establish every student’s route.
 - [Teaching roles](<https://www.deanoffaculty.cornell.edu/policies-procedures/faculty-handbook/6-academic-policies-and-responsibilities/6-1-academic-policies-and-responsibilities/>) — Instructors and unit leaders follow standard meeting times, with escalation for unresolved exceptions.
+
+**Program review** · Previously unlinked entries at this campus
+
+- [Business Analytics (BANA-MS)](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/>) · No direct link confirmed. This directory entry describes a graduate program. It stays in the original count and receives no undergraduate evidence credit.
 
 </details>
 
@@ -208,6 +220,35 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Room assignments](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) — One-time events can book central space once classes have been placed.
 - [Teaching roles](<https://provost.emory.edu/planning-administration/_includes/documents/sections/accreditation/Faculty-Roster-FAQ.pdf>) — Teaching units designate responsible instructors and review qualifications for credit-bearing classes.
 
+**Program review** · Previously unlinked entries at this campus
+
+- [Arts Management](<https://apply.emory.edu/academics/degrees-programs/arts-management>) · [2026-27](<https://goizueta.emory.edu/undergraduate/concentration/arts-management.pdf#page=1>). The available course menu depends on the student's primary major in business or the arts.
+- [BA/BS + Bachelor of Science in Nursing](<https://apply.emory.edu/academics/degrees-programs/babs-bachelor-science-nursing>) · [2026-27](<https://oxford.emory.edu/catalog/documents/26-27-ox-catalog_01.30.26.pdf#page=22>). The dual-degree route spans three years in arts and sciences and two in nursing. Another directory entry describes the same route.
+- [BA/BS + BSN](<https://apply.emory.edu/academics/degrees-programs/babs-bsn>) · [2026-27](<https://oxford.emory.edu/catalog/documents/26-27-ox-catalog_01.30.26.pdf#page=22>). The three years in arts and sciences and two in nursing also appear under a longer directory title. Both entries describe one route.
+- [BA/BS and MA in Bioethics](<https://apply.emory.edu/academics/degrees-programs/babs-and-ma-bioethics>) · [Undated](<https://ethics.emory.edu/mabioethics/dual-degree/4%2B1.html>). Students apply as juniors and begin two courses as seniors. Counting up to six credits toward both degrees requires approval.
+- [BA/BS and Master of Legal Studies](<https://apply.emory.edu/academics/degrees-programs/babs-and-master-legal-studies>) · [Earlier edition · 2018-19](<https://law.emory.edu/_includes/documents/sections/student-life/emorylaw_studenthandbook_18-19_180507_approved.pdf#page=30>). The 2018–19 handbook documents an Emory College BS route to the former Juris Master. The BA option and current admission remain unconfirmed.
+- [BA/MA in English](<https://apply.emory.edu/academics/degrees-programs/bama-english>) · [Earlier edition · 2016-17](<https://gs.emory.edu/_includes/documents/sections/academics/policies-progress/dissertation/lgs-handbook-2016-17-watermarked.pdf#page=14>). Seniors can begin graduate courses. The fifth year includes further coursework and the master's thesis.
+- [BA/MA or BS/MS in Computer Science](<https://apply.emory.edu/academics/degrees-programs/bama-or-bsms-computer-science>) · [Undated](<https://computerscience.emory.edu/undergraduate/4%2B1-program.html>). The senior-year plan anticipates two graduate courses per term. At most six graduate credits can count toward the bachelor's degree.
+- [BA/Master of Science in Public Health Biostatistics](<https://apply.emory.edu/academics/degrees-programs/bamaster-science-public-health-biostatistics>) · [2026-27](<https://rollins.catalog.emory.edu/pages/TFghgZKldGTlPdxirqld>). The biostatistics route allows sophomores and juniors to apply. Seniors still need an undergraduate requirement each term.
+- [BBA / Master of Accounting](<https://apply.emory.edu/academics/degrees-programs/bba-master-accounting>) · [Undated](<https://goizueta.emory.edu/undergraduate-business-degree/academic-pathways/dual-degrees>). BBA students can begin graduate accounting work while completing the bachelor's degree. Licensing rules have a different purpose.
+- [BBA / Master of Science in Business Analytics](<https://apply.emory.edu/academics/degrees-programs/bba-master-science-business-analytics>) · [Undated](<https://goizueta.emory.edu/undergraduate-business-degree/academic-pathways/dual-degrees>). The combined business analytics route takes four and a half years under the school's published plan.
+- [BS/MS in Cancer Biology and Translational Oncology](<https://apply.emory.edu/academics/degrees-programs/bsms-cancer-biology-and-translational-oncology>) · [Earlier edition · 2025](<https://biomed.emory.edu/programs/ms-cbto/documents/cbto4%2B1-guidelines-2025-07-15.pdf#page=2>). The research component begins in the fourth undergraduate year. Graduate research and coursework have separate credit requirements.
+- [BS/MS in Environmental Sciences](<https://apply.emory.edu/academics/degrees-programs/bsms-environmental-sciences>) · [Earlier edition · 2016-17](<https://gs.emory.edu/_includes/documents/sections/academics/policies-progress/dissertation/lgs-handbook-2016-17-watermarked.pdf#page=14>). The earlier five-year option connects senior undergraduate study with a fifth year of graduate work.
+- [BS/MS in Environmental Sciences and Environmental Health](<https://apply.emory.edu/academics/degrees-programs/bsms-environmental-sciences-and-environmental-health>) · No direct link confirmed. The title says MS while the degree field and admissions page point to an MPH. The conflicting entry remains unresolved.
+- [Business across Disciplinary Boundaries](<https://apply.emory.edu/academics/degrees-programs/business-across-disciplinary-boundaries>) · [2026-27](<https://goizueta.emory.edu/undergraduate/concentration/cross-boundaries.pdf#page=1>). At least one of two additional electives must fall outside the student's major. The core menu also depends on that major.
+- [Business Administration](<https://apply.emory.edu/academics/degrees-programs/business-administration>) · [Undated](<https://goizueta.emory.edu/undergraduate-business-degree/curriculum>). BUS 380 belongs in the first term of the business program. That term can differ from the student's first term at the university.
+- [Distance Accelerated Bachelor of Science in Nursing](<https://apply.emory.edu/academics/degrees-programs/distance-accelerated-bachelor-science-nursing>) · [2026-27](<https://nursing.catalog.emory.edu/degreeprograms/gened>). The accelerated route has general education and prerequisite requirements. Its availability for a particular intake remains unconfirmed.
+- [Environmental Management](<https://apply.emory.edu/academics/degrees-programs/environmental-management>) · [2026-27](<https://goizueta.emory.edu/undergraduate/concentration/environmental-management.pdf#page=1>). Environmental sciences majors take both electives through the business school. The route also includes a capstone.
+- [Health Innovation](<https://apply.emory.edu/academics/degrees-programs/health-innovation>) · [2026-27](<https://goizueta.emory.edu/undergraduate/concentration/health-innovation.pdf#page=2>). Two core courses, two electives and a senior project span several terms. The school lists HLTH 210 in spring and HLTH 310 in fall.
+- [Medical Imaging](<https://apply.emory.edu/academics/degrees-programs/medical-imaging>) · [Earlier edition · 2021-24](<https://med.emory.edu/departments/radiology/education/medical-imaging/documents/course_sequence_bmsc_2021-2024.pdf#page=1>). The historical sequence lists 14 hours in its first fall term, including introductory work and medical terminology.
+- [Nursing](<https://apply.emory.edu/academics/degrees-programs/nursing-0>) · [2026-27](<https://nursing.catalog.emory.edu/degreeprograms/prelicensure/bsn>). The traditional nursing sequence spans four terms starting in the junior year. At least 60 of the 120 graduation credits must be in nursing.
+- [Public Health with Environmental Sciences and Environmental Health](<https://apply.emory.edu/academics/degrees-programs/public-health-environmental-sciences-and-environmental-health>) · [2026-27](<https://rollins.catalog.emory.edu/pages/qiGVc9WeNpO3SKQqC2wW>), [Undated](<https://sph.emory.edu/degrees-programs/dual-degree/bs-mph-environmental-sciences-environmental-health>). The environmental sciences BS can lead into the MPH over five years. The published application rules cover the second and third undergraduate years.
+- [Public Health with Math/Computer Science](<https://apply.emory.edu/academics/degrees-programs/public-health-mathcomputer-science>) · [2026-27](<https://rollins.catalog.emory.edu/pages/TFghgZKldGTlPdxirqld>). The admissions link leads to the biostatistics pathway. Students still need an undergraduate requirement in each senior term.
+- [Quantitative Sciences](<https://apply.emory.edu/academics/degrees-programs/quantitative-sciences>) · [Entry cohort · 2022 fall onward](<https://quantitative.emory.edu/documents/checklists/fillable-QSS_major_checklist_eng_2022-10-04.pdf#page=1>), [Undated](<https://biology.emory.edu/undergraduate/degree-options/quantitative-sciences-major.html>). The English track uses the declaration term to determine its checklist. Other tracks have their own requirements.
+- [RT to BMSc in Medical Imaging](<https://apply.emory.edu/academics/degrees-programs/rt-bmsc-medical-imaging>) · [Undated](<https://med.emory.edu/departments/radiology/education/medical-imaging/rt-to-bmsc-program-of-study.html>), [Earlier edition · 2025-26](<https://med.emory.edu/education/_documents/som-2025-2026-9925.pdf#page=253>). This pathway serves students with prior imaging training. The school lists 46 semester hours of professional coursework and a minimum grade of C.
+- [Russian Language and Culture](<https://apply.emory.edu/academics/degrees-programs/russian-language-and-culture>) · [2026-27](<https://college.catalog.emory.edu/pages/UV12xSm1tmKKUEWEQsaA>). The language and culture track builds on intermediate Russian. It shares a BA with the broader regional studies route.
+- [Russian, East European, and Eurasian Studies](<https://apply.emory.edu/academics/degrees-programs/russian-east-european-and-eurasian-studies>) · [2026-27](<https://college.catalog.emory.edu/pages/UV12xSm1tmKKUEWEQsaA>). The BA has two tracks and lists ten courses. Its language and culture track also appears separately in the directory.
+
 </details>
 
 <details>
@@ -222,6 +263,11 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Room assignments](<https://registrar.georgetown.edu/scheduling-policies-procedures/>) — Departments recommend schedules for approval. The policy also addresses how classes should be distributed across weekdays.
 - [Teaching roles](<https://facultyhandbook.georgetown.edu/section3/c/>) — Faculty teach at assigned times and levels. Department rules can divide responsibility for team teaching.
 
+**Program review** · Previously unlinked entries at this campus
+
+- [International Business](<https://uadmissions.georgetown.edu/academic-offerings/>) · [2026-27](<https://bulletin.georgetown.edu/programs/international-business-regional-studies-bsba/>). Students choose one of two international business majors. Each calls for 18 credits plus language proficiency.
+- [Regional Studies](<https://uadmissions.georgetown.edu/academic-offerings/>) · [2026-27](<https://bulletin.georgetown.edu/programs/international-business-regional-studies-bsba/>). Regional studies is one international business option. The 18 credits exclude the separate language requirement.
+
 </details>
 
 <details>
@@ -235,6 +281,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Class listings](<https://oscar.gatech.edu/>) — The portal separates the schedule, course details and secure sign-in. It gives no campus totals for unmet requests.
 - [Room assignments](<https://studentcenter.gatech.edu/academic-classrooms>) — Academic classes take priority and can displace other reservations.
 - [Teaching roles](<https://grad.gatech.edu/sites/default/files/documents/Graduate-Student-Employment-Manual.pdf>) — A graduate assistant serving as instructor of record needs approval, qualifying credentials and direct faculty supervision.
+
+**Program review** · Previously unlinked entries at this campus
+
+- [Computer Engineering (Dual BS)](<https://www.gatech.edu/academics/degrees/bachelors/computer-engineering-dual-bs>) · [2026-27](<https://catalog.gatech.edu/programs/computer-engineering-bs/>). The dual-degree program splits study between KAIST and Georgia Tech, with two years at each institution.
 
 </details>
 
@@ -390,6 +440,11 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Registration data](<https://econ.berkeley.edu/courses/course-enrollment-policies>) — Economics students need room in both the lecture and their chosen discussion. Major restrictions and exceptions also apply.
 - [Registration data](<https://gspp.berkeley.edu/programs/course-information>) — The Goldman School lists a Nov 23, 2026 to Jan 10, 2027 second phase. Economics appointments require separate checks.
 
+**Program review** · Previously unlinked entries at this campus
+
+- [Chicano Studies](<https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/>) · [Undated](<https://ethnicstudies.berkeley.edu/undergraduate-program/introduction-major-and-minor-requirements/chicanx-latinx-studies-major-and>). The renamed major lists three lower-division courses and nine upper-division courses. The lower division includes two choices from a group of four.
+- [Media Studies](<https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/>) · [Entry cohort · 2021 fall onward](<https://mediastudies.ugis.berkeley.edu/requirements-overview/>). The declaration term matters. Starting in fall 2021, this route includes four prerequisites, four core courses, three concentration courses and two other electives.
+
 </details>
 
 <details>
@@ -418,6 +473,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Room assignments](<https://reg.uci.edu/addl/campus/scheduling.html>) — Departments use priority rooms first. The 80 percent target guides room choice without imposing a minimum class size.
 - [Teaching roles](<https://humanities.uci.edu/sites/default/files/2022/documents/U18%20Faculty_Workload_Policy%202022.pdf>) — One unit defines a full annual load as eight workload courses or equivalent duties. Equivalencies need confirmation.
 
+**Program review** · Previously unlinked entries at this campus
+
+- [Global Middle East Studies, B.A.](<https://catalogue.uci.edu/interdisciplinarystudies/globalmiddleeaststudies_ba/>) · [Undated](<https://www.humanities.uci.edu/gmes/about-global-middle-east-studies>). The major combines a three-course core, writing, eight upper-division electives and two years of a regional language.
+
 </details>
 
 <details>
@@ -432,6 +491,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Class listings](<https://sa.ucla.edu/ro/public/soc>) — The registrar’s search page exposed a template during review. Full section coverage is unconfirmed.
 - [Room assignments](<https://registrar.ucla.edu/faculty-staff/classrooms-and-scheduling/room-scheduling-policy>) — Approved regular-term classes have priority for general classrooms. Departments and faculty coordinate offerings.
 - [Teaching roles](<https://senate.ucla.edu/news/revised-procedures-instructor-exceptions>) — Two specified academic roles ordinarily teach lower-division courses. Upper-division assignments require exception review.
+
+**Program review** · Previously unlinked entries at this campus
+
+- [Public Health BS](<https://registrar.ucla.edu/faculty-staff/courses-and-programs/major-and-minor-codes/undergraduate-majors-and-premajors>) · [Undated](<https://ph.ucla.edu/degree-programs/undergraduate-programs/bs-public-health>). The major includes two capstone courses and three upper-division electives worth at least 12 units.
 
 </details>
 
@@ -448,6 +511,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Room assignments](<https://blink.ucsd.edu/instructors/courses/schedule-of-classes/changes-after-publication.html>) — A request to add a section after publication requires instructor confirmation, timing, capacity and equipment needs.
 - [Teaching roles](<https://biology.ucsd.edu/_files/education/undergrad/research/research-acad-cred/faculty-eligibility.pdf>) — Specified undergraduate research courses require eligible faculty to supervise and take responsibility.
 - [Registration data](<https://blink.ucsd.edu/instructors/student-reporting/enroll-grades/class-list-statistics.html>) — A restricted reporting service provides enrollment measures by section, school, term and student level.
+
+**Program review** · Previously unlinked entries at this campus
+
+- [College Special Individual Majors BA](<https://catalog.ucsd.edu/undergraduate/degrees-offered/index.html>) · [2026-27](<https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/john-muir-college/index.html>), [2026-27](<https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/revelle-college/index.html>), [2026-27](<https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/eleanor-roosevelt-college/index.html>), [2026-27](<https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/earl-warren-college/index.html>), [2026-27](<https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/thurgood-marshall-college/index.html>), [2026-27](<https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/sixth-college/index.html>), [2026-27](<https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/seventh-college/index.html>), [2026-27](<https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/eighth-college/index.html>). Eight colleges publish different rules for student-designed majors. A single directory entry points to all eight sets of requirements.
 
 </details>
 
@@ -495,6 +562,21 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Registration data](<https://dair.illinois.edu/administrative-tools/course-information/>) — Authorized employees can use reports by course, section and teaching unit. The report description alone supplies no records.
 - [Registration data](<https://gfx.grainger.illinois.edu/nsr/course-availability>) — Saving a section can trigger a vacancy alert. Receiving the alert does not enroll the student.
 
+**Program review** · Previously unlinked entries at this campus
+
+- [Agricultural & Biological Engineering Sciences](<https://catalog.illinois.edu/undergraduate/eng_aces/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag/>) · No direct link confirmed. The program name and second degree differ across the directory and degree page. These sources do not establish a single BS route.
+- [Art & Design](<https://catalog.illinois.edu/undergraduate/faa/academic-units/school-art-design/foundation/>) · No direct link confirmed. A college-wide foundation curriculum cannot establish a separate BFA with this exact title.
+- [Computer Engineering](<https://catalog.illinois.edu/undergraduate/engineering/computer-electrical-engineering-bs-meng/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21110_FINAL_20210426.pdf#page=7>). An archived combined-degree record lists 120 undergraduate hours and 32 further graduate hours. Current admissions remain unconfirmed.
+- [Consumer Economics & Finance](<https://catalog.illinois.edu/undergraduate/aces/consumer-economics-finance-bs/>) · [Future program · 2027 spring](<https://www.senate.illinois.edu/2025-2026/20260406senate/EP26133_FINAL_20260406.pdf#page=13>). The spring 2027 proposal sets a minimum of 120 hours. Actual course offerings remain unconfirmed.
+- [Electrical Engineering](<https://catalog.illinois.edu/undergraduate/engineering/electrical-computer-engineering-bs-meng/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21109_FINAL_20210426.pdf#page=7>). The historical combined pathway reduced the undergraduate component to 120 hours. A separate graduate component called for 32 hours.
+- [Engineering Physics](<https://catalog.illinois.edu/undergraduate/engineering/engineering-physics-bs/>) · [Earlier edition · 2020 fall](<https://www.senate.illinois.edu/2019-2020/20200210senate/EP20100_FINAL.pdf#page=9>). A 2020 engineering physics record lists PHYS 211 and 212 at four hours each. The program later changed names.
+- [Environmental and Resource Economics and Policy](<https://catalog.illinois.edu/undergraduate/aces/environmental-resource-economics-policy-bs/>) · [Future program · 2027 spring](<https://www.senate.illinois.edu/2025-2026/20260406senate/EP26134_FINAL_20260406.pdf#page=14>). The proposal calls for at least 35 hours in the college, 20 of them in the economics department. Enrollment remains unconfirmed.
+- [Food & Agribusiness Management](<https://catalog.illinois.edu/undergraduate/aces/food-agribusiness-management-bs/>) · [Future program · 2027 spring](<https://www.senate.illinois.edu/2025-2026/20260406senate/EP26136_FINAL_20260406.pdf#page=14>). The proposed 120-hour degree includes college and departmental minima. The listed courses do not establish actual future offerings.
+- [Materials Science & Engineering · BS-MENG](<https://catalog.illinois.edu/undergraduate/engineering/materials-engineering-bs-meng/>) · [Earlier edition · 2023](<https://www.senate.illinois.edu/2022-2023/20230403senate/EP23047_FINAL_20230403.pdf#page=5>). The old plan lists 120 undergraduate hours. The graduate heading and text disagree on the hours needed, so that figure remains unresolved.
+- [Materials Science & Engineering · BS-MS](<https://catalog.illinois.edu/undergraduate/engineering/materials-engineering-bs-ms/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21102_FINAL_20210426.pdf#page=6>). The archived route specifies 120 undergraduate hours, including nine in advanced work. Graduate coursework and thesis hours are separate.
+- [Physics](<https://catalog.illinois.edu/undergraduate/engineering/engineering-physics-bs-energy-systems-meng/>) · [Earlier edition · 2022](<https://www.senate.illinois.edu/2021-2022/20220404senate/EP22127_FINAL_20220404.pdf#page=4>). The phaseout document describes a plan with 124 undergraduate hours and 32 additional graduate hours.
+- [Urban Planning](<https://catalog.illinois.edu/undergraduate/faa/sustainable-design-bs-art-design-responsible-innovation-mfa/>) · No direct link confirmed. The original degree link opens a sustainable design page. The intended urban planning combination could not be verified.
+
 </details>
 
 <details>
@@ -511,6 +593,34 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Registration data](<https://www.its.umich.edu/data/analytics/m-reports/content-reports/enrollment>) — A restricted report compares enrollment with capacity by entering cohort.
 - [Registration data](<https://deepblue.lib.umich.edu/bitstream/2027.42/155130/1/ulisrael_1.pdf>) — One study links students through shared enrollment. Coverage and ending terms vary across its datasets.
 - [Registration data](<https://deepblue.lib.umich.edu/bitstream/handle/2027.42/112114/karepker.pdf%3Bsequence%3D1>) — The documented fields include anonymous identifiers, courses, credits and terms. Complete requests and denials remain unavailable.
+
+**Program review** · Previously unlinked entries at this campus
+
+- [Applied Exercise Science](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Earlier edition · 2025-26](<https://www.kines.umich.edu/sites/default/files/2025-11/2025-2026%20Undergraduate%20Bulletin.pdf#page=12>). The lecture and lab route cannot earn duplicate credit through a second route.
+- [Architecture](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Earlier edition · 2025-26](<https://taubmancollege.umich.edu/wp-content/uploads/2025/09/DegreeRequirements2025-2026.pdf#page=4>). At least 50 of 121 required credits must be earned in residence at the college. At least 45 of those must be in architecture.
+- [Art and Design](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://stamps.umich.edu/undergraduate-programs/bfa>), [Undated](<https://stamps.umich.edu/undergraduate-programs/ba>). Studio courses account for 66 to 72 of the degree's 128 credits. The foundation includes drawing courses.
+- [Business](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://michiganross.umich.edu/sites/default/files/uploads/Programs/BBA/pdfs/25_BBA%20Curriculum_Ross-2028.pdf#page=1>). The business degree requires 120 credits. Some core courses can move between later terms.
+  - Selected courses (Undated) · Year 1 fall · BA 100 → Year 2 fall · BA 200
+- [Community Action and Social Change](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://ssw.umich.edu/academic-programs/undergraduate/ba-casc>), [Undated](<https://ssw.umich.edu/academic-programs/undergraduate/ba-casc/courses>). The full-time upper-division program covers 60 credits over two years, including 28 core credits and 12 program electives.
+- [Community and Global Public Health](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [2026 fall](<https://sph.umich.edu/undergrad/degrees/degree-requirements.html>). The BA includes a winter course and PUBHLTH 360 in fall 2026. The major also lists 18 elective credits.
+- [Dental Hygiene](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://dent.umich.edu/education/academic-programs/dental-hygiene-programs/undergraduate-program-bs>). The published full-time pathway starts in spring and runs through six consecutive terms over two years.
+- [Elementary Teacher Education](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://marsal.umich.edu/node/35428>). Four terms carry 18, 15, 19 and 15 credits. The final term includes ten credits of teaching practice.
+  - Selected courses (Undated) · Year 3 fall · EDUC 307 → Year 3 winter · EDUC 307 → Year 4 fall · EDUC 307 → Year 4 winter · EDUC 301
+- [Information Analysis and Design](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://www.si.umich.edu/programs/degree-programs/bachelor-science-information/bachelor-science-information-curriculum>). The 120-credit program includes 54 credits in the information school. Students select one of two pathways.
+- [Integrated Business and Engineering · College of Engineering](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://business-engineering.umich.edu/>). The engineering listing shares a joint BBA and BSE with the business school. The degree requires at least 150 credits.
+- [Integrated Business and Engineering · Ross School of Business](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://business-engineering.umich.edu/>). The business school listing describes the same joint degree as the engineering entry. Approved shared courses count once.
+- [Learning, Equity, and Problem Solving for the Public Good (LEAPS)](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://marsal.umich.edu/academics-admissions/bachelors/leaps>). The LEAPS forum courses span several years. They do not establish a complete sample plan.
+- [Movement Science](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Earlier edition · 2025-26](<https://www.kines.umich.edu/sites/default/files/2025-11/2025-2026%20Undergraduate%20Bulletin.pdf#page=20>). Each of three core movement science courses has prerequisites. A recommended chemistry course remains optional.
+- [Nursing](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://nursing.umich.edu/academics/BSN>). First-year entrants follow a four-year pathway. Sophomore transfers follow three years. Clinical rotations begin in the sophomore year.
+- [Pharmaceutical Sciences](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://pharmacy.umich.edu/pharmacy-programs/bs-in-pharmaceutical-sciences/curriculum/>). The 120-credit degree combines professional coursework, general education, mathematics and science, and electives.
+- [Public Health Sciences](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [2026 fall](<https://sph.umich.edu/undergrad/degrees/degree-requirements.html>). The BS lists PUBHLTH 370 for fall 2026. A separate choice includes options offered in different seasons.
+- [Public Policy](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://fordschool.umich.edu/ba/major>). PUBPOL 479 depends on prior statistics coursework. The plan lists STATS 250 or SOC 210 for that preparation.
+- [Secondary Teacher Education](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://marsal.umich.edu/node/35429>). The published sequence runs from junior winter through senior winter. The final term includes ten credits of teaching practice.
+  - Selected courses (Undated) · Year 3 winter · EDUC 307 → Year 4 fall · EDUC 307 → Year 4 winter · EDUC 302
+- [Sport Management](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Earlier edition · 2025-26](<https://www.kines.umich.edu/sites/default/files/2025-11/2025-2026%20Undergraduate%20Bulletin.pdf#page=30>). First-year courses precede a selective second stage. Internships also require advance approval.
+- [Urban Technology](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://taubmancollege.umich.edu/academics/urban-and-regional-planning/bachelor-of-science-in-urban-technology/degree-information/>), [Entry cohort · 2025 fall onward](<https://taubmancollege.umich.edu/wp-content/uploads/2025/02/BS-Urban-Technology-Curriculum.pdf#page=1>). The first-year entry plan spans eight terms. The 120 credits cover urban studies, technology and design.
+  - Selected courses (Entry cohort · 2025 fall onward) · Year 1 fall · UT 102 → Year 1 winter · UT 103 → Year 2 fall · UT 201 → Year 2 winter · UT 202 → Year 3 fall · UT 330 → Year 3 winter · UT 340 → Year 4 fall · UT 401 → Year 4 winter · UT 411
+- [User Experience Design](<https://admissions.umich.edu/academics-majors/majors-degrees>) · [Undated](<https://www.si.umich.edu/programs/degree-programs/bachelor-science-information/bachelor-science-information-curriculum>). The final year pairs a two-credit fall course with a four-credit winter course.
 
 </details>
 
@@ -555,6 +665,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Room assignments](<https://provost.upenn.edu/for-staff/central-pool-classrooms/>) — Course-related events may use centrally managed classrooms only when classes leave them free.
 - [Teaching roles](<https://catalog.upenn.edu/faculty-handbook/ii/ii-e/ii-e.pdf>) — Teaching formats can influence assignments. Low-enrollment cancellations usually require workload adjustments.
 
+**Program review** · Previously unlinked entries at this campus
+
+- [Middle Eastern Languages & Cultures, BA: Hebrew and Judaic Studies](<https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/>) · No direct link confirmed. The earlier BA used the wording “Hebrew & Judaica Studies.” The review could not confirm that the revised title carries the same requirements.
+
 </details>
 
 <details>
@@ -569,6 +683,50 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Room assignments](<https://arr.usc.edu/classroom-scheduling/>) — The scheduling office manages general rooms, meeting changes and final exams.
 - [Teaching roles](<https://faculty.usc.edu/faculty-titles/>) — Research-focused appointments have teaching limits. Other appointments focus on credit-bearing instruction.
 
+**Program review** · Previously unlinked entries at this campus
+
+- [Animation and Digital Arts (BFA)](<https://www.usc.edu/majors-minors/page/2/>) · [Undated](<https://animation.usc.edu/program-bfa/>), [Earlier edition · 2021 fall](<https://cinema.usc.edu/admissions/documents/Fall2021Animation_FirstSemester.pdf#page=1>). An overview places the capstone in year four. An earlier document provides a first-term example only.
+- [Architectural Studies (BS)](<https://www.usc.edu/majors-minors/page/3/>) · [Earlier edition · 2013-14](<https://cataloguepubs.usc.edu/cat2013/schools/architecture/undergraduate-bsas.html>). The four-year curriculum includes ARCH 470 among 25 professional elective units.
+- [Architecture (BArch)](<https://www.usc.edu/majors-minors/page/3/>) · [Earlier edition · 2013-14](<https://cataloguepubs.usc.edu/cat2013/schools/architecture/undergraduate.html>). The old architecture curriculum lists design and communication courses by semester number. It does not specify calendar seasons.
+- [Architecture and Inventive Technologies (BS)](<https://www.usc.edu/majors-minors/page/3/>) · No direct link confirmed. The school lists the degree separately from Architectural Studies. The review could not confirm its course requirements.
+- [Art (BA)\*](<https://www.usc.edu/majors-minors/page/4/>) · [Undated](<https://roski.usc.edu/the-babfa-art-and-bfa-design-degree-program/>). The BA requires three terms of language study in addition to general education.
+- [Arts, Technology and the Business of Innovation (BS)](<https://www.usc.edu/majors-minors/page/4/>) · [Undated](<https://iovine-young.usc.edu/learn/undergraduate/bs-arts-technology-and-the-business-of-innovation>). The 128 units comprise 52 core units, 36 major electives and 40 university requirements.
+- [Biopharmaceutical Sciences (BA)](<https://www.usc.edu/majors-minors/page/7/>) · [Undated](<https://dornsife.usc.edu/overseas-studies/pharmacy-and-pharmaceutical-sciences/>). At most two courses or eight units may count toward specified parts of the major through study abroad.
+- [Biopharmaceutical Sciences (BS)](<https://www.usc.edu/majors-minors/page/7/>) · [Undated](<https://mann.usc.edu/program/bs-in-biopharmaceutical-sciences/>), [Undated](<https://dornsife.usc.edu/overseas-studies/pharmacy-and-pharmaceutical-sciences/>). The school offers a capstone for students pursuing honors. Study-abroad credits have separate limits.
+- [Business Administration (Cinematic Arts) (BS)](<https://www.usc.edu/majors-minors/page/7/>) · [Earlier edition · 2022](<https://students.marshall.usc.edu/sites/default/files/2022-04/2022-BCA-Curriculum.pdf#page=1>). The earlier cinematic arts plan lists 24 to 28 program units within a degree of at least 128 units.
+- [Choral Music (BA)\*](<https://www.usc.edu/majors-minors/page/10/>) · [Earlier edition · 2017-18](<https://music.usc.edu/wp-content/uploads/2017/09/RequirementList_Choral_BA_2017-18.pdf#page=1>), [Earlier edition · 2016-17](<https://music.usc.edu/wp-content/uploads/2017/09/CoursePlan_Choral_BA_2016-17.pdf#page=1>). The historical BA has a four-year schedule. The school's separate Bachelor of Music has a different unit requirement.
+  - Selected courses (Earlier edition · 2016-17) · Year 1 fall · MUCO 132a → Year 1 spring · MUCO 132b → Year 2 fall · MUCO 232a → Year 2 spring · MUCO 232b → Year 3 fall · MUCD 340 → Year 3 spring · MUCD 441 → Year 4 fall · MUCM 440 → Year 4 spring · MUCO 441
+- [Cinema and Media Studies (BA)\*](<https://www.usc.edu/majors-minors/page/11/>) · [Earlier edition · 2024](<https://cinema.usc.edu/admissions/documents/Spring_CinemaMediaStudies_FirstSemester%202024.pdf#page=1>). The sample opening term includes two four-unit courses. The document references several fall terms, so its precise intake remains uncertain.
+- [Dance (BFA)](<https://www.usc.edu/majors-minors/page/16/>) · [Undated](<https://kaufman.usc.edu/degrees/bfa/curriculum/core/>). The core covers 66 of the degree's 132 units. A fourth-year fall seminar leads into a spring project.
+  - Selected courses (Undated) · Year 1 fall · DANC 107 → Year 1 spring · DANC 305 → Year 2 fall · DANC 312 → Year 2 spring · DANC 218 → Year 3 fall · DANC 342g → Year 3 spring · DANC 470 → Year 4 fall · DANC 480 → Year 4 spring · DANC 485
+- [Design (BFA)](<https://www.usc.edu/majors-minors/page/17/>) · [Undated](<https://roski.usc.edu/the-babfa-art-and-bfa-design-degree-program/>). First-year drawing and illustration sit alongside 2D and 3D design workshops. A thesis comes later.
+- [Environmental Systems Science (BS)](<https://www.usc.edu/majors-minors/page/22/>) · [2026 fall](<https://dornsife.usc.edu/earth/environmental-systems-science-b-s/>). The new fall 2026 degree describes fieldwork, lab work, remote sensing and modeling. Individual meeting times remain unknown.
+- [Fine Arts (BFA)](<https://www.usc.edu/majors-minors/page/23/>) · [Undated](<https://roski.usc.edu/the-babfa-art-and-bfa-design-degree-program/>). The school distinguishes its art and design degrees. The art route includes studio critique, a capstone and a senior thesis.
+- [Game Art (BFA)](<https://www.usc.edu/majors-minors/page/24/>) · [Earlier edition · 2022 fall](<https://cinema.usc.edu/admissions/documents/Fall2022GameArt_FirstSemester.pdf#page=1>). The opening term lists CTAN 452 as an option alongside a game design workshop.
+- [Game Development and Interactive Design (BFA)](<https://www.usc.edu/majors-minors/page/24/>) · [Earlier edition · 2023 fall](<https://cinema.usc.edu/admissions/documents/Fall2023_GDID_FirstSemester.pdf#page=1>). The first-semester example includes CTIN 101, 190 and 488. It provides no basis for assigning the remaining terms.
+- [Global Health Studies (BS)](<https://www.usc.edu/majors-minors/page/26/>) · [Undated](<https://keck.usc.edu/pphs/education/bachelor-of-science/>). The department lists 66 major units within a 128-unit degree. Language study must reach third-semester proficiency.
+- [Health Promotion and Disease Prevention Studies (BS)](<https://www.usc.edu/majors-minors/page/27/>) · [Undated](<https://keck.usc.edu/pphs/education/bachelor-of-science/>). The school lists 66 major units within a 128-unit degree and a third-semester language requirement.
+- [Human Development and Aging (BS)](<https://www.usc.edu/majors-minors/page/28/>) · [Undated](<https://gero.usc.edu/admissions/academics/undergraduate-program-curriculum/>). Both pathways list 128 units. Students in the health science and social science pathways have different practicum requirements.
+- [Human Development and Aging, Health Science Track (BS)](<https://www.usc.edu/majors-minors/page/28/>) · [Undated](<https://gero.usc.edu/admissions/academics/undergraduate-program-curriculum/>). The health science pathway lists GERO 320 or 330 and has its own practicum.
+- [Human Development and Aging, Honors Programs (BS)](<https://www.usc.edu/majors-minors/page/28/>) · [Undated](<https://gero.usc.edu/admissions/academics/undergraduate-program-curriculum/>). The honors requirements sit on top of both the social science and health science pathways.
+- [Human Technology Interaction (BS)](<https://www.usc.edu/majors-minors/page/28/>) · [Undated](<https://iovine-young.usc.edu/learn/undergraduate/bs-in-human-technology-interaction>). A twelve-unit technology group lists ACAD 217 and 288 among the options. Each is worth four units.
+- [Interdisciplinary Studies (BA)](<https://www.usc.edu/majors-minors/page/29/>) · [Undated](<https://dornsife.usc.edu/undergrad-programs/idm/>). Students propose eight upper-division courses and complete a separate four-unit thesis. Prerequisites must be identified.
+- [Law and Economics (BS)](<https://www.usc.edu/majors-minors/page/33/>) · [Undated](<https://gould.usc.edu/academics/undergraduate/bs-law-economics/curriculum/>). Only one of LAW 352 and ECON 434 can count toward the major.
+- [Legal Studies (BS)](<https://www.usc.edu/majors-minors/page/34/>) · [Undated](<https://gould.usc.edu/academics/undergraduate/bs-legal-studies/curriculum/>). The capstone and internship carry two units each. Both also appear in a repeated section of the page.
+- [Lifespan Health (BS)](<https://www.usc.edu/majors-minors/page/34/>) · [Undated](<https://gero.usc.edu/admissions/academics/undergraduate-program-curriculum/>). The 128-unit degree includes senior seminar and practicum work plus 12 units of upper-division electives.
+- [Mathematics/Economics (BS)](<https://www.usc.edu/majors-minors/page/40/>) · [Entry cohort · 2023 fall onward](<https://dornsife.usc.edu/econ/wp-content/uploads/sites/90/2024/10/Economics-Mathematics-B.S.-2024-2025-Final.pdf#page=1>). The economics department administers this joint major. The published checklist requires letter grades and a 2.0 upper-division major GPA.
+- [Media Arts and Practice (BA)\*](<https://www.usc.edu/majors-minors/page/40/>) · [Undated](<https://map.usc.edu/undergraduate/>). The undergraduate program combines digital production with media history, theory and research. Its overview does not assign courses to terms.
+- [Music (BA)\*](<https://www.usc.edu/majors-minors/page/41/>) · [Earlier edition · 2021](<https://music.usc.edu/wp-content/uploads/2022/09/BA-Music-Req.-List-213.pdf#page=1>). The 2021 checklist includes a fall and spring music history sequence with alternatives. The checklist does not assign a class year.
+- [Music Industry (BM)](<https://www.usc.edu/majors-minors/page/41/>) · [Earlier edition · 2014-15](<https://cataloguepubs.usc.edu/cat2014/index.html%3Fp%3D644.html>). The historical music degree listed 132 units. The school now describes a BS with a different total.
+- [Occupational Therapy (BS)](<https://www.usc.edu/majors-minors/page/44/>) · [Undated](<https://chan.usc.edu/education/bs-to-otd>). The bachelor's portion covers 128 units, including supervised fieldwork. Doctoral work is separate.
+- [Performance (Studio Guitar) (BM)](<https://www.usc.edu/majors-minors/page/45/>) · [Earlier edition · 2014-15](<https://music.usc.edu/wp-content/uploads/2017/09/RequirementList_StudioGuitar_Traditional_BM_2014-15.pdf#page=1>). The historical traditional emphasis includes eight terms of individual instruction. Its course list identifies fall and spring offerings.
+- [Pharmacology and Drug Development (BA)\*](<https://www.usc.edu/majors-minors/page/45/>) · [Undated](<https://dornsife.usc.edu/overseas-studies/pharmacy-and-pharmaceutical-sciences/>). The published study-abroad rule limits credit to two courses or eight units in specified parts of the major.
+- [Pharmacology and Drug Development (BS)](<https://www.usc.edu/majors-minors/page/46/>) · [Undated](<https://mann.usc.edu/program/bs-pharmacology-and-drug-development/>), [Undated](<https://dornsife.usc.edu/overseas-studies/pharmacy-and-pharmaceutical-sciences/>). A capstone offers a path to honors. The school does not make it a requirement for every student.
+- [Social Work (BSW)](<https://www.usc.edu/majors-minors/page/51/>) · [Undated](<https://dworakpeck.usc.edu/academic-programs/bachelor-of-social-work>). The plan assigns major coursework across eight terms. The final year includes separate fall and spring practice courses.
+  - Selected courses (Undated) · Year 1 fall · SOWK 110 → Year 1 spring · SOWK 210 → Year 2 fall · SOWK 300 → Year 2 spring · SOWK 306 → Year 3 fall · SOWK 423A → Year 3 spring · SOWK 423B → Year 4 fall · SOWK 425A → Year 4 spring · SOWK 425B
+- [Themed Entertainment (BFA)](<https://www.usc.edu/majors-minors/page/53/>) · [Earlier edition · 2023](<https://cinema.usc.edu/admissions/documents/Themed_Entertainment_FirstSemester_2023.pdf#page=1>). A sample opening term includes design and business courses. The review could not establish a full multi-term sequence.
+- [Writing for Screen and Television (BFA)](<https://www.usc.edu/majors-minors/page/55/>) · [Undated](<https://cinema.usc.edu/writing/>). The four-year route includes small writing workshops and industry internships.
+
 </details>
 
 <details>
@@ -582,6 +740,12 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Class listings](<https://registrar.utexas.edu/schedules/269>) — Schedule search requires a university or guest EID. Spring updates on the fall page need separate interpretation.
 - [Room assignments](<https://registrar.utexas.edu/staff/rooms>) — Courses and exams take priority. This office’s reservation service is for current full-time faculty and staff.
 - [Teaching roles](<https://cloud.wikis.utexas.edu/wiki/spaces/larc/pages/75241449/Staff%2BTeaching%2BPolicy%2Band%2BAppointments>) — Eligible staff may teach undergraduate courses with approval and coordination of their other responsibilities.
+
+**Program review** · Previously unlinked entries at this campus
+
+- [Computer Science/Computational Science, Engineering, and Mathematics](<https://catalog.utexas.edu/undergraduate/degree-programs/>) · [Undated](<https://oden.utexas.edu/academics/undergraduates/csem-integrated-degree/>). Students retain undergraduate status in year four and apply separately for graduate status in year five.
+- [Computer Science/Information Studies](<https://catalog.utexas.edu/undergraduate/degree-programs/>) · [Undated](<https://ischool.utexas.edu/programs/dual-degree/integrated-computer-science-msis>). The bachelor's component has 120 hours. The master's component has 30 hours of its own.
+- [Informatics/Information Studies](<https://catalog.utexas.edu/undergraduate/degree-programs/>) · [Undated](<https://ischool.utexas.edu/programs/dual-degree/integrated-informatics-msis>). The route separates 120 undergraduate hours from 30 graduate hours. Application requires a minimum 3.0 GPA in the required informatics coursework.
 
 </details>
 
