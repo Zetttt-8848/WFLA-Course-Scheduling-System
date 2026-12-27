@@ -2,7 +2,7 @@
 
 A Thursday economics discussion disappears from the timetable. Can the students keep their courses? If they can, how much of their week has to change?
 
-**[Explore the interactive study](index.html)** · [Compare all 41 universities](schools.md) · [Reproduce the results](../university/showcase/README.md)
+**[Explore the interactive study](index.html)** · [When an entire building closes](illinois.md) · [Compare all 41 universities](schools.md) · [Reproduce the results](../university/showcase/README.md)
 
 On GitHub, open `index.html`, choose **Download raw file** and open the downloaded file in a browser. The entire replay works offline. The illustrated version below needs no download.
 

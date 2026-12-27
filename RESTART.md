@@ -2,6 +2,15 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · Illinois 房间重排的交互复核，未完成
+
+沿用 `codex/top40-undergrad-scheduling`。上一远端 `f19070aae443f23d03a2e47fd3d7091b9bc661bc` 的 Windows 与 Linux 均通过，84,450 行总账在本机用 `python -m university.progress --check` 验证。展示层只重放先前已登记的 3 × 1,053 个结果，不重复计入总账。
+
+- [图文案例](showcase/illinois.md)和[离线工具](showcase/illinois.html)由 `python -m university.champaign.gallery --check` 重新核对。对三个档案逐次核查实际占用和末版最优界，独立日历使用五分钟格重新计算全部可选房间、冲突与四级目标。嵌入数据 SHA-256 `24c1697bdba953b391e267bce084f8179dd2e56046d7ab069a9909dd386d457f`。离线 HTML 为 991,708 字节，SHA-256 `ad6977b788e65a224e26c48143d4426cf9ff201810f4dae742738ba54e7ce05d`。
+- `python -m pytest -q university/champaign/gallery` 4 项及 `node --test university/champaign/gallery/model.test.cjs` 3 项通过。按[复现入口](university/champaign/gallery/README.md)执行 `node university/champaign/gallery/browser.cjs output/dec27/galui2`，17 种屏宽、1,053 个情景与策略的展示核对，触屏和桌面下载、反查、键盘切换均通过。未收到脚本错误或自动外部请求。已目视复核两张 SVG、桌面和窄屏截图。
+- David Kinley Hall 假设停用时，350 组有日期的占用中 344 组能搬到 19 栋楼。6 组仍缺 12,300 分钟，每组的 11 间对照房间均能定位占用冲突。房间库存与校历只是公开匹配范围，不能据此判断学生完整获配或真实通行。
+- 下一条 `python -m university.champaign.gallery --check`。继续合并 14 校目录复查、Cornell 匿名登记汇总和中途重排试验，所有学校的完整本科需求仍未核实。
+
 ## 2026-12-27 · 41 校课堂中断与教学连续性范围，未完成
 
 沿用独立分支 `codex/top40-undergrad-scheduling`。上一远端 `bb0a54198e9466708f7eb8129df199e62977a306` 已核对一致。公开背景材料现覆盖 41 校，真实全校验收仍无法验证。

@@ -1,5 +1,7 @@
 # Illinois 的教学日、教室占用与停用试验
 
+[在 GitHub 阅读图文案例](../../showcase/illinois.md) · [下载离线交互工具](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/illinois.html) · [重建与测试](gallery/README.md) · [第三次试验证书](CERTIFIED.md)
+
 本轮分析 University of Illinois Urbana-Champaign 的 2026 秋季公开排课。计算单位是教室和排课分钟。使用[已固定的课程索引与房间目录](../policies/PUBLIC.md)，未把匹配上的房间视为获准调用的资源。[事前登记](protocol.json)固定所有事件、目标和不确定性限制。
 
 ## 先核对课表

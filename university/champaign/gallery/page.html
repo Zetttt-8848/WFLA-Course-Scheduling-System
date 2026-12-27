@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@@SECURITY@@">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#143e42">
+<meta name="description" content="Explore classroom closures at Illinois using published meeting dates and independently checked room assignments. A simulated interruption with no student data.">
+<title>When a building closes · WFLA Course Scheduling</title>
+<link rel="icon" type="image/svg+xml" href="@@MARK@@">
+<style>
+@@STYLES@@
+</style>
+</head>
+<body>
+<a class="skip" href="#case">Skip to the study</a>
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" class="wordmark"><img width="34" height="34" src="@@MARK@@" alt=""><span><strong>WFLA</strong> Course Scheduling</span></a>
+    <nav aria-label="Study sections">
+      <a href="#case">Closure</a>
+      <a href="#inspect">Room moves</a>
+      <a href="#compare">Methods</a>
+      <a href="#evidence">Evidence</a>
+    </nav>
+    <a class="outside" href="@@GITHUB@@/showcase/illinois.md">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+<noscript><p class="wrap">This local file uses JavaScript. The <a href="@@GITHUB@@/showcase/illinois.md">illustrated study on GitHub</a> also works without it.</p></noscript>
+<section id="case" class="wrap hero" aria-labelledby="title">
+  <div class="control">
+    <p class="tag">Illinois Urbana-Champaign <span>Fall 2026</span></p>
+    <h1 id="title">A building closes.<br><em>Where can classes go?</em></h1>
+    <p class="lede">Keep every meeting time. Find a room of the same type with at least as much space, without displacing other classes.</p>
+    <form id="settings" aria-label="Closure scenario">
+      <fieldset>
+        <legend>What closes?</legend>
+        <div class="segment" id="scope">
+          <button type="button" data-scope="b" aria-pressed="true">A building</button>
+          <button type="button" data-scope="r" aria-pressed="false">One room</button>
+          <button type="button" data-scope="all" aria-pressed="false">All sites</button>
+        </div>
+      </fieldset>
+      <div id="building-field">
+        <label for="building">Building</label>
+        <div class="picker">
+          <select id="building"></select>
+          <button type="button" id="prev" aria-label="Previous building">←</button>
+          <button type="button" id="next" aria-label="Next building">→</button>
+        </div>
+      </div>
+      <div id="room-field" hidden>
+        <label for="room">Room</label>
+        <select id="room"></select>
+      </div>
+      <fieldset>
+        <legend>Where may classes move?</legend>
+        <div class="segment" id="policy">
+          <button type="button" data-mode="0" aria-pressed="false">No moves</button>
+          <button type="button" data-mode="1" aria-pressed="false">Same building</button>
+          <button type="button" data-mode="2" aria-pressed="true">On campus</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="rule" class="rule"></p>
+  </div>
+  <div class="panel">
+    <div class="panel-top"><span class="stamp">Simulated closure</span><button id="reset" class="link">Reset</button></div>
+    <h2 id="place"></h2>
+    <div aria-live="polite" aria-atomic="true" id="headline">
+      <p><span class="stat" id="rescued"></span> <span id="unit"></span></p>
+      <p class="caption" id="minutes"></p>
+    </div>
+    <figure aria-labelledby="diagram-title">
+      <figcaption id="diagram-title">Where the blocks go <span>Choose a row to inspect</span></figcaption>
+      <div class="routes">
+        <svg id="river" viewBox="0 0 126 290" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="destinations"></div>
+      </div>
+      <p id="empty" class="empty" hidden>No confirmed meeting dates were matched to this selection. That leaves the impact unknown.</p>
+    </figure>
+    <div class="panel-foot"><p id="exception"></p><a class="primary" href="#inspect" id="see">Inspect the moves <span aria-hidden="true">↓</span></a></div>
+  </div>
+</section>
+<div class="definition">
+  <div class="wrap">
+    <p><strong>One block</strong> combines all overlapping listings in one room that must move together. It may cover several dates or course codes.</p>
+    <p><strong>One room minute</strong> counts a single minute booked in a classroom. The data describe scheduled space. Student attendance and enrollment are unknown.</p>
+  </div>
+</div>
+<section id="inspect" class="wrap chapter" aria-labelledby="move-title">
+  <div class="section-top">
+    <div>
+      <p class="tag">Room moves <span id="location"></span></p>
+      <h2 id="move-title">Follow a teaching block</h2>
+    </div>
+    <button id="download" class="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg> Export this case</button>
+  </div>
+  <div class="workspace">
+    <div class="list">
+      <div class="filters">
+        <div><label for="match">Find a course or room</label>
+          <input id="match" type="search" autocomplete="off" spellcheck="false" placeholder="Course code or room number">
+        </div>
+        <div><label for="result">Outcome</label>
+          <select id="result"></select>
+        </div>
+      </div>
+      <div class="list-bar"><span id="shown" role="status"></span><button class="link" id="clear">Clear filters</button></div>
+      <div id="items" role="group" aria-label="Teaching blocks"></div>
+      <div class="paginator"><button id="back" class="square" aria-label="Previous page">←</button><span id="page"></span><button class="square" id="forward" aria-label="Next page">→</button></div>
+    </div>
+    <article id="detail" aria-labelledby="selected-title" tabindex="-1"></article>
+  </div>
+</section>
+<section id="compare" class="analysis" aria-labelledby="method-title">
+  <div class="wrap chapter">
+    <p class="tag">Methods <span id="comparison-name"></span></p>
+    <h2 id="method-title">Same rooms, three searches</h2>
+    <p id="comparison-story" class="lead-note"></p>
+    <div class="races" id="runs"></div>
+    <p class="caption" id="race-note">The line marks the 10-second search limit. A checked result must arrive within 30 seconds using at most 1,024 MiB. Late candidates remain visible. Single-run times depend on the machine.</p>
+    <details>
+      <summary>How can an assignment be proved optimal?</summary>
+      <p>A room cannot hold overlapping classes. For each set of mutually conflicting uses, the third search puts a price on exceeding one booking. The verifier checks the conflicting dates and recomputes a bound with exact fractions. A schedule that matches the bound leaves no room for a better score under these rules.</p>
+      <p>The model first keeps as many minutes as possible for course numbers 100 through 399, then as many minutes as possible overall. It then minimizes cross-building moves and finally the sum of increases in room size. Another optimum may protect different classes.</p>
+      <a href="@@GITHUB@@/university/champaign/CERTIFIED.md">See all 41 building checks ↗</a>
+    </details>
+  </div>
+</section>
+<section id="evidence" class="wrap chapter sources" aria-labelledby="source-title">
+  <div>
+    <p class="tag">Scope and evidence</p>
+    <h2 id="source-title">What the records leave open</h2>
+    <p>A room can look suitable here and still be unavailable in practice. A department may need equipment, an accessible route, time to move between buildings or permission to book the room.</p>
+    <p id="limits"></p>
+    <p>The closures are hypothetical. No student requests or faculty availability were supplied. <strong>Campus-wide feasibility remains unverified.</strong></p>
+  </div>
+  <div class="links">
+    <h3>Original records and calculations</h3>
+    <a href="https://courses.illinois.edu/cisapp/explorer/schedule/2026/fall.xml">Course Explorer · Fall 2026 <span>↗</span></a>
+    <a href="https://registrar.illinois.edu/fall-2026-academic-calendar/">Academic calendar <span>↗</span></a>
+    <a href="https://www.registrar.illinois.edu/faculty-staff/course-catalog-and-scheduling/classroom-capacities/">Classroom capacities <span>↗</span></a>
+    <a href="@@GITHUB@@/university/champaign/README.md">Assumptions and archived results <span>↗</span></a>
+    <a href="@@GITHUB@@/university/champaign/gallery/README.md">Rebuild this view <span>↗</span></a>
+    <a href="@@GITHUB@@/showcase/README.md">Companion case · Berkeley <span>↗</span></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>WFLA Course Scheduling</span><a href="#top">Back to top ↑</a></div></footer>
+<script type="application/json" id="records">@@RECORDS@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

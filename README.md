@@ -1,6 +1,6 @@
 # WFLA Course Scheduling System
 
-**[Read the illustrated study on GitHub](showcase/README.md)** · [Compare 41 universities](showcase/schools.md) · [Browse 202 sources](university/provenance/ATLAS.md) · [Download the source atlas](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx)
+**[A canceled class](showcase/README.md)** · **[A building closes](showcase/illinois.md)** · [Compare 41 universities](showcase/schools.md) · [Browse 202 sources](university/provenance/ATLAS.md) · [Download the source atlas](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx)
 
 When a discussion section closes, who can keep their courses? This project schedules classes, allocates shared places, and checks each student’s assignments again after a disruption.
 
@@ -11,7 +11,15 @@ The example uses public UC Berkeley class times and synthetic students. **Under 
 - **Try the [interactive replay](showcase/index.html)** by choosing *Download raw file* and opening the saved HTML file. It includes 3,114 cancellation scenarios and works offline.
 - [Check the data sources](university/provenance/SCHOOL_INDEX.md) · [See how the threshold is tested](university/campus/PROTOCOL.md) · [Reproduce the analysis](university/showcase/README.md)
 - [Run the scheduling workbench](university/web/README.md) to import de-identified requests locally, generate assignments and audit the exported timetable.
-- [See the Illinois building closures](university/champaign/PAIRED.md) to compare how much scheduled room time two searches preserved before the same deadline. [Download the seven-sheet campus workbook](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-sources.xlsx) for institutional headcounts, resource coverage and missing inputs.
+- [Download the seven-sheet campus workbook](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-sources.xlsx) for institutional headcounts, resource coverage and missing inputs.
+
+## What if a whole building closes?
+
+In a simulated closure of David Kinley Hall at Illinois, 344 of 350 teaching blocks can move at their original times. For the other six, existing classes already occupy every suitable room on at least one meeting date. The study counts scheduled room time. Whether every student could still reach class is unknown.
+
+[![The destinations of 350 teaching blocks in a simulated closure at Illinois. Six remain without a room.](showcase/illinois-flow.svg)](showcase/illinois.md)
+
+[Read the Illinois case](showcase/illinois.md) · [Download the offline explorer](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/illinois.html) · [Check the three searches](university/champaign/CERTIFIED.md) · [Read actual university notices](university/provenance/disruptions/README.md)
 
 ## WFLA 校园运筹与排课系统
 
