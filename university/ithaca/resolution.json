@@ -1,0 +1,61 @@
+{
+  "id": "ithaca-colors-2",
+  "registered_utc": "2026-12-27T12:53:00Z",
+  "first_release": "6a3bf271a023920068d37a7658d89b9583e6a9a4b87b1835567a8d1356bd0ed5",
+  "classification": "Public historical data with hypothetical one-slot decisions. This is a new development experiment after the previous grid and paired comparators were read, including their failures. It cannot revise that grid, verify actual schedules or identify a complete demand roster.",
+  "privacy": "Read the same SHA-verified anonymous archive in memory. Keep every enrollment, scope, node identity and incidence used in ithaca-baskets-1. Authorize no lookup of identity, time, room or course labels. Persist aggregate metrics, checksums and proof sizes only.",
+  "questions": [
+    "Can the gap between clique and coloring witnesses be reduced?",
+    "Can constructive changes cure the conflicts left by single-class moves when enough abstract periods exist?",
+    "What peak registration load can be attained at each feasible slot limit? Compare to the arithmetic lower bound and report unresolved differences."
+  ],
+  "grid": {
+    "joint": {
+      "lower": 24,
+      "upper": 33,
+      "test": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        40,
+        48
+      ]
+    },
+    "bracket": {
+      "lower": 15,
+      "upper": 21,
+      "test": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        28,
+        32,
+        36,
+        40,
+        48
+      ]
+    }
+  },
+  "method": "Two scopes. First seek a stronger clique by branch and bound with candidate intersections, coloring bounds and a node limit of 3,000,000 expanded branches. Test all pairs in each returned clique against the original incidence lists. A time or node cutoff leaves the maximum clique unknown. Only a validated clique is a coloring lower bound. With each tested budget, if a larger clique has already been verified, label that budget impossible for conflict-free coloring and preserve the certificate. Otherwise start afresh from the same graph, using the clique as an ordering hint. No assignment reuse across budgets or runs. Assign the clique to distinct colors, then apply saturation selection, with a deterministic tie rule and least-occupied allowed color. For stuck cores allow single recolorings, exchanges or a deterministic tabu search moving a conflicted class to other slots, retaining every registration. Use at most 50,000 such moves per budget with seed 260903, one deterministic search. Track initial, best-in-attempt and delivered scores. If no clean witness results, show the unresolved clashes and counts. No infeasibility conclusion from failure alone.",
+  "balance": "If there is a clear projection, minimize peak simultaneous registrations without any newly colliding pair. First use strictly descending occupancy-square changes, then allowable swaps or chains if needed. The bound is at least the larger of the maximum class enrollment and ceil(total registrations / slots). Limited search can leave a gap. For an achieved peak bound, additionally compare the sum of squares with the evenly divided arithmetic lower bound. Empty unused slots count in both. Changes must be valid for everyone without filtering. Compare to earlier fixed-grid runs at matched budgets where they exist.",
+  "checks": "Recompute every collision from the original person baskets, every simultaneous load, complete node participation, affected people by registration counts and levels and each lower-bound claim with a separate verifier. Include tiny exhaustive tests, a clique larger than any single basket, an odd cycle, a large class, corrupted assignments and graphs with isolated nodes. No minimum-color claim unless a checked clique and a checked conflict-free assignment meet. No fewest-rooms or institution-wide conclusion.",
+  "resources": "One worker, one measured attempt per scope/clique or scope/slot count. Up to 120 s and 1,024 MiB including assignment audit and aggregate serialization. One preparation per scope is timed separately. Retain all 28 planned rows even on errors or late responses. A cold replay can check saved hashes and aggregate receipts, never replace a timing.",
+  "evidence_type": "public_simulation",
+  "N": null,
+  "K": null,
+  "hard_violations": null,
+  "pass_95": null
+}

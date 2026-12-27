@@ -1,5 +1,7 @@
 # What is lost by counting class clashes instead of people?
 
+[Read the complete paired results](RESULTS.md) · [Inspect the measurements](evidence.json) · [Check the gains and losses](paired.json)
+
 This experiment tests a deliberately narrow projection of [Cornell's de-identified 2019 enrollment archive](../provenance/cornell_enrollment/). The [registered design](protocol.json) retains all 118,314 enrollment links across levels. One abstract slot is assigned to each of 6,072 nodes. All 22,051 recorded people keep their exact combination of classes. A person's basket is clear in this model if its classes have distinct slots. A basket of three classes placed together hurts one person and creates three colliding pairs.
 
 **This is a simulation using public registration evidence.** The original times are unknown. Slots have neither dates nor room capacities. The data omit unsuccessful requests, drops before extraction, allowed alternatives, faculty, permissions, travel and meeting frequencies. In particular a slot count cannot be read as the number of periods in the [public weekly schedule](../provenance/cornell_clocks/). No record linkage between those two sources is attempted. All formal acceptance fields are null.

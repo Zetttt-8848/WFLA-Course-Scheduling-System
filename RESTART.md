@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · Cornell 全量历史登记时间冲突与 USC 院系，未完成
+
+上次已核专用分支 `0040953e7afdd46f6e5d0dbdb0da9b99ef3ec03b`。补入 72 条公开登记投影与 42 条目录观察，进度表 84,773 条。正式验收分母未核实，真实 K、硬违规和 pass_95 均为空。
+
+- [Cornell 72 项](university/ithaca/RESULTS.md)采用 `c0fb70833d0ed6b0e44ae1848139b1dd056ee65f` 实现。第一次取数在 SSL 层中断，尚未开始试验，保留同一启动目录重连。公开原档指纹 e6de6ac8…42c6。第二次完整取数已核实所有收据。试验摘要 `6a3bf271a023920068d37a7658d89b9583e6a9a4b87b1835567a8d1356bd0ed5`，配对摘要 `d901750ac8eaf8780f855a1e488df86c93e9bdeb5e5b302c777fda24927720ff`。离线检查 `python -m university.ithaca.release`，联网独立复核 `python -m university.ithaca.study replay --paired university/ithaca/paired.json`。无个人课单、成员链接或课程分配落盘。全部登记联合时段数区间 24–33，本科标记组 15–21。已登记缩小界限的 [28 个处理](university/ithaca/resolution.json)。未评估校级总需求和资源。
+- [USC 核对](university/catalogs/pathways/reach15/)保持目录初始 4,332 ID，有关联 4,323，具名 3,070，样表 1,416，年级 1,069，同表四年 611。已通过 `python -m university.catalogs.pathways.reach15.coverage --deep` 与 `python -m university.catalogs.pathways.reach15.ordinal --online`。三个学位共 26 期，23 相等、1 区间、2 相差一单位。手册对研究生课程 588 的本科许可尚未逐人核实。
+- [师资容量检验](university/coordination/faculty-cut-protocol.json)另行登记。下一步检查原有教师方案如何限制双事件恢复，并另测未使用既有课表提示的新排。已有四项新排登记和诊断脚本，分开保留时间预算和执行记录。
+
 ## 2026-12-27 · 首次在 20 秒内返回 5 万人单事件模拟修复，未完成
 
 专用分支上次已核 `c0fb70833d0ed6b0e44ae1848139b1dd056ee65f`。上次两个报告和原始合成压缩包通过未登录 HTTP 200 与内容检查。新增 8 条合成响应、41 条资料复核，共 84,659 条。三组共 13 项定向测试通过。所有正式验收均未知。

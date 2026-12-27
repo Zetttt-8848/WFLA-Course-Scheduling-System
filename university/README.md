@@ -324,3 +324,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [Eight paired synthetic disruptions](coordination/READONLY.md) separate prior preparation, a validated response, and a second unmodified check. The 50,000-person case took 133.41 seconds to prepare. After one incident, all 150 impacted students were restored in 16.846 seconds on the measured machine. With two simultaneous shocks, only 150 of 300 recovered. The pre-event work, timing conditions and the additional offline checks matter. See [the local command for a first timetable](coordination/PRIVATE-OFFERINGS.md).
 
 [Which schools publish usable enrollment records?](provenance/archive_screen/) This screen covers the target list, named sources, anonymous studies, cross-term duplication and limits on access. It has one reproducible set of actual registration links. The initial demand population remains unverified everywhere.
+
+### A gain for one student can be a new clash for another
+
+[At Cornell](ithaca/RESULTS.md), the observed registration links are real. The assignment of classes to equal slots is simulated. In one 20-slot test the count of people with a clash fell by 13, but the paired records show 123 gains and 110 losses. [The comparison](ithaca/paired.json) is public at the aggregate level only. The [next study](ithaca/resolution.json) will test tighter bounds without changing those observations.
+
+[USC Architecture](catalogs/pathways/reach15/) provides a 2026–27 plan totaling 128 units. [The adjacent degrees](catalogs/pathways/reach15/college.md) also reveal two one-unit differences. [A ten-minute change of class](catalogs/pathways/reach15/fall.md) illustrates why room locations and approvals matter even with a printed timetable.
