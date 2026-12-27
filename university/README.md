@@ -358,3 +358,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 [Compare the two Cornell projections](ithaca/BOUNDS.md). The joint graph fits in 31 abstract slots with a peak of 3,817 registrations. In another case the number of clashing class pairs fell by six and 216 more people had a conflict. [The next lower-bound check](ithaca/fractional.json) and [a separate repair design](ithaca/clusters.json) preserve both results.
 
 [USC's catalog links](catalogs/pathways/usc_arch_load/) produce different matches depending on the use of printed or linked course numbers. [The local assignment interface](coordination/LOCAL-ROUTING.md) separates approval-preserving supplementation from a new joint schedule. Existing closures and incomplete awards stay fixed in the first operation.
+
+### 人数如何对应到排课
+
+[MIT 历年本科人数、第二专业与合聘](provenance/mit_calendar/)区分同一人在专业表、师资表和课程需求中的出现次数。[Georgia Tech 秋季教学班核对](provenance/atlanta_oscar/)保留 405 个 CRN 和两种联选角色。直接核验与公开索引转录分列。跨表冲突、师资可用时间和原始请求均不以估计覆盖。

@@ -1,0 +1,218 @@
+{
+  "school_id": "mit.edu",
+  "reference": "MIT Registrar · historical undergraduate census and program numbers",
+  "extracted_utc": "2026-12-27",
+  "terms": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "roster_limits": "Published fall tabulations. Student requests, course eligibility, section rights and term-specific service faculty are unknown.",
+  "all": "https://registrar.mit.edu/stats-reports/enrollment-statistics-year/all",
+  "all_rows": {
+    "2017": [
+      4547,
+      6919,
+      11466
+    ],
+    "2018": [
+      4602,
+      6972,
+      11574
+    ],
+    "2019": [
+      4530,
+      6990,
+      11520
+    ],
+    "2020": [
+      4361,
+      6893,
+      11254
+    ],
+    "2021": [
+      4638,
+      7296,
+      11934
+    ],
+    "2022": [
+      4657,
+      7201,
+      11858
+    ],
+    "2023": [
+      4576,
+      7344,
+      11920
+    ],
+    "2024": [
+      4535,
+      7351,
+      11886
+    ],
+    "2025": [
+      4561,
+      7255,
+      11816
+    ],
+    "2026": [
+      4466,
+      6958,
+      11424
+    ]
+  },
+  "iso_url": "https://iso.mit.edu/about-iso/statistics/general-statistics-2019-2020/",
+  "iso_scope": "2019-20 Student Body Composition, table 1. Each row is international, US citizen, US permanent resident, total. Taken separately from enrollment statistics. Different scope or census timing remains unresolved.",
+  "iso_rows": {
+    "Undergraduate": [
+      458,
+      3890,
+      179,
+      4527
+    ],
+    "Graduate": [
+      2874,
+      3753,
+      224,
+      6851
+    ],
+    "Special UG": [
+      14,
+      0,
+      0,
+      14
+    ],
+    "Special G": [
+      42,
+      97,
+      6,
+      145
+    ],
+    "Exchange/Visiting": [
+      588,
+      1279,
+      15,
+      1882
+    ],
+    "Total": [
+      3976,
+      9019,
+      424,
+      13419
+    ]
+  },
+  "paper": {
+    "doi": "https://doi.org/10.1287/msom.2021.0996",
+    "file": "https://adelarue.github.io/files/course-scheduling.pdf",
+    "checked_utc": "2026-12-27",
+    "pdf_sha256": "b9a801bba1c76541ace4cd7bc7339dccb491b116936fdb9a6d843546d3b15af5",
+    "pdf_pages": 32,
+    "description": "Barnhart et al., Course Scheduling Under Sudden Scarcity, author manuscript, section 3.1 and Table 3. Scope and values below refer to this version.",
+    "method_pages": [
+      17,
+      18
+    ],
+    "results_page": 22,
+    "term_planning": {
+      "people": 4287,
+      "courses": 620,
+      "distinct_sets": 4054,
+      "academic_year": "2019-20",
+      "common_graduates": [
+        2019,
+        2020
+      ],
+      "min_take_pct": 10,
+      "mean_required_first": 6.57,
+      "mean_required_senior": 3.4,
+      "requested_by_students": null,
+      "original_demand_ids": null
+    },
+    "sloan": {
+      "people": 1455,
+      "courses": 114,
+      "distinct_sets": 763,
+      "enrollment": "Fall 2019",
+      "planning": "Fall 2020",
+      "classrooms": 26,
+      "faculty": 115,
+      "mean_classroom_capacity": 19.46,
+      "mean_courses": 5.33,
+      "undergrad_only_confirmed": null
+    },
+    "table3_fields": [
+      "terms",
+      "partition",
+      "on_campus_percent",
+      "off_campus_percent",
+      "unsatisfied_percent",
+      "reported_minutes",
+      "stated_gap_percent_or_null"
+    ],
+    "table3": [
+      [
+        2,
+        "flexible",
+        59,
+        35,
+        6,
+        42,
+        null
+      ],
+      [
+        2,
+        "major_year",
+        57,
+        37,
+        6,
+        69,
+        null
+      ],
+      [
+        2,
+        "year",
+        51,
+        43,
+        6,
+        0,
+        null
+      ],
+      [
+        3,
+        "flexible",
+        96,
+        3,
+        1,
+        720,
+        2.4
+      ],
+      [
+        3,
+        "major_year",
+        92,
+        6,
+        2,
+        720,
+        5.1
+      ],
+      [
+        3,
+        "year",
+        90,
+        8,
+        2,
+        2,
+        null
+      ]
+    ],
+    "unit": "Reported shares of student-course requirements in a term-planning model. Never count the on-campus percentage as the share of people awarded complete requirements."
+  },
+  "news_june": "https://news.mit.edu/2020/letter-decisions-fall-0617",
+  "news_july": "https://news.mit.edu/2020/plans-fall-2020-semester-0707",
+  "adopted_terms": 2,
+  "pass_95": null
+}

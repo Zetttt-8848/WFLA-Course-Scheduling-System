@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 注册口径、在读与合聘，未完成
+
+已核对远端 `7576711e42f91667f0889e4f21881a2ede88bb32` 和两平台测试。进度表新增 17 条真实局部观察，共 84,853 行。41 校 902 个正式单元仍欠完整原始需求与资源权限。
+
+- [MIT](university/provenance/mit_calendar/) 核验 21 张历史注册处表、年度汇总、8 版 MIT Facts 和研究手稿。2019 年 4,530 名本科生与 290 条第二专业登记分列。ISO 经公开索引读取，直接重取 403，2019–20 年相差 11 名本科生和 6 名研究生，口径原因待查。2021 与 2022 各有一条专业编码差异，两表均保留。复核 `python -m university.provenance.mit_calendar`。
+- [Georgia Tech](university/provenance/atlanta_oscar/) 两轮读取 82 页，41 门课程与 405 个班号。系表可解析联选中 106 个与 OSCAR 角色不同。复核 `python -m university.provenance.atlanta_oscar --out output/gt-class-review`。两地证据测试 18 项通过。
+- 固定事前恢复上界程序。12 个微例的 496 张表中有 16 张满配，通过 688 个事件后组合核对，4 项测试通过。个人保护条件另行登记，完整实验待测。下一步 `python -m university.coordination.advance_study --help`。
+
 ## 2026-12-27 · 全口径离线核对与个人损失，未完成
 
 上次核验远端 `c560e1c53c0bb405bc8a80ed8de7e80c8a19106a`。匿名访问 GitHub 首页、学校索引和 439,532 字节离线 HTML 均成功且下载与本地相同。微调后工作台 11 项通过。统一表 84,836 行，本轮 28 条历史登记时段仿真、1 条校方课时核对。正式 41 校 902 项均缺完整原始请求、可调资源和资格记录。

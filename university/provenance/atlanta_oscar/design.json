@@ -1,0 +1,35 @@
+{
+  "schema": "gt_math_oscar_v1",
+  "school_id": "gatech.edu",
+  "campus": "multiple",
+  "term": "2026-fall",
+  "term_code": "202608",
+  "recorded_utc": "2026-12-27 13:11:55 UTC",
+  "reference": "2fd3dcfb7aa181690e214675053dcabbb98af5486f52cbe6df22aa9690a23aef",
+  "scope": "All distinct MATH course numbers on the department Fall 2026 schedule that also occur in the undergraduate catalog. Preserve unmatched rows, course exceptions, retrieval failures, and non-Atlanta campuses. Exclude graduate-only catalog numbers from requests.",
+  "prior_look": "MATH 2551 and 1554 observed before the batch. The project also reviewed several individual syllabi and Honors guides. This evidence is for development only.",
+  "domain": "https://oscar.gatech.edu",
+  "source_path": "/bprod/bwckctlg.p_disp_listcrse",
+  "observed_links": [
+    "https://oscar.gatech.edu/bprod/bwckctlg.p_disp_listcrse?crse_in=2551&schd_in=%25&subj_in=MATH&term_in=202608",
+    "https://registrar.gatech.edu/academic-scheduling/schedule-of-classes",
+    "https://oscar.gatech.edu/",
+    "https://registration.banner.gatech.edu/StudentRegistrationSsb/ssb/term/termSelection?mode=search",
+    "https://math.gatech.edu/undergraduate/class-schedule-fall-2026",
+    "https://catalog.gatech.edu/courses-undergrad/math/"
+  ],
+  "authority": "The registrar points to the current Schedule of Classes in Banner. These public legacy pages are a comparison source. Their source snapshot times are unknown. Restrict to printed course metadata. No use of protected pages, student transactions, or historical instructor identities.",
+  "detail_probes": [
+    {
+      "ref": "86565",
+      "date_utc": "2026-12-27T13:09Z",
+      "http_status": 404
+    },
+    {
+      "ref": "89456",
+      "date_utc": "2026-12-27T13:11Z",
+      "http_status": 404
+    }
+  ],
+  "limit": "The linked details checked for these two examples were unavailable. No assumption about other sections or overall seat coverage. The collector never visits detail links."
+}
