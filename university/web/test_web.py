@@ -118,6 +118,17 @@ def test_registered_research_is_separate_from_real_school_confirmation(desk):
     assert sum(bool(s["choice"]) for s in d["sections"])==d["stats"]["open_count"]
     r=research()
     assert set(r["schools"])=={x["key"] for x in service.catalog()["schools"]}
+    assert r["schools"]["vanderbilt.edu"]["new_editions"]["future_only"]==1
+    assert r["schools"]["cmu.edu"]["new_editions"]["current_with_older_source"]==5
+    assert r["schools"]["usc.edu"]["new_editions"] is None
+    assert all(s["directory_version"].endswith("-v13") for s in r["schools"].values())
+    ai,=[p for p in r["schools"]["vanderbilt.edu"]["programs"] if p["name"]=="AI Design and Practice"]
+    assert ai["edition"]["scope"]=="future_only" and not any(ai["links"][1:])
+    cs,=[p for p in r["schools"]["gatech.edu"]["programs"] if p["name"]=="Computer Science (BS)"]
+    assert len(cs["urls"])==len(cs["source_titles"])==39 and sum(map(bool,cs["source_titles"]))==38
+    assert cs["source_titles"][0]==["Artificial Intelligence & Embedded Devices","Embedded Devices & Artificial Intelligence"]
+    assert "artificial-intelligence-embedded-devices" in cs["urls"][0]
+    assert "source_titles" not in ai
     ids=[v for v in r["schools"]["usc.edu"]["offerings"] if v["dataset"]=="usc-engineering"]
     assert len(ids)==1 and (ids[0]["records"],ids[0]["timed"],ids[0]["ug_timed"])==(1436,1236,819)
     assert r["edition"]=="campus" and ids[0]["coverage_role"]=="earlier"

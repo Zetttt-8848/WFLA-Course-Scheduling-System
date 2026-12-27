@@ -9,6 +9,7 @@ from ..campus.protocol import cohort,freeze,scenarios
 from ..campus.diagnostics import seat_cuts
 from ..campus.runner import read
 from ..directory import by_school
+from ..catalogs.model import read_rows
 from ..policies import level_audit
 
 SCALARS=("required","required_met","required_rate","primary_rate","alternative_rate","teachers_used",
@@ -133,6 +134,28 @@ def board(state):
     return d
 
 
+def _program_titles(school, programs):
+    """Label long source lists only at the same school, program identifier and public URL."""
+    folder=ROOT/"catalogs"/"pathways"/"branches"/"data"/school
+    if not folder.is_dir():
+        return programs
+    targets={(p["id"],url) for p in programs if len(p["urls"])>1 and "edition" not in p for url in p["urls"]}
+    names={}
+    for file in sorted(folder.glob("pages-*.jsonl")):
+        for page in read_rows(file):
+            source=page["source"]
+            labels=[source["label"]] if source.get("label") else [name for _,name in source.get("via",[])]
+            for pid in page["program_ids"]:
+                key=pid,page["url"]
+                if key in targets and labels:
+                    names[key]=list(dict.fromkeys(labels))
+    result=[]
+    for p in programs:
+        titles=[names.get((p["id"],url),[]) for url in p["urls"]]
+        result.append({**p,"source_titles":titles} if any(titles) else p)
+    return result
+
+
 @lru_cache(maxsize=1)
 def research():
     """Explanation only. Published experiments and simulations remain in separate fields."""
@@ -152,7 +175,9 @@ def research():
                    for s in sources if s["school_id"]==k)
         panel[k]=dict(info=school_info(k),headcount=ins[k],calendar=p["calendar"],
                       rules=p["rules"],calendar_gaps=p["gaps"],templates=len(p["templates"]),
-                    curriculum=curriculum[k]["counts"],programs=curriculum[k]["programs"],entry=curriculum[k]["entry"],
+                    curriculum=curriculum[k]["counts"],programs=_program_titles(k,curriculum[k]["programs"]),
+                    entry=curriculum[k]["entry"],
+                    directory_version=curriculum[k]["directory_version"],new_editions=curriculum[k].get("new_editions"),
                     bands=curriculum[k]["band"],offerings=list(offerings[k]["datasets"]),
                     reference=indices(offerings[k],("anchor_dataset","anchor_key_basis","anchor_ids",
                                       "anchor_ids_with_clock","comparable_sources","incomparable_sources",

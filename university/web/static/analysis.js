@@ -114,35 +114,83 @@ const runTable=series=>table(['场景','方法','K / N','硬违规','低覆盖�
     fmt(x.hard_violations),fmt(x.groups_below),mark(x.threshold_met,'达到','未达','未评估'),fmt(x.student_load_p95),
     fmt(x.instructor_load_p95),fmt(x.runtime_s,2)]))
 const programTags=['关联资料','具名课单','培养样表','年级课号','同表四年课号']
-function programList(programs){
-  return table(['专业与目录','目录单位',...programTags],programs.map(p=>[
-    link(p.page,p.name)+'<small>'+h(p.id)+'</small>',
-    join(p.units,' · '),...p.links.map(refs=>refs==null?'—':refs.length?
-      refs.map((n,i)=>link(p.urls[n],refs.length===1?'查看':'源 '+(i+1))).join(''):'未找到')
-  ]),'没有符合条件的目录记录','limit-table program-rows')
+function programSources(p,query){
+  if(!p.urls.length){
+    return p.edition?.reason?`<span class="source-gap">归属待核</span><small>${h(p.edition.reason)}</small>`:
+      p.links[0]===null?'本项尚未核验':'本轮未找到资料'
+  }
+  const list=p.edition?.references.map(ref=>p.urls.indexOf(ref.url))??p.urls.map((_,i)=>i)
+  const match=n=>p.source_titles?.[n].find(s=>s.toLocaleLowerCase().includes(query))
+  if(query&&p.source_titles)list.sort((a,b)=>Number(Boolean(match(b)))-Number(Boolean(match(a))))
+  const source=n=>{
+    const url=p.urls[n]
+    const ref=p.edition?.references.find(x=>x.url===url)
+    const term=ref?.period==='future'?'最早 2027 秋':ref?.edition
+    const name=ref?ref.label+' · '+term:match(n)||p.source_titles?.[n][0]||
+      (p.urls.length>1?'资料 '+(n+1)+' · ':'')+url.split('/')[2]
+    const supported=programTags.slice(1).filter((_,i)=>p.links[i+1]?.includes(n))
+    const label=supported.length?supported.join(' · '):
+      ref?.period==='future'?'尚未开放入学，仅计项目资料':
+      p.links.slice(1).every(x=>x==null)?'已关联项目，其余四项未核':'仅关联项目资料'
+    return `<div class="program-ref">${link(url,name)}<span>${h(label)}</span></div>`
+  }
+  return list.slice(0,2).map(source).join('')+(list.length>2?
+    `<details class="program-more"><summary>另有 ${list.length-2} 份资料</summary>${list.slice(2).map(source).join('')}</details>`:'')
+}
+function programList(programs,query=''){
+  return table(['招生项目与目录单位','校方来源与支持范围'],programs.map(p=>{
+    const units=p.units.length?`<span>${join(p.units,' · ')}</span>`:''
+    const status={historical_only:'仅旧版',future_only:'未来项目'}[p.edition?.scope]
+    return [`<div class="program-name">${link(p.page,p.name)}${status?badge(status,'amber'):''}</div>${units}
+      <small class="program-id">${h(p.id)}</small>`,programSources(p,query)]
+  }),'没有符合条件的目录记录。可清空关键词或切换筛选条件。','limit-table program-rows')
 }
 export function filterPrograms(){
   const $=id=>document.getElementById(id)
   const query=$('program-query').value.toLocaleLowerCase().trim()
   const condition=$('program-filter').value
+  const period=$('program-period')?.value||'all'
   const programs=view.research.schools[view.school].programs
   const matches=programs.filter(p=>{
+    if(period==='added'&&!p.edition?.references.length)return false
+    if(!['all','added'].includes(period)&&p.edition?.scope!==period)return false
     if(condition==='absent'&&p.links[0]?.length!==0)return false
     if(condition==='partial'&&!(p.links[0]?.length&&p.links[2]?.length===0))return false
     if(condition==='uncertain'&&!p.links.includes(null))return false
     if(/^\d$/.test(condition)&&!p.links[+condition]?.length)return false
-    return [p.id,p.name,p.code,p.degree,p.campus,...p.units].join(' ').toLocaleLowerCase().includes(query)
+    const editions=p.edition?.references.flatMap(r=>[r.label,r.edition])??[]
+    return [p.id,p.name,p.code,p.degree,p.campus,...p.units,...editions,...(p.source_titles?.flat()??[])]
+      .join(' ').toLocaleLowerCase().includes(query)
   })
   $('program-count').textContent=fmt(matches.length)+' / '+fmt(programs.length)
-  $('program-table').innerHTML=programList(matches)
+  $('program-table').innerHTML=programList(matches,query)
+}
+function programPeriods(info){
+  if(!info)return ''
+  const choices={all:'全部目录记录',added:'本版新增 · '+info.added,current:'含 2026–27 依据 · '+info.current,
+    historical_only:'仅旧版 · '+info.historical_only}
+  if(info.future_only)choices.future_only='未来项目 · '+info.future_only
+  if(info.excluded)choices.excluded='归属待核 · '+info.excluded
+  return `<select id="program-period" aria-label="筛选新增资料的适用年份" aria-controls="program-table">${options(choices,'all')}</select>`
+}
+function programAdditions(info){
+  if(!info)return ''
+  const caution=info.future_only?'其中未来项目仅计项目资料，最早 2027 秋入学。':
+    '当版项目中有 '+info.current_with_older_source+' 项还保留旧版专业要求，按同一项目计数。'
+  return `<div class="program-update"><strong>本版新增 ${info.added} 项关联</strong>
+    <span>2026–27 有依据 <b>${info.current}</b></span><span>仅旧版 <b>${info.historical_only}</b></span>
+    ${info.future_only?`<span>未来项目 <b>${info.future_only}</b></span>`:''}
+    <p>年份统计仅涵盖本次新增。${caution}</p></div>`
 }
 function directory(p){
-  const choices={all:'全部证据状态',absent:'未关联资料',partial:'有关联但未找到样表',uncertain:'有未核项',
-    ...Object.fromEntries(programTags.map((s,i)=>[i,'有'+s]))}
-  return `<details id="programs"><summary>检索 ${fmt(p.programs.length)} 条目录记录与来源</summary>
-    <p class="sub">不同届别的培养依据可对应同一目录 ID。保留原始学位名称。未找到仅指本轮检索无结果，横线表示该项尚未核验。</p>
-    <div class="program-controls"><input id="program-query" type="search" aria-label="检索专业或院系" placeholder="输入官方名称、院系或 ID">
-    <select id="program-filter" aria-label="筛选培养证据">${options(choices,'all')}</select>
+  const choices={all:'全部证据状态',absent:'未关联资料',partial:'有关联但未找到样表',uncertain:'有未核项'}
+  const metrics=programTags.map((tag,n)=>option(n,'有'+tag,'all')).join('')
+  return `${programAdditions(p.new_editions)}
+    <details id="programs"><summary>检索 ${fmt(p.programs.length)} 条目录记录与来源</summary>
+    <p class="sub" id="program-help">点击项目名查看招生目录。每个来源下只列它能支持的证据。未找到仅指本轮检索无结果。未标年份的资料请参照原文。</p>
+    <div class="program-controls"><input id="program-query" type="search" aria-label="检索专业、院系或方向" aria-controls="program-table" placeholder="专业、院系、方向或 ID">
+    <select id="program-filter" aria-label="筛选培养证据" aria-controls="program-table">${options(choices,'all')}${metrics}</select>
+    ${programPeriods(p.new_editions)}
     <output id="program-count" aria-live="polite">${fmt(p.programs.length)} / ${fmt(p.programs.length)}</output></div>
     <div id="program-table">${programList(p.programs)}</div></details>`
 }
@@ -288,7 +336,7 @@ export function research(){
     </section>
     ${enrollment(p.entry)}
     <section class="card stack">
-      ${colHead('专业与培养路径',badge(h(cat.term)))}
+      ${colHead('专业与培养路径',badge(h('目录 '+p.directory_version.split('-').at(-1)+(cat.term?' · '+cat.term:''))))}
       <p>${h(cat.scope)}</p>
       <div class="tiles">${kv('原目录总数',fmt(cat.official_total))}${kv('目录记录数',fmt(cat.verified_programs))}
         ${kv('培养依据关联',fmt(sums.evidence))}${kv('含四年课号',fmt(sums.sample_with_four_year_codes))}</div>

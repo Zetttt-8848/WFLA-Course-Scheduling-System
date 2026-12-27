@@ -206,13 +206,47 @@ th .link,td .link{line-height:1.55;font-size:13px}
 .research-head select{max-width:330px}
 .research-head h1{font-size:25px}
 .evidence .card{gap:15px}
+.program-update{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding:12px 16px;
+  border-left:3px solid var(--teal);background:#f1f8f5;color:var(--sea);font-size:13px}
+.program-update>span{white-space:nowrap}
+.program-update b{font-size:16px;margin-left:4px}
+.program-update>p{color:#476361;flex-basis:100%;line-height:1.6}
+#programs{container-type:inline-size}
 .program-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:13px 0}
-.program-controls input{flex:1 1 220px;min-width:130px}
-.program-controls output{font-variant-numeric:tabular-nums;color:#526b72;font-size:13px}
-.program-rows td:first-child{min-width:205px;max-width:340px}
-.program-rows td:nth-child(2){white-space:normal;min-width:155px;max-width:270px}
-.program-rows small{display:block;font-size:11px;font-family:monospace;overflow-wrap:anywhere;opacity:.77}
-.program-rows td a+a{margin-left:9px}
+.program-controls input{flex:1 1 175px;min-width:0}
+.program-controls select{max-width:100%;min-width:0}
+.program-controls output{font-variant-numeric:tabular-nums;color:#526b72;font-size:13px;white-space:nowrap}
+.program-rows{scroll-padding-block:52px 18px}
+.program-rows table{table-layout:fixed}
+.program-rows th:first-child{width:42%}
+.program-rows td,.program-rows td:first-child{vertical-align:top;min-width:0;max-width:none;white-space:normal;
+  overflow-wrap:anywhere;line-height:1.6;padding:14px}
+.program-rows .link{display:inline-block;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.program-rows .link:focus-visible{outline-offset:1px}
+.program-ref>.link{margin-bottom:5px}
+.program-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
+.program-name .link{font-size:14px;color:var(--deep)}
+.program-name+span,.program-ref>span,.program-rows small{display:block;color:#49656d;font-size:12px}
+.program-rows .program-id{margin-top:3px;overflow-wrap:anywhere;font:11px/1.4 Consolas,monospace}
+.program-ref+.program-ref{margin-top:9px}
+.program-more,.program-more[open]{padding:0;border:none;border-radius:0;margin-top:6px}
+.program-more summary{padding:6px 0;font-size:13px;color:var(--sea)}
+.source-gap{font-weight:600;color:var(--amber)}
+@container (max-width:630px){
+  .program-controls{gap:8px}
+  .program-controls :is(input,select){flex:1 1 180px;width:100%;min-height:42px}
+  .program-controls input{flex-basis:100%}
+  .program-controls output{margin-left:auto}
+  .program-rows{scroll-padding-block:10px}
+  .program-rows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .program-rows :is(table,tbody,tr){display:block;width:100%}
+  .program-rows tr+tr{border-top:1px solid var(--rule)}
+  .program-rows td,.program-rows td:first-child{display:block;width:100%;padding:12px 12px 0;border-bottom:none}
+  .program-rows td:last-child{padding:8px 12px 13px}
+  .program-more summary{min-height:42px;padding:10px 0}
+  .program-rows .link{padding-block:4px;line-height:1.6}
+  .program-ref+.program-ref{margin-top:6px}
+}
 .band-chart{display:grid;gap:9px}
 .band-chart>div{display:grid;grid-template-columns:54px 1fr 70px;gap:11px;align-items:center;font-variant-numeric:tabular-nums;font-size:13px}
 .band-chart b{text-align:right;font-weight:560}

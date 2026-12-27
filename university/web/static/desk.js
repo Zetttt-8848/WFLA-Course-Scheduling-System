@@ -271,7 +271,7 @@ document.addEventListener('input',event=>{
 })
 document.addEventListener('change',event=>{
   const el=event.target,k=el.id
-  if(k==='program-filter')return filterPrograms()
+  if(k==='program-filter'||k==='program-period')return filterPrograms()
   if(k==='lookup-role')return filterPeople()
   if(k==='upload-file')return forms.fileState()
   if(k==='kind'||k==='key'||k==='case')return forms.dataset(k)

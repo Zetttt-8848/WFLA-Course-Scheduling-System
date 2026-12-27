@@ -5,6 +5,80 @@ const {mkdir,readFile}=require('node:fs/promises')
 const {join}=require('node:path')
 const assert=require('node:assert/strict')
 
+async function checkProgramLedger(p,output){
+  const choose=async school=>{
+    await p.selectOption('#school',school)
+    await p.locator('#programs>summary').press('Enter')
+    await p.locator('#program-query').waitFor({state:'visible'})
+  }
+  const count=async n=>assert.equal(await p.locator('#program-table tbody tr').count(),n)
+  const fits=async()=>{
+    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&
+      [...document.querySelectorAll('#programs,#program-table,.program-rows,.program-ref,.program-controls')]
+        .every(x=>!x.clientWidth||x.scrollWidth<=x.clientWidth+1)),'Program results overflow')
+  }
+  await choose('cmu.edu')
+  await p.selectOption('#program-period','added')
+  await count(12)
+  await p.fill('#program-query','Chinese')
+  await count(1)
+  assert.match(await p.innerText('#program-table'),/2026-27/)
+  assert.match(await p.innerText('#program-table'),/2024-03-11/)
+  assert.equal(await p.locator('.program-ref').count(),2)
+  await p.locator('#programs').scrollIntoViewIfNeeded()
+  await p.screenshot({path:join(output,'directory-cmu.png')})
+  await p.fill('#program-query','')
+  await p.selectOption('#program-period','excluded')
+  await count(5)
+  assert.equal(await p.locator('.source-gap').count(),5)
+  await choose('vanderbilt.edu')
+  await p.selectOption('#program-period','historical_only')
+  await count(8)
+  await p.selectOption('#program-period','current')
+  await count(6)
+  await p.selectOption('#program-filter','4')
+  await count(1)
+  assert.match(await p.innerText('#program-table'),/Blair-to-Peabody/)
+  await p.selectOption('#program-period','future_only')
+  await count(0)
+  await p.selectOption('#program-filter','all')
+  await count(1)
+  assert.match(await p.innerText('#program-table'),/最早 2027 秋/)
+  await p.setViewportSize({width:390,height:844})
+  await p.locator('#programs').scrollIntoViewIfNeeded()
+  await fits()
+  await p.screenshot({path:join(output,'directory-future.png')})
+  await choose('gatech.edu')
+  assert.equal(await p.locator('#program-period').count(),0)
+  await p.fill('#program-query','Systems and Architecture & Theory')
+  await count(1)
+  assert.match(await p.locator('.program-ref a').first().innerText(),/Systems and Architecture & Theory/)
+  await p.fill('#program-query','Computer Science (BS)')
+  assert.match(await p.locator('.program-ref a').first().innerText(),/Artificial Intelligence & Embedded Devices/)
+  const row=p.locator('#program-table tr').filter({hasText:'另有 37 份资料'})
+  const more=row.locator('.program-more>summary')
+  for(const width of [320,390,768,1280]){
+    await p.setViewportSize({width,height:844})
+    assert.equal(await row.locator('.program-ref:visible').count(),2)
+    await more.focus()
+    await p.keyboard.press('Enter')
+    assert.equal(await row.locator('.program-ref:visible').count(),39)
+    await fits()
+    await p.keyboard.press('Tab')
+    assert(await row.locator('.program-more a').first().evaluate(x=>document.activeElement===x))
+    if(width===320){
+      await p.screenshot({path:join(output,'directory-links.png')})
+      for(let i=1;i<37;i++)await p.keyboard.press('Tab')
+      assert(await row.locator('.program-more a').last().evaluate(x=>document.activeElement===x))
+    }
+    await more.focus()
+    await p.keyboard.press('Space')
+    assert.equal(await row.locator('.program-ref:visible').count(),2)
+    await fits()
+  }
+  await p.setViewportSize({width:1440,height:965})
+}
+
 async function main(){
   const port=Number(process.argv[2]||5058)
   assert(Number.isInteger(port)&&port>0&&port<65536)
@@ -228,7 +302,7 @@ async function main(){
     await p.selectOption('#school','usc.edu')
       assert.match(await text('#offering-evidence'),/9,630/)
       assert.match(await text('#offering-evidence'),/4,578/)
-      await p.locator('#programs summary').click()
+      await p.locator('#programs>summary').click()
       await p.fill('#program-query','computer science')
       await p.selectOption('#program-filter','4')
       assert(await p.locator('#program-table tbody tr').count()>0)
@@ -239,6 +313,7 @@ async function main(){
       await p.fill('#program-query','no-such-degree-12345')
       assert.equal(await p.locator('#program-table tbody tr').count(),0)
       assert.match(await text('#program-count'),/^0 /)
+      await checkProgramLedger(p,output)
       await p.selectOption('#school','jhu.edu')
       assert.match(await text('#band-profile'),/2022/)
     await p.selectOption('#school','rice.edu')
@@ -531,10 +606,10 @@ async function main(){
           await p.locator('#ec-base').click()
         }
           if(zone==='research'){
-            await p.locator('#programs summary').click()
+            await p.locator('#programs>summary').click()
             await p.fill('#program-query','computer')
             assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),'Program lookup overflows')
-            await p.locator('#programs summary').click()
+            await p.locator('#programs>summary').click()
           }
         if(width===390)await snap('mobile-'+zone)
       }

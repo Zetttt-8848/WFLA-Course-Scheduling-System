@@ -90,7 +90,22 @@ python -m university.web.verify output/research/web/bundle.zip
 
 示例可用相同的 38 + 164 人切换到转场 15 分钟。固定室、可换室、各增 1 席、各增 2 席分别为 0、36、37、38 名目标学生获配。每个已归档方案与自己的前序方案计算变化。换室联排对照公开时刻的原方案，休息保护对照同一预算的换室联排。跨预算差额不能当成保护所有原完整者的应急对照。
 
-院校证据下新增「本科入学身份」。校方 CDS B1 以全日制、非全日制分栏，分列四类学生、公布小计和缺项。展开可见统计期、来源链接及对照差异。与 IPEDS 统计期分别标注，不把首次入学、其他一年级或全体人数当作排课分母。专业明细从[第十二版汇总](../catalogs/pathways/reach12/README.md)逐项重建。
+院校证据下的「本科入学身份」按校方 CDS B1 的全日制、非全日制分栏，分列四类学生、公布小计和缺项。展开可见统计期、来源链接及对照差异。与 IPEDS 统计期分别标注，不把首次入学、其他一年级或全体人数当作排课分母。
+
+### 专业目录与适用学年
+
+工作台默认使用[第十三版目录](../catalogs/pathways/reach13/README.md)。4,332 个项目 ID 中，4,217 个有相关来源，1,409 个有培养样表。英文离线展示页保留[第十二版](../catalogs/pathways/reach12/README.md)的 4,190 个已关联 ID。两个版本沿用同一目录分母。以上数值均不能表示学校真实的排课结果。
+
+选 CMU 或 Vanderbilt，展开「检索目录记录与来源」，按项目名、单位或年份搜索。本期新增的 27 项中，17 项有 2026–27 依据、9 项只有旧版、1 项最早到 2027 秋才可入学。年份筛选仅适用于[本次新增及单独核查的项目](../catalogs/pathways/reach13/evidence.md)。选择「含 2026–27 依据」仍会保留同一项目的历史来源，方便对照。CMU 的「归属待核」另列五项未确认的对应关系。每份资料只显示一次，超出两份的来源可用回车或空格展开，再用 Tab 逐项访问。
+
+方向检索仅使用[分支目录](../catalogs/pathways/branches/)里能按院校、项目 ID 与 URL 一起核对的标签。同一方向的别名也可搜索。以 Georgia Tech 的 Computer Science (BS) 为例，39 份来源中有 38 个可核标签。检索 `Systems and Architecture & Theory` 会把对应资料移到首位，仍按一个招生项目计数。
+
+在仓库根目录可分别导出两个版本的工作簿和 JSONL。新版「新增年版」表列出 32 条项目与来源配对和 5 项待核原因。旧版保留原有字段和工作表。
+
+```console
+python -m university.directory --version current --out output/research/directory-current
+python -m university.directory --version previous --out output/research/directory-previous
+```
 
 ## Berkeley 撤班复盘
 
@@ -106,6 +121,6 @@ python -m university.web.verify output/research/web/bundle.zip
 
 ### 检索公开课表仿真
 
-本期院校证据读取[第十二版目录](../catalogs/pathways/reach12/README.md)。浏览器先取 `/api/research?view=summary`，保留全部学校的真实待核场景、来源、目录和版本统计。每次只向本机读取所选院校的一页公开仿真。选择运行版本和结果后，可以按学期、场景、班号或运行名称检索。每页最多 25 条。仍需原有本机工作区校验。切换学校后，上一页即使迟到也不能替换当前结果。
+浏览器先取 `/api/research?view=summary`，保留全部学校的真实待核场景、来源、目录和版本统计。每次只向本机读取所选院校的一页公开仿真。选择运行版本和结果后，可以按学期、场景、班号或运行名称检索。每页最多 25 条。仍需原有本机工作区校验。切换学校后，上一页即使迟到也不能替换当前结果。
 
 「样本线」只报告行内整数 K/N 与硬违规记录。无有效分母、无有效解或欠缺违规数的行保留空值。受损组的恢复和整个样本分别显示。选择 Berkeley，搜索 M1500，选 berkeley-economics-v3-load_guard 和「已证无法保留全部原获配者」，可以核对两种时段方案均须失去至少 21 个原获配名额。证明来自[时段结果](../berkeley/retime_results.json)。未找到解且没有这种上界的行不进入此筛选。

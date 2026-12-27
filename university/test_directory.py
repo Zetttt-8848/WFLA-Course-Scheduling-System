@@ -70,3 +70,45 @@ def test_entry_groups_are_not_assumed_to_be_class_years_or_rounded():
         check({**j, "all": [1389, 3, *j["all"][2:]]})
     with pytest.raises(ValueError, match="population mismatch"):
         check({**b, "totals": [b["totals"][0] - 1, b["totals"][1]]})
+
+
+def test_new_edition_table_deduplicates_ids_and_keeps_legacy_export_unchanged():
+    import pytest
+    from .directory import previous
+    data=by_school()
+    archived=by_school("previous")
+    assert set(data)==set(archived)
+    assert [sum(s["counts"][m] or 0 for s in archived.values()) for m in METRICS]==[4190,2991,1398,1051,602]
+    assert {k for k in data if data[k]["counts"]!=archived[k]["counts"]}=={"cmu.edu","vanderbilt.edu"}
+    legacy=sheets(archived)
+    assert legacy["阅读说明"][1][1]==previous.VERSION and "新增年版" not in legacy
+    assert not any("edition" in p for school in archived.values() for p in school["programs"])
+    report=sheets(data)["新增年版"]
+    rows=[dict(zip(report[0],row,strict=True)) for row in report[1:]]
+    linked=[r for r in rows if r["校方网址"]]
+    assert len(linked)==32 and len({r["专业 ID"] for r in linked})==27
+    assert len(rows)-len(linked)==5 and all(r["保留原因"] for r in rows if not r["校方网址"])
+    assert {r["材料角色"] for r in linked if r["招生项目"]=="Chinese Studies"}=={"旧版专业","专业方向"}
+    ai,=[r for r in linked if r["招生项目"]=="AI Design and Practice"]
+    assert ai["材料学年或日期"]=="最早 2027 秋" and ai["关联资料"] and not ai["具名课单"]
+    with pytest.raises(ValueError,match="Unknown directory release"):
+        by_school("missing")
+    with pytest.raises(ValueError,match="Mixed or unknown"):
+        sheets({**data,"cmu.edu":archived["cmu.edu"]})
+
+
+def test_new_edition_links_match_metric_and_year_for_all_new_projects():
+    data=by_school()
+    for key,expected in (("cmu.edu",(11,1,0,5)),("vanderbilt.edu",(6,8,1,0))):
+        info=data[key]["new_editions"]
+        assert tuple(info[k] for k in ("current","historical_only","future_only","excluded"))==expected
+        for program in data[key]["programs"]:
+            if "edition" not in program:
+                continue
+            note=program["edition"]
+            if note["scope"]=="excluded":
+                assert note["reason"] and not program["urls"]
+                continue
+            for m,refs in zip(METRICS,program["links"],strict=True):
+                assert {program["urls"][i] for i in refs}=={s["url"] for s in note["references"] if m in s["metrics"]}
+            assert all(r["period"]=="current" or "sample" not in r["metrics"] for r in note["references"])
