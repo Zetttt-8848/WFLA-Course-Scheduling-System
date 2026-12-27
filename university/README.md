@@ -390,3 +390,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 改变初始排课能否避免事故损失
 
 [教师负荷和班次数量上界](coordination/FACULTY-CUTS.md)连接到[四种规模下所有合格的事前排法](coordination/ADVANCE.md)。合成双事故在保护未受影响者的前提下，哪怕改变初始排课，受损组恢复率也至多 75%。原始登记名单的实际恢复仍按同一批人单独报告。
+
+### 没有既有排班提示时，谁能拿到整份课表
+
+[41 套校历合成回归](coordination/CALENDAR-ROUTING.md)逐校列出实际获配者、换人情况与未达标群体。Illinois 案例中，128 人单独安排均可行，联合安排后只有 72 人完整获配。[五校研讨课资料](provenance/seminar_demand/)解释如何区分第一志愿、多人多次申请和实际拒绝。

@@ -1,0 +1,100 @@
+{
+  "schema": "seminar_demand_audit_v1",
+  "checked": "2026-12-27",
+  "cases": {
+    "princeton.edu": {
+      "term": "Spring 2016",
+      "course": "FRS 138",
+      "sources": {
+        "department": "https://princetonstudiesfood.princeton.edu/about-us/princeton-studies-food-timeline/",
+        "course": "https://princetonstudiesfood.princeton.edu/2016/01/30/science-society-dinner-an-interdisciplinary-exploration-of-plate-and-community/",
+        "visit": "https://paw.princeton.edu/article/recipe-freshman-seminar-chef-professor-and-kitchen"
+      },
+      "first_choice_applications": 98,
+      "slots": 15,
+      "explicit_turnaways": 83,
+      "application_share_pct_gt": 20,
+      "observed_session_attendees": 15,
+      "teams": 5,
+      "per_team": 3,
+      "weeks": 12
+    },
+    "harvard.edu": {
+      "term": "Fall 2010",
+      "course": "First-year economics seminar",
+      "sources": {
+        "gazette": "https://news.harvard.edu/gazette/story/2010/11/a-program-of-exploration/"
+      },
+      "applications": 200,
+      "slots": 16,
+      "multiple_seminars_permitted": true
+    },
+    "northwestern.edu": {
+      "term": "Fall 2024",
+      "course": "MatSci 195",
+      "sources": {
+        "engineering": "https://www.mccormick.northwestern.edu/news/articles/2024/12/hands-on-course-prepares-first-year-students-to-tackle-global-energy-challenges/"
+      },
+      "students_signed_up": 50,
+      "slots": 25
+    },
+    "stanford.edu": {
+      "term": "Undated guidance",
+      "course": "Writing 2 IntroSem and PWR2",
+      "sources": {
+        "seminars": "https://introsems.stanford.edu/students/status-released-what-does-yours-mean",
+        "writing": "https://pwr.stanford.edu/enroll/submit-pwr-section-preferences",
+        "faq": "https://pwr.stanford.edu/enroll/pwr-enrollment-faqs"
+      },
+      "ranked_sections_required": 7,
+      "oversubscribed_seminars_approx": "one third"
+    },
+    "cmu.edu": {
+      "term": "2013 incoming cohort",
+      "course": "Dietrich first-year seminar assignment",
+      "sources": {
+        "project": "https://www.math.cmu.edu/~af1p/Teaching/OR2/Projects/P42/C.pdf",
+        "index": "https://www.math.cmu.edu/users/af1p/Teaching/OR/OR2/Projects.html"
+      },
+      "report_term": "Fall 2014",
+      "source_pages": [2, 4, 5, 6],
+      "students": 308,
+      "seminars": 22,
+      "per_seminar": 16,
+      "requested_first": 1,
+      "requested_tied_alternates": 3,
+      "no_preference": 19,
+      "models": {
+        "exact": {
+          "first": 207,
+          "second": 82,
+          "later": 0,
+          "no_preference": 19,
+          "stated_first_or_second_pct": "93.8",
+          "occupancy": {
+            "0": 2,
+            "5": 1,
+            "15": 1,
+            "16": 18
+          }
+        },
+        "approximate": {
+          "first": 151,
+          "second": 132,
+          "later": 5,
+          "no_preference": 19,
+          "stated_first_or_second_pct": "91.9",
+          "occupancy": {
+            "2": 1,
+            "5": 1,
+            "7": 1,
+            "13": 1,
+            "14": 1,
+            "15": 1,
+            "16": 15
+          }
+        }
+      }
+    }
+  }
+}

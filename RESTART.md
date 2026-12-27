@@ -2,6 +2,13 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 41 套校历无提示重排、5 校研讨课志愿证据，未完成
+
+远端已核 `7b2adec49dcc7abb82b19aa4ec25474f4117c1eb`。新增 41 组合成常态结果及 5 条局部资料，统一表 85,297 行。真实全校 41 校 × 22 项仍缺完整需求与资源。
+
+- [校历逐校记录](university/coordination/CALENDAR-ROUTING.md) 保留 29 个开发与 12 个已观察迁移案例，顺序打乱、无原配班提示，合成学生及资源均不变。41 组均进入联合求解，40 组全获配，Illinois 72/128，23 组中 11 组低于 95%，最低 0/32。相对只优化完整人数的同 K 解，38 人受益且 38 人受损。复核 `python -m university.coordination.calendar_routing_study verify`，另冻结失败诊断代码和体验试验协议。
+- [研讨课](university/provenance/seminar_demand/) 仅 Princeton 报告明确未获该课席位 83 人。Harvard 与 Northwestern 的申请差额不推断为实际拒绝人数。Stanford 写作选项互斥，CMU 2013 年旧数据保留全部 308 人及报告内部差异。复核 `python -m unittest university.provenance.seminar_demand.test_review`。本批相关 17 项本机通过。
+
 ## 2026-12-27 · 事前改变排法能否保护受损者，未完成
 
 远端已核 `11ee6583afc0120318c65f9fc7b2c5c3d20fa262`。两个研究各 8 个合成必要条件，已独立冷复算，统一表 85,251 行。上界行的 K、recovered、pass_95 均留空。41 校正式数据仍缺。
