@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .coordination import faculty_cut_progress, advance_progress
 from .policies.michigan_winter import progress as umich_winter
 from .provenance.illinois_finals import review as illinois_exams
 from .coordination import duty_envelope_progress
@@ -560,7 +561,8 @@ def records():
                    connected_offerings_study, duty_expansion_progress, illinois_assessments,
                    calendar_windows,
                    duty_envelope_progress, ross_bba,
-                   umich_winter, illinois_exams):
+                   umich_winter, illinois_exams,
+                   faculty_cut_progress, advance_progress):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

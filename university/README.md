@@ -386,3 +386,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 先查冲突来自哪一天
 
 [Michigan 冬季清单](policies/michigan_winter/) 中，EECS 280 实验和 MATH 115 讲座分属不同工作日，主考时间却可能重合。[Illinois 秋季课表](provenance/illinois_finals/) 展示另一种情况，改考后原有的周四课程仍然撞时。两份记录分列已知时间、未确认信息和假设选择。
+
+### 改变初始排课能否避免事故损失
+
+[教师负荷和班次数量上界](coordination/FACULTY-CUTS.md)连接到[四种规模下所有合格的事前排法](coordination/ADVANCE.md)。合成双事故在保护未受影响者的前提下，哪怕改变初始排课，受损组恢复率也至多 75%。原始登记名单的实际恢复仍按同一批人单独报告。

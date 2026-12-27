@@ -2,6 +2,13 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 事前改变排法能否保护受损者，未完成
+
+远端已核 `11ee6583afc0120318c65f9fc7b2c5c3d20fa262`。两个研究各 8 个合成必要条件，已独立冷复算，统一表 85,251 行。上界行的 K、recovered、pass_95 均留空。41 校正式数据仍缺。
+
+- [教学能力上界](university/coordination/FACULTY-CUTS.md) 从合格教师和负荷限制推导必须取消的班次下限，不把放松问题中的匹配视作课表。复核 `python -m university.coordination.faculty_cut_study verify`。
+- [事前排法](university/coordination/ADVANCE.md) 800、4,000、10,000、50,000 人四档双事故下，保持同样资源、事前全员获配、未受影响者不丢课，至少 150 人无法完整获配，受影响集合最多 600 人，故恢复率最多 75%。原课表固定组的 150/300 仍单独保留。单事故上界为 100%，仅表示未排除。复核 `python -m university.coordination.advance_study verify`。
+
 ## 2026-12-27 · 两校平时与期末冲突、41 校时段试验冻结，未完成
 
 远端已核 `47bbed62b93690f7f0fef2a7632480ff103ffab6`。新增两行局部公开证据，统一表 85,235 行。41 校 902 项正式验收均未取得完整输入。
