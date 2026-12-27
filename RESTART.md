@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 保留 Linux 失败并隔离有内存指标的测试
+
+远端 [第 116 次检查](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/runs/52097359255) 的 Linux 任务中，一例得到 K=95、改 1 个班但综合条件为假。日志没有资源明细，未证实唯一原因。独立进程重做原例峰值约 101.6 MiB，95 人恢复且守时。相同方案的受控元数据试验显示 768 MiB 可过本地线，768.0001 MiB 不可过。峰值包含进程内前序作业。现以全新进程执行同一组断言并补超限负例、资源日志。运行 `python -m pytest -q university/trials/test_cuts.py` 本地 3 项通过。原判定函数、时间和内存限制不变。待检查修复后两个远端任务的完整结果。
+
+## 2026-12-27 · 历史拒绝、只读校验与体验登记，未完成
+
+已核验 e94cddfe44f481495d40102771cf89cfbd383171。运行 `python -m university.provenance.berkeley_demand` 可复核两学期派生量。原 PDF 的两种解析逐项一致，独立重跑 PyMuPDF 也与归档一致。执行 `python -m pytest -q university/provenance/berkeley_demand university/coordination/test_readonly.py`，两组件合计 11 项通过。未重新发布原表。2024 秋 172 行、2025 春 104 行仅反映被选择课程，拒绝计数不能直接相加作为独立学生。进度表增加 2 条局部核查。只读索引已对 408 个小例和 22 项有效或损坏案例比对，观察者仍须对每个计时结果独立冷回放。读取 `python -m university.coordination.readonly_study --help`，等先前 16 项在线对照全部完成再实测。体验权重方案单独登记在 `university/coordination/welfare-protocol.json`。
+
 ## 2026-12-27 · 独立封存与再校验，尚未取得正式输入
 
 前一提交 5ef4ee9be5f2ece8d2bd81ddc68e53b135e45fee 已核对。安装 `python -m pip install -r requirements-dev.txt`，运行 `python -m pytest -q university/confirmation`，23 项通过。小型集成例完成 71 个动作并跨进程复核。预选的 22 个必测项中 7 个达到演练条件、6 个未满足恢复要求、9 个低于全体阈值。极端恢复另列，演练正式值全为空。运行 `python -m university.confirmation matrix` 与进度表 41 校共 902 个未验证单元一致。没有受信的实际输入、授权台账、审批和全量留出集，不能据此验收。下一条命令为 `python -m university.confirmation demo --full --out output/confirmation/exercise-100-v1`，随后在不同进程运行 `python -m university.confirmation check-demo output/confirmation/exercise-100-v1`。保留全部成败记录与初始教学安排，不重跑挑选。
