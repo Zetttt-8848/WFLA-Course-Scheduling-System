@@ -330,3 +330,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [At Cornell](ithaca/RESULTS.md), the observed registration links are real. The assignment of classes to equal slots is simulated. In one 20-slot test the count of people with a clash fell by 13, but the paired records show 123 gains and 110 losses. [The comparison](ithaca/paired.json) is public at the aggregate level only. The [next study](ithaca/resolution.json) will test tighter bounds without changing those observations.
 
 [USC Architecture](catalogs/pathways/reach15/) provides a 2026–27 plan totaling 128 units. [The adjacent degrees](catalogs/pathways/reach15/college.md) also reveal two one-unit differences. [A ten-minute change of class](catalogs/pathways/reach15/fall.md) illustrates why room locations and approvals matter even with a printed timetable.
+
+### Building without a suggested timetable
+
+[Four fresh starts](coordination/NEW-OFFERINGS.md) remove suggested teaching locations, instructors and meeting times but keep every approved option, hard lock, request and resource. The first three cases reached complete assignment. The 50,000-person case returned UNKNOWN, including a full joint fallback. [The next comparison](coordination/connected-offerings-protocol.json) tests decomposition under the same limits and [a separate check](coordination/physical-changes-protocol.json) will count physical differences for people.
+
+[Search for a smaller palette of class slots](ithaca/RESOLUTION.md) explains a follow-up on recorded enrollments, its independent checks and why an unresolved local conflict does not by itself prove a resource shortage.

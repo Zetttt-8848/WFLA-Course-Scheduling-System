@@ -2,6 +2,13 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 无提示三档成功与 50,000 人 UNKNOWN，未完成
+
+沿用独立分支。上次核实远端 `da0137909faa4b5727bc7437d8c98044eae68b98`，未登录打开两个研究页及 206,982 字节的登记模拟汇总报告，内容相符。上轮定向测试 28 项通过。进度表本轮增加 4 条合成记录，至 84,777 条。正式目标仍未知。
+
+- [无提示首次排课](university/coordination/NEW-OFFERINGS.md)保留同一请求、强制锁定、资格、资源、日期和联选。800、4,000、10,000 人全部首选满足，两份输入审查一致。50,000 人首提案 23,250 个候选，20 秒内 UNKNOWN，原联合回退在总预算内仍为 UNKNOWN。保留此前以现有教学时间表为提示的成功记录与本轮失败。已另行登记资源连通分量和物理差异对照，不把班次选项 ID 变化当作个人实际周表变化。下一条核对命令 `python -m university.coordination.new_offerings_study verify`。
+- [Cornell 第二轮](university/ithaca/RESOLUTION.md)已实现固定时段下的团证据、联动重排与峰值均衡。微例含 1 到 5 个点的全部 1,099 个标号无向图。按登记运行 `python -m university.ithaca.resolve run --out output/dec27/ithaca-2`，中断后必须使用相同目录。网络取数验证 SHA，完整登记簿及指派仅在内存使用。
+
 ## 2026-12-27 · Cornell 全量历史登记时间冲突与 USC 院系，未完成
 
 上次已核专用分支 `0040953e7afdd46f6e5d0dbdb0da9b99ef3ec03b`。补入 72 条公开登记投影与 42 条目录观察，进度表 84,773 条。正式验收分母未核实，真实 K、硬违规和 pass_95 均为空。
