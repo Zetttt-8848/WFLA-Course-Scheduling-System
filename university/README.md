@@ -294,3 +294,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [为什么有 41 校](provenance/rank_audit/README.md)按学校核对国别综合排名、并列与边界。[历史搬迁](provenance/relocations/README.md)把实际班次迁移与恢复人数分开。[MIT 候补分母](provenance/mit_pilot/README.md)和 [Berkeley 分班限制](provenance/berkeley_linkage/README.md)列出公开数字能够支持的范围。[100 人演练](confirmation/EXERCISE.md)逐项对照 71 份虚构安排，含 14 个获配人数不足的必测场景和 5 个变动超限场景。
 
 [各校实际停课与恢复公告](provenance/disruptions/README.md)收录 15 校 17 起事件，分开记录影响单位、计划及事后确认。与逐间换房公告合计覆盖 16 校。[Brown 教室及授课时段](provenance/brown_blocks/README.md)按 Fall 2026 规则复核原有 42 个本科及本研混合班次，匹配由 31 个增至 40 个。仍缺课程申请、实际授课人员、教室使用权与逐生恢复资料。
+
+[25 校教学连续性资料](provenance/continuity/README.md)增补 28 条校方记录，含教学模式、转轨、特殊访学生接纳、准备情况及范围说明。与前两次复核合并后，41 校均有背景材料。分学院的开课数、参与人数及受访人数彼此分开，不能计算学生恢复率。

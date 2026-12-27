@@ -2,6 +2,14 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 41 校课堂中断与教学连续性范围，未完成
+
+沿用独立分支 `codex/top40-undergrad-scheduling`。上一远端 `bb0a54198e9466708f7eb8129df199e62977a306` 已核对一致。公开背景材料现覆盖 41 校，真实全校验收仍无法验证。
+
+- [新增 25 校](university/provenance/continuity/README.md)共 34 个来源、28 条记录、90 项观测，含两条仅能说明统计范围。UVA 有 4,273 堂课转线上，JHU 是两个学院 1,428 门本科课的基数，不能互换统计口径或据此计算恢复比例。
+- 已运行 `python -B -S -m unittest university.provenance.continuity.test_review`，6 项通过。`python -B -S -m university.provenance.continuity --out output/dec27/qa123/continuity` 逐字比对报告。总账通过模块增量核对至 84,450 行，SHA-256 `6733eeca977d39ba40177433aeac2a65bab724d627117f2ad9bdecd701e9964f`，本批新增均为 reference_only。
+- 继续用 `python -m university.progress --check` 全量核对。待完成 41 校合表、Illinois 案例的离线审计、原预算恢复上界和新增课程对照。
+
 ## 2026-12-27 · 课堂中断证据与 Brown 时段复核，未完成
 
 分支 `codex/top40-undergrad-scheduling`，上一已核远端 `c4d708f112e0e596278791efa6f278820ab8a434`，该提交 Windows 与 Linux 检查均通过。继续沿用 41 校 902 个正式单元的空值，未得到校方全校脱敏请求与可授课、可订房记录。

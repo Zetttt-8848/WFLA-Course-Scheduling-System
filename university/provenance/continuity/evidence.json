@@ -1,0 +1,1124 @@
+{
+  "schema": "continuity-signals-v1",
+  "checked": "2026-12-27",
+  "cases": {
+    "mit": {
+      "school_id": "mit.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "Institute classes and initial large-lecture plan",
+      "limits": "The first large-class subset preceded a broader restart. Class counts and residence changes use different populations.",
+      "sources": [
+        {
+          "url": "https://eaps.mit.edu/news-impact/the-suddenly-remote-semester/",
+          "edition": "2020-06-18",
+          "locator": "Academic planning and March 30 return"
+        },
+        {
+          "url": "https://openlearning.mit.edu/news/virtual-town-hall-mit-leadership-updates-community-covid-19-responses",
+          "edition": "2020-04-09",
+          "locator": "Student life briefing"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "initial_priority",
+          "value": 21,
+          "unit": "classes",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "size_cutoff",
+          "value": 150,
+          "unit": "students per class",
+          "measure": "minimum",
+          "source": 0
+        },
+        {
+          "field": "scope_for_online_delivery",
+          "value": 1251,
+          "unit": "classes",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "online_restart",
+          "value": "2020-03-30",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "undergraduates_moved_out",
+          "value": 4000,
+          "unit": "undergraduates",
+          "measure": "about",
+          "source": 1
+        }
+      ]
+    },
+    "princeton": {
+      "school_id": "princeton.edu",
+      "term": "2005-fall",
+      "kind": "visitors",
+      "scope": "Princeton visiting students after Katrina",
+      "limits": "The President’s account describes the Labor Day decision. The earlier published campus account describes arrivals. Neither establishes a single matched cohort.",
+      "sources": [
+        {
+          "url": "https://www.princeton.edu/~paw/archive_new/PAW05-06/04-1102/prezpage.html",
+          "edition": "2005-11-02",
+          "locator": "President’s page on Labor Day admissions"
+        },
+        {
+          "url": "https://www.princeton.edu/~paw/archive_new/PAW05-06/02-1005/notebook.html",
+          "edition": "2005-10-05",
+          "locator": "Visiting students and class selection"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "visiting_inquiries",
+          "value": 200,
+          "unit": "inquiries",
+          "measure": "above",
+          "source": 0
+        },
+        {
+          "field": "weekend_admitted",
+          "value": 23,
+          "unit": "visiting undergraduates",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "welcomed",
+          "value": 25,
+          "unit": "visiting undergraduates",
+          "measure": "reported",
+          "source": 1
+        },
+        {
+          "field": "term_start",
+          "value": "2005-09-15",
+          "unit": "date",
+          "measure": "scheduled",
+          "source": 0
+        }
+      ]
+    },
+    "yale": {
+      "school_id": "yale.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "Yale College departure and scheduled restart",
+      "limits": "The resident count is a snapshot. Training consultations include instructors outside the College. Delivery had yet to restart at the report date.",
+      "sources": [
+        {
+          "url": "https://news.yale.edu/2020/03/16/yale-adjusts-covid-19-marshals-resources-meet-needs",
+          "edition": "2020-03-16",
+          "locator": "Students still resident and scheduled online start"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "online_decision",
+          "value": "2020-03-14",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "planned_restart",
+          "value": "2020-03-23",
+          "unit": "date",
+          "measure": "scheduled",
+          "source": 0
+        },
+        {
+          "field": "college_still_on_campus",
+          "value": 200,
+          "unit": "Yale College students",
+          "measure": "about",
+          "source": 0
+        },
+        {
+          "field": "sought_teaching_support",
+          "value": 600,
+          "unit": "faculty and instructors",
+          "measure": "about",
+          "source": 0
+        }
+      ]
+    },
+    "stanford": {
+      "school_id": "stanford.edu",
+      "term": "2020-winter",
+      "kind": "transition",
+      "scope": "Winter quarter change and support for teaching",
+      "limits": "The spring quarter subsequently moved online. The office hours measure support duration. No restored schedule count was given.",
+      "sources": [
+        {
+          "url": "https://pandemiced.stanford.edu/overview/introduction",
+          "edition": "pandemic report",
+          "locator": "Opening timeline and Teach Anywhere launch"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "decision",
+          "value": "2020-03-06",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "faculty_rework_start",
+          "value": "2020-03-07",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "faculty_rework_end",
+          "value": "2020-03-08",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "teaching_support_window",
+          "value": 4,
+          "unit": "weeks",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "penn": {
+      "school_id": "upenn.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "Wharton School course moves in March",
+      "limits": "School totals include multiple academic levels. There is no one-instructor-per-course assignment rule.",
+      "sources": [
+        {
+          "url": "https://www.wharton.upenn.edu/story/lessons-learned-from-pivoting-in-the-face-of-the-pandemic/",
+          "edition": "2020-10-20",
+          "locator": "Opening account of remote delivery at Wharton"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "moved_online",
+          "value": 625,
+          "unit": "courses",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "teaching_staff",
+          "value": 250,
+          "unit": "professors",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "hopkins": {
+      "school_id": "jhu.edu",
+      "term": "2020-spring",
+      "kind": "scope",
+      "scope": "Whiting and Krieger undergraduate courses",
+      "limits": "The two-school inventory includes independent study, internships and research. The library did not count completed transitions for each course.",
+      "sources": [
+        {
+          "url": "https://hub.jhu.edu/2020/03/31/library-digitization-for-remote-instruction/",
+          "edition": "2020-03-31",
+          "locator": "Opening scope of the digitization effort"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "spring_inventory",
+          "value": 1428,
+          "unit": "undergraduate courses",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "northwestern": {
+      "school_id": "northwestern.edu",
+      "term": "2019-winter",
+      "kind": "closure",
+      "scope": "Evanston and Chicago campus closure during extreme cold",
+      "limits": "Reopening covers campus operations. The notice does not enumerate replacement meetings. Times are local, with the Tuesday date resolved from the Monday bulletin.",
+      "sources": [
+        {
+          "url": "https://news.northwestern.edu/stories/2019/01/northwestern-to-close-campus-due-to-weather",
+          "edition": "2019-01-28",
+          "locator": "Tuesday evening through Thursday noon cancellation"
+        },
+        {
+          "url": "https://news.northwestern.edu/stories/2019/01/expanded-campus-transportation-during-cold",
+          "edition": "2019-01-31",
+          "locator": "Noon reopening and shuttle support"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "closure_start",
+          "value": "2019-01-29T20:00",
+          "unit": "local time",
+          "measure": "scheduled",
+          "source": 0
+        },
+        {
+          "field": "closure_end",
+          "value": "2019-01-31T12:00",
+          "unit": "local time",
+          "measure": "scheduled",
+          "source": 0
+        },
+        {
+          "field": "reopened",
+          "value": "2019-01-31T12:00",
+          "unit": "local time",
+          "measure": "reported",
+          "source": 1
+        }
+      ]
+    },
+    "chicago": {
+      "school_id": "uchicago.edu",
+      "term": "2005-fall",
+      "kind": "visitors",
+      "scope": "College visitors at the start of autumn quarter after Katrina",
+      "limits": "The College planned headroom for nondegree visitors. The broader total includes graduate programs. No individual credit equivalencies or timetable completeness were published.",
+      "sources": [
+        {
+          "url": "https://magazine.uchicago.edu/0602/chicagojournal/katrina.shtml",
+          "edition": "archive issue 0602",
+          "locator": "College enrollment by late September and total student visitors"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "decision",
+          "value": "2005-09-16",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "prepared_for",
+          "value": 50,
+          "unit": "College visitors",
+          "measure": "planned",
+          "source": 0
+        },
+        {
+          "field": "college_enrolled",
+          "value": 19,
+          "unit": "College visitors",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "all_hosted",
+          "value": 39,
+          "unit": "visiting students across programs",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "columbia": {
+      "school_id": "columbia.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "March scheduling work for online instruction",
+      "limits": "The headline describes online classes. The account describes centralized Zoom preparation. Neither identifies unique CRNs, actual sessions held or undergraduate registrations.",
+      "sources": [
+        {
+          "url": "https://news.provost.columbia.edu/news/teaching-learning-innovation",
+          "edition": "2021-06-28",
+          "locator": "Headline and account of scheduling guidance"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "headline_scope",
+          "value": 9622,
+          "unit": "Zoom classes",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "dartmouth": {
+      "school_id": "dartmouth.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "Campus class offerings including graduate and professional schools",
+      "limits": "The provost supplied a personal count in an automated transcript. No exact original denominator or rounding convention is given. Arts and sciences is a subset, with no undergraduate-only split.",
+      "sources": [
+        {
+          "url": "https://home.dartmouth.edu/news/community-conversations/may-6-2020-community-conversations-transcript",
+          "edition": "2020-05-06",
+          "locator": "Opening statement on spring classes scheduled and offered"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "offered",
+          "value": 884,
+          "unit": "classes",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "offered_in_arts_sciences",
+          "value": 674,
+          "unit": "classes",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "offered_as_planned",
+          "value": 94,
+          "unit": "percent of scheduled classes",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "transition_window",
+          "value": 2,
+          "unit": "weeks",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "cornell_visitors": {
+      "school_id": "cornell.edu",
+      "term": "2005-fall",
+      "kind": "visitors",
+      "scope": "Ithaca registration activity after Katrina",
+      "limits": "The initial queue, issued IDs and later described group have different bases and include multiple academic levels. They cannot be subtracted to estimate losses.",
+      "sources": [
+        {
+          "url": "https://news.cornell.edu/stories/2005/09/more-200-tulane-students-arrive-campus",
+          "edition": "2005-09-06",
+          "locator": "Morning arrival account and Tuesday ID update"
+        },
+        {
+          "url": "https://news.cornell.edu/stories/2005/09/tulane-xavier-students-settle-learn-ropes-cornell",
+          "edition": "2005-09-13",
+          "locator": "Tulane arrivals and initial classes"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "arrival_day",
+          "value": "2005-09-06",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "initial_queue",
+          "value": 200,
+          "unit": "visiting students",
+          "measure": "above",
+          "source": 0
+        },
+        {
+          "field": "ids_issued",
+          "value": 150,
+          "unit": "visiting students",
+          "measure": "above",
+          "source": 0
+        },
+        {
+          "field": "later_account_of_onboarding",
+          "value": 140,
+          "unit": "visiting students",
+          "measure": "reported",
+          "source": 1
+        }
+      ]
+    },
+    "vanderbilt": {
+      "school_id": "vanderbilt.edu",
+      "term": "2005-fall",
+      "kind": "visitors",
+      "scope": "Nashville visiting students after Katrina",
+      "limits": "The approximate registration count spans all levels. Undergraduate admission does not resolve which courses those students received.",
+      "sources": [
+        {
+          "url": "https://news.vanderbilt.edu/2005/09/09/vanderbilt-continues-to-respond-to-victims-of-hurricane-katrina-59255/",
+          "edition": "2005-09-09",
+          "locator": "Start of classes and visiting student enrollment"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "local_term_started",
+          "value": "2005-08-24",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "admitted_as_visitors",
+          "value": 82,
+          "unit": "undergraduates",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "registered_all_levels",
+          "value": 100,
+          "unit": "visiting students",
+          "measure": "about",
+          "source": 0
+        }
+      ]
+    },
+    "washu_spring": {
+      "school_id": "wustl.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "McKelvey Engineering spring course preparation",
+      "limits": "The preparation team includes staff. A course prepared for remote delivery may still face student access problems. The campus key wustl.edu maps to the school’s washu.edu site.",
+      "sources": [
+        {
+          "url": "https://engineering.washu.edu/news/magazine/2021-spring/virtual-beomes-reality.html",
+          "edition": "spring 2021 issue",
+          "locator": "Opening account of March 11 notice and extended break"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "notice",
+          "value": "2020-03-11",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "prepared_for_remote_delivery",
+          "value": 203,
+          "unit": "unique courses",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "preparing_team",
+          "value": 239,
+          "unit": "instructors and staff",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "break_duration",
+          "value": 2,
+          "unit": "weeks",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "washu_fall": {
+      "school_id": "wustl.edu",
+      "term": "2020-fall",
+      "kind": "delivery",
+      "scope": "McKelvey Engineering fall delivery modes",
+      "limits": "Hybrid courses offered online and in-room choices. This school-level breakdown does not separate degree levels or attendance.",
+      "sources": [
+        {
+          "url": "https://engineering.washu.edu/news/magazine/2021-spring/virtual-beomes-reality.html",
+          "edition": "spring 2021 issue",
+          "locator": "Fall 2020 mode totals beneath the engineering graphic"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "total",
+          "value": 254,
+          "unit": "courses",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "classroom",
+          "value": 7,
+          "unit": "courses",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "hybrid",
+          "value": 102,
+          "unit": "courses",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "remote_only",
+          "value": 145,
+          "unit": "courses",
+          "measure": "subset",
+          "source": 0
+        }
+      ]
+    },
+    "washu_followup": {
+      "school_id": "wustl.edu",
+      "term": "2021-spring",
+      "kind": "delivery",
+      "scope": "McKelvey Engineering spring delivery modes and reported participation",
+      "limits": "Course modes cover all levels. Student shares refer to undergraduates. Standalone online and online hybrid categories remain separate. Individual enrollment combinations are unknown.",
+      "sources": [
+        {
+          "url": "https://engineering.washu.edu/news/magazine/2021-spring/virtual-beomes-reality.html",
+          "edition": "spring 2021 issue",
+          "locator": "Spring 2021 graphic and adjacent mode totals"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "total",
+          "value": 271,
+          "unit": "courses",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "classroom",
+          "value": 8,
+          "unit": "courses",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "hybrid",
+          "value": 105,
+          "unit": "courses",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "remote_only",
+          "value": 155,
+          "unit": "courses",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "online_hybrid",
+          "value": 1,
+          "unit": "courses",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "online",
+          "value": 2,
+          "unit": "courses",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "in_person_option",
+          "value": 52,
+          "unit": "percent of undergraduate courses",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "one_or_more_in_person",
+          "value": 77,
+          "unit": "percent of undergraduate students",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "exclusively_remote",
+          "value": 23,
+          "unit": "percent of undergraduate students",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "notre_dame": {
+      "school_id": "nd.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "University remote transition recalled one year later",
+      "limits": "The university-wide count does not separate levels. Repatriated students and staff are excluded here because their count has a different basis.",
+      "sources": [
+        {
+          "url": "https://provost.nd.edu/assets/423356/fullsize/st._patrick_s_day_message_17mar2021.pdf",
+          "edition": "2021-03-17",
+          "locator": "Page 1 retrospective on the emergency move"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "moved_online",
+          "value": 2700,
+          "unit": "unique courses",
+          "measure": "above",
+          "source": 0
+        },
+        {
+          "field": "transition_window",
+          "value": 2,
+          "unit": "weeks",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "emory": {
+      "school_id": "emory.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "Emory College teaching transition and students served",
+      "limits": "The count describes the undergraduate population for whom instruction had to change. The college identified time zone and connection barriers to live attendance.",
+      "sources": [
+        {
+          "url": "https://news.emory.edu/stories/2020/04/all-hands-deck-transitioning-emory-college-remote-teaching",
+          "edition": "2020-04-07",
+          "locator": "Announcement, faculty support and student constraints"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "notice",
+          "value": "2020-03-11",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "planned_restart",
+          "value": "2020-03-23",
+          "unit": "date",
+          "measure": "scheduled",
+          "source": 0
+        },
+        {
+          "field": "instructional_scope",
+          "value": 6000,
+          "unit": "undergraduates",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "faculty_involved",
+          "value": 500,
+          "unit": "faculty members",
+          "measure": "above",
+          "source": 0
+        }
+      ]
+    },
+    "virginia": {
+      "school_id": "virginia.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "University-wide transition described at the April town hall",
+      "limits": "The teaching center gives a separate rounded description for March using courses as its unit. The two statements lack a common published course-to-class crosswalk.",
+      "sources": [
+        {
+          "url": "https://archive.news.virginia.edu/content/key-takeaways-and-full-video-thursdays-virtual-town-hall/",
+          "edition": "2020-04-02",
+          "locator": "Town hall summary of all spring classes"
+        },
+        {
+          "url": "https://cte.virginia.edu/news/ending-a-stressful-spring-semester-with-a-thank-you-note",
+          "edition": "2020-06-01",
+          "locator": "Center for Teaching Excellence on March move"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "all_spring_classes_moved",
+          "value": 4273,
+          "unit": "classes",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "march_move",
+          "value": 4200,
+          "unit": "courses",
+          "measure": "above",
+          "source": 1
+        }
+      ]
+    },
+    "chapel_hill": {
+      "school_id": "unc.edu",
+      "term": "2020-fall",
+      "kind": "scope",
+      "scope": "UNC System statement about Chapel Hill and fall student residence",
+      "limits": "The system confirmed a change specific to Chapel Hill. A faculty association recap quotes the chancellor on residence. These do not identify a teaching restart, affected classes or an undergraduate count.",
+      "sources": [
+        {
+          "url": "https://www.northcarolina.edu/news/unc-system-president-issues-statement-on-fall-semester/",
+          "edition": "2020-08-17",
+          "locator": "UNC System statement on the institution covered"
+        },
+        {
+          "url": "https://uncrfpa.web.unc.edu/wp-content/uploads/sites/5536/2021/10/Feb-2021-newsletter.pdf",
+          "edition": "February 2021",
+          "locator": "Faculty Council recap of December 4 remarks"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "system_notice",
+          "value": "2020-08-17",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "residence_report",
+          "value": "2020-12-04",
+          "unit": "date",
+          "measure": "reported",
+          "source": 1
+        },
+        {
+          "field": "lived_on_campus",
+          "value": 1500,
+          "unit": "students",
+          "measure": "reported",
+          "source": 1
+        },
+        {
+          "field": "lived_off_campus",
+          "value": 10000,
+          "unit": "students",
+          "measure": "about",
+          "source": 1
+        }
+      ]
+    },
+    "usc": {
+      "school_id": "usc.edu",
+      "term": "2020-spring",
+      "kind": "readiness",
+      "scope": "University online delivery readiness before the planned launch",
+      "limits": "The letter distinguishes preparation from launch and describes time zone, connection and study-space constraints. It provides no verified attendance count.",
+      "sources": [
+        {
+          "url": "https://coronavirus.usc.edu/online-teaching-and-asynchronous-education-2/",
+          "edition": "2020-03-22",
+          "locator": "Provost letter, updated May 1, on launch the following day"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "prepared",
+          "value": 6000,
+          "unit": "courses",
+          "measure": "above",
+          "source": 0
+        },
+        {
+          "field": "planned_launch",
+          "value": "2020-03-23",
+          "unit": "date",
+          "measure": "scheduled",
+          "source": 0
+        },
+        {
+          "field": "preparation_window",
+          "value": 2,
+          "unit": "weeks",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "georgia_tech": {
+      "school_id": "gatech.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "Institute announcement as all spring courses resumed online",
+      "limits": "The source specifies a restart date and calls for flexible teaching practices. It does not give course or attendance counts.",
+      "sources": [
+        {
+          "url": "https://news.gatech.edu/news/2020/03/30/maintaining-connection-and-community-classes-resume",
+          "edition": "2020-03-30",
+          "locator": "Opening of the provost’s resumption message"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "online_restart",
+          "value": "2020-03-30",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "san_diego": {
+      "school_id": "ucsd.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "Spring quarter course redesign at UC San Diego",
+      "limits": "The redesign count includes courses at unspecified levels. Its relationship to the complete offered inventory is unknown.",
+      "sources": [
+        {
+          "url": "https://today.ucsd.edu/story/uc-san-diego-faculty-unite-to-master-remote-instruction",
+          "edition": "2020-05-28",
+          "locator": "Spring quarter redesign count from academic affairs"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "redesigned",
+          "value": 1000,
+          "unit": "courses",
+          "measure": "above",
+          "source": 0
+        }
+      ]
+    },
+    "new_york": {
+      "school_id": "nyu.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "New York campus directive preserved by NYU Archives",
+      "limits": "The finding aid also discusses overseas programs. No combined global figures enter this record. The directive alone cannot establish actual attendance.",
+      "sources": [
+        {
+          "url": "https://findingaids.library.nyu.edu/archives/mc_353/",
+          "edition": "archive MC 353",
+          "locator": "Historical note on the New York building closures"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "remote_instruction_directive",
+          "value": "2020-03-11",
+          "unit": "date",
+          "measure": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "tufts": {
+      "school_id": "tufts.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "One medicinal chemistry course during the late-March transition",
+      "limits": "The junior and senior count is combined. The course also served graduate students, who are excluded from the reported undergraduate count. The wider transition supplies no matched denominator.",
+      "sources": [
+        {
+          "url": "https://now.tufts.edu/2020/05/12/when-pandemic-struck-class-struck-back",
+          "edition": "2020-05-12",
+          "locator": "Course composition and lecture format"
+        },
+        {
+          "url": "https://now.tufts.edu/2021/01/12/2020-all-hands-were-board-tufts-responding-pandemic",
+          "edition": "2021-01-12",
+          "locator": "Spring move to remote teaching in the year-end review"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "course_scope",
+          "value": 26,
+          "unit": "juniors and seniors",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "online_frequency",
+          "value": 2,
+          "unit": "lectures per week",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "spring_transition",
+          "value": "2020-03",
+          "unit": "month",
+          "measure": "reported",
+          "source": 1
+        }
+      ]
+    },
+    "bu_spring": {
+      "school_id": "bu.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "College of Arts and Sciences remote conversion in March",
+      "limits": "Sections may include multiple components of the same course. The college aggregate provides no roster linkage or campus total.",
+      "sources": [
+        {
+          "url": "https://www.bu.edu/cas/about/annual-report/2019-20/enhancing-undergraduate-education/",
+          "edition": "2019–20 annual report",
+          "locator": "Quick transition to remote learning"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "moved_online",
+          "value": 3149,
+          "unit": "course sections",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "transition_window",
+          "value": 7,
+          "unit": "days",
+          "measure": "below",
+          "source": 0
+        }
+      ]
+    },
+    "bu_survey": {
+      "school_id": "bu.edu",
+      "term": "2020-fall",
+      "kind": "survey",
+      "scope": "Fall Learn from Anywhere surveys at Boston University",
+      "limits": "The student items measure attendance and opportunity separately. Item-level denominators and their joint table are unavailable here. Teaching respondents include multiple roles. The summary notes travel time and fatigue.",
+      "sources": [
+        {
+          "url": "https://www.bu.edu/provost/2020/12/09/surveys-of-student-and-faculty-experience-with-learn-from-anywhere/",
+          "edition": "2020-12-09",
+          "locator": "Undergraduate and faculty survey summaries"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "student_completions",
+          "value": 5204,
+          "unit": "undergraduate survey respondents",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "synchronous_remote_attendance",
+          "value": 94,
+          "unit": "percent of undergraduate respondents",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "in_person_option",
+          "value": 53,
+          "unit": "percent of undergraduate respondents",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "faculty_survey_invited",
+          "value": 5445,
+          "unit": "teaching and support staff",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "faculty_survey_complete",
+          "value": 1063,
+          "unit": "teaching and support staff",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "teaching_currently",
+          "value": 940,
+          "unit": "instructor respondents",
+          "measure": "subset",
+          "source": 0
+        },
+        {
+          "field": "teaching_hybrid",
+          "value": 612,
+          "unit": "instructor respondents",
+          "measure": "subset",
+          "source": 0
+        }
+      ]
+    },
+    "irvine": {
+      "school_id": "uci.edu",
+      "term": "2020-spring",
+      "kind": "transition",
+      "scope": "UC Irvine spring quarter remote start and residence adjustment",
+      "limits": "The percentage describes only the most heavily used communal dormitories. It cannot support a campus departure or course recovery statistic.",
+      "sources": [
+        {
+          "url": "https://www.chancellor.uci.edu/communications/campus/2020/200330-message-to-campus.php",
+          "edition": "2020-03-30",
+          "locator": "Chancellor’s account of course adaptation and residents"
+        },
+        {
+          "url": "https://specialreports.news.uci.edu/uci-during-covid/chapter-4.php",
+          "edition": "special report",
+          "locator": "Chapter 4, spring quarter start date"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "spring_quarter_start",
+          "value": "2020-03-30",
+          "unit": "date",
+          "measure": "reported",
+          "source": 1
+        },
+        {
+          "field": "departures",
+          "value": 85,
+          "unit": "percent of residents in selected dorms",
+          "measure": "nearly",
+          "source": 0
+        }
+      ]
+    },
+    "urbana": {
+      "school_id": "illinois.edu",
+      "term": "2005-fall",
+      "kind": "visitors",
+      "scope": "Urbana campus visiting students after Katrina",
+      "limits": "The undergraduate figure applies to Urbana only. A separate total spans three campuses and all levels. They cannot be used as a pair for evaluating one campus.",
+      "sources": [
+        {
+          "url": "https://news.illinois.edu/ui-community-steps-up-to-help-hurricane-katrina-victims/",
+          "edition": "2005-09-15",
+          "locator": "Urbana enrollment within the Illinois three-campus response"
+        }
+      ],
+      "metrics": [
+        {
+          "field": "enrolled_urbana",
+          "value": 47,
+          "unit": "visiting undergraduates",
+          "measure": "reported",
+          "source": 0
+        },
+        {
+          "field": "enrolled_systemwide",
+          "value": 150,
+          "unit": "visiting students across three campuses",
+          "measure": "above",
+          "source": 0
+        }
+      ]
+    }
+  }
+}
