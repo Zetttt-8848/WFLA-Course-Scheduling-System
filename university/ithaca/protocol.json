@@ -1,0 +1,40 @@
+{
+  "id": "ithaca-baskets-1",
+  "registered_utc": "2026-12-27 12:03:52 UTC",
+  "use": "Development only. The data summary and article counts were known in advance. Do not combine estimates with administrative acceptance, use these as a holdout, or impute missing people or times.",
+  "data": {
+    "source": "https://doi.org/10.17605/OSF.IO/GPJBY",
+    "validate": "Pinned, publicly available, de-identified Fall 2019 file with 118314 distinct enrollment incidences. No transcript, membership list or assignment will be saved or published. Recompute from the pinned source and release aggregates and deterministic digests only.",
+    "definition": "All 22051 registered students and 6072 teaching nodes in the file. Report the level 0 bracket with 14811 people and 4209 teaching nodes separately. This bracket includes pre-baccalaureate continuing education. Realized registrations omit unmet and withdrawn requests. Each course node keeps every enrollment and every occurrence counts once."
+  },
+  "questions": [
+    "With one common abstract time slot per node, how many slots suffice to avoid all recorded enrollment conflicts? How many are demonstrably necessary?",
+    "At each smaller fixed budget, how often do people with many classes still have a clash? Does minimizing weighted overlaps protect the same people as minimizing the number with an incomplete basket?",
+    "What changes if a model ignores people from other levels? Measure these conflicts over the kept roster, without treating that ablation as campus service."
+  ],
+  "scopes": {
+    "joint": "Every class and all enrolled people. Most important scope. Keep the common undergraduate and graduate nodes indivisible.",
+    "bracket": "Diagnostic ablation. Freeze all people in bracket 0 and all their courses. Count a conflict for a person if and only if two or more of their enrolled classes occupy a common slot. Do not award campus-wide credit."
+  },
+  "assumptions": "A node receives one slot out of equal mutually exclusive times. Each slot could host many concurrent classes. Different nodes may meet together if nobody registered for both. No simulation of unobserved faculty, classrooms, teaching patterns, prerequisites, travel, enrollment limits, original choices or permissions. A class is never discarded. A clean basket in this projection is only an absence of a modeled clash.",
+  "unlimited": "Give upper witnesses by greedy assignment in source order, largest degree first, smallest-last, and dynamic saturation degree. Count distinct slots, student conflicts, weighted pair collisions and the busiest slot. Compute a verified lower bound from real cliques with degree-based and enrollment-based seed orders. A lower and upper match is required for an optimum claim. Recheck class count, edge coverage, clique and every person's assignments independently using the original baskets.",
+  "limits": [
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    48
+  ],
+  "fixed": "Use degree-ordered greedy minimizing weighted pair overlaps as a common start. Compare the unchanged start, coordinate descent on the total weighted colliding class pairs followed by people with a conflict, and descent on people with a conflict followed by weighted pairs. For both objectives break ties by lower peak simultaneous registration load and then occupancy dispersion. Visit classes in descending degree and reverse order on alternating sweeps for at most 16 sweeps per method, stopping on a sweep with no improvement. Retain every registered result, including identical runs and regressions. No assignment pooling or selecting a best run.",
+  "reports": "For each scope and slot count show number of affected people, fraction without a clash in the projection, number of colliding unordered class pairs, pair counts weighted by shared students, participants by enrollment loads 1–3, 4–5, 6–7 and 8+, level-specific totals, paired gains and losses, peak simultaneous enrollment, workload distribution across abstract slots and deadline gate. Report exact lower bounds on unavoidable losses from each basket longer than the number of slots and additional bounds where checkable. An open bound is not a failure certificate. Include disjoint tiny, clique, multi-conflict and corrupted assignments in tests.",
+  "protocol": "One process, single thread, one deterministic attempt per scope, method and limit, no random trials. Stable internal class order from first appearance. Up to 120 seconds and 1024 MiB peak per method after input preparation, including assignment audit and serialization. Time data preparation separately. Preserve late and failed trials. Independent release replay may repeat deterministic computations after the fact for verification. No new assignment may replace an earlier timed result.",
+  "evidence_type": "public_simulation",
+  "N": null,
+  "K": null,
+  "pass_95": null
+}

@@ -82,3 +82,7 @@ python -m university.provenance --out output/dec27/provenance/01
 [17 起事件和 44 项观测](disruptions/README.md)保留原始单位，分列校方计划、撤回和确认。[逐间换房公告](relocations/README.md)可以重建教室变更，不能复原每位学生的其他课程及通勤。[Brown 的 2026 秋时段与例外](brown_blocks/README.md)从原始存档和校方原文重算时段匹配，区分 2 间明确点名、8 间根据房号目录推定、秋季继续关闭的计划。正好预计 40 人的 U 时段、真实会议冲突和房间使用权都保留待核。
 
 [补充学校记录](continuity/README.md)逐项保存其余 25 所学校 34 条校方链接、28 个条目和 90 项观测。Johns Hopkins 与 UNC 的两项只能说明研究范围。Dartmouth 开课数及 Boston University 调查交集的反推各有条件，未写入实测指标。三组材料合计覆盖 41 所学校，尚无一个能从中复原受损学生名单和同一批人的修复结果。
+
+## 匿名登记资料
+
+[Cornell Fall 2019](cornell_enrollment/README.md)为公开匿名登记资料，14,811 人这一组包含本科与学士前继续教育。登记课表和选课前愿望不同，档案没有课堂时间、师资、选课资格、未满足请求和可用席位。核对时保留本科课与其他层次共用的 1,062 个教学节点。只存不可逆向读回个人关系的统计与来源摘要，不在仓库中分发逐生数据。

@@ -145,6 +145,9 @@ from .provenance.relocations import review as room_moves
 from .provenance.disruptions import review as institutional_disruptions
 from .provenance.brown_blocks import review as brown_room_calendar
 from .provenance.continuity import review as campus_continuity
+from .provenance.cornell_enrollment import review as ithaca_registration
+from .coordination import online_study
+from .catalogs.pathways.reach14 import coverage as reach14_degrees
 from .census.faculty_detail.extension import section_roles, ta_guides
 from .policies import austin_cs312, austin_chemistry
 from .catalogs.pathways.usc_media import records as usc_media
@@ -518,7 +521,8 @@ def records():
                    registration_observations, placement_ledger, priced_rooms,
                    witnessed_rehearsal, rank_selection, communication_pilot,
                    linked_waitlists, room_moves, institutional_disruptions,
-                   brown_room_calendar, campus_continuity):
+                   brown_room_calendar, campus_continuity, ithaca_registration,
+                   online_study, reach14_degrees):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

@@ -2,6 +2,15 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · Cornell 匿名登记、目录第十四版与合成应急交付，未完成
+
+分支 `codex/top40-undergrad-scheduling`，上次公开提交 `5aafbe70d2c224c3ba83ae4e98fb82351d208ba2` 已核对远端。匿名访问分支的 README、[Illinois 案例](showcase/illinois.md)及 HTML 均为 200，下载的交互文件与本机字节一致。此次 `python -m university.progress --xlsx output/dec27/progress-125.xlsx` 的总账重建到 84,508 行，SHA-256 `52a699942365b2e294b06cc2fb5d3cbc1c241340430efcd8dfc1f113ea447a56`。其中 902 行真实全校状态的 N、K、硬违规和通过字段仍为空。
+
+- [Cornell](university/provenance/cornell_enrollment/README.md)已用 `python -B -S -m university.provenance.cornell_enrollment --replay` 读取并核对校外公开匿名来源。两种算法复核全部 118,314 条登记，本科与学士前继续教育合计 14,811 人、83,024 条登记和 120,573 对共选课程。本组同学关系与期刊吻合。全层次 5,832,360 对与次年重报吻合，保留与原表差 2 对的问题。不存个人标识或边表。已登记[抽象时段检验](university/ithaca/protocol.json)，仅限方法开发。
+- [14 校 115 条缺口](university/catalogs/pathways/reach14/README.md)复核新增 105 条资料关联，共 4,322/4,332，明确为 2026–27 或 2026 秋的新增为 20，仍缺 10 条。已跑 `python -m university.catalogs.pathways.reach14.coverage --deep` 及 `python -m university.catalogs.pathways.reach13.inventory`。41 校的固定分母和所有新证据三元组均重建。
+- [16 次对照](university/coordination/ONLINE.md)每项计时后另行重建输入、受损学生和完整安排，5 次满足本地综合标准。5 万人单次事故原法 332.454 秒、预建索引 46.086 秒，均超 20 秒。两起同时受损时恢复上界为 150/300。[共享主机说明](university/coordination/REPLAY.md)保留原记录及可能的并发负担。已跑 `python -m university.coordination.online_report verify`，连同 Cornell 和第十四版目录合计 23 项针对性测试通过。
+- 下一条 `python -m university.progress --check`。按 [REPLAY](university/coordination/REPLAY.md) 串行安排第二次完整冷重建。新增两份事前登记分别研究师资上界与假设超额授权。现有结果不变。随后推进原预算 22 个中途事件与 72 个新增教学方案，各自独立识别无解、超时与明示新增授权。
+
 ## 2026-12-27 · Illinois 房间重排的交互复核，未完成
 
 沿用 `codex/top40-undergrad-scheduling`。上一远端 `f19070aae443f23d03a2e47fd3d7091b9bc661bc` 的 Windows 与 Linux 均通过，84,450 行总账在本机用 `python -m university.progress --check` 验证。展示层只重放先前已登记的 3 × 1,053 个结果，不重复计入总账。
