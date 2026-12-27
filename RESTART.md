@@ -1,6 +1,12 @@
 # 大学排课研究恢复记录 · 未完成
 
-截至 2026-12-26。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
+截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
+
+## 2026-12-27 · UT Austin 路线和统一席位上界
+
+上次已核实的远端提交为 [2286a49](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/commit/2286a49a16df62390f24256b6f2e3e99f24272c3)。本轮从本地原始投影重验 432 份方案，24 组时刻条件、216 对对照，逐号复核 25,920 条模拟分配记录。归档摘要、[失败对照及复跑命令](university/longhorn/README.md)已存。更新的四张进度表共 80,423 条，其中 902 条为真实全校未核验单元，K、N 和 pass_95 均无实测。进度表命令为 `python -m university.progress --xlsx output/research/progress.xlsx` 和 `python -m university.progress --check`。
+
+没有可用的受限校务数据，继续通过公开原始来源检查，缺失的全校需求或资源条件不能取推算值。已提前登记[封存复核流程](university/confirmation/protocol.json)与[分组转配实验](university/coordination/scale-protocol.json)。下一条可直接执行的命令为 `python -m university.longhorn.neuro_run check`。v1b 仍需保留原获配人，检验长空档和最小统一净余量。
 
 ## 2026-12-27 · 恢复第十七批本地结果
 

@@ -248,3 +248,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 - [Carnegie Mellon](catalogs/pathways/pittsburgh/README.md) 新增 12 个目录标识的课程依据。11 个有当前资料，一个只见旧版。七张八学期路径按单元与选项重建，等待下次目录合并再更新总数。
 - [Georgetown](census/faculty_detail/extension/hoya_links.md) 的 38 个联选课号有 33 个在目录出现。登记和候补分开，保留没有匹配的五个号。[Duke](census/faculty_detail/extension/duke_roles.md) 五个实习班的 UTA 安排与 [Notre Dame ACMS](census/faculty_detail/extension/nd_acms.md) 的讨论、批改和[培养样表](census/faculty_detail/extension/nd_support_paths.md)各自保留岗位、工时和联选口径。
 - [UT Austin 新增 UGS](policies/AUSTIN_SIGNATURE.md)、[晚间和周末活动](policies/AUSTIN_EVENTS.md)、[大纲获取核查](policies/AUSTIN_DOCUMENTS.md)与[个别日期](policies/AUSTIN_UGS_DATES.md)保留不同来源。已登记的[后续分配检验](longhorn/neuro_followup.json)将个人长空档和全指标保护与原有分配比较。同一教学标签不能重复产生可用师资，能读到大纲也不能据此推断余位。
+
+### 2026 年 12 月 27 日 · 个人路线与联合获配
+
+[UT Austin 17 学分对照](longhorn/README.md)比较 216 组相同需求、相同净余量下的两种分配。独立复核 432 份方案，72 组达到模拟样本线，144 组的共享讲课池上界低于目标。完整获配者的排课峰值降至可证明的下界，长空档可能增加。全校真实验收仍待授权和独立数据。
+
+[Cornell、CMU、Princeton 的课堂岗位](census/faculty_detail/extension/section_roles.md)按 46 个班重新核对，另列 [Wake Forest 和 Emory 的助教工作规则](census/faculty_detail/extension/ta_guides.md)。课堂岗位分钟保留每周口径，未把岗位计数或有薪上限当成可用人力。

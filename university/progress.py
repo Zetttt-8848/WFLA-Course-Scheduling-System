@@ -120,6 +120,9 @@ from .census.faculty_detail.extension import brown_roles, brown_labs
 from .catalogs.pathways.pittsburgh import records as pittsburgh_paths
 from .census.faculty_detail.extension import duke_roles, hoya_links, nd_acms, nd_support_paths
 from .policies import austin_signature, austin_events, austin_documents, austin_ugs_dates
+from .policies import austin_bio_flex, austin_exceptions, austin_enrollment
+from .longhorn import neuro_ledger
+from .census.faculty_detail.extension import section_roles, ta_guides
 from .policies import austin_cs312, austin_chemistry
 from .catalogs.pathways.usc_media import records as usc_media
 from .catalogs.pathways.usc_price import records as usc_price
@@ -483,7 +486,9 @@ def records():
                    retime_ledger, reach12_degrees, smtd_paths, brown_roles, brown_labs,
                    austin_tip, austin_finals, austin_lab_index, austin_updates, days_ledger,
                    pittsburgh_paths, duke_roles, hoya_links, nd_acms, nd_support_paths,
-                   austin_signature, austin_events, austin_documents, austin_ugs_dates):
+                   austin_signature, austin_events, austin_documents, austin_ugs_dates,
+                   austin_exceptions, austin_bio_flex, austin_enrollment, ta_guides, section_roles,
+                   neuro_ledger):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
