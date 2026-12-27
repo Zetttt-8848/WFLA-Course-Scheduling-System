@@ -157,6 +157,7 @@ from .provenance.archive_screen import review as archive_screen
 from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
+from .coordination import welfare_study
 from .census.faculty_detail.extension import section_roles, ta_guides
 from .policies import austin_cs312, austin_chemistry
 from .catalogs.pathways.usc_media import records as usc_media
@@ -533,7 +534,8 @@ def records():
                    brown_room_calendar, campus_continuity, ithaca_registration,
                    online_study, reach14_degrees, fresh_study, cornell_clocks,
                    repair_frontier, berkeley_events, readonly_study, archive_screen,
-                   ithaca_baskets, reach15_degrees, reach15_evidence, new_offerings_study):
+                   ithaca_baskets, reach15_degrees, reach15_evidence, new_offerings_study,
+                   welfare_study):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

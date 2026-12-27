@@ -336,3 +336,9 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [Four fresh starts](coordination/NEW-OFFERINGS.md) remove suggested teaching locations, instructors and meeting times but keep every approved option, hard lock, request and resource. The first three cases reached complete assignment. The 50,000-person case returned UNKNOWN, including a full joint fallback. [The next comparison](coordination/connected-offerings-protocol.json) tests decomposition under the same limits and [a separate check](coordination/physical-changes-protocol.json) will count physical differences for people.
 
 [Search for a smaller palette of class slots](ithaca/RESOLUTION.md) explains a follow-up on recorded enrollments, its independent checks and why an unresolved local conflict does not by itself prove a resource shortage.
+
+### Costs hidden by a smaller clash count
+
+[Seven choices on each roster](coordination/WELFARE.md) compare the original, fresh, protected, weighted and room-exchange schedules for 800–50,000 students. No protected personal metric deteriorates in the default. Both roles' peak loads also stay unchanged. The equal-weight experiment moves all 350,000 adjacent high-intensity pairs at the largest size, creating 87,500 early meetings and 262,500 long gaps. The pairs count student occurrences across dates. Unobserved faculty preparation and grading minutes stay unknown.
+
+The [resource decomposition](coordination/connected_offerings.py) tests an alternative first-stage construction after a failed start at 50,000. [A separate workload bound](coordination/duty_envelope.py) checks which temporary changes to teaching permission might suffice on the original incident scenarios. Neither change rewrites the measured controls.

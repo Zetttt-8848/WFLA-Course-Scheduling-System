@@ -2,6 +2,13 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 逐人保护和 28 组负荷取舍，未完成
+
+专用分支最近核验 `67a8b51516dc6238d5f967ba923af97a6d3525b5`。第 130 次交付 Linux 3.12 和 Windows 3.13 均已通过。本轮新增 28 条合成记录，统一进度表 84,805 行。真实全校 41 校 902 单元仍缺完整原始请求、授课权限、可用场地和时段，不能记分。
+
+- [师生个人体验](university/coordination/WELFARE.md)四种规模同一批人、同等资源，逐人保护方案全数选齐，师生强度峰值未降。高负荷相邻次数的下降会以早课或长空档为代价。不能说双方都更舒服。`python -m university.coordination.welfare_study verify` 可从原始合成需求冷重建。保留共享电脑环境与运行记录。
+- 无提示 50,000 人失败后新增资源连通分解、全局审计与完整回退，另有教师预算对照和下界。先跑 `python -m pytest -q university/coordination/test_connected_offerings.py university/coordination/test_duty_envelope.py university/coordination/test_welfare_release.py`。使用事先登记的方案和新目录，已启动的目录原位续算，不替换失败记录。
+
 ## 2026-12-27 · 无提示三档成功与 50,000 人 UNKNOWN，未完成
 
 沿用独立分支。上次核实远端 `da0137909faa4b5727bc7437d8c98044eae68b98`，未登录打开两个研究页及 206,982 字节的登记模拟汇总报告，内容相符。上轮定向测试 28 项通过。进度表本轮增加 4 条合成记录，至 84,777 条。正式目标仍未知。
