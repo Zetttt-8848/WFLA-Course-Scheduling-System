@@ -292,3 +292,5 @@ UT Austin 的 [2026 秋季打印版](policies/AUSTIN_PRINT.md)有 7,806 个本�
 [41 校选课证据](provenance/registration_signals/README.md)区分志愿、候补、被拒与获配。新增 41 个来源与前一批去重后共有 239 个网址。部分只可核实制度。[102 组联合分班比较](coordination/PLACEMENTS.md)保留 5 万人初排未找到有效解和超时未恢复的记录。[Illinois 教室第三轮](champaign/CERTIFIED.md)用同一批 351 次假设事件与三种策略检查了 1,053 份解的界，644 个单元在分别关闭整栋楼的最优结果中仍无安排。这些资料不足以计算真实全校获配率。
 
 [为什么有 41 校](provenance/rank_audit/README.md)按学校核对国别综合排名、并列与边界。[历史搬迁](provenance/relocations/README.md)把实际班次迁移与恢复人数分开。[MIT 候补分母](provenance/mit_pilot/README.md)和 [Berkeley 分班限制](provenance/berkeley_linkage/README.md)列出公开数字能够支持的范围。[100 人演练](confirmation/EXERCISE.md)逐项对照 71 份虚构安排，含 14 个获配人数不足的必测场景和 5 个变动超限场景。
+
+[各校实际停课与恢复公告](provenance/disruptions/README.md)收录 15 校 17 起事件，分开记录影响单位、计划及事后确认。与逐间换房公告合计覆盖 16 校。[Brown 教室及授课时段](provenance/brown_blocks/README.md)按 Fall 2026 规则复核原有 42 个本科及本研混合班次，匹配由 31 个增至 40 个。仍缺课程申请、实际授课人员、教室使用权与逐生恢复资料。

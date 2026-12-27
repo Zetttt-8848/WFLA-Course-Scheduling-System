@@ -76,3 +76,7 @@ python -m university.provenance --out output/dec27/provenance/01
 - [MIT 2014 年试点](mit_pilot/README.md)按不同统计人群复核，不把收到邀请写成选课成功。
 - [Berkeley 2027 年春季经济系](berkeley_linkage/README.md)把总数、单门课和联选限制依次收紧。材料只提供推导汇总，逐班明细没有公开转载。该学期已查阅，不能再作未接触的确认样本。
 - [Davis 与 Carnegie Mellon 的搬迁公告](relocations/README.md)核对上课地点、时钟和房间交替。事件日期、受影响课程数和新场地均有明确口径。公告时间不能代替当事人完整复课时间。
+
+## 学校发生过哪些排课中断
+
+[17 起事件和 44 项观测](disruptions/README.md)保留原始单位，分列校方计划、撤回和确认。[逐间换房公告](relocations/README.md)可以重建教室变更，不能复原每位学生的其他课程及通勤。[Brown 的 2026 秋时段与例外](brown_blocks/README.md)从原始存档和校方原文重算时段匹配，区分 2 间明确点名、8 间根据房号目录推定、秋季继续关闭的计划。正好预计 40 人的 U 时段、真实会议冲突和房间使用权都保留待核。

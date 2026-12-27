@@ -2,6 +2,15 @@
 
 截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
 
+## 2026-12-27 · 课堂中断证据与 Brown 时段复核，未完成
+
+分支 `codex/top40-undergrad-scheduling`，上一已核远端 `c4d708f112e0e596278791efa6f278820ab8a434`，该提交 Windows 与 Linux 检查均通过。继续沿用 41 校 902 个正式单元的空值，未得到校方全校脱敏请求与可授课、可订房记录。
+
+- [17 起事件](university/provenance/disruptions/README.md)来自 15 校 30 个原始链接，共 44 项，和前次逐间换房的学校去重后为 16 校。仅作校方事件背景。Duke 有 11/80 跨校区，Boston College 的补课也挤掉原日课程。这些数字的单位是课或日。
+- [Brown](university/provenance/brown_blocks/README.md)保留 57 个 CS 班号，分析本科 11 与本研混合 31，另列纯研究生 15。原时段模板覆盖 31/42，扩展后 40/42。两节可核对房号的课均未落入拟关闭清单，另 40 个房号仍未知。课表时段吻合不能推出学校已批准。U 预计人数等于 40 单列待核。
+- 已运行 `python -B -S -m university.provenance.disruptions --out output/dec27/qa122/disruptions` 和 `python -B -S -m university.provenance.brown_blocks --out output/dec27/qa122/brown`。两份 README 逐字复核，`python -B -S -m unittest university.provenance.disruptions.test_review university.provenance.brown_blocks.test_review` 共 14 项通过。总账按模块增量核对至 84,422 条，SHA-256 `fcc04e9774d22f3af16fd7d8f799accb4178884d2795ac1f0d09d2a0fa41d680`。
+- 下一条全量复核命令 `python -m university.progress --check`。后续核查 Cornell 公开课程共选数据的口径与授权，继续受损人群恢复试验。未经授权不使用学校内部数据。
+
 ## 2026-12-27 · 71 个独立复核行动、名次和历史迁移，正式验收未完成
 
 已核远端 2c5cc4ce780e463a1ab9c77eccc358f6c1f3d067，[119](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/runs/52099435503) 与 [120](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/actions/runs/52100641249) 的 Windows 与 Linux 都通过。102 份联合分班记录的第二遍离线重放全部对上，有效方案 99，未解 3。

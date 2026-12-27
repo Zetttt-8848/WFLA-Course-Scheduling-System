@@ -1,0 +1,716 @@
+{
+  "schema": "event-observations-1",
+  "checked": "2026-12-27",
+  "scope": "University operational announcements and institutional summaries, separate from student outcomes",
+  "queries": [
+    "\"classes\" \"relocated\" flooding fire classrooms rescheduled classes \"building\" registrar",
+    "\"classes\" \"relocated\" classroom reassigned moved different locations building water damage class sections affected Registrar"
+  ],
+  "screened_domains": [
+    "mit.edu",
+    "princeton.edu",
+    "harvard.edu",
+    "yale.edu",
+    "caltech.edu",
+    "stanford.edu",
+    "upenn.edu",
+    "duke.edu",
+    "jhu.edu",
+    "northwestern.edu",
+    "uchicago.edu",
+    "columbia.edu",
+    "dartmouth.edu",
+    "cmu.edu",
+    "cornell.edu",
+    "brown.edu",
+    "rice.edu",
+    "vanderbilt.edu",
+    "wustl.edu",
+    "berkeley.edu",
+    "ucla.edu",
+    "nd.edu",
+    "emory.edu",
+    "georgetown.edu",
+    "umich.edu",
+    "virginia.edu",
+    "unc.edu",
+    "usc.edu",
+    "gatech.edu",
+    "ucsd.edu",
+    "bc.edu",
+    "nyu.edu",
+    "tufts.edu",
+    "bu.edu",
+    "utexas.edu",
+    "ucdavis.edu",
+    "uci.edu",
+    "ufl.edu",
+    "illinois.edu",
+    "wisc.edu",
+    "wfu.edu"
+  ],
+  "events": {
+    "duke_west": {
+      "school_id": "duke.edu",
+      "term": "2014-spring",
+      "event": "West Duke ceiling failure",
+      "school_scope": "East Campus, classes in West Duke",
+      "sources": [
+        {
+          "url": "https://www.today.duke.edu/2014/02/ceiling",
+          "dated": "2014-02-19",
+          "locator": "Initial relocation announcement"
+        },
+        {
+          "url": "https://today.duke.edu/2014/02/westdukeclosure",
+          "dated": "2014-02-26",
+          "locator": "Rescheduling and East to West moves"
+        }
+      ],
+      "observed": "A classroom failure led to a building closure. The follow-up reports moves for the rest of the semester and identifies the subset shifted between campuses.",
+      "limitation": "The website setup interval is a communication metric. No per-person travel, missed meetings, class-level eligibility or restored schedules are given.",
+      "measures": [
+        {
+          "field": "source_rooms",
+          "unit": "rooms",
+          "value": 11,
+          "qualifier": "exact",
+          "source": 1
+        },
+        {
+          "field": "relocated",
+          "unit": "classes",
+          "value": 80,
+          "qualifier": "exact",
+          "source": 1
+        },
+        {
+          "field": "east_to_west",
+          "unit": "classes",
+          "value": 11,
+          "qualifier": "subset",
+          "source": 1
+        },
+        {
+          "field": "largest_reported_class",
+          "unit": "students in a class",
+          "value": 45,
+          "qualifier": "maximum",
+          "source": 1
+        },
+        {
+          "field": "location_site_launch",
+          "unit": "hours",
+          "value": 48,
+          "qualifier": "at_most",
+          "source": 1
+        }
+      ]
+    },
+    "madison_vilas": {
+      "school_id": "wisc.edu",
+      "term": "2019-spring",
+      "event": "Vilas Hall and Chemistry flooding",
+      "school_scope": "Madison, Monday and Tuesday after the February flood",
+      "sources": [
+        {
+          "url": "https://news.wisc.edu/vilas-hall-chemistry-building-classes-relocating-due-to-flooding/",
+          "dated": "2019-02-03",
+          "locator": "Two buildings closed to the public"
+        },
+        {
+          "url": "https://news.wisc.edu/faculty-staff-return-to-vilas-hall-after-flooding-cleanup-continues-in-vilas-and-chemistry/",
+          "dated": "2019-02-04",
+          "locator": "Flood incidents and course section relocations"
+        },
+        {
+          "url": "https://sjmc.wisc.edu/wp-content/blogs.dir/41/files/2020/07/vilasinsider_2019_web.pdf",
+          "dated": "2019-spring",
+          "locator": "Vilas Insider, PDF page 4, School News"
+        }
+      ],
+      "observed": "The campus tracked flooding in many buildings. The two-building relocation estimate includes Vilas. A school newsletter later reported a lower bound for Vilas alone.",
+      "limitation": "The school counts classes while the campus estimates sections. Do not sum or subtract them. Flooded buildings are a wider group than the two closures.",
+      "measures": [
+        {
+          "field": "buildings_closed_to_public",
+          "unit": "buildings",
+          "value": 2,
+          "qualifier": "exact",
+          "source": 0
+        },
+        {
+          "field": "campus_flooding",
+          "unit": "buildings",
+          "value": 28,
+          "qualifier": "exact",
+          "source": 1
+        },
+        {
+          "field": "moves_two_buildings",
+          "unit": "course sections",
+          "value": 180,
+          "qualifier": "about",
+          "source": 1
+        },
+        {
+          "field": "moves_vilas_only",
+          "unit": "classes",
+          "value": 170,
+          "qualifier": "greater_than",
+          "source": 2
+        }
+      ]
+    },
+    "madison_chem": {
+      "school_id": "wisc.edu",
+      "term": "2021-fall",
+      "event": "Chemistry ventilation failure",
+      "school_scope": "Madison, Mathews and Daniels wings",
+      "sources": [
+        {
+          "url": "https://news.wisc.edu/ventilation-equipment-damage-closes-chemistry-building-wings/",
+          "dated": "2021-08-31",
+          "locator": "Mathews and Daniels alternatives"
+        }
+      ],
+      "observed": "The registrar found other locations or teaching formats for affected sections. A separate delay for the new tower had its own relocations.",
+      "limitation": "The notice describes arrangements for the start of term. It gives no attendance or completion count. Exclude the tower from this section count.",
+      "measures": [
+        {
+          "field": "affected_wings",
+          "unit": "wings",
+          "value": 2,
+          "qualifier": "exact",
+          "source": 0
+        },
+        {
+          "field": "scheduled_in_wings",
+          "unit": "course sections",
+          "value": 8,
+          "qualifier": "exact",
+          "source": 0
+        }
+      ]
+    },
+    "madison_ecb": {
+      "school_id": "wisc.edu",
+      "term": "2023-fall",
+      "event": "Engineering Centers Building flood",
+      "school_scope": "Madison, one teaching and research building",
+      "sources": [
+        {
+          "url": "https://news.wisc.edu/engineering-centers-building-closed-following-flooding/",
+          "dated": "2023-10-12",
+          "locator": "Updates from September 20 to October 12"
+        }
+      ],
+      "observed": "The first notice closed the building. Subsequent notices extended moves for teaching and labs, then announced an October 9 return. The October 12 update confirmed all relocated classes were back in their original locations.",
+      "limitation": "Some lab and office repairs remained. The publication dates do not establish a student recovery deadline or number of students restored.",
+      "measures": [
+        {
+          "field": "closure_report",
+          "unit": "calendar date",
+          "value": "2023-09-20",
+          "qualifier": "reported",
+          "source": 0
+        },
+        {
+          "field": "return_to_original_rooms",
+          "unit": "calendar date",
+          "value": "2023-10-09",
+          "qualifier": "planned",
+          "source": 0
+        },
+        {
+          "field": "return_confirmed_by",
+          "unit": "calendar date",
+          "value": "2023-10-12",
+          "qualifier": "confirmed_by",
+          "source": 0
+        }
+      ]
+    },
+    "sever": {
+      "school_id": "harvard.edu",
+      "term": "2026-spring",
+      "event": "Water damage in Sever Hall",
+      "school_scope": "Faculty of Arts and Sciences, rooms 109 and 209",
+      "sources": [
+        {
+          "url": "https://registrar.fas.harvard.edu/news/2026/02/sever-109-and-209-rooms-are-offline-until-2132026-classes-and-events-have-been",
+          "dated": "2026-02-05",
+          "locator": "Affected rooms and effective dates"
+        }
+      ],
+      "observed": "The registrar reported moving the classes and events in two rooms through February 13.",
+      "limitation": "The public notice combines classes and events. No item count or student roster is given in its text. The linked SharePoint list was not used.",
+      "measures": [
+        {
+          "field": "affected_rooms",
+          "unit": "rooms",
+          "value": 2,
+          "qualifier": "exact",
+          "source": 0
+        },
+        {
+          "field": "relocation_through",
+          "unit": "calendar date",
+          "value": "2026-02-13",
+          "qualifier": "planned",
+          "source": 0
+        }
+      ]
+    },
+    "davis_smoke": {
+      "school_id": "ucdavis.edu",
+      "term": "2018-fall",
+      "event": "Campus closure during the Camp Fire",
+      "school_scope": "Davis instruction during the November closure",
+      "sources": [
+        {
+          "url": "https://www.ucdavis.edu/news/closure-whats-up-with-academics",
+          "dated": "2018-11-20",
+          "locator": "Opening, online coursework and quarter end"
+        },
+        {
+          "url": "https://leadership.ucdavis.edu/news/welcome-back",
+          "dated": "2018-11-26",
+          "locator": "Campus leadership welcome-back message"
+        }
+      ],
+      "observed": "Seven instructional days were lost. Instructors received guidance for online material and exams, and the university ruled out extending the quarter.",
+      "limitation": "A return to campus leaves unobserved how many meetings were replaced, who could access instruction and how many complete schedules were restored.",
+      "measures": [
+        {
+          "field": "instruction_lost",
+          "unit": "instructional days",
+          "value": 7,
+          "qualifier": "exact",
+          "source": 0
+        }
+      ]
+    },
+    "berkeley_power": {
+      "school_id": "berkeley.edu",
+      "term": "2019-fall",
+      "event": "Public safety power shutoff",
+      "school_scope": "Berkeley, October interruption and December makeup guidance",
+      "sources": [
+        {
+          "url": "https://news.berkeley.edu/2019/10/11/campus-returns-to-normal-power/",
+          "dated": "2019-10-11",
+          "locator": "Afternoon update on return of power"
+        },
+        {
+          "url": "https://news.berkeley.edu/2019/10/16/heres-the-plan-for-makeup-classes-after-last-weeks-power-outage/",
+          "dated": "2019-10-16",
+          "locator": "Senate guidance for missed coursework"
+        }
+      ],
+      "observed": "The university kept classes canceled on October 11 after reconnecting power. Guidance allowed the corresponding review-week days and rooms to be used for makeup meetings subject to approval of an exception.",
+      "limitation": "The December option was discretionary and conditional. No count of adopted makeups or completed schedules is given.",
+      "measures": [
+        {
+          "field": "classes_lost",
+          "unit": "consecutive days",
+          "value": 3,
+          "qualifier": "exact",
+          "source": 1
+        },
+        {
+          "field": "review_week_option",
+          "unit": "calendar dates",
+          "value": 3,
+          "qualifier": "conditional",
+          "source": 1
+        }
+      ]
+    },
+    "milton": {
+      "school_id": "ufl.edu",
+      "term": "2024-fall",
+      "event": "Hurricane Milton",
+      "school_scope": "University of Florida, Gainesville",
+      "sources": [
+        {
+          "url": "https://updates.emergency.ufl.edu/2024/10/08/commonly-asked-questions-regarding-hurricane-milton/",
+          "dated": "2024-10-08",
+          "locator": "Class cancellation and exam guidance"
+        },
+        {
+          "url": "https://updates.emergency.ufl.edu/2024/10/10/uf-to-resume-normal-operations-on-friday/",
+          "dated": "2024-10-10",
+          "locator": "Friday operating status"
+        }
+      ],
+      "observed": "The closure covered classes, examinations and online activity on October 9 and 10. A follow-up announced a Friday restart.",
+      "limitation": "The return time was announced in advance. Whether each student regained instruction after the storm is unknown.",
+      "measures": [
+        {
+          "field": "campus_cancellation",
+          "unit": "calendar dates",
+          "value": 2,
+          "qualifier": "exact",
+          "source": 0
+        },
+        {
+          "field": "restart",
+          "unit": "calendar date",
+          "value": "2024-10-11",
+          "qualifier": "planned",
+          "source": 1
+        }
+      ]
+    },
+    "eaton": {
+      "school_id": "caltech.edu",
+      "term": "2025-winter",
+      "event": "Southern California fires",
+      "school_scope": "Caltech campus teaching",
+      "sources": [
+        {
+          "url": "https://www.caltech.edu/about/news/wildfires-impact-caltech-community",
+          "dated": "2025-01-15",
+          "locator": "Class cancellations, remote options and planned return"
+        }
+      ],
+      "observed": "Caltech reported that classes resumed with remote options after initial cancellations. A later full in-person return was still a plan at publication.",
+      "limitation": "Elapsed calendar time includes a weekend. Displaced people in the wider community cannot serve as a student denominator.",
+      "measures": [
+        {
+          "field": "cancellation_start",
+          "unit": "calendar date",
+          "value": "2025-01-08",
+          "qualifier": "reported",
+          "source": 0
+        },
+        {
+          "field": "mixed_return",
+          "unit": "calendar date",
+          "value": "2025-01-13",
+          "qualifier": "reported",
+          "source": 0
+        },
+        {
+          "field": "in_person_return",
+          "unit": "calendar date",
+          "value": "2025-01-21",
+          "qualifier": "planned",
+          "source": 0
+        }
+      ]
+    },
+    "ucla_fire": {
+      "school_id": "ucla.edu",
+      "term": "2025-winter",
+      "event": "Los Angeles fires",
+      "school_scope": "UCLA scheduled undergraduate and graduate classes",
+      "sources": [
+        {
+          "url": "https://chancellor.ucla.edu/messages/pivoting-to-modified-operations-on-friday-at-5-p-m-in-person-instruction-resumes-next-week",
+          "dated": "2025-01-16",
+          "locator": "Plan after remote instruction"
+        },
+        {
+          "url": "https://newsroom.ucla.edu/stories/2025-los-angeles-fire-updates",
+          "dated": "2025-02-14",
+          "locator": "Campus operations FAQ on in-person instruction"
+        }
+      ],
+      "observed": "The chancellor announced a return to scheduled in-person classes after the holiday. The later campus update confirms the January 21 return, including undergraduate courses.",
+      "limitation": "The notice states the operating mode for all courses. It provides no separated undergraduate count, individual attendance or full-schedule check.",
+      "measures": [
+        {
+          "field": "planned_in_person",
+          "unit": "calendar date",
+          "value": "2025-01-21",
+          "qualifier": "planned",
+          "source": 0
+        },
+        {
+          "field": "in_person_return",
+          "unit": "calendar date",
+          "value": "2025-01-21",
+          "qualifier": "reported",
+          "source": 1
+        }
+      ]
+    },
+    "hilltop": {
+      "school_id": "georgetown.edu",
+      "term": "2025-fall",
+      "event": "Hilltop power outage",
+      "school_scope": "Georgetown, Pre-Clinical Science and Basic Science buildings",
+      "sources": [
+        {
+          "url": "https://www.georgetown.edu/news/update-power-outage-impacting-pre-clinical-science-and-basic-science-buildings-on-the-hilltop/",
+          "dated": "2025-11-10",
+          "locator": "Instructions for the following morning"
+        },
+        {
+          "url": "https://www.georgetown.edu/news/update-on-the-power-outage-impacting-pre-clinical-science-and-basic-science-buildings-on-the-hilltop/",
+          "dated": "2025-11-11",
+          "locator": "Tuesday instructional status"
+        },
+        {
+          "url": "https://www.georgetown.edu/news/this-mornings-update-on-the-power-outage-impacting-pre-clinical-science-and-basic-science-buildings-on-the-hilltop/",
+          "dated": "2025-11-12",
+          "locator": "Remainder of the week"
+        }
+      ],
+      "observed": "The university first addressed Tuesday classes starting before 1 p.m., then all Tuesday classes, then the rest of the week. Instructors were directed to use continuity plans.",
+      "limitation": "This is a mixed-use building notice. It supplies no undergraduate course breakdown, teaching modality count or individual recovery information.",
+      "measures": [
+        {
+          "field": "buildings",
+          "unit": "buildings",
+          "value": 2,
+          "qualifier": "exact",
+          "source": 0
+        }
+      ]
+    },
+    "brown_rooms": {
+      "school_id": "brown.edu",
+      "term": "2026-spring",
+      "event": "Loss of Barus and Holley classrooms",
+      "school_scope": "Spring semester classroom assignments",
+      "sources": [
+        {
+          "url": "https://provost.brown.edu/communications/classroom-assignments-enrollment-management-and-shopping-period",
+          "dated": "2026-01-14",
+          "locator": "Impact on classroom space"
+        },
+        {
+          "url": "https://provost.brown.edu/communications/revisions-class-scheduling-ay2026-2027",
+          "dated": "2026-02-12",
+          "locator": "Review of spring changes before fall planning"
+        }
+      ],
+      "observed": "The registrar relocated the affected spring classes at their original times. Many courses required new enrollment caps. The university also anticipated continued room closures in the next academic year.",
+      "limitation": "Room moves preserved the listed times. The number of classes and unmet individual requests after the caps are unknown.",
+      "measures": [
+        {
+          "field": "classrooms_offline",
+          "unit": "rooms",
+          "value": 10,
+          "qualifier": "exact",
+          "source": 1
+        }
+      ]
+    },
+    "bc_snow": {
+      "school_id": "bc.edu",
+      "term": "2015-spring",
+      "event": "Snow closure and replacement day",
+      "school_scope": "Boston College winter storms during spring semester",
+      "sources": [
+        {
+          "url": "https://www.bc.edu/content/bc-web/bcnews/news-archive-2011-to-2015/chronicle/2015/topstories/in-winter-s-grip.html",
+          "dated": "2015-02-19",
+          "locator": "Academic schedule revisions after the February storms"
+        }
+      ],
+      "observed": "Four days of classes were canceled over two weeks. The February 9 timetable was assigned to February 12, displacing that day’s classes.",
+      "limitation": "The replacement covered one timetable at the cost of another. Neither restored meetings nor newly harmed students are counted.",
+      "measures": [
+        {
+          "field": "days_canceled",
+          "unit": "days",
+          "value": 4,
+          "qualifier": "exact",
+          "source": 0
+        },
+        {
+          "field": "original_day",
+          "unit": "calendar date",
+          "value": "2015-02-09",
+          "qualifier": "reported",
+          "source": 0
+        },
+        {
+          "field": "replacement_day",
+          "unit": "calendar date",
+          "value": "2015-02-12",
+          "qualifier": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "umich_lsa": {
+      "school_id": "umich.edu",
+      "term": "2020-winter",
+      "event": "Online transition and student outreach",
+      "school_scope": "Ann Arbor, College of Literature, Science, and the Arts",
+      "sources": [
+        {
+          "url": "https://lsa.umich.edu/content/michigan-lsa/en/news-events/all-news/search-news/every-single-student--.html",
+          "dated": "2020-05-04",
+          "locator": "First two actions and Student Roll Call"
+        }
+      ],
+      "observed": "LSA reported moving its classes online and separately trying to reach students. It identified one population served by the classes and a different outreach population.",
+      "limitation": "Courses served, outreach activity and full timetable restoration have different populations. Some participants could be from outside LSA.",
+      "measures": [
+        {
+          "field": "moved_online",
+          "unit": "classes",
+          "value": 4000,
+          "qualifier": "greater_than",
+          "source": 0
+        },
+        {
+          "field": "class_population",
+          "unit": "students",
+          "value": 20000,
+          "qualifier": "at_least",
+          "source": 0
+        },
+        {
+          "field": "outreach_population",
+          "unit": "students",
+          "value": 17000,
+          "qualifier": "greater_than",
+          "source": 0
+        }
+      ]
+    },
+    "ut_finearts": {
+      "school_id": "utexas.edu",
+      "term": "2020-spring",
+      "event": "Fine Arts remote transition",
+      "school_scope": "University of Texas at Austin, College of Fine Arts",
+      "sources": [
+        {
+          "url": "https://sites.utexas.edu/fineartscouncil/2020/04/14/april-14-virtual-meeting-recap/",
+          "dated": "2020-04-14",
+          "locator": "Dean’s report on remote instruction"
+        }
+      ],
+      "observed": "The dean described a 13-day window to bring Fine Arts instruction online after the campus change.",
+      "limitation": "The college-level workload is reported in courses and students. No matched course-by-person outcomes or separate undergraduate census are provided.",
+      "measures": [
+        {
+          "field": "course_scope",
+          "unit": "courses",
+          "value": 500,
+          "qualifier": "greater_than",
+          "source": 0
+        },
+        {
+          "field": "students_in_scope",
+          "unit": "students",
+          "value": 8000,
+          "qualifier": "greater_than",
+          "source": 0
+        },
+        {
+          "field": "transition_window",
+          "unit": "days",
+          "value": 13,
+          "qualifier": "reported",
+          "source": 0
+        }
+      ]
+    },
+    "rice_remote": {
+      "school_id": "rice.edu",
+      "term": "2021-fall",
+      "event": "Staged return to classrooms",
+      "school_scope": "Rice course operations, fall 2021",
+      "sources": [
+        {
+          "url": "https://news.rice.edu/news/2021/rice-courses-returning-person-instruction",
+          "dated": "2021-09-16",
+          "locator": "Provost message on exemptions and September timeline"
+        }
+      ],
+      "observed": "Smaller classes had already returned from remote teaching. The university set a target for other courses and allowed more time for larger sections, with instructor exemptions and continuing remote accommodations.",
+      "limitation": "The threshold concerns class size. The notice provides no number of students actually returned by the named dates.",
+      "measures": [
+        {
+          "field": "early_return_maximum",
+          "unit": "students per course",
+          "value": 50,
+          "qualifier": "threshold",
+          "source": 0
+        },
+        {
+          "field": "general_target",
+          "unit": "calendar date",
+          "value": "2021-09-20",
+          "qualifier": "planned",
+          "source": 0
+        },
+        {
+          "field": "larger_class_deadline",
+          "unit": "calendar date",
+          "value": "2021-09-27",
+          "qualifier": "conditional",
+          "source": 0
+        }
+      ]
+    },
+    "weaver": {
+      "school_id": "wfu.edu",
+      "term": "2022-spring",
+      "event": "Fire evacuation and reversed restart",
+      "school_scope": "Reynolda, Wake Downtown and Brookstown only",
+      "sources": [
+        {
+          "url": "https://parents.wfu.edu/family-news/classes-will-resume-in-person-on-thursday/",
+          "dated": "2022-02-02",
+          "locator": "Initial family notice"
+        },
+        {
+          "url": "https://wakealert.wfu.edu/2022/02/classes-canceled-for-thursday-feb-3-and-friday-feb-4.html",
+          "dated": "2022-02-02",
+          "locator": "6:47 p.m. reversal"
+        },
+        {
+          "url": "https://wente.president.wfu.edu/2022/02/responding-to-the-weaver-fertilizer-plant-fire/",
+          "dated": "2022-02-03",
+          "locator": "Student displacement and communication"
+        },
+        {
+          "url": "https://wakealert.wfu.edu/2022/02/classes-resume-in-person-on-monday-feb-7-planning-for-make-up-days-underway.html",
+          "dated": "2022-02-06",
+          "locator": "Updated return and makeup plans"
+        }
+      ],
+      "observed": "A Thursday restart was withdrawn after the university heard from displaced families. The affected sites canceled Thursday and Friday classes. The next alert announced a Monday return without reducing spring break.",
+      "limitation": "Approximately 1,000 students lived in the voluntary evacuation area. This count cannot identify disrupted timetables. Proposed makeup dates could vary by school.",
+      "measures": [
+        {
+          "field": "initial_return",
+          "unit": "calendar date",
+          "value": "2022-02-03",
+          "qualifier": "superseded",
+          "source": 0
+        },
+        {
+          "field": "further_cancellations",
+          "unit": "calendar dates",
+          "value": 2,
+          "qualifier": "exact",
+          "source": 1
+        },
+        {
+          "field": "residents_in_area",
+          "unit": "students",
+          "value": 1000,
+          "qualifier": "about",
+          "source": 2
+        },
+        {
+          "field": "revised_return",
+          "unit": "calendar date",
+          "value": "2022-02-07",
+          "qualifier": "planned",
+          "source": 3
+        }
+      ]
+    }
+  }
+}
