@@ -422,3 +422,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 原课表内能否减少空档
 
 [不变更选课、人员、房间和授课日期的对照](coordination/PROTECTED-CLOCKS.md)保留全部 8 项合成试验。最大一档的联排课表减少 4,525,500 人分钟空档，7,400 名学生受益，教师的早课人次减少 203。双方负荷峰值与高强度连堂次数均无改善。
+
+### 不同校历下师生负荷的权衡
+
+[三套权重的同菜单对照](coordination/calendar-comfort-protocol.json)保留原学生分班与每位教师工作总量，可改动日期、时刻、房间或合格师资组合。三种权重共享同一可行集合。只有双方全体和共同活跃人群的峰值 P95 同时严格改善，才能计入主要舒适度目标。

@@ -2,6 +2,12 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 41 种校历下的个人保护和三组权重冻结，未完成
+
+上批已核 `26e3e1c25eae2499a6a8d706a196ec3e98b8b013`。本次对应 `8a98f54` 的[预登记](university/coordination/calendar-comfort-protocol.json)，冻结数据一致性、可变教室和日期候选、权重、独立审查和单次计时代码。26 项本地微型与反例通过，已复验原有 41 份输入。尚未纳入本次新观测，账本 85,518 行。902 个真实全校单元仍缺必要资料。
+
+- 下一条 `python -m university.coordination.calendar_comfort_study run --out output/dec29/calendar_comfort`。每校只进行一次搜索。保留 Illinois 未获全套课程者，逐人保护原学业结果及既有负荷上限。检验双方的全体及共同活跃人群 P95，统计个别日期改善和退化。
+
 ## 2026-12-29 · 逐人逐日保护下调整上课时刻，未完成
 
 上批已核 `19f2aa8c44fdb48a84eab234ba692b808a10af7d`。按 `5bd7b17` 登记的方法保留八条合成结果。进度表累计 85,518 行，902 项全校验收无新增真实输入。
