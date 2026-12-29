@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .census import teaching_load
 from .provenance.request_supply import channels as request_channels
 from .ithaca import cluster_results
 from .provenance.request_supply import irvine as request_irvine, counterexample as request_example
@@ -587,7 +588,8 @@ def records():
                    calendar_comfort_progress,
                    request_irvine, request_example,
                    cluster_results,
-                   request_channels):
+                   request_channels,
+                   teaching_load):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

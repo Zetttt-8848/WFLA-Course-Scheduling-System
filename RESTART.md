@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 师生和开课数据核对，未完成
+
+上批远端已核 `7f15f58b75b968ba340180bedc8d2070b0d73214`。进度表 85,722 行，新增 18 项真实局部参考。902 项真实全校验收仍为空。未从职称或专业登记推定可用课时或真实需求。
+
+- [四校教学统计](university/census/teaching_load/)附可筛选工作簿。五份报告在线与缓存复查，521 项班级统计中 485 项数值、36 项缺失。保留 UNC 两个合计差额，Florida 两个比例无法由已列分母和整数分子一次四舍五入得到。
+- 已跑 `python -m university.census.teaching_load check`、`replay`、`replay --cache tmp/dec29/teaching_load`、对应目录 19 项测试。工作簿 335 行、506 公式已复核。未用桌面 Excel 实测。下次可从项目根运行 `python -m university.census.teaching_load.workbook_audit university/census/teaching_load/journalism-teaching.xlsx`，再查课程与教学班权重的区别。
+
 ## 2026-12-29 · 核查逐校选课请求来源，未完成
 
 上批已核 `3e07a077bfac568b9579e24a12109ac7809ffb6f`。进度表 85,704 行，新增 41 条 real_partial/reference_only。尚无一份已核实的全校请求与当期资格、席位、合班、可用师资及场地的联表。902 项正式分母、分子、违规与通过状态继续留空。

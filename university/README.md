@@ -450,3 +450,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 填过志愿的人能否找齐
 
 [逐校来源与缺口](provenance/request_supply/)说明 41 所学校在请求、候补、资格、授权、容量和联选环节公开了哪些信息。MIT 的两个首选可以各带两个备选。把六个选项都当成六个必选，或把候补通知当成最终占座，都会改变验收结果。
+
+### 四所大学的新闻传播学院
+
+[统计与核对过程](census/teaching_load/)和[五张筛选表](census/teaching_load/journalism-teaching.xlsx)分别列专业登记数、职称、课程与班次数。UNC 两列可见人数比公布总数少 21 和 23，均保留原值。职称人数不等于本科授课人数。
