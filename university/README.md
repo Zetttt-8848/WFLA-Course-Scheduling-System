@@ -430,3 +430,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 同一人遇到多次冲突时如何计数
 
 [完整分区搜索](ithaca/CLUSTER-METHOD.md)先对照每位历史登记者是否出现过冲突，再比较重复冲突和整个时段的并发负荷。先前记录保留不变，全部 16 组研究独立进行。
+
+### 平均通勤时间不变时，谁的通勤更久
+
+[逐人对照三份被否决的合成方案](coordination/CALENDAR-COMFORT-VETOES.md)，每份均有 32 人通勤增加、32 人减少。即使总分钟数相同，个人保护仍会生效。[41 种校历和三组权重](coordination/CALENDAR-COMFORT.md)保留了原始未完整获配样本和全部搜索结果。

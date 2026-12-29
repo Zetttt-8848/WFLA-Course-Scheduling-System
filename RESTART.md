@@ -2,6 +2,14 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 41 种校历三权重个人保护试验，未完成
+
+上批远端已核 `272751ed31b0410a0cd803eaf7ed16cba63f81bd`。新登记 123 条合成对照，账本 85,641 行。902 项真实全校验收仍缺必要输入。
+
+- `db1443c` 的[原方案保护试验](university/coordination/CALENDAR-COMFORT.md)覆盖 82,432 种组合。82,374 种改变教师任课门数，其余中 3 种改变接触总量、11 种硬违规、3 种伤及个人。每校只余原方案。三组权重都未能降低双方峰值。独立复核 `python -m university.coordination.calendar_comfort_study verify`。
+- [通勤总量持平下的获益与损失](university/coordination/CALENDAR-COMFORT-VETOES.md)另审查未获采纳的个体后果。`python -m university.coordination.calendar_comfort_vetoes`。不假设实际在读人员的通勤时长。
+- 下一项 `python -m university.ithaca.cluster_study run --out output/dec29/clusters`。保留每个已开始单元，任何超时不可当成不可行。
+
 ## 2026-12-29 · 保留获益和受损者的冲突搜索冻结，未完成
 
 上批已核 `db1443c16bee6c4e8c21d86ed2339989319293cb`。三权重校历实验正做独立归档。总账 85,518 行，902 项真实全校验收均尚未取得合格输入。
