@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 冻结 Austin 逐人空档与假设名额对照，未完成
+
+上一批远端已核 `e092b83df2a4c7022ecafc65566f2165c775b9d0`。本次只冻结分析和测试，进度表保持 86,092 行。902 项正式全校验收仍为空。
+
+- [Austin 长空档对照](university/longhorn/neuro_follow/)保留原 24 个面板、九个人数与资源组合、全部原需求及未排上者，比较两个保护策略。单列每个假设同额下界与前一档能否给出同表见证。不是实际扩容。
+- 已核三份本地输入及父版本，`python -m pytest -q university/longhorn/neuro_follow` 的 12 项测试通过。程序指纹 `ffc7ac15213c0f5ec6091b508be4939928a03c3839d051256d7e1475af4db9fd`。下一步按文档的 run、collect、verify 执行和复核。
+
 ## 2026-12-29 · 实测 Moody 设施停用，未完成
 
 分析冻结并核验 `87ec3b8f44c9f8723847ee83aefc6897efd4faa3`。进度表 86,092 行，新增 369 个 public_simulation 单元。902 项真实全校验收的 N、K、硬违规和通过状态均为空。

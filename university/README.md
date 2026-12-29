@@ -466,3 +466,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 停课后还有多少活动能原时开课
 
 [123 个设施停用事件](longhorn/INTERRUPTION.md)分三种方案重排。允许跨楼的 8 个高恢复单元全是单室停用，最大受损分母 14。整楼停用仍然有明显缺口，且一项超时。这里衡量的是教学活动，未测个人完整课表。
+
+### 同一个人是否又多等了 90 分钟
+
+[Austin 逐人对照](longhorn/neuro_follow/)冻结原时刻、可用班次和每个人的完整获配状态。先保护峰值和相邻长课，再比较空档、午餐、连续时间、早晚课及跨楼变化。另行检查假设净名额的必要条件和同时排下的见证。
