@@ -6,6 +6,8 @@ A Thursday economics discussion disappears from the timetable. Can the students 
 
 Open the downloaded HTML in a browser. If GitHub displays the [file page](index.html), choose **Download raw file**. The replay works offline, including a second study you can save under **Who keeps a full schedule?** The illustrated version below needs no download.
 
+**[Three more decisions](decisions/)** explore what happens when an instructor needs five more minutes, a student’s schedule goes on hold, or a seminar reserves half its places. Each case includes the evidence and a worked example you can read here.
+
 ## Same students, same seats, different weeks
 
 This simulation uses UC Berkeley’s public fall 2026 [ECON C125 lecture](https://classes.berkeley.edu/content/2026-fall-econ-c125-001-lec-001) and [discussion listings](https://classes.berkeley.edu/sections/associated/518212). The cancellation and the students are synthetic. Extra registrations are hypothetical.

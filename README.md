@@ -1,6 +1,6 @@
 # WFLA Course Scheduling System
 
-**[Who keeps a full schedule?](showcase/rights/)** · [A canceled class](showcase/README.md) · [A building closes](showcase/illinois.md) · [Class conflicts](showcase/ithaca.md) · [Compare 41 universities](showcase/schools.md) · [Source atlas](university/provenance/ATLAS.md)
+**[Three scheduling decisions](showcase/decisions/)** · [Who keeps a full schedule?](showcase/rights/) · [A canceled class](showcase/README.md) · [A building closes](showcase/illinois.md) · [Class conflicts](showcase/ithaca.md) · [Compare 41 universities](showcase/schools.md) · [Source atlas](university/provenance/ATLAS.md)
 
 When a discussion section closes, who can keep their courses? This project schedules classes, allocates shared places, and checks each student’s assignments again after a disruption.
 
@@ -12,6 +12,16 @@ The example uses public UC Berkeley class times and synthetic students. **Under 
 - [Check the data sources](university/provenance/SCHOOL_INDEX.md) · [See how the threshold is tested](university/campus/PROTOCOL.md) · [Reproduce the analysis](university/showcase/README.md)
 - [Run the scheduling workbench](university/web/README.md) to import de-identified requests locally, generate assignments and audit the exported timetable.
 - [Download the seven-sheet campus workbook](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-sources.xlsx) for institutional headcounts, resource coverage and missing inputs.
+
+## Five minutes short
+
+An instructor finishes at 17:00 in one building and starts at 17:10 in another. Suppose the walk takes 15 minutes. Which lecture would you move? In one simulated plan, two repairs protect exactly the same students. One makes 450 students finish later. The other affects 673.
+
+[![A lecture moved on Wednesdays can change the transfer window, student end times and long staff breaks.](showcase/decisions/berkeley.png)](showcase/decisions/)
+
+[Read the three illustrated cases on GitHub](showcase/decisions/) · [Try the controls offline](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/decisions/index.html) · [Check the calculations](university/showcase/decisions/)
+
+The other two cases distinguish first placements from recoveries at UT Austin and test who could use a reserved place at UC Irvine. The simulations and historic counts cannot establish real campus-wide feasibility.
 
 ## Who keeps a full schedule?
 

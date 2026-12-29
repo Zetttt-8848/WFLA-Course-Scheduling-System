@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@DIGEST@@'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Try three scheduling decisions with dated public evidence from Berkeley, Austin and Irvine. Explore who waits, who moves and which seats can be counted.">
+<title>Three scheduling decisions · WFLA</title>
+<link rel="icon" href="@@MARK@@">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a href="#story" class="skip">Skip to experiment</a>
+<header>
+  <div class="wrap mast">
+    <div class="brand"><img src="@@MARK@@" width="34" height="34" alt="">WFLA <span>Scheduling lab</span></div>
+    <nav aria-label="Choose a scheduling case">
+      <a href="#berkeley"><span>01</span> Berkeley</a>
+      <a href="#austin"><span>02</span> Austin</a>
+      <a href="#irvine"><span>03</span> Irvine</a>
+    </nav>
+    <a class="github" href="@@REPO@@" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="story" class="wrap" tabindex="-1">
+<noscript><h1>Three scheduling decisions</h1><p>JavaScript powers the local comparisons. Read the <a href="@@REPO@@">illustrated research note on GitHub</a> for the findings and sources.</p></noscript>
+<section id="berkeley" aria-labelledby="b-title" hidden>
+  <div class="intro">
+    <div><div class="kicker">UC Berkeley <b>·</b> Fall 2026 <b>·</b> Simulation</div>
+      <h1 id="b-title">Five minutes <em>short.</em></h1>
+    </div>
+    <p>One teaching label appears in two buildings on 13 Wednesdays. Move a lecture and see who finishes later if the instructor needs 15 minutes to cross campus.</p>
+  </div>
+  <div class="tools">
+    <label class="control grow"><span>Starting plan</span><select id="parent"></select></label>
+    <div class="minor" id="starting"></div>
+    <button data-reset type="button">Reset</button>
+  </div>
+  <div class="split">
+    <div>
+      <div class="route blue">
+        <div class="station">
+          <svg width="88" height="60" viewBox="0 0 88 60" aria-hidden="true">
+            <path d="M3 57h82M11 57V13h66v44M9 13h70V9H9zM17 9V5h54v4M14 21h60M14 29h60M14 37h60M14 45h60M17 15v30m9-30v30m9-30v30m9-30v30m9-30v30m9-30v30m9-30v30M34 57v-9h20v9M44 48v9"/>
+          </svg>
+          <strong id="from"></strong><span>375 ends 17:00</span>
+        </div>
+        <div class="walk"><span id="elapsed"></span><div class="dotted"></div><span id="need"></span></div>
+        <div class="station">
+          <svg width="88" height="60" viewBox="0 0 88 60" aria-hidden="true">
+            <path d="M2 57h84M9 52h70M12 48h64M8 22h72L44 5zM21 18h46L44 9zM11 22v4h66v-4M14 26v22m5-22v22m6-22v22m5-22v22m6-22v22m5-22v22m6-22v22m5-22v22m6-22v22m5-22v22m6-22v22m5-22v22"/>
+          </svg>
+          <strong id="to"></strong><span id="arrival"></span>
+        </div>
+      </div>
+      <div class="clock" id="clock">
+        <div class="row">
+          <h2>Move the lectures</h2>
+          <fieldset class="switch"><legend class="sr">Which meetings to change</legend>
+            <label><input type="radio" name="day" value="W" checked><span>Wed only</span></label>
+            <label><input type="radio" name="day" value="MW"><span>Mon + Wed</span></label>
+          </fieldset>
+        </div>
+        <div class="times grid3" aria-hidden="true"><span>Booking</span><b>17:00</b><b>18:30</b><b>20:00</b></div>
+        <div id="lecture"></div>
+        <p id="clock-hint" class="minor">Pick a start in each row. Teaching starts 10 minutes after booking. Each booking lasts 90 minutes.</p>
+      </div>
+    </div>
+    <aside class="result" id="b-result" aria-live="polite" aria-atomic="true"></aside>
+  </div>
+  <div class="examples">
+    <span class="fine">Compare</span>
+    <button id="original">Original</button>
+    <button id="late">Wed 20:00 / 18:30</button>
+    <button id="swap">Swap starts</button>
+    <button id="evans">100A to Evans</button>
+    <button id="wheeler">375 to Wheeler</button>
+  </div>
+  <div class="limit">@@LIMIT@@</div>
+  <div class="sectionhead">
+    <div><div class="kicker">All starting plans · v3c</div><h2>Where the options close</h2></div>
+    <p id="b-summary"></p>
+  </div>
+  <div id="b-chart"></div>
+  <div class="row heading"><h3 id="ledger-title"></h3><a href="#story">Back to controls ↑</a></div>
+  <p class="minor" id="ledger-note"></p>
+  <div id="ledger"></div>
+  <div class="copy">
+    <p><strong>Why keep a failed plan?</strong> The earlier plan measures how much a move changes individual days. The 15-minute transfer rule makes that baseline unusable. No rejected row receives a student allocation score. Instructor effects on rejected clocks describe hypothetical calendars.</p>
+    <p><strong>What stays fixed?</strong> All 5,431 lecture requests across six rosters remain. Pairing combines requests into simulated people. Every recipient keeps their earlier complete schedule entitlement. The model may switch ECON 140 discussions under the workload protections. It cannot trade an incumbent for a new recipient.</p>
+  </div>
+  <div class="refs">
+    <a href="@@B@@/README.md">Berkeley case</a><a href="@@B@@/DESIGN.md">Assumptions &amp; primary sources</a>
+    <a href="@@B@@/results.json">1,026 attempts</a><a href="@@B@@/review.py">Independent review</a>
+  </div>
+</section>
+<section id="austin" aria-labelledby="a-title" hidden>
+  <div class="intro">
+    <div><div class="kicker">UT Austin <b>·</b> Fall 2026 <b>·</b> Simulation</div>
+      <h1 id="a-title">Who came <em>back?</em></h1>
+    </div>
+    <p>New obligations put a 17-credit Neuroscience and Computer Science plan under review. Follow four stages to see who gets a schedule back and who gets one for the first time.</p>
+  </div>
+  <div class="tools a-tools">
+    <label class="control"><span>Source edition</span><select id="edition"></select></label>
+    <label class="control"><span>Lab rotation</span><select id="rotation"></select></label>
+    <label class="control"><span>Extra walk</span><select id="walk"></select></label>
+    <label class="control"><span>Applicants</span><select id="N"></select></label>
+    <label class="control"><span>Quota per pool</span><select id="q"></select></label>
+    <button data-reset>Reset</button>
+  </div>
+  <div class="split">
+    <div>
+      <div class="blue people">
+        <div class="row"><strong id="a-sample"></strong><span>One mark per applicant</span></div>
+        <div id="dots" aria-hidden="true"></div>
+        <div id="a-legend"></div>
+      </div>
+      <fieldset class="stages">
+        <legend class="sr">Choose a repair stage</legend>
+        <label><input name="stage" value="freeze" type="radio"><span><b>1</b>Hold</span></label>
+        <label><input name="stage" value="ugs" type="radio"><span><b>2</b>One slot</span></label>
+        <label><input name="stage" value="reselect" type="radio"><span><b>3</b>All six</span></label>
+        <label><input name="stage" value="residual" type="radio" checked><span><b>4</b>Fill</span></label>
+      </fieldset>
+      <p id="stage-hint"></p>
+    </div>
+    <aside class="result" id="a-result" aria-live="polite" aria-atomic="true"></aside>
+  </div>
+  <div class="limit">@@LIMIT@@</div>
+  <div class="sectionhead">
+    <div><div class="kicker">Selected sample · returning applicants</div><h2>The price of a repair</h2></div>
+    <p>Every recovered applicant keeps eight workload protections relative to the previous plan (v1b). Compare their original schedules (v1) and a different cost appears.</p>
+  </div>
+  <div id="work"></div>
+  <div class="copy">
+    <div><h3>What triggered the holds?</h3><p id="reasons"></p><div id="flags"></div></div>
+    <div><h3>What if tickets were available?</h3>
+      <p>The four Hogg Memorial Auditorium events on September 29–30 share hypothetical limits. This separate test keeps earlier schedules fixed. Actual admissions are unknown.</p>
+      <label class="control" id="tickets"><span>Tested tickets per event</span><select id="quota"></select></label>
+      <p id="ticket-result" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="sectionhead">
+    <div><div class="kicker">216 samples · v1c</div><h2>Recovery and first service</h2></div>
+    <p>Repeated positions across overlapping simulations are counted once per sample. No figure here measures the number of students at UT Austin.</p>
+  </div>
+  <div class="copy" id="a-summary"></div>
+  <div class="refs">
+    <a href="@@A@@/RESULTS.md">Austin results</a><a href="@@A@@/README.md">Calendar &amp; event rules</a>
+    <a href="@@A@@/results.json">216 samples</a><a href="@@V@@/results.json">v1b baseline</a>
+    <a href="@@A@@/review.py">Independent review</a><a href="@@M@@/RESULTS.md">Later seat bound</a>
+  </div>
+</section>
+<section id="irvine" aria-labelledby="u-title" hidden>
+  <div class="intro">
+    <div><div class="kicker">UC Irvine <b>·</b> Spring 2014 <b>·</b> Public records</div>
+      <h1 id="u-title">One class, <em>many codes.</em></h1>
+    </div>
+    <p>Course listings can repeat a shared limit. Compare four snapshots of the same quarter, then test how a new-student reserve changes the places a continuing student might use.</p>
+  </div>
+  <div class="tools u-tools">
+    <fieldset class="switch" id="dates"><legend class="sr">Snapshot date</legend></fieldset>
+    <div id="u-context" class="minor"></div>
+    <button data-reset>Reset</button>
+  </div>
+  <div class="split">
+    <div>
+      <div class="blue bars">
+        <div class="row"><strong>Printed limits</strong><span id="cluster"></span></div>
+        <div id="bars"></div>
+      </div>
+      <fieldset class="switch count">
+        <legend class="sr">Count each repeated maximum</legend>
+        <label><input type="radio" name="count" value="repeated"><span>Once per code</span></label>
+        <label><input type="radio" name="count" value="once" checked><span>Once per group</span></label>
+      </fieldset>
+      <p id="u-hint"></p>
+    </div>
+    <aside class="result" id="u-result" aria-live="polite" aria-atomic="true"></aside>
+  </div>
+  <div class="limit">@@LIMIT@@</div>
+  <div class="sectionhead" id="reserve">
+    <div><div class="kicker">February 28 only · University Studies 7</div><h2>Who can use the remaining seats?</h2></div>
+    <p>Twelve seminars list 20 places each, with ten reserved for new students. Three admit only new students. Assume each new student already enrolled counts toward the reserve.</p>
+  </div>
+  <div class="split">
+    <div>
+      <div class="blue seats">
+        <div class="row"><strong>Nine open sections</strong><span>180 printed places</span></div>
+        <div id="open" aria-hidden="true"></div>
+        <div id="seat-legend"></div>
+      </div>
+      <label for="newcomers" class="row sliderlab">New students among the 54 enrolled <output id="new-value" for="newcomers"></output></label>
+      <input id="newcomers" type="range" min="0" max="54" value="0">
+      <div class="row minor"><span>All continuing</span><span>All new</span></div>
+    </div>
+    <aside class="result" id="reserve-result" aria-live="polite" aria-atomic="true"></aside>
+  </div>
+  <div class="copy" id="seminar"></div>
+  <div class="refs">
+    <a href="@@U@@/README.md">Irvine records</a><a href="@@U@@/METHOD.md">Counting method</a>
+    <a href="@@U@@/snapshots.json">Four snapshots</a><a href="@@U@@/independent.py">Independent review</a>
+    <a href="https://www.reg.uci.edu/soc/archive_20140228_s14/Uni_Stu_08.html">Registrar’s February page</a>
+  </div>
+</section>
+<footer hidden>
+  <div><button id="download">Save this comparison ↓</button><span> JSON · offline</span></div>
+  <a id="next"></a>
+</footer>
+</main>
+<script type="application/json" id="records">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

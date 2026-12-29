@@ -2,6 +2,14 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 三校英文交互案例和 GitHub 图文，未完成
+
+上批远端已核 `94a4be5517c931cc89c3e804c67c88c29edb76d2`。进度表保持 89,500 行。五份公开存档完全复用，展示不产生新实验。902 个真实场景未验收。
+
+- [GitHub 图文](showcase/decisions/)和单文件离线交互展示 Berkeley 教师转场、Austin 首次排课与恢复的差别以及 Irvine 预留资格。新增核对 216 个 v1e 上界，将原 v1c 的 140 个表面余位与后来联合上限对照。英文案例不含校内个人材料。
+- `python -m university.showcase.decisions --check`、7 项测试及 `node university/showcase/decisions/browser.cjs output/decisions-review` 完成。Chrome 159.0.8154.113 从 320 到 1,920 像素共 72 组布局，1,026 个调课候选、864 个恢复阶段、440 个活动配额、8 次跨列计算与 55 个预留设置吻合。6 次比较导出通过，无外联和控制台报错。三张屏幕图与复跑逐字节相同。手机为模拟触控，实体设备、读屏、其他浏览器未测。
+- 第 180 次工作流的 Windows 和 Ubuntu 均通过。后续在本地排课工作台接入补排、撤销和复核包。
+
 ## 2026-12-29 · Austin 全员保护换班的上界验证，未完成
 
 上批远端已核 `e46cbb5c5ae02dcc99d63c73c74aa59be6b7b313`。进度表 89,500 行，新增 216 条公开课表仿真。冻结于 `9e4cdd371f7070d099c5eeba0d1ead3aa57ab612`。结果摘要 `6e3a720127509b98663a557ffec6f2c4656d5530c1a58fd92978a0dd77fe7d21`。902 条真实验收尚不可算。

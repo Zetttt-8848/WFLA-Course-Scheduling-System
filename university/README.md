@@ -554,3 +554,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 三项资源为什么没有留下完整位置
 
 [奥斯汀换班结果与整数证明](longhorn/neuro_follow/mobility/RESULTS.md)复核了 216 个模拟条件。即使全部已排学生都能在个人保障下换班，两个 C S 312 席位池和一个 BIO 311C 同时段上限仍共同阻止新增完整课表。
+
+### 面向读者的三个决策
+
+[直接阅读](../showcase/decisions/)可比较转场时间、恢复课表和预留席位，下载的单个 HTML 也可离线操作。[构建代码和浏览器检查](showcase/decisions/)核对五份公开存档和图文。
