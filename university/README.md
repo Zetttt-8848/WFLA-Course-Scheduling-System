@@ -458,3 +458,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 零获配和完整获配需要同时报告
 
 [Dartmouth 个案](provenance/request_supply/DARTMOUTH.md)与[公开数据集筛选记录](provenance/request_supply/DATASETS.md)区分课程志愿录取、完整课表和校级可行率。公开检索仅找到相关的局部观察，缺少对目标学校和当期全体请求的核验。
+
+### 教室突发停用的替换条件
+
+[Moody 设施实验](longhorn/INTERRUPTION_METHOD.md)先冻结可替换教室与复查规则。两份公开说明有出入的教室继续计入损失。真正可用的房间、跨楼通勤和学生恢复情况仍需核验。

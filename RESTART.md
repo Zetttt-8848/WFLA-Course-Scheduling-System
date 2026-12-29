@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 冻结 Moody 设施停用求解与校验，未完成
+
+上批远端已核 `8a1d26a9b4ae290de0561f035b830f7334920da1`。本次冻结方法和代码，没有新增案例成绩。进度表保持 85,723 行。902 项真实全校验收仍为空。
+
+- [方法与原始资料说明](university/longhorn/INTERRUPTION_METHOD.md)规定 38 个房间及 3 栋楼、三个影响期、三种方案，共 369 个公开课表仿真单元。以受损活动日为单位，不能据此计算学生获配或恢复率。相同标签、占用、辅助设施、容量与替换资格均单独审查。
+- 本地已核 39 个设施页面及两份课表投影，运行 `python -m pytest -q university/longhorn/test_interruption.py university/longhorn/test_moody.py`，22 通过，结果档待生成跳过 1。分析摘要 `c82c91ea071b93a11e5f03f5b49b0391562083ed519f764c5dcaf4939279458e`。下步在已配置本机输入路径的环境执行文档中的一次性 run、collect、verify。
+
 ## 2026-12-29 · Dartmouth 选课结果与公开数据集筛选，未完成
 
 上批远端已核 `6c70a687a0130d5b03ab98e840feb01a68f20106`。进度表 85,723 行，Dartmouth 新增一条真实局部参考。跨校检索没有新增验收结果。902 项真实全校指标仍然未知。
