@@ -462,3 +462,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 教室突发停用的替换条件
 
 [Moody 设施实验](longhorn/INTERRUPTION_METHOD.md)先冻结可替换教室与复查规则。两份公开说明有出入的教室继续计入损失。真正可用的房间、跨楼通勤和学生恢复情况仍需核验。
+
+### 停课后还有多少活动能原时开课
+
+[123 个设施停用事件](longhorn/INTERRUPTION.md)分三种方案重排。允许跨楼的 8 个高恢复单元全是单室停用，最大受损分母 14。整楼停用仍然有明显缺口，且一项超时。这里衡量的是教学活动，未测个人完整课表。

@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .longhorn import interruption as moody_interruption
 from .provenance.request_supply import dartmouth as election_summary
 from .census import teaching_load
 from .provenance.request_supply import channels as request_channels
@@ -591,7 +592,8 @@ def records():
                    cluster_results,
                    request_channels,
                    teaching_load,
-                   election_summary):
+                   election_summary,
+                   moody_interruption):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

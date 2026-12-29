@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 实测 Moody 设施停用，未完成
+
+分析冻结并核验 `87ec3b8f44c9f8723847ee83aefc6897efd4faa3`。进度表 86,092 行，新增 369 个 public_simulation 单元。902 项真实全校验收的 N、K、硬违规和通过状态均为空。
+
+- [Austin 报告](university/longhorn/INTERRUPTION.md)保留 123 个停用事件。353 个有损害且经独立重建两个目标，15 个无损害，1 个超时。楼内调换和跨楼方案分别有 4 和 8 个单元保住至少 95% 的活动。学生获配、人员通勤及房间使用权并未核实。
+- 整栋 CMA 停用至学期末的跨楼方案超时，事后按单间恢复上界相加，至多保住 967/2,636 个活动，缺口至少 1,538。原结果没有替换。已跑 `python -m university.longhorn.interruption check`、`verify --authorized-local`、`python -m university.longhorn.interruption_report --check` 及 25 项测试。可离线复验公开结果，原始投影及 39 个网页仅限本地。下步对照分解求解与完整人员路径。
+
 ## 2026-12-29 · 冻结 Moody 设施停用求解与校验，未完成
 
 上批远端已核 `8a1d26a9b4ae290de0561f035b830f7334920da1`。本次冻结方法和代码，没有新增案例成绩。进度表保持 85,723 行。902 项真实全校验收仍为空。
