@@ -73,6 +73,8 @@ The data cannot identify everyone who tried to enroll. No complete student sched
 
 [All four indexes]({src['master']}) · [Field guide]({src['glossary']}) · [Calendar]({src['calendar']}) · [2013–14 catalogue, PDF p. 14]({src['numbering']}) · [Aggregate data](snapshots.json) · [Dictionary and replay](METHOD.md)
 
+[Download the filterable workbook](irvine.xlsx) · [How to use its ten sheets](METHOD.md#filtering-the-workbook)
+
 ## One quarter, four observations
 
 {overall}

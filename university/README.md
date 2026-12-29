@@ -494,3 +494,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 一场指定讲座会使谁的课表失效
 
 [奥斯汀后续实验的事前规则](longhorn/neuro_follow/events/README.md)将更多考试和到场要求带回上次的排课结果。先冻结原安排，再分别检验只换研讨课、重新选班及使用剩余名额。真实活动票额未知。对活动时段的假设容量计算单独列出。
+
+### 可按日期和科目筛选的尔湾表格
+
+[下载 10 张 Excel 表](provenance/irvine_term/irvine.xlsx) · [筛选示例与复算方法](provenance/irvine_term/METHOD.md#filtering-the-workbook)。同一日期下选择 CSE 会看到两个院系。蓝色课程简称直达当时的官网页面。合班、候补、限制和日期间的变化分别可查。表中不含任何学生的选课单。

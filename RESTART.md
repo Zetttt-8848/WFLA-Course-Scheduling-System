@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · UCI 可筛选工作簿，未完成
+
+上批远端已核 `2cb924c84b1bc4ac90de5ccc0cb4eb959e460833`。本次 [十张表](university/provenance/irvine_term/irvine.xlsx)展示已进入进度表的四期档案，不另计四个学期或排课样本。仍有 86,906 行，902 条真实正式记录全部未验证。
+
+- 1,624 行，23,413 个非空单元格，1,625 条公式及 1,624 个链接。逐格验证和第二个读取器的独立交叉检查均通过。十张表的预览范围已检查。8 种人为篡改测试均拦截，本模块 49 项测试通过。已绑定版本与本机重新绑定的 SHA-256 均为 `631af3f4c5f01a856aac8f134decc7ab780ad0f651eafa3a3f45b3204b288e40`。没有在所有版本的 Excel 中验证显示，也未重新直连所有原 HTML。
+- [重建](university/provenance/irvine_term/METHOD.md#filtering-the-workbook)用 `python -m university.provenance.irvine_term.workbook --out output/local-irvine/linked.xlsx`，须新路径。接着检查 Berkeley 的课程选择研究与实际注册差别，保留旧结论和未核实请求。
+
 ## 2026-12-29 · Austin 强制活动与考试重排预注册，未完成
 
 上批远端已核 `a1d44c4d45fcc90aa675974e94a014604b6b47a8`。本次只冻结 [v1c 研究协议](university/longhorn/neuro_follow/events/README.md)与可执行代码，研究摘要 `7ff22add36b4f93ca6ff7ac6bd77d72283cbd918ddcf88e3f999eb7b78d956aa`。沿用 24 组、216 个条件，4 个阶段共 864 个单元，每阶段 12,960 个重复模拟位置。原来 8,712 个缺额一律保留。正式 902 项未知，进度表保持 86,906 行。

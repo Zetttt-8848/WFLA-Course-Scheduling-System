@@ -64,3 +64,31 @@ python -m university.provenance.irvine_term --fetch
 ~~~
 
 No request population, original alternatives, degree progress, per-student rights, assigned workloads, course credit totals per person, dated room permissions or affected-student recovery rates were obtained. All formal fields remain null.
+
+## Filtering the workbook
+
+[Download the workbook](irvine.xlsx) and open it in a spreadsheet viewer. All ten sheets have a filter in row 4 and keep the column headers visible as you scroll. Blue cells point to official pages. Green cells contain formulas. Highlighted cells in Queues, Rules and Links flag disabled queues, enrollment above a displayed limit or unresolved cross-list observations. The four dates describe **the same Spring 2014 quarter**. No column counts individual applicants.
+
+1. Start in **Quarter**. The date opens the corresponding registrar index. The totals sum the full Subjects table by date even when its displayed rows are filtered. The rightmost difference must be zero.
+2. In **Subjects** select 2014-05-02 and CSE. The two hits represent distinct directory entries. Follow the two blue links and compare the organizational headings. Use Archive and Page as the joint key in Subjects, Queues and Rules. Never join on the abbreviation alone.
+3. **Units** and **Types** show two ways of grouping codes. The type totals count only the two undergraduate-numbered divisions. Zero-credit discussions and laboratories remain represented. The directory includes additional levels.
+4. In **Queues**, filter the WL off column for values above zero. Compare the February dates with May. A blank numeric sum has no observed numbers. A displayed zero comes from observed numbers. Disabled queues and the n/a marker have separate counts. The two checks cover the status and queue partitions.
+5. **Rules** preserves overlaps. **Links** restricts its duplication calculation to the groups with equal displayed maxima. **Changes** gives both sides of each interval. A matching code with a changed identity contributes to Key changed instead of Matching.
+6. **Reserve** is a conditional exercise. The five rows combine seminars with the same status and enrollment. Summing columns G through I gives respectively 156, 36 and 90. NewOnly rows contribute zero to both ordinary-access endpoints. The checker separately enumerates all possible counts of incoming students in each row. **Sources** documents the four indexes, catalogue, field guide and particular sections.
+
+### Workbook replication
+
+Run these offline from the repository root. The first command checks all 23,413 nonempty cells, including 1,625 expressions and their cached results, the order and filtering of the ten sheets and 1,624 source destinations. The second rebuilds native hyperlink relationships on the validated design into a new file. It preserves the cell content. No website or additional spreadsheet runtime is needed. An offline URL match checks the stored target. It does not confirm the server is currently reachable.
+
+~~~sh
+python -m university.provenance.irvine_term.workbook
+python -m university.provenance.irvine_term.workbook --out output/local-irvine/linked.xlsx
+python -m pytest -q university/provenance/irvine_term/test_workbook.py
+~~~
+
+For a fresh layout build, use Node.js 24 with `@oai/artifact-tool` 2.8.194 if available to the JavaScript runtime. This optional path exports the formulas, their cached values and ten preview ranges for inspection. A new export can use different relationship identifiers. The Python step checks the same source values, warnings, formulas and table ranges before it binds the source links. Neither path fetches or republishes original listings.
+
+~~~sh
+node university/provenance/irvine_term/book.mjs university/provenance/irvine_term output/local-irvine/design
+python -m university.provenance.irvine_term.workbook --design output/local-irvine/design/irvine-design.xlsx --out output/local-irvine/fresh.xlsx
+~~~

@@ -6,6 +6,8 @@ The data cannot identify everyone who tried to enroll. No complete student sched
 
 [All four indexes](https://www.reg.uci.edu/soc/archives_quarterly.html) · [Field guide](https://www.reg.uci.edu/help/WebSoc-Columns.shtml) · [Calendar](https://reg.uci.edu/calendars/quarterly/2013-2014/quarterly13-14.html) · [2013–14 catalogue, PDF p. 14](https://catalogue.uci.edu/previouseditions/2013-14/pdf/2013-14.pdf#page=14) · [Aggregate data](snapshots.json) · [Dictionary and replay](METHOD.md)
 
+[Download the filterable workbook](irvine.xlsx) · [How to use its ten sheets](METHOD.md#filtering-the-workbook)
+
 ## One quarter, four observations
 
 | Archive | All codes | Lower | Upper | Recreation | Other numbers | UG codes | UG Enr | UG Req | Req below Enr |
