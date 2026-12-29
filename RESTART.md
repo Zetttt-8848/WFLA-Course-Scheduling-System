@@ -2,6 +2,14 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Austin 全员保护换班的上界验证，未完成
+
+上批远端已核 `e46cbb5c5ae02dcc99d63c73c74aa59be6b7b313`。进度表 89,500 行，新增 216 条公开课表仿真。冻结于 `9e4cdd371f7070d099c5eeba0d1ead3aa57ab612`。结果摘要 `6e3a720127509b98663a557ffec6f2c4656d5530c1a58fd92978a0dd77fe7d21`。902 条真实验收尚不可算。
+
+- [全员保护换班](university/longhorn/neuro_follow/mobility/RESULTS.md)按时复核 216/216 个模拟条件，新增人数与上界均为 0。2,884 个既有完整获配人次均保留。与 v1 first 比，652 人次长空档恶化，110 人次换楼增加。与 v1c 比，八项指标全部维持原值。
+- 在看似有余位的 24 个条件中，独立枚举 17、58 和 1,142 种可选课表，每个人分别至少占 2、1 和 1 份紧缺资源。三个瓶颈的总量仅为 3q，原有两组已用完。只有 4/216 达到模拟情景的算术线。
+- `python -m university.longhorn.neuro_follow.mobility check`、同模块 `.report`、34 项测试及本地 `python -m university.longhorn.neuro_follow.mobility verify` 均通过，有三条第三方弃用提示。下一步溯源 P92 缺失时段，先核查资料，不用默认时段代填。
+
 ## 2026-12-29 · 保留每份既有选课的联合补排工具，未完成
 
 上批远端已核 `7b8b693ad0c1122700e762b3a63493be1ee9c8a0`。进度表保持 89,284 行。此提交是可运行方法与自动测试。发布的 34 人样例只用于构造反例和本地操作核对，正式 902 个单元仍无可验收输入。

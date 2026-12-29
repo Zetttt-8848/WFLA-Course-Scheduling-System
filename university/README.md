@@ -550,3 +550,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 在不退掉已获课程的前提下补排
 
 [运行与复核](access/README.md)可以重放一个 34 人的合成例子。30 个讲课座位有 5 个指定资格，另须联选实验。补排后仍有 7 人一门也没排上。每份导出可回查原有选课、分组差异和单人负担。
+
+### 三项资源为什么没有留下完整位置
+
+[奥斯汀换班结果与整数证明](longhorn/neuro_follow/mobility/RESULTS.md)复核了 216 个模拟条件。即使全部已排学生都能在个人保障下换班，两个 C S 312 席位池和一个 BIO 311C 同时段上限仍共同阻止新增完整课表。
