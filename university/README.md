@@ -410,3 +410,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 在总人数相同的条件下，哪些人可能失去原有安排
 
 [合成分组协议](coordination/conditional-groups-protocol.json)分别考查未发布分配、原完整获配者全保护、保留每项原选课及个人负荷限制。每项独立计算，禁止将不同课表的最优值相加。
+
+### 时段下界和目录身份核对
+
+[Cornell 的 16 项整数检查](ithaca/WEIGHTS.md)把历史本科编码档抽象时段区间收紧到 16–21。[目录第十六版](catalogs/pathways/recovery/)区分新找到的 1 项现行和 3 项旧版培养依据。跨版资料关联 4,327 个原始编号，附四年课号示例的仅 612 个。

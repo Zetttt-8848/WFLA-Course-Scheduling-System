@@ -2,6 +2,14 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 复算时段下界及专业目录第十六版，未完成
+
+上批已核 `4f9986b210c25e2394957ac9ae1a5dc81082d175`。新增 16 项公开登记投影、41 所学校覆盖快照和 5 份来源复核，累计 85,461 行。902 项真实全校指标保持未知。
+
+- [Cornell 2019 投影结果](university/ithaca/WEIGHTS.md)。冻结版本 `9626d37` 单次试验 16 项均在限时内，已从校验和匹配的公开源独立重复全部 16 组，重建摘要 `925b35575431cacdcdf4c265fa2c8ce5e3618253cfb3e840fb56003361c0bfdd`。本科编码档下界 15→16，联合档 24 不变。一个主问题未解，保留最后权重的独立整数证明。复核 `python -m university.ithaca.weight_results` 及 `python -m university.ithaca.weight_study replay`。
+- [目录核对](university/catalogs/pathways/recovery/)复查 11 份 PDF 的 23 页、1 张 HTML 和两条重定向，形成 4,327/4,332 项跨版资料关联。一项现行和三项历史依据分别列示。请执行 `python -m university.catalogs.pathways.recovery.coverage --full`。相关本地回归 24 项通过，未分发原始记录。
+- 下一步从已登记的合成条件试验回算各组及个人代价，并检查 Moreau 时段来源。
+
 ## 2026-12-29 · 保护既有获配的条件实验代码冻结，未完成
 
 上批远端已核 `9626d37f6fbf9a3df4c352f01b903c60639aa495`。本次冻结[条件试验](university/coordination/conditional-groups-protocol.json)的独立上界、有限反例、权益保护、候选求解与计时复核。保留原始 41 份合成校历案例及其 6 项对照。试验不参与真实验收，进度表仍为 85,399 行。

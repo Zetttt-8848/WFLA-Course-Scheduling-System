@@ -1,0 +1,169 @@
+{
+  "cmu.edu/p/5a4435a0c2ffdef50cde": {
+    "decision": "historical",
+    "primary": "cmu08",
+    "checks": ["cmu26degrees"],
+    "finding": "校方 2008–10 年目录第 101 页同时给出该跨学院理学学士的要求和八学期示例。两学院均须认可入学资格。只记录历史版本。",
+    "rules": {
+      "degrees": ["BS"],
+      "degree_units": 360,
+      "mathematics": 85,
+      "probability_statistics": 36,
+      "data_analysis": 27,
+      "statistics_electives": 18,
+      "other_joint_core_range": [103, 107],
+      "both_colleges_required": true,
+      "preference": ["21-325", "36-225"]
+    },
+    "codes": ["21-120", "21-122", "21-241", "21-292", "21-325", "36-226", "36-401", "36-402"],
+    "plan": {
+      "kind": "sample",
+      "first_year": 1,
+      "terms": ["21-120", "21-122", "21-241", "21-292", "21-325", "36-226", "36-401", "36-402"]
+    }
+  },
+  "cmu.edu/p/62a4ce340a6a74f493c5": {
+    "decision": "historical",
+    "primary": "cmu25ams",
+    "checks": ["cmu25degrees", "cmu26degrees"],
+    "finding": "2025–26 年学位索引确认 BA。院系目录开头是主修，后文另列辅修。主修样表只给出三、四年级。2026–27 年索引未提供同名学位。",
+    "rules": {
+      "degrees": ["BA"],
+      "major_units": [108, 114],
+      "core_units": [36, 42],
+      "foundations_units": 27,
+      "theory_analysis_units": 45,
+      "course_counts": [4, 3, 5],
+      "core_transfer_placement_allowed": false,
+      "overlap_cap_excluding_general_education": 4,
+      "thesis_requires_advisor_approval": true
+    },
+    "codes": ["82-283", "82-580"],
+    "plan": {
+      "kind": "sample",
+      "first_year": 3,
+      "terms": ["82-283", null, null, "82-580"]
+    }
+  },
+  "cmu.edu/p/e8086913ac6220533702": {
+    "decision": "historical",
+    "primary": "cmu25history",
+    "checks": ["cmu25degrees", "cmu26degrees"],
+    "finding": "2025–26 年同一主修可授 BA 或 BS。本科四年示例里，二年级只列类别。2026–27 年索引另列 History BA，未据此对应原专业。",
+    "rules": {
+      "degrees": ["BA", "BS"],
+      "major_units": 93,
+      "general_education_units": 9,
+      "required_units": 21,
+      "survey_units": 18,
+      "electives_units": 45,
+      "other_department_elective_cap": 27,
+      "writing_min_grade": "C",
+      "writing_courses": ["79-200", "79-420"],
+      "general_education_choices": ["79-145", "79-160", "79-189"],
+      "bs_normal_science_focus_within_major": 45,
+      "internship_counts_for_major": false
+    },
+    "codes": ["79-145", "79-200", "79-420"],
+    "plan": {
+      "kind": "sample",
+      "first_year": 1,
+      "terms": ["79-145", null, null, null, "79-200", null, "79-420", null]
+    }
+  },
+  "cornell.edu/p/9a4e5b1fdf4e4565b2fc": {
+    "decision": "excluded",
+    "primary": null,
+    "checks": ["cornell"],
+    "finding": "校方明确 BANA-MS 是研究生项目，保留目录 ID 与原分母，不纳入本科专业依据。",
+    "comparison": {
+      "level": "graduate",
+      "months": 16,
+      "online_credits": 26.5,
+      "residential_credits": 3.5
+    }
+  },
+  "emory.edu/p/ed0ac1f68ccb2dbfe805": {
+    "decision": "conflict",
+    "primary": null,
+    "checks": ["emory_rollins"],
+    "finding": "标题写 BS/MS，学位栏却列 BS/MPH。这个入口与原有另一个 ID 都转到同一 BS/MPH 方案。现有资料不能证明还有不同的 MS，也不能把同一培养方案重复计入。",
+    "comparison": {
+      "other_id": "emory.edu/p/572c4ea347981182bab4",
+      "first_status": 301,
+      "first_location": "https://www.sph.emory.edu/departments/eh/degree-programs/bs-mph-es-eh/index.html",
+      "destination_degree": "BS/MPH",
+      "spring_application_years": [2, 3],
+      "rollins_entry_year": 5,
+      "allowable_eh_credits_for_bs": 6
+    }
+  },
+  "illinois.edu/p/04629bfdf6d139531c30": {
+    "decision": "conflict",
+    "primary": null,
+    "checks": ["ilIndex", "ilDesign"],
+    "finding": "校级索引第 13、14 页的两个专业指向同一方案，授予可持续设计 BS 与艺术设计 MFA。没有将其重复归为城市规划。",
+    "comparison": {
+      "other_id": "illinois.edu/p/cf5bb176ed931725ae64",
+      "destination_majors": ["Sustainable Design", "Art & Design"],
+      "destination_degrees": ["BS", "MFA"]
+    }
+  },
+  "illinois.edu/p/b1c667b43e43a6f32802": {
+    "decision": "conflict",
+    "primary": null,
+    "checks": ["ilIndex", "ilEngineering"],
+    "finding": "索引在 ACES 名下列单独 BS，链接正文为工程学院 BS 与 ACES 的 BSAG 五年制双学位，名称也不同。",
+    "comparison": {
+      "destination_major": "Agricultural & Biological Engineering",
+      "destination_degrees": ["BS", "BSAG"],
+      "years": 5
+    }
+  },
+  "illinois.edu/p/e8b42441182c5d9db56a": {
+    "decision": "conflict",
+    "primary": null,
+    "checks": ["ilIndex", "ilArt"],
+    "finding": "BFA 入口打开 Art Undeclared，说明新生共修、第一年 12 月 1 日定专业并列出五种具体学位方向。未确认同名独立 BFA。",
+    "comparison": {
+      "destination": "Art Undeclared",
+      "declaration_year": 1,
+      "declaration_month_day": "12-01",
+      "specialized_bfa_majors": 5
+    }
+  },
+  "upenn.edu/p/8e6ab95e5c4479d2323f": {
+    "decision": "current",
+    "primary": "penn",
+    "checks": [],
+    "finding": "2026–27 年校级目录列明该 BA 的完整名称、面向 2026 秋及以后入学的要求与八学期负荷。示例没有年级课号。",
+    "rules": {
+      "degrees": ["BA"],
+      "first_cohort": "2026-fall",
+      "degree_units_min": 34,
+      "general_and_free": 20,
+      "language_or_replacement": 6,
+      "placement_test_for_substitution": true,
+      "breadth": 2,
+      "attributes": {
+        "ANHB": 1,
+        "ANHR": 1,
+        "ANHM": 1,
+        "ANHC": 2
+      },
+      "concentration_paper": 1,
+      "major_sector_usual_overlap_cap": 1,
+      "optional_honors": {
+        "minimum_gpa": 3,
+        "minimum_major_gpa": 3.5,
+        "codes": ["MELC 4995", "MELC 4999"]
+      }
+    },
+    "codes": ["MELC 0001", "MELC 0002"],
+    "plan": {
+      "kind": "load_only",
+      "first_year": 1,
+      "terms": [4, 4, 4, 4, 4.5, 4.5, 4.5, 4.5]
+    }
+  }
+}
