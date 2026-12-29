@@ -398,3 +398,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 同样的获配人数可能对应不同的人和安排
 
 [MIT 十年统计与来源索引](provenance/mit_calendar/)可逐行检查 908 个专业登记汇总、554 个独立代码核对项及 9 个年度的师资分类。[60 组方案变动对照](coordination/PHYSICAL-CHANGES.md)分别计算时刻、教师、教室、班级和同学的变化，17 组缺少可比较的完整方案，保留为空。
+
+### 缺一个学分和缺一门课分别怎么查
+
+[Boston University](catalogs/pathways/bu_calendar/)列出 33 份示例路径，按学期重加学分，保留一处 127 与 128 的差异。[合成校历诊断](coordination/CALENDAR-DIAGNOSIS.md)再从每个人的原始请求解释，为什么即便已选到部分课，仍不能算完整获配。

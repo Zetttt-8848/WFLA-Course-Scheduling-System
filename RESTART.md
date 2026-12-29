@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 41 个案例缺课诊断和 BU 培养路径学分对账，未完成
+
+远端已核 `229d8ae9651bbfcd14aafbc8c994a8977a6e6f4e`。本次增加 41 条合成上界和 1 条公开课程资料，进度表 85,399 行。真实全校 902 项均未获得完整输入。
+
+- [分组和原始选项诊断](university/coordination/CALENDAR-DIAGNOSIS.md)保留全部原课表与相同人员的六组对照。Illinois 情景中 44 人缺 R2、12 人同时缺 R2 和 R3，56 人均未满学分。128 人各自可行，固定开课选项下共同核心讲座等限制将总获配人数限制在 72。未把单组上界合并成联合成绩。复核 `python -m university.coordination.calendar_diagnosis_study verify`。
+- [Boston University](university/catalogs/pathways/bu_calendar/) 的 202 个旧编号对应 194 份归档和 192 个规范来源。33 份样例路径含 1,381 个课程位置，25 份可比学位总数中 24 份相符，Global Music Studies 四年合计 127，与最低 128 仍差 1。六张衍生表从本地存档复算后逐字节一致。离线复核 `python -m university.catalogs.pathways.bu_calendar`。
+
 ## 2026-12-29 · 恢复提交 MIT 十年统计表与合成课表变动核对，未完成
 
 12 月 27 日的实验与原始时间戳保留。12 月 29 日确认原开发分支和本机尚未分叉，前次提交两端 CI 通过。冻结[群体与部分选课条件分析](university/coordination/conditional-groups-protocol.json)。原草案时间是本机编写时刻，正式冻结以本次远端提交为准。原始合成 72/128 基线不得替换。
