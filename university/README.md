@@ -478,3 +478,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 减少长空档会不会增加跨楼次数
 
 [Austin 两种学生保护方案](longhorn/neuro_follow/RESULTS.md)比较八项指标和两套基准。八项保护时，完整获配组的学期平均长空档从 82.62 降至 44.56。若只保留三项保护，长空档还会减少，但 1,406 个配对人次的跨楼次数增加。固定的每组净名额均为假设。
+
+### 同样多的人拿齐课，谁需要改动
+
+[Berkeley 经济学联动改时](berkeley/linked_followup/)中，把一门课挪到周一和把另一门课推到晚上都让同样 42 人补齐要求，但改变了不同学生的上课日和空档。原始转场不足、场地冲突和未经确认的教师身份均保留。

@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Berkeley 讲座与讨论班联动实测，未完成
+
+上一批远端已核 `a4139546a2f1ef4026fda825ca688250ab173255`。程序冻结于 `3332346502d7fe9a96658cfa769b4c200b6db1db`。新增 234 个公开课表仿真单元，进度表 86,902 行。全校真实 902 项未验证。
+
+- [Berkeley 联动改时](university/berkeley/linked_followup/)保留 96 个有效优化单元、12 个原始对照、72 项时刻排除和筛选后 54 项跨层固定冲突。72 项时刻排除中另有 24 项也遇到固定冲突。一个 10 分钟转场样本的两个方案都从 4,780 提高到 4,822/4,825 个完整安排，却分别影响 69 人和 447 人。后者为 354 人新增长空档。15 分钟条件受 13 次固定转场冲突影响，条件解不能计作完整成绩。
+- 17 项测试通过，`python -m university.berkeley.linked_followup verify` 已重建全部档案，`python -m university.berkeley.linked_followup export --folder output/berkeley/linked-tables` 导出 20,412 项时钟筛选与逐项分组统计。下一步核实共用标签和未公布的院系占用。
+
 ## 2026-12-29 · Austin 逐人空档与名额对照，未完成
 
 上批远端已核 `3332346502d7fe9a96658cfa769b4c200b6db1db`。本次分析冻结于 `445b08f18499dfc69dc19abc498fc998aebde433`。新增 576 项 public_simulation，进度表 86,668 行。902 项全校真实指标都为空。
