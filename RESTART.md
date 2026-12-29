@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Austin 逐人空档与名额对照，未完成
+
+上批远端已核 `3332346502d7fe9a96658cfa769b4c200b6db1db`。本次分析冻结于 `445b08f18499dfc69dc19abc498fc998aebde433`。新增 576 项 public_simulation，进度表 86,668 行。902 项全校真实指标都为空。
+
+- [长空档报告](university/longhorn/neuro_follow/RESULTS.md)含 432 次策略对照和 144 次假设名额敏感度对照。相对上版个人保护方案，4,248 个完整获配配对人次中 3,636 个长空档减少，612 个持平，八项指标无人次变差。每项策略的 8,712 个未获配人次仍计入覆盖分母。相对最初的覆盖方案仍有 1,196 个长空档变多的人次。
+- `python -m university.longhorn.neuro_follow verify` 以三份投影重放，报告与 16 项测试通过。可用 `python -m university.longhorn.neuro_follow.report --csv output/local-texas/filtered` 导出。下一步检查后续 P95 活动资料带来的 1,056 人次碰撞，保留原试验和双对照。
+
 ## 2026-12-29 · Berkeley 讲座与讨论班联动实验冻结，未完成
 
 上一批远端已核 `445b08f18499dfc69dc19abc498fc998aebde433`。进度表仍为 86,092 行，未新增结果。902 项正式验收指标继续为空。

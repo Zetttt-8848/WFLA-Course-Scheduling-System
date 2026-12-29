@@ -474,3 +474,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 讲座改时会碰到哪些其他教学任务
 
 [Berkeley 经济学实验](berkeley/linked_followup/DESIGN.md)让同一讨论班内所有人共享一个时刻。空班保留场地，其他院系有记录的占用也保留。授课标签相同可能提示跨楼冲突，是否对应同一位教师仍有待校方确认。
+
+### 减少长空档会不会增加跨楼次数
+
+[Austin 两种学生保护方案](longhorn/neuro_follow/RESULTS.md)比较八项指标和两套基准。八项保护时，完整获配组的学期平均长空档从 82.62 降至 44.56。若只保留三项保护，长空档还会减少，但 1,406 个配对人次的跨楼次数增加。固定的每组净名额均为假设。
