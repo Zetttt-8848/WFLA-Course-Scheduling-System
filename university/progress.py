@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .coordination import protected_clocks_progress
 from .coordination import conditional_groups_progress
 from .provenance.notre_dame_moreau import review as nd_moreau
 from .ithaca import weight_results
@@ -577,7 +578,8 @@ def records():
                    physical_changes_progress,
                    calendar_diagnosis_progress, bu_calendar,
                    weight_results, pathway_recovery, reach16_degrees,
-                   conditional_groups_progress, nd_moreau):
+                   conditional_groups_progress, nd_moreau,
+                   protected_clocks_progress):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

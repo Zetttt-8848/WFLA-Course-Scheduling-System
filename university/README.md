@@ -418,3 +418,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 如果把名额交给另一位学生
 
 [同一组合成需求的权益实验](coordination/CONDITIONAL-GROUPS.md)记录每个分组的单独上限、要改变谁的原获配及个人负荷后果。[圣母大学一年级研讨课](provenance/notre_dame_moreau/)另列校方发布的 122 个班、活动日期冲突和转学例外。
+
+### 原课表内能否减少空档
+
+[不变更选课、人员、房间和授课日期的对照](coordination/PROTECTED-CLOCKS.md)保留全部 8 项合成试验。最大一档的联排课表减少 4,525,500 人分钟空档，7,400 名学生受益，教师的早课人次减少 203。双方负荷峰值与高强度连堂次数均无改善。

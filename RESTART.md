@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 逐人逐日保护下调整上课时刻，未完成
+
+上批已核 `19f2aa8c44fdb48a84eab234ba692b808a10af7d`。按 `5bd7b17` 登记的方法保留八条合成结果。进度表累计 85,518 行，902 项全校验收无新增真实输入。
+
+- [逐日保护](university/coordination/PROTECTED-CLOCKS.md)对 7 份可重建课表和 1 个原求解 UNKNOWN 独立回放，14 项测试通过。50,000 人联排版本在全部原选课、教师、教室和日期固定下改动 119 项时刻。7,400 名学生、29 名教师的至少一项受保护指标改善，未见受保护指标退化。双方每日强度峰值 P95 保持 480、240。未取得主目标改善。提案 1.524 秒，含重建、独立检查等共 77.794 秒。
+- `python -m university.coordination.protected_clocks_study verify`。对原始及扰动后的两份输入均做审核，原个人标识仅为虚构。下一项 `python -m university.ithaca.weight_results` 核实历史上下界后按独立登记试验联动改色。
+
 ## 2026-12-29 · 条件分组及一年级校历证据，未完成
 
 上批已核 `0563b21e411408fdf9a8127fa4d48b3883322960`。本轮新增 41 条合成上界、7 条合成候选和 1 条真实局部校历研究。累计 85,510 行。902 个真实全校单元尚缺原始需求及同学期资源证据。
