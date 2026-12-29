@@ -506,3 +506,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 教师只有十分钟能否换楼
 
 [Berkeley 转场修复规则](berkeley/transfer_followup/DESIGN.md)将同系完整时段交换、单日拆分和其他调动分别处理。假设同一教师在两个楼上课，15 分钟的压力条件无法靠只改讨论班解决。试验保留既有受益人，检查每次交换还需要哪些审批。
+
+### 候补和被拒的人有多少重叠
+
+[UC Berkeley 历史数学课与 UCLA 毕业生问卷](provenance/empirical_requests/ACCESS.md)列出可复算的上下界。2013 年四个数学班的候补合计 136，拒绝记录合计 113。仅凭各栏合计无法确认哪些人后来选上了替代课。UCLA 的毕业生调查单独以对应问题的有效回答为分母。

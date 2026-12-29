@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · UC 候补、拒绝与通识课体验，未完成
+
+上批远端已核 `75a82b7004193de34c2f659c4c353c2c3d1e7fdf`。新增 Berkeley 两个春季与 UCLA 一次毕业生问卷，共 3 条真实局部参考。进度表 86,910 条，902 项真实验收未核实。
+
+- [核查报告](university/provenance/empirical_requests/ACCESS.md)保留 4 门同为单班的数学课和当时的全部可见多班说明。2013 年春季开课前第六周，按单班候补去重假设，拒绝但不在同班候补名单的记录范围 43–113。资格不符也在拒绝中。Math 1A 的 83 若改读为 63，范围变成 23–93。两份截图来自同一数据。19 个对照数字的取样变动已记录。
+- UCLA 同一题按入学渠道分别用 262、3,466 作为答题人数。三份官方 PDF 的指纹、图表与区间核查已通过。复核入口 `python -m university.provenance.empirical_requests.access_check --fetch`、`python -m pytest -q university/provenance/empirical_requests/test_access.py`，12 项测试通过。下一步接入 Austin 计时并逐人复核的重排结果。
+
 ## 2026-12-29 · Berkeley 教师转场与讨论班重排预注册，未完成
 
 上批远端已核 `21ae3ec511441c8e855f697305abb2cccaed59c4`。本次先冻结 [v3c](university/berkeley/transfer_followup/DESIGN.md)，延期至正式计时后记录结果。维持 86,907 条进度和 902 项未核全校验收。协议 `9e95c67c4cfcf9bb162dace228fe37438c96e867c480b675f3e9583f25200e8e`。

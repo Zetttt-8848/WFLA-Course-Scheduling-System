@@ -1,0 +1,136 @@
+{
+  "schema": "uc-access-aggregates-v1",
+  "checked": "2026-12-29",
+  "evidence_type": "real_partial",
+  "status": "reference_only",
+  "sources": {
+    "training": [
+      "https://calanswers.berkeley.edu/sites/default/files/Cal%20Answers%20Help%20Desk%20Training%20-%20Curriculum%20-%20All%20Materials.pdf",
+      "98ceea5389713bebd10abe0f005ac028ae9ac392cbe8a3d46c45574f7ef4fec2"
+    ],
+    "homework": [
+      "https://calanswers.berkeley.edu/sites/default/files/student_curriculum_dashboard_overview_homework.pdf",
+      "ce439552fd327d597690f2c9de8d2bf7bd96d913d1abf806b2339f798e5418ed"
+    ],
+    "survey": [
+      "https://www.uei.ucla.edu/wp-content/uploads/2021/07/GE_Ad_Hoc_Report.pdf",
+      "b691a9d56efb54a9ed1c80224c0ac6a03aecf8ee267f68c5663ba54e66cbecfd"
+    ]
+  },
+  "berkeley": {
+    "scope": "lower_division_mathematics_primary",
+    "snapshot": -6,
+    "fields": [
+      "limit",
+      "enrolled",
+      "fill_pct",
+      "queued",
+      "rejected"
+    ],
+    "offerings_both_years": {
+      "24": 2,
+      "32": 1,
+      "53": 2,
+      "54": 2,
+      "55": 1,
+      "1A": 1,
+      "1B": 3,
+      "16A": 1,
+      "16B": 2
+    },
+    "spring_2012": {
+      "32": [100, 39, 39, 0, 0],
+      "55": [125, 125, 100, 23, 13],
+      "1A": [200, 179, 90, 5, 0],
+      "16A": [425, 368, 87, 2, 0]
+    },
+    "spring_2012_eot": {
+      "32": 38,
+      "55": 174,
+      "1A": 202,
+      "16A": 428
+    },
+    "spring_2013": {
+      "32": [50, 50, 100, 20, 30],
+      "55": [185, 175, 95, 37, 0],
+      "1A": [238, 238, 100, 50, 83],
+      "16A": [440, 375, 85, 29, 0]
+    }
+  },
+  "ucla": {
+    "scope": "2018_senior_survey",
+    "unit": "respondents",
+    "percentage_unit": "tenths_of_percent",
+    "ge_item": {
+      "transfer": [
+        262,
+        [
+          282,
+          611,
+          57,
+          50
+        ]
+      ],
+      "freshman_admit": [
+        3466,
+        [
+          279,
+          604,
+          90,
+          28
+        ]
+      ]
+    },
+    "tables": {
+      "6": [
+        244,
+        {
+          "schedule_fit": [61, 250],
+          "difficulty": [67, 275],
+          "duration": [66, 270],
+          "dislike": [120, 492],
+          "other": [37, 152]
+        }
+      ],
+      "7": [
+        4785,
+        {
+          "difficulty": [539, 113],
+          "duration": [1633, 341],
+          "topics": [1387, 290],
+          "other": [2036, 425]
+        }
+      ],
+      "6b": [
+        29,
+        {
+          "transfer": [6, 207],
+          "no_credits_needed": [5, 172],
+          "priorities": [4, 138],
+          "dislike": [3, 103],
+          "personal": [3, 103],
+          "unaware": [2, 69],
+          "conflict": [2, 69],
+          "writing": [2, 69],
+          "other": [3, 103]
+        }
+      ],
+      "7b": [
+        1686,
+        {
+          "transfer": [1118, 663],
+          "unaware": [167, 99],
+          "low_benefit": [131, 78],
+          "conflict": [110, 65],
+          "major": [51, 30],
+          "variety": [33, 20],
+          "prerequisites": [25, 15],
+          "advice": [21, 12],
+          "na": [11, 7],
+          "writing": [9, 5],
+          "other": [19, 11]
+        }
+      ]
+    }
+  }
+}

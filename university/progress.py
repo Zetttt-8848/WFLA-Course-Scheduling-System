@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .provenance.empirical_requests import access as uc_access
 from .provenance.empirical_requests import berkeley as berkeley_choices
 from .provenance.irvine_term import archive as irvine_archive
 from .berkeley import linked_followup
@@ -601,7 +602,8 @@ def records():
                    neuro_follow,
                    linked_followup,
                    irvine_archive,
-                   berkeley_choices):
+                   berkeley_choices,
+                   uc_access):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):
