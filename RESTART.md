@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Austin 全员保护换班预注册，未完成
+
+上批远端已核 `5a20fa5b036be1dd98dabff8fb833d85e1803f4b`。进度表保持 89,277 行，902 个正式单元未验证。本次仅冻结方法。上层数据摘要 `e07b49a7ad6b6d51893a520e0192245e330e6f60eea82404409bcdbf6194520a`。
+
+- [v1e](university/longhorn/neuro_follow/mobility/README.md)固定 216 个条件和 12,960 个模拟位置。允许原 832 名无损、652 名恢复和 1,400 名此前首次获配的模拟人次一同换班，每人八项指标不得更差。原来未恢复的 2,764 人次单列。用逐项整数计价和独立排课路径枚举检验新增人数上界。
+- `python -m pytest -q university/longhorn/neuro_follow/mobility` 31 项通过，3 条 SWIG 弃用提示。核验远端后按说明设置三个本地来源，再运行 `python -m university.longhorn.neuro_follow.mobility run --revision <冻结提交> --folder output/local-texas/mobility-checkpoints`。单次尝试，不回填原验收。
+
 ## 2026-12-29 · Austin 两种保护的余位上界，未完成
 
 上批远端已核 `059ed98c7ed32058d2c39291c458663063869236`。进度表 89,277 行，新增 432 条模拟。冻结于 `c536e272490556967117d56159cfb0beb7151d99`。结果摘要 `e07b49a7ad6b6d51893a520e0192245e330e6f60eea82404409bcdbf6194520a`。902 条真实常态和应急未验证。

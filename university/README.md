@@ -538,3 +538,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 140 个纸面位置还能分给谁
 
 [上界复核](longhorn/neuro_follow/residual/RESULTS.md)追踪所有 216 个奥斯汀模拟条件。允许先前补排的学生在自己八项负担均不增加的条件下换班，仍无法再排进一人。看似空出的名额都不在剩余合法路径需要的共享池里。
+
+### 允许原有学生一起换班的限制
+
+[奥斯汀后续比较](longhorn/neuro_follow/mobility/README.md)在整套模拟里保留每位已排学生此前获得的课与八项个人负担上限。新安排必须同时通过班号、教室占用与日期核查，才能计为新增获配。
