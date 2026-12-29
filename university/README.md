@@ -546,3 +546,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 申请人数、志愿和候补变动
 
 [Princeton 和 Stanford](provenance/empirical_requests/SEMINARS.md)的分母核对展示了跨学期重复计数和年级错配的影响。[Chicago 和 Dartmouth](provenance/empirical_requests/ROUNDS.md)的历史记录区分同一志愿的备选班号、排位优先顺序和等候名单的净变化。
+
+### 在不退掉已获课程的前提下补排
+
+[运行与复核](access/README.md)可以重放一个 34 人的合成例子。30 个讲课座位有 5 个指定资格，另须联选实验。补排后仍有 7 人一门也没排上。每份导出可回查原有选课、分组差异和单人负担。

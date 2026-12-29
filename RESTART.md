@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 保留每份既有选课的联合补排工具，未完成
+
+上批远端已核 `7b8b693ad0c1122700e762b3a63493be1ee9c8a0`。进度表保持 89,284 行。此提交是可运行方法与自动测试。发布的 34 人样例只用于构造反例和本地操作核对，正式 902 个单元仍无可验收输入。
+
+- [本地执行与复核](university/access/README.md)在已核验的课表上联合补排。同一学生先前已领的全部班号、课程及联选组件保留，个人四项负担不得增加。覆盖优先级同时检查受损组、毕业进度、首次有课和最差专业年级组。另列模拟人次、首选和获准替代。完整获配目标使用原始分母。
+- `python -m pytest -q university/access` 32 项通过。16 个小型资格网络分别与穷举最优向量一致。覆盖 100 人 90 席、实验与跨列、外部占位、优先名额、少数组、输入遭改与超时。运行 `python -m university.access demo --folder output/access/first` 再 `python -m university.access verify --folder output/access/first`，构造例 N=34、K=3→24，零获配 19→7，新增完整 21 人，首次获课 12 人，两者可重叠，硬违规 0。下一步在本地工作台增加操作、对照和下载复验，并对原有所有可用历史测试输入作独立增量研究。
+
 ## 2026-12-29 · 四校的申请、排位与候补，未完成
 
 上批远端已核 `9e4cdd371f7070d099c5eeba0d1ead3aa57ab612`。进度表 89,284 行，本批只增 7 条真实局部参考记录。902 个真实常态及应急单元仍无完整分母。
