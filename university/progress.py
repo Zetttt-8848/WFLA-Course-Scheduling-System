@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .longhorn.neuro_follow import residual as ut_residual
 from .provenance.empirical_requests import penn as penn_pgs
 from .berkeley import transfer_followup as berkeley_transfer
 from .provenance.empirical_requests import eligibility as major_access
@@ -611,7 +612,8 @@ def records():
                    ut_events,
                    major_access,
                    berkeley_transfer,
-                   penn_pgs):
+                   penn_pgs,
+                   ut_residual):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

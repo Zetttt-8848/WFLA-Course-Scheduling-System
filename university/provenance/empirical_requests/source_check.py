@@ -22,9 +22,9 @@ def _y(v):
 
 
 def verify_article(raw, data):
+    require(sha256(raw).hexdigest() == data["sources"]["pdf_sha256"], "The publication changed")
     import pymupdf
 
-    require(sha256(raw).hexdigest() == data["sources"]["pdf_sha256"], "The publication changed")
     chart, design = data["figure"], data["design"]
     doc = pymupdf.open(stream=raw, filetype="pdf")
     pages = {i: " ".join(doc[i-1].get_text().split()) for i in (5, 6, 8, 9, 11, 12)}

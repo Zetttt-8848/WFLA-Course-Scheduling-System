@@ -16,10 +16,10 @@ NAMES = {
 
 
 def verify(x, year, raw):
-    import pymupdf
-
     row = x["years"][year]
     require(sha256(raw).hexdigest() == row["sha"], "Check the version and source")
+    import pymupdf
+
     with pymupdf.open(stream=raw, filetype="pdf") as doc:
         page = " ".join(doc[7].get_text().split())
     require(f"{row['courses']} courses" in page and f"{row['participants']} " in page,

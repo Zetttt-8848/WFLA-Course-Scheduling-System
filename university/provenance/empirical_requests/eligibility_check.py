@@ -62,9 +62,9 @@ def parse_block(year, text):
 
 
 def extract(raw):
+    require(sha256(raw).hexdigest() == SHA, "Author PDF changed, review the version first")
     import pymupdf
 
-    require(sha256(raw).hexdigest() == SHA, "Author PDF changed, review the version first")
     with pymupdf.open(stream=raw, filetype="pdf") as doc:
         def page(n):
             return " ".join(doc[n-1].get_text().split())

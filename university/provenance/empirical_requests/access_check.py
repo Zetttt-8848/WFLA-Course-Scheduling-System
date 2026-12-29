@@ -19,9 +19,9 @@ def obtain(url, fingerprint):
 
 
 def verify(key, raw, x):
+    require(sha256(raw).hexdigest() == x["sources"][key][1], "PDF digest mismatch")
     import pymupdf
 
-    require(sha256(raw).hexdigest() == x["sources"][key][1], "PDF digest mismatch")
     with pymupdf.open(stream=raw, filetype="pdf") as doc:
         def page(i):
             return " ".join(doc[i - 1].get_text().split())

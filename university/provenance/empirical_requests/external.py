@@ -73,10 +73,10 @@ def layout_pairs(words):
 
 
 def verify(name, raw):
-    import pymupdf
-
     _, fingerprint, first = PAPERS[name]
     require(sha256(raw).hexdigest() == fingerprint, "Different paper edition")
+    import pymupdf
+
     with pymupdf.open(stream=raw, filetype="pdf") as doc:
         def page(n):
             return " ".join(doc[n-1].get_text().split())

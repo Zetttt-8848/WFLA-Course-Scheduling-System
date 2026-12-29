@@ -534,3 +534,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 单课的申请与项目的参与有何区别
 
 [Penn 三年的项目数据](provenance/empirical_requests/PENN.md)分开统计申请、参与、年级、目的地和开课次数。2025 年春的一门工程课有 63 次申请和 22 个位置。项目通用问答列出的上限与这门课的报道不同，二者分别保留。
+
+### 140 个纸面位置还能分给谁
+
+[上界复核](longhorn/neuro_follow/residual/RESULTS.md)追踪所有 216 个奥斯汀模拟条件。允许先前补排的学生在自己八项负担均不增加的条件下换班，仍无法再排进一人。看似空出的名额都不在剩余合法路径需要的共享池里。

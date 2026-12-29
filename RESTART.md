@@ -2,6 +2,14 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Austin 两种保护的余位上界，未完成
+
+上批远端已核 `059ed98c7ed32058d2c39291c458663063869236`。进度表 89,277 行，新增 432 条模拟。冻结于 `c536e272490556967117d56159cfb0beb7151d99`。结果摘要 `e07b49a7ad6b6d51893a520e0192245e330e6f60eea82404409bcdbf6194520a`。902 条真实常态和应急未验证。
+
+- [报告](university/longhorn/neuro_follow/residual/RESULTS.md)每层保留全部 12,960 个模拟位置、2,884 个旧受益人。原本尚有 140 个算术差额。在锁定组，24 个有差额的情景无剩余完整路径。在允许 1,400 人次调整且保护个人八项负荷的组，每条可用路径需同一共享池，已无余量。两个试验各 216 个案例的实际增量和上界均为零。7,312 个模拟人次仍在等待首次获配，2,764 个原未恢复，均保留。
+- `python -m university.longhorn.neuro_follow.residual check`、报告、31 项测试及本地三来源的 `python -m university.longhorn.neuro_follow.residual verify` 通过，3 条依赖弃用提示。下一步检查扩大可换班人群且不降低原个人权益是否仍受同一上界约束。
+- 第 175 次工作流在 Windows 和 Linux 的两项坏文件测试均因先导入可选 PDF 包而失败。五个来源检查已改为先校验版本再加载阅读器。只装 `requirements-dev.txt` 的新环境与含研究依赖的环境各 57 项通过，旧失败保留。
+
 ## 2026-12-29 · Penn 年级和项目申请核查，未完成
 
 上批远端已核 `da833618d64bd9e0f50cdd57815e61183fd61ea1`。进度表 88,845 条，新增三年项目统计及一门单课的真实局部参考。真实 902 项整校验收仍缺少逐人请求、资格与资源。
