@@ -1,0 +1,134 @@
+{
+  "schema": "berkeley-course-choice-figure-v1",
+  "checked": "2026-12-29",
+  "school_id": "berkeley.edu",
+  "scope": "one_college_forced_choices",
+  "evidence_type": "real_partial",
+  "status": "reference_only",
+  "sources": {
+    "article": "https://doi.org/10.18608/jla.2025.8473",
+    "pdf": "https://learning-analytics.info/index.php/JLA/article/download/8473/7897/44745",
+    "pdf_sha256": "3921f7a32fc12760d5f2c279fbe9b1924b6905da3fb5211ea538e29d8095760c",
+    "protocol": "https://osf.io/4kqyr/",
+    "registry": "https://api.osf.io/v2/registrations/4kqyr/",
+    "registered": "2023-11-17",
+    "repository": "https://github.com/CAHLR/course-selection-JLA",
+    "commit": "b4ec6857e0f58e7085c50396bbbd454d65d8abc8",
+    "blobs": {
+      "1-gather-data.ipynb": "e27a1316f3ae7afa069ae0858d8263cb74bb0aff",
+      "2-generate-html.ipynb": "17f0bd9285e86687d357fba755723fefacb4c653",
+      "3-analysis.ipynb": "ed7dbeb3d4aa52cd4ac80cfa49abee576f94bbb0",
+      "4-modeling.R": "7642169066bc0eb88464730cc49217ff035eb61d",
+      "README.md": "ded9a6b664eea90dbf76d7d0281da82a175a8f42",
+      "exports/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  },
+  "design": {
+    "participants": 61,
+    "courses_with_predictions": 145,
+    "year_one": 11,
+    "later": 50,
+    "target": 50,
+    "recruitment_goal": 60,
+    "protocol_control": 30,
+    "protocol_intervention": 30,
+    "procedure_control": 30,
+    "procedure_intervention": 30,
+    "university_pairs": 30,
+    "college_pairs": 25,
+    "table1_ratings": 3355,
+    "table3_ratings": 3355
+  },
+  "figure": {
+    "pdf_page": 12,
+    "print_page": 304,
+    "figure_id": 4,
+    "confidence_pct": 95,
+    "y_unit": "micro_point_from_top",
+    "grid_percent": [
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75
+    ],
+    "grid_y": [
+      268300018,
+      243506653,
+      218713287,
+      193919922,
+      169126572,
+      144333206,
+      119531189,
+      94737823
+    ],
+    "marks": [
+      {
+        "less_predicted": false,
+        "less_credit": false,
+        "dot_top": 260889709,
+        "dot_bottom": 267044769,
+        "bar_top": 247774506,
+        "bar_bottom": 279865631
+      },
+      {
+        "less_predicted": true,
+        "less_credit": false,
+        "dot_top": 100079132,
+        "dot_bottom": 106242844,
+        "bar_top": 82635468,
+        "bar_bottom": 125305344
+      },
+      {
+        "less_predicted": true,
+        "less_credit": true,
+        "dot_top": 149241669,
+        "dot_bottom": 155405380,
+        "bar_top": 127798523,
+        "bar_bottom": 177930634
+      }
+    ]
+  },
+  "table1": {
+    "time": [
+      "1.34",
+      "1.08",
+      "1.67"
+    ],
+    "mental": [
+      "2.85",
+      "2.25",
+      "3.60"
+    ],
+    "stress": [
+      "2.03",
+      "1.63",
+      "2.53"
+    ]
+  },
+  "table2": {
+    "time_mental": [
+      "28.49",
+      "<.001"
+    ],
+    "time_stress": [
+      "7.39",
+      ".007"
+    ],
+    "mental_stress": [
+      "3.10",
+      ".078"
+    ]
+  },
+  "table3": {
+    "intercept": "1.10",
+    "credit": "1.21",
+    "visible": "0.63",
+    "predicted": "0.70",
+    "credit_visible": "0.52",
+    "predicted_visible": "5.68"
+  }
+}

@@ -498,3 +498,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 可按日期和科目筛选的尔湾表格
 
 [下载 10 张 Excel 表](provenance/irvine_term/irvine.xlsx) · [筛选示例与复算方法](provenance/irvine_term/METHOD.md#filtering-the-workbook)。同一日期下选择 CSE 会看到两个院系。蓝色课程简称直达当时的官网页面。合班、候补、限制和日期间的变化分别可查。表中不含任何学生的选课单。
+
+### 哪些信息会影响学生选课
+
+[Berkeley 工作量信息实验](provenance/empirical_requests/BERKELEY.md)用原始登记、论文图表和代码清单核对了 61 人的二选一实验。它提示需要区分学分、心理负担、时间和压力。真实上课时间、席位和未录取请求没有在该实验中观测。

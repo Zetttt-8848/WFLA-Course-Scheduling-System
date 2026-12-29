@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Berkeley 课程选择偏好证据，未完成
+
+上批远端已核 `852755fa28d4a290e48647d3621a9341e97d97e0`。新增一条真实局部实验参考，进度表共 86,907 行，902 项真实整校验收仍为空。
+
+- [选择实验](university/provenance/empirical_requests/BERKELEY.md)涉及单学院 61 名本科生的问卷。论文 3,355 次判断，换算每人 55 次，比预注册每人 60 次少 5 次。作者的固定版目录没有最终配对表。图 4 的三个合计分母 1,708 为条件性复算，不能据此补入个人注册、推导选课人数或负荷因果权重。
+- `python -m university.provenance.empirical_requests.figure_check` 和 `python -m pytest -q university/provenance/empirical_requests/test_berkeley.py` 通过，11 项。作者仓库 API 再查先超时后限流，用固定提交的 Git 树 6 项逐个核对，`python -m university.provenance.empirical_requests.source_check --fetch --inventory tmp/dec29/paper-inventory.txt` 已通过，在线同时复核论文和登记。继续单独核实拒绝记录的统计单位。
+
 ## 2026-12-29 · UCI 可筛选工作簿，未完成
 
 上批远端已核 `2cb924c84b1bc4ac90de5ccc0cb4eb959e460833`。本次 [十张表](university/provenance/irvine_term/irvine.xlsx)展示已进入进度表的四期档案，不另计四个学期或排课样本。仍有 86,906 行，902 条真实正式记录全部未验证。
