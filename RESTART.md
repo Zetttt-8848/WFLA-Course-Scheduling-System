@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Berkeley 讲座与讨论班联动实验冻结，未完成
+
+上一批远端已核 `445b08f18499dfc69dc19abc498fc998aebde433`。进度表仍为 86,092 行，未新增结果。902 项正式验收指标继续为空。
+
+- [预登记的 v3b 对照](university/berkeley/linked_followup/DESIGN.md)覆盖 18 套既有需求、六个讲座时钟组合和两个保护条件，另保留 18 个原时钟对照。检查 20,412 组讲座与讨论班时刻。13 个周三的跨楼间隔不足 15 分钟，源标签同一性仍未获证实。保守审查保留固定阻塞。
+- 预检 `python -m pytest -q university/berkeley/linked_followup` 通过 11 项，小例 52 组。旧 v3 的 108 项已经重放。程序指纹 `84504de040ba65f7aa8e0b1fff8328a0a21a76202332b6c7bfbf91f1760d8814`。下一步按目录说明执行一次全量、归档并逐条核验。
+
 ## 2026-12-29 · 冻结 Austin 逐人空档与假设名额对照，未完成
 
 上一批远端已核 `e092b83df2a4c7022ecafc65566f2165c775b9d0`。本次只冻结分析和测试，进度表保持 86,092 行。902 项正式全校验收仍为空。

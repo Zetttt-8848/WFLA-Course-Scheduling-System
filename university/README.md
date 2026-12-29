@@ -470,3 +470,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 同一个人是否又多等了 90 分钟
 
 [Austin 逐人对照](longhorn/neuro_follow/)冻结原时刻、可用班次和每个人的完整获配状态。先保护峰值和相邻长课，再比较空档、午餐、连续时间、早晚课及跨楼变化。另行检查假设净名额的必要条件和同时排下的见证。
+
+### 讲座改时会碰到哪些其他教学任务
+
+[Berkeley 经济学实验](berkeley/linked_followup/DESIGN.md)让同一讨论班内所有人共享一个时刻。空班保留场地，其他院系有记录的占用也保留。授课标签相同可能提示跨楼冲突，是否对应同一位教师仍有待校方确认。
