@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 核查逐校选课请求来源，未完成
+
+上批已核 `3e07a077bfac568b9579e24a12109ac7809ffb6f`。进度表 85,704 行，新增 41 条 real_partial/reference_only。尚无一份已核实的全校请求与当期资格、席位、合班、可用师资及场地的联表。902 项正式分母、分子、违规与通过状态继续留空。
+
+- [逐校登记表](university/provenance/request_supply/)复核 41 个校方来源。123 批中逐校合并后合计 1,102 个搜索结果网址，包含无关页面，不能当作已核查档案数。MIT 四份字段字典合计复核 34 项声明。已跑 `python -m university.provenance.request_supply.channel_report` 及对应 16 项测试。
+- 如需重查公开字段，执行 `python -m university.provenance.request_supply.channels --dictionary`。下一步核验 UCI 公开学季代码与教师统计的缺失项，继续处理各类请求和已占席位的区别。
+
 ## 2026-12-29 · 公开英文分组与负荷交互页，未完成
 
 上批已核 `6194e9c8336ba20470869d8927fa84025fe0889a`。本次为既有三套研究的只读视图，不新增求解记录，进度表 85,663 行。902 项真实验收指标仍空缺。

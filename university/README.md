@@ -446,3 +446,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 录取评阅者可以怎样检查一个算例
 
 [打开图文案例](../showcase/rights/)或下载[离线交互页](../showcase/rights/index.html)选择校历、分组和保护条件。两份方案都让 72 人选齐课，其中 32 人失去原有完整分配，另有 32 人取得完整分配。样本全部为合成数据。
+
+### 填过志愿的人能否找齐
+
+[逐校来源与缺口](provenance/request_supply/)说明 41 所学校在请求、候补、资格、授权、容量和联选环节公开了哪些信息。MIT 的两个首选可以各带两个备选。把六个选项都当成六个必选，或把候补通知当成最终占座，都会改变验收结果。

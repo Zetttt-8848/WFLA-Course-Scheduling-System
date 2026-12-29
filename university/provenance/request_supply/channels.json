@@ -1,0 +1,741 @@
+{
+  "as_of": "2026-12-29",
+  "retrieval": "official_text",
+  "evidence_type": "real_partial",
+  "status": "reference_only",
+  "batches": [
+    [
+      "site:{school} \"students\" \"waitlist\" \"enrolled\" course enrollment \"waitlisted\" history numbers undergraduate sections classes filetype:pdf -admissions -applicants",
+      "site:{school} \"enrolled\" \"waitlist\" \"capacity\" course demand data historical registrations dashboard waitlisted sections undergraduate -admissions -applicants",
+      "site:{school} \"course\" \"first choice\" courses lottery allocated percent enrollment course preferences students placed numbers registrar -admissions"
+    ],
+    [
+      "site:{school} \"course\" \"waitlist\" \"history\" enrollment data \"classes\" dashboard enrollment log course demand or enrollment data warehouse waitlisted registration reports",
+      "site:{school} \"waitlisted students\" students \"enrolled\" course students percentages number of students \"of the waitlist\" undergraduate -admissions -acceptance -admission",
+      "site:{school} \"courses\" \"first choice\" course assignment students \"assigned\" registration seminar course lottery percentage match rate \"students\" -admissions -law"
+    ],
+    [
+      "site:{school} \"course\" \"enrollment\" \"waitlist\" reports faculty staff \"class\" students historical course enrollment history course statistics available dashboard registration class demand reports -admissions -medicine",
+      "site:{school} \"course\" \"enrollment\" \"registration\" data warehouse dashboard \"class\" enrollment history waitlist requests students section enrollment capacity -admissions -medicine -precollege"
+    ]
+  ],
+  "campuses": {
+    "mit.edu": {
+      "kind": "dictionary",
+      "stage": "request",
+      "locator": "Warehouse · EM_STUDENT_SUBJECT_CHOICES",
+      "period": "Term-coded schema",
+      "url": "https://web.mit.edu/warehouse/metadata/fields/em_student_subject_choices.html",
+      "signal": "Primary and two alternate subject fields sit alongside a request identifier, sections and a waitlist flag.",
+      "required": "Request versions, outcome links and coverage of all undergraduate subjects.",
+      "origin": "followup",
+      "headings": [
+        7,
+        9,
+        13
+      ],
+      "distinct": 27
+    },
+    "princeton.edu": {
+      "kind": "guide",
+      "stage": "request",
+      "locator": "First-year writing seminars · changing preferences and missed submissions",
+      "period": "Enrollment period",
+      "url": "https://writing.princeton.edu/undergraduates/first-year-writing-seminars/frequently-asked-questions",
+      "signal": "A returned submission can be revised during the window. A student who submits no choices can still be assigned an open place.",
+      "required": "Final submitted preferences and a separate flag for placements without a list.",
+      "origin": "followup",
+      "headings": [
+        13,
+        9,
+        13
+      ],
+      "distinct": 30
+    },
+    "harvard.edu": {
+      "kind": "guide",
+      "stage": "section",
+      "locator": "FAS sectioning · option 2",
+      "period": "During and after registration",
+      "url": "https://registrar.fas.harvard.edu/sectioning",
+      "signal": "An untimed placeholder can coexist with time preferences. Instructors assign timed sections after registration.",
+      "required": "Final section times and attendance obligations for every required component.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        13
+      ],
+      "distinct": 28
+    },
+    "yale.edu": {
+      "kind": "guide",
+      "stage": "decision",
+      "locator": "Registration FAQ · worksheet icons and linked sections",
+      "period": "Registration",
+      "url": "https://registrar.yale.edu/registration/registration-faqs",
+      "signal": "Blue marks a worksheet entry, green an instructor approval still awaiting acceptance, black enrollment. A linked lab or discussion must also be selected.",
+      "required": "Confirmed choices and all linked components, including unresolved requests.",
+      "origin": "batch",
+      "headings": [
+        12,
+        9,
+        13
+      ],
+      "distinct": 28
+    },
+    "caltech.edu": {
+      "kind": "guide",
+      "stage": "request",
+      "locator": "REGIS · limited seating courses",
+      "period": "Preregistration and registration",
+      "url": "https://registrar.caltech.edu/current-students/terminformation/regis-registration-process-for-students",
+      "signal": "Proposals are uncapped. A tab shows how many students requested a seat. Enroll clicks during registration determine order.",
+      "required": "Dated proposals, withdrawals and decisions linked to the original applicants.",
+      "origin": "batch",
+      "headings": [
+        9,
+        7,
+        11
+      ],
+      "distinct": 27
+    },
+    "stanford.edu": {
+      "kind": "directory",
+      "stage": "capacity",
+      "locator": "SIRIS · courses and classes",
+      "period": "Report catalogue",
+      "url": "https://siris.stanford.edu/widely-used-siris-reports/courses-and-classes",
+      "signal": "The directory separates enrollment summaries that include empty classes, cross-listings and enrollment plus waitlist tracking.",
+      "required": "Report rows, shared-seat identities and the students who tried but never enrolled.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        13
+      ],
+      "distinct": 22
+    },
+    "upenn.edu": {
+      "kind": "guide",
+      "stage": "request",
+      "locator": "Path · advance registration, p. 1",
+      "period": "Advance registration",
+      "url": "https://srfs.upenn.edu/sites/default/files/Path-Perform-Advance-Registration.pdf#page=1",
+      "signal": "Primary sections and alternatives occupy separate carts. First and second alternatives can be specified before submitting the schedule.",
+      "required": "Submitted requests with primary-to-alternative links and their final outcomes.",
+      "origin": "followup",
+      "headings": [
+        9,
+        8,
+        13
+      ],
+      "distinct": 27
+    },
+    "duke.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "DukeHub · waitlist a class",
+      "period": "Registration",
+      "url": "https://registrar.duke.edu/help-guides/waitlist-class/",
+      "signal": "A green success mark can accompany a displayed waitlist position.",
+      "required": "Queue status and actual enrollment events, separately identified.",
+      "origin": "batch",
+      "headings": [
+        13,
+        9,
+        13
+      ],
+      "distinct": 25
+    },
+    "jhu.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "SIS · waitlist dashboard",
+      "period": "Feature notice",
+      "url": "https://uis.jhu.edu/sis-help-for-students/waitlist-feature-dashboard/",
+      "signal": "A waitlisted course may present a Register Now action. Pending enrollment requests remain available separately.",
+      "required": "Which offers were acted on, accepted and recorded as registrations.",
+      "origin": "batch",
+      "headings": [
+        12,
+        12,
+        13
+      ],
+      "distinct": 26
+    },
+    "northwestern.edu": {
+      "kind": "directory",
+      "stage": "capacity",
+      "locator": "SES reporting map · SES003 and SES006, p. 1",
+      "period": "Report catalogue",
+      "url": "https://www.northwestern.edu/ses/docs/staff/reporting-tools/SES-BI_Crystal_Map1.pdf#page=1",
+      "signal": "Both summaries describe meeting data and waitlist capacity. SES006 also identifies combined sections.",
+      "required": "Queue entries, shared limits and requesters who never reached the queue.",
+      "origin": "batch",
+      "headings": [
+        10,
+        11,
+        10
+      ],
+      "distinct": 24
+    },
+    "uchicago.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "CMSC · requests and lecture swaps",
+      "period": "Departmental waitlist",
+      "url": "https://cs.uchicago.edu/academics/cmsc-waitlist-info/",
+      "signal": "Requests can be ranked and are randomized within cohorts. A linked lab or discussion constrains a lecture swap.",
+      "required": "Ranked submissions, cohort membership, draw outcomes and compatible components.",
+      "origin": "batch",
+      "headings": [
+        11,
+        6,
+        12
+      ],
+      "distinct": 22
+    },
+    "columbia.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "Registrar · managing wait lists",
+      "period": "Semester setup",
+      "url": "https://registrar.columbia.edu/content/managing-wait-lists",
+      "signal": "Participating schools start with automatic filling. Departments or instructors can switch to instructor management.",
+      "required": "The actual setting, its effective dates and all manual decisions by section.",
+      "origin": "followup",
+      "headings": [
+        13,
+        10,
+        13
+      ],
+      "distinct": 33
+    },
+    "dartmouth.edu": {
+      "kind": "guide",
+      "stage": "section",
+      "locator": "Course election · steps 2–3",
+      "period": "Election period",
+      "url": "https://registrar.dartmouth.edu/students/registration/coursesdartmouth/how-elect-course",
+      "signal": "Students normally elect a zz placeholder. A displayed section cannot be chosen then, and the placeholder shows no cap.",
+      "required": "Section assignments, their times and actual seat pools after election.",
+      "origin": "batch",
+      "headings": [
+        12,
+        10,
+        13
+      ],
+      "distinct": 32
+    },
+    "cmu.edu": {
+      "kind": "example",
+      "stage": "capacity",
+      "locator": "10-423, 10-623 and 10-723 · rotation FAQ",
+      "period": "Spring 2026",
+      "url": "https://www.cs.cmu.edu/~mgormley/courses/10423/faq.html",
+      "signal": "About 244 physical seats are described. A hypothetical 305 students rotate in five groups, one remote at each meeting.",
+      "required": "Real headcount by level, permitted attendance modes and person-by-date rotations.",
+      "origin": "batch",
+      "headings": [
+        13,
+        12,
+        13
+      ],
+      "distinct": 32
+    },
+    "cornell.edu": {
+      "kind": "guide",
+      "stage": "eligibility",
+      "locator": "CALS · enrollment and reserved seats",
+      "period": "Pre-enrollment and add/drop",
+      "url": "https://cals.cornell.edu/undergraduate-students/cals-student-services/academic-resources/enrollment",
+      "signal": "Seats appearing open may be held for class years or majors. The holds may change later.",
+      "required": "Time-stamped reserve pools, releases and qualifying students.",
+      "origin": "batch",
+      "headings": [
+        13,
+        10,
+        13
+      ],
+      "distinct": 29
+    },
+    "brown.edu": {
+      "kind": "guide",
+      "stage": "decision",
+      "locator": "Registration basics · enrollment limitations",
+      "period": "Registration and first meetings",
+      "url": "https://registrar.brown.edu/students/course-enrollment/registration-guidelines/registration-basics",
+      "signal": "An instructor override still requires online registration. Keeping a limited place requires attendance at each of the first three meetings.",
+      "required": "The approval, subsequent registration and continued claim after required attendance.",
+      "origin": "batch",
+      "headings": [
+        9,
+        4,
+        13
+      ],
+      "distinct": 21
+    },
+    "rice.edu": {
+      "kind": "guide",
+      "stage": "request",
+      "locator": "FWIS · registration instructions",
+      "period": "Fall Group I",
+      "url": "https://registrar.rice.edu/students/fwis-course-registration",
+      "signal": "Students submit a first choice and can save alternates in Plan Ahead for later use. Unplaced students may receive administrative assignments.",
+      "required": "Submitted versus saved options and the reason for each administrative placement.",
+      "origin": "batch",
+      "headings": [
+        11,
+        8,
+        12
+      ],
+      "distinct": 24
+    },
+    "vanderbilt.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "YES · waitlists and drop-if-enrolled",
+      "period": "Registration",
+      "url": "https://registrar.vanderbilt.edu/registration/registration-info/",
+      "signal": "Enrollment in one section removes other queues for that course. A later switch via a queue requires a conditional drop.",
+      "required": "Linked alternatives and removals labelled as a switch, placement or abandonment.",
+      "origin": "batch",
+      "headings": [
+        13,
+        11,
+        13
+      ],
+      "distinct": 30
+    },
+    "wustl.edu": {
+      "kind": "guide",
+      "stage": "request",
+      "locator": "Arts & Sciences · first-year program sign-up",
+      "period": "2026 sign-up",
+      "url": "https://artsci.washu.edu/academics/first-year-programs/first-year-programs-sign",
+      "signal": "Up to four programs can be ranked. Only one Ampersand program can be ranked, at position one. A separate backup essay is possible.",
+      "required": "The ranked list, backup review decisions and the eventual placement.",
+      "origin": "followup",
+      "headings": [
+        7,
+        7,
+        12
+      ],
+      "distinct": 18
+    },
+    "berkeley.edu": {
+      "kind": "directory",
+      "stage": "decision",
+      "locator": "Cal Answers · Course Tracking Report",
+      "period": "Registration week and prior-year comparison",
+      "url": "https://calanswers.berkeley.edu/training/dashboards-and-reports/student-curriculum/weekly-enrollment-management-dashboard-job-aid-1",
+      "signal": "The report lists rejected counts, waitlist counts and limits as different measures.",
+      "required": "Definitions for repeated attempts and a link from final decisions to each original requester.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        13
+      ],
+      "distinct": 36
+    },
+    "ucla.edu": {
+      "kind": "guide",
+      "stage": "eligibility",
+      "locator": "Registrar · class restrictions",
+      "period": "Enrollment",
+      "url": "https://registrar.ucla.edu/registration-classes/enrollment-policies/enrollment-restrictions/class-restrictions",
+      "signal": "Departments or instructors may grant a Petition to Enroll for a restricted class or to override a closed waitlist.",
+      "required": "Actual approved exceptions tied to the correct course, student and window.",
+      "origin": "batch",
+      "headings": [
+        13,
+        10,
+        13
+      ],
+      "distinct": 28
+    },
+    "nd.edu": {
+      "kind": "directory",
+      "stage": "capacity",
+      "locator": "Low enrollment report · pp. 1–2",
+      "period": "Report reference",
+      "url": "https://registrar.nd.edu/assets/489870/quick_reference_guide_low_enrollment.pdf#page=1",
+      "signal": "Cross-list roles and undergraduate filters are available. The two pages differ on whether exactly 60% qualifies as full.",
+      "required": "An authoritative treatment of the boundary and actual cross-list limits.",
+      "origin": "batch",
+      "headings": [
+        8,
+        8,
+        11
+      ],
+      "distinct": 19
+    },
+    "emory.edu": {
+      "kind": "example",
+      "stage": "section",
+      "locator": "Faculty wait listing manual · p. 3",
+      "period": "2015-11-03",
+      "url": "https://registrar.emory.edu/_includes/documents/sections/faculty-staff/Waitlisting---Faculty-Guide.pdf#page=3",
+      "signal": "The chemistry example puts a student on both queues when the lecture is open and the required lab has a waitlist.",
+      "required": "A shared request identifier for the components and all acceptable pairings.",
+      "origin": "batch",
+      "headings": [
+        9,
+        8,
+        13
+      ],
+      "distinct": 24
+    },
+    "georgetown.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "GU Experience · faculty waitlist FAQ",
+      "period": "Term and course view",
+      "url": "https://registrar.georgetown.edu/gu-experience-documentation-for-faculty/",
+      "signal": "Faculty select a term and class after login. A separate tab appears if the course has a waitlist.",
+      "required": "An authorized history including applicants who never joined a queue.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        13
+      ],
+      "distinct": 35
+    },
+    "umich.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "LSA Statistics · waitlist priorities",
+      "period": "Departmental policy",
+      "url": "https://lsa.umich.edu/stats/undergraduate-students/statistics-courses/waitlist---permissions.html",
+      "signal": "The general 100-level order places sophomores before first-years, juniors and seniors. Named courses have separate rules.",
+      "required": "The rule applicable to each section and the standing at the relevant cutoff.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        13
+      ],
+      "distinct": 34
+    },
+    "virginia.edu": {
+      "kind": "interface",
+      "stage": "queue",
+      "locator": "HoosList · enrollment and waitlist",
+      "period": "Search filters",
+      "url": "https://hooslist.virginia.edu/Search/Index",
+      "signal": "The form permits minimum and maximum sizes. A blank input leaves the bound unused.",
+      "required": "Actual dated counts, including unfiltered classes, and histories of who applied.",
+      "origin": "batch",
+      "headings": [
+        11,
+        10,
+        13
+      ],
+      "distinct": 25
+    },
+    "unc.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "Your Best Heel Forward · waitlists, PDF p. 27",
+      "period": "2024 orientation",
+      "url": "https://nsfp.unc.edu/wp-content/uploads/2024/05/2024-Your-Best-Heel-Forward.pdf#page=27",
+      "signal": "Up to 12 waitlisted hours count toward the registration ceiling. They do not contribute to the stated 12-hour enrolled minimum.",
+      "required": "Enrolled and queued credit loads for each person at the same cutoff.",
+      "origin": "batch",
+      "headings": [
+        4,
+        0,
+        8
+      ],
+      "distinct": 12
+    },
+    "usc.edu": {
+      "kind": "guide",
+      "stage": "eligibility",
+      "locator": "CS · undergraduate D-clearance",
+      "period": "Spring 2027 registration",
+      "url": "https://www.cs.usc.edu/students/d-clearance/",
+      "signal": "Requests open October 15 for specified groups. Grants for listed groups begin October 19. Removal from undergraduate CSCI is scheduled for November 24.",
+      "required": "Which requests received clearance, when each became valid and whether a seat followed.",
+      "origin": "batch",
+      "headings": [
+        8,
+        7,
+        13
+      ],
+      "distinct": 23
+    },
+    "gatech.edu": {
+      "kind": "guide",
+      "stage": "decision",
+      "locator": "Registrar · registration errors",
+      "period": "Registration",
+      "url": "https://registrar.gatech.edu/registration/error-messages",
+      "signal": "A full class may have room on its queue or refuse additional queue entries. A seat may also be reserved for that queue.",
+      "required": "Distinct blocked attempts and later outcomes, including people unable to join.",
+      "origin": "batch",
+      "headings": [
+        13,
+        10,
+        13
+      ],
+      "distinct": 26
+    },
+    "ucsd.edu": {
+      "kind": "directory",
+      "stage": "queue",
+      "locator": "Campus Class List · use and access",
+      "period": "2026-09-09 update",
+      "url": "https://blink.ucsd.edu/instructors/student-reporting/enroll-grades/class-list.html",
+      "signal": "The report covers enrollees and people waiting for a class. A separate report supplies statistics. Access requires a request.",
+      "required": "Authorized extracts including failed attempts outside the visible lists.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        13
+      ],
+      "distinct": 33
+    },
+    "bc.edu": {
+      "kind": "guide",
+      "stage": "decision",
+      "locator": "Student services · undergraduate registration errors",
+      "period": "Registration",
+      "url": "https://www.bc.edu/bc-web/offices/student-services/registrar/course-registration/undergraduate-registration.html",
+      "signal": "Closed capacity, missing prerequisites and required departmental or instructor permission produce different messages.",
+      "required": "A status history per request, with eventual remedies distinguished from final denials.",
+      "origin": "batch",
+      "headings": [
+        13,
+        10,
+        12
+      ],
+      "distinct": 31
+    },
+    "nyu.edu": {
+      "kind": "guide",
+      "stage": "eligibility",
+      "locator": "Steinhardt · closed course override",
+      "period": "Registration",
+      "url": "https://steinhardt.nyu.edu/current-students/register-classes/registration-policies",
+      "signal": "The process requires authorization from both the instructor and academic adviser before the form is filed.",
+      "required": "Both approvals, the submitted form and a recorded enrollment decision.",
+      "origin": "followup",
+      "headings": [
+        13,
+        13,
+        12
+      ],
+      "distinct": 25
+    },
+    "tufts.edu": {
+      "kind": "guide",
+      "stage": "eligibility",
+      "locator": "CS · COMP 11 rules, pp. 1–2",
+      "period": "Fall 2018 heading, 2017 footer",
+      "url": "https://www.cs.tufts.edu/forms/CSRegistrationGuide.pdf#page=1",
+      "signal": "First and second years depend on terms in residence. Other named groups also qualify. Remaining students can seek a place through special waitlist sections.",
+      "required": "Term-specific standing and program eligibility, including the use of shared places by other levels.",
+      "origin": "batch",
+      "headings": [
+        13,
+        7,
+        11
+      ],
+      "distinct": 22
+    },
+    "bu.edu": {
+      "kind": "directory",
+      "stage": "capacity",
+      "locator": "MyBU · class status and reserve capacity",
+      "period": "Term and academic group",
+      "url": "https://sites.bu.edu/sis-training/scheduling-queries/",
+      "signal": "A class contributes one row per requirement group, or a single row with blank group data if no seats are reserved.",
+      "required": "Distinct class limits and dated reserve counts without repeating class-wide totals.",
+      "origin": "batch",
+      "headings": [
+        13,
+        10,
+        13
+      ],
+      "distinct": 28
+    },
+    "utexas.edu": {
+      "kind": "guide",
+      "stage": "eligibility",
+      "locator": "Registrar · class status",
+      "period": "Enrollment",
+      "url": "https://registrar.utexas.edu/schedules/status",
+      "signal": "Both open and waitlisted statuses can carry reservations. Some reservations are specific to majors or degree programs.",
+      "required": "The eligible pool and remaining general seats at every decision.",
+      "origin": "batch",
+      "headings": [
+        13,
+        10,
+        12
+      ],
+      "distinct": 28
+    },
+    "ucdavis.edu": {
+      "kind": "directory",
+      "stage": "eligibility",
+      "locator": "Banner · SSASECQ and ZSADETQ",
+      "period": "Section and restrictions tabs",
+      "url": "https://registrar.ucdavis.edu/faculty-staff/academic-classroom-scheduling/resources-department-schedulers/common-banner-queries",
+      "signal": "Enrollment and queue totals are separate. A registration number may carry an inclusion or an exclusion rule.",
+      "required": "Effective rule direction, qualifying applicants and actual section-level counts.",
+      "origin": "batch",
+      "headings": [
+        13,
+        12,
+        13
+      ],
+      "distinct": 26
+    },
+    "uci.edu": {
+      "kind": "dictionary",
+      "stage": "request",
+      "locator": "WebSoc · class columns",
+      "period": "Column definitions",
+      "url": "https://www.reg.uci.edu/help/WebSoc-Columns.shtml",
+      "signal": "The guide identifies departmental capacity, section and combined enrollment, a current queue and registration requests.",
+      "required": "Request ownership, repeat attempts and reconciliation with the enrollment snapshot.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        13
+      ],
+      "distinct": 32
+    },
+    "ufl.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "Psychology · undergraduate registration FAQ",
+      "period": "Fall and spring advance registration",
+      "url": "https://psych.ufl.edu/undergrad/psychology-advising-2/reg-faq/",
+      "signal": "Psychology reports no undergraduate course waitlist. It temporarily reserves courses for majors.",
+      "required": "Requests that failed outside a queue and the time when each major hold expired.",
+      "origin": "batch",
+      "headings": [
+        9,
+        6,
+        12
+      ],
+      "distinct": 24
+    },
+    "illinois.edu": {
+      "kind": "guide",
+      "stage": "eligibility",
+      "locator": "Registrar · prerequisites and overrides",
+      "period": "Registration",
+      "url": "https://www.registrar.illinois.edu/registration/registration-process/enrollment-reqs-prereqs/",
+      "signal": "The teaching department alone can approve a restriction override. Noncompliance can lead to later removal.",
+      "required": "Effective permission and later removal or reinstatement for each student.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        12
+      ],
+      "distinct": 33
+    },
+    "wisc.edu": {
+      "kind": "guide",
+      "stage": "capacity",
+      "locator": "Course Search & Enroll · display changes",
+      "period": "2024-03-12",
+      "url": "https://registrar.wisc.edu/curricular-enrollment-pro-tips-updates-to-cse-display/",
+      "signal": "Waitlisted classes stopped showing available seats. The display also links instructors to individual components.",
+      "required": "The underlying held-seat counts and authorized teaching windows by component.",
+      "origin": "batch",
+      "headings": [
+        13,
+        13,
+        13
+      ],
+      "distinct": 32
+    },
+    "wfu.edu": {
+      "kind": "guide",
+      "stage": "queue",
+      "locator": "WakeDay · auditions and waitlist FAQ",
+      "period": "Workday transition",
+      "url": "https://wakeday.wfu.edu/faculty-and-staff-faq/",
+      "signal": "The described process keeps queues past day three through the add date. Music auditions may require departmental permission.",
+      "required": "The effective transition date, queue events and actual permission decisions.",
+      "origin": "batch",
+      "headings": [
+        7,
+        7,
+        13
+      ],
+      "distinct": 21
+    }
+  },
+  "mit": {
+    "selector": "https://registrar.mit.edu/registration-academics/academic-requirements/communication-requirement/ci-hhw-subjects/ci-hhw",
+    "offers": "https://registrar.mit.edu/registration-academics/academic-requirements/limited-enrollment-waitlists",
+    "access": "https://ist.mit.edu/business/warehouse/getting-started",
+    "dictionary": {
+      "em_student_subject_choices": {
+        "url": "https://web.mit.edu/warehouse/metadata/fields/em_student_subject_choices.html",
+        "fields": {
+          "TERM_CODE": "VARCHAR2(6)",
+          "STUDENT_REQUEST_ID": "VARCHAR2(32)",
+          "PRIMARY_SUBJECT_ID": "VARCHAR2(10)",
+          "PRIMARY_STATUS": "VARCHAR2(10)",
+          "ALT1_SUBJECT_ID": "VARCHAR2(10)",
+          "ALT1_STATUS": "VARCHAR2(10)",
+          "ALT2_SUBJECT_ID": "VARCHAR2(10)",
+          "ALT2_STATUS": "VARCHAR2(10)",
+          "PRIMARY_SECTION": "VARCHAR2(25)",
+          "ALT1_SECTION": "VARCHAR2(25)",
+          "ALT2_SECTION": "VARCHAR2(25)",
+          "PUT_ON_WAITLIST_CHECK": "VARCHAR2(2)",
+          "ELIGIBLE_TO_PREREGISTER": "VARCHAR2(2)"
+        }
+      },
+      "em_student_waitlist_hist": {
+        "url": "https://web.mit.edu/warehouse/metadata/fields/em_student_waitlist_hist.html",
+        "fields": {
+          "TERM_CODE": "VARCHAR2(6)",
+          "MASTER_SUBJ_ID": "VARCHAR2(10)",
+          "SECTION": "VARCHAR2(25)",
+          "CHANGE_STATUS_DATE": "DATE",
+          "WAITLIST_REQUEST_ID": "VARCHAR2(32)",
+          "WAITLIST_REQUEST_HIST_ID": "VARCHAR2(32)",
+          "WAITLIST_STATUS": "VARCHAR2(50)"
+        }
+      },
+      "em_enrollment_caps_snapshot": {
+        "url": "https://web.mit.edu/warehouse/metadata/fields/em_enrollment_caps_snapshot.html",
+        "fields": {
+          "TERM_CODE": "VARCHAR2(6)",
+          "SNAPSHOT_NAME": "VARCHAR2(25)",
+          "SUBJECT_ID": "VARCHAR2(10)",
+          "SECTION": "VARCHAR2(3)",
+          "CAP": "NUMBER(5)",
+          "PRIMARY_INSTRUCTOR_ID": "VARCHAR2(64)",
+          "SECONDARY_INSTRUCTOR_ID": "VARCHAR2(128)"
+        }
+      },
+      "wtw_subject_section": {
+        "url": "https://web.mit.edu/warehouse/metadata/fields/wtw_subject_section.html",
+        "fields": {
+          "TERM_CODE": "VARCHAR2(24)",
+          "SUBJECT_ID": "VARCHAR2(32)",
+          "MASTER_SUBJECT_ID": "VARCHAR2(32)",
+          "SECTION_ID": "VARCHAR2(12)",
+          "SECTION_FORMAT": "VARCHAR2(60)",
+          "MEET_PLACE": "VARCHAR2(60)",
+          "MEET_TIME": "VARCHAR2(120)"
+        }
+      }
+    }
+  }
+}
