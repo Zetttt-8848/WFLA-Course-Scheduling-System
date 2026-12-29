@@ -502,3 +502,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 哪些信息会影响学生选课
 
 [Berkeley 工作量信息实验](provenance/empirical_requests/BERKELEY.md)用原始登记、论文图表和代码清单核对了 61 人的二选一实验。它提示需要区分学分、心理负担、时间和压力。真实上课时间、席位和未录取请求没有在该实验中观测。
+
+### 教师只有十分钟能否换楼
+
+[Berkeley 转场修复规则](berkeley/transfer_followup/DESIGN.md)将同系完整时段交换、单日拆分和其他调动分别处理。假设同一教师在两个楼上课，15 分钟的压力条件无法靠只改讨论班解决。试验保留既有受益人，检查每次交换还需要哪些审批。

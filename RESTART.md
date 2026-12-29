@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Berkeley 教师转场与讨论班重排预注册，未完成
+
+上批远端已核 `21ae3ec511441c8e855f697305abb2cccaed59c4`。本次先冻结 [v3c](university/berkeley/transfer_followup/DESIGN.md)，延期至正式计时后记录结果。维持 86,907 条进度和 902 项未核全校验收。协议 `9e95c67c4cfcf9bb162dace228fe37438c96e867c480b675f3e9583f25200e8e`。
+
+- 全部 54 个有见证的父方案每个比较 19 种候选，并另追踪原先 24 个被教室占用否决的单元。保留 15 分钟转场、固定课时、原受益人及原考试安排。教师同一性和调班许可未获确认。约束通过不代表获批。
+- `python -m pytest -q university/berkeley/transfer_followup` 本机 16 项，`python -m university.berkeley.transfer_followup.evidence` 离线通过。下一条命令 `python -m university.berkeley.transfer_followup run --folder output/berkeley/repair-run`，单线程、每项限时 60 秒，保留打断记录。
+
 ## 2026-12-29 · Berkeley 课程选择偏好证据，未完成
 
 上批远端已核 `852755fa28d4a290e48647d3621a9341e97d97e0`。新增一条真实局部实验参考，进度表共 86,907 行，902 项真实整校验收仍为空。

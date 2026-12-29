@@ -1,0 +1,49 @@
+{
+  "version": "berkeley-economics-v3c",
+  "registered_utc": "2026-12-29T23:08:17Z",
+  "school_id": "berkeley.edu",
+  "term": "2026-fall",
+  "evidence_type": "public_simulation",
+  "prior": "dea4d6b3ed439ea0e130698ab7f041c4ad9034aaeb5c85bb11e80049d520a539",
+  "prior_commit": "bc427178f37b064a4a02b93dce9e5911a74ca17a",
+  "purpose": "Exploratory repair of the v3b shared-teaching conflict. The prior failures are known. No validation holdout, approved rescheduling or real campus clearance.",
+  "gap": 15,
+  "shares": [
+    0,
+    50,
+    100
+  ],
+  "room_policies": [
+    "isolate",
+    "lower_reported"
+  ],
+  "origins": 54,
+  "retained_vetoes": 24,
+  "origins_rule": "Every v3b 15-minute plan with a witness, including the six fixed controls. Preserve its roster, every complete person and each missing request. Link every prior room veto to its policy- and 101A-matched MW18:30 sibling and the separate full-pattern swap. Never backfill its missing score.",
+  "target": "21898",
+  "paired": "21852",
+  "external": "21966/1",
+  "starts": [
+    1020,
+    1110,
+    1200
+  ],
+  "patterns": [
+    "MW",
+    "W"
+  ],
+  "room_cases": [
+    "to_evans_648",
+    "to_wheeler_150"
+  ],
+  "grid": "For each origin enumerate all 3 by 3 clock pairs on both dates, then Wednesday alone holding Monday fixed and skipping only the duplicate no-op. Exactly two additional location-only proposals use the original 100A and 375 rooms, reciprocally, one at a time. Keep 375 fixed in all clock trials. No outside class moves in the internal grid. Count every veto.",
+  "entitlements": "All variants require confirmation of identity, travel and setup, assignment rights, student permissions and calendars. Whole-pattern 100A/140 swaps preserve the occupied tuple union. A split, new booking or move from a prior hypothetical occupancy needs its own authorizations. Preserve all finals, other uses, dates, durations, room and seat limits. Evaluate 375 relocation as a separate unresolved question, never as a successful assignment.",
+  "protection": "No student or teacher changes, no new or dropped recipients, no clock changes to discussions. First test unchanged discussion membership. Then, only for clock changes, also consider simultaneous reassignment among ECON 140 discussions, using original linked sections and frozen capacities. No rights to do so are assumed. Each origin's individual peak and adjacent long-class count are ceilings for its people and teaching labels. edge_guard and fixed also protect continuous span and out-of-window minutes. Compare all nine previous burdens plus latest finish for each incumbent and each observed teacher. Measured weak improvement requires zero increases, including long gaps.",
+  "objective": "Maximize how many protected memberships can be retained. A shortfall is a refusal, never a partial plan. Among complete flow choices minimize the number with any worse burden then the number of changed discussions. Report separately if the unchanged assignment fails. Independently verify a maximum flow cut and absence of a negative residual cycle with integer arithmetic.",
+  "workers": 1,
+  "attempts": 1,
+  "seed": null,
+  "solver_seconds": 60,
+  "memory_mib": 1024,
+  "admission": "Single deterministic min-cost flow per clock proposal surviving resource and teacher checks. Single thread. No randomized algorithm. Include model construction and solution in time budget. Check all slacks and timing exclusions independently. Keep K and pass_95 null. No post hoc retries or selection across origin plans."
+}
