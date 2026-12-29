@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · UCI 全目录四个时点核对，未完成
+
+上批远端已核 `36dcda4b3c00723e6e853d7e862b5ff8f71d3e59`。进度表 86,906 行，本次只新增四条真实局部参考。正式 902 项仍缺少可配对的真实需求、资格及资源。
+
+- [UCI 报告](university/provenance/irvine_term/)核查 4 份索引和 496 个目录页，4 个日期累计 42,917 条代码。5 月 2 日本科课号 5,916 条，仍有 1,838 个零学分组件。776 条请求次数低于本班登记数。368 组相互确认的本科合班里有 28 组 Max 不同，另有 6 个跨列目标未出现在索引。
+- [方法](university/provenance/irvine_term/METHOD.md)保留 2 月 14 日的两个单向关系、2 月 21 日的 214 条窗口前登记、2 月 28 日的 4 个已关闭候补栏。两套读取、SQL、CSE 先前子集校验均通过，工作目录 `tmp/dec29/uci_scope/c` 只保留本地处理过的公开表。原站 TLS 直连超时，未验证所有原 HTML 格式。可运行 `python -m university.provenance.irvine_term --directory tmp/dec29/uci_scope/c`。公开版用 `python -m university.provenance.irvine_term`、`python -m university.provenance.irvine_term.report` 和 `python -m pytest -q university/provenance/irvine_term`。下步整理可筛选表，继续验证资格及席位规则。
+
 ## 2026-12-29 · 英文展示页与逐校统计更新，未完成
 
 前一批远端已核 `bc427178f37b064a4a02b93dce9e5911a74ca17a`。使用已有汇总重建两个离线案例及 [41 校表](showcase/schools.md)，不新增研究成绩。进度表 86,902 行，902 项真实全校指标仍待验证。
