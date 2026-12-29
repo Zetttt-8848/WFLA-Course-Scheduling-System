@@ -530,3 +530,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 跨楼冲突中的授课标签是否可靠
 
 [六份学院页面和两份注册记录](berkeley/transfer_followup/PROFILE_CHECK.md)能佐证 ECON 375 与 100A 的课程署名一致。两项负对照分别给出不同和缺失的引用。逐次代课记录与实际步行时间仍然未知。
+
+### 单课的申请与项目的参与有何区别
+
+[Penn 三年的项目数据](provenance/empirical_requests/PENN.md)分开统计申请、参与、年级、目的地和开课次数。2025 年春的一门工程课有 63 次申请和 22 个位置。项目通用问答列出的上限与这门课的报道不同，二者分别保留。

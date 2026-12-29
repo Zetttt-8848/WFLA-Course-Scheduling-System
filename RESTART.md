@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Penn 年级和项目申请核查，未完成
+
+上批远端已核 `da833618d64bd9e0f50cdd57815e61183fd61ea1`。进度表 88,845 条，新增三年项目统计及一门单课的真实局部参考。真实 902 项整校验收仍缺少逐人请求、资格与资源。
+
+- [Penn](university/provenance/empirical_requests/PENN.md) 2024–25 年 1,445 次申请，303 名参与者。年级合计与地区合计分别对齐。2022–23 年分布总和 104%，无法在 198 人下还原，保持未知。2023–24 开课表与年报名单差异保留。申请次数、独立申请人及参加人数分开。不能由未参与反推拒绝。
+- 三份年度 PDF 按文件指纹重读。可用 `python -m university.provenance.empirical_requests.penn_check --fetch` 与 `python -m pytest -q university/provenance/empirical_requests/test_penn.py`，10 项测试通过。原始文件只保留在本机。下一步交付 Austin 余位上界及其复核。
+
 ## 2026-12-29 · Berkeley 课程署名交叉核对，未完成
 
 上批远端已核 `c536e272490556967117d56159cfb0beb7151d99`。[补充核查](university/berkeley/transfer_followup/PROFILE_CHECK.md)仅为既有模型的一项佐证，未重复求解或增加情景。进度表保持 88,841 条，902 项真实验收未核实。
