@@ -2,6 +2,12 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Austin 强制活动与考试重排预注册，未完成
+
+上批远端已核 `a1d44c4d45fcc90aa675974e94a014604b6b47a8`。本次只冻结 [v1c 研究协议](university/longhorn/neuro_follow/events/README.md)与可执行代码，研究摘要 `7ff22add36b4f93ca6ff7ac6bd77d72283cbd918ddcf88e3f999eb7b78d956aa`。沿用 24 组、216 个条件，4 个阶段共 864 个单元，每阶段 12,960 个重复模拟位置。原来 8,712 个缺额一律保留。正式 902 项未知，进度表保持 86,906 行。
+
+- `python -m pytest -q university/longhorn/neuro_follow/events` 本机 13 项通过。下一条命令按说明配好三份本地投影后执行 `python -m university.longhorn.neuro_follow.events run --folder output/local-texas/event-checkpoints --revision <本次完整提交>`。单线程一次，60 秒每组，另计准备和独立审计。保留超时和中断标记，禁止优选重跑。
+
 ## 2026-12-29 · UCI 全目录四个时点核对，未完成
 
 上批远端已核 `36dcda4b3c00723e6e853d7e862b5ff8f71d3e59`。进度表 86,906 行，本次只新增四条真实局部参考。正式 902 项仍缺少可配对的真实需求、资格及资源。

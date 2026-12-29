@@ -490,3 +490,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 对齐一个学季内的容量、候补和联选代码
 
 [UCI 四份存档](provenance/irvine_term/)覆盖 17 个分组和每期 124 个目录入口。2 月 28 日到 5 月 2 日可按六个字段相互对应的 5,700 条本科班次中，1,005 条容量变过，978 条限制条件变过。过期数量、单向关系和未知候补都不能自动变成可用席位。
+
+### 一场指定讲座会使谁的课表失效
+
+[奥斯汀后续实验的事前规则](longhorn/neuro_follow/events/README.md)将更多考试和到场要求带回上次的排课结果。先冻结原安排，再分别检验只换研讨课、重新选班及使用剩余名额。真实活动票额未知。对活动时段的假设容量计算单独列出。
