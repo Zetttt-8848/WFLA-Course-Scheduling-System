@@ -2,6 +2,14 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 条件分组及一年级校历证据，未完成
+
+上批已核 `0563b21e411408fdf9a8127fa4d48b3883322960`。本轮新增 41 条合成上界、7 条合成候选和 1 条真实局部校历研究。累计 85,510 行。902 个真实全校单元尚缺原始需求及同学期资源证据。
+
+- [权益核对](university/coordination/CONDITIONAL-GROUPS.md)用 `4f9986b` 冻结版本。合成 943 个分组上界和固定课表 820 个独立目标各有匹配见证。Illinois 保留已获课程后请求单元 316→328，原先完整的 72 人不变。12 人单日峰值上升，加入个人保护后无增量。对照 41 校和假想换人损失均已归档。`python -m university.coordination.conditional_groups_study verify`。
+- [Notre Dame 的 Moreau](university/provenance/notre_dame_moreau/)单列 2026 秋 5 个归属争议班、2027 春试点 20 班与明细 17 行冲突。`python -m university.provenance.notre_dame_moreau --out output/dec29/moreau/next`，输出目录需新建。两模块 65 项本地测试通过。
+- 下一步 `python -m university.coordination.protected_clocks_study run --out output/dec29/clocks`，保留未取到原始候选的行。
+
 ## 2026-12-29 · 复算时段下界及专业目录第十六版，未完成
 
 上批已核 `4f9986b210c25e2394957ac9ae1a5dc81082d175`。新增 16 项公开登记投影、41 所学校覆盖快照和 5 份来源复核，累计 85,461 行。902 项真实全校指标保持未知。

@@ -414,3 +414,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 时段下界和目录身份核对
 
 [Cornell 的 16 项整数检查](ithaca/WEIGHTS.md)把历史本科编码档抽象时段区间收紧到 16–21。[目录第十六版](catalogs/pathways/recovery/)区分新找到的 1 项现行和 3 项旧版培养依据。跨版资料关联 4,327 个原始编号，附四年课号示例的仅 612 个。
+
+### 如果把名额交给另一位学生
+
+[同一组合成需求的权益实验](coordination/CONDITIONAL-GROUPS.md)记录每个分组的单独上限、要改变谁的原获配及个人负荷后果。[圣母大学一年级研讨课](provenance/notre_dame_moreau/)另列校方发布的 122 个班、活动日期冲突和转学例外。
