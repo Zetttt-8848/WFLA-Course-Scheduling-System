@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from ..coordination.rights_ui.__main__ import embedded, render
 from .data import HIGHLIGHT, ROOT, build, pick, require
 from .figures import recovery, week
 
@@ -35,6 +36,23 @@ def literal(data):
     return packed.replace("&", r"\u0026").replace("<", r"\u003c").replace(">", r"\u003e")
 
 
+def companion():
+    """Keep the second study available when only the overview has been downloaded."""
+    page = (PUBLIC / "rights" / "index.html").read_text(encoding="utf-8")
+    data = embedded(page)
+    require(page == render(data), "Regenerate the enrollment comparison first")
+    case = data["schools"][data["default"]]
+    g, = [g for g in case["groups"] if [g["axis"], *g["labels"]] == data["focus"]]
+    plan = case["plans"][g["total"]["plan"]]
+    k = case["summary"]["old_verified_K"]
+    require(k == plan["count"][0] and plan["lost"][0] == plan["gained"][0] > 0 and
+            case["school"] == "illinois.edu", "Refresh the enrollment example")
+    intro = (f'On the Illinois calendar, two synthetic plans give {k} of {case["summary"]["N"]} students '
+             f'a full schedule. Yet {plan["lost"][0]} lose one and {plan["gained"][0]} gain one. '
+             f'The 95% target requires {case["summary"]["target"]}.')
+    return dict(RIGHTS=encoded(page.encode("utf-8")), IMPACT=intro)
+
+
 def publish(data):
     js = text(SOURCES / "study.js")
     css = text(SOURCES / "study.css")
@@ -53,7 +71,7 @@ def publish(data):
                   CELLS=f"{data['scope']['unverified']:,}", SNAPSHOT=data["scope"]["directory"],
                   PAGES=data["scope"]["atlas"]["urls"], NOTES=data["scope"]["atlas"]["observations"],
                   CHECKED=data["scope"]["atlas"]["checked"],
-                  LABELS=data["example"]["staff_labels"], MISSING=data["example"]["missing"])
+                  LABELS=data["example"]["staff_labels"], MISSING=data["example"]["missing"], **companion())
     template = text(SOURCES / "page.html")
     slot = r"@@([A-Z_]+)@@"
     require(set(re.findall(slot, template)) == set(fields), "Template fields changed")
@@ -72,6 +90,11 @@ def artifacts(data):
             "recovery.svg": recovery(data), "schools.md": school_table(data["scope"])}
 
 
+def pages(source):
+    refs = [f'[{n}](<{source["url"]}#page={n}>)' for n in source.get("pages", [])]
+    return (" · Pages " + ", ".join(refs)) if refs else ""
+
+
 def school_table(scope):
     """Keep the institutional evidence accessible without any interactive client."""
     schools = scope["schools"]
@@ -80,19 +103,24 @@ def school_table(scope):
     review = scope["atlas"]
     labels = review["topics"]
     period = scope["review_cohort"]
+    ranks = scope["ranking"]
+    additions = scope["added_program_editions"]
+    metrics = scope["directory_counts"]["metrics"]
     covered = sum(s["links"] for s in schools)
     listed = sum(s["entries"] for s in schools)
     require({s["staff_year"] for s in schools} == {2024} == {s["enrollment_year"] for s in schools},
             "IPEDS dates changed")
     header = f"""# Undergraduate scheduling research across {len(schools)} institutions
 
-[Back to the case study](README.md) · [Ranking and ties](../university/baseline/ranking.json) · [Campus data](../university/census/institutions.json) · [Program coverage](../university/catalogs/pathways/{suffix}/coverage.json)
+[Back to the case study](README.md) · [Who keeps a full schedule?](rights/) · [Ranking and ties](../university/provenance/rank_audit/) · [Campus data](../university/census/institutions.json) · [Program coverage](../university/catalogs/pathways/{suffix}/coverage.json)
 
-The study includes all ties through 40th place in a working reconstruction of the 2027 U.S. News National Universities list. Two secondary sources agreed. Direct verification of the full original list remains open.
+The {ranks["edition"]} U.S. News National Universities study includes all ties through rank {ranks["threshold"]}. **{len(schools)-ranks["tied"]} schools rank above {ranks["cut"]} and {ranks["tied"]} share that rank.** The next position is {ranks["next"]}. A third published list agreed with the [original two-list comparison](../university/baseline/ranking.json). The publisher’s release confirms the first three positions. Its full table remains unverified.
 
 **Formal verification is pending for all {len(schools)} institutions.** The {scope["unverified"]:,} university and scenario combinations have no verified full-campus denominator. No student-level requests or teaching assignments can be inferred from these counts.
 
 [Read the campus notes](#campus-notes) to see which requests, rooms and teaching assignments are still missing. The [source atlas](../university/provenance/ATLAS.md) records {review["observations"]} observations from {review["urls"]} official URLs reviewed on {review["checked"]}. One Michigan page serves two purposes. An official request form cannot guarantee access.
+
+The [request review](../university/provenance/request_supply/) on {scope["request_review"]["checked"]} adds a source for every campus. It explains why a choice, a waitlist entry and an accepted place can represent different events. Students who received nothing must still be counted.
 
 ## A calendar is only one constraint
 
@@ -100,12 +128,16 @@ The study includes all ties through 40th place in a working reconstruction of th
 
 Headcounts use 2024 reporting units, while instruction dates are for fall 2026. Instructional staff can teach at multiple levels. A directory entry may describe a major, a concentration or a joint program. A link or sample plan provides evidence of a program, without establishing a student's actual requirements.
 
-The [current directory](../university/catalogs/pathways/{suffix}/) links **{covered:,} of {listed:,} entries** to material spanning several editions. The [initial review](../university/catalogs/pathways/reach14/evidence.md) and [follow-up](../university/catalogs/pathways/{suffix}/evidence.md) found direct sources for {period["linked"]} of {period["reviewed"]} previously unlinked entries. Of those, {period["current"]} have fall 2026 or 2026–27 evidence and {period["future"]} describe future programs. Open a campus below to see the sources and unresolved cases.
+The [directory](../university/catalogs/pathways/{suffix}/) links **{covered:,} of {listed:,} admissions entries across multiple editions**. The total for fall 2026 alone is unknown. The other measures were each checked at {metrics["sample"]["checked_schools"]} schools. They include {metrics["named_list"]["program_ids"]:,} entries with course lists, {metrics["sample"]["program_ids"]:,} with sample plans, {metrics["sample_with_year_code"]["program_ids"]:,} with a course code tied to a year and {metrics["sample_with_four_year_codes"]["program_ids"]:,} with codes in all four years of the same sample.
 
-**Try one example.** Two classes in a USC architecture plan appear [ten minutes apart on Monday](../university/catalogs/pathways/{suffix}/fall.md). Room locations and student permissions remain unknown. [Comparing three degrees](../university/catalogs/pathways/{suffix}/college.md) also uncovers two semesters where the printed units exceed the listed amounts by one.
+The [initial review](../university/catalogs/pathways/reach14/evidence.md), [follow-up](../university/catalogs/pathways/reach15/evidence.md) and [nine identity checks](../university/catalogs/pathways/{suffix}/review.csv) found direct sources for **{period["linked"]} of {period["reviewed"]} previously unlinked entries** at {period["schools"]} schools. Of those, {period["current"]} have fall 2026 or 2026–27 sources, {period["historical"]} earlier editions, {period["cohort"]} a specific entry cohort, {period["future"]} future programs and {period["undated"]} undated material. These categories overlap for {period["multiple"]} entries.
 
-| Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans |
-|---|---|---|---:|---:|---:|---:|"""
+The latest review adds {additions["status"]["current"]} current Penn link and {additions["status"]["historical"]} historical Carnegie Mellon links. The extra four-year example comes from **2008–10**. The [remaining five IDs](../university/catalogs/pathways/{suffix}/remaining.csv) include four conflicting identities and one graduate program. All stay in the denominator. Open a campus below for the direct sources, earlier leads and selected terms.
+
+**Try one example.** Two classes in a USC architecture plan appear [ten minutes apart on Monday](../university/catalogs/pathways/reach15/fall.md). Room locations and student permissions remain unknown. [Comparing three degrees](../university/catalogs/pathways/reach15/college.md) also uncovers two semesters where the printed units exceed the listed amounts by one.
+
+| Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans | Codes in all 4 years |
+|---|---|---|---:|---:|---:|---:|---:|"""
     result = [header]
     for school in schools:
         def date_link(field, index):
@@ -115,7 +147,7 @@ The [current directory](../university/catalogs/pathways/{suffix}/) links **{cove
         label = f"[{school['name']}](https://nces.ed.gov/collegenavigator/?id={school['unit']})"
         row = (label, school["system"].title(), date_link("first", 0) + " – " + date_link("last", -1),
                f"{school['undergrads']:,}", f"{school['instructors']:,}", f"{school['links']} / {school['entries']}",
-               "Unknown" if school["samples"] is None else str(school["samples"]))
+               *("Unknown" if school[k] is None else str(school[k]) for k in ("samples", "four_year")))
         require(all("|" not in item for item in row), "Unexpected Markdown delimiter")
         result.append("| " + " | ".join(row) + " |")
     result.append("\nDates use month-day format. Unknown values stay distinct from observed zeros. Counts of sample plans refer to directory entries with sample-plan evidence in the frozen snapshot.")
@@ -124,7 +156,11 @@ The [current directory](../university/catalogs/pathways/{suffix}/) links **{cove
                    "These are project summaries of the reviewed pages. Publication dates, levels and access rules vary. "
                    "Some links require university sign-in."])
     for s in schools:
+        request, rank = s["request"], s["ranking"]
         result.extend(["", "<details>", f"<summary>{escape(s['name'])}</summary>", "",
+                       f'**Rank {rank["rank"]}** · [{rank["kind"]}](<{rank["url"]}>)', "",
+                       f'**Registration evidence.** [{request["locator"]}](<{request["url"]}>) · {request["period"]}. '
+                       f'{request["signal"]} **Missing records.** {request["required"]}', "",
                        f"**Fall calendar.** {s['timing']}", "", f"**Still unverified.** {s['need']}", ""])
         for page in s["pages"]:
             topics = " and ".join(labels[n["area"]] for n in page["notes"])
@@ -134,12 +170,20 @@ The [current directory](../university/catalogs/pathways/{suffix}/) links **{cove
             result.extend(["", "**Program review** · Previously unlinked entries at this campus", ""])
         for item in s["programs"]:
             title = item["name"].replace("*", r"\*")
-            links = [f'[{ref["label"]}](<{ref["url"]}>)' for ref in item["references"]]
-            sources = ", ".join(links) or "No direct link confirmed"
+            links = [f'[{ref["label"]}](<{ref["url"]}>)' + pages(ref) for ref in item["references"]]
+            sources = ", ".join(links) or ("Graduate program excluded" if item["status"] == "excluded"
+                                           else "Conflicting program identity")
             result.append(f'- [{title}](<{item["directory"]}>) · {sources}. {item["caption"]}')
             if pending := item.get("candidate"):
-                result.append(f'  - [Candidate source](<{pending["url"]}>) · Excluded from evidence counts. '
-                              'Indexed documents may have moved or expired.')
+                result.append(f'  - [Earlier lead](<{pending["url"]}>) · Kept for comparison and excluded from counts.')
+            if check := item.get("recheck"):
+                for src in check["checks"]:
+                    edition = src["edition"] or "undated"
+                    result.append(f'  - [Identity check · {edition}](<{src["url"]}>) · {src["section"]}'+pages(src))
+                if check.get("kind") == "load_only":
+                    result.append("  - Term loads in course units · " + " → ".join(str(v[2]) for v in check["terms"]))
+                if check.get("kind") == "sample":
+                    result.append("  - A missing term in the list below means no course code was selected for it.")
             if plan := item.get("semester_check"):
                 result.append(f'  - [Separate {plan["edition"]} unit comparison](<{plan["source"]}>) · '
                               f'{len(plan["terms"])} numbered semesters, {plan["units"]} printed units. '

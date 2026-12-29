@@ -155,7 +155,7 @@
     <div class="section-head">
       <div><p class="eyebrow">02 &nbsp; / &nbsp; Fall 2026</p>
         <h2 id="campus-title">Compare academic calendars.</h2></div>
-      <p>Choose two of the @@SCHOOLS@@ universities. Compare their teaching dates, then see which records a scheduler still needs.</p>
+      <p>Choose two of the @@SCHOOLS@@ universities. Compare teaching dates, <a href="#directory">check program evidence</a> or see <a href="#full-study">who keeps a full schedule</a> in a simulation.</p>
     </div>
     <div class="compare-box">
       <div class="university-controls">
@@ -180,13 +180,31 @@
         </table>
         <div class="body-copy">
           <p>IPEDS headcounts use federal reporting units. Instructional staff may teach at several levels. A staff count gives no guarantee of available teaching hours.</p>
-          <p>Directory entries include majors, concentrations and combined programs. Links can describe earlier or future programs. A sample plan cannot establish an individual student’s requirements. “Unknown” means no count was confirmed.</p>
-          <p id="directory-note"></p>
-          <p>The study uses the 2027 National Universities list with all ties through rank 40. Two secondary lists agreed. The full original ranking remains independently unverified.</p>
-          <p><a href="@@REPO@@/university/catalogs/pathways/@@SNAPSHOT@@" target="_blank" rel="noopener noreferrer">Program evidence</a> &nbsp; <a href="@@REPO@@/university/baseline/ranking.json" target="_blank" rel="noopener noreferrer">Sample construction</a></p>
+          <p>Directory entries include majors, concentrations and combined programs. Counts span editions. A sample plan cannot establish an individual student’s requirements. “Unknown” means no count was confirmed.</p>
+          <p id="ranking-note"></p>
+          <p><a href="@@REPO@@/university/provenance/rank_audit" target="_blank" rel="noopener noreferrer">Ranking and ties</a> &nbsp; <a href="@@REPO@@/university/baseline/ranking.json" target="_blank" rel="noopener noreferrer">Original comparison</a></p>
         </div>
       </details>
     </div>
+    <section id="directory" aria-labelledby="directory-heading">
+      <div>
+        <p class="eyebrow">Program directory · Multiple editions</p>
+        <h3 id="directory-heading">Which catalog applies?</h3>
+        <p id="directory-totals"></p>
+        <p id="directory-note"></p>
+        <p class="directory-links"><a href="@@REPO@@/university/catalogs/pathways/@@SNAPSHOT@@" target="_blank" rel="noopener noreferrer">Latest checks</a><a href="@@REPO@@/university/catalogs/pathways/reach15/evidence.md" target="_blank" rel="noopener noreferrer">Follow-up</a><a href="@@REPO@@/university/catalogs/pathways/reach14/evidence.md" target="_blank" rel="noopener noreferrer">First review</a></p>
+      </div>
+      <div class="finder">
+        <label for="period">Filter the reviewed entries</label>
+        <select id="period" aria-describedby="period-help"></select>
+        <p id="period-help"></p>
+        <label for="find-program">University and program</label>
+        <select id="find-program" aria-describedby="found-name"></select>
+        <p id="found-name" role="status" aria-atomic="true"></p>
+        <button type="button" id="inspect" aria-controls="program-review">View sources <span aria-hidden="true">→</span></button>
+        <span class="finder-hint">Opens the school in the first column if needed.</span>
+      </div>
+    </section>
     <div id="source-review" class="source-review">
       <div class="source-intro">
         <p class="eyebrow">From the source files</p>
@@ -200,6 +218,10 @@
           <h4 id="open-question">Still needed</h4>
           <p id="evidence-gap"></p>
           <p id="campus-checks"></p>
+        </div>
+        <div id="requests">
+          <h4>How registration works here</h4>
+          <div id="request-source"></div>
         </div>
         <div class="try-case">
           <button id="try-usc" type="button" aria-describedby="try-usc-note" aria-controls="program-review">Try USC’s ten-minute gap <span aria-hidden="true">→</span></button>
@@ -224,8 +246,19 @@
         </details>
       </div>
     </div>
-    <p class="source-caption"><a href="@@REPO@@/university/provenance/ATLAS.md" target="_blank" rel="noopener noreferrer">Explore all @@PAGES@@ university pages</a> · @@NOTES@@ observations reviewed <time datetime="@@CHECKED@@">@@CHECKED@@</time>. One Michigan page supports two observations.</p>
+    <p class="source-caption"><a href="@@REPO@@/university/provenance/ATLAS.md" target="_blank" rel="noopener noreferrer">Explore all @@PAGES@@ university pages</a> · @@NOTES@@ observations reviewed <time datetime="@@CHECKED@@">@@CHECKED@@</time>. One Michigan page supports two observations. The separate <a href="@@REPO@@/university/provenance/request_supply" target="_blank" rel="noopener noreferrer">request review</a> tracks the distinction between a submitted choice and an awarded seat at each campus.</p>
     <p class="status"><strong>University-wide verification is pending.</strong> The @@CELLS@@ school and scenario checks lack verified campus-wide demand. No school has a formal score in this release.</p>
+    <section class="companion" id="full-study" aria-labelledby="companion-heading">
+      <div>
+        <p class="eyebrow">Related study · Simulated enrollment</p>
+        <h3 id="companion-heading">Who keeps a full schedule?</h3>
+        <p>@@IMPACT@@</p>
+      </div>
+      <div>
+        <a id="save-rights" download="WFLA-full-schedules.html" href="data:text/html;base64,@@RIGHTS@@">Save the offline comparison <span aria-hidden="true">↓</span></a>
+        <p>Open the saved file in your browser or <a href="@@REPO@@/showcase/rights/README.md" target="_blank" rel="noopener noreferrer">read the illustrated study on GitHub</a>.</p>
+      </div>
+    </section>
   </div>
 </section>
 <section id="method" class="wrap chapter" aria-labelledby="method-title">

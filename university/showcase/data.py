@@ -20,12 +20,14 @@ from ..campus.protocol import at_least, scenarios
 from ..campus.runner import read
 from ..catalogs.pathways.reach14 import decisions
 from ..catalogs.pathways.reach15 import decisions as followup
+from ..catalogs.pathways.recovery import coverage
 from ..ledger import lines
+from . import reviews
 from . import sources as campus_sources
 from .architecture import profiles as architecture_profiles
 
 ROOT = Path(__file__).resolve().parents[1]
-DIR_VERSION = "reach15"
+DIR_VERSION = "recovery"
 BASE = "berkeley-economics-"
 # Never infer assignment for an untested parameter combination, even on a page preview.
 MODES = ("v2-withdrawn", "v2-local", "v2-global", "v2a-target95", "v2a-target100",
@@ -90,11 +92,13 @@ def program_reviews(snapshot):
     """Publish only credited links and bounded observations, preserving unresolved entries."""
     rows = decisions.index()
     checked = followup.verify()
-    school_plans = architecture_profiles(snapshot)
+    previous = read(coverage.baseline.SNAPSHOT)
+    school_plans = architecture_profiles(previous)
+    changes = reviews.rechecks(snapshot, {pid for pid, r in checked.items() if not r["references"]}, link)
     notes = read(ROOT / "showcase" / "program_notes.json")
     require(set(notes) == set(rows) and school_plans.keys() <= rows.keys() and
             checked.keys() == {k for k, r in rows.items() if not r["references"]} and
-            followup.summary(checked) == snapshot["added_program_editions"], "Refresh the program notes")
+            followup.summary(checked) == previous["added_program_editions"], "Refresh the program notes")
     result = defaultdict(list)
     periods = {"current": "Fall 2026 or 2026–27", "historical": "Earlier edition",
                "cohort": "Entry cohort", "future": "Future program", "undated": "Undated"}
@@ -123,6 +127,8 @@ def program_reviews(snapshot):
             record["caption"] = review["note"]
             if not refs:
                 record["candidate"] = dict(url=link(review["url"]), access=review["access"])
+        if pid in changes:
+            reviews.annotate(record, changes[pid])
         if pid in school_plans:
             plan = school_plans[pid]
             link(plan["source"])
@@ -135,11 +141,7 @@ def program_reviews(snapshot):
         result[item["school_id"]].append(record)
     grouped = {domain: sorted(group, key=lambda x: (x["name"].casefold(), x["id"]))
                for domain, group in result.items()}
-    all_programs = [p for group in grouped.values() for p in group]
-    review = dict(reviewed=len(all_programs), schools=len(grouped),
-                  linked=sum(bool(p["references"]) for p in all_programs),
-                  current=sum(any(r["period"] == "current" for r in p["references"]) for p in all_programs),
-                  future=sum(any(r["period"] == "future" for r in p["references"]) for p in all_programs))
+    review = reviews.summarize(grouped)
     require(review["reviewed"] - review["linked"] == snapshot["directory"]["no_link_in_scope"],
             "Remaining gaps do not match the published directory")
     return grouped, review
@@ -147,15 +149,17 @@ def program_reviews(snapshot):
 
 def directory(gaps):
     notes, atlas = campus_sources.build(link)
+    ranks, requests, rank_review, request_review = reviews.campus_evidence(link)
     people = {d["school_id"]: d for d in read(ROOT / "census" / "institutions.json")}
     calendar = read(ROOT / "policies" / "profiles.json")
-    sources = read(ROOT / "catalogs" / "pathways" / DIR_VERSION / "coverage.json")
+    sources = coverage.verify()
     by_id = {d["school_id"]: d for d in sources["schools"]}
     programs, cohort = program_reviews(sources)
     require(programs.keys() <= by_id.keys(), "Unknown program campus")
     university = {s["domain"]: s["en"] for s in population()}
     required = set(scenarios())
     require(set(gaps) == set(university) == set(people) == set(calendar) == set(by_id) == set(notes)
+            == set(ranks) == set(requests)
             and atlas["term"] == DESIGN["term"],
             "Targets do not match")
     schools = []
@@ -174,7 +178,8 @@ def directory(gaps):
                 and 0 <= counts["evidence"] <= paths["primary"] and
                 counts["evidence"] + counts["no_link_in_scope"] == paths["primary"],
                 "Campus scope changed")
-        schools.append(dict(id=domain, name=name, system=site["system"],
+        schools.append(dict(id=domain, name=name, system=site["system"], ranking=ranks[domain],
+            request=requests[domain], named=counts["named_list"], year_code=counts["sample_with_year_code"],
             first=term["first"], last=term["last"], status=term["status"],
             calendar=[link(site["sources"][key]["url"]) for key in link_ids],
             unit=stats["unitid"], state=stats["state"], city=stats["city"],
@@ -183,10 +188,16 @@ def directory(gaps):
             entries=paths["primary"], links=counts["evidence"], samples=counts["sample"],
             four_year=counts["sample_with_four_year_codes"], real_rate=None, timing=note["timing"],
             pages=note["pages"], need=note["need"], formal=note["formal"], programs=programs.get(domain, [])))
-    require(sum(s["entries"] for s in schools) == sources["directory"]["primary"]
-            and sum(s["links"] for s in schools) == sources["summary"]["evidence"]["program_ids"],
-            "Directory totals changed")
+    require(sum(s["entries"] for s in schools) == sources["directory"]["primary"],
+            "Directory denominator changed")
+    for name, metric in zip(("links", "named", "samples", "year_code", "four_year"), coverage.METRICS, strict=True):
+        values = [s[name] for s in schools if s[name] is not None]
+        require(sources["summary"][metric] == dict(checked_schools=len(values),
+                positive_schools=sum(n > 0 for n in values), program_ids=sum(values)), "Directory totals changed")
     return dict(schools=schools, directory=DIR_VERSION, atlas=atlas, term=DESIGN["term"],
+                ranking=rank_review, request_review=request_review,
+                directory_counts=dict(schema=sources["schema"], listed=sources["directory"]["primary"],
+                                      mixed_editions=True, current_count=None, metrics=sources["summary"]),
                 added_program_editions=sources["added_program_editions"], review_cohort=cohort,
                 scenarios=sorted(required), unverified=sum(map(len, gaps.values())))
 

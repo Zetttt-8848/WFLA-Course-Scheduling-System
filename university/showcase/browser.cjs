@@ -85,14 +85,18 @@ async function verifySchools(page) {
       ;[a,b].forEach((s,j) => {
         const k = j + 1
         const cell = r => rows[r].cells[k]
+        const count = x => x == null ? 'Unknown' : String(x)
         if (get('school-' + k).textContent !== s.name ||
             !cell(2).textContent.includes(s.undergrads.toLocaleString('en-US')) ||
             !cell(3).textContent.includes(s.instructors.toLocaleString('en-US')) ||
             cell(4).textContent !== s.links + ' / ' + s.entries ||
-            cell(5).textContent !== (s.samples == null ? 'Unknown' : String(s.samples)) ||
-            cell(6).textContent !== 'Unverified' ||
-            !cell(7).lastElementChild.href.endsWith('=' + s.unit) ||
-            cell(7).firstElementChild.getAttribute('href') !== s.calendar[0] ||
+            cell(5).textContent !== count(s.samples) || cell(6).textContent !== count(s.named) ||
+            cell(7).textContent !== count(s.year_code) || cell(8).textContent !== count(s.four_year) ||
+            cell(9).firstElementChild.getAttribute('href') !== s.ranking.url ||
+            cell(9).textContent !== s.ranking.rank + ' · ' + s.ranking.kind ||
+            cell(10).textContent !== 'Unverified' ||
+            !cell(11).lastElementChild.href.endsWith('=' + s.unit) ||
+            cell(11).firstElementChild.getAttribute('href') !== s.calendar[0] ||
             (!s.last && !cell(1).textContent.includes('Unknown'))) throw Error(s.name)
       })
     }
@@ -110,6 +114,7 @@ async function verifySourceAtlas(page) {
     const loaded = new Set(), addresses = new Set()
     let notes = 0, pairs = 0
     let programs = 0, references = 0, leads = 0, worksheets = 0, semesters = 0
+    let rechecks = 0, terms = 0, pending = 0, channels = 0
     for (const s of scope.schools) {
       for (const other of scope.schools) {
         if (s.id === other.id) continue
@@ -135,6 +140,11 @@ async function verifySourceAtlas(page) {
         if (loaded.has(s.id)) continue
         loaded.add(s.id)
         get('read-first').click()
+        const channel = get('request-source')
+        if (channel.querySelector('a').getAttribute('href')!==s.request.url ||
+            !['signal','period','required','locator'].every(k=>channel.textContent.includes(s.request[k])))
+          throw Error('Lost the registration source')
+        channels++
         const menu = get('program-choice')
         if (menu.options.length !== s.programs.length || get('program-review').hidden !== !s.programs.length)
           throw Error('Stale or missing program choices')
@@ -146,14 +156,31 @@ async function verifySourceAtlas(page) {
           if (evidence.querySelector('strong').textContent !== p.name || !evidence.textContent.includes(p.caption) ||
               extra.hidden === !!p.semester_check || (!p.semester_check && extra.childElementCount))
             throw Error('Wrong program attached to the comparison')
-          const links = [...evidence.querySelectorAll('.credited-link a')].map(a => a.getAttribute('href'))
+          const links = [...evidence.querySelectorAll('.credited-link > a')].map(a => a.getAttribute('href'))
           const lead = evidence.querySelector('.unconfirmed-link a')
           if (links.length !== p.references.length || p.references.some((r,i)=>r.url !== links[i]) ||
-              !!lead === !!links.length || lead?.getAttribute('href') !== p.candidate?.url)
+              !!lead !== !!p.recheck || lead?.getAttribute('href') !== p.candidate?.url ||
+              !!evidence.querySelector('.uncredited') === !!links.length)
             throw Error('Program source not matched to its actual status')
           for (const a of get('program-review').querySelectorAll('a')) {
+            if (a.getAttribute('href')==='#directory' && a.classList.contains('back-program')) continue
             if (a.protocol!=='https:' || a.target!=='_blank' || !a.relList.contains('noreferrer') ||
                 !a.relList.contains('noopener')) throw Error('Unexpected program link')
+          }
+          if (p.recheck) {
+            rechecks++
+            const checks=[...evidence.querySelectorAll('.identity-check > a')].map(a=>a.getAttribute('href'))
+            if (checks.length!==p.recheck.checks.length || p.recheck.checks.some((r,i)=>r.url!==checks[i]))
+              throw Error('Missing identity check')
+            const pageLinks=[...evidence.querySelectorAll('.source-pages a')].map(a=>a.getAttribute('href'))
+            const targets=[...p.references,...p.recheck.checks].flatMap(src=>src.pages.map(n=>src.url+'#page='+n))
+            if (pageLinks.length!==targets.length || pageLinks.some((v,i)=>v!==targets[i]))
+              throw Error('Wrong PDF page')
+            const cells=[...evidence.querySelectorAll('.review-terms tbody td')].map(c=>c.textContent)
+            const expected=(p.recheck.terms || []).map(r=>String(r[2] ?? '—'))
+            if (String(cells)!==String(expected)) throw Error('Term loads, codes or unknowns lost')
+            if (!links.length) pending++
+            terms+=cells.length
           }
           if (p.semester_check) {
             const plan = p.semester_check
@@ -195,17 +222,55 @@ async function verifySourceAtlas(page) {
     }
     if (pairs!==scope.schools.length*(scope.schools.length-1) || notes!==scope.atlas.observations ||
         addresses.size!==scope.atlas.urls) throw Error('Incomplete pair verification')
-    if (programs!==115 || references!==123 || leads!==9 || worksheets!==3 || semesters!==26)
+    if (programs!==115 || references!==127 || leads!==9 || worksheets!==3 || semesters!==26 ||
+        rechecks!==9 || terms!==28 || pending!==5 || channels!==41)
       throw Error('Missing program checks')
-    return {orderedPairs:pairs,pages:addresses.size,observations:notes,programs,references,leads,worksheets,semesters}
+    return {orderedPairs:pairs,pages:addresses.size,observations:notes,programs,references,leads,worksheets,
+      semesters,rechecks,terms,pending,channels}
   })
+}
+
+async function verifyPeriods(page) {
+  const totals = await page.evaluate(() => {
+    const get=id=>document.getElementById(id)
+    const change=(id,value)=>{
+      get(id).value=value
+      get(id).dispatchEvent(new Event('change',{bubbles:true}))
+    }
+    const {scope}=JSON.parse(get('evidence').textContent)
+    const all=scope.schools.flatMap(s=>s.programs.map(p=>({s,p})))
+    const counts={}
+    for (const option of get('period').options) {
+      const period=option.value
+      change('period',period)
+      const rows=all.filter(({p})=>period==='latest'?p.recheck:period==='missing'?!p.references.length:
+        period==='all'||p.references.some(r=>r.period===period))
+      const found=[...get('find-program').options]
+      if (found.length!==rows.length || !option.textContent.endsWith('('+rows.length+')') ||
+          !rows.every(({p},i)=>p.id===found[i].value)) throw Error('Wrong inclusion in '+period)
+      for (const {s,p} of rows) {
+        change('find-program',p.id)
+        if (!get('found-name').textContent.includes(p.name)) throw Error('Hidden entry title')
+        if (period!=='all') continue
+        get('inspect').click()
+        if (get('program-choice').value!==p.id || !get('program-review').open ||
+            document.activeElement!==get('program-choice') ||
+            !get('source-name').textContent.includes(s.name.replace(' - ',' – ')))
+          throw Error('Program finder lost focus or selected the wrong school')
+      }
+      counts[period]=rows.length
+    }
+    return counts
+  })
+  assert.deepEqual(totals,{latest:9,current:22,historical:32,cohort:4,future:3,undated:54,missing:5,all:115})
+  return totals
 }
 
 async function geometry(page) {
   const defects = await page.evaluate(() => {
     const found = []
     if (document.documentElement.scrollWidth > innerWidth) found.push('viewport overflow')
-    const visible = document.querySelectorAll('header,main,section,article,table,td,th,label,select,button,h1,h2,h3,summary,.meeting,.week-figures')
+    const visible = document.querySelectorAll('header,main,section,article,table,td,th,label,select,button,h1,h2,h3,summary,.meeting,.week-figures,#directory p,#program-evidence p,#request-source,.companion a')
     for (const e of visible) {
       const box = e.getBoundingClientRect()
       if (!e.clientWidth || (innerWidth <= 720 && e.closest('.results thead'))) continue
@@ -232,6 +297,47 @@ async function geometry(page) {
     return found
   })
   assert.deepEqual(defects, [], JSON.stringify(defects))
+}
+
+async function touchStudy(browser,file,output,outside,errors) {
+  const widths=[390,320]
+  const ctx=await browser.newContext({offline:true,acceptDownloads:true,locale:'en-US',
+    viewport:{width:390,height:844},timezoneId:'America/Los_Angeles',serviceWorkers:'block',
+    isMobile:true,hasTouch:true,deviceScaleFactor:1})
+  await ctx.route(/^https?:/,r=>{outside.push(r.request().resourceType());return r.abort()})
+  try {
+    const page=await ctx.newPage()
+    page.on('pageerror',e=>errors.push(e.message))
+    page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200))})
+    await page.goto(pathToFileURL(file).href)
+    for(const width of widths) {
+      await page.setViewportSize({width,height:844})
+      await page.locator('a[href="#directory"]').first().tap()
+      await page.locator('#period').selectOption('latest')
+      await page.locator('#find-program').selectOption('cmu.edu/p/e8086913ac6220533702')
+      await page.locator('#inspect').tap()
+      assert.equal(await page.locator('.review-terms tbody tr:nth-child(2) td').first().innerText(),'—')
+      assert.equal(await page.locator('.review-terms tbody tr:nth-child(2) td').last().innerText(),'—')
+      assert.equal(await page.locator('.review-terms [aria-label="No code selected"]').count(),5)
+      assert.match(await page.locator('.credited-link > a').innerText(), /2025-26/)
+      await geometry(page)
+      await page.screenshot({path:join(output,'touch-history-'+width+'.png')})
+      await page.locator('#program-evidence .back-program').tap()
+      await page.locator('#period').selectOption('current')
+      await page.locator('#find-program').selectOption('upenn.edu/p/8e6ab95e5c4479d2323f')
+      await page.locator('#inspect').tap()
+      assert.match(await page.locator('.review-terms').innerText(),/course units/)
+      assert.match(await page.locator('.code-text').first().innerText(),/MELC 0001/)
+      await geometry(page)
+      await page.locator('a[href="#full-study"]').tap()
+      const done=page.waitForEvent('download')
+      await page.locator('#save-rights').tap()
+      const item=await done
+      assert.equal(item.suggestedFilename(),'WFLA-full-schedules.html')
+      assert.equal(await item.failure(),null)
+    }
+  } finally { await ctx.close() }
+  return widths
 }
 
 async function main() {
@@ -336,10 +442,16 @@ async function main() {
     assert.deepEqual(specific.required_scenarios,sourceData.scenarios)
     assert.equal(specific.status,'unverified')
     assert.equal(specific.pass_95,null)
-    assert.equal(specific.directory,'reach15')
+    assert.equal(specific.directory,'recovery')
     assert.equal(specific.conditional_walk,null)
-    assert.deepEqual(specific.review_cohort,{reviewed:115,schools:14,linked:106,current:21,future:3})
-    assert.match(await page.textContent('#directory-note'),/106 of 115/)
+    assert.deepEqual(specific.review_cohort,{reviewed:115,schools:14,linked:110,multiple:5,
+      current:22,historical:32,cohort:4,future:3,undated:54})
+    assert.deepEqual(specific.request_review,sourceData.request_review)
+    assert.deepEqual(specific.ranking,sourceData.ranking)
+    assert.deepEqual(specific.directory_counts,sourceData.directory_counts)
+    assert.equal(specific.directory_counts.current_count,null)
+    assert.match(await page.textContent('#directory-note'),/110 of 115/)
+    assert.match(await page.textContent('#directory-totals'),/4,327 of 4,332/)
     await page.locator('#try-usc').press('Enter')
     assert.equal(await page.inputValue('#first'),'usc.edu')
     assert.equal(await page.inputValue('#second'),'uchicago.edu')
@@ -463,12 +575,71 @@ async function main() {
     await page.setViewportSize({width:1280,height:900})
     await go('#method')
     await snap('methods')
+    const studyFile = page.waitForEvent('download')
+    await page.locator('#save-rights').press('Enter')
+    const companion = await studyFile
+    assert.equal(companion.suggestedFilename(),'WFLA-full-schedules.html')
+    const other = join(solo,companion.suggestedFilename())
+    await companion.saveAs(other)
+    const official = await readFile(resolve(__dirname,'../../showcase/rights/index.html'),'utf8')
+    assert.equal(await readFile(other,'utf8'),official.replaceAll('\r\n','\n'))
+    const viewer = await ctx.newPage()
+    viewer.on('pageerror',e=>errors.push(e.message))
+    viewer.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200))})
+    await viewer.goto(pathToFileURL(other).href)
+    assert.equal(await viewer.innerText('#before'),'72')
+    assert.equal(await viewer.innerText('#lost'),'32')
+    assert.equal(await viewer.locator('#school option').count(),41)
+    await viewer.close()
+    const penn = 'upenn.edu/p/8e6ab95e5c4479d2323f'
+    const cmu = 'cmu.edu/p/5a4435a0c2ffdef50cde'
+    const cornell = 'cornell.edu/p/9a4e5b1fdf4e4565b2fc'
+    await choice('second','upenn.edu')
+    for (const width of [1280,768,390,320]) {
+      await page.setViewportSize({width,height:width<600?844:990})
+      await choice('period','latest')
+      await choice('find-program',penn)
+      await go('#directory')
+      await snap('directory-'+width)
+      await page.locator('#inspect').press('Space')
+      assert.equal(await page.inputValue('#second'),'upenn.edu')
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'program-choice')
+      assert.match(await page.innerText('#program-evidence'),/34 course units/)
+      assert.equal(await page.locator('.review-terms tbody tr').count(),4)
+      await geometry(page)
+      await go('#school-evidence')
+      await snap('penn-'+width)
+      await page.locator('#program-evidence .back-program').press('Enter')
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'period')
+      await choice('period','historical')
+      await choice('find-program',cmu)
+      await page.locator('#inspect').press('Enter')
+      assert.equal(await page.inputValue('#first'),'cmu.edu')
+      assert.match(await page.innerText('.review-terms'),/36-402/)
+      assert.match(await page.innerText('.credited-link'),/2008-10/)
+      assert.equal(await page.locator('.review-terms tbody td').count(),8)
+      await geometry(page)
+      await go('#school-evidence')
+      await snap('history-'+width)
+      await choice('period','missing')
+      await choice('find-program',cornell)
+      await page.locator('#inspect').click()
+      assert.match(await page.textContent('.uncredited'),/Graduate/)
+      assert.equal(await page.locator('.credited-link,.review-terms').count(),0)
+      await geometry(page)
+      await go('.companion')
+      await snap('companion-'+width)
+    }
+    await page.setViewportSize({width:1280,height:900})
     const campuses = await verifySchools(page)
     const atlas = await verifySourceAtlas(page)
+    const periods = await verifyPeriods(page)
     const events = await verifyAllCases(page)
+    const touch = await touchStudy(browser,file,output,outside,errors)
     assert.deepEqual(errors,[])
     assert.deepEqual(outside,[])
-    const summary = {events,campuses,atlas,widths,browser:browser.version(),networkRequests:outside.length,errors}
+    const summary = {events,campuses,atlas,periods,touch,companion:companion.suggestedFilename(),
+      widths,browser:browser.version(),networkRequests:outside.length,errors}
     await writeFile(join(output,'browser-summary.json'),JSON.stringify(summary,null,2)+'\n')
     console.log(JSON.stringify(summary))
   } finally {

@@ -482,3 +482,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 同样多的人拿齐课，谁需要改动
 
 [Berkeley 经济学联动改时](berkeley/linked_followup/)中，把一门课挪到周一和把另一门课推到晚上都让同样 42 人补齐要求，但改变了不同学生的上课日和空档。原始转场不足、场地冲突和未经确认的教师身份均保留。
+
+### 按年份检查一个专业的证据
+
+[英文展示页](../showcase/)现在支持按当届、历史、未来、限特定届别或年份未知筛选重点条目，查看相关大学的选课规则来源。总览也可离线保存第二个案例。册内数字是不同版本资料的核查结果，全校 95% 尚无法验证。

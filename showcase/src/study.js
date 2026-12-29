@@ -264,8 +264,12 @@
     ['Fall 2026 instruction',s => formatDate(s.first) + ' – ' + formatDate(s.last)],
     ['Undergrad students',s => number(s.undergrads) + ' (' + s.enrollment_year + ')'],
     ['Teaching staff',s => number(s.instructors) + ' (' + s.staff_year + ')'],
-    ['Directory entries linked',s => number(s.links) + ' / ' + number(s.entries)],
+    ['Directory links across editions',s => number(s.links) + ' / ' + number(s.entries)],
     ['Entries with sample plans',s => number(s.samples)],
+    ['Entries with course lists',s => number(s.named)],
+    ['Sample with year and code',s => number(s.year_code)],
+    ['Codes in all four sample years',s => number(s.four_year)],
+    ['2027 rank and source',s => anchor(s.ranking.url,number(s.ranking.rank)+' · '+s.ranking.kind)],
     ['Full-campus result',() => 'Unverified'],
     ['Sources',s => {
       const set = document.createDocumentFragment()
@@ -451,6 +455,47 @@
     return study
   }
 
+  // A dated course requirement cannot turn an unnumbered term into a course example.
+  function reviewTerms(review) {
+    const body = put('div',null,'review-terms')
+    const load = review.kind === 'load_only'
+    body.append(put('b',load ? 'Term loads · course units' : 'Selected course codes by term'))
+    const table = put('table')
+    table.append(put('caption',load ? 'The plan gives loads only. No course codes are assigned to terms.' :
+      'A dash means no course code was selected for this term. Other classes may appear in the catalog.'))
+    const top = table.createTHead().insertRow()
+    for (const h of ['Year','Fall','Spring']) {
+      const cell = put('th',h)
+      cell.scope = 'col'
+      top.append(cell)
+    }
+    const terms = table.createTBody()
+    for (let i=0;i<review.terms.length;i+=2) {
+      const row = terms.insertRow()
+      const name = put('th',review.terms[i][0])
+      name.scope = 'row'
+      row.append(name)
+      for (const term of review.terms.slice(i,i+2)) {
+        const cell = put('td',term[2] ?? '—')
+        if (term[2] == null) cell.setAttribute('aria-label','No code selected')
+        row.append(cell)
+      }
+    }
+    body.append(table)
+    return body
+  }
+
+  function addPages(node, source) {
+    if (!source.pages?.length) return
+    const list=put('span',source.pages.length===1 ? 'Page' : 'Pages','source-pages')
+    for (const n of source.pages) {
+      const a=anchor(source.url+'#page='+n,n)
+      a.setAttribute('aria-label','Page '+n+' · '+source.section)
+      list.append(a)
+    }
+    node.append(list)
+  }
+
   function programReview(s) {
     const box = byId('program-review')
     const menu = byId('program-choice')
@@ -468,17 +513,21 @@
     menu.onchange = () => {
       const p = s.programs[menu.selectedIndex]
       const parts = [put('strong',p.name),put('p',p.caption),anchor(p.directory,'Original listing')]
-      if (!p.references.length) parts.push(put('p','No direct curriculum link confirmed.'))
-      if (p.candidate) {
-        const note = put('p',null,'unconfirmed-link')
-        note.append(anchor(p.candidate.url,'Unconfirmed lead'),' · Excluded from coverage. Access may vary.')
-        parts.push(note)
-      }
+      if (!p.references.length) parts.push(put('p',p.status==='excluded' ?
+        'Graduate program · no undergraduate credit.' : 'Conflicting identity · no curriculum credit.','uncredited'))
       for (const ref of p.references) {
         const line = put('p',null,'credited-link')
         line.append(anchor(ref.url,ref.label + ' · ' + new URL(ref.url).hostname))
+        addPages(line,ref)
         parts.push(line)
-        if (ref.sample.length) {
+        if (p.recheck) {
+          parts.push(reviewTerms(p.recheck))
+          if (p.recheck.kind==='load_only') {
+            const examples=put('p','Examples in the requirements')
+            for (const code of ref.codes) examples.append(' · ',put('span',code,'code-text'))
+            parts.push(examples)
+          }
+        } else if (ref.sample.length) {
           parts.push(put('p','Selected courses by term, drawn from this sample plan.'))
           const terms = put('ol')
           for (const [year,term,code] of ref.sample) terms.append(put('li','Year ' + year + ' ' + term + ' · ' + code))
@@ -486,6 +535,25 @@
         } else if (ref.codes.length) {
           parts.push(put('p','Course examples · ' + ref.codes.join(', ')))
         }
+      }
+      if (p.recheck) {
+        for (const src of p.recheck.checks) {
+          const line = put('p',null,'identity-check')
+          line.append(anchor(src.url,'Identity check · '+(src.edition || 'undated')), ' · '+src.section)
+          addPages(line,src)
+          parts.push(line)
+        }
+        const note = put('p',null,'unconfirmed-link')
+        note.append(anchor(p.candidate.url,'Earlier lead'),' · Excluded from the evidence count. Reviewed again '+p.recheck.checked+'.')
+        parts.push(note)
+        const back = put('a','Find another entry ↑','back-program')
+        back.href='#directory'
+        back.addEventListener('click',event=>{
+          event.preventDefault()
+          byId('period').focus({preventScroll:true})
+          byId('directory').scrollIntoView({block:'start'})
+        })
+        parts.push(back)
       }
       choose('program-evidence',parts)
       walkAssumption = null
@@ -513,6 +581,9 @@
     label('source-name',institution(s))
     label('open-question','What remains unverified')
     label('evidence-gap',s.need)
+    const q=s.request
+    choose('request-source',[anchor(q.url,q.locator),put('p',q.period+' · '+q.signal),
+      put('p','Still needed · '+q.required)])
     label('campus-checks',number(scope.scenarios.length) + ' campus-wide checks pending. Both the number of students needing a schedule and the number fully served are unknown.')
     const extra = p => p.notes.every(n => n.area === 'Measures')
     const more = s.pages.filter(extra)
@@ -549,10 +620,6 @@
       })
       return tr
     }))
-    const added = scope.review_cohort
-    label('directory-note','Across ' + added.schools + ' campuses, the review found direct material for ' +
-      added.linked + ' of ' + added.reviewed + ' previously unlinked entries. Of these, ' +
-      added.current + ' have fall 2026 or 2026–27 evidence and ' + added.future + ' describe future programs.')
     readSources(index)
   }
 
@@ -562,33 +629,88 @@
     byId(id).addEventListener('change',() => compare(i))
     byId(sourceKey(id)).addEventListener('click',() => readSources(i))
   })
-  byId('try-usc').addEventListener('click', () => {
-    const school = schools['usc.edu']
+  function openProgram(school, pid, transfer=false) {
     const active = selected().indexOf(school)
     if (active < 0) {
       byId('first').value = school.id
       compare(0)
     } else readSources(active)
     const menu = byId('program-choice')
-    menu.value = school.programs.find(p => p.semester_check?.fall).id
+    menu.value = pid
     menu.onchange()
     byId('program-review').open = true
-    byId('transfer-title').focus({preventScroll:true})
-    byId('transfer-study').scrollIntoView({block:'start'})
+    byId(transfer ? 'transfer-title' : 'program-choice').focus({preventScroll:true})
+    byId(transfer ? 'transfer-study' : 'school-evidence').scrollIntoView({block:'start'})
+  }
+  byId('try-usc').addEventListener('click', () => {
+    const school = schools['usc.edu']
+    openProgram(school,school.programs.find(p => p.semester_check?.fall).id,true)
   })
+
+  function directoryFinder() {
+    const count=scope.directory_counts, totals=count.metrics, added=scope.review_cohort
+    const rank=scope.ranking, update=scope.added_program_editions.status
+    label('ranking-note',rank.edition+' U.S. News National Universities · The study includes ties through rank '+
+      rank.threshold+'. '+rank.tied+' universities share rank '+rank.cut+'. The next position is '+rank.next+
+      '. Three published lists agreed. The publisher’s full table remains unverified.')
+    choose('directory-totals',[put('strong',number(totals.evidence.program_ids)+' of '+number(count.listed)),
+      ' entries have sources across editions. The fall 2026 total is unknown. Across '+
+      totals.sample_with_four_year_codes.checked_schools+' schools checked, ',
+      put('strong',number(totals.sample_with_four_year_codes.program_ids)),
+      ' entries have course codes in all four years of one sample.'])
+    label('directory-note','Across '+added.schools+' campuses, '+added.linked+' of '+added.reviewed+
+      ' gaps now have a source. '+added.current+' cite fall 2026 or 2026–27. '+added.multiple+
+      ' span multiple periods. The newly added four-year example dates to 2008–10.')
+    const all=scope.schools.flatMap(s => s.programs.map(p=>({s,p})))
+    const options=[
+      ['latest','Latest review',x=>!!x.p.recheck,update.current+' current Penn entry, '+update.historical+
+        ' historical Carnegie Mellon entries, '+update.conflict+' conflicting identities and one graduate program.'],
+      ['current','Fall 2026 or 2026–27',null,'An explicit edition or fall date applies. Other years may have different requirements.'],
+      ['historical','Earlier editions',null,'Historical documents cannot establish current program requirements.'],
+      ['cohort','Entry cohort',null,'Applicability depends on the year the student entered the program.'],
+      ['future','Future programs',null,'These entries describe programs after fall 2026.'],
+      ['undated','No date stated',null,'The source gives no confirmed edition for this entry.'],
+      ['missing','No undergraduate match',x=>!x.p.references.length,'Conflicting names and graduate entries stay in the original denominator.'],
+      ['all','All reviewed entries',()=>true,added.multiple+' entries have sources in multiple periods. Each appears once in this list.']
+    ]
+    const byPeriod = new Map()
+    const finder=byId('find-program'), period=byId('period')
+    for (const [key,title,predicate,help] of options) {
+      const visible=all.filter(predicate || (x=>x.p.references.some(r=>r.period===key)))
+      byPeriod.set(key,{visible,help})
+      period.add(new Option(title+' ('+visible.length+')',key))
+    }
+    const active=()=>byPeriod.get(period.value).visible[finder.selectedIndex]
+    function name() {
+      const {s,p}=active()
+      label('found-name',institution(s)+' · '+p.name)
+    }
+    function updateList() {
+      const {visible,help}=byPeriod.get(period.value)
+      label('period-help',help)
+      choose('find-program',visible.map(({s,p}) => new Option(s.id+' · '+p.name,p.id)))
+      name()
+    }
+    period.addEventListener('change',updateList)
+    finder.addEventListener('change',name)
+    byId('inspect').addEventListener('click',()=>openProgram(active().s,active().p.id))
+    updateList()
+  }
   byId('save-comparison').addEventListener('click', () => {
     const pair = selected()
     const payload = {
       type: 'institutional_comparison', term: scope.term, directory: scope.directory,
       evidence_type: scope.atlas.evidence_type, status: 'unverified', pass_95: null,
       source_review: scope.atlas, added_program_editions: scope.added_program_editions,
-      review_cohort: scope.review_cohort,
+      review_cohort: scope.review_cohort, directory_counts: scope.directory_counts,
+      request_review: scope.request_review, ranking: scope.ranking,
       conditional_walk: byId('program-review').open ? walkAssumption : null,
       required_scenarios: scope.scenarios, schools: pair,
       note: 'Campus demand and resource availability remain unverified. Directory entries can span editions. Calendar boundaries do not imply daily meetings.'
     }
     saveJSON(payload,'comparison-' + pair.map(s => s.id).join('-') + '.json')
   })
+  directoryFinder()
   compare(0)
   showWeek('compact')
   preset('highlight')

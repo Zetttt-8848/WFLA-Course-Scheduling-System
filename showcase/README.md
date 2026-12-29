@@ -2,9 +2,9 @@
 
 A Thursday economics discussion disappears from the timetable. Can the students keep their courses? If they can, how much of their week has to change?
 
-**[Explore the interactive study](index.html)** · [Who keeps a full schedule?](rights/) · [When an entire building closes](illinois.md) · [Who gains a clash-free schedule?](ithaca.md) · [Compare all 41 universities](schools.md) · [Reproduce the results](../university/showcase/README.md)
+**[Download the offline study](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/index.html)** · [Who keeps a full schedule?](rights/) · [When an entire building closes](illinois.md) · [Who gains a clash-free schedule?](ithaca.md) · [Compare all 41 universities](schools.md) · [Reproduce the results](../university/showcase/README.md)
 
-On GitHub, open `index.html`, choose **Download raw file** and open the downloaded file in a browser. The entire replay works offline. The illustrated version below needs no download.
+Open the downloaded HTML in a browser. If GitHub displays the [file page](index.html), choose **Download raw file**. The replay works offline, including a second study you can save under **Who keeps a full schedule?** The illustrated version below needs no download.
 
 ## Same students, same seats, different weeks
 
@@ -67,6 +67,10 @@ Use class 21890 with the same assumptions as the seat shortage example.
 ## From one department to a university
 
 The [institutional table](schools.md) compares calendars, undergraduate and instructional staff counts, and program evidence for 41 universities including ties. In the [offline study](index.html), choose two campuses to compare teaching dates and open a source for each constraint. Save the comparison to keep both schools’ evidence and the questions that remain open.
+
+**Which catalog applies?** The [directory](../university/catalogs/pathways/recovery/) connects 4,327 of 4,332 admissions entries to materials across editions. Its fall 2026 total is unknown. Filter 115 reviewed entries in the offline study. Compare the new Penn plan for fall 2026 entrants with a Carnegie Mellon example from 2008–10.
+
+**Who asked for a seat?** The [41-school request review](../university/provenance/request_supply/) explains why six listed options can represent two requests at MIT. A real audit must also retain students who received no course.
 
 **Can an empty waitlist hide unmet demand?** [Berkeley's published course data](../university/provenance/berkeley_demand/README.md) show that 20 of the selected course entries in fall 2024 and 19 in spring 2025 had no one on the waitlist but recorded unsuccessful registration attempts. A student can try several classes, so adding these counts would not yield a campus-wide number of people.
 

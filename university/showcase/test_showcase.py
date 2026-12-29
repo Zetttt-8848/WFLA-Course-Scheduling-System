@@ -1,4 +1,5 @@
 """End-to-end checks for the public, offline edition."""
+from base64 import b64decode
 from collections import Counter
 from itertools import product
 import json
@@ -86,10 +87,15 @@ def test_do_not_promote_simulations_or_partially_observed_campuses(published, mo
     assert sum(s["system"] == "quarter" for s in schools) == 9
     assert [s["id"] for s in schools if not s["last"]] == ["uchicago.edu"]
     assert sum(s["entries"] for s in schools) == 4332
-    assert scope["directory"] == "reach15"
-    assert sum(s["links"] for s in schools) == 4323
-    assert sum(s["samples"] or 0 for s in schools) == 1416
-    assert sum(s["four_year"] or 0 for s in schools) == 611
+    assert scope["directory"] == "recovery"
+    assert sum(s["links"] for s in schools) == 4327
+    assert sum(s["named"] or 0 for s in schools) == 3074
+    assert sum(s["samples"] or 0 for s in schools) == 1419
+    assert sum(s["year_code"] or 0 for s in schools) == 1072
+    assert sum(s["four_year"] or 0 for s in schools) == 612
+    metrics = scope["directory_counts"]
+    assert metrics["listed"] == 4332 and metrics["mixed_editions"] is True and metrics["current_count"] is None
+    assert [row["checked_schools"] for row in metrics["metrics"].values()] == [41, 35, 35, 35, 35]
     assert sum(s["samples"] is None for s in schools) == 6
     assert sum(s["samples"] == 0 for s in schools) == 7
     result = PUBLIC.joinpath("schools.md").read_text(encoding="utf-8")
@@ -121,6 +127,12 @@ def test_self_contained_html_and_safe_inline_json(published):
     assert len(ids) == len(set(ids))
     assert all(a["href"][1:] in ids for a in soup.select('a[href^="#"]'))
     assert all(soup.find("label", attrs={"for": t["id"]}) for t in soup.select("select"))
+    download = soup.select_one("a#save-rights[download]")
+    kind, value = download["href"].split(",", 1)
+    assert kind == "data:text/html;base64"
+    assert b64decode(value, validate=True).decode("utf-8") == (PUBLIC / "rights" / "index.html").read_text("utf-8")
+    assert soup.select_one('.companion a[href$="/showcase/rights/README.md"]')
+    assert "72 of 128" in soup.select_one(".companion").text and "122" in soup.select_one(".companion").text
     example = {"probe": "</script><img src=evil>&"}
     assert "<" not in literal(example) and json.loads(literal(example)) == example
 
@@ -135,21 +147,30 @@ def test_source_review_preserves_all_original_addresses_and_exact_scopes(publish
     assert scope["atlas"]["evidence_type"] == "real_partial"
     from university.catalogs.pathways.reach14 import decisions
     from university.catalogs.pathways.reach15 import decisions as latest
+    from university.catalogs.pathways.recovery import records
     entries = {**decisions.index(), **latest.index()}
-    assert scope["added_program_editions"] == latest.summary(latest.index())
-    assert scope["review_cohort"] == dict(reviewed=115, schools=14, linked=106, current=21, future=3)
+    recovered, documents = records.read()
+    assert scope["added_program_editions"] == records.summary(recovered)
+    assert scope["review_cohort"] == dict(reviewed=115, schools=14, linked=110, multiple=5,
+                                           current=22, historical=32, cohort=4, future=3, undated=54)
     programs = [item for school in scope["schools"] for item in school["programs"]]
     assert {p["id"] for p in programs} == set(entries) and len(programs) == 115
     assert all(len({p["name"] for p in s["programs"]}) == len(s["programs"]) for s in scope["schools"])
-    assert sum(bool(p["references"]) for p in programs) == 106
-    assert sum(len(p["references"]) for p in programs) == 123
-    assert all(("candidate" in p) == (not p["references"]) for p in programs)
+    assert sum(bool(p["references"]) for p in programs) == 110
+    assert sum(len(p["references"]) for p in programs) == 127
+    assert {p["id"] for p in programs if "candidate" in p} == set(recovered)
     assert all(p["candidate"]["url"] == latest.index()[p["id"]]["review"]["url"]
                for p in programs if "candidate" in p)
-    assert sum(len(r["sample"]) for p in programs for r in p["references"]) == 41
+    assert sum(len(r["sample"]) for p in programs for r in p["references"]) == 54
     for p in programs:
         assert not any("\u4e00" <= ch <= "\u9fff" for ch in p["caption"])
-        assert [r["url"] for r in p["references"]] == [r["url"] for r in entries[p["id"]]["references"]]
+        old_urls = [r["url"] for r in entries[p["id"]]["references"]]
+        if p["id"] in recovered:
+            key = recovered[p["id"]]["primary"]
+            assert not old_urls
+            if key:
+                old_urls.append(documents[key]["url"])
+        assert [r["url"] for r in p["references"]] == old_urls
     actual = set()
     links = []
     markdown = (PUBLIC / "schools.md").read_text(encoding="utf-8")
@@ -168,6 +189,67 @@ def test_source_review_preserves_all_original_addresses_and_exact_scopes(publish
                 actual.add((school["id"], page["source_id"], page["url"], note["area"]))
     assert len(set(links)) == len(links) == 202
     assert actual == {(x["school_id"], x["source_id"], x["url"], x["area"]) for x in report["observations"]}
+
+
+def test_last_nine_rechecks_preserve_editions_terms_and_exclusions(published):
+    from university.catalogs.pathways.recovery import records
+    reviewed = {p["id"]: p for s in published["scope"]["schools"] for p in s["programs"] if p.get("recheck")}
+    original, documents = records.read()
+    md = (PUBLIC / "schools.md").read_text("utf-8")
+    assert reviewed.keys() == original.keys()
+    assert Counter(p["status"] for p in reviewed.values()) == dict(linked=4, excluded=1, conflict=4)
+    for pid, doc in original.items():
+        record = reviewed[pid]
+        check = record["recheck"]
+        assert record["candidate"]["url"] in md and check["decision"] == doc["decision"]
+        assert check["checked"] == records.CHECKED
+        assert [s["url"] for s in check["checks"]] == [documents[k]["url"] for k in doc["checks"]]
+        assert all(s["url"] in md for s in check["checks"])
+        assert all(src["url"] + "#page=" + str(n) + ">" in md
+                   for src in check["checks"] + record["references"] for n in src["pages"])
+        if not doc["primary"]:
+            assert not record["references"] and "terms" not in check
+            continue
+        source, = record["references"]
+        assert source["period"] == doc["decision"] and source["url"] in md
+        assert source["edition"] == documents[doc["primary"]]["edition"]
+        assert check["requirements"] == doc["rules"] and source["codes"] == doc["codes"]
+        terms = check["terms"]
+        assert [r[2] for r in terms] == doc["plan"]["terms"]
+        assert all(row[:2] == [doc["plan"]["first_year"] + i // 2, "spring" if i % 2 else "fall"]
+                   for i, row in enumerate(terms))
+        if check["kind"] == "sample":
+            assert pid.startswith("cmu.edu/") and source["period"] == "historical"
+            assert source["sample"] == [r for r in terms if r[2]]
+            assert (len(source["sample"]) == 8) == (source["edition"] == "2008-10")
+        else:
+            assert pid.startswith("upenn.edu/") and source["period"] == "current"
+            assert not source["sample"] and sum(r[2] for r in terms) == 34
+    for path in ("reach14/evidence.md", "reach15/evidence.md", "reach15/college.md", "reach15/fall.md",
+                 "recovery/review.csv", "recovery/remaining.csv"):
+        assert f"/{path})" in md
+    for path in re.findall(r"\]\((\.\./[^)]+|rights/)\)", md):
+        assert (PUBLIC / path).exists(), path
+
+
+def test_each_school_retains_rank_and_distinct_request_documentation(published):
+    from university.provenance.rank_audit import review
+    from university.provenance.request_supply import channels
+    evidence, requests = review.review(), channels.load()
+    ranks = {r["school_id"]: r for r in evidence["rows"] if r["included"]}
+    scope = published["scope"]
+    assert scope["ranking"]["publisher_table_verified"] is False
+    assert [scope["ranking"][k] for k in ("threshold", "cut", "tied", "next")] == [40, 34, 8, 42]
+    assert scope["request_review"]["digest"] == channels.CHECKSUM
+    assert scope["request_review"]["status"] == "reference_only"
+    md = (PUBLIC / "schools.md").read_text("utf-8")
+    assert "4,327 of 4,332" in md and "110 of 115" in md and "fall 2026 alone is unknown" in md
+    for s in scope["schools"]:
+        rank, src = ranks[s["id"]], requests["campuses"][s["id"]]
+        assert s["ranking"]["url"] == evidence["notes"]["references"][rank["references"][0]]["url"]
+        assert s["ranking"]["rank"] == rank["rank"] and s["ranking"]["url"] in md
+        assert s["request"] == {k:src[k] for k in ("locator","stage","kind","period","url","required","signal")}
+        assert all(src[k] in md for k in ("url", "locator", "signal", "required"))
 
 
 def test_usc_semester_evidence_does_not_award_seasonal_credit_or_permissions(published):

@@ -1,12 +1,14 @@
 # Undergraduate scheduling research across 41 institutions
 
-[Back to the case study](README.md) · [Ranking and ties](../university/baseline/ranking.json) · [Campus data](../university/census/institutions.json) · [Program coverage](../university/catalogs/pathways/reach15/coverage.json)
+[Back to the case study](README.md) · [Who keeps a full schedule?](rights/) · [Ranking and ties](../university/provenance/rank_audit/) · [Campus data](../university/census/institutions.json) · [Program coverage](../university/catalogs/pathways/recovery/coverage.json)
 
-The study includes all ties through 40th place in a working reconstruction of the 2027 U.S. News National Universities list. Two secondary sources agreed. Direct verification of the full original list remains open.
+The 2027 U.S. News National Universities study includes all ties through rank 40. **33 schools rank above 34 and 8 share that rank.** The next position is 42. A third published list agreed with the [original two-list comparison](../university/baseline/ranking.json). The publisher’s release confirms the first three positions. Its full table remains unverified.
 
 **Formal verification is pending for all 41 institutions.** The 902 university and scenario combinations have no verified full-campus denominator. No student-level requests or teaching assignments can be inferred from these counts.
 
 [Read the campus notes](#campus-notes) to see which requests, rooms and teaching assignments are still missing. The [source atlas](../university/provenance/ATLAS.md) records 203 observations from 202 official URLs reviewed on 2026-12-27. One Michigan page serves two purposes. An official request form cannot guarantee access.
+
+The [request review](../university/provenance/request_supply/) on 2026-12-29 adds a source for every campus. It explains why a choice, a waitlist entry and an accepted place can represent different events. Students who received nothing must still be counted.
 
 ## A calendar is only one constraint
 
@@ -14,53 +16,57 @@ The study includes all ties through 40th place in a working reconstruction of th
 
 Headcounts use 2024 reporting units, while instruction dates are for fall 2026. Instructional staff can teach at multiple levels. A directory entry may describe a major, a concentration or a joint program. A link or sample plan provides evidence of a program, without establishing a student's actual requirements.
 
-The [current directory](../university/catalogs/pathways/reach15/) links **4,323 of 4,332 entries** to material spanning several editions. The [initial review](../university/catalogs/pathways/reach14/evidence.md) and [follow-up](../university/catalogs/pathways/reach15/evidence.md) found direct sources for 106 of 115 previously unlinked entries. Of those, 21 have fall 2026 or 2026–27 evidence and 3 describe future programs. Open a campus below to see the sources and unresolved cases.
+The [directory](../university/catalogs/pathways/recovery/) links **4,327 of 4,332 admissions entries across multiple editions**. The total for fall 2026 alone is unknown. The other measures were each checked at 35 schools. They include 3,074 entries with course lists, 1,419 with sample plans, 1,072 with a course code tied to a year and 612 with codes in all four years of the same sample.
+
+The [initial review](../university/catalogs/pathways/reach14/evidence.md), [follow-up](../university/catalogs/pathways/reach15/evidence.md) and [nine identity checks](../university/catalogs/pathways/recovery/review.csv) found direct sources for **110 of 115 previously unlinked entries** at 14 schools. Of those, 22 have fall 2026 or 2026–27 sources, 32 earlier editions, 4 a specific entry cohort, 3 future programs and 54 undated material. These categories overlap for 5 entries.
+
+The latest review adds 1 current Penn link and 3 historical Carnegie Mellon links. The extra four-year example comes from **2008–10**. The [remaining five IDs](../university/catalogs/pathways/recovery/remaining.csv) include four conflicting identities and one graduate program. All stay in the denominator. Open a campus below for the direct sources, earlier leads and selected terms.
 
 **Try one example.** Two classes in a USC architecture plan appear [ten minutes apart on Monday](../university/catalogs/pathways/reach15/fall.md). Room locations and student permissions remain unknown. [Comparing three degrees](../university/catalogs/pathways/reach15/college.md) also uncovers two semesters where the printed units exceed the listed amounts by one.
 
-| Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans |
-|---|---|---|---:|---:|---:|---:|
-| [Boston College](https://nces.ed.gov/collegenavigator/?id=164924) | Semester | [08-31](<https://events.bc.edu/event/fall-2026-classes-begin>) – [12-10](<https://events.bc.edu/event/copy-of-study-dayno-classes-for-undergraduate-day-students-only>) | 10,314 | 1,594 | 55 / 55 | 5 |
-| [Boston University](https://nces.ed.gov/collegenavigator/?id=164988) | Semester | [09-02](<https://www.bu.edu/cgs/resources/student-services/important-dates/>) – [12-10](<https://www.bu.edu/cgs/resources/student-services/important-dates/>) | 18,805 | 4,381 | 202 / 202 | Unknown |
-| [Brown University](https://nces.ed.gov/collegenavigator/?id=217156) | Semester | [09-09](<https://bulletin.brown.edu/academic-calendar/>) – [12-11](<https://bulletin.brown.edu/academic-calendar/>) | 7,910 | 1,164 | 89 / 89 | 0 |
-| [California Institute of Technology](https://nces.ed.gov/collegenavigator/?id=110404) | Quarter | [09-28](<https://catalog.caltech.edu/current/academic-calendar/>) – [12-02](<https://catalog.caltech.edu/current/academic-calendar/>) | 987 | 370 | 26 / 26 | 21 |
-| [Carnegie Mellon University](https://nces.ed.gov/collegenavigator/?id=211440) | Semester | [08-24](<https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf>) – [12-04](<https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf>) | 7,377 | 1,782 | 72 / 75 | 22 |
-| [Columbia University](https://nces.ed.gov/collegenavigator/?id=190150) | Semester | [09-08](<https://bulletin.columbia.edu/columbia-college/academic-calendar/>) – [12-14](<https://bulletin.columbia.edu/columbia-college/academic-calendar/>) | 9,164 | 7,319 | 182 / 182 | 0 |
-| [Cornell University](https://nces.ed.gov/collegenavigator/?id=190415) | Semester | [08-24](<https://registrar.cornell.edu/calendars-exams/academic-calendar>) – [12-07](<https://registrar.cornell.edu/calendars-exams/academic-calendar>) | 16,128 | 2,184 | 90 / 91 | 16 |
-| [Dartmouth College](https://nces.ed.gov/collegenavigator/?id=182670) | Quarter | [09-14](<https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026>) – [11-17](<https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026>) | 4,637 | 1,002 | 53 / 53 | Unknown |
-| [Duke University](https://nces.ed.gov/collegenavigator/?id=198419) | Semester | [08-24](<https://registrar.duke.edu/2026-2027-academic-calendar/>) – [12-04](<https://registrar.duke.edu/2026-2027-academic-calendar/>) | 6,523 | 4,506 | 56 / 56 | 6 |
-| [Emory University](https://nces.ed.gov/collegenavigator/?id=139658) | Semester | [08-26](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) – [12-09](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) | 7,407 | 2,060 | 103 / 104 | Unknown |
-| [Georgetown University](https://nces.ed.gov/collegenavigator/?id=131496) | Semester | [08-26](<https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/>) – [12-08](<https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/>) | 7,833 | 2,777 | 67 / 67 | 4 |
-| [Georgia Institute of Technology](https://nces.ed.gov/collegenavigator/?id=139755) | Semester | [08-24](<https://calendar.gatech.edu/event/2026/08/24/fall-2026-first-day-classes>) – [12-08](<https://calendar.gatech.edu/event/2026/12/07/fall-2026-final-instructional-class-days>) | 20,591 | 2,026 | 43 / 43 | 0 |
-| [Harvard University](https://nces.ed.gov/collegenavigator/?id=166027) | Semester | [09-02](<https://registrar.fas.harvard.edu/calendars>) – [12-04](<https://registrar.fas.harvard.edu/calendars>) | 8,844 | 2,445 | 50 / 50 | 1 |
-| [Johns Hopkins University](https://nces.ed.gov/collegenavigator/?id=162928) | Semester | [08-31](<https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/>) – [12-11](<https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/>) | 6,356 | 4,213 | 89 / 89 | 68 |
-| [Massachusetts Institute of Technology](https://nces.ed.gov/collegenavigator/?id=166683) | Semester | [09-09](<https://registrar.mit.edu/calendar/current-key-dates>) – [12-10](<https://registrar.mit.edu/calendar/current-key-dates>) | 4,535 | 1,710 | 55 / 55 | Unknown |
-| [New York University](https://nces.ed.gov/collegenavigator/?id=193900) | Semester | [09-02](<https://bulletins.nyu.edu/nyu/academic-calendar/>) – [12-14](<https://bulletins.nyu.edu/nyu/academic-calendar/>) | 29,060 | 11,638 | 175 / 175 | 175 |
-| [Northwestern University](https://nces.ed.gov/collegenavigator/?id=147767) | Quarter | [09-23](<https://catalogs.northwestern.edu/undergraduate/academic-calendar/>) – [12-05](<https://catalogs.northwestern.edu/undergraduate/academic-calendar/>) | 9,399 | 2,918 | 82 / 82 | 0 |
-| [Princeton University](https://nces.ed.gov/collegenavigator/?id=186131) | Semester | [09-02](<https://registrar.princeton.edu/academic-calendar-and-deadlines/academic>) – [12-07](<https://registrar.princeton.edu/academic-calendar-and-deadlines/academic>) | 5,813 | 1,242 | 38 / 38 | 4 |
-| [Rice University](https://nces.ed.gov/collegenavigator/?id=227757) | Semester | [08-24](<https://registrar.rice.edu/calendars/fall-semester-2026>) – [12-04](<https://registrar.rice.edu/calendars/fall-semester-2026>) | 4,789 | 986 | 116 / 116 | 2 |
-| [Stanford University](https://nces.ed.gov/collegenavigator/?id=243744) | Quarter | [09-22](<https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027>) – [12-04](<https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027>) | 7,904 | 4,977 | 67 / 67 | Unknown |
-| [Tufts University](https://nces.ed.gov/collegenavigator/?id=168148) | Semester | [09-08](<https://students.tufts.edu/family-engagement/about/important-dates>) – [12-14](<https://students.tufts.edu/family-engagement/about/important-dates>) | 7,126 | 1,580 | 83 / 83 | 3 |
-| [University of California - Berkeley](https://nces.ed.gov/collegenavigator/?id=110635) | Semester | [08-26](<https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1>) – [12-04](<https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1>) | 33,070 | 3,133 | 109 / 109 | 13 |
-| [University of California - Davis](https://nces.ed.gov/collegenavigator/?id=110644) | Quarter | [09-23](<https://registrar.ucdavis.edu/calendar/academic-calendar>) – [12-04](<https://registrar.ucdavis.edu/calendar/academic-calendar>) | 32,273 | 3,262 | 125 / 125 | 1 |
-| [University of California - Irvine](https://nces.ed.gov/collegenavigator/?id=110653) | Quarter | [09-24](<https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf>) – [12-04](<https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf>) | 30,204 | 2,729 | 86 / 86 | 45 |
-| [University of California - Los Angeles](https://nces.ed.gov/collegenavigator/?id=110662) | Quarter | [09-24](<https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1>) – [12-04](<https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1>) | 33,475 | 5,628 | 143 / 143 | 46 |
-| [University of California - San Diego](https://nces.ed.gov/collegenavigator/?id=110680) | Quarter | [09-24](<https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html>) – [12-04](<https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html>) | 34,955 | 3,758 | 165 / 165 | Unknown |
-| [University of Chicago](https://nces.ed.gov/collegenavigator/?id=144050) | Quarter | [09-28](<https://housing.uchicago.edu/dates-and-rates/>) – Unknown | 7,598 | 3,435 | 58 / 58 | 13 |
-| [University of Florida](https://nces.ed.gov/collegenavigator/?id=134130) | Semester | [08-20](<https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/>) – [12-02](<https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/>) | 36,573 | 3,587 | 160 / 160 | 112 |
-| [University of Illinois - Urbana Champaign](https://nces.ed.gov/collegenavigator/?id=145637) | Semester | [08-24](<https://registrar.illinois.edu/fall-2026-academic-calendar/>) – [12-09](<https://registrar.illinois.edu/fall-2026-academic-calendar/>) | 37,140 | 3,014 | 191 / 194 | 178 |
-| [University of Michigan - Ann Arbor](https://nces.ed.gov/collegenavigator/?id=170976) | Semester | [08-31](<https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf>) – [12-11](<https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf>) | 34,454 | 9,062 | 128 / 128 | 38 |
-| [University of North Carolina - Chapel Hill](https://nces.ed.gov/collegenavigator/?id=199120) | Semester | [08-17](<https://catalog.unc.edu/academic-calendar/>) – [12-02](<https://catalog.unc.edu/academic-calendar/>) | 20,885 | 2,648 | 96 / 96 | 42 |
-| [University of Notre Dame](https://nces.ed.gov/collegenavigator/?id=152080) | Semester | [08-24](<https://registrar.nd.edu/calendars/>) – [12-09](<https://registrar.nd.edu/calendars/>) | 8,880 | 1,534 | 67 / 67 | 18 |
-| [University of Pennsylvania](https://nces.ed.gov/collegenavigator/?id=215062) | Semester | [08-25](<https://catalog.upenn.edu/undergraduate/academic-resources/calendar/>) – [12-07](<https://catalog.upenn.edu/undergraduate/academic-resources/calendar/>) | 11,478 | 2,551 | 211 / 212 | 43 |
-| [University of Southern California](https://nces.ed.gov/collegenavigator/?id=123961) | Semester | [08-24](<https://arr.usc.edu/registration-calendar/>) – [12-04](<https://arr.usc.edu/registration-calendar/>) | 20,630 | 4,025 | 207 / 207 | 154 |
-| [University of Texas - Austin](https://nces.ed.gov/collegenavigator/?id=228778) | Semester | [08-24](<https://registrar.utexas.edu/calendars/26-27>) – [12-07](<https://registrar.utexas.edu/calendars/26-27>) | 43,165 | 3,464 | 144 / 144 | 140 |
-| [University of Virginia](https://nces.ed.gov/collegenavigator/?id=234076) | Semester | [08-25](<https://registrar.virginia.edu/calendar/academic/2026-2027>) – [12-08](<https://registrar.virginia.edu/calendar/academic/2026-2027>) | 17,885 | 2,728 | 87 / 87 | 26 |
-| [University of Wisconsin - Madison](https://nces.ed.gov/collegenavigator/?id=240444) | Semester | [09-02](<https://secfac.wisc.edu/academic-calendar/>) – [12-09](<https://secfac.wisc.edu/academic-calendar/>) | 38,040 | 5,218 | 223 / 223 | 205 |
-| [Vanderbilt University](https://nces.ed.gov/collegenavigator/?id=221999) | Semester | [08-26](<https://registrar.vanderbilt.edu/calendars/2026-27-academic/>) – [12-10](<https://registrar.vanderbilt.edu/calendars/2026-27-academic/>) | 7,221 | 1,602 | 69 / 69 | 15 |
-| [Wake Forest University](https://nces.ed.gov/collegenavigator/?id=199847) | Semester | [08-24](<https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/05/2026-2027-Calendar-Final.pdf>) – [12-07](<https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/05/2026-2027-Calendar-Final.pdf>) | 5,490 | 3,426 | 62 / 62 | 0 |
-| [Washington University in St. Louis](https://nces.ed.gov/collegenavigator/?id=179867) | Semester | [08-24](<https://registrar.washu.edu/calendars-exams/academic-calendar/>) – [12-07](<https://registrar.washu.edu/calendars-exams/academic-calendar/>) | 8,220 | 2,389 | 118 / 118 | 0 |
-| [Yale University](https://nces.ed.gov/collegenavigator/?id=130794) | Semester | [09-02](<https://college.yale.edu/academics/academic-calendar>) – [12-11](<https://college.yale.edu/academics/academic-calendar>) | 6,814 | 3,800 | 81 / 81 | 0 |
+| Institution · IPEDS | Calendar | Instruction dates | Undergraduates | Instructional staff | Linked / listed entries | Sample plans | Codes in all 4 years |
+|---|---|---|---:|---:|---:|---:|---:|
+| [Boston College](https://nces.ed.gov/collegenavigator/?id=164924) | Semester | [08-31](<https://events.bc.edu/event/fall-2026-classes-begin>) – [12-10](<https://events.bc.edu/event/copy-of-study-dayno-classes-for-undergraduate-day-students-only>) | 10,314 | 1,594 | 55 / 55 | 5 | 3 |
+| [Boston University](https://nces.ed.gov/collegenavigator/?id=164988) | Semester | [09-02](<https://www.bu.edu/cgs/resources/student-services/important-dates/>) – [12-10](<https://www.bu.edu/cgs/resources/student-services/important-dates/>) | 18,805 | 4,381 | 202 / 202 | Unknown | Unknown |
+| [Brown University](https://nces.ed.gov/collegenavigator/?id=217156) | Semester | [09-09](<https://bulletin.brown.edu/academic-calendar/>) – [12-11](<https://bulletin.brown.edu/academic-calendar/>) | 7,910 | 1,164 | 89 / 89 | 0 | 0 |
+| [California Institute of Technology](https://nces.ed.gov/collegenavigator/?id=110404) | Quarter | [09-28](<https://catalog.caltech.edu/current/academic-calendar/>) – [12-02](<https://catalog.caltech.edu/current/academic-calendar/>) | 987 | 370 | 26 / 26 | 21 | 3 |
+| [Carnegie Mellon University](https://nces.ed.gov/collegenavigator/?id=211440) | Semester | [08-24](<https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf>) – [12-04](<https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf>) | 7,377 | 1,782 | 75 / 75 | 25 | 5 |
+| [Columbia University](https://nces.ed.gov/collegenavigator/?id=190150) | Semester | [09-08](<https://bulletin.columbia.edu/columbia-college/academic-calendar/>) – [12-14](<https://bulletin.columbia.edu/columbia-college/academic-calendar/>) | 9,164 | 7,319 | 182 / 182 | 0 | 0 |
+| [Cornell University](https://nces.ed.gov/collegenavigator/?id=190415) | Semester | [08-24](<https://registrar.cornell.edu/calendars-exams/academic-calendar>) – [12-07](<https://registrar.cornell.edu/calendars-exams/academic-calendar>) | 16,128 | 2,184 | 90 / 91 | 16 | 2 |
+| [Dartmouth College](https://nces.ed.gov/collegenavigator/?id=182670) | Quarter | [09-14](<https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026>) – [11-17](<https://registrar.dartmouth.edu/calendars/academic-institutional-calendars/2026-2027-key-dates/fall-term-2026>) | 4,637 | 1,002 | 53 / 53 | Unknown | Unknown |
+| [Duke University](https://nces.ed.gov/collegenavigator/?id=198419) | Semester | [08-24](<https://registrar.duke.edu/2026-2027-academic-calendar/>) – [12-04](<https://registrar.duke.edu/2026-2027-academic-calendar/>) | 6,523 | 4,506 | 56 / 56 | 6 | 6 |
+| [Emory University](https://nces.ed.gov/collegenavigator/?id=139658) | Semester | [08-26](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) – [12-09](<https://registrar.emory.edu/faculty-staff/classroom-scheduling/index.html>) | 7,407 | 2,060 | 103 / 104 | Unknown | Unknown |
+| [Georgetown University](https://nces.ed.gov/collegenavigator/?id=131496) | Semester | [08-26](<https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/>) – [12-08](<https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/>) | 7,833 | 2,777 | 67 / 67 | 4 | 0 |
+| [Georgia Institute of Technology](https://nces.ed.gov/collegenavigator/?id=139755) | Semester | [08-24](<https://calendar.gatech.edu/event/2026/08/24/fall-2026-first-day-classes>) – [12-08](<https://calendar.gatech.edu/event/2026/12/07/fall-2026-final-instructional-class-days>) | 20,591 | 2,026 | 43 / 43 | 0 | 0 |
+| [Harvard University](https://nces.ed.gov/collegenavigator/?id=166027) | Semester | [09-02](<https://registrar.fas.harvard.edu/calendars>) – [12-04](<https://registrar.fas.harvard.edu/calendars>) | 8,844 | 2,445 | 50 / 50 | 1 | 1 |
+| [Johns Hopkins University](https://nces.ed.gov/collegenavigator/?id=162928) | Semester | [08-31](<https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/>) – [12-11](<https://e-catalogue.jhu.edu/university-wide-policies-information/academic-policies-information/calendar/>) | 6,356 | 4,213 | 89 / 89 | 68 | 32 |
+| [Massachusetts Institute of Technology](https://nces.ed.gov/collegenavigator/?id=166683) | Semester | [09-09](<https://registrar.mit.edu/calendar/current-key-dates>) – [12-10](<https://registrar.mit.edu/calendar/current-key-dates>) | 4,535 | 1,710 | 55 / 55 | Unknown | Unknown |
+| [New York University](https://nces.ed.gov/collegenavigator/?id=193900) | Semester | [09-02](<https://bulletins.nyu.edu/nyu/academic-calendar/>) – [12-14](<https://bulletins.nyu.edu/nyu/academic-calendar/>) | 29,060 | 11,638 | 175 / 175 | 175 | 0 |
+| [Northwestern University](https://nces.ed.gov/collegenavigator/?id=147767) | Quarter | [09-23](<https://catalogs.northwestern.edu/undergraduate/academic-calendar/>) – [12-05](<https://catalogs.northwestern.edu/undergraduate/academic-calendar/>) | 9,399 | 2,918 | 82 / 82 | 0 | 0 |
+| [Princeton University](https://nces.ed.gov/collegenavigator/?id=186131) | Semester | [09-02](<https://registrar.princeton.edu/academic-calendar-and-deadlines/academic>) – [12-07](<https://registrar.princeton.edu/academic-calendar-and-deadlines/academic>) | 5,813 | 1,242 | 38 / 38 | 4 | 2 |
+| [Rice University](https://nces.ed.gov/collegenavigator/?id=227757) | Semester | [08-24](<https://registrar.rice.edu/calendars/fall-semester-2026>) – [12-04](<https://registrar.rice.edu/calendars/fall-semester-2026>) | 4,789 | 986 | 116 / 116 | 2 | 1 |
+| [Stanford University](https://nces.ed.gov/collegenavigator/?id=243744) | Quarter | [09-22](<https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027>) – [12-04](<https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027>) | 7,904 | 4,977 | 67 / 67 | Unknown | Unknown |
+| [Tufts University](https://nces.ed.gov/collegenavigator/?id=168148) | Semester | [09-08](<https://students.tufts.edu/family-engagement/about/important-dates>) – [12-14](<https://students.tufts.edu/family-engagement/about/important-dates>) | 7,126 | 1,580 | 83 / 83 | 3 | 2 |
+| [University of California - Berkeley](https://nces.ed.gov/collegenavigator/?id=110635) | Semester | [08-26](<https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1>) – [12-04](<https://www.registrar.berkeley.edu/wp-content/uploads/UCB_AcademicCalendar_2026-27_a11y.pdf#page=1>) | 33,070 | 3,133 | 109 / 109 | 13 | 6 |
+| [University of California - Davis](https://nces.ed.gov/collegenavigator/?id=110644) | Quarter | [09-23](<https://registrar.ucdavis.edu/calendar/academic-calendar>) – [12-04](<https://registrar.ucdavis.edu/calendar/academic-calendar>) | 32,273 | 3,262 | 125 / 125 | 1 | 0 |
+| [University of California - Irvine](https://nces.ed.gov/collegenavigator/?id=110653) | Quarter | [09-24](<https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf>) – [12-04](<https://www.reg.uci.edu/calendars/quarterly/2026-2027/calendar26-27.pdf>) | 30,204 | 2,729 | 86 / 86 | 45 | 29 |
+| [University of California - Los Angeles](https://nces.ed.gov/collegenavigator/?id=110662) | Quarter | [09-24](<https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1>) – [12-04](<https://registrar.ucla.edu/file/5c5310d0-232b-4621-82ef-a3dc71b9715b#page=1>) | 33,475 | 5,628 | 143 / 143 | 46 | 16 |
+| [University of California - San Diego](https://nces.ed.gov/collegenavigator/?id=110680) | Quarter | [09-24](<https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html>) – [12-04](<https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html>) | 34,955 | 3,758 | 165 / 165 | Unknown | Unknown |
+| [University of Chicago](https://nces.ed.gov/collegenavigator/?id=144050) | Quarter | [09-28](<https://housing.uchicago.edu/dates-and-rates/>) – Unknown | 7,598 | 3,435 | 58 / 58 | 13 | 0 |
+| [University of Florida](https://nces.ed.gov/collegenavigator/?id=134130) | Semester | [08-20](<https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/>) – [12-02](<https://catalog.ufl.edu/UGRD/dates-deadlines/2026-2027/>) | 36,573 | 3,587 | 160 / 160 | 112 | 0 |
+| [University of Illinois - Urbana Champaign](https://nces.ed.gov/collegenavigator/?id=145637) | Semester | [08-24](<https://registrar.illinois.edu/fall-2026-academic-calendar/>) – [12-09](<https://registrar.illinois.edu/fall-2026-academic-calendar/>) | 37,140 | 3,014 | 191 / 194 | 178 | 124 |
+| [University of Michigan - Ann Arbor](https://nces.ed.gov/collegenavigator/?id=170976) | Semester | [08-31](<https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf>) – [12-11](<https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf>) | 34,454 | 9,062 | 128 / 128 | 38 | 14 |
+| [University of North Carolina - Chapel Hill](https://nces.ed.gov/collegenavigator/?id=199120) | Semester | [08-17](<https://catalog.unc.edu/academic-calendar/>) – [12-02](<https://catalog.unc.edu/academic-calendar/>) | 20,885 | 2,648 | 96 / 96 | 42 | 22 |
+| [University of Notre Dame](https://nces.ed.gov/collegenavigator/?id=152080) | Semester | [08-24](<https://registrar.nd.edu/calendars/>) – [12-09](<https://registrar.nd.edu/calendars/>) | 8,880 | 1,534 | 67 / 67 | 18 | 8 |
+| [University of Pennsylvania](https://nces.ed.gov/collegenavigator/?id=215062) | Semester | [08-25](<https://catalog.upenn.edu/undergraduate/academic-resources/calendar/>) – [12-07](<https://catalog.upenn.edu/undergraduate/academic-resources/calendar/>) | 11,478 | 2,551 | 212 / 212 | 43 | 14 |
+| [University of Southern California](https://nces.ed.gov/collegenavigator/?id=123961) | Semester | [08-24](<https://arr.usc.edu/registration-calendar/>) – [12-04](<https://arr.usc.edu/registration-calendar/>) | 20,630 | 4,025 | 207 / 207 | 154 | 98 |
+| [University of Texas - Austin](https://nces.ed.gov/collegenavigator/?id=228778) | Semester | [08-24](<https://registrar.utexas.edu/calendars/26-27>) – [12-07](<https://registrar.utexas.edu/calendars/26-27>) | 43,165 | 3,464 | 144 / 144 | 140 | 103 |
+| [University of Virginia](https://nces.ed.gov/collegenavigator/?id=234076) | Semester | [08-25](<https://registrar.virginia.edu/calendar/academic/2026-2027>) – [12-08](<https://registrar.virginia.edu/calendar/academic/2026-2027>) | 17,885 | 2,728 | 87 / 87 | 26 | 11 |
+| [University of Wisconsin - Madison](https://nces.ed.gov/collegenavigator/?id=240444) | Semester | [09-02](<https://secfac.wisc.edu/academic-calendar/>) – [12-09](<https://secfac.wisc.edu/academic-calendar/>) | 38,040 | 5,218 | 223 / 223 | 205 | 100 |
+| [Vanderbilt University](https://nces.ed.gov/collegenavigator/?id=221999) | Semester | [08-26](<https://registrar.vanderbilt.edu/calendars/2026-27-academic/>) – [12-10](<https://registrar.vanderbilt.edu/calendars/2026-27-academic/>) | 7,221 | 1,602 | 69 / 69 | 15 | 10 |
+| [Wake Forest University](https://nces.ed.gov/collegenavigator/?id=199847) | Semester | [08-24](<https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/05/2026-2027-Calendar-Final.pdf>) – [12-07](<https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/05/2026-2027-Calendar-Final.pdf>) | 5,490 | 3,426 | 62 / 62 | 0 | 0 |
+| [Washington University in St. Louis](https://nces.ed.gov/collegenavigator/?id=179867) | Semester | [08-24](<https://registrar.washu.edu/calendars-exams/academic-calendar/>) – [12-07](<https://registrar.washu.edu/calendars-exams/academic-calendar/>) | 8,220 | 2,389 | 118 / 118 | 0 | 0 |
+| [Yale University](https://nces.ed.gov/collegenavigator/?id=130794) | Semester | [09-02](<https://college.yale.edu/academics/academic-calendar>) – [12-11](<https://college.yale.edu/academics/academic-calendar>) | 6,814 | 3,800 | 81 / 81 | 0 | 0 |
 
 Dates use month-day format. Unknown values stay distinct from observed zeros. Counts of sample plans refer to directory entries with sample-plan evidence in the frozen snapshot.
 
@@ -70,6 +76,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>Boston College</summary>
+
+**Rank 31** · [News report](<https://www.axios.com/local/boston/2026/09/22/mit-tops-us-news-best-college-rankings>)
+
+**Registration evidence.** [Student services · undergraduate registration errors](<https://www.bc.edu/bc-web/offices/student-services/registrar/course-registration/undergraduate-registration.html>) · Registration. Closed capacity, missing prerequisites and required departmental or instructor permission produce different messages. **Missing records.** A status history per request, with eventual remedies distinguished from final denials.
 
 **Fall calendar.** Two separate calendar events establish the first and last days of regular undergraduate classes.
 
@@ -84,6 +94,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>Boston University</summary>
+
+**Rank 34** · [University report](<https://www.bu.edu/articles/2026/boston-university-achieves-highest-ever-ranking-from-u-s-news-world-report>)
+
+**Registration evidence.** [MyBU · class status and reserve capacity](<https://sites.bu.edu/sis-training/scheduling-queries/>) · Term and academic group. A class contributes one row per requirement group, or a single row with blank group data if no seats are reserved. **Missing records.** Distinct class limits and dated reserve counts without repeating class-wide totals.
 
 **Fall calendar.** The College of General Studies lists Oct 13 as a Monday schedule day. Other schools may differ.
 
@@ -100,6 +114,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Brown University</summary>
 
+**Rank 16** · [University report](<https://www.brown.edu/news/2026-09-22/rankings-teaching-reasearch-careers-employment>)
+
+**Registration evidence.** [Registration basics · enrollment limitations](<https://registrar.brown.edu/students/course-enrollment/registration-guidelines/registration-basics>) · Registration and first meetings. An instructor override still requires online registration. Keeping a limited place requires attendance at each of the first three meetings. **Missing records.** The approval, subsequent registration and continued claim after required attendance.
+
 **Fall calendar.** An optional reading period starts Dec 7. Only classes that skip it can run through Dec 11.
 
 **Still unverified.** Which sections use the reading period, and which course-site members are actually enrolled?
@@ -115,6 +133,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>California Institute of Technology</summary>
 
+**Rank 5** · [Student newspaper](<https://www.thedp.com/article/2026/09/penn-us-news-world-report-ranking-2027-seventh-place>)
+
+**Registration evidence.** [REGIS · limited seating courses](<https://registrar.caltech.edu/current-students/terminformation/regis-registration-process-for-students>) · Preregistration and registration. Proposals are uncapped. A tab shows how many students requested a seat. Enroll clicks during registration determine order. **Missing records.** Dated proposals, withdrawals and decisions linked to the original applicants.
+
 **Fall calendar.** Caltech calls this its First Term. The comparison groups its three regular terms with quarters and excludes review and exams.
 
 **Still unverified.** Fall sections, exceptions to standard meeting times and permission to teach independently still need verification.
@@ -129,6 +151,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Carnegie Mellon University</summary>
 
+**Rank 14** · [University report](<https://www.cmu.edu/news/stories/archives/2026/september/carnegie-mellon-university-reaches-historic-high-at-no-14-in-us-news-rankings-takes-no-1-spot-for>)
+
+**Registration evidence.** [10-423, 10-623 and 10-723 · rotation FAQ](<https://www.cs.cmu.edu/~mgormley/courses/10423/faq.html>) · Spring 2026. About 244 physical seats are described. A hypothetical 305 students rotate in five groups, one remote at each meeting. **Missing records.** Real headcount by level, permitted attendance modes and person-by-date rotations.
+
 **Fall calendar.** These dates cover full-semester Pittsburgh courses. Mini-1 and Mini-2 have separate calendars.
 
 **Still unverified.** Can short courses share rooms without displacing exams or reviews, and who is authorized to teach them?
@@ -140,19 +166,34 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 **Program review** · Previously unlinked entries at this campus
 
-- [Applied Multilingual Studies](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/modern-languages#modern-languages>) · No direct link confirmed. The search index retains the former major. The earlier check returned 404 for the linked files. A surviving minor does not establish the major's curriculum.
-  - [Candidate source](<https://www.cmu.edu/dietrich/lcal/academics/undergraduate/major-minor-pdfs/ams-major-requirements-2024.pdf#page=1>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [Applied Multilingual Studies](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/modern-languages#modern-languages>) · [Earlier edition · 2025-26](<https://coursecatalog.web.cmu.edu/previous/2025-2026/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentoflanguagesculturesappliedlinguistics/departmentoflanguagesculturesappliedlinguistics.pdf>) · Pages [1](<https://coursecatalog.web.cmu.edu/previous/2025-2026/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentoflanguagesculturesappliedlinguistics/departmentoflanguagesculturesappliedlinguistics.pdf#page=1>), [2](<https://coursecatalog.web.cmu.edu/previous/2025-2026/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentoflanguagesculturesappliedlinguistics/departmentoflanguagesculturesappliedlinguistics.pdf#page=2>). The 2025–26 index identifies a BA. The major requires 108–114 units and its example covers years three and four only. The 2026–27 index does not establish a current equivalent.
+  - [Earlier lead](<https://www.cmu.edu/dietrich/lcal/academics/undergraduate/major-minor-pdfs/ams-major-requirements-2024.pdf#page=1>) · Kept for comparison and excluded from counts.
+  - [Identity check · 2025-26](<https://coursecatalog.web.cmu.edu/previous/2025-2026/degreesoffered/degreesoffered.pdf>) · Dietrich, History and Languages, Cultures, and Applied Linguistics · Pages [2](<https://coursecatalog.web.cmu.edu/previous/2025-2026/degreesoffered/degreesoffered.pdf#page=2>)
+  - [Identity check · 2026-27](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf>) · Degree names in all three pages, Dietrich on page 2 · Pages [1](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=1>), [2](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=2>), [3](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=3>)
+  - A missing term in the list below means no course code was selected for it.
+  - Selected courses (Earlier edition · 2025-26) · Year 3 fall · 82-283 → Year 4 spring · 82-580
 - [Environmental Policy](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences#interdepartmental>) · [Undated](<https://www.cmu.edu/admission/majors-programs/undergraduate-program-finder>). Students take this as an additional major. It draws on the humanities and arts, social sciences, and natural science and technology.
 - [Global Studies](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/history#global-studies>) · [Earlier edition · 2018 fall](<https://www.cmu.edu/dietrich/history/news-old/2019/projects-tackle-challenges.html>). A department report describes independent capstone projects completed by seniors in fall 2018. Full degree requirements remain open.
-- [Mathematical and Statistical Sciences](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences#intercollege-programs>) · No direct link confirmed. The university library identifies an edition. Its catalog record cannot verify the program table on page 101 of a separately indexed university-hosted copy.
-  - [Candidate source](<https://digitalcollections.library.cmu.edu/node/393255>) · Excluded from evidence counts. Indexed documents may have moved or expired.
-- [Social and Political History](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/history#social-political-history>) · No direct link confirmed. This concentration belongs to the BHA. Neither its requirements nor a general History BA can be assigned to the original BA or BS without an explicit crosswalk.
-  - [Candidate source](<https://www.cmu.edu/interdisciplinary/assets/bha-history.pdf#page=2>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [Mathematical and Statistical Sciences](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences#intercollege-programs>) · [Earlier edition · 2008-10](<https://coursecatalog.web.cmu.edu/previous/0810_catalog.pdf>) · Pages [1](<https://coursecatalog.web.cmu.edu/previous/0810_catalog.pdf#page=1>), [101](<https://coursecatalog.web.cmu.edu/previous/0810_catalog.pdf#page=101>). The 2008–10 catalog gives a 360-unit BS with eight sample terms. Both colleges had to approve eligibility. The newer index does not establish that these requirements still apply.
+  - [Earlier lead](<https://digitalcollections.library.cmu.edu/node/393255>) · Kept for comparison and excluded from counts.
+  - [Identity check · 2026-27](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf>) · Degree names in all three pages, Dietrich on page 2 · Pages [1](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=1>), [2](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=2>), [3](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=3>)
+  - A missing term in the list below means no course code was selected for it.
+  - Selected courses (Earlier edition · 2008-10) · Year 1 fall · 21-120 → Year 1 spring · 21-122 → Year 2 fall · 21-241 → Year 2 spring · 21-292 → Year 3 fall · 21-325 → Year 3 spring · 36-226 → Year 4 fall · 36-401 → Year 4 spring · 36-402
+- [Social and Political History](<https://www.cmu.edu/admission/majors-programs/dietrich-college-of-humanities-social-sciences/history#social-political-history>) · [Earlier edition · 2025-26](<https://coursecatalog.web.cmu.edu/previous/2025-2026/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentofhistory/departmentofhistory.pdf>) · Pages [1](<https://coursecatalog.web.cmu.edu/previous/2025-2026/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentofhistory/departmentofhistory.pdf#page=1>), [2](<https://coursecatalog.web.cmu.edu/previous/2025-2026/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentofhistory/departmentofhistory.pdf#page=2>), [3](<https://coursecatalog.web.cmu.edu/previous/2025-2026/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentofhistory/departmentofhistory.pdf#page=3>), [4](<https://coursecatalog.web.cmu.edu/previous/2025-2026/schools-colleges/dietrichcollegeofhumanitiesandsocialsciences/departmentofhistory/departmentofhistory.pdf#page=4>). In 2025–26 the 93-unit major offered BA and BS paths. The second year lists categories without course numbers. The later History BA title alone cannot confirm a match.
+  - [Earlier lead](<https://www.cmu.edu/interdisciplinary/assets/bha-history.pdf#page=2>) · Kept for comparison and excluded from counts.
+  - [Identity check · 2025-26](<https://coursecatalog.web.cmu.edu/previous/2025-2026/degreesoffered/degreesoffered.pdf>) · Dietrich, History and Languages, Cultures, and Applied Linguistics · Pages [2](<https://coursecatalog.web.cmu.edu/previous/2025-2026/degreesoffered/degreesoffered.pdf#page=2>)
+  - [Identity check · 2026-27](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf>) · Degree names in all three pages, Dietrich on page 2 · Pages [1](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=1>), [2](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=2>), [3](<https://coursecatalog.web.cmu.edu/degreesoffered/degreesoffered.pdf#page=3>)
+  - A missing term in the list below means no course code was selected for it.
+  - Selected courses (Earlier edition · 2025-26) · Year 1 fall · 79-145 → Year 3 fall · 79-200 → Year 4 fall · 79-420
 
 </details>
 
 <details>
 <summary>Columbia University</summary>
+
+**Rank 12** · [Student newspaper](<https://legacy.browndailyherald.com/article/2026/09/brown-drops-to-no-16-on-us-news-rankings-lowest-in-ivy-league>)
+
+**Registration evidence.** [Registrar · managing wait lists](<https://registrar.columbia.edu/content/managing-wait-lists>) · Semester setup. Participating schools start with automatic filling. Departments or instructors can switch to instructor management. **Missing records.** The actual setting, its effective dates and all manual decisions by section.
 
 **Fall calendar.** Columbia College classes in New York end before study days begin Dec 15. The semester ends Dec 23.
 
@@ -169,6 +210,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Cornell University</summary>
 
+**Rank 14** · [Student newspaper](<https://legacy.browndailyherald.com/article/2026/09/brown-drops-to-no-16-on-us-news-rankings-lowest-in-ivy-league>)
+
+**Registration evidence.** [CALS · enrollment and reserved seats](<https://cals.cornell.edu/undergraduate-students/cals-student-services/academic-resources/enrollment>) · Pre-enrollment and add/drop. Seats appearing open may be held for class years or majors. The holds may change later. **Missing records.** Time-stamped reserve pools, releases and qualifying students.
+
 **Fall calendar.** Ithaca’s regular semester includes first-year writing seminars. Seven-week courses run separately.
 
 **Still unverified.** The changing roster needs one consistent snapshot, approved time exceptions and realistic travel times between buildings.
@@ -180,13 +225,18 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 **Program review** · Previously unlinked entries at this campus
 
-- [Business Analytics (BANA-MS)](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/>) · No direct link confirmed. Cornell describes a master's degree. The original ID stays in the denominator, with no undergraduate curriculum credit.
-  - [Candidate source](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [Business Analytics (BANA-MS)](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/>) · Graduate program excluded. The university identifies BANA-MS as a graduate degree. Its original directory ID stays in the denominator and receives no undergraduate curriculum credit.
+  - [Earlier lead](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/>) · Kept for comparison and excluded from counts.
+  - [Identity check · undated](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/business-analytics-bana-ms.pdf>) · Program description and enrollment requirements · Pages [1](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/business-analytics-bana-ms.pdf#page=1>), [2](<https://catalog.cornell.edu/programs/business-analytics-bana-ms/business-analytics-bana-ms.pdf#page=2>)
 
 </details>
 
 <details>
 <summary>Dartmouth College</summary>
+
+**Rank 12** · [Student newspaper](<https://legacy.browndailyherald.com/article/2026/09/brown-drops-to-no-16-on-us-news-rankings-lowest-in-ivy-league>)
+
+**Registration evidence.** [Course election · steps 2–3](<https://registrar.dartmouth.edu/students/registration/coursesdartmouth/how-elect-course>) · Election period. Students normally elect a zz placeholder. A displayed section cannot be chosen then, and the placeholder shows no cap. **Missing records.** Section assignments, their times and actual seat pools after election.
 
 **Fall calendar.** The undergraduate Arts and Sciences quarter follows the D-Plan, which determines students’ terms on campus.
 
@@ -203,6 +253,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Duke University</summary>
 
+**Rank 8** · [Student newspaper](<https://www.thedp.com/article/2026/09/penn-us-news-world-report-ranking-2027-seventh-place>)
+
+**Registration evidence.** [DukeHub · waitlist a class](<https://registrar.duke.edu/help-guides/waitlist-class/>) · Registration. A green success mark can accompany a displayed waitlist position. **Missing records.** Queue status and actual enrollment events, separately identified.
+
 **Fall calendar.** Undergraduate classes end later than graduate classes.
 
 **Still unverified.** Which departmental rooms are committed, and do teaching appointments cover the assigned sections and dates?
@@ -216,6 +270,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>Emory University</summary>
+
+**Rank 23** · [University report](<https://news.emory.edu/stories/2026/09/us-news-emory-undergraduate-rankings>)
+
+**Registration evidence.** [Faculty wait listing manual · p. 3](<https://registrar.emory.edu/_includes/documents/sections/faculty-staff/Waitlisting---Faculty-Guide.pdf#page=3>) · 2015-11-03. The chemistry example puts a student on both queues when the lecture is open and the required lab has a waitlist. **Missing records.** A shared request identifier for the components and all acceptable pairings.
 
 **Fall calendar.** Emory College takes Nov 25–27 off. The semester ends Dec 19, after regular classes finish.
 
@@ -240,8 +298,9 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [BBA / Master of Science in Business Analytics](<https://apply.emory.edu/academics/degrees-programs/bba-master-science-business-analytics>) · [Undated](<https://goizueta.emory.edu/undergraduate-business-degree/academic-pathways/dual-degrees>). The combined business analytics route takes four and a half years under the school's published plan.
 - [BS/MS in Cancer Biology and Translational Oncology](<https://apply.emory.edu/academics/degrees-programs/bsms-cancer-biology-and-translational-oncology>) · [Earlier edition · 2025](<https://biomed.emory.edu/programs/ms-cbto/documents/cbto4%2B1-guidelines-2025-07-15.pdf#page=2>). The research component begins in the fourth undergraduate year. Graduate research and coursework have separate credit requirements.
 - [BS/MS in Environmental Sciences](<https://apply.emory.edu/academics/degrees-programs/bsms-environmental-sciences>) · [Earlier edition · 2016-17](<https://gs.emory.edu/_includes/documents/sections/academics/policies-progress/dissertation/lgs-handbook-2016-17-watermarked.pdf#page=14>). The earlier five-year option connects senior undergraduate study with a fifth year of graduate work.
-- [BS/MS in Environmental Sciences and Environmental Health](<https://apply.emory.edu/academics/degrees-programs/bsms-environmental-sciences-and-environmental-health>) · No direct link confirmed. The undergraduate office pairs an environmental sciences BS with an MPH in environmental health. The directory title specifies MS. The other MPH entry has its own ID.
-  - [Candidate source](<https://oue.college.emory.edu/dual-degree/extended-degree/index.html>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [BS/MS in Environmental Sciences and Environmental Health](<https://apply.emory.edu/academics/degrees-programs/bsms-environmental-sciences-and-environmental-health>) · Conflicting program identity. The BS/MS title conflicts with the BS/MPH degree field. Two directory entries lead to the same BS/MPH plan. There is no evidence here for a separate MS.
+  - [Earlier lead](<https://oue.college.emory.edu/dual-degree/extended-degree/index.html>) · Kept for comparison and excluded from counts.
+  - [Identity check · undated](<https://sph.emory.edu/degrees-programs/dual-degree/bs-mph-environmental-sciences-environmental-health>) · BS/MPH curriculum and admissions
 - [Business across Disciplinary Boundaries](<https://apply.emory.edu/academics/degrees-programs/business-across-disciplinary-boundaries>) · [2026-27](<https://goizueta.emory.edu/undergraduate/concentration/cross-boundaries.pdf#page=1>). At least one of two additional electives must fall outside the student's major. The core menu also depends on that major.
 - [Business Administration](<https://apply.emory.edu/academics/degrees-programs/business-administration>) · [Undated](<https://goizueta.emory.edu/undergraduate-business-degree/curriculum>). BUS 380 belongs in the first term of the business program. That term can differ from the student's first term at the university.
 - [Distance Accelerated Bachelor of Science in Nursing](<https://apply.emory.edu/academics/degrees-programs/distance-accelerated-bachelor-science-nursing>) · [2026-27](<https://nursing.catalog.emory.edu/degreeprograms/gened>). The accelerated route has general education and prerequisite requirements. Its availability for a particular intake remains unconfirmed.
@@ -260,6 +319,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>Georgetown University</summary>
+
+**Rank 23** · [News report](<https://secretatlanta.co/best-colleges-universities-atlanta-us/>)
+
+**Registration evidence.** [GU Experience · faculty waitlist FAQ](<https://registrar.georgetown.edu/gu-experience-documentation-for-faculty/>) · Term and course view. Faculty select a term and class after login. A separate tab appears if the course has a waitlist. **Missing records.** An authorized history including applicants who never joined a queue.
 
 **Fall calendar.** Main-campus full-term classes follow Monday’s schedule on Tuesday, Sep 8. Dec 9–10 are study days.
 
@@ -280,6 +343,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Georgia Institute of Technology</summary>
 
+**Rank 29** · [University report](<https://news.gatech.edu/news/2026/09/22/georgia-tech-ranked-no-6-public-university-us-news-world-report>)
+
+**Registration evidence.** [Registrar · registration errors](<https://registrar.gatech.edu/registration/error-messages>) · Registration. A full class may have room on its queue or refuse additional queue entries. A seat may also be reserved for that queue. **Missing records.** Distinct blocked attempts and later outcomes, including people unable to join.
+
 **Fall calendar.** Atlanta lists Dec 7 and 8 as the last two instructional days. Start and end dates have separate calendar entries.
 
 **Still unverified.** Room-release dates and approvals for supervised graduate instructors are still needed alongside original student requests.
@@ -298,6 +365,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Harvard University</summary>
 
+**Rank 3** · [Publisher release](<https://www.prnewswire.com/news-releases/mit-claims-no-1-spot-in-us-news-2027-best-colleges-rankings-302885278.html>)
+
+**Registration evidence.** [FAS sectioning · option 2](<https://registrar.fas.harvard.edu/sectioning>) · During and after registration. An untimed placeholder can coexist with time preferences. Instructors assign timed sections after registration. **Missing records.** Final section times and attendance obligations for every required component.
+
 **Fall calendar.** These dates cover regular Harvard College classes. Half-term courses have their own boundaries.
 
 **Still unverified.** A college schedule still needs verified teaching eligibility and permission to use rooms across schools.
@@ -311,6 +382,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>Johns Hopkins University</summary>
+
+**Rank 9** · [University report](<https://hub.jhu.edu/2026/09/22/us-news-best-colleges-rankings-johns-hopkins/>)
+
+**Registration evidence.** [SIS · waitlist dashboard](<https://uis.jhu.edu/sis-help-for-students/waitlist-feature-dashboard/>) · Feature notice. A waitlisted course may present a Register Now action. Pending enrollment requests remain available separately. **Missing records.** Which offers were acted on, accepted and recorded as registrations.
 
 **Fall calendar.** These dates cover full-semester classes. Eight-week courses and separately scheduled divisions have different boundaries.
 
@@ -327,6 +402,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Massachusetts Institute of Technology</summary>
 
+**Rank 1** · [Publisher release](<https://www.prnewswire.com/news-releases/mit-claims-no-1-spot-in-us-news-2027-best-colleges-rankings-302885278.html>)
+
+**Registration evidence.** [Warehouse · EM_STUDENT_SUBJECT_CHOICES](<https://web.mit.edu/warehouse/metadata/fields/em_student_subject_choices.html>) · Term-coded schema. Primary and two alternate subject fields sit alongside a request identifier, sections and a waitlist flag. **Missing records.** Request versions, outcome links and coverage of all undergraduate subjects.
+
 **Fall calendar.** Oct 13 follows a Monday schedule. January’s independent activities period falls outside this term.
 
 **Still unverified.** Which requests survived registration changes, and which rooms and instructors were available when they did?
@@ -341,6 +420,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>New York University</summary>
+
+**Rank 31** · [News report](<https://www.axios.com/local/boston/2026/09/22/mit-tops-us-news-best-college-rankings>)
+
+**Registration evidence.** [Steinhardt · closed course override](<https://steinhardt.nyu.edu/current-students/register-classes/registration-policies>) · Registration. The process requires authorization from both the instructor and academic adviser before the form is filed. **Missing records.** Both approvals, the submitted form and a recorded enrollment decision.
 
 **Fall calendar.** The general New York calendar uses Monday’s schedule on Wednesday, Oct 14. School calendars may differ.
 
@@ -357,6 +440,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Northwestern University</summary>
 
+**Rank 9** · [University report](<https://hub.jhu.edu/2026/09/22/us-news-best-colleges-rankings-johns-hopkins/>)
+
+**Registration evidence.** [SES reporting map · SES003 and SES006, p. 1](<https://www.northwestern.edu/ses/docs/staff/reporting-tools/SES-BI_Crystal_Map1.pdf#page=1>) · Report catalogue. Both summaries describe meeting data and waitlist capacity. SES006 also identifies combined sections. **Missing records.** Queue entries, shared limits and requesters who never reached the queue.
+
 **Fall calendar.** The undergraduate quarter includes a final Saturday of classes. Exams begin Dec 7.
 
 **Still unverified.** Departments’ scheduling priority, room availability and individual teaching loads remain unconfirmed.
@@ -372,6 +459,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Princeton University</summary>
 
+**Rank 2** · [Publisher release](<https://www.prnewswire.com/news-releases/mit-claims-no-1-spot-in-us-news-2027-best-colleges-rankings-302885278.html>)
+
+**Registration evidence.** [First-year writing seminars · changing preferences and missed submissions](<https://writing.princeton.edu/undergraduates/first-year-writing-seminars/frequently-asked-questions>) · Enrollment period. A returned submission can be revised during the window. A student who submits no choices can still be assigned an open place. **Missing records.** Final submitted preferences and a separate flag for placements without a list.
+
 **Fall calendar.** Scheduled classes end before the reading period.
 
 **Still unverified.** A complete set of requests still needs to be matched with final room assignments, change permissions and active appointments.
@@ -385,6 +476,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>Rice University</summary>
+
+**Rank 16** · [University report](<https://news.rice.edu/news/2026/rice-rises-no-16-us-news-rankings-engineering-business-programs-climb>)
+
+**Registration evidence.** [FWIS · registration instructions](<https://registrar.rice.edu/students/fwis-course-registration>) · Fall Group I. Students submit a first choice and can save alternates in Plan Ahead for later use. Unplaced students may receive administrative assignments. **Missing records.** Submitted versus saved options and the reason for each administrative placement.
 
 **Fall calendar.** These dates describe the regular fall semester. Four separately scheduled sessions follow their own dates.
 
@@ -402,6 +497,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Stanford University</summary>
 
+**Rank 5** · [Student newspaper](<https://www.thedp.com/article/2026/09/penn-us-news-world-report-ranking-2027-seventh-place>)
+
+**Registration evidence.** [SIRIS · courses and classes](<https://siris.stanford.edu/widely-used-siris-reports/courses-and-classes>) · Report catalogue. The directory separates enrollment summaries that include empty classes, cross-listings and enrollment plus waitlist tracking. **Missing records.** Report rows, shared-seat identities and the students who tried but never enrolled.
+
 **Fall calendar.** Regular autumn classes end before the quarter does. Saturday courses and law classes follow separate schedules.
 
 **Still unverified.** Which ranked choices are alternatives, and which rooms and faculty sponsors have actually been confirmed?
@@ -417,6 +516,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Tufts University</summary>
 
+**Rank 31** · [News report](<https://www.axios.com/local/boston/2026/09/22/mit-tops-us-news-best-college-rankings>)
+
+**Registration evidence.** [CS · COMP 11 rules, pp. 1–2](<https://www.cs.tufts.edu/forms/CSRegistrationGuide.pdf#page=1>) · Fall 2018 heading, 2017 footer. First and second years depend on terms in residence. Other named groups also qualify. Remaining students can seek a place through special waitlist sections. **Missing records.** Term-specific standing and program eligibility, including the use of shared places by other levels.
+
 **Fall calendar.** Arts and Sciences and Engineering pause Nov 25–29. Dec 15 is a study day before exams start Dec 16.
 
 **Still unverified.** Booking permissions and accepted teaching assignments need confirmation for the same term as the requests.
@@ -430,6 +533,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>University of California - Berkeley</summary>
+
+**Rank 20** · [University report](<https://www.universityofcalifornia.edu/news/university-of-california-best-public-university-2027-us-news-best-colleges-rankings>)
+
+**Registration evidence.** [Cal Answers · Course Tracking Report](<https://calanswers.berkeley.edu/training/dashboards-and-reports/student-curriculum/weekly-enrollment-management-dashboard-job-aid-1>) · Registration week and prior-year comparison. The report lists rejected counts, waitlist counts and limits as different measures. **Missing records.** Definitions for repeated attempts and a link from final decisions to each original requester.
 
 **Fall calendar.** Regular classes finish Dec 4. The registrar includes the Dec 7–11 reading and review week in a later instructional boundary.
 
@@ -457,6 +564,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>University of California - Davis</summary>
 
+**Rank 34** · [University report](<https://www.bu.edu/articles/2026/boston-university-achieves-highest-ever-ranking-from-u-s-news-world-report>)
+
+**Registration evidence.** [Banner · SSASECQ and ZSADETQ](<https://registrar.ucdavis.edu/faculty-staff/academic-classroom-scheduling/resources-department-schedulers/common-banner-queries>) · Section and restrictions tabs. Enrollment and queue totals are separate. A registration number may carry an inclusion or an exclusion rule. **Missing records.** Effective rule direction, qualifying applicants and actual section-level counts.
+
 **Fall calendar.** The quarter begins Sep 21. Instruction starts two days later, on Sep 23.
 
 **Still unverified.** Which research courses require co-teaching, and how do waitlisted units affect a student’s registration limit?
@@ -470,6 +581,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>University of California - Irvine</summary>
+
+**Rank 34** · [University report](<https://www.bu.edu/articles/2026/boston-university-achieves-highest-ever-ranking-from-u-s-news-world-report>)
+
+**Registration evidence.** [WebSoc · class columns](<https://www.reg.uci.edu/help/WebSoc-Columns.shtml>) · Column definitions. The guide identifies departmental capacity, section and combined enrollment, a current queue and registration requests. **Missing records.** Request ownership, repeat attempts and reconciliation with the enrollment snapshot.
 
 **Fall calendar.** The autumn quarter uses the published start and end of instruction.
 
@@ -489,6 +604,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>University of California - Los Angeles</summary>
 
+**Rank 20** · [University report](<https://www.universityofcalifornia.edu/news/university-of-california-best-public-university-2027-us-news-best-colleges-rankings>)
+
+**Registration evidence.** [Registrar · class restrictions](<https://registrar.ucla.edu/registration-classes/enrollment-policies/enrollment-restrictions/class-restrictions>) · Enrollment. Departments or instructors may grant a Petition to Enroll for a restricted class or to override a closed waitlist. **Missing records.** Actual approved exceptions tied to the correct course, student and window.
+
 **Fall calendar.** The quarter begins Sep 21, but instruction starts Sep 24. Exams begin Dec 5.
 
 **Still unverified.** Classroom types and approved exceptions for upper-division teaching still need to be matched to individual sections.
@@ -507,6 +626,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>University of California - San Diego</summary>
+
+**Rank 29** · [University report](<https://www.universityofcalifornia.edu/news/university-of-california-best-public-university-2027-us-news-best-colleges-rankings>)
+
+**Registration evidence.** [Campus Class List · use and access](<https://blink.ucsd.edu/instructors/student-reporting/enroll-grades/class-list.html>) · 2026-09-09 update. The report covers enrollees and people waiting for a class. A separate report supplies statistics. Access requires a request. **Missing records.** Authorized extracts including failed attempts outside the visible lists.
 
 **Fall calendar.** The quarter opens Sep 21. Classes begin Sep 24 and span 49 instructional days before exams on Dec 5–12.
 
@@ -528,6 +651,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>University of Chicago</summary>
 
+**Rank 9** · [University report](<https://hub.jhu.edu/2026/09/22/us-news-best-colleges-rankings-johns-hopkins/>)
+
+**Registration evidence.** [CMSC · requests and lecture swaps](<https://cs.uchicago.edu/academics/cmsc-waitlist-info/>) · Departmental waitlist. Requests can be ranked and are randomized within cohorts. A linked lab or discussion constrains a lecture swap. **Missing records.** Ranked submissions, cohort membership, draw outcomes and compatible components.
+
 **Fall calendar.** Housing records confirm the start. A Dec 5–7 reading period leaves the last class date unverified.
 
 **Still unverified.** The final class day, rooms outside the library and the complete instructor roster remain open questions.
@@ -541,6 +668,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>University of Florida</summary>
+
+**Rank 34** · [University report](<https://www.bu.edu/articles/2026/boston-university-achieves-highest-ever-ranking-from-u-s-news-world-report>)
+
+**Registration evidence.** [Psychology · undergraduate registration FAQ](<https://psych.ufl.edu/undergrad/psychology-advising-2/reg-faq/>) · Fall and spring advance registration. Psychology reports no undergraduate course waitlist. It temporarily reserves courses for majors. **Missing records.** Requests that failed outside a queue and the time when each major hold expired.
 
 **Fall calendar.** Regular fall classes finish before reading days on Dec 3–4.
 
@@ -558,6 +689,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>University of Illinois - Urbana Champaign</summary>
 
+**Rank 34** · [University report](<https://www.bu.edu/articles/2026/boston-university-achieves-highest-ever-ranking-from-u-s-news-world-report>)
+
+**Registration evidence.** [Registrar · prerequisites and overrides](<https://www.registrar.illinois.edu/registration/registration-process/enrollment-reqs-prereqs/>) · Registration. The teaching department alone can approve a restriction override. Noncompliance can lead to later removal. **Missing records.** Effective permission and later removal or reinstatement for each student.
+
 **Fall calendar.** These dates cover the full semester, known as Part of Term 1. Eight-week sessions run separately.
 
 **Still unverified.** Which rooms were released after priority scheduling, and how much instructor time was actually available to undergraduates?
@@ -571,10 +706,14 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 **Program review** · Previously unlinked entries at this campus
 
-- [Agricultural & Biological Engineering Sciences](<https://catalog.illinois.edu/undergraduate/eng_aces/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag/>) · No direct link confirmed. The historical path adds Agricultural Engineering Sciences at ACES in year five. This cannot verify a standalone BS under the directory's different title.
-  - [Candidate source](<https://catalog.illinois.edu/pdf/2018-19.pdf#page=13>) · Excluded from evidence counts. Indexed documents may have moved or expired.
-- [Art & Design](<https://catalog.illinois.edu/undergraduate/faa/academic-units/school-art-design/foundation/>) · No direct link confirmed. Several majors share first-year work, and undecided students later declare a major. The shared material cannot identify a separate Art & Design BFA.
-  - [Candidate source](<https://art.illinois.edu/programs-and-applying/admissions-funding/apply-to-an-undergraduate-program/freshman-admissions/>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [Agricultural & Biological Engineering Sciences](<https://catalog.illinois.edu/undergraduate/eng_aces/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag/>) · Conflicting program identity. The ACES index lists one BS. Its link describes a five-year BS and BSAG combination with a different title. The two degree identities remain unresolved.
+  - [Earlier lead](<https://catalog.illinois.edu/pdf/2018-19.pdf#page=13>) · Kept for comparison and excluded from counts.
+  - [Identity check · 2026-12](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf>) · ACES, FAA, Sustainable Design and Urban Planning links · Pages [1](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=1>), [2](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=2>), [13](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=13>), [14](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=14>)
+  - [Identity check · 2026-12](<https://catalog.illinois.edu/undergraduate/eng_aces/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag.pdf>) · Dual degree program overview · Pages [1](<https://catalog.illinois.edu/undergraduate/eng_aces/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag/agricultural-biological-engineering-bs-agricultural-engineering-agricultural-science-bsag.pdf#page=1>)
+- [Art & Design](<https://catalog.illinois.edu/undergraduate/faa/academic-units/school-art-design/foundation/>) · Conflicting program identity. The BFA link opens Art Undeclared. Students share a first year before selecting a specific degree. This source cannot verify a separate BFA with the directory title.
+  - [Earlier lead](<https://art.illinois.edu/programs-and-applying/admissions-funding/apply-to-an-undergraduate-program/freshman-admissions/>) · Kept for comparison and excluded from counts.
+  - [Identity check · 2026-12](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf>) · ACES, FAA, Sustainable Design and Urban Planning links · Pages [1](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=1>), [2](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=2>), [13](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=13>), [14](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=14>)
+  - [Identity check · 2026-12](<https://catalog.illinois.edu/undergraduate/faa/art-undeclared/art-undeclared.pdf>) · First-year requirements and degrees · Pages [1](<https://catalog.illinois.edu/undergraduate/faa/art-undeclared/art-undeclared.pdf#page=1>)
 - [Computer Engineering](<https://catalog.illinois.edu/undergraduate/engineering/computer-electrical-engineering-bs-meng/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21110_FINAL_20210426.pdf#page=7>). An archived combined-degree record lists 120 undergraduate hours and 32 further graduate hours. Current admissions remain unconfirmed.
 - [Consumer Economics & Finance](<https://catalog.illinois.edu/undergraduate/aces/consumer-economics-finance-bs/>) · [Future program · 2027 spring](<https://www.senate.illinois.edu/2025-2026/20260406senate/EP26133_FINAL_20260406.pdf#page=13>). The spring 2027 proposal sets a minimum of 120 hours. Actual course offerings remain unconfirmed.
 - [Electrical Engineering](<https://catalog.illinois.edu/undergraduate/engineering/electrical-computer-engineering-bs-meng/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21109_FINAL_20210426.pdf#page=7>). The historical combined pathway reduced the undergraduate component to 120 hours. A separate graduate component called for 32 hours.
@@ -584,13 +723,19 @@ Expand a university for its calendar boundary, unresolved questions and official
 - [Materials Science & Engineering · BS-MENG](<https://catalog.illinois.edu/undergraduate/engineering/materials-engineering-bs-meng/>) · [Earlier edition · 2023](<https://www.senate.illinois.edu/2022-2023/20230403senate/EP23047_FINAL_20230403.pdf#page=5>). The old plan lists 120 undergraduate hours. The graduate heading and text disagree on the hours needed, so that figure remains unresolved.
 - [Materials Science & Engineering · BS-MS](<https://catalog.illinois.edu/undergraduate/engineering/materials-engineering-bs-ms/>) · [Earlier edition · 2021](<https://www.senate.illinois.edu/2020-2021/20210426senate/EP21102_FINAL_20210426.pdf#page=6>). The archived route specifies 120 undergraduate hours, including nine in advanced work. Graduate coursework and thesis hours are separate.
 - [Physics](<https://catalog.illinois.edu/undergraduate/engineering/engineering-physics-bs-energy-systems-meng/>) · [Earlier edition · 2022](<https://www.senate.illinois.edu/2021-2022/20220404senate/EP22127_FINAL_20220404.pdf#page=4>). The phaseout document describes a plan with 124 undergraduate hours and 32 additional graduate hours.
-- [Urban Planning](<https://catalog.illinois.edu/undergraduate/faa/sustainable-design-bs-art-design-responsible-innovation-mfa/>) · No direct link confirmed. The school describes a BS in Sustainable Design leading to an MUP. The directory ID combines Urban Planning with an MFA. Both the field and the second degree differ.
-  - [Candidate source](<https://faa.illinois.edu/units/sustainable-design/accelerated-graduate-programs/accelerated-mup-program/>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [Urban Planning](<https://catalog.illinois.edu/undergraduate/faa/sustainable-design-bs-art-design-responsible-innovation-mfa/>) · Conflicting program identity. Two index entries point to one Sustainable Design BS and Art & Design MFA plan. That plan cannot also verify the Urban Planning title.
+  - [Earlier lead](<https://faa.illinois.edu/units/sustainable-design/accelerated-graduate-programs/accelerated-mup-program/>) · Kept for comparison and excluded from counts.
+  - [Identity check · 2026-12](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf>) · ACES, FAA, Sustainable Design and Urban Planning links · Pages [1](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=1>), [2](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=2>), [13](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=13>), [14](<https://catalog.illinois.edu/degree-programs/undergraduate_index/undergraduate_index.pdf#page=14>)
+  - [Identity check · 2026-12](<https://catalog.illinois.edu/undergraduate/faa/sustainable-design-bs-art-design-responsible-innovation-mfa/sustainable-design-bs-art-design-responsible-innovation-mfa.pdf>) · Joint program overview · Pages [1](<https://catalog.illinois.edu/undergraduate/faa/sustainable-design-bs-art-design-responsible-innovation-mfa/sustainable-design-bs-art-design-responsible-innovation-mfa.pdf#page=1>)
 
 </details>
 
 <details>
 <summary>University of Michigan - Ann Arbor</summary>
+
+**Rank 25** · [News report](<https://poetsandquantsforundergrads.com/news/u-s-news-best-colleges-ranking-2027-mit-ends-princetons-long-run-at-the-top/>)
+
+**Registration evidence.** [LSA Statistics · waitlist priorities](<https://lsa.umich.edu/stats/undergraduate-students/statistics-courses/waitlist---permissions.html>) · Departmental policy. The general 100-level order places sophomores before first-years, juniors and seniors. Named courses have separate rules. **Missing records.** The rule applicable to each section and the standing at the relevant cutoff.
 
 **Fall calendar.** Ann Arbor’s fall break is Oct 19–20. Study days follow classes on Dec 12–13.
 
@@ -637,6 +782,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>University of North Carolina - Chapel Hill</summary>
 
+**Rank 27** · [News report](<https://www.aol.com/articles/did-nc-schools-us-news-212910000.html>)
+
+**Registration evidence.** [Your Best Heel Forward · waitlists, PDF p. 27](<https://nsfp.unc.edu/wp-content/uploads/2024/05/2024-Your-Best-Heel-Forward.pdf#page=27>) · 2024 orientation. Up to 12 waitlisted hours count toward the registration ceiling. They do not contribute to the stated 12-hour enrolled minimum. **Missing records.** Enrolled and queued credit loads for each person at the same cutoff.
+
 **Fall calendar.** The Chapel Hill calendar sets aside Sep 21 and Oct 6 for wellness. Professional schools may differ.
 
 **Still unverified.** Approval of late registrations, reservations for specialized classrooms and current teaching appointments must be checked together.
@@ -650,6 +799,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>University of Notre Dame</summary>
+
+**Rank 20** · [University report](<https://newsroom.ucla.edu/releases/ucla-top-ranked-public-university-in-nation-2026>)
+
+**Registration evidence.** [Low enrollment report · pp. 1–2](<https://registrar.nd.edu/assets/489870/quick_reference_guide_low_enrollment.pdf#page=1>) · Report reference. Cross-list roles and undergraduate filters are available. The two pages differ on whether exactly 60% qualifies as full. **Missing records.** An authoritative treatment of the boundary and actual cross-list limits.
 
 **Fall calendar.** The regular undergraduate fall calendar ends here on its final class day.
 
@@ -666,6 +819,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>University of Pennsylvania</summary>
 
+**Rank 7** · [Student newspaper](<https://legacy.browndailyherald.com/article/2026/09/brown-drops-to-no-16-on-us-news-rankings-lowest-in-ivy-league>)
+
+**Registration evidence.** [Path · advance registration, p. 1](<https://srfs.upenn.edu/sites/default/files/Path-Perform-Advance-Registration.pdf#page=1>) · Advance registration. Primary sections and alternatives occupy separate carts. First and second alternatives can be specified before submitting the schedule. **Missing records.** Submitted requests with primary-to-alternative links and their final outcomes.
+
 **Fall calendar.** Undergraduate reading days begin Dec 8, after the final scheduled class day.
 
 **Still unverified.** An assignment would need school-specific room rights, instructor expertise and revised workloads after cancellations.
@@ -677,13 +834,18 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 **Program review** · Previously unlinked entries at this campus
 
-- [Middle Eastern Languages & Cultures, BA: Hebrew and Judaic Studies](<https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/>) · No direct link confirmed. The department uses Hebrew & Judaica for the concentration. Hebrew and Judaic Studies also appears as a breadth area. These labels alone cannot prove that the earlier concentration satisfies the newer BA.
-  - [Candidate source](<https://melc.sas.upenn.edu/undergraduate/major/>) · Excluded from evidence counts. Indexed documents may have moved or expired.
+- [Middle Eastern Languages & Cultures, BA: Hebrew and Judaic Studies](<https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/>) · [Fall 2026 entry · 2026-27](<https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/middle-eastern-languages-cultures-hebrew-judaic-studies-ba.pdf>) · Pages [1](<https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/middle-eastern-languages-cultures-hebrew-judaic-studies-ba.pdf#page=1>), [2](<https://catalog.upenn.edu/undergraduate/programs/middle-eastern-languages-cultures-hebrew-judaic-studies-ba/middle-eastern-languages-cultures-hebrew-judaic-studies-ba.pdf#page=2>). The 2026–27 BA requirements apply to students entering in fall 2026 or later. The eight loads sum to 34 course units. The example has no term course numbers and earns no sample-plan credit.
+  - [Earlier lead](<https://melc.sas.upenn.edu/undergraduate/major/>) · Kept for comparison and excluded from counts.
+  - Term loads in course units · 4 → 4 → 4 → 4 → 4.5 → 4.5 → 4.5 → 4.5
 
 </details>
 
 <details>
 <summary>University of Southern California</summary>
+
+**Rank 27** · [News report](<https://www.aol.com/articles/did-nc-schools-us-news-212910000.html>)
+
+**Registration evidence.** [CS · undergraduate D-clearance](<https://www.cs.usc.edu/students/d-clearance/>) · Spring 2027 registration. Requests open October 15 for specified groups. Grants for listed groups begin October 19. Removal from undergraduate CSCI is scheduled for November 24. **Missing records.** Which requests received clearance, when each became valid and whether a seat followed.
 
 **Fall calendar.** Under the regular fall scheduling modules, classes end at least ten minutes before the hour or half hour.
 
@@ -746,6 +908,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>University of Texas - Austin</summary>
 
+**Rank 34** · [University report](<https://www.bu.edu/articles/2026/boston-university-achieves-highest-ever-ranking-from-u-s-news-world-report>)
+
+**Registration evidence.** [Registrar · class status](<https://registrar.utexas.edu/schedules/status>) · Enrollment. Both open and waitlisted statuses can carry reservations. Some reservations are specific to majors or degree programs. **Missing records.** The eligible pool and remaining general seats at every decision.
+
 **Fall calendar.** Austin’s regular fall instruction ends before study days on Dec 8–9.
 
 **Still unverified.** A staff member’s regular duties must be reconciled with an approved teaching appointment and a valid room reservation.
@@ -766,6 +932,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>University of Virginia</summary>
 
+**Rank 26** · [University report](<https://news.virginia.edu/content/us-news-ranks-uva-no-4-public-school-nation>)
+
+**Registration evidence.** [HoosList · enrollment and waitlist](<https://hooslist.virginia.edu/Search/Index>) · Search filters. The form permits minimum and maximum sizes. A blank input leaves the bound unused. **Missing records.** Actual dated counts, including unfiltered classes, and histories of who applied.
+
 **Fall calendar.** The Charlottesville Academic Division holds classes Sep 7 but pauses Nov 3. Exams start Dec 10.
 
 **Still unverified.** Public sections need verified locations, equipment fit and the instructor’s subject-specific credentials before scheduling.
@@ -779,6 +949,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>University of Wisconsin - Madison</summary>
+
+**Rank 34** · [University report](<https://www.bu.edu/articles/2026/boston-university-achieves-highest-ever-ranking-from-u-s-news-world-report>)
+
+**Registration evidence.** [Course Search & Enroll · display changes](<https://registrar.wisc.edu/curricular-enrollment-pro-tips-updates-to-cse-display/>) · 2024-03-12. Waitlisted classes stopped showing available seats. The display also links instructors to individual components. **Missing records.** The underlying held-seat counts and authorized teaching windows by component.
 
 **Fall calendar.** Madison’s regular fall classes finish before the Dec 10 study day.
 
@@ -798,6 +972,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Vanderbilt University</summary>
 
+**Rank 16** · [News report](<https://www.chron.com/texas/article/texas-us-news-2027-best-colleges-22436271.php>)
+
+**Registration evidence.** [YES · waitlists and drop-if-enrolled](<https://registrar.vanderbilt.edu/registration/registration-info/>) · Registration. Enrollment in one section removes other queues for that course. A later switch via a queue requires a conditional drop. **Missing records.** Linked alternatives and removals labelled as a switch, placement or abandonment.
+
 **Fall calendar.** Undergraduate classes give way to exams and review on Dec 11.
 
 **Still unverified.** Room-sharing times, actual reservations and primary instructor assignments are still needed. The new AI degree is a future program.
@@ -812,6 +990,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>Wake Forest University</summary>
+
+**Rank 34** · [University report](<https://business.wfu.edu/newsroom/wake-forest-undergraduate-business-program-ranks-among-top-5-nationally-in-u-s-news-world-report-2027-ranking/>)
+
+**Registration evidence.** [WakeDay · auditions and waitlist FAQ](<https://wakeday.wfu.edu/faculty-and-staff-faq/>) · Workday transition. The described process keeps queues past day three through the add date. Music auditions may require departmental permission. **Missing records.** The effective transition date, queue events and actual permission decisions.
 
 **Fall calendar.** These fall dates cover undergraduates in Wake Forest College and the School of Business.
 
@@ -828,6 +1010,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 <details>
 <summary>Washington University in St. Louis</summary>
 
+**Rank 16** · [News report](<https://www.chron.com/texas/article/texas-us-news-2027-best-colleges-22436271.php>)
+
+**Registration evidence.** [Arts & Sciences · first-year program sign-up](<https://artsci.washu.edu/academics/first-year-programs/first-year-programs-sign>) · 2026 sign-up. Up to four programs can be ranked. Only one Ampersand program can be ranked, at position one. A separate backup essay is possible. **Missing records.** The ranked list, backup review decisions and the eventual placement.
+
 **Fall calendar.** The St. Louis registrar publishes a general term. Individual schools can finish on different dates.
 
 **Still unverified.** Scheduling would require a single record of academic and nonacademic bookings, plus dated instructor assignments.
@@ -842,6 +1028,10 @@ Expand a university for its calendar boundary, unresolved questions and official
 
 <details>
 <summary>Yale University</summary>
+
+**Rank 4** · [Student newspaper](<https://legacy.browndailyherald.com/article/2026/09/brown-drops-to-no-16-on-us-news-rankings-lowest-in-ivy-league>)
+
+**Registration evidence.** [Registration FAQ · worksheet icons and linked sections](<https://registrar.yale.edu/registration/registration-faqs>) · Registration. Blue marks a worksheet entry, green an instructor approval still awaiting acceptance, black enrollment. A linked lab or discussion must also be selected. **Missing records.** Confirmed choices and all linked components, including unresolved requests.
 
 **Fall calendar.** Sep 4 runs on a Monday schedule. Yale College enters its reading period at 5:30 pm on Dec 11.
 
