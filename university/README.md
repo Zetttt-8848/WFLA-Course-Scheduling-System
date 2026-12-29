@@ -406,3 +406,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 同一时段最多能容纳多少登记权重
 
 [五环例子与两套整数核验](ithaca/WEIGHT-METHOD.md)阐明局部冲突如何排除过少的时段，以及何时只能留下未决判断。
+
+### 在总人数相同的条件下，哪些人可能失去原有安排
+
+[合成分组协议](coordination/conditional-groups-protocol.json)分别考查未发布分配、原完整获配者全保护、保留每项原选课及个人负荷限制。每项独立计算，禁止将不同课表的最优值相加。

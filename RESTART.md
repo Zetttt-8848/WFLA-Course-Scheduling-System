@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 保护既有获配的条件实验代码冻结，未完成
+
+上批远端已核 `9626d37f6fbf9a3df4c352f01b903c60639aa495`。本次冻结[条件试验](university/coordination/conditional-groups-protocol.json)的独立上界、有限反例、权益保护、候选求解与计时复核。保留原始 41 份合成校历案例及其 6 项对照。试验不参与真实验收，进度表仍为 85,399 行。
+
+- 本地测试 `python -m pytest -q university/coordination/test_conditional_groups.py university/coordination/test_conditional_replay.py`。下面执行 `python -m university.coordination.conditional_groups_study run --out output/dec29/conditional`。仅恢复登记匹配的记录。各组最优值不能合并，不把未发布的换人诊断用于撤回任何已获配权益。
+- Cornell 加权下界 16 项已完成冷复算，完整聚合归档另行登记。902 个真实整校单元仍待校方数据。
+
 ## 2026-12-29 · 登记冲突时段下界算法冻结，未完成
 
 上批远端已核 `09b101471273e46a2d35196ade8e0883c4fce40f`。保留 [Cornell 原协议](university/ithaca/fractional.json)。本次只冻结算法及测试，尚未计入新观测，进度表仍为 85,399 行。主协议下 902 项真实全校验收仍缺必要数据。
