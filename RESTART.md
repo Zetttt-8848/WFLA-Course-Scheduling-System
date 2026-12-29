@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 保留获益和受损者的冲突搜索冻结，未完成
+
+上批已核 `db1443c16bee6c4e8c21d86ed2339989319293cb`。三权重校历实验正做独立归档。总账 85,518 行，902 项真实全校验收均尚未取得合格输入。
+
+- [Cornell 时段试验](university/ithaca/CLUSTER-METHOD.md)按原登记测试全部 16 个时段数，包括已由权重界排除的本科编码 15 个时段。按受冲突人数、按人累计的冲突对、冲突边及并发负荷的顺序比较完整方案。只写聚合计数和指纹。每项单种子、单进程搜索，不得选择性重启。
+- Node 24.19.0 和 Python 联合测试 `python -m pytest -q university/ithaca/test_clusters.py` 通过 5 项，覆盖所有 1,024 张五节点图、125 个有重复共选的构造、31 位掩码、超时和篡改。下一步 `python -m university.ithaca.cluster_study run --out output/dec29/clusters`。
+
 ## 2026-12-29 · 41 种校历下的个人保护和三组权重冻结，未完成
 
 上批已核 `26e3e1c25eae2499a6a8d706a196ec3e98b8b013`。本次对应 `8a98f54` 的[预登记](university/coordination/calendar-comfort-protocol.json)，冻结数据一致性、可变教室和日期候选、权重、独立审查和单次计时代码。26 项本地微型与反例通过，已复验原有 41 份输入。尚未纳入本次新观测，账本 85,518 行。902 个真实全校单元仍缺必要资料。

@@ -426,3 +426,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 不同校历下师生负荷的权衡
 
 [三套权重的同菜单对照](coordination/calendar-comfort-protocol.json)保留原学生分班与每位教师工作总量，可改动日期、时刻、房间或合格师资组合。三种权重共享同一可行集合。只有双方全体和共同活跃人群的峰值 P95 同时严格改善，才能计入主要舒适度目标。
+
+### 同一人遇到多次冲突时如何计数
+
+[完整分区搜索](ithaca/CLUSTER-METHOD.md)先对照每位历史登记者是否出现过冲突，再比较重复冲突和整个时段的并发负荷。先前记录保留不变，全部 16 组研究独立进行。
