@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 主修准入门槛与校外对照，未完成
+
+上批远端已核 `a95494e28cecece42dd142991ad2518be2d286bf`。进度表共 87,815 行。新增 41 条真实局部参考，902 项整校常态与应急仍缺逐人数据。
+
+- [准入](university/provenance/empirical_requests/ELIGIBILITY.md)对照作者公开表中 39 校五个领域共 195 项。2019 年 14 校有 45/61 个所列开设领域带标记，2022 年另 25 校为 18/93，样本与年份均不同。BC 和 BU 的校内转学院要求单列，未并入这两组。作者公开原表、四校历史观测总量及两份官网复查通过。
+- [Purdue 校外资料](university/provenance/empirical_requests/EXTERNAL.md)核查同一研究两版论文中的请求、未入班与分母差异，不新增目标校或进度行。可复核 `python -m university.provenance.empirical_requests.eligibility_check --fetch` 及 `python -m university.provenance.empirical_requests.external --fetch`，两组共 19 项测试通过。下一步验收 Berkeley 转场计时及反例。
+
 ## 2026-12-29 · Austin 恢复上界与首次补排，未完成
 
 上批远端已核 `582ad46bdcf397bd478f2e13b896ee5a9fc14d6d`。进度表 87,774 行。新增 864 条公开课表模拟，真实 902 个验收仍未核实。实验冻结 `2cb924c84b1bc4ac90de5ccc0cb4eb959e460833`，结果摘要 `56226d74e1670d31e5afba8b62394e9b2efe6bb4344a623c9a2d9f3cb33b5b97`。

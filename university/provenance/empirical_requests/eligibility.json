@@ -1,0 +1,144 @@
+{
+  "schema": "historical-major-rules-v1",
+  "checked": "2026-12-29",
+  "status": "reference_only",
+  "evidence_type": "real_partial",
+  "scope": "historical_major_classification_and_two_internal_transfer_policies",
+  "author_pdf": "https://zacharybleemer.com/wp-content/uploads/Working-Papers/Restrictions_Paper.pdf",
+  "sha256": "021b925e705a6328a59435d1c3d3f865632635ee3bdda7563c22319ce89b8457",
+  "register_sources": {
+    "project": "https://cshe.berkeley.edu/research/university-california-cliometric-history-project",
+    "registers": "https://uccliometric.org/students/",
+    "catalogs": "https://uccliometric.org/courses/"
+  },
+  "policy_sources": {
+    "bc.edu": {
+      "url": "https://www.bc.edu/bc-web/schools/carroll-school/undergraduate/faq.html",
+      "unit": "Carroll",
+      "gpa_hundredths": 340,
+      "cap_per_class": 10,
+      "selection": "lottery",
+      "application_window": "first_year_by_may_1",
+      "single_opportunity": true,
+      "economics": true,
+      "deficiencies_allowed": false
+    },
+    "bu.edu": {
+      "url": "https://www.bu.edu/academics/questrom/policies/intra-university-transfer/",
+      "unit": "Questrom",
+      "gpa_hundredths": 200,
+      "first_cohort": "fall_2025",
+      "course_groups": 5,
+      "minimum_c_count": 4,
+      "remaining_minimum": "C-",
+      "first_full_time_terms_for_sm131": 1,
+      "incompletes_allowed": false,
+      "info_session": true
+    }
+  },
+  "columns": [
+    "unavailable",
+    "unmarked",
+    "grade",
+    "application",
+    "grade_plus_application",
+    "direct"
+  ],
+  "fields": [
+    "computer_science",
+    "economics",
+    "finance_or_proxy",
+    "mechanical_engineering",
+    "nursing"
+  ],
+  "study_order": [
+    "all",
+    "berkeley.edu",
+    "ucdavis.edu",
+    "ucsb.edu",
+    "ucsc.edu"
+  ],
+  "cohorts": [
+    [1975, 2016],
+    [1980, 2018],
+    [1986, 2018],
+    [1986, 2018]
+  ],
+  "study_columns": [
+    "events",
+    "reported_observations",
+    "retained_observations"
+  ],
+  "results": {
+    "panels": {
+      "2019": {
+        "campuses": {
+          "cornell.edu": [1, 0, 2, 0, 2, 0],
+          "ucla.edu": [0, 0, 2, 0, 2, 1],
+          "berkeley.edu": [1, 0, 2, 1, 1, 0],
+          "virginia.edu": [0, 2, 1, 2, 0, 0],
+          "umich.edu": [0, 2, 0, 2, 1, 0],
+          "unc.edu": [1, 2, 0, 1, 1, 0],
+          "uci.edu": [0, 0, 3, 1, 1, 0],
+          "gatech.edu": [1, 4, 0, 0, 0, 0],
+          "ufl.edu": [0, 1, 4, 0, 0, 0],
+          "ucdavis.edu": [2, 1, 2, 0, 0, 0],
+          "ucsd.edu": [2, 0, 1, 1, 1, 0],
+          "illinois.edu": [1, 1, 0, 1, 2, 0],
+          "utexas.edu": [0, 1, 0, 1, 3, 0],
+          "wisc.edu": [0, 2, 0, 1, 2, 0]
+        },
+        "fields": [
+          [0, 6, 4, 1, 3, 0],
+          [0, 8, 6, 0, 0, 0],
+          [2, 1, 2, 4, 5, 0],
+          [1, 1, 4, 2, 6, 0],
+          [6, 0, 1, 4, 2, 1]
+        ]
+      },
+      "2022": {
+        "campuses": {
+          "princeton.edu": [1, 4, 0, 0, 0, 0],
+          "columbia.edu": [1, 3, 0, 1, 0, 0],
+          "harvard.edu": [2, 3, 0, 0, 0, 0],
+          "mit.edu": [1, 4, 0, 0, 0, 0],
+          "yale.edu": [2, 3, 0, 0, 0, 0],
+          "stanford.edu": [1, 4, 0, 0, 0, 0],
+          "uchicago.edu": [2, 3, 0, 0, 0, 0],
+          "upenn.edu": [0, 1, 0, 4, 0, 0],
+          "caltech.edu": [1, 4, 0, 0, 0, 0],
+          "duke.edu": [1, 4, 0, 0, 0, 0],
+          "jhu.edu": [2, 3, 0, 0, 0, 0],
+          "northwestern.edu": [2, 3, 0, 0, 0, 0],
+          "dartmouth.edu": [2, 3, 0, 0, 0, 0],
+          "brown.edu": [1, 4, 0, 0, 0, 0],
+          "vanderbilt.edu": [2, 2, 0, 1, 0, 0],
+          "wustl.edu": [1, 4, 0, 0, 0, 0],
+          "rice.edu": [1, 4, 0, 0, 0, 0],
+          "nd.edu": [1, 3, 0, 1, 0, 0],
+          "emory.edu": [0, 3, 1, 1, 0, 0],
+          "georgetown.edu": [3, 2, 0, 0, 0, 0],
+          "cmu.edu": [1, 2, 0, 0, 2, 0],
+          "usc.edu": [1, 1, 0, 1, 2, 0],
+          "nyu.edu": [0, 2, 0, 3, 0, 0],
+          "tufts.edu": [2, 3, 0, 0, 0, 0],
+          "wfu.edu": [1, 3, 0, 1, 0, 0]
+        },
+        "fields": [
+          [0, 22, 0, 1, 2, 0],
+          [0, 25, 0, 0, 0, 0],
+          [8, 10, 0, 6, 1, 0],
+          [2, 17, 1, 4, 1, 0],
+          [22, 1, 0, 2, 0, 0]
+        ]
+      }
+    },
+    "study": [
+      [25, 483044, 451664],
+      [7, 175913, 166171],
+      [7, 114905, 102107],
+      [6, 113475, 108086],
+      [5, 78751, 75300]
+    ]
+  }
+}

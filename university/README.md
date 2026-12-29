@@ -514,3 +514,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 增加考试和活动核查后，谁还能保留原课表
 
 [奥斯汀恢复实验](longhorn/neuro_follow/events/RESULTS.md)保留原 216 组模拟需求。根据后续活动、考试和上课日期资料重新筛选，受影响的 3,416 个获配人次中，652 个在全部个人负荷保护下获救。独立计算的恢复上界也为 652。原未受损者无人失去课程，另有 1,400 个历史空缺首次补齐。
+
+### 转专业的资格会怎样改变可选课程
+
+[39 校历史领域对照以及 BC 和 BU 两份转学院规则](provenance/empirical_requests/ELIGIBILITY.md)分别登记绩点、申请、双重门槛和直录路径。历史政策只说明可能需要核实的资格。[Purdue 的校外计数核查](provenance/empirical_requests/EXTERNAL.md)将首年群体、首六志愿与附录课程计数分开。
