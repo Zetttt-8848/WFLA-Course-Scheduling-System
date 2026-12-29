@@ -402,3 +402,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 缺一个学分和缺一门课分别怎么查
 
 [Boston University](catalogs/pathways/bu_calendar/)列出 33 份示例路径，按学期重加学分，保留一处 127 与 128 的差异。[合成校历诊断](coordination/CALENDAR-DIAGNOSIS.md)再从每个人的原始请求解释，为什么即便已选到部分课，仍不能算完整获配。
+
+### 同一时段最多能容纳多少登记权重
+
+[五环例子与两套整数核验](ithaca/WEIGHT-METHOD.md)阐明局部冲突如何排除过少的时段，以及何时只能留下未决判断。

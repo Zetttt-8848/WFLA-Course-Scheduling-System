@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 登记冲突时段下界算法冻结，未完成
+
+上批远端已核 `09b101471273e46a2d35196ade8e0883c4fce40f`。保留 [Cornell 原协议](university/ithaca/fractional.json)。本次只冻结算法及测试，尚未计入新观测，进度表仍为 85,399 行。主协议下 902 项真实全校验收仍缺必要数据。
+
+- 两个独立的带权无冲突集合算法已对照全部五节点小图、两组权重和四种搜索预算。嵌入五环、整数边界、破坏证据和中断试验均通过。命令 `python -m pytest -q university/ithaca/test_weights.py university/ithaca/test_weight_study.py`。
+- [方法与复现](university/ithaca/WEIGHT-METHOD.md)。下一条命令 `python -m university.ithaca.weight_study run --out output/dec29/weights`。如有中断保留已开始记录。研究仅给历史登记抽象时段下界。
+
 ## 2026-12-29 · 41 个案例缺课诊断和 BU 培养路径学分对账，未完成
 
 远端已核 `229d8ae9651bbfcd14aafbc8c994a8977a6e6f4e`。本次增加 41 条合成上界和 1 条公开课程资料，进度表 85,399 行。真实全校 902 项均未获得完整输入。
