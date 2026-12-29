@@ -438,3 +438,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 看得见每门课的请求总数，能否确认有多少人选齐了课
 
 [UC Irvine 四个时间点](provenance/request_supply/IRVINE.md)对照原始列和跨列组。[20 人反例](provenance/request_supply/COUNTEREXAMPLE.md)显示，同样的公开计数可以同时兼容过线与未过线的两种原始需求。
+
+### 历史登记完整图的上界
+
+[同一批人员逐项复算](ithaca/CLUSTERS.md)保留每档时段数的获益与损失。联合档找到 28 时段完整分隔方案，本科编码档找到 20 时段方案。各少一个时段的候选都还剩两人冲突，尚无证据说明少一个时段一定不可行。

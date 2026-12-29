@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 重新核验历史登记投影的两个上界，未完成
+
+上批远端已核 `5d4306079e80eba450ac3b94aa8f5b222ae4ea59`。新增 16 条公开数据投影，进度表 85,663 行。真实全校验收 902 项未获必要数据。
+
+- [Cornell 完整图复算](university/ithaca/CLUSTERS.md)。冻结代码 `272751e`，实测提交 `8aec686`，Node 24.19.0。全部 16 个时段数均限时交付，7 个给出无冲突见证。独立冷重放指纹 `8a5bb253afefac29edafcce2b2d7b91c69770bb7d9927a2862163b1333db6f3c`。联合档 24–28，本科编码档 16–20，仍含未决区间，不能用于正式成功率。复核 `python -m university.ithaca.cluster_results` 和 `python -m university.ithaca.cluster_study replay`。
+- 两次 Ubuntu 全集运行在同一个进程峰值断言失败。改用小型解释器单独启动该有限用例，保留同样双进程内存和时间上限，新增超限反例。两套局部测试共 17 项通过。下一步核实双方远端 CI、招生展示和 UCI 学期来源边界。
+
 ## 2026-12-29 · 选课请求的计数口径和临界反例，未完成
 
 上批已核 `8aec6868f1b36247deb4cff0190c7ff3af4a41b8`。新增四份 UCI 真实局部统计及两份独立合成反例，账本 85,647 行。902 项真实全校验收仍无合格样本。

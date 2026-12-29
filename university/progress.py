@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .ithaca import cluster_results
 from .provenance.request_supply import irvine as request_irvine, counterexample as request_example
 from .coordination import calendar_comfort_progress
 from .coordination import protected_clocks_progress
@@ -583,7 +584,8 @@ def records():
                    conditional_groups_progress, nd_moreau,
                    protected_clocks_progress,
                    calendar_comfort_progress,
-                   request_irvine, request_example):
+                   request_irvine, request_example,
+                   cluster_results):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

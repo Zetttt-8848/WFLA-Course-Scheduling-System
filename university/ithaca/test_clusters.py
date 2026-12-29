@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 import shutil
 import subprocess
+import sys
 from time import monotonic_ns
 
 import pytest
@@ -39,6 +40,18 @@ def test_all_small_edges_and_repeated_memberships():
 
 
 def test_paired_clear_assignment_can_be_balanced_with_no_spurious_losses():
+    # This test measures two process high-water marks. On Linux, exec can
+    # inherit the resident size at fork from an unrelated earlier test.
+    # Launch from a small interpreter. Keep both budgets and all checks.
+    launcher = ("import subprocess,sys; "
+                "subprocess.run([sys.executable, '-m', 'university.ithaca.test_clusters'], "
+                "check=True, timeout=210)")
+    subprocess.run([sys.executable, "-I", "-S", "-c", launcher], cwd=HERE.parents[1],
+                   check=True, timeout=225,
+                   creationflags=subprocess.CREATE_NO_WINDOW if os.name=="nt" else 0)
+
+
+def _balanced_case():
     rows = [(0,1),(1,2),(2,3),(3,4),(3,0),(4,)] + [(4,)]*4
     g, ref = graph(rows)
     k = 3
@@ -46,7 +59,8 @@ def test_paired_clear_assignment_can_be_balanced_with_no_spurious_losses():
     assert study.saturation(g,k)==study.coloring.unrestricted(g,"saturation")
     row = projection.timed(study,g,ref,(0,1),case)
     projection.status(row,case,study)
-    assert row["in_time"] and row["error"] is None
+    assert row["in_time"] and row["error"] is None, {
+        key:row.get(key) for key in ("elapsed_ns","peak_mib","parent_mib","error")}
     result=row["result"]
     assert result["status"]=="clear" and not result["final"]["edges"]
     assert result["trace"]["core"]==0 and result["balance"]
@@ -56,6 +70,13 @@ def test_paired_clear_assignment_can_be_balanced_with_no_spurious_losses():
     corrupt["receipt"]=fingerprint(corrupt["result"])
     with pytest.raises(ValueError):
         projection.status(corrupt,case,study)
+    over=deepcopy(row)
+    over["parent_mib"]=projection.MEMORY+1
+    over["peak_mib"]=over["parent_mib"]+result["worker_mib"]
+    with pytest.raises(ValueError):
+        projection.status(over,case,study)
+    over["in_time"]=False
+    projection.status(over,case,study)
 
 
 def test_infeasible_complete_graph_and_cutoff_repeat(monkeypatch):
@@ -86,3 +107,7 @@ def test_worker_cannot_forge_zero_or_drop_a_class(monkeypatch):
     assert all(failed[k] is None for k in projection.UNSCORED)
     with pytest.raises(ValueError):
         audit(ref,(1,0,True),2)
+
+
+if __name__=="__main__":
+    _balanced_case()
