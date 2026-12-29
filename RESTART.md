@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Berkeley 教师转场与学生资格保留，未完成
+
+上批远端已核 `3c2db26d6e62512cd05f615992a55fb7196ded09`。实验冻结 `75a82b7004193de34c2f659c4c353c2c3d1e7fdf`，结果摘要 `11b766e4bdf73d74c7c95384cce26060005d09ce7e231c10fc1ad41c1a88720e`。进度表 88,841 行，新增 1,026 条 public_simulation，真实 902 条验收仍空。
+
+- [复核结果](university/berkeley/transfer_followup/)中 378 项教室重叠、162 项教师转场冲突、296 项既有受益人缺位、54 项外部资格未知、136 项条件性保留。54 份父安排中 38 份至少有一种保留方案。16 份没有，含对每名联选者至少新增 13 次长课紧邻的反例。30 项整组互换均不能保留全部旧受益人。既有 24 个被否决案例均留档。
+- `python -m university.berkeley.transfer_followup verify` 和 `python -m university.berkeley.transfer_followup.obstruction` 已重放，21 项测试通过。所有原人保留方案仍有师生负担恶化。继续核实 375 跨楼与资格，真实同一教师及授权仍待核对。
+
 ## 2026-12-29 · 主修准入门槛与校外对照，未完成
 
 上批远端已核 `a95494e28cecece42dd142991ad2518be2d286bf`。进度表共 87,815 行。新增 41 条真实局部参考，902 项整校常态与应急仍缺逐人数据。

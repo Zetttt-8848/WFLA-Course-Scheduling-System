@@ -518,3 +518,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 转专业的资格会怎样改变可选课程
 
 [39 校历史领域对照以及 BC 和 BU 两份转学院规则](provenance/empirical_requests/ELIGIBILITY.md)分别登记绩点、申请、双重门槛和直录路径。历史政策只说明可能需要核实的资格。[Purdue 的校外计数核查](provenance/empirical_requests/EXTERNAL.md)将首年群体、首六志愿与附录课程计数分开。
+
+### 为什么每个人都找到一个可选班仍会缺三十个位置
+
+[Berkeley 转场实验](berkeley/transfer_followup/)从原 54 份情景出发。以第 53 项为例，360 名学生都能单独找到可选讨论班，合起来却只能使用 11 班共 330 席。另一些安排能保留所有原受益人，但有人更晚下课，教师多出 13 次长空档。
