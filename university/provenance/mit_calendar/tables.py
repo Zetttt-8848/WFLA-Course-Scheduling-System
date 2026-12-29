@@ -26,9 +26,16 @@ def render(inputs):
            "2019 年秋季的 4,530 名本科生已含 14 名未列年级的特殊本科生。第二专业的 290 条登记不能再加到人数中。"
            "一篇日历规划研究的 96% 是特定模型中在校满足的学生与课程需求人次占比。"
            "公开证据不足以判断有多少名学生同时获得全部所需课程和组件。全校 N、K、硬违规数和验收状态均留空。", "",
+           "[Download the ten-year Excel comparison](mit.xlsx?raw=1) · "
            "[Detailed observations](observed.json) · [Faculty by school and role](staff.json) · "
            "[Source notes and calendar table](sources.json) · [Counting checks](review.py) · "
            "[Field guide and reproduction](METHOD.md)", "",
+           "## Read the workbook", "",
+           "The nine sheets combine 2017–2026 enrollment and 2017–2025 faculty data. "
+           "Filter Programs by year, school, code and primary or secondary role. Use the blue keys to "
+           "open the source tables. The 908 program records retain 85 verified cross-school copies "
+           "in separate columns. Major counts gives 554 code-level comparisons. Composition preserves "
+           "the unresolved difference between two sources. Calendar uses a different unit of analysis.", "",
            "## Reconcile enrollment before using it", "",
            f'The [Registrar’s annual series]({SETTINGS["all"]}) provides the three campus totals. '
            "Each annual link below leads to a separate official table. The first five columns after "

@@ -394,3 +394,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 没有既有排班提示时，谁能拿到整份课表
 
 [41 套校历合成回归](coordination/CALENDAR-ROUTING.md)逐校列出实际获配者、换人情况与未达标群体。Illinois 案例中，128 人单独安排均可行，联合安排后只有 72 人完整获配。[五校研讨课资料](provenance/seminar_demand/)解释如何区分第一志愿、多人多次申请和实际拒绝。
+
+### 同样的获配人数可能对应不同的人和安排
+
+[MIT 十年统计与来源索引](provenance/mit_calendar/)可逐行检查 908 个专业登记汇总、554 个独立代码核对项及 9 个年度的师资分类。[60 组方案变动对照](coordination/PHYSICAL-CHANGES.md)分别计算时刻、教师、教室、班级和同学的变化，17 组缺少可比较的完整方案，保留为空。

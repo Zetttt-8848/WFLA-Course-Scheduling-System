@@ -1,6 +1,15 @@
 # 大学排课研究恢复记录 · 未完成
 
-截至 2026-12-27。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。原始资料、临时文件、校内数据、生成的工作簿和个人环境不随代码分发。
+截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
+
+## 2026-12-29 · 恢复提交 MIT 十年统计表与合成课表变动核对，未完成
+
+12 月 27 日的实验与原始时间戳保留。12 月 29 日确认原开发分支和本机尚未分叉，前次提交两端 CI 通过。冻结[群体与部分选课条件分析](university/coordination/conditional-groups-protocol.json)。原草案时间是本机编写时刻，正式冻结以本次远端提交为准。原始合成 72/128 基线不得替换。
+
+远端已核 `8a98f549b8367c1ba6378d976ce41a98e34969f2`。新增 60 项合成成对比较，进度表 85,357 行。MIT 工作簿复用既有年度观测，未重复增加分母。41 所真实全校的验收值仍无法确定。
+
+- [MIT 表格](university/provenance/mit_calendar/mit.xlsx?raw=1) 9 张表、13,387 个非空单元格、136 个公式、1,583 个链接对应 44 个来源。独立核验 `python -m university.provenance.mit_calendar.release --out output/mit-verified.xlsx`。8 次可逆修改复算通过，单独导出并复核副本和原件 SHA-256 均为 `40cad2535ce51f47507dc571a08d23a7f4c968e0cb8be16325fc3d9fc754edd7`。辅助预览在 Windows 写出图像后退出异常，10 年数据的正式生成路径已移除此依赖，9 张表逐页复查。相关工作簿和对照测试合计 19 项通过。
+- [排课变化](university/coordination/PHYSICAL-CHANGES.md) 60 对预登记对照中 43 对双方均有校验通过的课表，剩余 17 对无法计算变动，不计为 0。50,000 人对照中，按授课组、时刻、教室等物理变化去重后 3,025 班有变化。属于开学前的合成候选，不据此授权改动已公布方案。复核 `python -m university.coordination.physical_changes_study verify`。
 
 ## 2026-12-27 · 41 套校历无提示重排、5 校研讨课志愿证据，未完成
 
