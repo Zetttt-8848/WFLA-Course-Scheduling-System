@@ -510,3 +510,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 候补和被拒的人有多少重叠
 
 [UC Berkeley 历史数学课与 UCLA 毕业生问卷](provenance/empirical_requests/ACCESS.md)列出可复算的上下界。2013 年四个数学班的候补合计 136，拒绝记录合计 113。仅凭各栏合计无法确认哪些人后来选上了替代课。UCLA 的毕业生调查单独以对应问题的有效回答为分母。
+
+### 增加考试和活动核查后，谁还能保留原课表
+
+[奥斯汀恢复实验](longhorn/neuro_follow/events/RESULTS.md)保留原 216 组模拟需求。根据后续活动、考试和上课日期资料重新筛选，受影响的 3,416 个获配人次中，652 个在全部个人负荷保护下获救。独立计算的恢复上界也为 652。原未受损者无人失去课程，另有 1,400 个历史空缺首次补齐。

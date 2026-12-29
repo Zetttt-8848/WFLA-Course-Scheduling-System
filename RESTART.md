@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Austin 恢复上界与首次补排，未完成
+
+上批远端已核 `582ad46bdcf397bd478f2e13b896ee5a9fc14d6d`。进度表 87,774 行。新增 864 条公开课表模拟，真实 902 个验收仍未核实。实验冻结 `2cb924c84b1bc4ac90de5ccc0cb4eb959e460833`，结果摘要 `56226d74e1670d31e5afba8b62394e9b2efe6bb4344a623c9a2d9f3cb33b5b97`。
+
+- [明细](university/longhorn/neuro_follow/events/RESULTS.md)中四阶段分别保留 12,960 个模拟位置。原 4,248 个完整获配人次中 3,416 个受筛查影响，只换 UGS 恢复 0 个，六组重选恢复 652 个，达到个人负荷保护与共享池的条件上界。832 个未受损者均原位。2,764 个未恢复中 2,662 个没有受保护的时段组合，102 个受共享名额所限。另有历史未完成者 1,400 人次首次获配。最终仅 4/216 个条件达模拟目标。
+- `python -m university.longhorn.neuro_follow.events check`、报告、18 项测试与设置三来源后的 `python -m university.longhorn.neuro_follow.events verify` 均通过。独立重读 24 组成对时钟。不得将活动票额未知或 11,422 项期末缺时刻判为许可。继续追查剩余 140 个算术上界差额。
+
 ## 2026-12-29 · UC 候补、拒绝与通识课体验，未完成
 
 上批远端已核 `75a82b7004193de34c2f659c4c353c2c3d1e7fdf`。新增 Berkeley 两个春季与 UCLA 一次毕业生问卷，共 3 条真实局部参考。进度表 86,910 条，902 项真实验收未核实。
