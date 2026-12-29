@@ -1,0 +1,51 @@
+{
+  "schema": "historical-bid-and-queue-v1",
+  "checked": "2026-12-29",
+  "evidence_type": "real_partial",
+  "status": "reference_only",
+  "chicago": {
+    "school_id": "uchicago.edu",
+    "early": "https://chicagomaroon.com/6893/news/registration/",
+    "later": "https://chicagomaroon.com/24412/news/pre-registration-uncovered-university-registrar-el/",
+    "continuing": "https://college.uchicago.edu/advising/registration-procedures",
+    "revisions": "https://college.uchicago.edu/advising/my-planner-resources-faq",
+    "early_published": "2010-09-17",
+    "later_published": "2017-04-20",
+    "approximate_scale": {
+      "undergraduates": 5000,
+      "bids": 20000,
+      "sections": 2000
+    },
+    "historical_max_bids": 6,
+    "alternate_sections_per_bid": 2,
+    "bid_week": 8,
+    "limit_revision_week": 9,
+    "run_hours_approx": 8,
+    "reported_runs_up_to": 3,
+    "current_rank_limit": 10
+  },
+  "dartmouth": {
+    "school_id": "dartmouth.edu",
+    "news": "https://www.thedartmouth.com/article/2005/01/majors-in-high-demand-face-teacher-shortages",
+    "published": "2005-01-14",
+    "fall_only": "https://www.dartmouth.edu/oir/pdfs/FB_ENROLL_UG_0506.pdf",
+    "govt5": {
+      "early_queue_strictly_above": 30,
+      "later_queue": 5,
+      "reported_enrolled": 104
+    },
+    "econ1": [
+      223,
+      5
+    ],
+    "econ21": [
+      75,
+      2
+    ],
+    "course_load_whole_percent": {
+      "2": 7,
+      "3": 85,
+      "4": 8
+    }
+  }
+}

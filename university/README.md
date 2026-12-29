@@ -542,3 +542,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 允许原有学生一起换班的限制
 
 [奥斯汀后续比较](longhorn/neuro_follow/mobility/README.md)在整套模拟里保留每位已排学生此前获得的课与八项个人负担上限。新安排必须同时通过班号、教室占用与日期核查，才能计为新增获配。
+
+### 申请人数、志愿和候补变动
+
+[Princeton 和 Stanford](provenance/empirical_requests/SEMINARS.md)的分母核对展示了跨学期重复计数和年级错配的影响。[Chicago 和 Dartmouth](provenance/empirical_requests/ROUNDS.md)的历史记录区分同一志愿的备选班号、排位优先顺序和等候名单的净变化。

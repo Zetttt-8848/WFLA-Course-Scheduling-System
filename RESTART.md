@@ -2,6 +2,14 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 四校的申请、排位与候补，未完成
+
+上批远端已核 `9e4cdd371f7070d099c5eeba0d1ead3aa57ab612`。进度表 89,284 行，本批只增 7 条真实局部参考记录。902 个真实常态及应急单元仍无完整分母。
+
+- [Princeton 和 Stanford](university/provenance/empirical_requests/SEMINARS.md)分别核对跨学期去重和年级口径。若 Princeton 的超过 1,200 名申请者逐年去重且范围对应，827 个参课人次最多覆盖 827 人，至少 374 人未体现在参与数里。若可按学期重复计数，保守下界降为 0。Stanford 的 1,176/1,762 能复原 67%，551/1,704 算不出报道的 23%。
+- [Chicago 和 Dartmouth](university/provenance/empirical_requests/ROUNDS.md)保留校报时间、约数和限制。两种历史志愿解释在 276 个构造排序对中有 90 对相反。Government 5 候补净减至少 26 人，转正人数未知。
+- 前批第 179 次工作流另有 Penn 检查出现同类导入错误，第 180 次修复已覆盖。只装开发依赖时 `python -m pytest -q university/provenance/empirical_requests` 79 项通过。另核对 Stanford 原表和 `python -S -m university.provenance.empirical_requests.round_check --fetch` 的 5 份网页。后续检索同学期、同范围的请求和处理结果。
+
 ## 2026-12-29 · Austin 全员保护换班预注册，未完成
 
 上批远端已核 `5a20fa5b036be1dd98dabff8fb833d85e1803f4b`。进度表保持 89,277 行，902 个正式单元未验证。本次仅冻结方法。上层数据摘要 `e07b49a7ad6b6d51893a520e0192245e330e6f60eea82404409bcdbf6194520a`。
