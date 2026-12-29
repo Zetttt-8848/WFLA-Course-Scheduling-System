@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 公开英文分组与负荷交互页，未完成
+
+上批已核 `6194e9c8336ba20470869d8927fa84025fe0889a`。本次为既有三套研究的只读视图，不新增求解记录，进度表 85,663 行。902 项真实验收指标仍空缺。
+
+- [招生图文入口](showcase/rights/README.md)及[单文件交互页](showcase/rights/index.html)展示 41 组校历、294 个参考或候选条目、943 个分组、820 个独立目标和受保护个人的得失。通过 `python -m university.coordination.rights_ui --check` 和 `python -m pytest -q university/coordination/rights_ui`，共 16 项测试。Chrome 复验 1,108 个选项、69 个布局与 320/1280 宽正反向键盘焦点，未产生网络请求或页面错误。没有用实体手机或读屏软件验证。
+- [离线复核方法](university/coordination/rights_ui/README.md)。下一步对比更新后目录快照及盲测分支证据，继续复核 UCI 与突发重排。
+
 ## 2026-12-29 · 重新核验历史登记投影的两个上界，未完成
 
 上批远端已核 `5d4306079e80eba450ac3b94aa8f5b222ae4ea59`。新增 16 条公开数据投影，进度表 85,663 行。真实全校验收 902 项未获必要数据。

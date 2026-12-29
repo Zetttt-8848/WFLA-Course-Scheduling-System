@@ -1,6 +1,6 @@
 # WFLA Course Scheduling System
 
-**[A canceled class](showcase/README.md)** · **[A building closes](showcase/illinois.md)** · **[Who gets a clear schedule?](showcase/ithaca.md)** · [Compare 41 universities](showcase/schools.md) · [Browse 202 sources](university/provenance/ATLAS.md)
+**[Who keeps a full schedule?](showcase/rights/)** · [A canceled class](showcase/README.md) · [A building closes](showcase/illinois.md) · [Class conflicts](showcase/ithaca.md) · [Compare 41 universities](showcase/schools.md) · [Source atlas](university/provenance/ATLAS.md)
 
 When a discussion section closes, who can keep their courses? This project schedules classes, allocates shared places, and checks each student’s assignments again after a disruption.
 
@@ -12,6 +12,16 @@ The example uses public UC Berkeley class times and synthetic students. **Under 
 - [Check the data sources](university/provenance/SCHOOL_INDEX.md) · [See how the threshold is tested](university/campus/PROTOCOL.md) · [Reproduce the analysis](university/showcase/README.md)
 - [Run the scheduling workbench](university/web/README.md) to import de-identified requests locally, generate assignments and audit the exported timetable.
 - [Download the seven-sheet campus workbook](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-sources.xlsx) for institutional headcounts, resource coverage and missing inputs.
+
+## Who keeps a full schedule?
+
+Two plans each give 72 of 128 simulated students a full schedule. One major goes from 2 complete schedules to 34. **32 students gain a full schedule and 32 lose one.** With only 72 places in a shared requirement, neither plan can reach the target of 122. Keep every existing enrollment and 12 people can still gain one more course. All 12 also see a heavier day.
+
+[![Two grids compare the same 128 simulated students. Matched squares show who gained or lost a complete schedule.](showcase/rights/comparison.png)](showcase/rights/)
+
+[Read the illustrated case](showcase/rights/) · [Download the interactive comparison](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/rights/index.html) · [Audit the individual protections](university/coordination/CALENDAR-COMFORT-VETOES.md)
+
+The explorer uses 41 university calendars with synthetic requests and resources. It runs offline. All 902 real university and scenario tests still lack the full inputs needed for a decision. [See the evidence standard](university/confirmation/README.md) and [why class totals cannot settle the question](university/provenance/request_supply/COUNTEREXAMPLE.md).
 
 ## What if a whole building closes?
 
@@ -29,9 +39,13 @@ Start with the same 118,314 historical registrations from Cornell. Assign the cl
 
 [Read the Cornell case](showcase/ithaca.md) · [Download the offline comparison](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/ithaca.html) · [Download the source atlas](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx)
 
+In a follow-up, the search found a clash-free assignment in 28 slots for both enrollment levels and 20 slots for the undergraduate code. The two groups have different membership. [Check the 16 complete comparisons](university/ithaca/CLUSTERS.md) and the [integer lower bounds](university/ithaca/WEIGHTS.md).
+
 ## Can it build a new timetable?
 
 With **50,000 synthetic students**, the first attempt without a prior timetable ran out of time. A second method split the placement step into 125 groups, then checked every assignment against shared resources. All 50,000 students received complete schedules with 150,000 first choices and zero hard violations. The solve took 34.29 seconds. The first checked delivery took 65.20 seconds. [See all four sizes and the original timeout](university/coordination/CONNECTED-OFFERINGS.md).
+
+Changing 119 meeting times in the second plan reduced gaps or early starts for 7,400 students and 29 instructors without taking away a course. The busiest-day load at the 95th percentile stayed the same for both groups. [Inspect the paired results](university/coordination/PROTECTED-CLOCKS.md).
 
 The same scale exposes a weakness. When two instructors and their rooms become unavailable, 49,850 of 50,000 retain or recover complete schedules, yet only 150 of 300 directly affected students recover. [Check the staffing limit](university/coordination/DUTIES.md) · [See what changes with timing permissions](university/windows/RESULTS.md) · [Verify a local input](university/coordination/LOCAL-REVIEW.md).
 

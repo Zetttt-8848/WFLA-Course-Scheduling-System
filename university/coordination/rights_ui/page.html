@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<meta name="theme-color" content="#143e42">
+<title>Who keeps a full schedule? · WFLA Course Scheduling</title>
+<meta name="description" content="A synthetic study of complete schedules, protected enrollment and personal workload across university calendars.">
+<link rel="icon" type="image/svg+xml" href="@@MARK@@">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to the comparison</a>
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" class="wordmark"><img width="34" height="34" src="@@MARK@@" alt=""><span><strong>WFLA</strong> Course Scheduling</span></a>
+    <nav aria-label="Study sections">
+      <a href="#groups">Groups</a>
+      <a href="#rights">Course choices</a>
+      <a href="#work">Workload</a>
+      <a href="#source">Evidence</a>
+    </nav>
+    <a class="outside" href="@@URL@@/showcase/rights/README.md">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+<noscript><p class="wrap">JavaScript is required for this comparison. The <a href="@@URL@@/showcase/rights/README.md">illustrated article on GitHub</a> also works without it.</p></noscript>
+<section id="compare" class="wrap hero" aria-labelledby="title">
+  <div class="left">
+    <p class="tag">Fall 2026 <span>Synthetic study</span></p>
+    <h1 id="title">Who keeps a<br><em>full schedule?</em></h1>
+    <p class="lede" id="lead"></p>
+    <div class="choice">
+      <div class="line"><label for="school">Calendar profile</label><button type="button" id="reset">Reset example</button></div>
+      <select id="school" aria-describedby="context"></select>
+      <p class="muted fullChoice" id="schoolFull"></p>
+      <div class="line"><label for="plan">Compare with the reference</label></div>
+      <select id="plan" aria-describedby="planInfo"></select>
+      <p class="muted fullChoice" id="planFull"></p>
+      <p id="planInfo" class="muted"></p>
+    </div>
+  </div>
+  <figure class="flow" aria-labelledby="comparisonTitle">
+    <div class="line"><h2 id="comparisonTitle">Complete schedules</h2>
+      <label class="check"><input type="checkbox" id="highlight"> Highlight changes</label>
+    </div>
+    <div class="ends">
+      <div>Reference<strong id="before"></strong></div>
+      <div id="target" class="target"></div>
+      <div>Comparison<strong id="after"></strong></div>
+    </div>
+    <canvas id="chart" width="1060" height="260" role="img" aria-label="Student completion in two plans" aria-describedby="chartHelp"></canvas>
+    <div class="keys" id="counts">
+      <div class="kept"><i></i>Both<b id="both"></b></div>
+      <div><i class="no"></i>Lost<b id="lost"></b></div>
+      <div><i class="yes"></i>Gained<b id="gained"></b></div>
+      <div class="neither"><i></i>Neither<b id="neither"></b></div>
+    </div>
+    <figcaption id="takeaway" role="status" aria-atomic="true"></figcaption>
+    <p class="muted" id="chartHelp">One mark per student. Filled marks mean a full schedule. Squares show students who switch status. Positions match only within this comparison.</p>
+  </figure>
+</section>
+<div class="notice">
+  <div class="wrap">
+    <strong id="context"></strong><span>Simulated enrollment · Campus-wide results unverified</span><a href="#compare">Change plan</a>
+  </div>
+</div>
+<section class="wrap split" id="groups" aria-labelledby="groupHeading">
+  <div>
+    <p class="kicker">01 / Group outcomes</p>
+    <h2 id="groupHeading">How far can one group get?</h2>
+    <p id="ceiling"></p>
+    <p class="muted" id="why"></p>
+    <fieldset>
+      <legend>What must the next plan preserve?</legend>
+      <div class="toggle" id="protect">
+        <button data-mode="total" aria-pressed="true">The total</button>
+        <button data-mode="people" aria-pressed="false">Full schedules</button>
+        <button data-mode="others" aria-pressed="false">Other groups</button>
+      </div>
+    </fieldset>
+    <p id="scope" class="muted"></p>
+    <p class="quote" id="maximum" role="status" aria-atomic="true"></p>
+    <p id="explain"></p>
+    <a class="action" id="tryGroup" href="#compare">Compare that plan</a>
+  </div>
+  <div class="list">
+    <div class="line"><h3>Full schedules by group</h3>
+      <label class="filter"><span class="sr">Group by</span>
+        <select id="axis" aria-controls="groupRows">
+          <option value="major">Major</option><option value="major_year">Major and year</option>
+          <option value="year">Year</option><option value="campus">Campus</option><option value="discipline">Discipline</option>
+        </select>
+      </label>
+    </div>
+    <p class="muted caption">Select a group to see its best verified result. The two middle counts compare the reference with the selected plan.</p>
+    <div class="readout"><span>Group</span><span>Ref. → plan</span><span>Best / size</span></div>
+    <div id="groupRows"></div>
+    <p id="selectedGroup" class="muted"></p>
+    <a class="action fromList" href="#compare" id="tryFromList">Compare the best plan</a>
+    <p id="groupNote" class="muted"></p>
+    <p class="muted">“Best” applies the selected protection. The comparison may use different rules. Some groups overlap. Their maxima cannot be added together.</p>
+  </div>
+</section>
+<section id="rights" aria-labelledby="rightsHeading">
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="kicker">02 / Partial schedules</p><h2 id="rightsHeading">Can we add a course?</h2></div>
+      <p>Keep class times, rooms, instructors and every full schedule fixed. Change only what students with partial schedules can take.</p>
+    </div>
+    <div class="panel rules">
+      <div>
+        <fieldset>
+          <legend>For students missing a requirement</legend>
+          <div class="toggle" id="switch">
+            <button aria-pressed="true" data-rule="P">Add only</button>
+            <button aria-pressed="false" data-rule="Q">Allow swaps</button>
+          </div>
+        </fieldset>
+        <label class="check guard"><input id="guard" type="checkbox"> Protect individual workloads</label>
+        <p id="ruleHelp" class="muted"></p>
+        <p class="quote" id="partial" role="status" aria-atomic="true"></p>
+        <p id="consequence"></p>
+        <a id="tryFixed" class="action" href="#work">See this plan’s workload</a>
+      </div>
+      <div class="objectives">
+        <h3>Choose one objective</h3>
+        <table>
+          <caption>Each maximum is tested separately. The selected row determines which timetable is compared.</caption>
+          <thead><tr><th scope="col">Maximize</th><th scope="col">Reference</th><th scope="col">Maximum</th></tr></thead>
+          <tbody id="fixedRows"></tbody>
+        </table>
+        <p class="muted">A request can include several components, such as a lecture and a lab. More requests can fit without completing anyone’s schedule.</p>
+      </div>
+    </div>
+    <p class="note">These are alternatives before publication. No experiment authorizes removing an issued enrollment.</p>
+  </div>
+</section>
+<section id="work" class="wrap" aria-labelledby="workHeading">
+  <div class="intro">
+    <div><p class="kicker">03 / Personal impact</p><h2 id="workHeading">Where does the load shift?</h2></div>
+    <div class="choosePlan"><label for="impactPlan">Compare to the same reference</label><select id="impactPlan"></select></div>
+  </div>
+  <p class="muted" id="direction"></p>
+  <div id="peopleRows"></div>
+  <p class="quote" id="workNote" role="status" aria-atomic="true"></p>
+  <p id="trade"></p>
+  <p class="muted" id="definition">A peak is a person’s busiest day, measured in contact minutes weighted by simulated class intensity. P95 is the 95th percentile of those individual peaks. Both roles include everyone on the original roster, even those without scheduled meetings.</p>
+  <details id="moreWork">
+    <summary>Compare the distributions and paired changes</summary>
+    <p>Term totals refer to the same people in both plans. A change can reflect a lost class. A lighter load alone does not establish an improvement.</p>
+    <div id="distribution" class="breakdown"></div>
+    <div id="measures" class="breakdown"></div>
+    <p class="muted">Mean peaks are rounded to two decimal places for display. Underlying values are available in the export.</p>
+  </details>
+</section>
+<section class="wrap split controls" id="methods" aria-labelledby="methodHeading">
+  <div>
+    <p class="kicker">04 / Same requests and resources</p>
+    <h2 id="methodHeading">Seven ways to assign classes</h2>
+    <p>The reference solver starts without schedule hints. Each alternative uses the same students and options. Select a method to update the comparison.</p>
+    <p class="quote" id="controlNote"></p>
+    <p class="muted" id="refNote"></p>
+    <div id="academic"></div>
+    <p class="muted" id="auditStatus"></p>
+    <a href="#compare" class="action">Return to the student grids</a>
+  </div>
+  <div>
+    <h3 id="calendarName"></h3>
+    <p id="calendarDates" class="muted"></p>
+    <p class="muted" id="resourceNote"></p>
+    <table>
+      <caption>Gains and losses count students changing completion status relative to the reference.</caption>
+      <thead><tr><th scope="col">Plan</th><th scope="col">Full</th><th scope="col">Gained</th><th scope="col">Lost</th></tr></thead>
+      <tbody id="methodRows"></tbody>
+    </table>
+    <p class="muted">Balance ratios give student and instructor weights, in that order. “Published” is a simulated starting grid.</p>
+  </div>
+</section>
+<section class="wrap split evidence" id="source" aria-labelledby="sourceHeading">
+  <div>
+    <p class="kicker">05 / Evidence</p>
+    <h2 id="sourceHeading">What is still unknown?</h2>
+    <p id="scopeCount"></p>
+    <p>The public calendars inform dates and time patterns. Students, requests, classes, permissions, seats, staff, travel and workload are synthetic. The major names are illustrative labels.</p>
+    <p class="muted">Real acceptance requires all undergraduate requests, eligibility, resource commitments and an independent audit. No campus-wide rate is available here.</p>
+  </div>
+  <div class="sources">
+    <button id="save">Save this comparison <span>JSON</span></button>
+    <p id="saved" role="status"></p>
+    <a href="@@URL@@/university/coordination/CONDITIONAL-GROUPS.md">Group limits and enrollment protections</a>
+    <a href="@@URL@@/university/coordination/CALENDAR-DIAGNOSIS.md">How the capacity bound works</a>
+    <a href="@@URL@@/university/coordination/CALENDAR-ROUTING.md">The calendar experiments</a>
+    <a href="@@URL@@/university/campus/PROTOCOL.md">The campus-wide acceptance test</a>
+    <a href="@@URL@@/university/coordination/rights_ui/README.md">Rebuild this page</a>
+    <p class="muted">The comparison works offline. Opening a reference takes you to GitHub. The saved file contains aggregate results only.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top">Back to the comparison</a><a href="@@URL@@/showcase/README.md">All case studies</a></div></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+@@JS@@
+</script>
+</body>
+</html>

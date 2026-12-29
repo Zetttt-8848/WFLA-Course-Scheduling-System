@@ -442,3 +442,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 历史登记完整图的上界
 
 [同一批人员逐项复算](ithaca/CLUSTERS.md)保留每档时段数的获益与损失。联合档找到 28 时段完整分隔方案，本科编码档找到 20 时段方案。各少一个时段的候选都还剩两人冲突，尚无证据说明少一个时段一定不可行。
+
+### 录取评阅者可以怎样检查一个算例
+
+[打开图文案例](../showcase/rights/)或下载[离线交互页](../showcase/rights/index.html)选择校历、分组和保护条件。两份方案都让 72 人选齐课，其中 32 人失去原有完整分配，另有 32 人取得完整分配。样本全部为合成数据。
