@@ -522,3 +522,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 为什么每个人都找到一个可选班仍会缺三十个位置
 
 [Berkeley 转场实验](berkeley/transfer_followup/)从原 54 份情景出发。以第 53 项为例，360 名学生都能单独找到可选讨论班，合起来却只能使用 11 班共 330 席。另一些安排能保留所有原受益人，但有人更晚下课，教师多出 13 次长空档。
+
+### 剩余名额是否真的可用
+
+[奥斯汀余位实验预注册](longhorn/neuro_follow/residual/)核对 140 个尚无排法的理论位置，分别检验固定全部课表和保护每个人负荷的换班。每个新排法都要通过具体课时、教室和共享席位复核。

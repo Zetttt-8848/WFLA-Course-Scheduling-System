@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Austin 余位实验冻结，未完成
+
+上批远端已核 `45c5d2d778a7be4f95c96da9302da92efb67a6ec`。新登记 [v1d](university/longhorn/neuro_follow/residual/) 摘要 `fb7f47ba034f6b3f9869b57881bc369bf2dff722f5145e6b561050dca1a8da2e`。只提交事前方案及程序，沿用 88,841 条进度，真实 902 项仍未验证。
+
+- 216 个条件均原样保留。已恢复与未受损的 1,484 个模拟人次不得移动。上次首次获配的 1,400 人次在锁定组不动，在个人保护组八项负担逐项不劣才可改，任何已获服务者不得掉课。
+- `python -m pytest -q university/longhorn/neuro_follow/residual` 28 项通过，3 条 SWIG 弃用提示。设置之前的三份本机投影，按说明运行 `python -m university.longhorn.neuro_follow.residual run --folder output/local-texas/residual-checkpoints --revision <本次完整提交>`。每个条件 60 秒，两组共用一次计时，超时保留。
+
 ## 2026-12-29 · Berkeley 教师转场与学生资格保留，未完成
 
 上批远端已核 `3c2db26d6e62512cd05f615992a55fb7196ded09`。实验冻结 `75a82b7004193de34c2f659c4c353c2c3d1e7fdf`，结果摘要 `11b766e4bdf73d74c7c95384cce26060005d09ce7e231c10fc1ad41c1a88720e`。进度表 88,841 行，新增 1,026 条 public_simulation，真实 902 条验收仍空。
