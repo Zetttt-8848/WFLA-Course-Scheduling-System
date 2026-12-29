@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Dartmouth 选课结果与公开数据集筛选，未完成
+
+上批远端已核 `6c70a687a0130d5b03ab98e840feb01a68f20106`。进度表 85,723 行，Dartmouth 新增一条真实局部参考。跨校检索没有新增验收结果。902 项真实全校指标仍然未知。
+
+- [Dartmouth](university/provenance/request_supply/DARTMOUTH.md) 的零获配人数降幅不能换算成拿齐课程的比例。分别按精确数值和最近百分点重算，有 3 和 20 对可能的整数，均非已知观测。
+- [DataCite 核查](university/provenance/request_supply/DATASETS.md)涉及 18 组、38 页元数据，合计 2,307 条、去重 2,229 个 DOI。人工检查 15 个候选描述，分页总数有变化。未读取所关联的个体数据。已通过 `python -m pytest -q university/provenance/request_supply` 的 36 项测试及 `python -m university.provenance.request_supply.dataset_review --compare tmp/dec29/request_supply/meta2` 的本地重放。下一步在保护个人完整获配的前提下测试零获配与空档指标。
+
 ## 2026-12-29 · 师生和开课数据核对，未完成
 
 上批远端已核 `7f15f58b75b968ba340180bedc8d2070b0d73214`。进度表 85,722 行，新增 18 项真实局部参考。902 项真实全校验收仍为空。未从职称或专业登记推定可用课时或真实需求。

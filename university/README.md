@@ -454,3 +454,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 四所大学的新闻传播学院
 
 [统计与核对过程](census/teaching_load/)和[五张筛选表](census/teaching_load/journalism-teaching.xlsx)分别列专业登记数、职称、课程与班次数。UNC 两列可见人数比公布总数少 21 和 23，均保留原值。职称人数不等于本科授课人数。
+
+### 零获配和完整获配需要同时报告
+
+[Dartmouth 个案](provenance/request_supply/DARTMOUTH.md)与[公开数据集筛选记录](provenance/request_supply/DATASETS.md)区分课程志愿录取、完整课表和校级可行率。公开检索仅找到相关的局部观察，缺少对目标学校和当期全体请求的核验。
