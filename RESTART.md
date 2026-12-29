@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · Berkeley 课程署名交叉核对，未完成
+
+上批远端已核 `c536e272490556967117d56159cfb0beb7151d99`。[补充核查](university/berkeley/transfer_followup/PROFILE_CHECK.md)仅为既有模型的一项佐证，未重复求解或增加情景。进度表保持 88,841 条，902 项真实验收未核实。
+
+- 六份学院单班页与两份课程注册页均以学期、课号、节号、班号、地点和到场状态复核。ECON 375、100A、301、1 的单一课程资料引用与署名一致。140 引用不同，101A 对应栏无卡片。保留共同授课标签的条件假设，不推定实际逐次出勤或真实通勤时间。
+- `python -m university.berkeley.transfer_followup.profile_check --fetch` 本机再查通过，8 项配套测试通过。仅持久化相等与缺失判断。无个人资料页、联系方式或姓名。下一步检查 Austin 余位两种保护的上界与实际可行解。
+
 ## 2026-12-29 · Austin 余位实验冻结，未完成
 
 上批远端已核 `45c5d2d778a7be4f95c96da9302da92efb67a6ec`。新登记 [v1d](university/longhorn/neuro_follow/residual/) 摘要 `fb7f47ba034f6b3f9869b57881bc369bf2dff722f5145e6b561050dca1a8da2e`。只提交事前方案及程序，沿用 88,841 条进度，真实 902 项仍未验证。

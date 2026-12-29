@@ -526,3 +526,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 剩余名额是否真的可用
 
 [奥斯汀余位实验预注册](longhorn/neuro_follow/residual/)核对 140 个尚无排法的理论位置，分别检验固定全部课表和保护每个人负荷的换班。每个新排法都要通过具体课时、教室和共享席位复核。
+
+### 跨楼冲突中的授课标签是否可靠
+
+[六份学院页面和两份注册记录](berkeley/transfer_followup/PROFILE_CHECK.md)能佐证 ECON 375 与 100A 的课程署名一致。两项负对照分别给出不同和缺失的引用。逐次代课记录与实际步行时间仍然未知。
