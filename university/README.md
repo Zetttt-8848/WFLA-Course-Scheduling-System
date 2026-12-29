@@ -434,3 +434,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 平均通勤时间不变时，谁的通勤更久
 
 [逐人对照三份被否决的合成方案](coordination/CALENDAR-COMFORT-VETOES.md)，每份均有 32 人通勤增加、32 人减少。即使总分钟数相同，个人保护仍会生效。[41 种校历和三组权重](coordination/CALENDAR-COMFORT.md)保留了原始未完整获配样本和全部搜索结果。
+
+### 看得见每门课的请求总数，能否确认有多少人选齐了课
+
+[UC Irvine 四个时间点](provenance/request_supply/IRVINE.md)对照原始列和跨列组。[20 人反例](provenance/request_supply/COUNTEREXAMPLE.md)显示，同样的公开计数可以同时兼容过线与未过线的两种原始需求。

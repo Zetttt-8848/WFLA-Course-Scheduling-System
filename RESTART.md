@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · 选课请求的计数口径和临界反例，未完成
+
+上批已核 `8aec6868f1b36247deb4cff0190c7ff3af4a41b8`。新增四份 UCI 真实局部统计及两份独立合成反例，账本 85,647 行。902 项真实全校验收仍无合格样本。
+
+- [UC Irvine Spring 2014](university/provenance/request_supply/IRVINE.md)复核 4 个校方日期、24 个院系页面及其索引。5 月 2 日相关 209 个代码经互指合成 69 个组，35 行本码登记量超过请求数。WL 未报告不能当零。保留代码口径、合并口径及不一致项，均未当作校方可授权的余席。网页工具核查后用两套解析和本地暂存文本复算。直接主机 TLS 取源未跑通。
+- [合成反例](university/provenance/request_supply/COUNTEREXAMPLE.md)保持每课的请求边际、资源及所见登记一致。两种原始请求归属对应精确上限 19/20 和 18/20，联合求解和穷举相符，不能从边际数值反推 95%。`python -m university.provenance.request_supply.irvine_report`，`python -m pytest -q university/provenance/request_supply/test_irvine.py`，15 项通过。下一步核验 Cornell 完整图的新上界和公开源重放。
+
 ## 2026-12-29 · 41 种校历三权重个人保护试验，未完成
 
 上批远端已核 `272751ed31b0410a0cd803eaf7ed16cba63f81bd`。新登记 123 条合成对照，账本 85,641 行。902 项真实全校验收仍缺必要输入。
