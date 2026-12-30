@@ -2,6 +2,14 @@
 
 截至 2026-12-30。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-30 · Rice 整学期注册字段与共享席位核验，未完成
+
+上批远端已核 `2e5b3f5fd980110c316aeb2429d78e749af5696b`。进度表 89,502 行。新增 1 条真实局部参考，未填全校 K、N、达标或恢复率。真实 902 个评测单元仍未验证。
+
+- [Rice Fall Semester 2026](university/provenance/rice_term/README.md)的 4,922 个班号含 4,917 个旧课表班号和另外 5 个 AWAY、XCHG 班。表中 UG 与 UP 数字合计 30,033 个注册人次，含旁听。1,626 行明细空白。合班总注册数逐行求和会多计 10,493。287 个跨列组中 286 个闭合，另一个缺少被引用班号，保留未决。
+- 2,110 个班有完整周时钟，28,537 个学士层级注册人次有标称时长，另 1,496 人次时钟资料不足。周时钟不能证明实际出勤。原始请求、资格、排队与授权上限变更仍不可得。
+- `python -B -S -m unittest university.provenance.rice_term.test_review` 14 项通过。独立运行 `python -B -S -m university.provenance.rice_term.review --live`，969,676 字节及全部汇总吻合，响应日期未变，可能缓存。仅发布可核对汇总和代码。继续检验各学科时段占用及资源重叠，不打印逐班人数或教师信息。
+
 ## 2026-12-30 · 工作台补排、分组、撤销和独立复核，未完成
 
 上批远端已核 `27310d29ea6fa4815330e9b2ef715fd1b87a8fa4`。进度表保持 89,501 行。工作台新增交互功能，绑定本机，不写入真实教务系统。902 个正式验收单元尚不可算。

@@ -566,3 +566,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 操作余位补排和切回原课表
 
 [本地工作台](web/README.md)支持在原班次和已发放课程都保留的条件下补排。前后图表同时显示完整、部分和零门获配。复核包可独立检查增加了哪些机会、谁的负担变化以及哪一组仍然缺课。
+
+### Rice 一学期的注册量
+
+[Fall 2026 注册处报表复核](provenance/rice_term/README.md)区分本科、建筑学本科专业阶段和访学生。4,922 个班号有 1,626 行注册字段为空。逐班计数、跨列合计和名册人数的口径各异，已另查与早期课表能否按班号对应。

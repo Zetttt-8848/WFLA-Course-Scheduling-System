@@ -1,0 +1,184 @@
+{
+  "schema": "rice-enrollment-report-v1",
+  "school_id": "rice.edu",
+  "term": "2026-fall",
+  "term_code": "202710",
+  "evidence_type": "real_partial",
+  "status": "reference_only",
+  "source": {
+    "url": "https://courses.rice.edu/courses/!swkenrc.main?term=202710&dept=&subj=&coll=&nonav=Y&export=CSV",
+    "received_utc": "2026-12-29T23:59:33.269216+00:00",
+    "http_date": "Tue, 29 Dec 2026 23:57:29 GMT",
+    "bytes": 969676,
+    "sha256": "d43ae53660e4d25f17541d039ee59d9c4c105bfdd7c76d2656cb4021d4564ad4"
+  },
+  "results": {
+    "historical_schedule": {
+      "section_digest": "e9c4c59e239060d1f03fc1fd06ddb28692c9b856aa4fdef1e716b0dde1ca42ae",
+      "first_read": "2026-12-20T08:59:19+00:00",
+      "last_read": "2026-12-20T09:06:34+00:00",
+      "rows": 4917,
+      "timed": 2110,
+      "untimed": 2807,
+      "raw_minutes": 409490,
+      "union_minutes": 362510,
+      "overlaps": 86
+    },
+    "additional_by_subject": {
+      "AWAY": 3,
+      "XCHG": 2
+    },
+    "subjects": 97,
+    "totals": {
+      "rows": 4922,
+      "numeric": 3296,
+      "blank": 1626,
+      "reported": 44960,
+      "levels": {
+        "UG": 29932,
+        "UP": 101,
+        "GR": 14572,
+        "VS": 0,
+        "VU": 174,
+        "VG": 181
+      },
+      "ug_positive": 1731,
+      "bachelor_positive": 1740,
+      "ug_up": 30033
+    },
+    "capacity": {
+      "ungrouped": 4281,
+      "grouped": 641,
+      "group_codes": 287,
+      "closed": 286,
+      "incomplete": [
+        {
+          "visible": [
+            "12697",
+            "16689"
+          ],
+          "missing": [
+            "12696"
+          ],
+          "absent_codes": [
+            "BUSI 221 001"
+          ]
+        }
+      ],
+      "local_perm": 1828,
+      "shared_perm": 17,
+      "unavailable_marker": 1811,
+      "closed_non_numeric": 32,
+      "numeric": {
+        "groups": 254,
+        "sections": 562,
+        "local_sum": 18761,
+        "shared_sum": 12017,
+        "combined_sum": 11987,
+        "local_larger": 134,
+        "shared_larger": 4,
+        "local_equal": 116,
+        "excess_if_local_only": 6774,
+        "excess_if_shared_only": 30,
+        "individual_above_shared": 0
+      },
+      "repeated_total_sum": 55453,
+      "once_per_code": 44960,
+      "blank_with_positive_group_total": 67,
+      "local_over": 96,
+      "negative_available_rows": 95,
+      "negative_available_singles": 67,
+      "negative_available_groups": 9,
+      "negative_available_magnitude": 297
+    },
+    "timed": {
+      "rows": 2110,
+      "numeric": 1998,
+      "blank": 112,
+      "reported": 40027,
+      "levels": {
+        "UG": 28469,
+        "UP": 68,
+        "VU": 62
+      },
+      "ug_positive": 1398,
+      "bachelor_positive": 1405,
+      "ug_up": 28537
+    },
+    "unmeasured": {
+      "rows": 2812,
+      "numeric": 1298,
+      "blank": 1514,
+      "reported": 4933,
+      "levels": {
+        "UG": 1463,
+        "UP": 33,
+        "VU": 112
+      },
+      "ug_positive": 333,
+      "bachelor_positive": 335,
+      "ug_up": 1496
+    },
+    "nominal_minutes": {
+      "UG": 4090452,
+      "UP": 28375,
+      "VU": 9298
+    },
+    "cases": {
+      "CMOR": {
+        "historical": {
+          "source_digest": "a94feb797946f9917fc8d6eb5d837e439a772d7cfe2c2478b5d6a8bc76e486d1",
+          "count": 40,
+          "first_read": "2026-12-20T09:09:59+00:00",
+          "last_read": "2026-12-20T09:12:28+00:00",
+          "first_display": "2026-12-20 03:01",
+          "last_display": "2026-12-20 03:12",
+          "reported": 694,
+          "caps": 1252
+        },
+        "reported": 696,
+        "difference": 2,
+        "numeric_caps": 1252,
+        "same_numeric": 37,
+        "permission_match": 3,
+        "blank": 2
+      },
+      "COMP": {
+        "historical": {
+          "source_digest": "61e168d1f6a3934625252412cb3f96ab908520d2e1365c32ecf94c8b860feb4c",
+          "count": 81,
+          "first_read": "2026-12-20T09:15:27+00:00",
+          "last_read": "2026-12-20T09:22:54+00:00",
+          "first_display": "2026-12-20 03:15",
+          "last_display": "2026-12-20 03:22",
+          "reported": 2041,
+          "caps": 4646
+        },
+        "reported": 2047,
+        "difference": 6,
+        "numeric_caps": 4646,
+        "same_numeric": 79,
+        "permission_match": 2,
+        "blank": 0
+      },
+      "ECON": {
+        "historical": {
+          "source_digest": "0ab9bd1ec4f59d25fffb6d16d605cbd1393af359a030b549c05446bdd40ac2b3",
+          "count": 47,
+          "first_read": "2026-12-20T09:09:08.505Z",
+          "last_read": "2026-12-20T09:13:24.249Z",
+          "first_display": "2026-12-20 02:23",
+          "last_display": "2026-12-20 03:13",
+          "reported": 1100,
+          "caps": 2502
+        },
+        "reported": 1107,
+        "difference": 7,
+        "numeric_caps": 2502,
+        "same_numeric": 47,
+        "permission_match": 0,
+        "blank": 0
+      }
+    }
+  }
+}
