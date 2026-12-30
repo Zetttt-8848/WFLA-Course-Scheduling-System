@@ -2,6 +2,8 @@
 
 **Cornell · Fall 2019** &nbsp; / &nbsp; Historical registrations, simulated time slots
 
+**Later results.** This article preserves the first two searches. [One fewer slot?](cornell/) follows all four studies, including a clear 28-slot assignment across both levels and a 20-slot one for the undergraduate code. Try merging any two slots to see who would be double-booked.
+
 Two schedules leave almost the same number of people with a clash. The difference is only **13**. Follow the same people across both schedules and **233** switch sides.
 
 [Download the interactive comparison](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/ithaca.html) · [Check the first study](../university/ithaca/RESULTS.md) · [Check the second study](../university/ithaca/BOUNDS.md)

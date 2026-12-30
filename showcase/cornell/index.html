@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-DVFSVLiaSf4mRiJeh8bZOx1lrDv+RgMC8iTh0NkX+O4='; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Combine any two abstract slots in seven historical Cornell simulations. Check conflicts, peak registrations and the evidence for two different bounds.">
+<title>One fewer slot? · Cornell · WFLA Scheduling lab</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMDk1ZDU0Ii8+CjxnIGZpbGw9IiNlNWY3ZWYiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiByeD0iMSIvPjxyZWN0IHg9IjIwIiB5PSI4IiB3aWR0aD0iMTIiIGhlaWdodD0iNSIgcng9IjEiLz48cmVjdCB4PSI4IiB5PSIyMSIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIHJ4PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjE2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNiIgcng9IjEiLz48L2c+CjxyZWN0IHg9IjI4IiB5PSIxNiIgd2lkdGg9IjQiIGhlaWdodD0iOSIgcng9IjEiIGZpbGw9IiNmZmJjN2QiLz4KPC9zdmc+">
+<style>:root{
+  --paper:#faf9f4;--ink:#153c3b;--muted:#49645f;--line:#cad8d0;--teal:#086653;
+  --rust:#aa3f1b;--soft:#e5efe6;--mint:#a3ead0;--orange:#ffc497;
+  --dark:#103e40;--white:#fffefa;--serif:Georgia,"Times New Roman",serif;
+  font:16px/1.5 "Segoe UI",system-ui,sans-serif;
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd,fieldset{margin:0}
+fieldset{padding:0;border:0;min-width:0}
+button,select,summary,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}
+button,select{min-height:42px;font-weight:600;font-size:.92rem;border-radius:6px;border:1px solid #b8c9be;background:var(--white);padding:8px 12px}
+select{max-width:100%;min-width:0}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:var(--soft)}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-color:#91b4a5;font-weight:600}
+a:hover{text-decoration-color:currentColor}
+:focus-visible,input[type=radio]:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}
+section:focus{outline:0}
+.sr,input[type=radio]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip{position:absolute;top:-300px;left:14px;padding:10px;z-index:4;background:var(--white)}
+.skip:focus{top:10px}
+.wrap{margin:auto;max-width:1248px;padding-inline:40px}
+.mast,.intro,.split,.lead{display:grid}
+.mast{min-height:68px;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.row,.brand,nav,.controls,.switch,.choose,.choose label,.shortcuts,.legend,.legend span,.caution,.inspect,.refs,.scope-row label,.inspect label,.plan{display:flex;align-items:center}
+.row,.choose,.inspect{justify-content:space-between;gap:14px}
+header{border-bottom:1px solid var(--line)}
+header a{color:var(--ink);text-decoration:none}
+.brand{gap:10px;font-size:1.11rem;font-weight:750;letter-spacing:-.03em}
+.brand span{border-left:1px solid var(--line);padding-left:10px;color:var(--muted);font-size:.94rem;font-weight:500;letter-spacing:0}
+.remote{justify-self:end;font-size:.9rem;color:var(--teal)}
+nav{gap:34px}
+nav a{font-size:.97rem;padding-block:14px}
+header a:hover{color:var(--teal);text-decoration:underline}
+section{scroll-margin-top:10px}
+.intro,.lead,.split{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:40px}
+.intro,.lead{align-items:end;padding:32px 0 24px}
+.split>*{min-width:0}
+h1,h2,h3,.big,#versions strong{font-family:var(--serif);font-weight:400;letter-spacing:-.04em;line-height:1.08}
+h1{font-size:clamp(3.05rem,5.1vw,4.4rem)}
+h1 em{color:var(--teal)}
+h2{font-size:clamp(2.15rem,3.5vw,3.1rem)}
+h3{font-size:1.65rem}
+.kicker,.fine,.plan span{font-size:.74rem;color:var(--teal);letter-spacing:.105em;text-transform:uppercase;font-weight:700}
+.kicker{margin-bottom:10px}
+.fine,.plan span,.note,.intro p,.lead p,.details p,.explain,#reader p{color:var(--muted)}
+.intro p{font-size:1.03rem}
+.note{font-size:.89rem}
+.controls{gap:24px;border-block:1px solid var(--line);margin-bottom:24px;padding-block:12px}
+.switch{background:#e9efe7;border-radius:8px;padding:3px;gap:3px}
+.switch label{position:relative;cursor:pointer}
+.switch span{display:block;padding:8px 16px;border-radius:6px;font-size:.93rem;font-weight:600;text-align:center}
+.switch input:checked+span,#run{background:var(--teal);color:white}
+.switch label:hover input:not(:checked)+span{background:#d9e8db}
+.plan,.scope-row label,.inspect label{gap:12px;font-weight:600}
+.plan select{min-width:110px}
+#reset{margin-left:auto}
+.board{border-radius:10px;padding:22px 26px 19px;background:var(--dark);color:var(--white)}
+.choose{justify-content:center;gap:28px;padding-bottom:18px;border-bottom:1px solid #416564}
+.choose svg{color:#91bfaf;max-width:18%}
+.choose label{font-weight:600;gap:12px}
+.choose select{background:#285452;border:1px solid #67978b;color:#fff;font-size:1.1rem;min-width:74px;text-align:center;padding:7px 8px}
+.choose select:focus-visible,.board button:focus-visible{outline-color:var(--orange)}
+.chart-title{margin-block:16px 10px;line-height:1.28}
+#hover{color:var(--orange);font-weight:600;text-align:right}
+.plot{height:166px;position:relative;padding-left:42px;font-size:.77rem;margin-block:16px 42px}
+#bars,#loads{display:flex;align-items:stretch;position:relative;height:100%}
+#scale{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;color:#cbdfd8;pointer-events:none}
+#scale span{display:flex;align-items:center;height:0}
+#scale span:after{content:"";position:absolute;left:42px;right:0;height:1px;background:#3b6260}
+#bars button,#loads>div:not(#ceiling){flex:1;position:relative;min-width:0;min-height:0;padding:0;border:0;background:none;border-radius:0}
+#bars i,#loads .load{position:absolute;bottom:0;left:11%;width:78%;border-radius:3px 3px 0 0}
+#bars i,.legend .other:before{background:#91d8c1}
+#bars .first i{background:none;border-left:2px dashed #b2cfbf;width:0;left:calc(50% - 1px)}
+#bars .first i:before,.legend .first:before{content:"";width:8px;height:8px;background:#b2cfbf;transform:rotate(45deg)}
+#bars .first i:before{position:absolute;left:-5px;top:-3px}
+#bars .second i,.legend .second:before{background:var(--orange)}
+#bars button:hover:not(:disabled) i{background:#ecf9eb}
+#bars button:disabled{cursor:default}
+#bars button span,#loads>div>span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font-size:.72rem;color:#d3e8df;font-weight:500}
+#bars button.second span{color:var(--orange);font-weight:700}
+.legend{gap:20px;color:#d0e2dc;font-size:.84rem;justify-content:center}
+.legend span{gap:6px}
+.legend span:before{content:"";width:11px;height:11px;border-radius:2px}
+#how{margin-top:12px}
+.result{border-top:3px solid var(--ink);padding-top:18px}
+.big{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;font-size:clamp(2.7rem,4.4vw,4rem);margin:10px 0 12px}
+.big span{font-size:1.34rem;letter-spacing:-.02em}
+.warn{color:var(--rust)}
+dl{border-top:1px solid var(--line);margin:16px 0}
+dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+dt{font-size:.94rem}
+dd{font-weight:650;white-space:nowrap}
+.shortcuts,.refs{gap:8px;flex-wrap:wrap;margin-top:18px}
+.shortcuts .fine{margin-right:8px}
+.caution{background:var(--soft);gap:15px;font-size:.92rem;padding:14px 16px;margin-top:20px;border-left:3px solid var(--teal)}
+.caution strong{white-space:nowrap}
+.context{margin-top:12px}
+section+section{margin-top:38px;border-top:1px solid var(--line)}
+.sheet{padding:20px 24px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+#peak,#limit-value{color:var(--teal);font-weight:650}
+#loads{height:174px;margin:18px 0 36px;border-bottom:1px solid var(--line)}
+#loads .load{background:#34826e;overflow:hidden}
+#loads .load i{position:absolute;top:0;left:0;right:0;background:repeating-linear-gradient(135deg,#c24d27 0 3px,#ed9266 3px 6px)}
+#loads>div>span{color:var(--muted)}
+#ceiling{position:absolute;left:-3px;right:-3px;border-top:2px dashed var(--ink)}
+.threshold{font-weight:600}
+#limit-value{font-size:1.28rem}
+#limit{min-height:40px;display:block;width:100%;margin:0}
+details{border-top:1px solid var(--line);padding:12px 0}
+.split+details,.explain+details{margin-top:28px}
+summary{font-weight:600;color:var(--teal);padding:6px 0}
+details>p,details>div{margin:12px 0}
+#proof{line-height:1.65;max-width:90ch}
+.scope-row{border-top:1px solid var(--line);padding-block:14px}
+#versions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding:22px 0}
+#versions>div{padding-inline:22px;border-left:1px solid var(--line)}
+#versions>div:first-child{padding-left:0;border:0}
+#versions>div:last-child{padding-right:0}
+#versions strong{font-size:2.6rem;display:block;margin:8px 0}
+#versions>div:last-child strong{color:var(--teal)}
+#versions p,.explain{font-size:.95rem}
+.explain{margin-top:16px;max-width:100ch}
+.inspect{margin:28px 0 14px}
+.study-bars{padding:18px 20px 22px;background:var(--soft);border-radius:9px;margin-bottom:12px}
+.study-bars .row{margin:14px 0 6px}
+.track{background:#d2e1d6;height:12px;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#71928c}
+.track:last-child i{background:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px}
+th{font-weight:600}
+thead th{font-size:.86rem;color:var(--muted)}
+th:first-child{text-align:left}
+tbody tr:hover{background:var(--soft)}
+.audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.audit-controls{border:none;padding-block:8px;gap:12px}
+.audit-controls select{flex:1}
+.audit-controls button{white-space:nowrap}
+#reader p,#check-result p{margin-top:10px}
+code,pre{font-size:.88rem;color:var(--teal);white-space:pre-wrap;overflow-wrap:anywhere}
+#digests p{margin-bottom:6px}
+.refs{gap:10px 24px;font-size:.92rem;margin:20px 0}
+.refs a:after{content:" ↗"}
+footer{border-top:1px solid var(--line);padding:22px 0 42px}
+@media(max-width:1030px){
+  .wrap{padding-inline:28px}
+  .brand span{display:none}
+  nav{gap:24px}
+  .intro,.lead,.split{gap:26px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .controls{gap:14px}
+  .plan{gap:8px;flex-direction:column;align-items:flex-start}
+  .plan span{white-space:nowrap;font-size:.67rem}
+  .controls .note{max-width:18ch}
+  .switch span{padding:8px 10px;font-size:.89rem}
+  .board{padding-inline:18px}
+  .choose{gap:14px}
+  .choose label{gap:8px}
+  .choose svg{max-width:12%}
+  #bars button span:not(.tick),#loads>div>span:not(.tick){display:none}
+  #versions>div{padding-inline:14px}
+  #versions strong{font-size:2.1rem}
+}
+@media(max-width:800px){
+  .wrap{padding-inline:22px}
+  .intro,.lead,.split{grid-template-columns:minmax(0,1fr)}
+  .intro,.lead{gap:12px;padding:24px 0 18px}
+  .intro p{font-size:1rem}
+  .mast{min-height:58px}
+  nav{gap:18px}
+  .controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-bottom:16px}
+  .switch label{flex:1}
+  .switch{grid-column:1;grid-row:1}
+  .controls .note{grid-column:1/-1;grid-row:2;max-width:none}
+  .controls .plan{grid-column:1;grid-row:2;flex-direction:row;align-items:center}
+  .controls #population{grid-row:3}
+  .controls #reset{grid-column:2;grid-row:1}
+  .split{gap:18px}
+  .caution{display:block}
+  .caution strong{display:block;margin-bottom:4px}
+  #versions{grid-template-columns:1fr 1fr;row-gap:20px}
+  #versions>div:nth-child(odd){padding-left:0;border-left:0}
+  .scope-row,.scope-row label{flex-wrap:wrap}
+  .scope-row{gap:10px}
+  .scope-row label{width:100%;justify-content:space-between}
+}
+@media(max-width:625px){
+  .wrap{padding-inline:16px}
+  .mast{grid-template-columns:1fr auto;gap:2px;padding-top:10px}
+  .brand{gap:7px}
+  .brand img{width:27px;height:27px}
+  .brand span{display:inline;font-size:.86rem}
+  .remote{grid-column:2;grid-row:1}
+  nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px}
+  nav a{font-size:.9rem;padding:10px 0 12px}
+  h1{font-size:clamp(2.35rem,9vw,3rem)}
+  .intro,.lead{padding-top:18px}
+  .intro p,.lead p,.explain{font-size:.95rem}
+  .kicker,.fine{font-size:.69rem;letter-spacing:.07em}
+  .controls{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .controls .switch{grid-column:1/-1;grid-row:1}
+  .controls #reset{grid-row:2}
+  .switch label{flex:auto}
+  .switch span{font-size:.86rem;padding-inline:6px}
+  .board,.sheet{padding:14px}
+  .choose{gap:8px;justify-content:space-around;padding-bottom:12px}
+  .choose label{display:grid;gap:5px;text-align:center;font-size:.88rem}
+  .choose select{min-width:80px;padding-inline:6px}
+  .choose svg{max-width:22%;margin-top:20px}
+  .plot{height:132px;margin-bottom:34px;padding-left:35px}
+  .chart-title{font-size:.87rem;gap:4px;margin-top:12px}
+  #scale span:after{left:35px}
+  .legend{gap:12px;font-size:.77rem}
+  .legend span{gap:5px}
+  #bars i,#loads .load{width:82%;left:9%;border-radius:2px 2px 0 0}
+  .shortcuts .fine{width:100%}
+  .shortcuts button{font-size:.85rem;padding:6px 9px}
+  .big span{font-size:1.2rem}
+  .result{padding-top:12px}
+  .caution{font-size:.88rem}
+  .threshold,.sheet .row:first-child{font-size:.9rem}
+  #loads{height:130px}
+  section+section{margin-top:26px}
+  #versions>div{padding-right:0}
+  #versions>div:nth-child(odd){padding-right:12px}
+  #versions p{font-size:.89rem}
+  .inspect,footer.row{flex-direction:column;align-items:flex-start}
+  table,tbody{display:block}
+  thead{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+  tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:left;border-bottom:1px solid var(--line);padding:8px 0}
+  #roster tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+  tbody th{grid-column:1/-1}
+  th,td{padding:2px 4px 2px 0;border:0}
+  td{font-size:.87rem}
+  td:before{display:block;font-size:.77rem;line-height:1.3;color:var(--muted);content:attr(data-label)}
+  #weights tbody tr{grid-template-columns:.65fr 1.32fr 1.22fr .62fr}
+  #weights td{font-size:.8rem}
+  .audit-controls{grid-template-columns:1fr}
+  .audit-controls select{width:100%}
+}
+@media(max-width:370px){
+  .brand span{font-size:.8rem}
+  .kicker{font-size:.65rem}
+  .plan select{min-width:0;padding-inline:6px}
+  .switch span{font-size:.8rem}
+  .board,.sheet{padding:12px 10px}
+  .legend{gap:7px;font-size:.73rem;justify-content:space-between}
+  .legend span:before{width:9px;height:9px}
+  .chart-title{font-size:.79rem}
+  nav a{font-size:.84rem}
+  .scope-row label{font-size:.88rem;gap:6px}
+  .shortcuts button{font-size:.8rem;padding:6px}
+  td{font-size:.8rem}
+  td:before{font-size:.72rem}
+}
+@media(forced-colors:active){
+  .board,.switch input:checked+span,#bars i,#loads i{border:1px solid CanvasText}
+}
+@media print{
+  header,.shortcuts,#reset,footer,.skip{display:none}
+  .board,.sheet,.result,details,.caution{break-inside:avoid}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}</style>
+</head>
+<body>
+<a class="skip" href="#merge">Skip to experiment</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#merge"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMDk1ZDU0Ii8+CjxnIGZpbGw9IiNlNWY3ZWYiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiByeD0iMSIvPjxyZWN0IHg9IjIwIiB5PSI4IiB3aWR0aD0iMTIiIGhlaWdodD0iNSIgcng9IjEiLz48cmVjdCB4PSI4IiB5PSIyMSIgd2lkdGg9IjkiIGhlaWdodD0iMTEiIHJ4PSIxIi8+PHJlY3QgeD0iMjAiIHk9IjE2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNiIgcng9IjEiLz48L2c+CjxyZWN0IHg9IjI4IiB5PSIxNiIgd2lkdGg9IjQiIGhlaWdodD0iOSIgcng9IjEiIGZpbGw9IiNmZmJjN2QiLz4KPC9zdmc+" alt="" width="32" height="32">WFLA <span>Scheduling lab</span></a>
+    <nav aria-label="Case sections">
+      <a href="#merge">Merge</a><a href="#capacity">Capacity</a>
+      <a href="#history">Versions</a><a href="#audit">Check</a>
+    </nav>
+    <a class="remote" href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling/showcase/cornell" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><h1>One fewer slot?</h1><p>Enable JavaScript for offline comparisons or <a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling/showcase/cornell">read the illustrated results on GitHub</a>.</p></noscript>
+  <section id="merge" aria-labelledby="title" tabindex="-1">
+    <div class="intro">
+      <div><div class="kicker">Cornell · Ithaca &nbsp; / &nbsp; Fall 2019 simulation</div>
+      <h1 id="title">One fewer <em>slot?</em></h1></div>
+      <p id="premise"></p>
+    </div>
+    <div class="controls">
+      <fieldset class="switch">
+        <legend class="sr">Registration scope</legend>
+        <label><input type="radio" name="scope" value="joint" checked><span>Both levels</span></label>
+        <label><input type="radio" name="scope" value="bracket"><span>Undergraduate code</span></label>
+      </fieldset>
+      <label class="plan"><span>Clash-free plan</span><select id="plan"></select></label>
+      <span id="population" class="note"></span>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="split">
+      <div>
+        <div class="board">
+          <div class="choose">
+            <label>First slot<select id="a"></select></label>
+            <svg viewBox="0 0 96 38" width="96" height="38" aria-hidden="true">
+              <path d="M4 6h18c18 0 22 13 38 13h32M4 32h18c18 0 22-13 38-13M84 11l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <label>Second slot<select id="b"></select></label>
+          </div>
+          <div class="row chart-title"><strong id="chart-title">Shared registrants</strong><output id="hover" for="a b"></output></div>
+          <div class="plot" role="group" aria-labelledby="chart-title" aria-describedby="how">
+            <div id="scale" aria-hidden="true"></div>
+            <div id="bars"></div>
+          </div>
+          <div class="legend"><span class="first">First slot</span><span class="other">Other slots</span><span class="second">Second slot</span></div>
+        </div>
+        <p class="note" id="how">Choose a bar for the second slot, or use the menus. Each bar counts people shared with the first slot. Slot numbers are arbitrary labels.</p>
+      </div>
+      <aside id="consequence" class="result" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <div class="shortcuts">
+      <span class="fine">Compare</span>
+      <button id="fewest">Fewest affected</button>
+      <button id="edges">Fewest class pairs</button>
+      <button id="most">Most affected</button>
+      <button id="classes">Fewest classes</button>
+    </div>
+    <div class="caution"><strong>Campus-wide 95% · Unverified</strong>
+      <span>Only recorded registrations are known. Requests, eligibility, real periods and authorized resources are incomplete.</span>
+    </div>
+    <div class="note context" id="context"></div>
+  </section>
+
+  <section id="capacity" aria-labelledby="capacity-title" tabindex="-1">
+    <div class="lead">
+      <div><div class="kicker" id="load-kicker"></div><h2 id="capacity-title">Would the seats fit?</h2></div>
+      <p>A clash-free plan can still require thousands of simultaneous places. Apply the same hypothetical limit to each original slot before any merger.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="sheet">
+          <div class="row"><strong>Registrations in each slot</strong><span id="peak"></span></div>
+          <div id="loads" aria-hidden="true"></div>
+          <label class="row threshold" for="limit">Hypothetical seats per slot <output id="limit-value" for="limit"></output></label>
+          <input type="range" min="0" max="1" value="1" id="limit">
+          <div class="row note"><span id="limit-min"></span><span id="limit-max"></span></div>
+        </div>
+        <div class="shortcuts">
+          <button id="average">Rounded average</button>
+          <button id="below">One below peak</button>
+          <button id="enough">Cover the peak</button>
+        </div>
+      </div>
+      <aside class="result" id="capacity-result" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <details>
+      <summary>Inspect the original slots</summary>
+      <div id="roster"></div>
+    </details>
+  </section>
+
+  <section id="history" tabindex="-1" aria-labelledby="history-title">
+    <div class="lead">
+      <div><div class="kicker" id="history-kicker"></div><h2 id="history-title">How the interval narrowed</h2></div>
+      <p>The lower endpoint rules out smaller budgets. The upper endpoint comes from a full assignment with no clashes. Search failures alone cannot move the lower endpoint.</p>
+    </div>
+    <div class="row scope-row">
+      <label>Compare a population <select id="scope-menu"><option value="joint">Both levels</option><option value="bracket">Undergraduate code</option></select></label>
+      <span id="history-summary" class="note"></span>
+    </div>
+    <div id="versions"></div>
+    <p id="counter" class="explain"></p>
+    <div class="inspect">
+      <h3>What changed at the same budget?</h3>
+      <label>Slots <select id="budget"></select></label>
+    </div>
+    <div class="split">
+      <div id="stages"></div>
+      <aside class="result" id="change" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <details>
+      <summary>Gains and losses by registration count</summary>
+      <p>Each row compares the selected control with the final plan of the same repair trial. Code 0 includes pre-baccalaureate continuing education. Code 1 includes graduate and post-baccalaureate continuing education. Class count cannot identify credits, academic standing or course difficulty.</p>
+      <div id="groups"></div>
+    </details>
+    <details>
+      <summary>All earlier attempts and the latest repairs</summary>
+      <p>The initial search used four unrestricted starts and three methods for each fixed budget. The second search used a separate repair strategy. Each subsequent successful plan supplements earlier evidence. Every line represents a complete assignment of all class nodes, even when it has clashes.</p>
+      <div id="archive"></div>
+    </details>
+    <details id="integers">
+      <summary>Check the lower bounds and integer weights</summary>
+      <div id="proof"></div>
+      <div id="weights"></div>
+    </details>
+  </section>
+
+  <section id="audit" tabindex="-1" aria-labelledby="audit-title">
+    <div class="lead">
+      <div><div class="kicker">Reproducibility · Local checks</div><h2 id="audit-title">Test the evidence</h2></div>
+      <p>Run the accounting checks on the embedded figures. Try a deliberate error in a temporary copy. The original comparisons stay intact.</p>
+    </div>
+    <div class="split audit-grid">
+      <div>
+        <label for="fault" class="fine">Audit input</label>
+        <div class="controls audit-controls">
+          <select id="fault">
+            <option value="none">Published figures</option>
+            <option value="seat">Delete a registration</option>
+            <option value="pair">Double-count an overlap</option>
+            <option value="lower">Overstate a lower bound</option>
+            <option value="status">Declare an unresolved plan clear</option>
+          </select>
+          <button id="run">Run checks</button>
+        </div>
+        <div id="check-result" aria-live="polite"></div>
+      </div>
+      <aside id="reader">
+        <h3>What a replay checks</h3>
+        <p>Each anonymous course basket is a <strong>hyperedge</strong>. A valid plan gives every class in it a different slot. The source replay reconstructs the plans and checks every basket, retaining only totals.</p>
+        <p>A slot pair’s shared count comes from intersecting its two sets of registrants. Independently counting class-pair occurrences gives the same answer because every starting plan in the merge test is clear.</p>
+        <p>Individual baskets, class labels and edges stay outside this file. Full source replay needs the checksum-pinned public archive and the original search code. An offline sums check cannot certify those hidden assignments.</p>
+      </aside>
+    </div>
+    <details>
+      <summary>Release fingerprints and replay command</summary>
+      <div id="digests"></div>
+      <p>From the project root, run the following optional command with Python, Node.js, project dependencies and network access to the public source. It recomputes all 16 trials in memory.</p>
+      <pre>python -m university.showcase.cornell.replay</pre>
+    </details>
+    <div class="refs"><a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/ithaca/RESULTS.md">Initial study</a><a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/ithaca/BOUNDS.md">Refinement</a>
+      <a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/ithaca/WEIGHTS.md">Integer proof</a><a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/ithaca/CLUSTERS.md">Cluster repairs</a>
+      <a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/provenance/cornell_enrollment/README.md">Public evidence</a><a href="https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/blob/codex/top40-undergrad-scheduling/university/showcase/cornell/replay.py">Independent replay</a></div>
+  </section>
+  <footer class="row"><div><button id="save">Save comparison ↓</button> <span class="note">JSON · offline</span></div>
+  <a href="#merge">Choose another pair ↑</a></footer>
+</main>
+<script id="study" type="application/json">{"evidence_type":"public_simulation","formal":{"N":null,"K":null,"pass_95":null,"hard_violations":null,"status":"unverified"},"term":"2019-fall","scopes":{"joint":{"graph":{"people":22051,"classes":6072,"registrations":118314,"edges":152811,"singletons":114448,"weighted":293101,"largest_basket":21,"levels":{"0":14811,"1":7240}},"bounds":[[24,33],[24,31],[24,31],[24,28]],"first":[{"slots":44,"occupied":44,"peak":9013,"affected":0,"edges":0,"pairs":0,"assignment":"8f62b0a5e4c8ab0dc702f885e3af50c0170420642a47a10a41fdb9a69651788b","method":"source","role":"free"},{"slots":36,"occupied":36,"peak":12519,"affected":0,"edges":0,"pairs":0,"assignment":"4c760cb6b02c78935bd42fb9e62eadb57c1e06d9fb055f4277f12c0119477bca","method":"degree","role":"free"},{"slots":33,"occupied":33,"peak":10685,"affected":0,"edges":0,"pairs":0,"assignment":"c7e057d05bd5af29359409fd426be788a4b4702ab5a8935e5e61e1d54730b876","method":"smallest_last","role":"free"},{"slots":34,"occupied":34,"peak":11658,"affected":0,"edges":0,"pairs":0,"assignment":"eb6b172e2f38fbdd3c55fca8528f76a6c06261d654ae8525802e1982baefa42a","method":"saturation","role":"free"},{"slots":8,"occupied":8,"peak":14790,"affected":10444,"edges":10664,"pairs":15329,"assignment":"0461022cc65cc8eae309d8f1fdfa578f2603a56884bdf56fbe1a9e533d8e313f","method":"greedy","role":"limited"},{"slots":8,"occupied":8,"peak":14790,"affected":9873,"edges":10018,"pairs":14417,"assignment":"503cca52edba455ada596bd3e97b03822f2cca6760499151043de667935d6529","method":"pairs","role":"limited"},{"slots":8,"occupied":8,"peak":14821,"affected":9150,"edges":10835,"pairs":15748,"assignment":"b024f34ae7065af43d5b77d8f8fe9d7126f395baddee8cb3bab9e41469c6a511","method":"people","role":"limited"},{"slots":12,"occupied":12,"peak":9896,"affected":4570,"edges":4161,"pairs":5470,"assignment":"bfacba84a774dbd7f20c4855f9e5dd230730e7bb01361ab8168c386bc6596059","method":"greedy","role":"limited"},{"slots":12,"occupied":12,"peak":9985,"affected":4053,"edges":3810,"pairs":4875,"assignment":"0a3b13a8bdf6466c98afe0affeb1ddbf384f05a3425f47910999772630deb7b8","method":"pairs","role":"limited"},{"slots":12,"occupied":12,"peak":10196,"affected":3912,"edges":4001,"pairs":5212,"assignment":"e2a49ea64e75e8a33c5ab76732cd4b1b0910b349c6f5850819957ad7f4f487c8","method":"people","role":"limited"},{"slots":16,"occupied":16,"peak":7452,"affected":2109,"edges":1974,"pairs":2322,"assignment":"a24b0f8585900be05426a132b557cb77a264e70bdb4d167e6c5f32ce0b6fa317","method":"greedy","role":"limited"},{"slots":16,"occupied":16,"peak":7401,"affected":1809,"edges":1748,"pairs":2023,"assignment":"6907e7366ea8af907dbb6133cd4d3d0aa228b322f57915aa50f0445c33162aeb","method":"pairs","role":"limited"},{"slots":16,"occupied":16,"peak":7418,"affected":1780,"edges":1819,"pairs":2135,"assignment":"307462e2b11af99aaa846c1ac9b7e6ebd00d7b61c22969b85e14827691fdc3a0","method":"people","role":"limited"},{"slots":20,"occupied":20,"peak":5985,"affected":871,"edges":804,"pairs":926,"assignment":"16ec206a78819d0a344ef23effe71afc083fb608fb9090bd5cad3e865ff1830f","method":"greedy","role":"limited"},{"slots":20,"occupied":20,"peak":5916,"affected":759,"edges":733,"pairs":820,"assignment":"91a05fd6aa6ba5f83723e7d97c3e1020654de610798a52a5906be510b160f972","method":"pairs","role":"limited"},{"slots":20,"occupied":20,"peak":5916,"affected":746,"edges":735,"pairs":838,"assignment":"19a617a0ced0553344dc7a2564e60e871dda70678ba26ee9abcc9f0042d388d4","method":"people","role":"limited"},{"slots":24,"occupied":24,"peak":5007,"affected":394,"edges":374,"pairs":415,"assignment":"0b797b66092ab3072f5db24e6095015caa0969b25be872111751e03739329a8d","method":"greedy","role":"limited"},{"slots":24,"occupied":24,"peak":4930,"affected":347,"edges":353,"pairs":373,"assignment":"a7fb00ef13f55fbe2f21f028e28e63646c993d4a594e70f3a5e488c9edcb87b8","method":"pairs","role":"limited"},{"slots":24,"occupied":24,"peak":4930,"affected":340,"edges":354,"pairs":378,"assignment":"7e355726a704fc5e41fe83aae59d9818894cbf230b70dc8d24881e555f6e7966","method":"people","role":"limited"},{"slots":28,"occupied":28,"peak":4306,"affected":137,"edges":126,"pairs":147,"assignment":"6dd44a1cd0b65b34e5a122f81aeaef14a7a3ec698c6967fa5ec704b28780c235","method":"greedy","role":"limited"},{"slots":28,"occupied":28,"peak":4226,"affected":119,"edges":120,"pairs":127,"assignment":"6822c6e12009381c366906db4f602eb27858557bdeefb74dcf749c9e987f79be","method":"pairs","role":"limited"},{"slots":28,"occupied":28,"peak":4226,"affected":119,"edges":122,"pairs":131,"assignment":"b1dda12fb08c7835c5f463ed8c475c0f3e1fb44041c4e6e4bfb872d1097ec293","method":"people","role":"limited"},{"slots":32,"occupied":32,"peak":3780,"affected":35,"edges":33,"pairs":35,"assignment":"e96d9f42453b43c49ce703500992d64b56ed1ceeb02401de866084346f57cdc9","method":"greedy","role":"limited"},{"slots":32,"occupied":32,"peak":3698,"affected":32,"edges":32,"pairs":32,"assignment":"e92215f91c97c6e9ffba55a8516f459f8be659eb5428c105775b3702d708aefb","method":"pairs","role":"limited"},{"slots":32,"occupied":32,"peak":3698,"affected":32,"edges":32,"pairs":32,"assignment":"e92215f91c97c6e9ffba55a8516f459f8be659eb5428c105775b3702d708aefb","method":"people","role":"limited"},{"slots":36,"occupied":36,"peak":3372,"affected":17,"edges":17,"pairs":17,"assignment":"1a0bf422176af30df4e0eea5e8a9033780550480e82367b9d68c1ebc8839d86f","method":"greedy","role":"limited"},{"slots":36,"occupied":36,"peak":3287,"affected":15,"edges":16,"pairs":16,"assignment":"84b198c1f65cd60dc0bbfda3e67f6a053ed0469185883db48b9171b19f8fe37d","method":"pairs","role":"limited"},{"slots":36,"occupied":36,"peak":3287,"affected":15,"edges":16,"pairs":16,"assignment":"84b198c1f65cd60dc0bbfda3e67f6a053ed0469185883db48b9171b19f8fe37d","method":"people","role":"limited"},{"slots":40,"occupied":40,"peak":3046,"affected":1,"edges":1,"pairs":1,"assignment":"11c7498195e91f7b41cb90d833173f6d580d5ecbc823eb9af368010beed2a35c","method":"greedy","role":"limited"},{"slots":40,"occupied":40,"peak":2958,"affected":1,"edges":1,"pairs":1,"assignment":"77d425fd4285c6db1fec783de7608a82124f5ede03395d082b4745c70d7e527f","method":"pairs","role":"limited"},{"slots":40,"occupied":40,"peak":2958,"affected":1,"edges":1,"pairs":1,"assignment":"77d425fd4285c6db1fec783de7608a82124f5ede03395d082b4745c70d7e527f","method":"people","role":"limited"},{"slots":48,"occupied":48,"peak":2555,"affected":0,"edges":0,"pairs":0,"assignment":"e30adc8f1d93018c8c43e0b9fbdaa5a1e373ac9ae80fd3b66c7f810269ea0e9b","method":"greedy","role":"limited"},{"slots":48,"occupied":48,"peak":2465,"affected":0,"edges":0,"pairs":0,"assignment":"4f094dffc94dbf1c4e04a82b29772915c377cc85b57cffb23f4760487cd2ed0d","method":"pairs","role":"limited"},{"slots":48,"occupied":48,"peak":2465,"affected":0,"edges":0,"pairs":0,"assignment":"4f094dffc94dbf1c4e04a82b29772915c377cc85b57cffb23f4760487cd2ed0d","method":"people","role":"limited"}],"refined":[{"slots":24,"occupied":24,"peak":4959,"affected":118,"edges":27,"pairs":136,"assignment":"638d850f9ec4c7e3dad0b9bf4061f4116d34bc2fffc4491f3e1d80bb4e0878f5","load":[4928,4929,4930,4928,4928,4928,4928,4928,4928,4928,4928,4928,4928,4928,4929,4959,4930,4928,4931,4929,4928,4930,4927,4928],"classes":[231,218,265,287,282,288,245,257,256,293,230,261,262,224,311,95,307,282,333,246,160,221,246,272]},{"slots":25,"occupied":25,"peak":4736,"affected":117,"edges":14,"pairs":132,"assignment":"c2823bdbda57262039e1f4eb5a1b78d64d7fcdb6e6c0a8d11ff87e55fa7b49f2","load":[4735,4732,4732,4732,4732,4732,4733,4732,4732,4734,4731,4732,4736,4736,4731,4732,4735,4731,4733,4731,4732,4735,4731,4731,4731],"classes":[247,210,226,221,219,285,208,248,293,283,263,203,249,240,237,254,254,282,227,229,221,212,272,250,239]},{"slots":26,"occupied":26,"peak":4568,"affected":69,"edges":9,"pairs":75,"assignment":"e490ac33ef9d3ee10990378aae0f2d0ffeba1385ac4949af404c8f925a04c134","load":[4555,4551,4548,4558,4550,4554,4549,4548,4548,4547,4552,4553,4547,4547,4568,4547,4550,4558,4547,4552,4547,4547,4547,4550,4547,4547],"classes":[248,295,237,194,207,210,245,229,269,233,237,241,225,244,167,183,270,214,248,247,209,256,234,242,241,247]},{"slots":27,"occupied":27,"peak":4396,"affected":17,"edges":10,"pairs":19,"assignment":"9f0b4558cef03e81d00b491fa4da8e6ec0dfa710981199748e6db378f148bab4","load":[4388,4396,4380,4380,4380,4380,4380,4380,4380,4387,4380,4392,4384,4380,4380,4381,4380,4380,4380,4380,4380,4380,4379,4383,4385,4379,4380],"classes":[243,235,170,218,248,203,259,262,275,240,234,182,189,265,218,191,236,227,200,185,206,227,242,232,266,181,238]},{"slots":28,"occupied":28,"peak":4252,"affected":48,"edges":5,"pairs":49,"assignment":"35ef2bb5a27b4eade884797feda76598cbaa306c25dcff9ce3bcfdbded302259","load":[4233,4228,4249,4226,4222,4227,4222,4222,4222,4233,4221,4221,4223,4222,4221,4221,4221,4221,4221,4231,4221,4221,4221,4221,4228,4221,4222,4252],"classes":[218,203,229,189,218,216,234,231,189,191,224,212,215,199,208,232,191,227,270,232,234,212,177,229,199,243,195,255]},{"slots":29,"occupied":29,"peak":4105,"affected":8,"edges":2,"pairs":8,"assignment":"45212df0eeeb4e23ee3cef5db008d77354366c5cee678db91e96f2c09c733278","load":[4077,4078,4077,4077,4077,4078,4078,4077,4077,4077,4077,4090,4084,4077,4077,4105,4077,4090,4081,4077,4077,4077,4078,4077,4077,4085,4077,4082,4076],"classes":[210,192,212,268,234,219,187,210,226,199,234,233,173,237,189,202,205,69,194,182,230,216,210,258,232,213,262,213,163]},{"slots":30,"occupied":30,"peak":3974,"affected":7,"edges":1,"pairs":7,"assignment":"79740ef77ba737972856cd5577095e3a3c52e59a49d62eddc2de375e4d9be709","load":[3941,3941,3974,3965,3941,3941,3942,3941,3941,3941,3941,3947,3941,3943,3941,3949,3941,3941,3950,3941,3941,3942,3941,3944,3941,3941,3941,3940,3940,3940],"classes":[221,178,179,236,169,206,250,227,198,186,214,188,169,203,240,174,207,217,194,226,232,188,192,226,177,195,168,198,216,198]},{"slots":31,"occupied":31,"peak":3817,"affected":0,"edges":0,"pairs":0,"assignment":"16ebecd89a11016ddf9e7a997f0b02dd19f69fde88f14891c8e80b554ed2ba4f","load":[3817,3817,3817,3817,3817,3817,3817,3817,3817,3817,3816,3816,3816,3816,3816,3816,3816,3816,3816,3817,3817,3817,3817,3817,3816,3816,3817,3816,3817,3817,3816],"classes":[206,194,185,203,202,179,206,198,206,216,199,208,179,229,202,191,190,201,185,191,233,173,207,177,171,199,187,181,198,183,193]},{"slots":32,"occupied":32,"peak":3698,"affected":0,"edges":0,"pairs":0,"assignment":"14e7046620382cbebc966960a0c6662aa4fcd910e742debe8049bde6bb617075","load":[3697,3697,3698,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3697,3698,3698,3698,3698,3698,3697,3698,3698,3697,3697,3698,3697,3697,3698,3697],"classes":[186,169,176,209,201,187,206,158,177,210,161,196,168,202,200,192,187,193,187,219,163,212,176,225,163,183,182,192,176,210,205,201]},{"slots":33,"occupied":33,"peak":3586,"affected":0,"edges":0,"pairs":0,"assignment":"06fc05f9e9d384c216711b2e5c0eb6da3a7e10477549aadaaf709a310ed9ab2d","load":[3586,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3585,3586,3586,3586,3585,3585,3585,3585,3586,3585,3586,3586,3585,3586,3585,3586],"classes":[178,229,166,172,174,185,183,200,179,181,179,151,155,218,139,186,171,213,210,163,173,205,187,231,189,198,183,182,188,190,160,163,191]},{"slots":36,"occupied":36,"peak":3287,"affected":0,"edges":0,"pairs":0,"assignment":"51e1c37b84ef034eac3a8c46df39893d640e132b637b231ab8fadbfe40eaf9e3","load":[3287,3287,3287,3287,3287,3287,3286,3286,3286,3286,3286,3286,3286,3286,3286,3286,3287,3287,3287,3286,3287,3287,3286,3287,3286,3287,3286,3287,3286,3287,3287,3287,3286,3287,3286,3286],"classes":[156,140,165,191,193,156,170,149,158,153,173,185,148,156,140,194,185,160,149,183,176,168,165,173,159,175,186,173,175,167,191,207,181,186,159,127]},{"slots":40,"occupied":40,"peak":2958,"affected":0,"edges":0,"pairs":0,"assignment":"671c02fbf70f06db4453237d77756f3d0efe01a4f25892bd07151c01c5362310","load":[2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2958,2957,2958,2958,2957,2958,2957,2957,2958,2958,2958,2957,2957],"classes":[162,158,160,152,153,145,150,156,151,156,133,153,150,140,155,157,134,154,182,165,138,146,165,152,154,145,148,168,164,156,160,137,127,151,147,154,149,150,123,172]},{"slots":48,"occupied":48,"peak":2465,"affected":0,"edges":0,"pairs":0,"assignment":"893a08fab59cb7bdd674713340be0b276f366a7c26da594680b0f5146090a942","load":[2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2465,2464,2465,2465,2464,2464,2464,2464,2465,2465,2464,2465],"classes":[116,125,109,134,127,116,145,126,133,123,132,127,140,127,101,110,114,141,153,115,134,149,138,142,128,129,131,136,110,121,113,139,119,121,154,159,125,132,129,111,108,90,114,141,135,110,115,125]}],"weights":[{"method":"anchored","size":48,"W":24000000,"B":1000000,"bound":24,"master":"no_found_violation","positive":24},{"method":"anchored","size":72,"W":24000000,"B":1000000,"bound":24,"master":"no_found_violation","positive":24},{"method":"anchored","size":96,"W":24000000,"B":1000000,"bound":24,"master":"no_found_violation","positive":24},{"method":"anchored","size":144,"W":24000000,"B":1000000,"bound":24,"master":"no_found_violation","positive":24},{"method":"core","size":48,"W":12000000,"B":1000000,"bound":12,"master":"no_found_violation","positive":12},{"method":"core","size":72,"W":14000000,"B":1000000,"bound":14,"master":"no_found_violation","positive":14},{"method":"core","size":96,"W":14187500,"B":1000000,"bound":15,"master":"no_found_violation","positive":62},{"method":"core","size":144,"W":15311919,"B":1126473,"bound":14,"master":"master_unresolved","positive":125}],"plans":[{"slots":24,"occupied":24,"peak":9031,"affected":28,"edges":31,"pairs":33,"assignment":"380827c1ac161130ad6f85aa99dd4bf84284edd012eae2729b14701b3fe802e5","load":[7379,7057,8567,6233,9031,7554,6248,3660,5178,5088,3658,3658,3658,3662,4470,3658,3658,3658,3659,3657,3951,3657,3657,3658],"classes":[224,225,207,171,193,160,145,305,137,121,317,350,264,325,100,375,295,401,348,274,84,346,378,327],"floor":4930,"selected":"saturation","control":94,"gained":83,"lost":17,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":1,"lost":3,"affected":3,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962},"1/1-3":{"people":2158,"gained":0,"lost":0,"affected":0,"registrations":4626},"1/4-5":{"people":2702,"gained":0,"lost":0,"affected":0,"registrations":12296},"1/6-7":{"people":1371,"gained":6,"lost":2,"affected":2,"registrations":8734},"1/8+":{"people":1009,"gained":76,"lost":12,"affected":23,"registrations":9634}},"unbalanced":9031,"merges":null,"receipt":"e2c96cc4b74dbf0e816f191958a6db82698bc1302b8a5bb7c4447583122ce760"},{"slots":25,"occupied":25,"peak":8889,"affected":14,"edges":17,"pairs":17,"assignment":"59bfd1113a89561a21155661f24cad329920b6eed311dee4df021d37fc790dae","load":[7121,8564,6595,8889,8054,5380,4190,6304,4981,5045,3327,4158,3490,5196,3759,3326,3326,3327,3327,3329,3326,3325,3325,3325,3325],"classes":[220,210,191,186,174,154,151,151,154,141,244,133,119,122,114,235,182,248,357,387,448,390,363,452,546],"floor":4733,"selected":"saturation","control":93,"gained":89,"lost":10,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962},"1/1-3":{"people":2158,"gained":1,"lost":0,"affected":0,"registrations":4626},"1/4-5":{"people":2702,"gained":0,"lost":0,"affected":0,"registrations":12296},"1/6-7":{"people":1371,"gained":5,"lost":0,"affected":0,"registrations":8734},"1/8+":{"people":1009,"gained":83,"lost":10,"affected":14,"registrations":9634}},"unbalanced":8889,"merges":null,"receipt":"25e007845e5cc22372c1b5de0247c6265e6b7c43b38c926c88c1a8cf83ae803b"},{"slots":26,"occupied":26,"peak":8414,"affected":6,"edges":7,"pairs":7,"assignment":"5da4d46ad07dd62b45411c08a52abaaa8d8140651595f8455e29fea551ba122d","load":[8414,4855,6716,3683,8017,3674,7472,3680,8033,3679,4203,3674,3994,3674,3700,3674,3675,3790,3674,3680,3957,3677,3686,3676,3674,3683],"classes":[199,131,195,247,187,207,166,302,140,342,124,312,121,375,124,335,260,76,323,337,82,331,318,171,358,309],"floor":4551,"selected":"saturation","control":62,"gained":61,"lost":5,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":1,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962},"1/1-3":{"people":2158,"gained":0,"lost":0,"affected":0,"registrations":4626},"1/4-5":{"people":2702,"gained":0,"lost":0,"affected":0,"registrations":12296},"1/6-7":{"people":1371,"gained":5,"lost":0,"affected":0,"registrations":8734},"1/8+":{"people":1009,"gained":55,"lost":5,"affected":6,"registrations":9634}},"unbalanced":8414,"merges":null,"receipt":"083a504dfdb4f1c8221c3d4542406ebc02ffd123332f7075cbd36ff43c902ff8"},{"slots":27,"occupied":27,"peak":8634,"affected":2,"edges":2,"pairs":2,"assignment":"68d4f16851b840ccae21d635ba5910509f575cfb15529899e16f530ca96fe223","load":[6742,8213,8634,7768,4208,4951,4498,4980,3639,3448,3447,4608,3446,3448,4424,3453,3929,3446,3447,3446,3446,3446,3450,3456,3449,3446,3446],"classes":[203,191,168,159,146,137,141,118,128,206,219,92,170,311,96,105,82,368,367,332,324,317,343,335,294,414,306],"floor":4382,"selected":"saturation","control":45,"gained":45,"lost":2,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962},"1/1-3":{"people":2158,"gained":0,"lost":0,"affected":0,"registrations":4626},"1/4-5":{"people":2702,"gained":0,"lost":0,"affected":0,"registrations":12296},"1/6-7":{"people":1371,"gained":0,"lost":0,"affected":0,"registrations":8734},"1/8+":{"people":1009,"gained":45,"lost":2,"affected":2,"registrations":9634}},"unbalanced":8634,"merges":null,"receipt":"1987e8429a2049fc82a09905ec822747595717c9dc1574fd15567704ee0a09a6"},{"slots":28,"occupied":28,"peak":5002,"affected":0,"edges":0,"pairs":0,"assignment":"6ed00d02daea2551bbbcdbe59a4c2ca028b556681fc0551ef564dde8267590b9","load":[4168,4167,4973,4167,5002,4173,4167,4167,4167,4167,4167,4167,4167,4167,4167,4167,4166,4167,4166,4166,4166,4166,4166,4166,4166,4166,4166,4167],"classes":[47,71,37,109,48,49,148,118,124,96,153,153,97,152,136,142,146,131,220,312,446,371,458,466,447,469,452,474],"floor":4226,"selected":"saturation","control":34,"gained":34,"lost":0,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962},"1/1-3":{"people":2158,"gained":0,"lost":0,"affected":0,"registrations":4626},"1/4-5":{"people":2702,"gained":0,"lost":0,"affected":0,"registrations":12296},"1/6-7":{"people":1371,"gained":1,"lost":0,"affected":0,"registrations":8734},"1/8+":{"people":1009,"gained":33,"lost":0,"affected":0,"registrations":9634}},"unbalanced":8002,"merges":[[892,329],[1217,338],[824,316],[1222,348],[905,292],[603,354],[862,315],[943,364],[805,332],[850,402],[750,360],[734,295],[759,411],[877,409],[692,406],[717,390],[733,331],[653,392],[602,313],[603,319],[569,234],[492,313],[593,339],[534,330],[560,328],[562,351],[641,337],[935,322],[787,308],[968,395],[832,318],[689,363],[826,352],[847,383],[812,347],[801,409],[795,346],[728,324],[788,442],[897,389],[756,401],[748,406],[808,344],[739,399],[743,343],[674,374],[655,334],[713,364],[621,390],[703,403],[691,382],[593,394],[698,371],[889,329],[1601,320],[1226,329],[759,390],[796,328],[989,386],[841,339],[850,455],[806,382],[928,302],[801,426],[945,411],[763,429],[802,409],[676,348],[695,379],[636,352],[593,356],[839,360],[640,378],[659,364],[731,398],[627,350],[681,392],[575,373],[971,351],[762,312],[717,407],[846,334],[859,391],[936,335],[940,433],[850,353],[788,328],[711,406],[725,372],[842,405],[778,415],[845,352],[704,383],[632,351],[618,377],[874,384],[643,392],[668,405],[699,368],[636,381],[603,352],[810,349],[1279,354],[823,461],[931,372],[1068,440],[871,410],[931,528],[910,445],[1143,387],[942,520],[911,489],[847,473],[805,468],[777,428],[762,432],[686,418],[626,378],[1007,378],[724,445],[728,420],[832,424],[703,439],[754,419],[658,392],[658,357],[763,326],[769,362],[679,376],[870,412],[735,334],[941,309],[712,399],[809,373],[732,424],[731,403],[662,303],[666,349],[571,310],[594,332],[678,317],[584,351],[566,331],[619,338],[635,343],[643,349],[562,343],[904,365],[760,453],[577,381],[735,469],[765,433],[753,392],[785,501],[729,452],[706,485],[785,454],[758,398],[688,429],[692,397],[688,450],[769,425],[769,439],[706,450],[915,436],[671,451],[702,447],[730,438],[918,380],[836,341],[996,496],[740,366],[850,326],[892,443],[747,383],[797,421],[848,438],[999,367],[741,389],[792,368],[729,393],[919,359],[713,369],[675,391],[962,373],[728,389],[732,385],[904,351],[731,382],[903,513],[856,448],[848,362],[793,508],[787,458],[705,486],[770,494],[753,384],[656,432],[625,428],[689,420],[749,395],[637,406],[609,418],[655,423],[687,456],[620,396],[708,428],[916,429],[638,378],[733,370],[744,401],[686,388],[828,404],[766,421],[828,346],[678,371],[616,366],[612,386],[792,374],[590,391],[681,388],[739,415],[753,417],[639,413],[854,415],[838,454],[842,443],[723,496],[674,433],[812,495],[724,478],[920,415],[731,443],[660,458],[696,492],[869,446],[619,445],[655,443],[737,468],[708,491],[710,490],[873,474],[779,415],[772,473],[882,443],[909,435],[868,470],[823,360],[649,418],[731,375],[712,402],[702,394],[745,419],[680,440],[678,402],[774,455],[618,421],[761,396],[771,428],[721,377],[759,437],[686,405],[802,352],[787,379],[650,325],[699,355],[773,336],[620,337],[597,340],[750,353],[656,352],[745,378],[702,342],[790,465],[924,497],[705,474],[781,433],[674,444],[736,429],[667,461],[767,447],[667,457],[722,491],[762,476],[749,491],[798,512],[792,442],[886,463],[715,455],[774,390],[718,432],[787,404],[736,433],[786,411],[718,429],[706,398],[688,414],[648,427],[605,421],[709,423],[792,473],[912,414],[872,469],[798,387],[839,464],[822,433],[818,445],[744,456],[827,457],[744,439],[783,507],[781,440],[816,430],[804,432],[749,428],[746,442],[786,434],[818,430],[764,452],[760,459],[683,442],[725,469],[848,431],[915,382],[826,339],[804,388],[943,393],[891,396],[851,414],[864,410],[836,413],[760,415],[935,384],[805,352],[945,442],[816,417],[875,405],[853,439],[800,417],[814,469],[893,456],[823,442],[822,402],[743,397],[844,387],[771,390],[861,432],[893,417],[761,400],[955,451],[854,416],[902,445],[855,479],[878,466],[922,456],[916,474],[760,410],[704,419],[798,405],[908,439],[750,453],[756,410],[859,404],[961,469],[783,457],[854,468],[1036,479],[829,427],[746,453],[872,499],[893,472],[825,458],[763,437],[824,451],[768,450],[973,471],[778,417],[880,432]],"receipt":"70f3ea2e2fa78bb51748ec39de191b868c7cb8a88a06b1b0689b25ae10d8d2ee"},{"slots":29,"occupied":29,"peak":5586,"affected":0,"edges":0,"pairs":0,"assignment":"f670cdd2b7c304fb99ffd542185a5a9bca9d4ce7630ac3cbb14549521856b76b","load":[3922,3922,4867,3922,5586,3922,5527,3922,3923,3922,4282,3922,3922,3922,3922,3922,3922,3922,3922,3922,3922,3922,3922,3922,3922,3923,3922,3922,3922],"classes":[64,143,48,326,43,136,48,240,64,239,42,107,166,314,83,343,104,401,140,321,301,339,314,279,282,313,287,290,295],"floor":4080,"selected":"saturation","control":26,"gained":26,"lost":0,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962},"1/1-3":{"people":2158,"gained":0,"lost":0,"affected":0,"registrations":4626},"1/4-5":{"people":2702,"gained":0,"lost":0,"affected":0,"registrations":12296},"1/6-7":{"people":1371,"gained":2,"lost":0,"affected":0,"registrations":8734},"1/8+":{"people":1009,"gained":24,"lost":0,"affected":0,"registrations":9634}},"unbalanced":8177,"merges":[[753,329],[933,347],[678,422],[976,335],[675,336],[1045,350],[718,337],[707,240],[624,337],[905,312],[841,345],[609,295],[667,339],[740,303],[670,380],[597,288],[550,316],[718,306],[589,341],[721,332],[669,368],[678,314],[675,326],[632,299],[533,319],[502,288],[546,294],[685,317],[936,467],[635,460],[984,452],[648,391],[1025,483],[666,419],[658,306],[672,432],[750,327],[761,389],[696,366],[663,423],[654,397],[688,417],[702,412],[508,364],[812,336],[603,389],[694,407],[619,399],[664,400],[598,354],[731,398],[561,402],[596,376],[644,400],[604,352],[871,603],[1592,405],[768,436],[1656,422],[677,465],[787,262],[848,448],[1055,342],[859,417],[791,388],[747,378],[1039,379],[711,418],[837,328],[581,407],[939,323],[520,344],[663,423],[660,414],[735,431],[674,323],[690,342],[696,409],[628,368],[634,377],[744,394],[877,561],[612,484],[941,595],[656,454],[684,395],[635,489],[662,438],[586,433],[763,502],[764,490],[701,483],[695,463],[721,458],[631,444],[749,436],[654,413],[649,441],[731,459],[705,478],[626,403],[733,471],[659,451],[614,439],[610,443],[667,436],[848,428],[1926,404],[862,470],[807,267],[882,441],[1277,338],[972,403],[859,402],[733,408],[1137,350],[786,448],[894,344],[710,423],[791,321],[718,405],[804,435],[713,431],[888,445],[876,408],[873,380],[771,424],[658,413],[767,427],[714,396],[1003,454],[754,396],[805,307],[674,425],[742,340],[763,375],[733,365],[790,416],[734,392],[759,404],[706,340],[556,379],[729,340],[678,387],[785,405],[728,418],[667,381],[704,336],[731,403],[611,392],[641,370],[634,391],[607,374],[1038,501],[1224,308],[937,469],[1392,354],[1024,420],[919,392],[845,407],[1265,393],[985,470],[1124,360],[693,460],[988,324],[738,432],[983,489],[806,477],[924,437],[910,362],[889,369],[795,430],[707,371],[755,436],[791,418],[850,336],[644,412],[675,351],[645,370],[744,365],[792,414],[630,408],[748,428],[749,361],[653,365],[855,347],[625,334],[892,418],[723,394],[782,385],[798,363],[608,384],[635,402],[709,388],[716,372],[782,373],[629,330],[737,263],[776,304],[896,269],[721,295],[736,281],[806,356],[776,256],[583,316],[952,222],[615,315],[875,339],[625,332],[699,319],[825,290],[613,260],[713,315],[567,299],[605,325],[613,301],[800,321],[681,378],[621,397],[683,405],[643,397],[567,407],[681,376],[573,393],[662,348],[586,363],[668,419],[586,429],[713,427],[606,362],[671,407],[734,445],[684,415],[552,362],[559,357],[882,367],[527,275],[667,295],[796,293],[609,326],[729,296],[571,343],[680,282],[591,334],[702,368],[469,313],[691,382],[579,281],[560,290],[611,316],[569,316],[500,313],[641,315],[686,334],[684,390],[693,346],[662,409],[650,340],[559,381],[685,305],[521,318],[747,398],[654,378],[454,293],[662,315],[598,345],[708,378],[588,342],[584,359],[670,368],[674,380],[695,366],[721,371],[638,331],[673,359],[882,287],[601,336],[703,401],[726,384],[689,386],[633,333],[676,331],[639,363],[638,348],[661,347],[715,347],[731,337],[716,443],[672,361],[649,421],[726,344],[620,359],[728,421],[743,448],[699,414],[705,366],[680,377],[698,402],[639,354],[630,380],[702,396],[622,419],[788,311],[527,365],[671,296],[623,399],[650,411],[652,406],[595,386],[657,349],[682,309],[603,368],[548,350],[535,337],[635,365],[670,363],[678,401],[890,388],[665,418],[813,437],[780,471],[745,418],[740,386],[701,406],[625,432],[679,398],[656,397],[650,405],[597,343],[721,293],[575,317],[677,391],[707,362],[675,390],[680,325],[719,283],[622,329],[628,325],[573,336],[719,339],[610,354],[757,381],[601,401],[738,410],[672,412],[648,354],[614,375],[784,414],[734,387],[977,345],[714,356],[625,333],[948,367],[769,366],[666,336],[801,311],[757,297],[677,358],[612,334],[670,326],[639,337],[721,389],[704,412],[659,410],[721,364],[738,368],[711,385],[650,347],[738,357],[709,369],[625,412],[830,397],[847,375],[797,401],[698,437],[731,410],[570,373],[586,348],[602,406],[688,364],[720,382],[826,449],[584,396],[805,372],[708,406],[794,362],[654,401],[675,422],[590,377],[590,377],[756,385],[659,337],[706,381],[691,341],[670,327],[547,337],[714,398],[678,362],[588,363],[686,377],[679,394],[753,388],[590,371],[776,388],[685,372],[631,364]],"receipt":"94d2a48ddabbd0acb73296311e26b9fd72c7a1df568f330c8a1b8798397b33f1"},{"slots":30,"occupied":30,"peak":4301,"affected":0,"edges":0,"pairs":0,"assignment":"a074e0d3ada57cd802883260e7ff5b49cb4c3638b456627f3f03638037f2a84d","load":[3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,4301,3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,3926,3925,4086],"classes":[133,128,185,116,228,153,121,238,87,241,96,34,320,311,277,240,87,186,353,299,302,255,228,263,139,312,199,265,245,31],"floor":3944,"selected":"saturation","control":11,"gained":11,"lost":0,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962},"1/1-3":{"people":2158,"gained":0,"lost":0,"affected":0,"registrations":4626},"1/4-5":{"people":2702,"gained":0,"lost":0,"affected":0,"registrations":12296},"1/6-7":{"people":1371,"gained":0,"lost":0,"affected":0,"registrations":8734},"1/8+":{"people":1009,"gained":11,"lost":0,"affected":0,"registrations":9634}},"unbalanced":5772,"merges":[[654,440],[855,431],[716,424],[665,443],[723,399],[729,357],[629,377],[779,412],[748,410],[595,357],[865,404],[661,421],[621,407],[669,456],[770,395],[733,353],[838,322],[623,298],[699,327],[518,339],[624,332],[634,353],[672,381],[635,322],[647,379],[731,339],[704,369],[819,382],[712,339],[751,440],[751,476],[782,481],[652,397],[713,390],[672,437],[751,459],[659,404],[663,394],[791,462],[653,442],[681,409],[640,407],[673,427],[601,306],[640,367],[553,323],[601,365],[560,325],[489,301],[726,375],[675,399],[672,371],[654,432],[659,404],[604,385],[734,380],[778,378],[801,454],[750,436],[721,412],[741,400],[646,395],[818,448],[650,419],[650,377],[683,403],[672,427],[726,385],[675,448],[657,399],[751,364],[773,369],[712,347],[709,354],[538,359],[680,342],[780,386],[774,397],[646,343],[703,426],[765,393],[564,389],[916,375],[717,375],[713,416],[806,394],[694,372],[752,423],[806,398],[583,383],[606,343],[891,399],[640,457],[692,395],[661,421],[638,354],[792,359],[631,359],[567,261],[622,285],[501,299],[575,282],[589,332],[654,361],[564,286],[648,397],[779,403],[519,347],[700,384],[767,318],[600,369],[682,421],[725,434],[706,429],[612,408],[695,397],[738,407],[735,451],[609,426],[677,442],[631,410],[743,387],[634,343],[594,310],[636,341],[601,308],[608,328],[767,369],[761,386],[700,350],[673,435],[636,389],[653,416],[688,382],[604,346],[719,358],[658,384],[663,386],[638,356],[520,343],[926,374],[608,402],[631,366],[636,395],[751,336],[723,341],[678,291],[601,264],[561,253],[548,314],[603,281],[733,330],[697,329],[853,274],[635,387],[717,332],[602,336],[734,332],[672,299],[693,370],[668,345],[783,338],[671,330],[801,339],[699,414],[584,360],[621,381],[712,322],[693,322],[803,297],[584,291],[639,287],[637,302],[616,279],[668,297],[618,333],[542,286],[574,359],[759,347],[624,331],[709,329],[788,303],[676,375],[860,399],[667,374],[775,386],[696,449],[637,442],[626,420],[810,390],[807,370],[664,359],[677,327],[566,306],[629,371],[587,334],[616,354],[728,374],[561,346],[580,414],[683,391],[687,375],[714,374],[714,327],[665,360],[653,337],[865,385],[598,372],[547,360],[632,420],[667,343],[853,366],[746,308],[605,299],[510,279],[523,305],[495,298],[707,357],[686,329],[546,289],[612,406],[690,358],[521,318],[804,365],[885,338],[639,352],[696,378],[635,447],[673,407],[645,430],[773,364],[761,335],[638,342],[686,329],[635,329],[636,352],[515,297],[617,372],[628,353],[650,324],[652,419],[673,373],[693,381],[689,339],[599,318],[633,333],[604,409],[703,359],[537,369],[533,323],[607,337],[608,315],[580,319],[564,298],[578,314],[594,282],[557,285],[592,335],[502,284],[634,367],[625,339],[702,359],[595,325],[613,280],[710,450],[628,353],[760,420],[804,355],[699,307],[646,247],[496,248],[584,205],[519,279],[532,188],[649,293],[705,318],[681,247],[693,354],[872,310],[623,313],[689,311],[1268,250],[680,493],[742,460],[676,429],[606,410],[639,378],[614,392],[757,365],[868,424],[785,380],[625,431],[614,396],[613,361],[748,449],[588,407],[733,442],[666,427],[566,353],[716,426],[605,390],[599,332],[648,351],[591,358],[643,345],[729,410],[695,353],[716,385],[613,364],[613,319],[753,458],[646,381],[660,392],[808,382],[649,325],[680,414],[677,393],[731,401],[661,351],[686,349],[725,380],[720,346],[683,377],[649,400],[558,328],[679,443],[609,397],[754,384],[757,391],[707,359],[780,299],[744,331],[651,293],[721,298],[545,311],[602,305],[649,348],[678,362],[628,278],[586,377],[672,343],[589,346],[816,352],[715,335],[753,285],[643,262],[550,234],[549,280],[542,240],[671,306],[704,311],[740,276],[541,356],[652,317],[624,297],[813,301],[715,272],[963,300],[739,270],[577,305],[681,257],[757,281],[907,307],[627,241],[633,335],[794,303],[681,304],[948,332],[681,275],[795,287],[720,313],[868,287],[544,290],[881,275],[531,236],[639,374],[687,302],[671,314],[770,284],[473,236],[912,326],[867,281],[575,291],[660,306],[532,250],[732,350],[728,292],[751,320],[735,298],[492,217],[891,330],[655,334],[578,346],[422,287],[675,395],[597,348],[829,360],[596,307],[559,227],[663,288],[666,291],[644,242],[759,353],[646,296],[633,312],[720,295],[468,196],[666,341],[620,235],[721,378],[614,325],[610,372],[847,353],[656,271],[670,312],[615,375],[748,348],[771,354],[753,333],[687,300],[639,341],[647,322],[587,290],[572,296],[500,199],[683,378],[702,433],[667,379],[459,287],[606,375],[785,371],[709,274],[652,330],[543,249],[690,315]],"receipt":"43aa636f2d61d3ee3c2f21d9e529cfc192bd6c73a202cbf4e6327498f229b763"},{"slots":31,"occupied":31,"peak":4139,"affected":0,"edges":0,"pairs":0,"assignment":"bdaa1e1bf4fc51f3fc1dba9cf8b1c1380cd67acc6efad923b75052583c1aa621","load":[4133,3790,4139,3937,3790,3790,3790,3790,3790,3790,3789,3789,3789,3790,3789,3790,3789,3790,3789,3790,3789,3789,3789,3789,3789,3789,3790,3789,3789,3789,3790],"classes":[26,106,33,36,53,74,136,98,42,139,84,80,136,139,121,137,129,119,125,125,396,371,392,393,374,401,373,335,398,329,372],"floor":3817,"selected":"saturation","control":6,"gained":6,"lost":0,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962},"1/1-3":{"people":2158,"gained":0,"lost":0,"affected":0,"registrations":4626},"1/4-5":{"people":2702,"gained":0,"lost":0,"affected":0,"registrations":12296},"1/6-7":{"people":1371,"gained":2,"lost":0,"affected":0,"registrations":8734},"1/8+":{"people":1009,"gained":4,"lost":0,"affected":0,"registrations":9634}},"unbalanced":8279,"merges":[[711,293],[1243,209],[1030,214],[686,204],[852,226],[589,315],[630,228],[864,222],[694,316],[712,251],[762,289],[710,310],[665,342],[735,331],[660,366],[616,295],[534,254],[654,316],[627,270],[533,276],[566,276],[515,290],[549,259],[512,295],[498,254],[471,272],[438,235],[539,278],[594,290],[510,295],[727,310],[746,323],[602,229],[722,349],[579,357],[730,332],[789,323],[677,363],[582,306],[703,372],[675,385],[661,404],[723,376],[582,342],[627,339],[497,311],[661,367],[615,345],[524,340],[603,330],[604,359],[523,307],[567,347],[568,339],[619,364],[577,339],[556,349],[547,339],[508,328],[1103,252],[764,212],[933,287],[562,351],[861,274],[988,246],[614,331],[856,291],[691,308],[807,364],[683,383],[591,322],[645,373],[619,357],[657,334],[732,325],[513,281],[503,285],[648,308],[583,321],[578,278],[546,308],[560,293],[493,282],[494,289],[566,279],[619,281],[483,311],[647,192],[843,261],[567,330],[775,276],[755,210],[617,320],[788,266],[620,294],[742,355],[652,339],[729,355],[605,336],[610,348],[632,304],[599,325],[466,259],[542,250],[535,247],[511,269],[498,266],[497,271],[558,277],[453,272],[422,243],[523,272],[613,295],[517,289],[623,228],[756,240],[977,187],[706,190],[693,260],[560,213],[496,235],[676,287],[615,277],[577,250],[613,286],[555,288],[681,251],[750,253],[526,240],[683,261],[661,255],[519,257],[636,247],[622,244],[566,220],[520,245],[465,231],[567,262],[634,271],[561,247],[616,352],[727,283],[642,270],[594,345],[771,270],[531,298],[726,421],[713,404],[663,365],[640,368],[628,397],[550,290],[574,342],[534,326],[533,308],[614,321],[618,333],[505,301],[499,287],[578,312],[521,301],[641,314],[546,329],[604,313],[582,315],[827,327],[577,270],[656,376],[596,362],[493,348],[619,404],[645,421],[579,383],[613,408],[579,388],[628,351],[635,342],[534,321],[690,379],[566,347],[564,395],[635,363],[595,364],[573,359],[596,338],[543,371],[541,359],[564,377],[595,377],[724,220],[707,335],[729,272],[582,282],[743,361],[760,359],[677,332],[698,371],[612,343],[738,276],[848,306],[599,283],[710,279],[787,304],[617,293],[660,274],[690,270],[564,303],[618,297],[505,275],[588,325],[530,307],[589,264],[551,291],[756,239],[585,298],[780,326],[616,313],[745,352],[610,344],[593,331],[643,251],[691,302],[485,243],[506,246],[599,266],[501,307],[477,252],[497,254],[516,263],[498,276],[362,224],[587,293],[566,254],[435,274],[671,336],[523,350],[704,385],[676,419],[735,384],[715,401],[644,394],[706,344],[567,358],[601,338],[607,349],[661,371],[630,363],[586,319],[609,356],[626,349],[635,340],[642,327],[636,363],[577,345],[516,352],[560,309],[701,368],[656,373],[613,356],[625,371],[603,363],[668,300],[599,341],[607,300],[610,276],[595,287],[582,320],[545,285],[569,254],[645,322],[508,282],[559,281],[621,317],[682,314],[472,270],[646,389],[567,385],[633,381],[493,360],[618,361],[532,334],[504,318],[495,318],[513,328],[492,331],[610,388],[515,335],[538,344],[550,351],[494,305],[539,336],[512,341],[478,348],[574,353],[618,431],[602,351],[625,427],[568,399],[640,338],[594,352],[514,333],[582,367],[643,379],[578,375],[519,332],[644,393],[556,375],[572,405],[584,358],[570,390],[532,354],[601,412],[646,390],[716,439],[633,405],[696,380],[613,422],[552,361],[570,378],[637,376],[704,429],[637,391],[667,397],[604,392],[680,385],[584,384],[610,395],[625,391],[574,412],[659,410],[612,387],[714,364],[722,388],[639,355],[522,346],[654,375],[681,394],[556,359],[559,369],[582,351],[532,348],[639,367],[637,367],[553,377],[549,372],[738,429],[789,366],[733,353],[594,352],[620,366],[755,385],[576,412],[757,369],[612,346],[771,384],[635,389],[589,356],[607,374],[599,379],[586,375],[646,358],[639,352],[663,362],[605,377],[666,376],[705,402],[617,337],[654,348],[683,370],[574,361],[635,339],[658,400],[558,379],[660,381],[838,355],[775,314],[678,318],[757,331],[551,332],[716,312],[679,308],[693,318],[596,331],[517,323],[758,332],[637,316],[571,332],[779,329],[773,332],[870,386],[595,369],[718,336],[666,346],[635,359],[526,351],[580,345],[627,322],[571,359],[699,347],[692,317],[615,310],[717,330],[778,317],[616,302],[583,325],[730,333],[600,319],[699,304],[582,286],[797,333],[697,344],[642,377],[690,364],[588,324],[642,366],[692,342],[756,369],[624,373],[642,323],[763,356],[658,387],[713,337],[705,349],[657,346],[662,346],[616,345],[673,344],[656,342],[697,336],[631,368],[650,335],[613,389],[688,361],[677,375],[694,377],[656,374],[667,343],[792,362],[749,360],[743,359],[545,337],[624,330],[698,354],[748,361],[614,318],[751,351],[597,336],[666,356],[736,323],[682,322],[608,375],[705,399],[733,348],[652,342],[605,375],[638,346],[589,370],[590,355],[662,358],[579,360],[718,321],[718,361],[744,348],[545,359],[687,370]],"receipt":"7b319792233289ab890d609444d227d642273c6e42c5e5d01feefff60e4937f8"}],"clique":{"size":24,"covered_edges":276,"digest":"bc4aa059cfdf11fc03fc1fc4a0848b4f3573c9a456009a77d99615eefed1b3c4"}},"bracket":{"graph":{"people":14811,"classes":4209,"registrations":83024,"edges":120573,"singletons":94409,"weighted":201409,"largest_basket":12,"levels":{"0":14811}},"bounds":[[15,21],[15,21],[16,21],[16,20]],"first":[{"slots":39,"occupied":39,"peak":4933,"affected":0,"edges":0,"pairs":0,"assignment":"2703990c9aa7272528fe93cde15f19227f2efb078a7237932e80411853524c6f","method":"source","role":"free"},{"slots":26,"occupied":26,"peak":8377,"affected":0,"edges":0,"pairs":0,"assignment":"76d2f77f9b0340470d16e45444d9155347b05c4c5a6186ddb9a3d4c22cc63916","method":"degree","role":"free"},{"slots":24,"occupied":24,"peak":6802,"affected":0,"edges":0,"pairs":0,"assignment":"8cc985807874bad83789a2a7700a477e992d83d972f9188de9d5f35bb6b1ce77","method":"smallest_last","role":"free"},{"slots":21,"occupied":21,"peak":8216,"affected":0,"edges":0,"pairs":0,"assignment":"d00270e29a5f6a4e00afe4a2aa334aa10b6ce324e687ddb54a86ae5729f087f2","method":"saturation","role":"free"},{"slots":8,"occupied":8,"peak":10381,"affected":7888,"edges":7941,"pairs":10170,"assignment":"a0add09af96d71c7e4d6b20cddf766af287d7d150c366c6ac8a2ff4339e70762","method":"greedy","role":"limited"},{"slots":8,"occupied":8,"peak":10456,"affected":7343,"edges":7329,"pairs":9500,"assignment":"ffcda273b565ca1f79ca90ea79cde640e323b0d8fa81c85aac064ea192f56d1b","method":"pairs","role":"limited"},{"slots":8,"occupied":8,"peak":10381,"affected":6854,"edges":8076,"pairs":10454,"assignment":"637f662ea29106714f185b4a0a78f725533c37faf599653a3634ac4775e272dc","method":"people","role":"limited"},{"slots":12,"occupied":12,"peak":7700,"affected":3388,"edges":3164,"pairs":3679,"assignment":"c81792d6b6192b85679275cea0b09fa91240429b6ff9b1b9e7a1af37cc5dee29","method":"greedy","role":"limited"},{"slots":12,"occupied":12,"peak":7768,"affected":2974,"edges":2798,"pairs":3297,"assignment":"04b4c540340156a5ec3593278125788167b695dbb349b711b448f4f5374ee6d1","method":"pairs","role":"limited"},{"slots":12,"occupied":12,"peak":7743,"affected":2880,"edges":2945,"pairs":3473,"assignment":"9e67a84a87ec4c61554c4f43b43900010561d3b87eee6ade08760a470091c150","method":"people","role":"limited"},{"slots":16,"occupied":16,"peak":5498,"affected":1550,"edges":1461,"pairs":1612,"assignment":"35263f680f869c2dfbaebe700286d64f2dddfd5dc85d93e1b82beb17fdee72b1","method":"greedy","role":"limited"},{"slots":16,"occupied":16,"peak":6033,"affected":1352,"edges":1269,"pairs":1430,"assignment":"69998b42c4b2a5bdd2a8f02a7ae2965e4281f1c519f8f5d477cd94ee5bf6b315","method":"pairs","role":"limited"},{"slots":16,"occupied":16,"peak":6045,"affected":1317,"edges":1288,"pairs":1453,"assignment":"ca51b809d955c79bdb46f56d851006d4ddc93bc80108488ac4e2e3f1c198507c","method":"people","role":"limited"},{"slots":20,"occupied":20,"peak":4412,"affected":551,"edges":529,"pairs":557,"assignment":"a1fe5f65c986e4fb2971d26702c01f046e9b10e0800bade2244c8354ef7cbab1","method":"greedy","role":"limited"},{"slots":20,"occupied":20,"peak":5214,"affected":474,"edges":456,"pairs":483,"assignment":"4962f63265adf3d519bf77d64673fd522069ea9c57e8467744eb5bf6e81cddbb","method":"pairs","role":"limited"},{"slots":20,"occupied":20,"peak":5170,"affected":474,"edges":461,"pairs":491,"assignment":"5b83e16aec5f4e4284dc812af84d415b4a27a21ceec6a810d129beb7e038d2bf","method":"people","role":"limited"},{"slots":24,"occupied":24,"peak":3463,"affected":233,"edges":229,"pairs":235,"assignment":"c791bbddf87dada66b324d2554307912e9de6887a0369c8c85772676c60e3a8f","method":"greedy","role":"limited"},{"slots":24,"occupied":24,"peak":3460,"affected":212,"edges":210,"pairs":215,"assignment":"34f8b937720783b8eb6e77c2c199d6e0d0da9a341fa4f27f2f82932e9be38fbd","method":"pairs","role":"limited"},{"slots":24,"occupied":24,"peak":3460,"affected":211,"edges":211,"pairs":216,"assignment":"8e6259e424fb62b9ac7681a86726520e63cc3023d60d14f91a944826fcb69005","method":"people","role":"limited"},{"slots":28,"occupied":28,"peak":2969,"affected":71,"edges":71,"pairs":71,"assignment":"dbe4be4f6fe03fac67afb9fca62972e318f557f218a2c372b02cd8e29936e0e7","method":"greedy","role":"limited"},{"slots":28,"occupied":28,"peak":2966,"affected":68,"edges":68,"pairs":69,"assignment":"949804851e0db1b62463caa2964420465fb7ec8f6962fdd5be301e650ac5818e","method":"pairs","role":"limited"},{"slots":28,"occupied":28,"peak":2966,"affected":68,"edges":68,"pairs":69,"assignment":"949804851e0db1b62463caa2964420465fb7ec8f6962fdd5be301e650ac5818e","method":"people","role":"limited"},{"slots":32,"occupied":32,"peak":2598,"affected":18,"edges":18,"pairs":18,"assignment":"b92b4948ff079c80ea56997e7ee6cfca521659ec8c834bb2d543ba7450469d0f","method":"greedy","role":"limited"},{"slots":32,"occupied":32,"peak":2595,"affected":16,"edges":16,"pairs":16,"assignment":"25dab3cf57c10ac697984272c463d18cd8c957f99fa876a3f0f9d40b415555d7","method":"pairs","role":"limited"},{"slots":32,"occupied":32,"peak":2595,"affected":16,"edges":16,"pairs":16,"assignment":"25dab3cf57c10ac697984272c463d18cd8c957f99fa876a3f0f9d40b415555d7","method":"people","role":"limited"},{"slots":36,"occupied":36,"peak":2310,"affected":2,"edges":2,"pairs":2,"assignment":"a8b822f17083e070aadfbbf19fd20494ec422ef351df2991c0cba375330281cc","method":"greedy","role":"limited"},{"slots":36,"occupied":36,"peak":2307,"affected":2,"edges":2,"pairs":2,"assignment":"ed4173b5cc1369f45c5036463fd661b618c863b6855e33e69121d36173871e74","method":"pairs","role":"limited"},{"slots":36,"occupied":36,"peak":2307,"affected":2,"edges":2,"pairs":2,"assignment":"ed4173b5cc1369f45c5036463fd661b618c863b6855e33e69121d36173871e74","method":"people","role":"limited"},{"slots":40,"occupied":40,"peak":2079,"affected":1,"edges":1,"pairs":1,"assignment":"11cef56b141d1b50b05afc54126e542959e33365e97c75ea0f42d3ce92a94d06","method":"greedy","role":"limited"},{"slots":40,"occupied":40,"peak":2076,"affected":1,"edges":1,"pairs":1,"assignment":"d2b3d585ef9eb0619542d19016917d25bc9e0fb068c10e3bb6d018baa496cc6b","method":"pairs","role":"limited"},{"slots":40,"occupied":40,"peak":2076,"affected":1,"edges":1,"pairs":1,"assignment":"d2b3d585ef9eb0619542d19016917d25bc9e0fb068c10e3bb6d018baa496cc6b","method":"people","role":"limited"},{"slots":48,"occupied":48,"peak":1733,"affected":0,"edges":0,"pairs":0,"assignment":"43ed097ed10cdc17abc20a782dc76cc136fdf816f2b393f40ce9e7da1079d1ff","method":"greedy","role":"limited"},{"slots":48,"occupied":48,"peak":1730,"affected":0,"edges":0,"pairs":0,"assignment":"0dbd07efd056d23635f6268677fec22ee60439aaf3f29f61bc6f626965d2cfee","method":"pairs","role":"limited"},{"slots":48,"occupied":48,"peak":1730,"affected":0,"edges":0,"pairs":0,"assignment":"0dbd07efd056d23635f6268677fec22ee60439aaf3f29f61bc6f626965d2cfee","method":"people","role":"limited"}],"refined":[{"slots":15,"occupied":15,"peak":7758,"affected":2234,"edges":584,"pairs":2860,"assignment":"0af1a6cacb3cff700a19495d4da37e0ca797d03997b3b3fd6ff520201822d629","load":[4780,7557,7478,5345,5429,4888,4780,4779,4779,7758,4794,4778,4963,6137,4779],"classes":[497,172,164,158,156,175,430,466,588,205,187,405,184,182,240]},{"slots":16,"occupied":16,"peak":7695,"affected":1278,"edges":293,"pairs":1736,"assignment":"7118938c68746c6c019fafd4ba1b34bf5b3c5194f4202dc9e19bef4bae6ec45e","load":[4263,7459,7695,4381,4900,4263,6743,4265,4262,4341,5680,4479,4315,4366,4263,7349],"classes":[798,157,149,164,158,237,149,605,459,178,191,152,169,186,263,194]},{"slots":17,"occupied":17,"peak":7447,"affected":637,"edges":149,"pairs":645,"assignment":"a7fc05bf7659cb6245118266899ac156f4537dffa90837cdefe0a95369465efc","load":[3857,7447,6711,4762,4174,3857,6432,4198,5904,3857,4805,3856,3857,3856,4005,7330,4116],"classes":[659,156,139,141,147,284,161,168,191,752,150,293,190,226,196,187,169]},{"slots":18,"occupied":18,"peak":7238,"affected":878,"edges":188,"pairs":1330,"assignment":"4d1dc8bc2b7e47ca6ba88a1c0564d09228839ef290a7ddef1649faf8999fa389","load":[3920,6914,7101,4075,4469,4249,3943,3921,3920,3921,5070,4683,3920,3920,3920,7238,3920,3920],"classes":[374,128,143,126,132,164,132,193,448,570,144,136,236,307,361,172,219,224]},{"slots":19,"occupied":19,"peak":6100,"affected":408,"edges":72,"pairs":410,"assignment":"5704f1cf7331c123af0937381e1574ebf84c1347c0ca133b7c13a864ee9e1e04","load":[3943,5211,6100,3944,3943,3943,5768,3944,4800,3943,4201,4121,3943,3943,3943,5505,3943,3943,3943],"classes":[313,80,79,126,275,247,96,237,105,392,104,122,196,336,597,102,157,232,413]},{"slots":20,"occupied":20,"peak":6225,"affected":411,"edges":72,"pairs":415,"assignment":"5167a4590a73f87d800e956322a847f0abf7c9f99a6b03f4b7ee01fa3f9184d1","load":[3760,4031,6133,3786,4194,3759,5405,3759,3759,6225,4108,3978,3759,3759,3759,3759,3759,3759,3758,3815],"classes":[165,92,79,148,73,292,83,281,200,109,83,134,296,183,304,472,422,180,511,102]},{"slots":21,"occupied":21,"peak":4815,"affected":294,"edges":47,"pairs":295,"assignment":"3d261b3240ad5714b748829d68b3fe3c184146b2f57eafa67db5f67a969afac2","load":[3818,3817,3818,3818,3817,3817,4749,3817,3817,3817,3831,3817,3817,3817,3817,4815,3863,3817,3817,3817,4691],"classes":[282,178,229,191,224,248,80,260,290,316,74,214,223,215,226,81,101,217,375,124,61]},{"slots":24,"occupied":24,"peak":3628,"affected":26,"edges":10,"pairs":26,"assignment":"e496ca26ec3c388f86c3ea2eec4b469d91decb51c5659791c64fc0cecb06effe","load":[3452,3452,3452,3452,3452,3452,3451,3452,3454,3451,3451,3451,3454,3451,3451,3451,3628,3452,3451,3451,3452,3459,3451,3451],"classes":[177,104,88,324,197,219,178,129,98,218,187,195,137,176,228,146,49,193,238,167,143,190,199,229]},{"slots":28,"occupied":28,"peak":2966,"affected":0,"edges":0,"pairs":0,"assignment":"f1c7a8ffeab8a8a7904053099a4baa0a5f9847029e999f0c09585c30f823320a","load":[2965,2965,2965,2965,2965,2965,2965,2965,2965,2965,2966,2965,2965,2965,2965,2965,2965,2965,2965,2965,2965,2966,2965,2965,2965,2966,2965,2966],"classes":[142,148,146,143,164,142,157,122,154,155,170,142,152,149,160,137,140,160,184,146,138,142,141,153,144,172,142,164]},{"slots":32,"occupied":32,"peak":2595,"affected":0,"edges":0,"pairs":0,"assignment":"4fc1f8ade2b9f39580cf9f2f1594c8e86c86a8c765b237ed94957847f8fbae30","load":[2595,2595,2595,2595,2595,2595,2595,2595,2595,2594,2594,2594,2595,2594,2595,2594,2594,2594,2594,2594,2594,2594,2595,2594,2594,2594,2595,2594,2595,2595,2595,2594],"classes":[139,109,100,125,120,139,143,143,129,143,128,121,125,133,145,139,120,141,155,137,145,109,114,137,137,148,146,121,143,130,120,125]},{"slots":36,"occupied":36,"peak":2307,"affected":0,"edges":0,"pairs":0,"assignment":"effc1a7ed54b7f3760892b1e635f9a0f6fdff03ce25b95dc6ca0a410cb06d286","load":[2306,2306,2306,2306,2306,2306,2306,2306,2306,2306,2306,2306,2306,2307,2307,2306,2306,2307,2307,2307,2307,2307,2306,2306,2306,2307,2306,2306,2306,2306,2306,2306,2306,2306,2306,2306],"classes":[126,104,105,111,129,111,133,101,118,106,117,137,111,117,108,134,112,105,127,109,111,112,110,122,138,104,141,131,129,111,126,116,120,103,102,112]},{"slots":40,"occupied":40,"peak":2076,"affected":0,"edges":0,"pairs":0,"assignment":"f9fe529b3bc5adb3b265b2dbae954e8fb925efd105ec4857b70be3f579d9f492","load":[2076,2076,2076,2076,2076,2076,2076,2076,2076,2076,2076,2076,2076,2075,2076,2075,2076,2075,2075,2076,2075,2075,2075,2076,2076,2075,2075,2075,2076,2075,2075,2075,2076,2075,2075,2076,2075,2076,2076,2076],"classes":[123,96,84,102,88,96,86,131,93,112,121,107,107,98,115,115,118,103,120,93,99,101,92,96,93,111,104,104,118,88,116,116,121,110,99,86,96,95,123,133]},{"slots":48,"occupied":48,"peak":1730,"affected":0,"edges":0,"pairs":0,"assignment":"8668e15768dd07b9347a9fd8c6007f29eb1897e9eca329701cb3619ba622de10","load":[1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1730,1729,1729,1729,1729,1729,1730,1730,1729,1729,1729,1729,1729,1730,1730,1730,1730,1730,1729,1730,1730,1730,1729,1730,1730,1730,1729,1729,1729,1730,1730,1729,1730],"classes":[100,93,73,90,89,72,75,88,99,95,79,110,81,82,97,86,64,89,80,109,96,95,66,96,110,91,87,101,79,93,94,84,107,89,87,85,79,90,73,79,105,64,95,81,76,83,98,75]}],"weights":[{"method":"anchored","size":48,"W":15000000,"B":1000000,"bound":15,"master":"no_found_violation","positive":15},{"method":"anchored","size":72,"W":15000000,"B":1000000,"bound":15,"master":"no_found_violation","positive":15},{"method":"anchored","size":96,"W":15000000,"B":1000000,"bound":15,"master":"no_found_violation","positive":15},{"method":"anchored","size":144,"W":15649875,"B":1000001,"bound":16,"master":"no_found_violation","positive":106},{"method":"core","size":48,"W":13000000,"B":1000000,"bound":13,"master":"no_found_violation","positive":13},{"method":"core","size":72,"W":14000000,"B":1000000,"bound":14,"master":"no_found_violation","positive":14},{"method":"core","size":96,"W":14235298,"B":1000002,"bound":15,"master":"no_found_violation","positive":58},{"method":"core","size":144,"W":15407015,"B":1000001,"bound":16,"master":"no_found_violation","positive":101}],"plans":[{"slots":15,"occupied":15,"peak":7698,"affected":308,"edges":250,"pairs":311,"assignment":"0be3614b3933f3f5cf02bf8a7efa620956c74c1360b7bdc3507b806459eb6cac","load":[4550,6656,5950,7698,4197,7567,5686,7339,4727,7130,4196,4628,4232,4272,4196],"classes":[273,246,243,232,507,200,183,175,167,171,582,145,195,137,753],"floor":5535,"selected":"saturation","control":1416,"gained":1355,"lost":247,"cells":{"0/1-3":{"people":206,"gained":1,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":374,"lost":62,"affected":65,"registrations":33201},"0/6-7":{"people":6683,"gained":792,"lost":141,"affected":171,"registrations":42286},"0/8+":{"people":840,"gained":188,"lost":44,"affected":72,"registrations":6962}},"unbalanced":7698,"merges":null,"receipt":"8b8596e5f741e928f2f7a9721a8736474a299a940425dbc815e46fbb6be301c9"},{"slots":16,"occupied":16,"peak":7916,"affected":160,"edges":133,"pairs":161,"assignment":"a798a22fda85ecd51de050aebb5c7f68b1cbf008755d49ce1cef7928a8f00ed6","load":[6075,7916,3880,7632,7143,4672,5995,4774,6734,3464,5312,5024,3464,3463,3464,4012],"classes":[229,241,209,195,171,175,170,155,166,542,157,154,506,651,358,130],"floor":5189,"selected":"saturation","control":880,"gained":848,"lost":128,"cells":{"0/1-3":{"people":206,"gained":3,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":198,"lost":27,"affected":33,"registrations":33201},"0/6-7":{"people":6683,"gained":514,"lost":72,"affected":84,"registrations":42286},"0/8+":{"people":840,"gained":133,"lost":29,"affected":43,"registrations":6962}},"unbalanced":7916,"merges":null,"receipt":"a8de9d713711db708c51ee9550cf8cfed127b511686f4ec5822df258f9ff2fb8"},{"slots":17,"occupied":17,"peak":7909,"affected":83,"edges":56,"pairs":85,"assignment":"946038784445d49488ad11073a0dc29277d8bda1882fdd60d871e8b054390fe5","load":[5853,7909,4906,7580,5103,7241,5603,3553,3423,6482,4551,3237,3237,4636,3237,3237,3236],"classes":[239,234,193,190,200,168,175,160,176,134,138,171,447,104,339,534,607],"floor":4884,"selected":"saturation","control":373,"gained":355,"lost":65,"cells":{"0/1-3":{"people":206,"gained":1,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":67,"lost":12,"affected":16,"registrations":33201},"0/6-7":{"people":6683,"gained":220,"lost":34,"affected":40,"registrations":42286},"0/8+":{"people":840,"gained":67,"lost":19,"affected":27,"registrations":6962}},"unbalanced":7909,"merges":null,"receipt":"dab3c41ea2d82aadc99bf16fe9fc93f6b2569a15fc271293fa783f2b4852739a"},{"slots":18,"occupied":18,"peak":7869,"affected":38,"edges":32,"pairs":38,"assignment":"726f222b943989e267de5a5cb9ad47bdfb7a8f204e35daa48074b8a507762e31","load":[7869,5466,6219,7650,7242,4695,3670,6032,4413,3491,2890,4602,2861,4479,2861,2862,2861,2861],"classes":[228,225,197,189,170,147,173,138,153,137,151,126,181,103,387,581,473,450],"floor":4613,"selected":"saturation","control":140,"gained":137,"lost":35,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":15,"lost":10,"affected":10,"registrations":33201},"0/6-7":{"people":6683,"gained":85,"lost":15,"affected":17,"registrations":42286},"0/8+":{"people":840,"gained":37,"lost":10,"affected":11,"registrations":6962}},"unbalanced":7869,"merges":null,"receipt":"88c403ba8944f4744fd8bf1f69d2f1d7e380e3ad6ca5f0854e0dd6a8adc54674"},{"slots":19,"occupied":19,"peak":7858,"affected":2,"edges":2,"pairs":2,"assignment":"308c273d3dc080e8c27f8b49e9a6eedb85649f56fd3971a398c1ea32dab55ca2","load":[5909,7858,4928,7489,4226,7179,5260,4783,4798,3020,5796,2608,4111,2478,2674,2477,2477,2477,2476],"classes":[225,225,178,178,179,170,165,151,136,121,135,118,108,420,122,493,227,506,352],"floor":4370,"selected":"saturation","control":23,"gained":23,"lost":2,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":6,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":14,"lost":2,"affected":2,"registrations":42286},"0/8+":{"people":840,"gained":3,"lost":0,"affected":0,"registrations":6962}},"unbalanced":7858,"merges":null,"receipt":"547313112faa05c951b865b88c545ebbafd4a4e027a0a3f48fccdd6ac303d86c"},{"slots":20,"occupied":20,"peak":6055,"affected":0,"edges":0,"pairs":0,"assignment":"3e07b11c9f37b2cd8d0467d45ae2e529be015c6c5226635f7ee8a1d6a032b880","load":[6050,6055,3875,5885,3879,3875,3686,3686,5098,3686,3878,3882,3686,3687,3686,3686,3686,3686,3686,3686],"classes":[80,70,77,92,78,64,161,186,81,216,84,76,179,200,132,321,275,512,563,762],"floor":4152,"selected":"saturation","control":4,"gained":4,"lost":0,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":1,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":3,"lost":0,"affected":0,"registrations":6962}},"unbalanced":7411,"merges":[[2507,672],[1445,602],[2341,796],[1335,520],[1564,546],[1333,670],[1335,706],[1960,725],[1372,788],[1439,509],[1405,585],[1337,706],[1261,808],[1397,688],[1282,830],[1389,781],[1281,891],[1273,893],[1255,959],[1340,593],[2311,776],[1635,481],[1469,534],[1521,606],[1361,686],[1961,695],[1409,746],[1596,479],[1354,542],[1370,726],[1385,810],[1269,666],[1460,838],[1321,778],[1388,914],[1344,939],[1316,949],[1385,637],[738,366],[895,420],[809,447],[842,488],[1302,571],[859,578],[780,338],[984,435],[825,517],[861,543],[951,510],[871,605],[914,582],[835,614],[819,593],[870,634],[1276,515],[1467,582],[1294,647],[1295,708],[1907,741],[1212,775],[1332,544],[1340,620],[1291,752],[1336,831],[1388,747],[1226,796],[1234,762],[1207,893],[1342,950],[1273,957],[983,374],[1044,427],[879,476],[1128,498],[899,507],[1129,355],[967,367],[826,496],[829,545],[847,467],[969,570],[866,590],[917,623],[887,635],[823,621],[805,443],[825,468],[1233,506],[855,524],[943,386],[827,392],[826,545],[871,586],[836,493],[923,628],[883,575],[932,658],[901,650],[885,678],[824,507],[1061,574],[874,552],[918,414],[830,435],[807,564],[898,610],[769,503],[835,564],[862,616],[864,682],[883,666],[853,678],[1082,576],[931,642],[893,480],[857,460],[853,635],[916,623],[831,563],[857,651],[934,644],[874,694],[879,716],[882,736],[1033,661],[1242,462],[1141,599],[1140,649],[1053,640],[1222,633],[1049,742],[1060,676],[1153,814],[1086,776],[1082,809],[873,514],[873,512],[908,662],[919,741],[838,610],[930,687],[957,717],[904,734],[945,772],[915,767],[869,402],[824,513],[811,558],[831,480],[828,570],[806,538],[863,600],[794,615],[845,646],[862,500],[856,556],[929,521],[983,555],[891,572],[786,599],[851,606],[871,616],[832,621],[712,519],[886,662],[910,658],[935,696],[843,679],[807,688],[823,572],[882,701],[864,669],[844,720],[913,738],[934,821],[786,627],[822,597],[817,654],[814,660],[818,679],[941,761],[970,800],[967,794],[935,829],[902,746],[895,720],[957,808],[969,828],[932,841],[990,862]],"receipt":"335cf8d32921c2c31749dcc2c00abc43fc584abac3a7ae2b806ee9ba696257d8"},{"slots":21,"occupied":21,"peak":5495,"affected":0,"edges":0,"pairs":0,"assignment":"ad3366b7e1022d4f8343fba3d4bd76ee60faf90fa37e7412ca35b8952cda1569","load":[3750,5295,3783,5495,3782,3785,3750,3750,4608,3750,3757,3750,3750,3750,3750,3749,3749,3749,3749,3749,3774],"classes":[383,59,74,79,72,56,292,299,66,325,82,85,277,319,249,300,283,295,296,279,39],"floor":3954,"selected":"saturation","control":0,"gained":0,"lost":0,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962}},"unbalanced":8216,"merges":[[1290,521],[835,473],[1296,614],[894,438],[1015,435],[915,538],[877,551],[1030,484],[905,567],[886,388],[832,428],[882,567],[857,625],[879,564],[865,622],[921,596],[844,671],[875,605],[862,633],[342,131],[1151,526],[2044,660],[1368,456],[1343,482],[1189,588],[1237,642],[1691,563],[1174,667],[1331,473],[1204,492],[1234,703],[1139,747],[1086,659],[1232,771],[1192,734],[1214,796],[1132,765],[1053,698],[1230,279],[1292,599],[732,355],[833,402],[817,472],[888,492],[1123,468],[874,583],[765,354],[972,425],[810,505],[845,546],[938,502],[826,551],[843,534],[908,639],[802,546],[843,517],[884,312],[1163,500],[1366,522],[1176,616],[1214,682],[1617,579],[1126,785],[1141,501],[1245,572],[1202,700],[1189,785],[1353,725],[1174,754],[1170,734],[1187,846],[1165,848],[1248,761],[1228,372],[968,368],[989,418],[894,468],[1079,431],[905,530],[1003,347],[845,351],[873,503],[860,580],[827,465],[900,566],[785,539],[816,545],[879,529],[805,488],[965,275],[840,466],[841,475],[1073,469],[892,538],[898,351],[753,357],[853,534],[858,598],[837,511],[867,586],[879,547],[916,607],[837,588],[842,556],[871,280],[883,585],[886,525],[949,645],[853,438],[888,459],[886,675],[916,680],[830,571],[849,628],[935,657],[904,687],[884,658],[901,647],[1059,383],[972,562],[971,687],[863,492],[843,490],[880,661],[951,725],[903,635],[914,668],[951,690],[926,717],[902,686],[940,661],[874,425],[932,577],[1178,406],[972,483],[1056,573],[972,603],[1088,541],[947,659],[959,589],[992,662],[1003,636],[918,588],[1004,330],[784,493],[865,539],[936,715],[973,814],[896,644],[974,714],[938,721],[926,745],[934,726],[951,741],[880,460],[802,352],[831,493],[853,561],[836,474],[806,560],[857,528],[860,571],[868,542],[792,541],[797,258],[854,526],[858,562],[891,504],[925,557],[864,526],[779,572],[764,539],[825,531],[825,317],[896,714],[740,578],[907,746],[940,693],[921,688],[905,681],[865,688],[797,452],[881,677],[951,788],[896,698],[896,754],[972,731],[901,719],[857,520],[856,689],[854,629],[900,693],[865,637],[837,633],[862,437],[974,757],[962,784],[1050,793],[877,705],[872,476],[889,727],[928,705],[936,727],[840,454],[903,747],[884,736],[831,518],[975,720],[886,491],[870,476]],"receipt":"2f5864727bc6258d2ada9f47af8754566e1d0b4e109eafd6eedd807285f71e53"},{"slots":24,"occupied":24,"peak":3803,"affected":0,"edges":0,"pairs":0,"assignment":"333345cdcae675024423a2aca07ff7ec188165c32535f5978e7e1e8d6bb9dc4e","load":[3428,3428,3428,3428,3428,3438,3428,3428,3798,3428,3429,3428,3428,3427,3428,3427,3427,3428,3427,3428,3429,3428,3803,3427],"classes":[770,555,65,130,153,41,235,240,47,223,67,55,176,209,154,197,180,192,190,176,47,30,19,58],"floor":3460,"selected":"saturation","control":0,"gained":0,"lost":0,"cells":{"0/1-3":{"people":206,"gained":0,"lost":0,"affected":0,"registrations":575},"0/4-5":{"people":7082,"gained":0,"lost":0,"affected":0,"registrations":33201},"0/6-7":{"people":6683,"gained":0,"lost":0,"affected":0,"registrations":42286},"0/8+":{"people":840,"gained":0,"lost":0,"affected":0,"registrations":6962}},"unbalanced":8216,"merges":[[834,744],[668,529],[674,513],[805,595],[779,502],[772,640],[802,655],[708,472],[783,626],[677,456],[729,523],[753,629],[776,678],[718,607],[771,646],[836,629],[793,720],[758,671],[755,617],[723,496],[249,169],[775,495],[598,326],[718,491],[636,470],[770,481],[642,449],[747,596],[765,619],[723,466],[773,598],[783,432],[736,509],[810,584],[747,628],[695,555],[795,614],[774,578],[773,640],[817,628],[694,601],[630,388],[746,451],[299,170],[698,405],[710,345],[586,319],[712,317],[709,420],[676,427],[857,325],[682,462],[611,279],[816,332],[670,387],[692,437],[785,393],[667,437],[705,431],[755,513],[667,437],[688,412],[701,293],[733,236],[766,273],[635,261],[648,363],[747,303],[690,401],[712,457],[880,330],[625,448],[612,319],[759,343],[712,414],[668,452],[804,437],[707,463],[636,425],[705,502],[672,498],[689,441],[227,71],[688,245],[974,309],[736,274],[813,313],[778,422],[734,423],[695,329],[767,457],[764,324],[644,307],[653,411],[722,495],[713,409],[742,471],[697,476],[680,478],[788,498],[714,431],[959,274],[713,257],[854,306],[849,254],[705,405],[710,421],[807,329],[742,431],[741,262],[626,257],[680,407],[727,478],[688,396],[725,464],[727,425],[780,483],[699,478],[729,462],[693,247],[684,197],[944,245],[737,223],[743,561],[655,405],[772,536],[663,398],[719,386],[688,512],[749,570],[676,474],[728,558],[761,544],[752,573],[723,554],[711,532],[851,380],[697,351],[764,394],[729,356],[710,452],[801,578],[713,444],[701,414],[730,557],[781,601],[730,514],[784,576],[781,589],[746,573],[787,608],[749,547],[790,407],[680,384],[814,434],[780,346],[662,399],[864,292],[725,344],[832,411],[739,457],[870,402],[673,468],[667,416],[785,510],[724,451],[696,415],[669,223],[753,230],[1034,279],[712,248],[664,409],[719,424],[765,553],[815,664],[721,519],[830,591],[786,586],[756,590],[763,559],[774,583],[697,405],[781,363],[781,406],[776,352],[636,282],[694,381],[713,442],[688,377],[674,444],[701,426],[706,454],[732,448],[651,427],[782,223],[617,218],[908,244],[698,222],[731,405],[698,428],[774,396],[768,436],[726,427],[638,449],[636,423],[722,448],[713,261],[654,219],[716,238],[659,237],[716,547],[616,466],[736,584],[754,541],[774,551],[705,515],[733,556],[671,356],[715,357],[800,383],[678,389],[682,510],[793,644],[723,547],[738,609],[783,567],[730,556],[719,422],[732,417],[748,428],[701,418],[667,529],[720,511],[702,521],[711,510],[662,484],[732,362],[702,346],[722,381],[776,369],[809,607],[801,639],[878,640],[728,566],[695,392],[710,382],[750,446],[773,427],[720,580],[780,565],[775,564],[723,397],[739,377],[725,427],[759,404],[715,581],[713,579],[692,427],[697,432],[822,467],[677,456],[812,567],[716,402],[658,352],[700,429],[746,427],[704,378],[686,393],[694,409],[782,410],[728,168],[891,197],[928,180],[960,146],[541,130],[771,175]],"receipt":"e3fcd10e09fb7c37d25ef26a6826198c4b5a6ac5a9b84967aba9623b7f6fb64e"}],"clique":{"size":15,"covered_edges":105,"digest":"885e27feb1d74bdac9ed19c95159eb46e80166dd4484791f42b27367e88c27e8"}}},"source":"e6de6ac8e3104f3e9a5e0778681229f58c56fdf46ae80d52fcff92e7d35242c6","archives":{"evidence":"6a3bf271a023920068d37a7658d89b9583e6a9a4b87b1835567a8d1356bd0ed5","refinement":"bdc7bc4f8147387a408ce64f7098d0c29627c2cd30e608abb81f69cb2fa7f0b7","weight-results":"925b35575431cacdcdf4c265fa2c8ce5e3618253cfb3e840fb56003361c0bfdd","cluster-results":"8a5bb253afefac29edafcce2b2d7b91c69770bb7d9927a2862163b1333db6f3c"},"replay":"ef5b482739477b0053a3df8055a993f9439259cb9260a2cc164fcdadff1c3126"}</script>
+<script>"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const nodes = selector => [...document.querySelectorAll(selector)];
+  const raw = $("study").textContent;
+  const data = JSON.parse(raw);
+  const text = (id, value) => { $(id).textContent = value; };
+  const html = (id, contents) => { $(id).innerHTML = contents; };
+  const listen = (id, handler, event="change") => $(id).addEventListener(event, handler);
+  const click = (id, handler) => listen(id,handler,"click");
+  const options = (id, pairs, current) => {
+    $(id).replaceChildren(...pairs.map(([key,label]) => new Option(label,key)));
+    $(id).value = current;
+  };
+  const fmt = new Intl.NumberFormat("en-US");
+  const n = v => v == null ? "—" : fmt.format(v);
+  const sum = a => a.reduce((x,y) => x+y,0);
+  const span = (v, cls) => '<span class="'+cls+'">'+v+'</span>';
+  const interval = r => r.join("–");
+  const slot = v => String(v+1).padStart(2,"0");
+  const indices = k => Array.from({length:k},(_,i) => i);
+  const tick = (j,k) => j===0 || j===k-1 || ((j+1)%5===0 && k-j>3);
+  const headline = (label, value, unit, warn=false) =>
+    '<div class="kicker'+(warn?" warn":"")+'">'+label+'</div><p class="big">'+n(value)+'<span>'+unit+'</span></p>';
+  const stats = pairs => '<dl>'+pairs.map(([k,v]) => '<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("")+'</dl>';
+  const grid = (name, headers, rows) => '<table><caption class="sr">'+name+'</caption><thead><tr>'+
+    headers.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+
+    rows.map(([term,...rest])=>'<tr><th scope="row">'+term+'</th>'+
+      rest.map((v,i)=>'<td data-label="'+headers[i+1]+'">'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+  const scopeText = {joint:"Both levels",bracket:"Undergraduate code"};
+  let key, scope, plan, tests, pair, presets, selected;
+
+  function merges(plan) {
+    const rows=[];
+    for (let a=0;a<plan.slots;a++) {
+      for (let b=a+1;b<plan.slots;b++) {
+        const [affected,edges]=plan.merges[rows.length];
+        const total=plan.load[a]+plan.load[b];
+        rows.push({a,b,affected,edges,total,distinct:total-affected,
+          classes:plan.classes[a]+plan.classes[b]});
+      }
+    }
+    return rows;
+  }
+  function by(a,b) {
+    return tests.find(t=>t.a===Math.min(a,b) && t.b===Math.max(a,b));
+  }
+  function menu(id,except,current) {
+    options(id,indices(plan.slots).filter(i=>i!==except).map(i=>[i,slot(i)]),current);
+  }
+  function hover(j) {
+    const a=Number($("a").value);
+    if(j===a) j=Number($("b").value);
+    text("hover","Slots "+slot(a)+" + "+slot(j)+" · "+n(by(a,j).affected));
+  }
+  function bars(a,b) {
+    const points=indices(plan.slots).map(j=>j===a?0:by(a,j).affected);
+    const high=Math.ceil(Math.max(...points)/200)*200;
+    html("scale", [high,high/2,0].map(v=>"<span>"+n(v)+"</span>").join(""));
+    html("bars",points.map((value,j)=>{
+      const label="Slot "+slot(j)+(j===a?", first slot":", "+n(value)+" shared registrants");
+      const style=j===a?"first":j===b?"second":"other";
+      return '<button class="'+style+'" data-j="'+j+'" tabindex="'+(j===b?"0":"-1")+'" '+
+        (j===a?'disabled':'aria-pressed="'+(j===b)+'"')+' aria-label="'+label+'">'+
+        '<i style="height:'+(j===a?100:100*value/high)+'%"></i>'+
+        '<span class="'+(tick(j,points.length)?"tick":"")+'">'+slot(j)+'</span></button>';
+    }).join(""));
+    hover(b);
+  }
+  function pairView(a,b) {
+    pair=by(a,b);
+    $("a").value=a;
+    menu("b",a,b);
+    bars(a,b);
+    const k=plan.slots;
+    const direct=scope.plans.find(p=>p.slots===k-1);
+    const rank=tests.filter(t=>t.affected<pair.affected).length;
+    html("consequence", headline(k+" → "+(k-1)+" slots · fixed merge", pair.affected,"people double-booked",true)+
+      '<p>These people each have a class in both slots. The merger creates <strong>'+n(pair.edges)+
+      ' distinct class conflicts</strong>. Everyone keeps their registrations.</p>'+
+      stats([["Classes now together",n(pair.classes)],["Registrations in merged slot",n(pair.total)],
+        ["Distinct people there",n(pair.distinct)],["Pairs affecting fewer people",n(rank)+" / "+n(tests.length)]])+
+      '<p class="note">'+(direct?'A separate '+(k-1)+'-slot search moved classes freely and left <strong>'+n(direct.affected)+
+      ' people with a clash</strong>.'+(direct.affected?" Its result leaves feasibility open.":" It found a clear arrangement."):
+      'The repair study did not test '+(k-1)+' slots. It found a clear plan at '+scope.bounds.at(-1)[1]+' slots.')+'</p>');
+    Object.entries(presets).forEach(([id,t])=>$(id).setAttribute("aria-pressed",String(pair===t)));
+    text("context","Across all "+n(tests.length)+" pairs in this arrangement, a direct merger affects "+
+      n(presets.fewest.affected)+"–"+n(presets.most.affected)+" people. "+
+      "The comparison holds every other slot fixed. It is a follow-up test, outside the registered search.");
+  }
+  listen("a",()=>{
+    const next=Number($("a").value),old=Number($("b").value);
+    pairView(next,next===old ? (next===pair.a?pair.b:pair.a) : old);
+  });
+  listen("b",()=>pairView(Number($("a").value),Number($("b").value)));
+  click("bars",e=>{
+    const bar=e.target.closest("button");
+    if(bar && !bar.disabled) pairView(Number($("a").value),Number(bar.dataset.j));
+  });
+  listen("bars",e=>{
+    const bar=e.target.closest("button");
+    if(bar) hover(Number(bar.dataset.j));
+  },"pointerover");
+  listen("bars",()=>hover(Number($("b").value)),"pointerleave");
+  listen("bars",e=>{
+    const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1}[e.key];
+    if(!delta && !["Home","End","Enter"," "].includes(e.key)) return;
+    e.preventDefault();
+    const a=Number($("a").value);
+    const allowed=indices(plan.slots).filter(i=>i!==a);
+    const j=allowed.indexOf(Number(e.target.dataset.j));
+    const next=e.key==="Home"?allowed[0]:e.key==="End"?allowed.at(-1):allowed[(j+(delta||0)+allowed.length)%allowed.length];
+    pairView(a,next);
+    $("bars").querySelector('[tabindex="0"]').focus({preventScroll:true});
+  },"keydown");
+  ["fewest","edges","most","classes"].forEach(id=>click(id,()=>{
+    const t=presets[id];
+    pairView(t.a,t.b);
+  }));
+
+  function drawCapacity() {
+    const cap=Number($("limit").value);
+    const peak=plan.peak;
+    const count=plan.load.filter(v=>v>cap).length;
+    const excess=sum(plan.load.map(v=>Math.max(0,v-cap)));
+    const floor=Math.max(0,scope.graph.registrations-plan.slots*cap);
+    const max=Number($("limit").max);
+    text("limit-value",n(cap));
+    html("loads",plan.load.map((v,i)=>'<div><div class="load" style="height:'+100*v/max+'%">'+
+      '<i style="height:'+100*Math.max(0,v-cap)/v+'%"></i></div>'+
+      '<span class="'+(tick(i,plan.slots)?"tick":"")+'">'+slot(i)+'</span></div>').join("")+
+      '<div id="ceiling" style="bottom:'+100*cap/max+'%"></div>');
+    const explanation=floor?"Even perfect redistribution would leave "+n(floor)+
+      " registrations above the total allowance.":excess?
+      "There are enough places in total, but they are unevenly distributed. A different assignment might fit.":
+      "This limit covers the peak in the recorded plan. It says nothing about room size, availability or teaching permission.";
+    html("capacity-result",headline("Before merging · "+n(count)+" slots over limit",excess,"excess registrations",excess>0)+
+      "<p>"+explanation+"</p>"+stats([["Rounded average",n(plan.floor)],["Peak before balancing",n(plan.unbalanced)],
+        ["Peak after balancing",n(peak)],["Most simultaneous classes",n(Math.max(...plan.classes))]])+
+      '<p class="note">A registration counts once in its slot. A person can appear across several slots. Excess registrations do not measure unique people or denied requests.</p>');
+    html("roster",grid("Slot counts",["Slot","Classes","Registrations","Above limit"],
+      plan.load.map((v,i)=>[slot(i),n(plan.classes[i]),n(v),n(Math.max(0,v-cap))])));
+  }
+  const setLimit=v=>{$("limit").value=v;drawCapacity();};
+  listen("limit",drawCapacity,"input");
+  click("average",()=>setLimit(plan.floor));
+  click("below",()=>setLimit(plan.peak-1));
+  click("enough",()=>setLimit(plan.peak));
+  function changePlan() {
+    plan=scope.plans.find(p=>p.slots===Number($("plan").value));
+    tests=merges(plan);
+    const best=(field,sign=1)=>tests.reduce((a,t)=>sign*t[field]<sign*a[field]?t:a);
+    presets={fewest:best("affected"),most:best("affected",-1),classes:best("classes"),edges:best("edges")};
+    const t=presets.fewest;
+    menu("a",null,t.a);
+    pairView(t.a,t.b);
+    text("premise","All "+n(scope.graph.people)+" recorded registrants fit in "+plan.slots+
+      " abstract slots without a clash. Combine two slots and see how many people would have to be in two classes at once.");
+    text("population",n(scope.graph.classes)+" classes · "+n(scope.graph.registrations)+" registrations");
+    text("load-kicker",scopeText[key]+" · "+plan.slots+" original slots");
+    text("peak","Peak "+n(plan.peak));
+    $("limit").min=Math.floor(plan.floor*0.8);
+    $("limit").max=Math.ceil(plan.peak*1.08);
+    text("limit-min",n(Number($("limit").min)));
+    text("limit-max",n(Number($("limit").max)));
+    setLimit(plan.floor);
+    const direct=scope.plans.find(t=>t.slots===plan.slots-1);
+    $("budget").value=direct?.slots ?? scope.bounds.at(-1)[1]-1;
+    inspect();
+  }
+  listen("plan",changePlan);
+
+  function inspect() {
+    const k=Number($("budget").value);
+    const p=scope.plans.find(x=>x.slots===k);
+    selected=p;
+    const prior=scope.refined.find(x=>x.slots===k);
+    const [low,high]=scope.bounds.at(-1);
+    const excluded=k<low;
+    const label=excluded?"Ruled out by the lower bound":p.affected?"Still unresolved":"Clash-free assignment";
+    const reason=excluded?"The integer bound rules out this budget independently of the search.":
+      p.affected?"This attempt still has clashes. Another schedule might remove them.":
+      "Every recorded registration is present. Each person has distinct slot labels across their classes.";
+    const initial=scope.first.filter(x=>x.slots===k);
+    const names={greedy:"Greedy",people:"People first",pairs:"Pairs first",source:"Input order",
+      degree:"Degree",smallest_last:"Smallest last",saturation:"Saturation"};
+    const heights=[prior.affected,p.control,p.affected];
+    const top=Math.max(...heights,1);
+    const labels=["Earlier refinement","Repair control","Final repair"];
+    html("stages",'<div class="study-bars"><strong>People with a clash</strong>'+
+      heights.map((v,i)=>'<div class="row"><span>'+labels[i]+'</span><b>'+n(v)+'</b></div>'+
+        '<div class="track"><i style="width:'+100*v/top+'%"></i></div>').join("")+'</div>'+
+      '<p class="note">'+(initial.length?
+        "Initial study at "+k+" slots · "+initial.map(z=>names[z.method]+" "+n(z.affected)).join(" · ")+
+        " affected.":"No initial study result at this exact budget.")+
+        " The three bars above come from separate assignments. Only the last two form the matched repair comparison.</p>");
+    html("change",headline(label,p.affected,"people still affected",p.affected>0)+"<p>"+reason+"</p>"+
+      stats([["Gained a clear schedule",n(p.gained)],["Lost a clear schedule",n(p.lost)],
+        ["Clashing class pairs",n(p.edges)],["Pair occurrences",n(p.pairs)]])+
+      '<p class="note">'+n(p.control)+" originally affected − "+n(p.gained)+" gains + "+n(p.lost)+" losses = "+n(p.affected)+
+      ". The control was the better of two deterministic starts.</p>");
+    html("groups",grid("Matched registrations",["Code / classes","People","Gained","Lost","Affected"],
+      Object.entries(p.cells).map(([k,g])=>[k,n(g.people),n(g.gained),n(g.lost),n(g.affected)])));
+  }
+  function historyView() {
+    const {bounds,clique,weights}=scope;
+    text("history-kicker",scopeText[key]+" · historical evidence");
+    text("history-summary",key==="joint"?"Both enrollment codes use the same slot pool.":
+      "The undergraduate code includes pre-baccalaureate continuing education.");
+    const notes = key==="joint"?[
+      "A group of 24 mutually conflicting classes sets the floor. An unrestricted search fits 33 slots.",
+      "A 31-slot plan clears every clash and reaches the lowest possible peak of 3,817 registrations.",
+      "Integer weights leave the existing lower bound at 24.",
+      "The new search clears 28 slots. The 27-slot attempt leaves two people with clashes."
+    ]:[
+      "A 15-class clique supplies the first floor. The saturation search finds a 21-slot plan.",
+      "A separate 21-slot attempt leaves 294 people with clashes. The earlier clear result still stands.",
+      "Two independent selections of 144 classes raise the lower bound to 16.",
+      "All retained registrations fit in 20 slots. Two people have clashes in the 19-slot attempt."
+    ];
+    html("versions",bounds.map((r,j)=>'<div><span class="fine">0'+(j+1)+" &nbsp; "+
+      ["Initial","Refinement","Weights","Repair"][j]+'</span><strong>'+interval(r)+'</strong><p>'+notes[j]+'</p></div>').join(""));
+    const old=scope.refined.find(x=>x.slots===31);
+    const fresh=scope.plans.find(x=>x.slots===31);
+    text("counter",key==="joint"?
+      "Keep both 31-slot plans. The earlier one peaks at "+n(old.peak)+" registrations. The repair version peaks at "+
+      n(fresh.peak)+". Both are clear. A smaller minimum known slot count can coexist with a worse peak at a specific budget.":
+      "The two scopes answer different questions. Excluding the other "+n(data.scopes.joint.graph.people-scope.graph.people)+
+      " registrants removes their scheduling constraints. No full-campus comparison can use the smaller population as a substitute.");
+    options("budget",scope.plans.map(x=>[x.slots,x.slots]),bounds.at(-1)[1]-1);
+    const firstCodes={source:"Input order",degree:"Degree",smallest_last:"Smallest last",saturation:"Saturation",
+      greedy:"Greedy",pairs:"Pairs first",people:"People first"};
+    const line=(label,x)=>[label,n(x.slots),n(x.affected),n(x.edges),n(x.peak)];
+    html("archive",grid("All numeric scheduling trials",["Method","Slots","Affected","Edges","Peak"],
+      [...scope.first.map(x=>line("Initial · "+firstCodes[x.method],x)),
+        ...scope.refined.map(x=>line("Refinement",x)),...scope.plans.map(x=>line("Repair",x))]));
+    const proof=weights.find(x=>x.method==="anchored" && x.size===144);
+    text("proof","A clique of "+clique.size+" classes has all "+n(clique.covered_edges)+" possible links. Each pair shares a registrant, so these classes require different slots. "+
+      "The weight test assigns nonnegative integers to selected classes and zero elsewhere. If the total is W and a clash-free slot holds at most B, at least ⌈W / B⌉ slots are required. "+
+      (key==="bracket"?"Here, 15 × "+n(proof.B)+" falls "+n(proof.W-15*proof.B)+" short of "+n(proof.W)+". ":
+      "The 144-node core selection’s linear program stopped unresolved. Its independently checked integer bound of 14 is weaker than 24. ")+
+      "The weights are dimensionless. They do not count seats.");
+    html("weights",grid("All lower-bound tests",["Selection","Nodes","Weight W","Limit B","Floor"],
+      weights.map(w=>[w.method==="anchored"?"Anchored":"Core",w.size,n(w.W),n(w.B),n(w.bound)])));
+  }
+  function showScope(v) {
+    key=v;
+    scope=data.scopes[key];
+    document.querySelector('input[name="scope"][value="'+key+'"]').checked=true;
+    $("scope-menu").value=key;
+    const clear=scope.plans.filter(x=>x.merges);
+    options("plan",clear.map(p=>[p.slots,p.slots+" slots"]),clear[0].slots);
+    historyView();
+    changePlan();
+  }
+  listen("budget",inspect);
+  listen("scope-menu",()=>showScope($("scope-menu").value));
+  nodes('[name="scope"]').forEach(e=>e.addEventListener("change",()=>showScope(e.value)));
+  click("reset",()=>{
+    showScope("joint");
+    $("fault").value="none";
+    audit();
+    nodes("details").forEach(d=>{d.open=false;});
+  });
+
+  // This pass recomputes every aggregate from the embedded data. It cannot
+  // establish the hidden node assignment without the opt-in source replay.
+  function checkAll(study) {
+    const enforce=(test,reason)=>{if(!test) throw Error(reason);};
+    const count={plans:0,proofs:0,pairs:0,mergers:0};
+    enforce(study.formal.status==="unverified" &&
+      ["N","K","hard_violations","pass_95"].every(k=>study.formal[k]===null),"Campus result was filled.");
+    for(const s of Object.values(study.scopes)) {
+      const graph=s.graph;
+      enforce(sum(Object.values(graph.levels))===graph.people,"Enrollment code counts changed.");
+      enforce(s.clique.size*(s.clique.size-1)===2*s.clique.covered_edges,"Incomplete clique.");
+      const low=s.clique.size;
+      const best=rows=>Math.min(...rows.filter(v=>v.affected===0).map(v=>v.occupied));
+      const high=best(s.first);
+      const second=Math.min(high,best(s.refined));
+      for(const t of s.weights) {
+        enforce(t.W>0 && t.B>0 && (t.bound-1)*t.B<t.W && t.W<=t.bound*t.B,"An integer bound is overstated.");
+        count.proofs++;
+      }
+      const floor=Math.max(low,...s.weights.map(t=>t.bound));
+      const bounds=[[low,high],[low,second],[floor,second],[floor,Math.min(second,best(s.plans))]];
+      for(const t of [...s.refined,...s.plans]) {
+        enforce(t.load.length===t.slots && sum(t.load)===graph.registrations,"Registration totals changed.");
+        enforce(t.classes.length===t.slots && sum(t.classes)===graph.classes,"Class counts changed.");
+        enforce(Math.max(...t.load)===t.peak,"Peak differs from the slot totals.");
+        enforce((t.affected===0)===(t.edges===0) && (t.pairs===0)===(t.edges===0),"Clashes were suppressed.");
+      }
+      enforce(JSON.stringify(bounds)===JSON.stringify(s.bounds),"Version endpoints do not reconcile.");
+      for(const p of s.plans) {
+        enforce(p.control+p.lost-p.gained===p.affected,"Changes do not match the control.");
+        enforce(p.floor===Math.ceil(graph.registrations/p.slots),"The arithmetic floor is incorrect.");
+        const cells=Object.values(p.cells);
+        for(const k of ["people","registrations","affected","gained","lost"]) {
+          enforce(sum(cells.map(o=>o[k]))===(graph[k]??p[k]),"The group breakdown is inconsistent.");
+        }
+        count.plans++;
+        if(p.merges===null) {
+          enforce(p.affected>0,"Mergers are missing for a clear row.");
+          continue;
+        }
+        count.mergers++;
+        const list=merges(p);
+        enforce(!p.affected && p.slots>=floor && list.length===p.merges.length,"Inconsistent clear plan.");
+        enforce(sum(list.map(v=>v.affected))===graph.weighted,"An overlap was counted incorrectly.");
+        enforce(sum(list.map(v=>v.edges))===graph.edges,"Class conflicts do not reconcile.");
+        for(const t of list) {
+          enforce(0<=t.edges && t.edges<=t.affected && t.affected<=Math.min(p.load[t.a],p.load[t.b]) &&
+            t.distinct<=graph.people && t.edges<=p.classes[t.a]*p.classes[t.b],"Invalid slot pair.");
+          count.pairs++;
+        }
+      }
+    }
+    return count;
+  }
+  function audit() {
+    const sample=JSON.parse(raw);
+    const plan=sample.scopes.joint.plans.find(x=>x.merges);
+    switch ($("fault").value) {
+      case "seat": plan.load[0]--; break;
+      case "pair": plan.merges[0][0]++; break;
+      case "lower": sample.scopes.bracket.weights[3].bound++; break;
+      case "status": sample.scopes.joint.plans[0].affected=0; break;
+    }
+    try {
+      const result=checkAll(sample);
+      html("check-result",'<h3>Aggregate checks passed</h3>'+stats([
+        ["Plans with full repair records",n(result.plans)],["Integer lower bounds",n(result.proofs)],
+        ["Clash-free repair plans",n(result.mergers)],["Slot pairs",n(result.pairs)]])+
+        '<p class="note">All official counts and the institutional verdict remain blank.</p>');
+    } catch(e) {
+      html("check-result",'<h3 class="warn">Check failed</h3><p id="problem"></p><p class="note">Only the temporary audit copy was tested. The displayed schedules are unchanged.</p>');
+      text("problem",e.message);
+    }
+  }
+  listen("fault",()=>text("check-result","Run the checks to test this input."));
+  click("run",audit);
+  click("save",()=>{
+    const {merges:unused,...starting}=plan;
+    const {merges:excluded,...attempt}=selected;
+    const output={study:"Cornell historical incidence",term:data.term,evidence_type:data.evidence_type,
+      scope:key,population:scope.graph,official:data.formal,bounds:scope.bounds,
+      stages:["initial","refinement","weights","repair"],starting,
+      merge:{first:Number($("a").value)+1,second:Number($("b").value)+1,
+        affected:pair.affected,distinct_class_pairs:pair.edges,total_registrations:pair.total,
+        distinct_people:pair.distinct,simultaneous_classes:pair.classes},
+      seats_per_original_slot_tested:Number($("limit").value),separate_repair_attempt:attempt,
+      archives:data.archives,replay:data.replay,source:data.source,
+      caveat:"One-based slot positions. Post hoc hypothetical merger. No actual seats or teaching periods. No university-wide rate."};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)+"\n"],{type:"application/json"}));
+    const a=document.createElement("a");
+    a.download="ithaca-"+key+"-"+plan.slots+"-slots.json";
+    a.href=url;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  });
+  html("digests",Object.entries({source:data.source,...data.archives,replay:data.replay}).map(([name,hash])=>
+    '<p><strong>'+name+'</strong> <code>'+hash+'</code></p>').join(""));
+  nodes(".refs a").forEach(el=>{el.target="_blank";el.rel="noopener noreferrer";});
+  showScope("joint");
+  audit();
+})();</script>
+</body>
+</html>

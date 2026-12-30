@@ -104,6 +104,7 @@ def article(data,link):
     story=[
         "# Who gets a clear schedule?", "",
         "**Cornell · Fall 2019** &nbsp; / &nbsp; Historical registrations, simulated time slots", "",
+        "**Later results.** This article preserves the first two searches. [One fewer slot?](cornell/) follows all four studies, including a clear 28-slot assignment across both levels and a 20-slot one for the undergraduate code. Try merging any two slots to see who would be double-booked.", "",
         "Two schedules leave almost the same number of people with a clash. "
         f'The difference is only **{margin["net"]}**. Follow the same people across both schedules '
         f'and **{margin["changed"]}** switch sides.', "",

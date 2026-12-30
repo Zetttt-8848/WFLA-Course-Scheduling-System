@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@SHA@@'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Combine any two abstract slots in seven historical Cornell simulations. Check conflicts, peak registrations and the evidence for two different bounds.">
+<title>One fewer slot? · Cornell · WFLA Scheduling lab</title>
+<link rel="icon" href="@@LOGO@@">
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#merge">Skip to experiment</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#merge"><img src="@@LOGO@@" alt="" width="32" height="32">WFLA <span>Scheduling lab</span></a>
+    <nav aria-label="Case sections">
+      <a href="#merge">Merge</a><a href="#capacity">Capacity</a>
+      <a href="#history">Versions</a><a href="#audit">Check</a>
+    </nav>
+    <a class="remote" href="@@REPO@@" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><h1>One fewer slot?</h1><p>Enable JavaScript for offline comparisons or <a href="@@REPO@@">read the illustrated results on GitHub</a>.</p></noscript>
+  <section id="merge" aria-labelledby="title" tabindex="-1">
+    <div class="intro">
+      <div><div class="kicker">Cornell · Ithaca &nbsp; / &nbsp; Fall 2019 simulation</div>
+      <h1 id="title">One fewer <em>slot?</em></h1></div>
+      <p id="premise"></p>
+    </div>
+    <div class="controls">
+      <fieldset class="switch">
+        <legend class="sr">Registration scope</legend>
+        <label><input type="radio" name="scope" value="joint" checked><span>Both levels</span></label>
+        <label><input type="radio" name="scope" value="bracket"><span>Undergraduate code</span></label>
+      </fieldset>
+      <label class="plan"><span>Clash-free plan</span><select id="plan"></select></label>
+      <span id="population" class="note"></span>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="split">
+      <div>
+        <div class="board">
+          <div class="choose">
+            <label>First slot<select id="a"></select></label>
+            <svg viewBox="0 0 96 38" width="96" height="38" aria-hidden="true">
+              <path d="M4 6h18c18 0 22 13 38 13h32M4 32h18c18 0 22-13 38-13M84 11l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <label>Second slot<select id="b"></select></label>
+          </div>
+          <div class="row chart-title"><strong id="chart-title">Shared registrants</strong><output id="hover" for="a b"></output></div>
+          <div class="plot" role="group" aria-labelledby="chart-title" aria-describedby="how">
+            <div id="scale" aria-hidden="true"></div>
+            <div id="bars"></div>
+          </div>
+          <div class="legend"><span class="first">First slot</span><span class="other">Other slots</span><span class="second">Second slot</span></div>
+        </div>
+        <p class="note" id="how">Choose a bar for the second slot, or use the menus. Each bar counts people shared with the first slot. Slot numbers are arbitrary labels.</p>
+      </div>
+      <aside id="consequence" class="result" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <div class="shortcuts">
+      <span class="fine">Compare</span>
+      <button id="fewest">Fewest affected</button>
+      <button id="edges">Fewest class pairs</button>
+      <button id="most">Most affected</button>
+      <button id="classes">Fewest classes</button>
+    </div>
+    <div class="caution"><strong>Campus-wide 95% · Unverified</strong>
+      <span>Only recorded registrations are known. Requests, eligibility, real periods and authorized resources are incomplete.</span>
+    </div>
+    <div class="note context" id="context"></div>
+  </section>
+
+  <section id="capacity" aria-labelledby="capacity-title" tabindex="-1">
+    <div class="lead">
+      <div><div class="kicker" id="load-kicker"></div><h2 id="capacity-title">Would the seats fit?</h2></div>
+      <p>A clash-free plan can still require thousands of simultaneous places. Apply the same hypothetical limit to each original slot before any merger.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="sheet">
+          <div class="row"><strong>Registrations in each slot</strong><span id="peak"></span></div>
+          <div id="loads" aria-hidden="true"></div>
+          <label class="row threshold" for="limit">Hypothetical seats per slot <output id="limit-value" for="limit"></output></label>
+          <input type="range" min="0" max="1" value="1" id="limit">
+          <div class="row note"><span id="limit-min"></span><span id="limit-max"></span></div>
+        </div>
+        <div class="shortcuts">
+          <button id="average">Rounded average</button>
+          <button id="below">One below peak</button>
+          <button id="enough">Cover the peak</button>
+        </div>
+      </div>
+      <aside class="result" id="capacity-result" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <details>
+      <summary>Inspect the original slots</summary>
+      <div id="roster"></div>
+    </details>
+  </section>
+
+  <section id="history" tabindex="-1" aria-labelledby="history-title">
+    <div class="lead">
+      <div><div class="kicker" id="history-kicker"></div><h2 id="history-title">How the interval narrowed</h2></div>
+      <p>The lower endpoint rules out smaller budgets. The upper endpoint comes from a full assignment with no clashes. Search failures alone cannot move the lower endpoint.</p>
+    </div>
+    <div class="row scope-row">
+      <label>Compare a population <select id="scope-menu"><option value="joint">Both levels</option><option value="bracket">Undergraduate code</option></select></label>
+      <span id="history-summary" class="note"></span>
+    </div>
+    <div id="versions"></div>
+    <p id="counter" class="explain"></p>
+    <div class="inspect">
+      <h3>What changed at the same budget?</h3>
+      <label>Slots <select id="budget"></select></label>
+    </div>
+    <div class="split">
+      <div id="stages"></div>
+      <aside class="result" id="change" aria-live="polite" aria-atomic="true"></aside>
+    </div>
+    <details>
+      <summary>Gains and losses by registration count</summary>
+      <p>Each row compares the selected control with the final plan of the same repair trial. Code 0 includes pre-baccalaureate continuing education. Code 1 includes graduate and post-baccalaureate continuing education. Class count cannot identify credits, academic standing or course difficulty.</p>
+      <div id="groups"></div>
+    </details>
+    <details>
+      <summary>All earlier attempts and the latest repairs</summary>
+      <p>The initial search used four unrestricted starts and three methods for each fixed budget. The second search used a separate repair strategy. Each subsequent successful plan supplements earlier evidence. Every line represents a complete assignment of all class nodes, even when it has clashes.</p>
+      <div id="archive"></div>
+    </details>
+    <details id="integers">
+      <summary>Check the lower bounds and integer weights</summary>
+      <div id="proof"></div>
+      <div id="weights"></div>
+    </details>
+  </section>
+
+  <section id="audit" tabindex="-1" aria-labelledby="audit-title">
+    <div class="lead">
+      <div><div class="kicker">Reproducibility · Local checks</div><h2 id="audit-title">Test the evidence</h2></div>
+      <p>Run the accounting checks on the embedded figures. Try a deliberate error in a temporary copy. The original comparisons stay intact.</p>
+    </div>
+    <div class="split audit-grid">
+      <div>
+        <label for="fault" class="fine">Audit input</label>
+        <div class="controls audit-controls">
+          <select id="fault">
+            <option value="none">Published figures</option>
+            <option value="seat">Delete a registration</option>
+            <option value="pair">Double-count an overlap</option>
+            <option value="lower">Overstate a lower bound</option>
+            <option value="status">Declare an unresolved plan clear</option>
+          </select>
+          <button id="run">Run checks</button>
+        </div>
+        <div id="check-result" aria-live="polite"></div>
+      </div>
+      <aside id="reader">
+        <h3>What a replay checks</h3>
+        <p>Each anonymous course basket is a <strong>hyperedge</strong>. A valid plan gives every class in it a different slot. The source replay reconstructs the plans and checks every basket, retaining only totals.</p>
+        <p>A slot pair’s shared count comes from intersecting its two sets of registrants. Independently counting class-pair occurrences gives the same answer because every starting plan in the merge test is clear.</p>
+        <p>Individual baskets, class labels and edges stay outside this file. Full source replay needs the checksum-pinned public archive and the original search code. An offline sums check cannot certify those hidden assignments.</p>
+      </aside>
+    </div>
+    <details>
+      <summary>Release fingerprints and replay command</summary>
+      <div id="digests"></div>
+      <p>From the project root, run the following optional command with Python, Node.js, project dependencies and network access to the public source. It recomputes all 16 trials in memory.</p>
+      <pre>python -m university.showcase.cornell.replay</pre>
+    </details>
+    <div class="refs"><a href="@@I@@/RESULTS.md">Initial study</a><a href="@@I@@/BOUNDS.md">Refinement</a>
+      <a href="@@I@@/WEIGHTS.md">Integer proof</a><a href="@@I@@/CLUSTERS.md">Cluster repairs</a>
+      <a href="@@DATAREF@@">Public evidence</a><a href="@@REPLAY@@">Independent replay</a></div>
+  </section>
+  <footer class="row"><div><button id="save">Save comparison ↓</button> <span class="note">JSON · offline</span></div>
+  <a href="#merge">Choose another pair ↑</a></footer>
+</main>
+<script id="study" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

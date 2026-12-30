@@ -47,6 +47,8 @@ Start with the same 118,314 historical registrations from Cornell. Assign the cl
 
 [![A flow diagram shows 759 affected people before and 746 after. The same 636 people have a clash in both schedules.](showcase/ithaca-flow.svg)](showcase/ithaca.md)
 
+**[What if one slot has to go?](showcase/cornell/)** A later assignment fits all 22,051 historical registrants into 28 abstract slots without a time conflict. Even the best direct merger leaves 492 people double-booked. Allowing individual classes to move reduced that count to two in a separate 27-slot search. [Download the interactive study](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/cornell/index.html) to compare all 2,360 mergers across seven assignments.
+
 [Read the Cornell case](showcase/ithaca.md) · [Download the offline comparison](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/showcase/ithaca.html) · [Download the source atlas](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/raw/refs/heads/codex/top40-undergrad-scheduling/university/provenance/campus-atlas.xlsx)
 
 In a follow-up, the search found a clash-free assignment in 28 slots for both enrollment levels and 20 slots for the undergraduate code. The two groups have different membership. [Check the 16 complete comparisons](university/ithaca/CLUSTERS.md) and the [integer lower bounds](university/ithaca/WEIGHTS.md).

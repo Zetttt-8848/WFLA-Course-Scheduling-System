@@ -574,3 +574,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 同一份大纲覆盖多少班号
 
 [UT Austin 的大纲补核](longhorn/neuro_follow/rechecked/README.md)比较两次收集的公开链接与文件指纹。295 个直链只有 141 份不同的文件，明确保留实验分组未知、时段矛盾和候补场次未确认的情况。
+
+### 一次少掉一个时段会影响多少人
+
+[康奈尔四个历史版本与固定合并](../showcase/cornell/)比较直接合并与逐班调整，逐项复核 2,360 对时段。所有历史登记均保留。时间冲突结果不包括尚未观测的请求、资格与真实教学资源。

@@ -8,6 +8,8 @@ Open the downloaded HTML in a browser. If GitHub displays the [file page](index.
 
 **[Three more decisions](decisions/)** explore what happens when an instructor needs five more minutes, a student’s schedule goes on hold, or a seminar reserves half its places. Each case includes the evidence and a worked example you can read here.
 
+**[One fewer slot?](cornell/)** compares merging entire periods with moving individual classes. Try all 2,360 two-slot mergers from the historical Cornell study.
+
 ## Same students, same seats, different weeks
 
 This simulation uses UC Berkeley’s public fall 2026 [ECON C125 lecture](https://classes.berkeley.edu/content/2026-fall-econ-c125-001-lec-001) and [discussion listings](https://classes.berkeley.edu/sections/associated/518212). The cancellation and the students are synthetic. Extra registrations are hypothetical.
