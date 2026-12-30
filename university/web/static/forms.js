@@ -47,6 +47,7 @@ export function dataset(changed){
   $('#demo-note').textContent=kind==='panel'?'使用该校校历与时段规则构造小型联合排课面板。所有分班、资源及占用均为仿真。':
     kind==='usc'?'四门同修共 16 学分。可换室方案允许 ISE 382 与 315 共用一间教室。增额方案分别提高 382 讲课和讨论的报名上限。学生、联选、师资和场地许可均为假设。':
     kind==='fig'?'每组 '+x.each+' 人，跨楼 '+x.transfer+' 分钟。联选组合取自校方，学生、任课岗位和教室可用性为假设。组内必须同时获配，未确认时段或实验场地仍计入缺口。':
+    kind==='example'&&key==='issued'?'34 人已领到 18 门次。保留原课和原有联选实验，看看余位能让多少人首次有课。数据均为合成。':
     kind==='example'?'仅用匿名虚构数据核对硬约束和边界。打开后可在工作台更换求解策略。':
     '基于部分公开班次重建。需求、供给和资格含假设。每次打开都从原始输入复核一次。'
 }
@@ -69,11 +70,12 @@ export function fileState(){
   $('#file-state').textContent=issue||'已选择文件。点击后在本机检查格式和名册。'
   $('[data-do="upload"]').disabled=Boolean(issue)
 }
-export function solve(){
+export function solve(preferred=''){
   const d=view.d
   const variants={balanced:'联合排课 · 师生均衡',coverage:'联合排课 · 覆盖优先',physical:'联合排课 · 按班号合并时段选项',
     flow:'联合排课 · 分层选课',fair_flow:'分层选课 · 改善最差组',decomposed:'分步排课'}
   if(d.has_published)variants.published='固定原有时段再分班'
+  if(d.stats?.valid&&!d.incident)variants.fill='补排余位 · 保留全部已选课程'
   if(d.stats?.valid)variants.retime='固定名册 · 调整上课时间'
   if(d.stats?.valid)variants.rest='固定名册 · 保护课间休息'
   if(d.stats?.valid)variants.exchange='固定开班 · 发布前组间调剂'
@@ -81,7 +83,7 @@ export function solve(){
   modal('求解设置',`<div class="stack">
     <div class="row">${scopeTitle(d)} · ${fmt(d.meta.N)} 人 · ${fmt(d.sections.length)} 个候选班</div>
     ${d.meta.incomplete || d.meta.unaccounted ? `<p class="notice">资料不完整仍计入 ${fmt(d.meta.incomplete)} 人，在册差额 ${fmt(d.meta.unaccounted)} 人。请先核对输入范围。</p>`:''}
-    ${field('排课策略','solve-mode',options(variants,'balanced'))}
+    ${field('排课策略','solve-mode',options(variants,preferred||(d.stats?.label==='issued'?'fill':'balanced')))}
     <div id="weight-box">${field('均衡权重 · 学生 / 教师','weights',options({equal:'1 / 1 · 同等权重',student:'2 / 1 · 倾向学生',teacher:'1 / 2 · 倾向教师'},'equal'))}</div>
     <div id="keep-box" ${d.stats?.valid?'':'hidden'}><label class="check"><input type="checkbox" id="protect" ${d.stats?.valid?'checked':''}>保护当前完整获配者</label>
       <small id="keep-note"></small></div>
@@ -98,6 +100,7 @@ export function updateMode(){
     mode==='exchange'?'总量固定时，保护全部原完整者将保留原方案。只有在比较未公布的备选草案时才可取消保护。':
     '同时保护每位学生各项必修的既有获配数量。服务目标相同时，减少班次和个人变化优先于舒适度。'
   $('#solve-explain').textContent={
+    fill:'保留每人的全部原课、班号和配套实验，冻结日期、教室、教师与席位。先补足完整课表，再改善必修、首次有课和最差分组。每人的高负荷连排、同日集中、错过用餐和长空档均不得增加。个人单日峰值可能上升。',
     balanced:'在硬约束、完整获配、必修等服务目标基础上优化高负荷集聚。分别比较共同人群与全体师生。',
     exchange:'只在请求、资格和可用时间等条件完全相同的人之间交换整份分班结果。先提高最差组比例，再减少低于 95% 的分组数，最后尽量减少个人变动。总获配人数、每班人数和师资场地不变。变动者可能失去原完整安排，务必查看配对结果。',
     retime:'锁定全部学生的班号、教室、师资、席位和总课时。只用原有时段选项，先压低最高负荷，再考虑师生 P95 和改班数。每个人的峰值和相邻高负荷次数均不得上升。用餐、空档和早晚课仍须单独查看。',
@@ -117,7 +120,7 @@ export function exports(){
   const d=view.d
   const choices=[['blank.xlsx','空白导入模板','附 13 张数据表及填写说明。'],['baseline.xlsx','常态输入表','可编辑的学校、学期、资源与请求。'],
     ['input.json','当前输入','含当前事故对剩余教学安排的限制。']]
-  if(d.stats?.valid) choices.unshift(['bundle.zip','完整复核包','输入、冻结名册、课表、运行日志与适用的事故基线。'],
+  if(d.stats?.valid) choices.unshift(['bundle.zip','完整复核包',d.fill?'包括原选课、补排课表、前后对照和运行记录。':'输入、冻结名册、课表、运行日志与适用的事故基线。'],
     ['summary.xlsx','课表与分组','逐次授课、学生分班、个人负荷与受影响人员。'],
     ['plan.json','分配方案','配合相同输入与名册在本机重新校验。'],['manifest.json','冻结名册','含评测版本、匿名编号、指纹和资源预算。'])
   modal('导出本机文件',`<div class="stack">

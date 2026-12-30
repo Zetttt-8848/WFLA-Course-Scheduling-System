@@ -562,3 +562,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 缺少考试时间会影响哪些课表
 
 [UT Austin 大纲复核](longhorn/neuro_follow/exam_audit/README.md)把 30 个待核班号逐一对应到七个公开链接。微积分和计算机课可能同日考试，前者缺少确切时段，暂无法确认有无实际冲突。
+
+### 操作余位补排和切回原课表
+
+[本地工作台](web/README.md)支持在原班次和已发放课程都保留的条件下补排。前后图表同时显示完整、部分和零门获配。复核包可独立检查增加了哪些机会、谁的负担变化以及哪一组仍然缺课。

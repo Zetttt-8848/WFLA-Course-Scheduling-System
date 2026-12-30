@@ -23,7 +23,7 @@ DEMOS={"joint":("师资与教室冲突",joint_demo),"capacity":("90 席与 100 �
        "linked":("跨列课与必选实验",cross_listed),"comfort":("高负荷课程分散",concentration),
        "registration":("整组注册与资格限制",registration_demo),
        "redistribute":("相同总名额 · 授权调剂",lambda:registration_budget(redistribute=True))}
-STRATEGIES={"published","coverage","physical","flow","fair_flow","decomposed","balanced","readiness","retime","rest","exchange"}
+STRATEGIES={"published","coverage","physical","flow","fair_flow","decomposed","balanced","readiness","retime","rest","exchange","fill"}
 
 
 def require(ok,message):
@@ -43,7 +43,9 @@ def catalog():
                            methods=[x["coverage"]["method"] for x in rows]))
     schools=[dict(key=s["domain"],cn=s["cn"],en=s["en"],system=s["system"],rank=s["rank"],
                   split=variant(s["domain"])) for s in population()]
-    return dict(schools=schools,public=public,fig=choices(),usc=usc_choices(),demos=[dict(key=k,label=v[0]) for k,v in DEMOS.items()],
+    demos = [dict(key=k,label=v[0]) for k,v in DEMOS.items()]
+    demos.append(dict(key="issued", label="补排余位 · 保留已选课程"))
+    return dict(schools=schools,public=public,fig=choices(),usc=usc_choices(),demos=demos,
                 levels=SPEC["levels"],events=SPEC["events"],rules=SPEC["protocol"])
 
 
@@ -87,6 +89,12 @@ def select_builtin(spec):
         from .usc import open_workspace
         return open_workspace(key,case,method)
     if kind=="example":
+        if key=="issued":
+            from ..access.example import example
+            d, plan = example()
+            m = freeze(d, variant="interactive")
+            normal = candidate(d, m, plan, label="issued", log=dict(status="CHECKED"))
+            return workspace(d, dict(kind=kind, key=key, title="已选课程与余位", method="issued"), normal)
         require(key in DEMOS,"未知教学样例")
         d=DEMOS[key][1]()
         state=workspace(d,dict(kind=kind,key=key,title=DEMOS[key][0],method="published"))
@@ -166,6 +174,9 @@ def optimize(state,options):
     mode=options["mode"]
     weights=options.get("weights",[1,1])
     require(mode in STRATEGIES and weights in SPEC["comfort"]["weights"],"未登记的模式或权重")
+    if mode=="fill":
+        from .fill import fill
+        return fill(state, options)
     old=state["normal"]
     protect=bool(options.get("protect"))
     ready=mode=="readiness"

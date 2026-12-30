@@ -1,6 +1,8 @@
 import {$,h,L,fmt,pct,ratio,time,date,add,weekday,wkdays,weekDates,uniq,view,btn,mark,method,icon,find,kv,join,
         components,modes,field,option,options,facts,table,link,empty,line,modal,badge,why,reasonCounts,dims} from './ui.js'
 
+import {accessStrip} from './fill.js'
+
 const filters={all:'全部班次',campus:'校区',major:'专业',discipline:'学科',year:'年级',student:'学生',instructor:'教师',room:'教室',course:'课程'}
 const attr={major:'majors',discipline:'disciplines',year:'year',campus:'campus',fig:'fig'}
 const attributes=(p,x)=>{
@@ -277,6 +279,7 @@ function side(d){
         ${kv('必修满足率',pct(s?.required_rate))}${kv('授课教师',fmt(s?.teachers_used))}</div>
       ${d.incident?line('应急联合条件',mark(s?.change?.combined_threshold)) : ''}
       ${s?.probe?line('同时可用额外课包',fmt(s.probe.simultaneous_probes)):''}
+      ${d.access_counts?line('零门 / 恰好一门',fmt(d.access_counts.zero)+' / '+fmt(d.access_counts.one)+' 人'):''}
       ${d.fig?.upper!=null?`<p class="notice">联选与转场上界 ${fmt(d.fig.upper)} 人。未确认场地或时刻的组件不予排入。</p>`:
         d.cuts.proved_below?`<p class="notice">单项容量上界为 ${fmt(d.cuts.K_upper)} 人，当前预算无法达到 95%。</p>`:''}
       ${btn('diagnostics','查看缺口与约束 '+icon('right'),'link more')}
@@ -342,7 +345,7 @@ export function schedule(){
   const fig=d.fig?`<div class="notice neutral">首年联选仿真 · ${d.fig.groups.length} 组 · ${d.fig.blocked} 个组件待核。
     ${cohort?h(cohort.id)+' 申请 '+join(cohort.courses)+'。':'个人课表只显示已分配的教学活动。'}
     <a class="link" href="#groups">查看每组缺口和分班变化 →</a></div>`:''
-  return `${warning}${banner}${fig}${uscCoverage(d)}${small}<div class="layout"><section class="card timetable">
+  return `${warning}${banner}${fig}${uscCoverage(d)}${accessStrip(d)}${small}<div class="layout"><section class="card timetable">
     ${filterBar(d,chosen)}
     ${view.kind==='list'?list(chosen.rows):d.stats?.valid?spread(d,chosen.rows):empty((d.incident?'该策略没有可核验的课表。':'尚未生成有效课表。')+
       '<br>'+btn(d.incident?'go-incident':'solver',d.incident?'查看其他方案':'设置与求解','primary'))}

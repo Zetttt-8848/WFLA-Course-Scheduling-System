@@ -23,6 +23,7 @@ export const weekday = x => (new Date(x).getUTCDay()+6)%7
 export const week0 = x => add(x,-weekday(x))
 export const wkdays = ['周一','周二','周三','周四','周五','周六','周日']
 export const method = {
+  issued:'已发放选课',fill:'保留原课 · 补排余位',
   rest:'固定名册 · 保护课间休息',
   'same-building':'同楼调配 · 保护原完整者','shared-book':'扩大教室搜索 · 保护原完整者',
   'same-building-days-11':'同楼调配后调课 · 均衡','same-building-days-21':'同楼调配后调课 · 学生优先',
@@ -48,7 +49,8 @@ export const origins = {public_simulation:'公开课表 · 需求仿真',synthet
 export const components = {LEC:'讲课',LAB:'实验',DIS:'讨论',REC:'习题',EXTRA:'附加课',STU:'工作室',
   LEC1:'讲课',SEM:'研讨',L:'讲课',lecture:'讲课',lab:'实验'}
 export const modes = {OPTIMAL:'最优',FEASIBLE:'可行',UNKNOWN:'未判定',INFEASIBLE:'无可行解',WITHDRAWN:'已撤下',
-  NO_SAFE_PLAN:'无有效课表',MODEL_INVALID:'模型无效',LIMIT:'达到上限'}
+  NO_SAFE_PLAN:'无有效课表',MODEL_INVALID:'模型无效',LIMIT:'达到上限',CHECKED:'已复核',
+  CHECKED_INCUMBENT:'已有核验方案',FALLBACK:'维持原方案',OVER_BUDGET:'超出预算'}
 export const reasons = {credits:'学分要求未满足',incomplete:'资料不全',hard_violation:'违反硬约束',input_hash:'输入版本不符',
   malformed:'方案格式错误',student_overlap:'学生撞课',student_travel:'学生转场不足',credit_overload:'超学分上限',
   room_overlap:'教室冲突',room_closed:'使用关闭教室',teacher_unavailable:'教师不可用',teacher_overlap:'教师撞课',

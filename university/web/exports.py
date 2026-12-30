@@ -71,6 +71,10 @@ def workbook(d,c):
         for k,x in c["loads"][role]["people"].items():
             loads.append([role,k,*[x[u] for u in METRICS]])
     pages={"概览":overview,"开班":sections,"逐次授课":classes,"分配":occupants,"分组":groups,"个人负荷":loads}
+    if c.get("fill"):
+        from .fill import individual, sheets
+        pages.update(sheets(c["fill"]))
+        pages["补排逐人"] = individual(c["fill"], c["plan"])
     if c.get("change"):
         z=c["change"]
         pages["变动"]=[["班号","原选项","新选项"]]+[[e["section"],e["before"],e["after"]] for e in z["edits"]]
@@ -89,6 +93,8 @@ def package(state,d,c):
     if state["incident"]:
         docs.update(original=state["doc"],baseline=state["normal"]["plan"],event=state["incident"]["event"],
                     changes=c["change"])
+    elif c.get("fill"):
+        docs.update(c["fill"])
     report=dict(schema="wfla-desk-1",created=datetime.now(timezone.utc).isoformat(),source=state["identity"],
                 tool=environment(),method=c["label"],N=c["audit"]["N"],K=c["audit"]["K"],
                 hard_violations=c["audit"]["hard_violations"],pass_95=None,
@@ -115,6 +121,9 @@ def download(state,name):
     require(c and c.get("plan") and diagnosis(state)["valid"],"无有效课表可导出，请先求解并校验")
     if name=="manifest.json":
         return pack(c["manifest"])
+    if c.get("fill"):
+        from .fill import checked
+        checked(d, c["plan"], c["manifest"], c["fill"])
     if name=="plan.json":
         return pack(c["plan"])
     if name=="summary.xlsx":

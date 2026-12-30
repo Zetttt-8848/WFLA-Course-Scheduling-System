@@ -198,6 +198,7 @@ async function act(node){
     case 'upload': return change('import',file('#upload-file'),'正在校验名册、日历与资源','已冻结输入，尚未求解',true,'schedule')
     case 'export': return forms.exports()
     case 'solver': return forms.solve()
+    case 'fill-settings': return forms.solve('fill')
     case 'solve': return change('solve',forms.solveSpec(),'正在求解并独立校验','课表已更新，可在分组与负荷中比较')
     case 'meta': return forms.meta()
     case 'privacy': return forms.privacy()

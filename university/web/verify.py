@@ -24,7 +24,9 @@ def verify(data):
         names=set(f.namelist())
         required={"input.json","plan.json","report.json","manifest.json"}
         emergency={"original.json","baseline.json","event.json","changes.json"}
-        check(len(names)==len(f.filelist) and names in (required,required|emergency),"Unexpected files")
+        increments={"issued.json","additions.json","receipt.json"}
+        check(len(names)==len(f.filelist) and names in (required,required|emergency,required|increments),
+              "Unexpected files")
         check(sum(x.file_size for x in f.filelist)<=256*1024**2,"Oversized archive")
         docs={k[:-5]:read_json(f.read(k)) for k in sorted(names)}
     report=docs.pop("report")
@@ -33,6 +35,8 @@ def verify(data):
     d,m,plan=(docs[k] for k in ("input","manifest","plan"))
     check(m==freeze(d,variant=m["variant"]),"Denominator or input mismatch")
     incident="event" in docs
+    additions="issued" in docs
+    check(additions == (report["method"]=="fill"), "Missing or unexpected original enrollment")
     if incident:
         original=docs["original"]
         old=docs["baseline"]
@@ -59,7 +63,17 @@ def verify(data):
                 threshold_met=report["arithmetic_budget_threshold"]))
         expected=changes(x,docs["event"],b,loads,_limits(docs["event"]),docs["changes"]["recovery_s"])
         check(digest(docs["changes"])==digest(expected),"Effects mismatch")
-    return dict(valid=True,school_id=d["school_id"],term=d["term"],evidence_type=d["evidence_type"],
+    filled = {}
+    if additions:
+        from .fill import checked
+        delta = checked(d, plan, m, docs)
+        receipt = docs["receipt"]
+        check(report["log"]["status"] == receipt["status"] and
+              report["log"]["runtime_s"] == receipt["elapsed_s"], "Addition run mismatch")
+        filled = dict(first_service=delta["first_service"], new_complete=delta["new_complete"],
+                      zero_before=delta["before"]["zero"], zero_after=delta["after"]["zero"],
+                      newly_unserved=delta["newly_unserved"], previous_awards_preserved=True)
+    return dict(valid=True,school_id=d["school_id"],term=d["term"],evidence_type=d["evidence_type"], **filled,
                 N=review["N"],K=review["K"],hard_violations=review["hard_violations"],
                 affected=len(affected) if incident else None,pass_95=None,
                 scope="replay only, does not certify authority, completeness or recorded timing")

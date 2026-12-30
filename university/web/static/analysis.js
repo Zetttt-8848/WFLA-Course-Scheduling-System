@@ -2,6 +2,7 @@ import {h,L,fmt,pct,ratio,sign,view,btn,mark,method,icon,find,kv,join,field,opti
         badge,why,reasonCounts,dims,eventLabel,levels,cases,origins} from './ui.js'
 
 import {runCard} from './runs.js'
+import {accessReport} from './fill.js'
 
 const metrics={peak:'峰值 · 强度分钟',adjacent_high:'相邻高负荷次数',high_same_day:'同日高负荷',longest_run:'最长连续分钟',
   missed_meals:'缺少用餐窗口',long_gaps:'长空档次数',gap_minutes:'空档分钟',fragmented_gaps:'碎片空档',
@@ -106,7 +107,7 @@ export function analysis(){
   return `<div class="stack">
     <section class="card tiles">${kv('完整获配',fmt(s.K)+' / '+fmt(s.N))}${kv('已满足必修',fmt(s.required_met)+' / '+fmt(s.required))}
     ${kv('原首选',fmt(s.first_choices)+' / '+fmt(s.choice_total))}${kv('获准替代',fmt(s.approved_alternatives)+' / '+fmt(s.choice_total))}</section>
-    ${figGroups(d)}${groups(d)}${loads(d)}</div>`
+      ${accessReport(d)}${figGroups(d)}${groups(d)}${loads(d)}</div>`
 }
 const sc=x=>x.split('.').map((k,i)=>k==='normal'?'常态':L(i?levels:eventLabel,k)).join(' · ')
 const runTable=series=>table(['场景','方法','K / N','硬违规','低覆盖组','样本线','学生 P95','教师 P95','运行秒'],

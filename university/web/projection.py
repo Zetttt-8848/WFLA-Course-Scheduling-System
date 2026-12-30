@@ -101,6 +101,14 @@ def board(state):
            laboratories=laboratories(doc),groups=a["groups"] if a else [],pools=a.get("seat_pools",{}) if a else {},
            cuts=seat_cuts(doc),action=state["action"],attempt=state["attempt"],original=outcomes(state["normal"]),
            incident=None,previous=None,paired=None,has_published="published" in doc)
+    if c and c.get("fill") and not state["incident"]:
+        from .fill import view
+        d["fill"] = view(c["fill"])
+    if a:
+        counts = Counter(v["assigned"] for v in a["outcomes"].values())
+        d["access_counts"] = dict(zero=counts[0], one=counts[1],
+                                  partial=sum(v["assigned"] > 0 and not v["complete"]
+                                              for v in a["outcomes"].values()))
     if state.get("incident"):
         z=state["incident"]
         event={k:v for k,v in z["event"].items() if k not in ("new_students","input_hash","original_hash")}

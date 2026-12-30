@@ -1,0 +1,64 @@
+.access-invite,.access-compare{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr) auto;align-items:center;
+  gap:20px 34px;margin:0 0 var(--gap);font-variant-numeric:tabular-nums
+}
+.access-invite h2,.access-compare h2{font-size:clamp(18px,1.36vw,23px);letter-spacing:.01em;line-height:1.5;margin:0}
+.access-invite p,.access-compare p,.access-details p{font-size:13px;color:var(--muted);margin:.35rem 0 0;line-height:1.7}
+.access-tag{display:block;color:var(--teal);font-size:13px;font-weight:650;margin-bottom:4px}
+.access-links{display:grid;gap:14px;padding-left:27px;border-left:1px solid var(--rule)}
+.access-links a{justify-content:space-between;gap:14px;font-size:14px}
+.access-bar{display:grid;grid-template-columns:auto minmax(48px,1fr) auto;align-items:center;gap:12px;font-size:13px}
+.access-bar strong{font-weight:650}
+.access-bar>span:last-child{min-width:100px;text-align:right}
+.access-meter{display:flex;gap:2px;height:12px;border-radius:4px;overflow:hidden}
+.access-meter i{display:block;min-width:0}
+.access-key{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.access-key+.access-bar{margin-top:12px}
+.access-key span{display:inline-flex;align-items:center;gap:6px}
+.access-key i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.access-meter .done,.access-key .done{background:var(--teal)}
+.access-meter .part,.access-key .part{background:repeating-linear-gradient(125deg,#7b789d 0 3px,#d3d2e6 3px 5px)}
+.access-meter .none,.access-key .none{background:#e0a179}
+.access-details .titleline{gap:8px 18px;flex-wrap:wrap}
+.access-details .titleline a{font-size:14px}
+.access-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px;padding-block:16px}
+.access-split h3{font-weight:650;font-size:15px;color:var(--deep)}
+.access-split dl{margin-block:8px;font-variant-numeric:tabular-nums}
+.access-split dl>div{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:6px 0}
+.access-split dd{margin:0;font-weight:650}
+.access-split ul{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;padding:0;list-style:none}
+.access-split li{display:flex;gap:8px;align-items:center;font-size:13px}
+.access-details details{border-top:1px solid var(--rule);padding-top:14px}
+.access-details summary{font-size:14px;color:var(--teal)}
+.access-table{margin-top:12px;max-height:380px;font-variant-numeric:tabular-nums}
+.access-table th,.access-table td{white-space:nowrap}
+@media(max-width:1050px){
+  .access-invite,.access-compare{grid-template-columns:minmax(0,1fr) minmax(300px,1.1fr);gap:16px 24px}
+  .access-links{display:flex;flex-wrap:wrap;gap:12px 24px;grid-column:1/-1;padding:12px 0 0;
+    border:0;border-top:1px solid var(--rule)}
+  .access-invite>.primary{justify-self:start}
+  .access-split{gap:16px 24px}
+  .access-split ul{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  .access-invite,.access-compare,.access-split{grid-template-columns:minmax(0,1fr);gap:15px}
+  .access-key{gap:4px 12px}
+  .access-invite>.primary{justify-self:stretch}
+  .access-bar{gap:8px}
+  .access-links a{gap:4px;font-size:13px}
+  .access-links{justify-content:space-between}
+  .access-split>div+div{border-top:1px solid var(--rule);padding-top:14px}
+  .access-split ul{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+  .access-table{max-height:465px;overflow-x:hidden;position:relative}
+  .access-table table,.access-table tbody{display:block;min-width:0;width:100%}
+  .access-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .access-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px;gap:7px 14px;
+    border-bottom:1px solid var(--edge)}
+  .access-table tr:last-child{border:0}
+  .access-table td{display:block;white-space:normal;overflow-wrap:anywhere;padding:0;border:0;
+    font-size:14px;font-weight:600;line-height:1.5}
+  .access-table td::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);
+    font-weight:400}
+  .access-table td:nth-child(3){grid-column:1/-1;font-size:13px;color:var(--teal);font-weight:600}
+  .access-table td:nth-child(3)::before{display:inline;margin-right:6px}
+}

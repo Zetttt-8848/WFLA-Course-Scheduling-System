@@ -1,6 +1,14 @@
 # 大学排课研究恢复记录 · 未完成
 
-截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
+截至 2026-12-30。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
+
+## 2026-12-30 · 工作台补排、分组、撤销和独立复核，未完成
+
+上批远端已核 `27310d29ea6fa4815330e9b2ef715fd1b87a8fa4`。进度表保持 89,501 行。工作台新增交互功能，绑定本机，不写入真实教务系统。902 个正式验收单元尚不可算。
+
+- [操作说明与浏览器实图](university/web/README.md)提供“教学与验收反例”中的 34 人示例，也可对已复核的本地常态课表补排。逐人、分组、Excel、复核包和切回都使用实际求解输出。增加独立校验，重新核对每份旧选课及四项个人保护，峰值和连续时长恶化人数单列。超预算维持原方案。
+- `python -m pytest -q university/web university/access` 62 项通过。`python -m university.web.smoke --all` 16 份公开仿真、41 个合成面板、7 个示例通过。Chrome 的 `browser.cjs` 已覆盖 41 校和 4 个断点。`fill_browser.cjs` 在 320、390、768、1024、1440 宽度分别完成求解、分组、切回与下载，五个复核包在独立进程逐个重放通过。320 宽改用逐组卡片。
+- 保留初测站外请求失败。对照页磁盘源码无脚本，经回环地址到达浏览器时出现两段脚本。每次两项外部请求与工作台的来源、路径、方法、类型匹配，均为测试拦截，未定位加入环节。原始数据仅在授权受控环境使用。下一步先核对 Rice 公开整学期汇总，再测试补排对完整历史面板的增量。
 
 ## 2026-12-29 · UT Austin 期末窗口来源复核，未完成
 
