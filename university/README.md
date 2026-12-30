@@ -570,3 +570,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### Rice 一学期的注册量
 
 [Fall 2026 注册处报表复核](provenance/rice_term/README.md)区分本科、建筑学本科专业阶段和访学生。4,922 个班号有 1,626 行注册字段为空。逐班计数、跨列合计和名册人数的口径各异，已另查与早期课表能否按班号对应。
+
+### 同一份大纲覆盖多少班号
+
+[UT Austin 的大纲补核](longhorn/neuro_follow/rechecked/README.md)比较两次收集的公开链接与文件指纹。295 个直链只有 141 份不同的文件，明确保留实验分组未知、时段矛盾和候补场次未确认的情况。

@@ -2,6 +2,13 @@
 
 截至 2026-12-30。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-30 · UT Austin 大纲直链补核，未完成
+
+上批远端已核 `e6a0dd256849a570a19c274256aeab36a80bd68e`。进度表 89,503 行。仅新增 1 条真实局部资料，真实全校验收仍有 902 条未验证。
+
+- [P96 补核](university/longhorn/neuro_follow/rechecked/README.md)保留此前状态。285 个原直链另加 10 个收齐的链接，跨日期覆盖 295 个直链和 597/671 个索引注册号，去重有 141 份不同 PDF、1,360 页。另有 74 个外部平台号。实验课 140 个链接对应同一份文件，无法确认实际 A/B 分组。
+- `python -m pytest -q university/longhorn/neuro_follow/rechecked` 8 项通过。用本地首次记录和 11 份对应 PDF 执行 `python -m university.longhorn.neuro_follow.rechecked --source-dir <资料目录> --old-receipts <原核查记录>` 通过。原始文件不发布。下一步核实这些课程在早先模拟课表中的考试、活动和重考限制。
+
 ## 2026-12-30 · Rice 整学期注册字段与共享席位核验，未完成
 
 上批远端已核 `2e5b3f5fd980110c316aeb2429d78e749af5696b`。进度表 89,502 行。新增 1 条真实局部参考，未填全校 K、N、达标或恢复率。真实 902 个评测单元仍未验证。
