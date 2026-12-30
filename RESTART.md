@@ -2,6 +2,10 @@
 
 截至 2026-12-30。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-30 · UT Austin 考试与活动证据边界，未完成
+
+上批远端已核 `ee0a125d4cc7f086e1ee5e63ebc6d48d099ed075`。进度表 92,080 行。运行 `python -m university.longhorn.neuro_follow.readiness` 和 `python -m pytest -q university/longhorn/neuro_follow/readiness` 核对 216 个条件、8 项检查，8 项测试通过。保留 12,960 个模拟请求位置与 2,884 个旧完整位置。三门必考试段已知相容 784，待核 2,100。缺实际实验分组、讲座方式及考场，无法验证完整义务。下一步按原资源验证替换课程时段能否降低同日双考负荷，并单列自愿重考。
+
 ## 2026-12-30 · UT Austin 选中班号逐门考核复核，未完成
 
 上批远端已核 `9198e8d97ce8338c0e8063b8b650bd9dea93381d`。进度表 91,864 行，本次仅加 1 行真实局部来源，正式 902 个单元均未验证。

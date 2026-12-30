@@ -582,3 +582,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 考试不能从常规上课时间直接推定
 
 [逐班号复查](longhorn/neuro_follow/assessments/README.md)分开了同日密集考试、自选重考重叠、日期待定和讲座要求。旧模拟中达到算术线的四个条件也有生物考试时段尚未确认。
+
+### UT Austin · 怎样理解考试资料不全时的结果
+
+[固定 216 个条件的上下界](longhorn/neuro_follow/readiness/README.md)保留 12,960 个模拟请求位置。旧安排的 2,884 个完整位置中，784 个已知三门正常考试时段相容，但同一天两场仅相隔半小时。另有 2,100 个位置缺至少一门时段。若还要求保留一次自选重考，242 个位置出现明确冲突。各列独立计算，所有完整义务仍待核。
