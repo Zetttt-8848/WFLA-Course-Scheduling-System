@@ -2,6 +2,13 @@
 
 截至 2026-12-29。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-29 · UT Austin 期末窗口来源复核，未完成
+
+上批远端已核 `ae310f60c6f179c73a769fbb7e394b0c9fd0432d`。进度表 89,501 行，增加真实局部来源 1 行，保留 902 个真实验收单元未验证。未增加模拟人数，未清除原始待核项。
+
+- [七个大纲链接](university/longhorn/neuro_follow/exam_audit/README.md)对应五份不同文件、30 个注册号。原 P92 涉及 2,344 个模拟人次，652 已恢复，未恢复的 1,408 个与 BIO 311C 缺少考试终点有关，284 个与 M 408C 仅有暂定日期有关。无法由同日推断重叠。
+- `python -m university.longhorn.neuro_follow.exam_audit` 和 9 项测试通过。用三份本地投影和 7 份原 PDF 再跑 `--source-dir` 及 `--csv` 共复算 1,512 对照行，均一致。下一步核对其他已获配班号的考试时段与免考依据。
+
 ## 2026-12-29 · 三校英文交互案例和 GitHub 图文，未完成
 
 上批远端已核 `94a4be5517c931cc89c3e804c67c88c29edb76d2`。进度表保持 89,500 行。五份公开存档完全复用，展示不产生新实验。902 个真实场景未验收。

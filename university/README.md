@@ -558,3 +558,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 面向读者的三个决策
 
 [直接阅读](../showcase/decisions/)可比较转场时间、恢复课表和预留席位，下载的单个 HTML 也可离线操作。[构建代码和浏览器检查](showcase/decisions/)核对五份公开存档和图文。
+
+### 缺少考试时间会影响哪些课表
+
+[UT Austin 大纲复核](longhorn/neuro_follow/exam_audit/README.md)把 30 个待核班号逐一对应到七个公开链接。微积分和计算机课可能同日考试，前者缺少确切时段，暂无法确认有无实际冲突。
