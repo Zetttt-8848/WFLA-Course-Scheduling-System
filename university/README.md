@@ -578,3 +578,7 @@ The [resource decomposition](coordination/connected_offerings.py) tests an alter
 ### 一次少掉一个时段会影响多少人
 
 [康奈尔四个历史版本与固定合并](../showcase/cornell/)比较直接合并与逐班调整，逐项复核 2,360 对时段。所有历史登记均保留。时间冲突结果不包括尚未观测的请求、资格与真实教学资源。
+
+### 考试不能从常规上课时间直接推定
+
+[逐班号复查](longhorn/neuro_follow/assessments/README.md)分开了同日密集考试、自选重考重叠、日期待定和讲座要求。旧模拟中达到算术线的四个条件也有生物考试时段尚未确认。

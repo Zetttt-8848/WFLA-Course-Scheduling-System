@@ -158,6 +158,7 @@ from .ithaca import release as ithaca_baskets
 from .catalogs.pathways.reach15 import coverage as reach15_degrees, decisions as reach15_evidence
 from .coordination import new_offerings_study
 from .coordination import welfare_study
+from .longhorn.neuro_follow import assessments as ut_assessments
 from .showcase.cornell import progress as cornell_merged_slots
 from .longhorn.neuro_follow import rechecked as ut_checked_receipts
 from .provenance.rice_term import review as rice_section_counts
@@ -626,7 +627,8 @@ def records():
                    ut_exam_sources,
                    rice_section_counts,
                    ut_checked_receipts,
-                   cornell_merged_slots):
+                   cornell_merged_slots,
+                   ut_assessments):
         for raw in module.progress_rows():
             yield row(**raw)
     for raw in usc_dialogs.progress_rows("core"):

@@ -2,6 +2,14 @@
 
 截至 2026-12-30。分支 [codex/top40-undergrad-scheduling](https://github.com/Zetttt-8848/WFLA-Course-Scheduling-System/tree/codex/top40-undergrad-scheduling)。本文件记录实验代码版本，分支头由下列命令另查。主分支保持独立。仅分发已复核的公开摘要、工作簿与复现代码，保留个人和受限资料于仓库之外。
 
+## 2026-12-30 · UT Austin 选中班号逐门考核复核，未完成
+
+上批远端已核 `9198e8d97ce8338c0e8063b8b650bd9dea93381d`。进度表 91,864 行，本次仅加 1 行真实局部来源，正式 902 个单元均未验证。
+
+- [逐门核对](university/longhorn/neuro_follow/assessments/README.md)覆盖旧 216 个模拟条件的 2,884 个完整位置。784 个位置两门同日普通考试仅相隔 30 分钟，242 个位置的可选重考与另一必考重叠一小时。两项分开，均不推断学生实际参加。
+- 上一口径有 4 个条件达到模拟线，其中的 48 个位置都涉及仅给出备选日期的生物考试。部分大纲另有讲座要求。不能沿用旧成绩判定扩展情景。
+- `python -m pytest -q university/longhorn/neuro_follow/assessments` 9 项通过。用三个投影、旧摘要和本地课程 PDF 执行 `python -m university.longhorn.neuro_follow.assessments --source-dir <目录> --old-receipts <旧清单>` 通过。25 份 PDF 对照成功，4 个网页为人工核对，另 1 班只见于印刷课表。下一步单列未定时刻和新增要求，并预注册保护既有人的换班检验。
+
 ## 2026-12-30 · Cornell 四版对照和 2,360 次固定合并，未完成
 
 上批远端已核 `faf08ae6d6510dbff63d0de8a4b723b631fe2de1`。进度表 91,863 行。新增 2,360 条公开历史登记的时段仿真。真实 902 条仍未验证。
